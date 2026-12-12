@@ -46,6 +46,10 @@ jobs:
           fi
 
   quality:
+    needs: change-scope
+    # A prose-only pull request (see scripts/prose-only.sh) skips these checks; pushes, nightly and
+    # manual runs always run them, since change-scope is skipped outside pull requests.
+    if: ${{ !cancelled() && needs.change-scope.outputs.prose_only != 'true' }}
     name: Python and Gradle wrapper quality
     runs-on: ubuntu-24.04
     # The shuffled suites run twice and read every bundled clip: about 10 minutes since the

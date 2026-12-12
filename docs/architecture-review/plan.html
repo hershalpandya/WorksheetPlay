@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WorksheetPlay architecture review: plan and progress</title>
+    <link rel="stylesheet" href="review.css" />
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Architecture review · started 2026-12-12</p>
+      <h1>Is WorksheetPlay ready to grow before we advertise it?</h1>
+      <p class="lede">
+        This page is the plan and running log for a research-only review. We are
+        not building any of the features below. We are asking whether today's
+        code could take them without a rewrite, and what small changes to the
+        structure would make that true.
+      </p>
+      <p class="status" id="status">
+        <strong>Status:</strong>
+        <span class="pill done"
+          >Review complete and independently reviewed</span
+        >
+        · nothing implemented, by design
+      </p>
+    </header>
+
+    <section id="request">
+      <h2>The original request</h2>
+      <p>
+        Kept word for word, so later readers can check the review against what
+        was asked.
+      </p>
+      <pre class="request">
+in worksheetplay repo, first and foremost you make a plan and todo list in a document where you will store the plan to tackle this research and code architecutre improvement work. then as you go ahead you update this document. make it html, add it in repo docs. commit it and merge  pr later once everything is done. make additional documents for e.g. for architecutre diagrams, list of complete possibilities..etc. whatever you feel is an addendum.
+
+We don&#x27;t want to implement any of these features. But the question is, is the code currently modular and properly architectured to allow for these extensions? Before I really start advertizing the app/software?
+
+use /improve-codebase-architecture skill but also do a general analysis without the skill. use multiple subagents to get different perspectives. perspective of an app developer, perspective of a tech security specialist, perspective of someone who is an expert in tech stack selections, ... research what do major app developers do. what are the best practices in app development?
+
+once you have list of possibilities, not everything is applicable to this app. curate and apply the perspective of what we have been doing so far. kids friendly, non addictive, free forever, no personal information collected, can work offline (with exception when we store audio files online)
+
+Here are the list of questions and perspectives:
+
+
+what if we wanted to add more variations per questions?
+what if we wanted to re use images across different games and questions?
+what if we wanted to implement store scores and keep them available across different versions of the game?
+what if we wanted to play audio from online storage somehwere because app is getting heavier with new ? i&#x27;m not experienced on how and where to serve these audio clips? i know about amazon s3 and bucket storages online but not sure what is best and also cost efficient (this is a non profit / pro bono app) .
+what about buffering/caching of audio cliips locally?
+what if our number of exercises grow a lot ?
+currently filters don&#x27;t alter each other. for instance selecting P1 doesn&#x27;t make P3-only-subjects disappear from the subjects list.
+what if we want to lock more difficult levels of a game behind lower levels?
+are we truly target app language agnostic in the code structure  (dutch/french/english/hindi/arabic/spanish) ?
+are we independent of gemini api ? can we provide api subscription for any major service? will we be able to apply their rate/total calls/etc policy for cost optimziation?
+can there be different services for tts and stt and image?</pre>
+      <p>Follow-ups during the review:</p>
+      <ol>
+        <li>
+          <q
+            >Apply same perspectives to repo specific skills as well. If we have
+            a clear adr or plan for any of the perspectives requiring skill
+            addition or changes. Again, planning only. No implementation. Fold
+            in findings into same html docs</q
+          >
+        </li>
+        <li>
+          <q
+            >Add my first prompt in principal html doc, then Send final plans
+            and docs to an independent opus agent to review.</q
+          >
+        </li>
+      </ol>
+    </section>
+
+    <nav class="docs">
+      <h2>Documents in this review</h2>
+      <ul>
+        <li>
+          <a href="recommendations.html"
+            ><strong>Final recommendations</strong></a
+          >: one page to act from, start here
+        </li>
+        <li><a href="plan.html">Plan and progress</a> (this page)</li>
+        <li>
+          <a href="findings.html#skills">Agent skills review</a>: the same
+          perspectives applied to the repo's own skills
+        </li>
+        <li>
+          <a href="findings.html">Findings and verdicts</a>: the answer to each
+          question, start here
+        </li>
+        <li>
+          <a href="diagrams.html">Architecture diagrams</a>: today's structure
+          and the four recommended seams
+        </li>
+        <li>
+          <a href="possibilities.html">Complete list of possibilities</a>: every
+          idea, curated keep / adapt / drop
+        </li>
+        <li>
+          <a href="audio-hosting.html">Audio hosting and caching</a>: where
+          clips could live and what it costs
+        </li>
+        <li>
+          Raw perspective reports (evidence):
+          <a href="perspectives/arch-skill.md">architecture skill</a>,
+          <a href="perspectives/app-dev.md">app developer</a>,
+          <a href="perspectives/security.md">security and privacy</a>,
+          <a href="perspectives/tech-stack.md">tech stack</a>,
+          <a href="perspectives/best-practices.md">industry best practices</a>;
+          skills: <a href="perspectives/skills-appdev.md">app developer</a>,
+          <a href="perspectives/skills-security.md">security</a>,
+          <a href="perspectives/skills-stack.md"
+            >tech stack and best practices</a
+          >;
+          <a href="perspectives/independent-review.md"
+            >independent Opus review</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <section>
+      <h2>Ground rules we curate against</h2>
+      <p>
+        Every idea from the research is kept only if it fits what the app
+        already stands for:
+      </p>
+      <ul class="values">
+        <li>
+          <strong>Kid-friendly</strong>: calm, readable, nothing a child can
+          wander out of.
+        </li>
+        <li>
+          <strong>Non-addictive</strong>: no streaks, timers that pressure, loot
+          or notifications pulling the child back.
+        </li>
+        <li>
+          <strong>Free forever</strong>: no ads, no in-app purchases, hosting
+          costs near zero.
+        </li>
+        <li>
+          <strong>No personal information collected</strong>: nothing about the
+          child leaves the tablet.
+        </li>
+        <li>
+          <strong>Works offline</strong>: the one accepted exception is fetching
+          audio clips stored online.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>The questions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Question</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Q1</td>
+            <td>More variations per question</td>
+            <td><span class="pill partial">Partly ready</span></td>
+          </tr>
+          <tr>
+            <td>Q2</td>
+            <td>Reuse images across games and questions</td>
+            <td>
+              <span class="pill ready">Pictures ready</span>
+              <span class="pill partial">audio not</span>
+            </td>
+          </tr>
+          <tr>
+            <td>Q3</td>
+            <td>Keep scores across app versions</td>
+            <td><span class="pill partial">Partly ready, do first</span></td>
+          </tr>
+          <tr>
+            <td>Q4</td>
+            <td>Serve audio from online storage cheaply (non-profit)</td>
+            <td><span class="pill blocked">Not built, cheap seam</span></td>
+          </tr>
+          <tr>
+            <td>Q5</td>
+            <td>Buffer and cache audio clips on the tablet</td>
+            <td><span class="pill blocked">Not built</span></td>
+          </tr>
+          <tr>
+            <td>Q6</td>
+            <td>Many more exercises</td>
+            <td><span class="pill partial">Fine to ~80 games</span></td>
+          </tr>
+          <tr>
+            <td>Q7</td>
+            <td>Filters that narrow each other (P1 hides P3-only subjects)</td>
+            <td><span class="pill ready">Nearly ready</span></td>
+          </tr>
+          <tr>
+            <td>Q8</td>
+            <td>Lock harder levels behind easier ones</td>
+            <td>
+              <span class="pill blocked">Not built; suggest, don’t lock</span>
+            </td>
+          </tr>
+          <tr>
+            <td>Q9</td>
+            <td>
+              Truly language-agnostic (nl, fr, en, hi, ar, es), including
+              right-to-left
+            </td>
+            <td>
+              <span class="pill ready">Latin ready</span>
+              <span class="pill blocked">hi/ar not</span>
+            </td>
+          </tr>
+          <tr>
+            <td>Q10</td>
+            <td>
+              Independent of Gemini; any provider; apply each provider's rate
+              and cost limits
+            </td>
+            <td>
+              <span class="pill ready">App yes</span>
+              <span class="pill partial">tools no</span>
+            </td>
+          </tr>
+          <tr>
+            <td>Q11</td>
+            <td>Different providers for TTS, STT and images</td>
+            <td><span class="pill partial">Same work as Q10</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Plan</h2>
+      <ol class="steps">
+        <li data-state="done">
+          <strong>Survey the repo.</strong> Read the README, glossary, ADRs and
+          agent docs; map the Android app, the Python scripts and the config.
+        </li>
+        <li data-state="done">
+          <strong>Write this plan</strong> and commit it first, so the review is
+          traceable.
+        </li>
+        <li data-state="done">
+          <strong
+            >Run the <code>improve-codebase-architecture</code> skill.</strong
+          >
+          Look for shallow modules and deepening opportunities in the hot spots
+          of recent history, using the glossary and ADRs.
+        </li>
+        <li data-state="done">
+          <strong>Our own general analysis</strong>, walking each of Q1–Q11
+          through the code to find where the change would land and how many
+          places it would touch.
+        </li>
+        <li data-state="done">
+          <strong>Parallel perspectives</strong> from subagents, each answering
+          Q1–Q11 from its angle:
+          <ul>
+            <li>
+              An Android app developer (structure, data, migrations, offline,
+              testing)
+            </li>
+            <li>
+              A security and privacy specialist (children's privacy law, supply
+              chain, keys, remote content)
+            </li>
+            <li>
+              A tech-stack selection expert (storage, CDN, AI provider
+              abstraction, cost)
+            </li>
+            <li>
+              A researcher on what major app developers and kids-app makers do
+              (published guidance and best practices)
+            </li>
+          </ul>
+        </li>
+        <li data-state="done">
+          <strong>Curate.</strong> Merge every idea into one list of
+          possibilities, then keep, adapt or drop each against the ground rules
+          above.
+        </li>
+        <li data-state="done">
+          <strong>Write the addenda</strong>: findings and verdicts,
+          architecture diagrams, the full possibilities list, and the audio
+          hosting comparison. Link them from this page.
+        </li>
+        <li data-state="done">
+          <strong>Skills review</strong> (follow-up): the same perspectives
+          applied to the seven local agent skills and the 39 imported ones;
+          findings folded into <a href="findings.html#skills">findings</a> and
+          <a href="possibilities.html#skills">possibilities</a>.
+        </li>
+        <li data-state="done">
+          <strong>Independent review</strong> (follow-up): a fresh Opus agent
+          reviewed every page and its corrections were applied; its report is
+          kept in <a href="perspectives/independent-review.md">perspectives</a>.
+        </li>
+        <li data-state="doing">
+          <strong>Open a pull request</strong>, let CI pass, and merge once
+          everything above is done.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Log</h2>
+      <ul class="log">
+        <li>
+          <time>2026-12-12</time> Plan written. The repo-local
+          <code>improve-codebase-architecture</code> skill is marked user-only,
+          so its instructions are followed by hand rather than invoked.
+        </li>
+        <li>
+          <time>2026-12-12</time> Plan committed. Started five read-only
+          subagents in parallel: the architecture skill's exploration, an
+          Android app developer, a security and privacy specialist, a tech-stack
+          expert with web research, and an industry best-practices researcher.
+        </li>
+        <li>
+          <time>2026-12-12</time> Own analysis: confirmed AI is authoring-time
+          only, the manifest has no permissions, one dependency, 2,492 MP3 clips
+          (73 MB) in Petits Pas, variations already in the game format, filter
+          options built from the whole game list.
+        </li>
+        <li>
+          <time>2026-12-12</time> All five reports in. Re-checked the key code
+          claims by hand (score replacement on revision change, preferences file
+          tied to <code>MainActivity</code>, variation cap, ASCII parent check,
+          Latin-only clip keys, hard-coded timer text, Gemini-only limits).
+        </li>
+        <li>
+          <time>2026-12-12</time> Curated every idea against the ground rules
+          and wrote the four addenda. First conclusion: the architecture is
+          ready to advertise; version the stored progress first. (Corrected
+          after the independent review, see below.)
+        </li>
+        <li>
+          <time>2026-12-12</time> Follow-up: reviewed the repo's agent skills
+          with the same perspectives (three subagents). Confirmed by hand:
+          <code>worksheet-to-game</code> still mentions four looks (retired by
+          ADR 0009) and hard-codes two variations; <code>gemini-calls</code> is
+          Gemini-only; <code>pick-up-github-issue</code> lets an agent review
+          stand in for the parent's approval and merges on its own; the repo has
+          no CODEOWNERS.
+        </li>
+        <li>
+          <time>2026-12-12</time> Follow-up: added the original request to this
+          page and sent every page to an independent Opus reviewer.
+        </li>
+        <li>
+          <time>2026-12-12</time> Independent Opus review: 24 code claims
+          checked correct; must-fixes applied. The headline now separates
+          "architecture ready for growth" (yes) from "ready to advertise" (not
+          yet: target API 36 is already required, distribution and signing need
+          a decision against ADR 0001 and ADR 0010, privacy and store paperwork,
+          the approval policy, an accessibility pass). Also fixed: agent
+          approval is current practice (2,440 of 2,492 Petits Pas clips), clip
+          count 2,492, merged-manifest wording, provider re-approval wording,
+          Play Asset Delivery's library, a glossary of terms, and the missing
+          ADR conflicts.
+        </li>
+        <li>
+          <time>2026-12-12</time> Made docs-only commits fast: HTML and CSS
+          pages under <code>docs/</code> now count as prose, and prose-only pull
+          requests skip the Python quality job as well as the screenshot job.
+        </li>
+        <li>
+          <time>2026-12-12</time> Added a one-page
+          <a href="recommendations.html">final recommendations</a> page.
+        </li>
+        <li><time>2026-12-12</time> Opening the pull request.</li>
+      </ul>
+    </section>
+  </body>
+</html>
