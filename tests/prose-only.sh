@@ -41,3 +41,18 @@ git reset -q --hard HEAD
 touch docs/fixture.json
 git add docs/fixture.json
 expect_full --cached
+git reset -q --hard HEAD
+mkdir -p docs/review
+touch docs/review/page.html docs/review/page.css docs/top.html
+git add docs
+bash "$classifier" --cached
+git reset -q --hard HEAD
+git clean -qfd
+touch app/page.html
+git add app/page.html
+expect_full --cached
+git reset -q --hard HEAD
+git clean -qfd
+touch docs/page.html docs/diagram.svg
+git add docs
+expect_full --cached
