@@ -122,6 +122,9 @@ public final class MainActivity extends Activity {
 
   private ParentQuestion parentQuestion;
 
+  /** The registered back callback on Android 13 and later; null while Back leaves the app. */
+  private Object backCallback;
+
   @Override
   // Language splitting is disabled in the bundle: the profile's locale is always installed.
   @SuppressLint("AppBundleLocaleChanges")
@@ -260,14 +263,42 @@ public final class MainActivity extends Activity {
     }
   }
 
+  /** Where Back goes from the current screen; null leaves the app. */
+  private Screen backTarget() {
+    // The preview has no children, so its catalogue is the first screen.
+    return BuildConfig.PREVIEW && screen == Screen.CATALOGUE ? null : screen.back();
+  }
+
+  private void goBack() {
+    Screen back = backTarget();
+    if (back == Screen.CHOOSER) changeChild();
+    else if (back != null) show(back);
+  }
+
+  /**
+   * Android 13 and later deliver Back to a registered callback, and from Android 16 no longer call
+   * {@link #onBackPressed()} for it. The app holds the callback only while Back stays inside it, so
+   * at the first screen the system leaves the app with its own animation (#205).
+   */
+  private void updateBackCallback() {
+    if (Build.VERSION.SDK_INT < 33) return;
+    boolean wanted = backTarget() != null;
+    if (wanted == (backCallback != null)) return;
+    if (wanted) backCallback = SystemBack.register(this, this::goBack);
+    else {
+      SystemBack.unregister(this, backCallback);
+      backCallback = null;
+    }
+  }
+
+  /** Back before Android 13, which has no back callbacks. */
   @Override
   @SuppressWarnings("deprecation")
+  // Android 13 and later take Back through updateBackCallback() instead.
+  @SuppressLint("GestureBackNavigation")
   public void onBackPressed() {
-    // The preview has no children, so its catalogue is the first screen.
-    Screen back = BuildConfig.PREVIEW && screen == Screen.CATALOGUE ? null : screen.back();
-    if (back == null) super.onBackPressed();
-    else if (back == Screen.CHOOSER) changeChild();
-    else show(back);
+    if (backTarget() == null) super.onBackPressed();
+    else goBack();
   }
 
   private void loadWorksheetPreview() {
@@ -381,6 +412,7 @@ public final class MainActivity extends Activity {
   }
 
   private void render(boolean announceFeedback) {
+    updateBackCallback();
     LinearLayout content = screen.isGame() ? page(Width.GAME) : page(Width.READING);
     // Only on the game list: during a game, a stray tap here would lose the round.
     if (!BuildConfig.PREVIEW
