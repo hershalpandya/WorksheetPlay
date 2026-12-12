@@ -12,11 +12,11 @@ Use this guide to make a game from schoolwork, review it on your computer and in
 export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
-sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 sdkmanager --licenses
 ```
 
-4. In Android Studio’s **Device Manager**, create and start a Pixel Tablet virtual device with an API 35 image for your computer’s processor. Wait for its home screen. Run `adb devices` and find the emulator serial, such as `emulator-5554`. Before running the preview commands, set `ANDROID_SERIAL` with `export ANDROID_SERIAL=emulator-5554`, using your emulator’s serial. [Android virtual device setup](https://developer.android.com/studio/run/managing-avds)
+4. In Android Studio’s **Device Manager**, create and start a Pixel Tablet virtual device with an API 36 image for your computer’s processor. Wait for its home screen. Run `adb devices` and find the emulator serial, such as `emulator-5554`. Before running the preview commands, set `ANDROID_SERIAL` with `export ANDROID_SERIAL=emulator-5554`, using your emulator’s serial. [Android virtual device setup](https://developer.android.com/studio/run/managing-avds)
 
 ## Prepare the worksheets and ask for a draft
 

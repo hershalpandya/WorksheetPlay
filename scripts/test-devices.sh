@@ -77,7 +77,7 @@ start_emulator() {
     local log="$state_dir/emulator.log" before serial deadline
     if ! "$sdk/emulator/emulator" -list-avds | grep -qx "$avd"; then
         echo "No $avd AVD. Create it once with: avdmanager create avd --name $avd" \
-            "--package 'system-images;android-35;default;x86_64' --device pixel_tablet" >&2
+            "--package 'system-images;android-36;default;x86_64' --device pixel_tablet" >&2
         exit 1
     fi
     before=$(emulator_serials)

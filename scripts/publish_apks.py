@@ -36,7 +36,7 @@ def require_family_signature(apk: Path, certificates: list[str]) -> None:
 
 
 def build(output: Path, version_code: int) -> None:
-    sdk_tools = Path(os.environ["ANDROID_HOME"]) / "build-tools/35.0.0"
+    sdk_tools = Path(os.environ["ANDROID_HOME"]) / "build-tools/36.0.0"
     for app in load_registry().apps:
         apk = output / f"{app.id}.apk"
         subprocess.run(
