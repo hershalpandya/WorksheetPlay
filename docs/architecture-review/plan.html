@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WorksheetPlay architecture review: plan and progress</title>
+    <link rel="stylesheet" href="review.css" />
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Architecture review · started 2026-12-12</p>
+      <h1>Is WorksheetPlay ready to grow before we advertise it?</h1>
+      <p class="lede">
+        This page is the plan and running log for a research-only review. We are
+        not building any of the features below. We are asking whether today's
+        code could take them without a rewrite, and what small changes to the
+        structure would make that true.
+      </p>
+      <p class="status" id="status">
+        <strong>Status:</strong> <span class="pill pending">Planning</span>
+      </p>
+    </header>
+
+    <nav class="docs">
+      <h2>Documents in this review</h2>
+      <ul>
+        <li><a href="plan.html">Plan and progress</a> (this page)</li>
+        <li>
+          <span class="todo-link">Findings and verdicts</span> (written in step
+          6)
+        </li>
+        <li>
+          <span class="todo-link">Architecture diagrams</span> (written in step
+          6)
+        </li>
+        <li>
+          <span class="todo-link">Complete list of possibilities</span> (written
+          in step 6)
+        </li>
+        <li>
+          <span class="todo-link">Audio hosting and caching options</span>
+          (written in step 6)
+        </li>
+      </ul>
+    </nav>
+
+    <section>
+      <h2>Ground rules we curate against</h2>
+      <p>
+        Every idea from the research is kept only if it fits what the app
+        already stands for:
+      </p>
+      <ul class="values">
+        <li>
+          <strong>Kid-friendly</strong>: calm, readable, nothing a child can
+          wander out of.
+        </li>
+        <li>
+          <strong>Non-addictive</strong>: no streaks, timers that pressure, loot
+          or notifications pulling the child back.
+        </li>
+        <li>
+          <strong>Free forever</strong>: no ads, no in-app purchases, hosting
+          costs near zero.
+        </li>
+        <li>
+          <strong>No personal information collected</strong>: nothing about the
+          child leaves the tablet.
+        </li>
+        <li>
+          <strong>Works offline</strong>: the one accepted exception is fetching
+          audio clips stored online.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>The questions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Question</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Q1</td>
+            <td>More variations per question</td>
+            <td><span class="pill pending">Open</span></td>
+          </tr>
+          <tr>
+            <td>Q2</td>
+            <td>Reuse images across games and questions</td>
+            <td><span class="pill pending">Open</span></td>
+          </tr>
+          <tr>
+            <td>Q3</td>
+            <td>Keep scores across app versions</td>
+            <td><span class="pill pending">Open</span></td>
+          </tr>
+          <tr>
+            <td>Q4</td>
+            <td>Serve audio from online storage cheaply (non-profit)</td>
+            <td><span class="pill pending">Open</span></td>
+          </tr>
+          <tr>
+            <td>Q5</td>
+            <td>Buffer and cache audio clips on the tablet</td>
+            <td><span class="pill pending">Open</span></td>
+          </tr>
+          <tr>
+            <td>Q6</td>
+            <td>Many more exercises</td>
+            <td><span class="pill pending">Open</span></td>
+          </tr>
+          <tr>
+            <td>Q7</td>
+            <td>Filters that narrow each other (P1 hides P3-only subjects)</td>
+            <td><span class="pill pending">Open</span></td>
+          </tr>
+          <tr>
+            <td>Q8</td>
+            <td>Lock harder levels behind easier ones</td>
+            <td><span class="pill pending">Open</span></td>
+          </tr>
+          <tr>
+            <td>Q9</td>
+            <td>
+              Truly language-agnostic (nl, fr, en, hi, ar, es), including
+              right-to-left
+            </td>
+            <td><span class="pill pending">Open</span></td>
+          </tr>
+          <tr>
+            <td>Q10</td>
+            <td>
+              Independent of Gemini; any provider; apply each provider's rate
+              and cost limits
+            </td>
+            <td><span class="pill pending">Open</span></td>
+          </tr>
+          <tr>
+            <td>Q11</td>
+            <td>Different providers for TTS, STT and images</td>
+            <td><span class="pill pending">Open</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Plan</h2>
+      <ol class="steps">
+        <li data-state="done">
+          <strong>Survey the repo.</strong> Read the README, glossary, ADRs and
+          agent docs; map the Android app, the Python scripts and the config.
+        </li>
+        <li data-state="doing">
+          <strong>Write this plan</strong> and commit it first, so the review is
+          traceable.
+        </li>
+        <li data-state="todo">
+          <strong
+            >Run the <code>improve-codebase-architecture</code> skill.</strong
+          >
+          Look for shallow modules and deepening opportunities in the hot spots
+          of recent history, using the glossary and ADRs.
+        </li>
+        <li data-state="todo">
+          <strong>Our own general analysis</strong>, walking each of Q1–Q11
+          through the code to find where the change would land and how many
+          places it would touch.
+        </li>
+        <li data-state="todo">
+          <strong>Parallel perspectives</strong> from subagents, each answering
+          Q1–Q11 from its angle:
+          <ul>
+            <li>
+              An Android app developer (structure, data, migrations, offline,
+              testing)
+            </li>
+            <li>
+              A security and privacy specialist (children's privacy law, supply
+              chain, keys, remote content)
+            </li>
+            <li>
+              A tech-stack selection expert (storage, CDN, AI provider
+              abstraction, cost)
+            </li>
+            <li>
+              A researcher on what major app developers and kids-app makers do
+              (published guidance and best practices)
+            </li>
+          </ul>
+        </li>
+        <li data-state="todo">
+          <strong>Curate.</strong> Merge every idea into one list of
+          possibilities, then keep, adapt or drop each against the ground rules
+          above.
+        </li>
+        <li data-state="todo">
+          <strong>Write the addenda</strong>: findings and verdicts,
+          architecture diagrams, the full possibilities list, and the audio
+          hosting comparison. Link them from this page.
+        </li>
+        <li data-state="todo">
+          <strong>Open a pull request</strong>, let CI pass, and merge once
+          everything above is done.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Log</h2>
+      <ul class="log">
+        <li>
+          <time>2026-12-12</time> Plan written. The repo-local
+          <code>improve-codebase-architecture</code> skill is marked user-only,
+          so its instructions are followed by hand rather than invoked.
+        </li>
+      </ul>
+    </section>
+  </body>
+</html>
