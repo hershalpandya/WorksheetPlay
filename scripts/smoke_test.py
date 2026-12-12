@@ -21,6 +21,7 @@ from android_screen import (
     read_hierarchy,
     spaced,
     status_bar_frames,
+    wait_out_other_app_hang,
 )
 from app_registry import default_app_id, registry
 from app_strings import AppStrings
@@ -183,6 +184,10 @@ def visible_matches(
                     raise AssertionError(f"Unexpected visible labels: {sorted(unexpected)!r}")
                 return targets
             last_labels = [node.get("text") for node in nodes if node.get("text")]
+            if wait_out_other_app_hang(hierarchy, package):
+                reuse = False
+                time.sleep(1)
+                continue
         if reuse:
             # A cached miss may be a late UI update. Refresh before attempting to scroll.
             reuse = False

@@ -99,6 +99,29 @@ def emulator_viewport(percent: int) -> Iterator[None]:
         _status_bar_rotation = None
 
 
+def wait_out_other_app_hang(hierarchy: ET.Element, package: str) -> bool:
+    """Tap Wait on another app's "isn't responding" dialog; return whether there was one.
+
+    A freshly booted API 36 emulator can hang System UI or the launcher for a moment, and the
+    dialog then covers the app under test. A hang in ``package`` itself is left for the test
+    to fail on.
+    """
+    wait = next(
+        (n for n in hierarchy.iter("node") if n.get("resource-id") == "android:id/aerr_wait"),
+        None,
+    )
+    if wait is None:
+        return False
+    focus = adb("shell", "dumpsys", "window", preserve_hierarchy=True).stdout
+    hung = re.findall(r"mCurrentFocus=.*Application Not Responding: (\S+?)\}", focus)
+    if not hung or package in hung:
+        return False
+    left, top, right, bottom = map(int, re.findall(r"\d+", wait.attrib["bounds"]))
+    adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+    print(f"Waited out a hang in {', '.join(hung)}")
+    return True
+
+
 def airplane_mode_is_on() -> None:
     result = adb("shell", "settings", "get", "global", "airplane_mode_on").stdout.strip()
     if result != "1":
