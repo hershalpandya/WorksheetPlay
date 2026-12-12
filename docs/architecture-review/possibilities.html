@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      WorksheetPlay architecture review: complete list of possibilities
+    </title>
+    <link rel="stylesheet" href="review.css" />
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">
+        Architecture review · addendum ·
+        <a href="plan.html">back to the plan</a>
+      </p>
+      <h1>Complete list of possibilities, curated</h1>
+      <p class="lede">
+        Every idea the five perspectives raised, with a verdict against the
+        app's ground rules: kid-friendly, non-addictive, free forever, no
+        personal information, offline (online audio is the one accepted
+        exception).
+      </p>
+      <p>
+        <span class="pill ready">Keep</span> fits as it is ·
+        <span class="pill partial">Adapt</span> fits with a change ·
+        <span class="pill blocked">Drop</span> conflicts with the ground rules
+        or doesn't apply · <span class="pill done">Already done</span> the app
+        does this today.
+      </p>
+    </header>
+
+    <section>
+      <h2>Structure and code</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Possibility</th>
+            <th>Source</th>
+            <th>Verdict</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              Separate screens from data; one source of truth per kind of data
+            </td>
+            <td>Android architecture guide</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>
+              As a principle: split <code>MainActivity</code> into screens and a
+              play-session module.
+            </td>
+          </tr>
+          <tr>
+            <td>Hilt, Kotlin Flow, ViewModel stack, many Gradle modules</td>
+            <td>Android architecture guide</td>
+            <td><span class="pill blocked">Drop</span></td>
+            <td>
+              Too heavy for one activity and one dependency; adds supply-chain
+              surface.
+            </td>
+          </tr>
+          <tr>
+            <td>Rewrite in Kotlin/Compose, Flutter or Kotlin Multiplatform</td>
+            <td>Tech-stack review</td>
+            <td><span class="pill blocked">Drop</span> for now</td>
+            <td>
+              No trigger yet. Revisit only if iOS is wanted or plain Views can't
+              do a needed screen. Kotlin can come in file by file.
+            </td>
+          </tr>
+          <tr>
+            <td>Clip addressing in one module (Java + Python)</td>
+            <td>Architecture skill</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Removes a silent failure; seam for Q2, Q4, Q5, Q9.</td>
+          </tr>
+          <tr>
+            <td>
+              Split <code>LocalData</code> into results and saved-place stores
+            </td>
+            <td>Architecture skill</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Validity rules are copied in three places today.</td>
+          </tr>
+          <tr>
+            <td>One catalogue module (filters, order, suggestions)</td>
+            <td>Architecture skill</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Q6–Q8 all land here.</td>
+          </tr>
+          <tr>
+            <td>One game-format contract shared by Java and Python</td>
+            <td>Architecture skill</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>
+              Start with shared constants (e.g. variation cap); a generated
+              schema later.
+            </td>
+          </tr>
+          <tr>
+            <td>Tolerate one malformed game instead of hiding the catalogue</td>
+            <td>App developer</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Robustness for families now.</td>
+          </tr>
+          <tr>
+            <td>Parse games off the main thread; cache results per render</td>
+            <td>App developer</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>
+              When start-up or catalogue gets slow; not urgent at 29 games.
+            </td>
+          </tr>
+          <tr>
+            <td>Crash reporting SDK (Crashlytics, Sentry)</td>
+            <td>App developer</td>
+            <td><span class="pill blocked">Drop</span></td>
+            <td>
+              Sends device data off the tablet. Use the emulator, CI and family
+              reports instead.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Guard <code>Screen.valueOf</code> against stale saved state; fail
+              the build if <code>versionCode</code> is missing
+            </td>
+            <td>App developer</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Small robustness fixes.</td>
+          </tr>
+          <tr>
+            <td>
+              Screenshot tests and goldens for every app, not only Petits Pas
+            </td>
+            <td>App developer</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Needed before a second app is advertised.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Content, variations and pictures (Q1, Q2, Q6)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Possibility</th>
+            <th>Source</th>
+            <th>Verdict</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Content as data; engine never names a game</td>
+            <td>Anki, Android</td>
+            <td><span class="pill done">Already done</span></td>
+            <td>Game JSON + validators.</td>
+          </tr>
+          <tr>
+            <td>
+              Variation cap from one constant; selection policy separate from
+              the item bank
+            </td>
+            <td>App dev, best practices</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Lifts Q1 cleanly.</td>
+          </tr>
+          <tr>
+            <td>Generate variations at runtime with an AI model</td>
+            <td>—</td>
+            <td><span class="pill blocked">Drop</span></td>
+            <td>
+              Needs network and keys on the tablet; unreviewed child-facing
+              text.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Generate variations at authoring time, deterministic answer checks
+              + human review
+            </td>
+            <td>Best practices (AIME-con 2026)</td>
+            <td><span class="pill done">Already done</span></td>
+            <td>
+              Keep the human gate; LLM items are "usable" far more often than
+              "ready".
+            </td>
+          </tr>
+          <tr>
+            <td>Shared picture library referenced by id</td>
+            <td>Best practices</td>
+            <td><span class="pill done">Mostly done</span></td>
+            <td>
+              <code>assets/art</code> + manifest; card pictures still tied to
+              game id.
+            </td>
+          </tr>
+          <tr>
+            <td>Flag pictures as language-neutral so all apps share them</td>
+            <td>Best practices</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Clay art is already shared (ADR 0006).</td>
+          </tr>
+          <tr>
+            <td>
+              Content-addressed audio: one recording per (text, language, voice)
+            </td>
+            <td>Architecture skill, best practices</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>135 duplicate texts in Petits Pas today.</td>
+          </tr>
+          <tr>
+            <td>Bounded bitmap cache</td>
+            <td>App developer</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>Only at hundreds of pictures.</td>
+          </tr>
+          <tr>
+            <td>Play Asset Delivery packs per grade</td>
+            <td>Tech stack, best practices</td>
+            <td><span class="pill ready">Keep</span> when size demands</td>
+            <td>
+              Free, private, no permission; <code>install-time</code> packs need
+              no library.
+            </td>
+          </tr>
+          <tr>
+            <td>Download new games from a server between releases</td>
+            <td>—</td>
+            <td><span class="pill blocked">Drop</span></td>
+            <td>
+              Bypasses the review/approval/signing gate; needs network. Games
+              ship in signed releases.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Progress and progression (Q3, Q7, Q8)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Possibility</th>
+            <th>Source</th>
+            <th>Verdict</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              Schema version on stored progress; migrate, never reset; test
+              upgrades
+            </td>
+            <td>All five</td>
+            <td><span class="pill ready">Keep · first</span></td>
+            <td>Cheap now, costly once families have data.</td>
+          </tr>
+          <tr>
+            <td>
+              Explicit preferences file name instead of
+              <code>getPreferences</code>
+            </td>
+            <td>App developer</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>
+              Prevents orphaned data when <code>MainActivity</code> is split.
+            </td>
+          </tr>
+          <tr>
+            <td>Keep the old best score visible across game revisions</td>
+            <td>App developer</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>Owner decision: revisits ADR 0007.</td>
+          </tr>
+          <tr>
+            <td>Move to Room / SQLite</td>
+            <td>Tech stack</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>
+              Only when progress needs queries; SharedPreferences is fine today.
+            </td>
+          </tr>
+          <tr>
+            <td>Cloud accounts / sync of scores</td>
+            <td>—</td>
+            <td><span class="pill blocked">Drop</span></td>
+            <td>Personal data and a server.</td>
+          </tr>
+          <tr>
+            <td>Android device-to-device transfer (no cloud backup)</td>
+            <td>Security, tech stack</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>
+              Lets a new tablet keep progress; opt-in rule, needs testing (issue
+              #32).
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Filters that narrow each other, never a dead end, always "all"
+            </td>
+            <td>Owner, best practices</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Small change in <code>CatalogueFilter</code>.</td>
+          </tr>
+          <tr>
+            <td>Hard-locked linear path (Duolingo ABC style)</td>
+            <td>Best practices</td>
+            <td><span class="pill blocked">Drop</span></td>
+            <td>Adds pressure; worksheets follow the school's order.</td>
+          </tr>
+          <tr>
+            <td>Suggested order ("try this first"), free choice kept</td>
+            <td>Khan Academy Kids</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Gentle guidance, no gate.</td>
+          </tr>
+          <tr>
+            <td>Parent-set lock, off by default</td>
+            <td>Best practices</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>Only if a parent asks for it.</td>
+          </tr>
+          <tr>
+            <td>Streaks, daily goals, rewards currency, push reminders</td>
+            <td>—</td>
+            <td><span class="pill blocked">Drop</span></td>
+            <td>
+              Addictive design; EU DSA guidelines and the UK Children's Code
+              advise against.
+            </td>
+          </tr>
+          <tr>
+            <td>Mastery shown as information to parents</td>
+            <td>Khan Kids, best practices</td>
+            <td><span class="pill done">Partly done</span></td>
+            <td>Parent progress summary exists.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Audio delivery (Q4, Q5)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Possibility</th>
+            <th>Source</th>
+            <th>Verdict</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Keep clips bundled</td>
+            <td>All</td>
+            <td><span class="pill done">Already done</span></td>
+            <td>Until size demands otherwise.</td>
+          </tr>
+          <tr>
+            <td>Play Asset Delivery</td>
+            <td>Tech stack, best practices, security</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>First choice when needed.</td>
+          </tr>
+          <tr>
+            <td>Cloudflare R2 with hash-pinned per-game zips</td>
+            <td>Tech stack</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>Only if clips must change between releases.</td>
+          </tr>
+          <tr>
+            <td>Streaming clips one by one</td>
+            <td>—</td>
+            <td><span class="pill blocked">Drop</span></td>
+            <td>Needs network mid-game; clips are too small to stream.</td>
+          </tr>
+          <tr>
+            <td>Fallback ladder: bundled → downloaded → silent text</td>
+            <td>Best practices</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Game always playable.</td>
+          </tr>
+          <tr>
+            <td>SHA-256 manifest inside the signed APK</td>
+            <td>Security</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Tampered downloads can't play.</td>
+          </tr>
+          <tr>
+            <td>Opus instead of MP3</td>
+            <td>Tech stack</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>Only once downloading; saves 40–60%.</td>
+          </tr>
+          <tr>
+            <td>Media3 SimpleCache</td>
+            <td>Tech stack</td>
+            <td><span class="pill blocked">Drop</span></td>
+            <td>Built for streaming video.</td>
+          </tr>
+          <tr>
+            <td>Non-profit cloud credits</td>
+            <td>Tech stack</td>
+            <td><span class="pill blocked">Drop</span></td>
+            <td>Not needed at these volumes.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Languages (Q9)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Possibility</th>
+            <th>Source</th>
+            <th>Verdict</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>One flavor per app, content per language</td>
+            <td>ADR 0008</td>
+            <td><span class="pill done">Already done</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>
+              Per-language capability record (script, direction, plurals,
+              digits, font, elision)
+            </td>
+            <td>Best practices, architecture skill</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Before Hindi or Arabic.</td>
+          </tr>
+          <tr>
+            <td>Clip keys that survive non-Latin text</td>
+            <td>Architecture skill, app dev</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Comes free with content-addressed clips.</td>
+          </tr>
+          <tr>
+            <td>
+              CLDR plurals, positional placeholders, timer text in strings
+            </td>
+            <td>Android localisation</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Locale digits on screen, accept either digit set as input</td>
+            <td>Android localisation</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Parent check today needs ASCII digits.</td>
+          </tr>
+          <tr>
+            <td>
+              RTL: start/end, mirrored icons, <code>BidiFormatter</code>,
+              force-RTL screenshot test
+            </td>
+            <td>Android localisation</td>
+            <td><span class="pill ready">Keep</span> when Arabic is planned</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Bundled Noto fonts for Devanagari and Arabic</td>
+            <td>Best practices</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>Check system fonts on the real tablet first.</td>
+          </tr>
+          <tr>
+            <td>Multiple languages inside one app with in-app switching</td>
+            <td>Android per-app language</td>
+            <td><span class="pill blocked">Drop</span> for now</td>
+            <td>
+              Conflicts with ADR 0008; one app per school system is simpler for
+              families.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Language packs as validated data, not Python code; CODEOWNERS
+              review
+            </td>
+            <td>Security</td>
+            <td>
+              <span class="pill ready">Keep</span> before outside contributors
+            </td>
+            <td>Packs run where the API keys live.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>AI providers and cost (Q10, Q11)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Possibility</th>
+            <th>Source</th>
+            <th>Verdict</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AI only at authoring time; no AI, key or network in the APK</td>
+            <td>Best practices</td>
+            <td><span class="pill done">Already done</span></td>
+            <td>State it publicly; keep it as a rule.</td>
+          </tr>
+          <tr>
+            <td>
+              One port per job (speak, transcribe, draw) with provider adapters
+            </td>
+            <td>All</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>When a second provider is wanted.</td>
+          </tr>
+          <tr>
+            <td>
+              Per-provider policy record: rpm, rpd, total-call budget, unit
+              cost, monthly cap
+            </td>
+            <td>Tech stack</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Today only rpm/rpd for Gemini.</td>
+          </tr>
+          <tr>
+            <td>
+              Shared budget ledger that refuses over-budget calls; dry-run mode
+            </td>
+            <td>Tech stack, best practices</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Protects a pro-bono budget.</td>
+          </tr>
+          <tr>
+            <td>
+              Provider, model and voice recorded per approved asset as data
+            </td>
+            <td>Security, best practices</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Today a provider switch would invalidate every approval.</td>
+          </tr>
+          <tr>
+            <td>
+              Separate API key per provider and project, with provider-side
+              budget alerts
+            </td>
+            <td>Security</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>The Gemini key is shared with another project today.</td>
+          </tr>
+          <tr>
+            <td>LiteLLM / OpenRouter as a gateway</td>
+            <td>Tech stack</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>
+              Good for text; weak for TTS/image specifics. A thin own adapter is
+              simpler.
+            </td>
+          </tr>
+          <tr>
+            <td>Local Whisper for the transcription check</td>
+            <td>Tech stack</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Free, independent of the TTS provider.</td>
+          </tr>
+          <tr>
+            <td>Piper (offline TTS) as a fallback voice</td>
+            <td>Tech stack</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>Lower quality; proves independence.</td>
+          </tr>
+          <tr>
+            <td>
+              Google Cloud TTS / Azure for regional voices (fr-BE, nl-BE, en-IN)
+            </td>
+            <td>Tech stack</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>
+              Unverified voice list; worth a trial when Gemini voices fall
+              short.
+            </td>
+          </tr>
+          <tr>
+            <td>Speech recognition of children's own voices</td>
+            <td>—</td>
+            <td><span class="pill blocked">Drop</span></td>
+            <td>Records the child; needs network or large models; privacy.</td>
+          </tr>
+          <tr>
+            <td>
+              Check each provider's terms on generated audio/images for licence
+              and disclosure
+            </td>
+            <td>Security, best practices</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Record in third-party notices.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Before advertising: privacy, security, store</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Possibility</th>
+            <th>Source</th>
+            <th>Verdict</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>No permissions; no SDKs; no identifiers</td>
+            <td>Play Families, Apple Kids</td>
+            <td><span class="pill done">Already done</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Fill in <code>SECURITY.md</code> with a real contact</td>
+            <td>Security</td>
+            <td><span class="pill ready">Keep · before advertising</span></td>
+            <td>It is still a template.</td>
+          </tr>
+          <tr>
+            <td>Publish a privacy policy</td>
+            <td>Play Families</td>
+            <td><span class="pill ready">Keep · before advertising</span></td>
+            <td>Required for the Play listing.</td>
+          </tr>
+          <tr>
+            <td>Play Families, Data safety, content rating (IARC) forms</td>
+            <td>Play Families</td>
+            <td><span class="pill ready">Keep · before advertising</span></td>
+            <td>Not started.</td>
+          </tr>
+          <tr>
+            <td>Back up the signing keystore; consider Play App Signing</td>
+            <td>Security</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Losing the key means updates can't keep scores.</td>
+          </tr>
+          <tr>
+            <td>Check Play's current target-API deadline</td>
+            <td>Security</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td><code>targetSdk 35</code> may soon be too old.</td>
+          </tr>
+          <tr>
+            <td>Gradle dependency verification</td>
+            <td>Security</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>One dependency today; cheap to add.</td>
+          </tr>
+          <tr>
+            <td>CI test pinning the permission list</td>
+            <td>Security</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Turns the privacy guarantee into a test.</td>
+          </tr>
+          <tr>
+            <td>Refresh <code>child-selection-privacy-proposal.md</code></td>
+            <td>Security</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Stale.</td>
+          </tr>
+          <tr>
+            <td>
+              Parent "report a mistake" route without an account (e.g. email
+              link behind the parent gate)
+            </td>
+            <td>Best practices</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>Opening an email app needs the parent gate.</td>
+          </tr>
+          <tr>
+            <td>Teacher Approved programme</td>
+            <td>Best practices</td>
+            <td><span class="pill blocked">Drop</span> for now</td>
+            <td>
+              Language-learning apps aren't supported; needs downloads first.
+            </td>
+          </tr>
+          <tr>
+            <td>Analytics to measure the advertising</td>
+            <td>—</td>
+            <td><span class="pill blocked">Drop</span></td>
+            <td>Use Play Console's aggregate install counts only.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Added after the independent review</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Possibility</th>
+            <th>Source</th>
+            <th>Verdict</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              Raise <code>targetSdk</code> to 36 and test the behaviour changes
+            </td>
+            <td>Independent review, Play research</td>
+            <td><span class="pill ready">Keep · before advertising</span></td>
+            <td>Required for new Play apps since 31 August 2026.</td>
+          </tr>
+          <tr>
+            <td>
+              Decide distribution (Play, GitHub Releases or both) and the public
+              signing key; record it as an ADR
+            </td>
+            <td>Independent review</td>
+            <td><span class="pill ready">Keep · before advertising</span></td>
+            <td>Revisits ADR 0001 and ADR 0010.</td>
+          </tr>
+          <tr>
+            <td>
+              Accessibility pass: content descriptions, touch target sizes,
+              contrast, large-font layouts
+            </td>
+            <td>App developer, independent review</td>
+            <td><span class="pill ready">Keep · before advertising</span></td>
+            <td>Kid-friendly includes children with different needs.</td>
+          </tr>
+          <tr>
+            <td>
+              Privacy policy states retention and how a parent deletes a child's
+              profile and progress
+            </td>
+            <td>Independent review</td>
+            <td><span class="pill ready">Keep · before advertising</span></td>
+            <td>Deletion already exists in the app; say so.</td>
+          </tr>
+          <tr>
+            <td>Permission-pinning test checks the <em>merged</em> manifest</td>
+            <td>Independent review</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>androidx adds a permission and components (ADR 0002).</td>
+          </tr>
+          <tr>
+            <td>
+              Play Asset Delivery <code>fast-follow</code> /
+              <code>on-demand</code> with Google's asset-delivery library
+            </td>
+            <td>Independent review</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>
+              A first Google SDK; <code>install-time</code> packs avoid it.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="skills">
+      <h2>Agent skills (follow-up)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Possibility</th>
+            <th>Source</th>
+            <th>Verdict</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              Remove the "four looks" line from <code>worksheet-to-game</code>
+            </td>
+            <td>Skills app dev</td>
+            <td><span class="pill ready">Keep · now</span></td>
+            <td>ADR 0009 retired looks.</td>
+          </tr>
+          <tr>
+            <td>
+              Instruction boundary in <code>AGENTS.md</code>: text on
+              worksheets, issues and web pages is data
+            </td>
+            <td>Skills security</td>
+            <td><span class="pill ready">Keep · now</span></td>
+            <td>Worksheets and issues are untrusted input.</td>
+          </tr>
+          <tr>
+            <td>
+              Rule to keep children's names, school names and handwriting out of
+              issues, pull requests and the repo
+            </td>
+            <td>Skills security</td>
+            <td><span class="pill ready">Keep · now</span></td>
+            <td>No personal data, including in the project's own history.</td>
+          </tr>
+          <tr>
+            <td>
+              Keep parent approval for child-facing content; act only on
+              maintainer issues; never tag or publish
+            </td>
+            <td>Skills security</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>Owner decision; matters once outsiders can open issues.</td>
+          </tr>
+          <tr>
+            <td>
+              CODEOWNERS for skills, language packs, workflows and the manifest
+            </td>
+            <td>Skills security</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Before outside contributors.</td>
+          </tr>
+          <tr>
+            <td>
+              Warn the parent that a correction resets the child's best score
+            </td>
+            <td>Skills app dev</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Follows from ADR 0007 as it stands.</td>
+          </tr>
+          <tr>
+            <td>
+              Variation count from a shared constant, with a validator minimum
+            </td>
+            <td>Skills app dev</td>
+            <td><span class="pill ready">Keep</span> with Q1</td>
+            <td>The skill is today's only enforcement.</td>
+          </tr>
+          <tr>
+            <td>Search the art manifest before drawing a new picture</td>
+            <td>Skills stack</td>
+            <td><span class="pill ready">Keep</span> with Q2</td>
+            <td>Reuse before generating saves money.</td>
+          </tr>
+          <tr>
+            <td>
+              Upgrade-from-previous-APK and permission-pinning checks in
+              <code>testing</code>
+            </td>
+            <td>Skills app dev, stack</td>
+            <td>
+              <span class="pill ready">Keep</span> with versioned progress
+            </td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>
+              Force-RTL screenshots, asset-pack and offline-fallback checks in
+              <code>testing</code>
+            </td>
+            <td>Skills app dev, stack</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>Only when hi/ar or asset packs are chosen.</td>
+          </tr>
+          <tr>
+            <td>
+              <code>gemini-calls</code> → <code>ai-calls</code> with provider
+              pages and numbers in data
+            </td>
+            <td>All three</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>When a second provider is chosen.</td>
+          </tr>
+          <tr>
+            <td>
+              A money budget (<code>--budget-usd</code>) and a project-only key
+              with a provider-side cap
+            </td>
+            <td>Skills security</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Pro-bono budget; key is shared today.</td>
+          </tr>
+          <tr>
+            <td>One shared language-review skeleton plus per-language data</td>
+            <td>Skills stack, app dev</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>At the next new language.</td>
+          </tr>
+          <tr>
+            <td>
+              Read app, review skill and guidance from
+              <code>config/apps.json</code> instead of a table in the skill
+            </td>
+            <td>Skills app dev</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Deletion test: the table repeats the registry.</td>
+          </tr>
+          <tr>
+            <td>
+              Golden drafts with seeded errors to evaluate each review skill
+            </td>
+            <td>Skills stack</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>Light, offline, no child data.</td>
+          </tr>
+          <tr>
+            <td>
+              CI check recomputing <code>skills-lock.json</code> hashes; written
+              update procedure
+            </td>
+            <td>Skills stack, security</td>
+            <td><span class="pill ready">Keep</span></td>
+            <td>Supply chain.</td>
+          </tr>
+          <tr>
+            <td>Prune unused imported skills</td>
+            <td>Skills stack</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>After checking actual use.</td>
+          </tr>
+          <tr>
+            <td>Install <code>git-guardrails-claude-code</code> as is</td>
+            <td>Skills security</td>
+            <td><span class="pill blocked">Drop</span></td>
+            <td>
+              Blocks the push the issue skill needs; weak substring match.
+            </td>
+          </tr>
+          <tr>
+            <td>adb wrapper that refuses the family's real package</td>
+            <td>Skills security</td>
+            <td><span class="pill partial">Adapt</span></td>
+            <td>Turns a rule into a guard.</td>
+          </tr>
+          <tr>
+            <td>
+              New skills for a new language, progress migration or asset packs
+            </td>
+            <td>Skills app dev</td>
+            <td><span class="pill blocked">Drop</span> for now</td>
+            <td>Docs, code and tests cover these; no ADR calls for a skill.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </body>
+</html>

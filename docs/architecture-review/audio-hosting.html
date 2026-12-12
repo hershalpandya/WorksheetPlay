@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WorksheetPlay architecture review: audio hosting and caching</title>
+    <link rel="stylesheet" href="review.css" />
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">
+        Architecture review · addendum ·
+        <a href="plan.html">back to the plan</a>
+      </p>
+      <h1>Where could the audio clips live, and what would it cost?</h1>
+      <p class="lede">
+        An explainer for Q4 and Q5 for someone who knows S3 buckets exist but
+        hasn't served files to an app. Prices were gathered by web search in
+        December 2026; anything marked <em>unverified</em> should be checked on
+        the provider's own pricing page before money is spent.
+      </p>
+    </header>
+
+    <section>
+      <h2>Today</h2>
+      <ul>
+        <li>
+          Every clip is an MP3 bundled in the APK: 24 kHz mono, 48 kbit/s, about
+          30 KB and 2–4 seconds each.
+        </li>
+        <li>
+          Petits Pas: 2,492 clips, 73 MB, for 29 games. Kleine Stapjes and
+          Little Steps: about 866 clips, 26 MB each.
+        </li>
+        <li>
+          The app has no <code>INTERNET</code> permission, so nothing can leave
+          the tablet.
+        </li>
+      </ul>
+      <p>
+        <strong>Workload used for the estimates:</strong> 2,000 clips ≈ 60 MB
+        per full download; 1,000 tablets each downloading everything once per
+        release ≈ 60 GB of transfer per release.
+      </p>
+    </section>
+
+    <section>
+      <h2>Three levels, in the order we recommend</h2>
+      <div class="card">
+        <h3>1. Keep clips in the APK <span class="pill ready">Now</span></h3>
+        <p>
+          Zero cost, zero servers, works fully offline, keeps the no-permissions
+          guarantee. Comfortable until the app nears the Play size limit
+          (roughly 80 games at today's 2.5 MB per game).
+        </p>
+      </div>
+      <div class="card">
+        <h3>
+          2. Play Asset Delivery
+          <span class="pill ready">Next, when size demands it</span>
+        </h3>
+        <p>
+          Google Play's own system for large assets: the app ships as a base
+          plus <em>asset packs</em> (for example one per grade). Packs can
+          install with the app (<code>install-time</code>), right after it
+          (<code>fast-follow</code>), or when a parent picks that grade
+          (<code>on-demand</code>).
+        </p>
+        <ul>
+          <li>
+            <strong>Cost:</strong> nothing; Google serves it as part of the
+            install.
+          </li>
+          <li>
+            <strong>Privacy:</strong> no server of ours, no IP logs at our end,
+            and the app still needs no <code>INTERNET</code> permission.
+          </li>
+          <li>
+            <strong>Limits:</strong> pack sizes are generous (sources disagree:
+            512 MB–1.5 GB per pack, 2–4 GB total; unverified). Only works for
+            installs through Google Play, not for sideloaded APKs from GitHub
+            Releases.
+          </li>
+          <li>
+            <strong>Library:</strong> <code>install-time</code> packs work with
+            no extra code. <code>fast-follow</code> and
+            <code>on-demand</code> packs need Google's asset-delivery library,
+            the app's first Google SDK, to be weighed against the no-SDK rule.
+          </li>
+          <li>
+            <strong>Trade-off:</strong> clips change only with an app release,
+            which is how the review and approval process already works.
+          </li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>
+          3. Our own online storage
+          <span class="pill partial"
+            >Only if clips must change between releases, or for sideloaded
+            installs</span
+          >
+        </h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Free tier / price</th>
+              <th>Est. cost for the workload</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cloudflare R2</strong></td>
+              <td>
+                10 GB storage, 10 M reads/month free;
+                <strong>egress always free</strong>
+              </td>
+              <td>$0</td>
+              <td>
+                Best server option. S3-compatible API. Reads of whole-game zips
+                stay far under the free tier.
+              </td>
+            </tr>
+            <tr>
+              <td>AWS S3 + CloudFront</td>
+              <td>CloudFront: 1 TB and 10 M requests/month always free</td>
+              <td>$0 (S3 storage pennies)</td>
+              <td>
+                Works; billing and IAM are more complex, and surprise charges
+                are easier.
+              </td>
+            </tr>
+            <tr>
+              <td>Backblaze B2</td>
+              <td>
+                $6.95/TB-month; free egress up to 3× stored, or free via
+                Cloudflare
+              </td>
+              <td>≈ $0–0.60</td>
+              <td>Fine behind Cloudflare.</td>
+            </tr>
+            <tr>
+              <td>Bunny CDN</td>
+              <td>$0.01/GB EU/NA, more elsewhere; $1/month minimum</td>
+              <td>≈ $1/month</td>
+              <td>Simple, paid, no surprises.</td>
+            </tr>
+            <tr>
+              <td>GitHub Releases</td>
+              <td>No documented cap (unverified)</td>
+              <td>$0</td>
+              <td>
+                <code>publish_apks.py</code> already publishes here; fine for a
+                few hash-pinned zips, not designed as a CDN.
+              </td>
+            </tr>
+            <tr>
+              <td>GitHub Pages</td>
+              <td>100 GB/month soft cap</td>
+              <td>$0</td>
+              <td>One release would use 60% of the cap; fragile.</td>
+            </tr>
+            <tr>
+              <td>Google Cloud Storage / Firebase</td>
+              <td>≈ $0.08–0.12/GB egress (unverified)</td>
+              <td>≈ $5–7 per release</td>
+              <td>Most expensive of the sensible options.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>Non-profit programs</strong> (Cloudflare Project Galileo,
+          Google for Nonprofits, AWS credits) are not needed at these volumes,
+          and a kids learning app probably doesn't qualify for Galileo.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Caching on the tablet (Q5)</h2>
+      <p>
+        Clips are too short to stream, so "buffering" isn't the right model.
+        Instead:
+      </p>
+      <ol>
+        <li>
+          The APK carries a <strong>manifest</strong>: for each clip, its
+          content hash (SHA-256) and which pack holds it. Because the manifest
+          is inside the signed APK, a tampered download can't pass.
+        </li>
+        <li>
+          A parent chooses to download a grade or game. The app downloads
+          <strong>one zip per game</strong>, checks every file against the
+          manifest, and stores it in the app's private files folder. Never
+          mid-question.
+        </li>
+        <li>
+          At play time the lookup is: bundled → downloaded → silent. The text is
+          always on screen, so a missing clip never blocks the game.
+        </li>
+        <li>
+          Files are named by hash, so a clip shared by two games (Q2) is stored
+          once, and an unchanged clip is never re-downloaded after an update.
+        </li>
+      </ol>
+      <p>
+        Android's Media3 <code>SimpleCache</code> is designed for streaming
+        video and is overkill here. <code>WorkManager</code> can run the
+        download only on Wi-Fi and retry later.
+      </p>
+    </section>
+
+    <section>
+      <h2>If the app ever goes online: privacy guardrails</h2>
+      <p>
+        From the security review. Adding <code>INTERNET</code> changes the
+        promise from "cannot" to "does not", so:
+      </p>
+      <ul>
+        <li>
+          One fixed HTTPS host, written in an explicit network security config;
+          no cleartext.
+        </li>
+        <li>
+          Plain <code>HttpURLConnection</code>: no SDKs, no analytics, no
+          cookies, no identifiers in requests. Only the IP address and a generic
+          user agent leave the tablet.
+        </li>
+        <li>
+          Hash-named paths that reveal nothing about the child; access logs off
+          at the host.
+        </li>
+        <li>
+          Downloads only after a parent's choice behind the parent gate; the app
+          keeps working offline.
+        </li>
+        <li>
+          A CI test that fails if the permission list changes unexpectedly.
+        </li>
+        <li>
+          Update <code>SECURITY.md</code>, the privacy policy and Play's Data
+          safety form in the same change.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Audio format</h2>
+      <p>
+        Keep MP3 while clips are bundled: it is tested end-to-end by the
+        transcription checks, and <code>audio_clip.py</code> parses MP3 headers.
+        If clips start being downloaded, Opus at 24–32 kbit/s would cut size by
+        roughly 40–60% at the same speech quality (estimate), at the cost of an
+        Opus path in <code>audio_clip.py</code>.
+      </p>
+    </section>
+  </body>
+</html>

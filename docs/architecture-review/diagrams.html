@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WorksheetPlay architecture review: diagrams</title>
+    <link rel="stylesheet" href="review.css" />
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">
+        Architecture review · addendum ·
+        <a href="plan.html">back to the plan</a>
+      </p>
+      <h1>Architecture diagrams</h1>
+      <p class="lede">
+        How WorksheetPlay is built today, and where seams would let the
+        extensions in the review land without touching everything. The diagrams
+        are hand-drawn SVG so they render offline.
+      </p>
+    </header>
+
+    <section>
+      <h2>1. Two halves: the authoring pipeline and the tablet app</h2>
+      <p>
+        The most important fact for this review:
+        <strong
+          >every AI call happens on the maintainer's computer, at authoring
+          time</strong
+        >. The app on the tablet never talks to Gemini or any other service. It
+        reads JSON games, MP3 clips and pictures that were bundled into the APK,
+        and stores the children's progress in <code>SharedPreferences</code>.
+      </p>
+      <figure>
+        <svg
+          viewBox="0 0 940 420"
+          role="img"
+          aria-label="Authoring pipeline on the left feeds bundled assets into the APK on the right"
+        >
+          <defs>
+            <marker
+              id="a"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto"
+            >
+              <path d="M0,0 L10,5 L0,10 z" fill="#59636e" />
+            </marker>
+          </defs>
+          <rect
+            x="10"
+            y="10"
+            width="440"
+            height="400"
+            rx="12"
+            fill="#eef5f0"
+            stroke="#2f6f4f"
+          />
+          <text x="24" y="36" font-weight="700" fill="#2f6f4f">
+            Maintainer's computer (authoring, Python)
+          </text>
+          <rect
+            x="30"
+            y="56"
+            width="180"
+            height="48"
+            rx="8"
+            fill="#fff"
+            stroke="#8c959f"
+          />
+          <text x="120" y="85" text-anchor="middle">
+            Worksheet photo / topic
+          </text>
+          <rect
+            x="250"
+            y="56"
+            width="180"
+            height="48"
+            rx="8"
+            fill="#fff"
+            stroke="#8c959f"
+          />
+          <text x="340" y="78" text-anchor="middle">worksheet_intake.py</text>
+          <text
+            x="340"
+            y="95"
+            text-anchor="middle"
+            font-size="12"
+            fill="#59636e"
+          >
+            + agent skill
+          </text>
+          <rect
+            x="250"
+            y="134"
+            width="180"
+            height="48"
+            rx="8"
+            fill="#fff"
+            stroke="#8c959f"
+          />
+          <text x="340" y="156" text-anchor="middle">Draft game JSON</text>
+          <text
+            x="340"
+            y="173"
+            text-anchor="middle"
+            font-size="12"
+            fill="#59636e"
+          >
+            review, revision n
+          </text>
+          <rect
+            x="30"
+            y="214"
+            width="180"
+            height="58"
+            rx="8"
+            fill="#fff"
+            stroke="#b42318"
+          />
+          <text x="120" y="238" text-anchor="middle">read_aloud.py</text>
+          <text
+            x="120"
+            y="256"
+            text-anchor="middle"
+            font-size="12"
+            fill="#b42318"
+          >
+            Gemini TTS + STT check
+          </text>
+          <rect
+            x="250"
+            y="214"
+            width="180"
+            height="58"
+            rx="8"
+            fill="#fff"
+            stroke="#b42318"
+          />
+          <text x="340" y="238" text-anchor="middle">
+            game_art.py / clay.py
+          </text>
+          <text
+            x="340"
+            y="256"
+            text-anchor="middle"
+            font-size="12"
+            fill="#b42318"
+          >
+            Gemini image
+          </text>
+          <rect
+            x="30"
+            y="300"
+            width="400"
+            height="40"
+            rx="8"
+            fill="#fff"
+            stroke="#8c959f"
+          />
+          <text x="230" y="325" text-anchor="middle" font-size="12">
+            gemini_limits · gemini_batch · gemini_credentials (Keychain)
+          </text>
+          <rect
+            x="30"
+            y="356"
+            width="400"
+            height="40"
+            rx="8"
+            fill="#fff"
+            stroke="#8c959f"
+          />
+          <text x="230" y="381" text-anchor="middle" font-size="12">
+            release.py: approvals, classification, signed APK
+          </text>
+          <line
+            x1="210"
+            y1="80"
+            x2="248"
+            y2="80"
+            stroke="#59636e"
+            marker-end="url(#a)"
+          />
+          <line
+            x1="340"
+            y1="104"
+            x2="340"
+            y2="132"
+            stroke="#59636e"
+            marker-end="url(#a)"
+          />
+          <line
+            x1="300"
+            y1="182"
+            x2="140"
+            y2="212"
+            stroke="#59636e"
+            marker-end="url(#a)"
+          />
+          <line
+            x1="340"
+            y1="182"
+            x2="340"
+            y2="212"
+            stroke="#59636e"
+            marker-end="url(#a)"
+          />
+          <rect
+            x="490"
+            y="10"
+            width="440"
+            height="400"
+            rx="12"
+            fill="#f6f8fa"
+            stroke="#59636e"
+          />
+          <text x="504" y="36" font-weight="700" fill="#1f2328">
+            Tablet (Java, offline, no INTERNET permission)
+          </text>
+          <rect
+            x="510"
+            y="56"
+            width="400"
+            height="76"
+            rx="8"
+            fill="#fff"
+            stroke="#8c959f"
+          />
+          <text x="526" y="78" font-weight="600">
+            APK assets per flavor (one app = one language)
+          </text>
+          <text x="526" y="98" font-size="13">
+            games/*.json · audio/*.mp3 (Petits Pas: 2,492 clips, 73 MB)
+          </text>
+          <text x="526" y="118" font-size="13">
+            art/ (shared clay pictures) · res/values/strings.xml
+          </text>
+          <rect
+            x="510"
+            y="160"
+            width="400"
+            height="120"
+            rx="8"
+            fill="#fff8e6"
+            stroke="#9a6700"
+          />
+          <text x="526" y="182" font-weight="600">
+            MainActivity (2,100 lines)
+          </text>
+          <text x="526" y="202" font-size="13">
+            screens, catalogue, filters, rounds, boards, parent gate,
+          </text>
+          <text x="526" y="220" font-size="13">
+            profiles, results, symbols, styling
+          </text>
+          <text x="526" y="246" font-size="13" fill="#59636e">
+            uses: GameDefinition · Round · CatalogueFilter · Pictures
+          </text>
+          <text x="526" y="264" font-size="13" fill="#59636e">
+            ReadAloudPlayer · ReadAloudSpeakers · LanguageText · Look
+          </text>
+          <rect
+            x="510"
+            y="304"
+            width="400"
+            height="48"
+            rx="8"
+            fill="#fff"
+            stroke="#8c959f"
+          />
+          <text x="710" y="333" text-anchor="middle">
+            LocalData → SharedPreferences (JSON strings)
+          </text>
+          <line
+            x1="710"
+            y1="132"
+            x2="710"
+            y2="158"
+            stroke="#59636e"
+            marker-end="url(#a)"
+          />
+          <line
+            x1="710"
+            y1="280"
+            x2="710"
+            y2="302"
+            stroke="#59636e"
+            marker-end="url(#a)"
+          />
+          <polyline
+            points="430,376 470,376 470,94 508,94"
+            fill="none"
+            stroke="#2f6f4f"
+            stroke-width="2"
+            marker-end="url(#a)"
+          />
+          <text
+            x="462"
+            y="235"
+            font-size="12"
+            fill="#2f6f4f"
+            text-anchor="middle"
+            transform="rotate(-90 462 235)"
+          >
+            bundled at build
+          </text>
+        </svg>
+        <figcaption>
+          Red borders mark the only places that depend on Gemini. None of them
+          ship in the APK.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>2. Where each question lands today</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Module(s) it touches today</th>
+            <th>Seam already there?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Q1 variations</td>
+            <td>
+              Game JSON <code>variations[]</code>, <code>GameDefinition</code>,
+              <code>Round</code>
+            </td>
+            <td>Yes, variations exist per question</td>
+          </tr>
+          <tr>
+            <td>Q2 image reuse</td>
+            <td>
+              <code>Pictures</code> (path cache),
+              <code>assets/art/manifest.json</code>
+            </td>
+            <td>
+              Yes for pictures (shared <code>art/</code>); no for audio (clip
+              keys per game)
+            </td>
+          </tr>
+          <tr>
+            <td>Q3 scores across versions</td>
+            <td>
+              <code>LocalData</code> (revision per game),
+              <code>SharedPreferences</code>
+            </td>
+            <td>Partly: results keyed by game id + revision</td>
+          </tr>
+          <tr>
+            <td>Q4 online audio</td>
+            <td><code>ReadAloudPlayer</code> reads asset paths by clip key</td>
+            <td>No: one source, no INTERNET permission</td>
+          </tr>
+          <tr>
+            <td>Q5 audio cache</td>
+            <td>same as Q4</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Q6 many exercises</td>
+            <td>
+              <code>catalogue.json</code>, all games parsed at start, APK size
+            </td>
+            <td>Partly</td>
+          </tr>
+          <tr>
+            <td>Q7 narrowing filters</td>
+            <td><code>CatalogueFilter.options(facet, games, …)</code></td>
+            <td>Yes: pass already-filtered games</td>
+          </tr>
+          <tr>
+            <td>Q8 locked levels</td>
+            <td>
+              No concept of prerequisite in game JSON or <code>LocalData</code>
+            </td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Q9 languages</td>
+            <td>
+              Flavors, <code>strings.xml</code>, <code>LanguageText</code>,
+              language-review skills
+            </td>
+            <td>Partly: French-shaped rules in code</td>
+          </tr>
+          <tr>
+            <td>Q10/Q11 AI providers</td>
+            <td>
+              <code>read_aloud.py</code>, <code>game_art.py</code>,
+              <code>gemini_*.py</code>
+            </td>
+            <td>No: Gemini URLs and models inline</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Target shape: four seams, not a rewrite</h2>
+      <p>
+        These are the seams the review recommends drawing <em>before</em> any of
+        the features are built. Each one has exactly one adapter today (so it is
+        a hypothetical seam) and would gain its second adapter only when the
+        feature arrives. Details and reasoning are in
+        <a href="findings.html">findings</a>.
+      </p>
+      <figure>
+        <svg
+          viewBox="0 0 940 380"
+          role="img"
+          aria-label="Target structure with four seams"
+        >
+          <defs>
+            <marker
+              id="b"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto"
+            >
+              <path d="M0,0 L10,5 L0,10 z" fill="#59636e" />
+            </marker>
+          </defs>
+          <rect
+            x="320"
+            y="10"
+            width="300"
+            height="56"
+            rx="10"
+            fill="#fff8e6"
+            stroke="#9a6700"
+          />
+          <text x="470" y="34" text-anchor="middle" font-weight="600">
+            Screens (split out of MainActivity)
+          </text>
+          <text x="470" y="53" text-anchor="middle" font-size="12">
+            catalogue · round · parents · results
+          </text>
+          <g font-size="13">
+            <rect
+              x="20"
+              y="120"
+              width="210"
+              height="96"
+              rx="10"
+              fill="#eef5f0"
+              stroke="#2f6f4f"
+            />
+            <text x="125" y="144" text-anchor="middle" font-weight="600">
+              Catalogue
+            </text>
+            <text x="125" y="164" text-anchor="middle">
+              games, filters, prerequisites
+            </text>
+            <text x="125" y="182" text-anchor="middle">(Q6, Q7, Q8)</text>
+            <rect
+              x="250"
+              y="120"
+              width="210"
+              height="96"
+              rx="10"
+              fill="#eef5f0"
+              stroke="#2f6f4f"
+            />
+            <text x="355" y="144" text-anchor="middle" font-weight="600">
+              Media library
+            </text>
+            <text x="355" y="164" text-anchor="middle">
+              clips + pictures by id/hash
+            </text>
+            <text x="355" y="182" text-anchor="middle">(Q2, Q4, Q5)</text>
+            <rect
+              x="480"
+              y="120"
+              width="210"
+              height="96"
+              rx="10"
+              fill="#eef5f0"
+              stroke="#2f6f4f"
+            />
+            <text x="585" y="144" text-anchor="middle" font-weight="600">
+              Progress store
+            </text>
+            <text x="585" y="164" text-anchor="middle">
+              versioned schema, migrations
+            </text>
+            <text x="585" y="182" text-anchor="middle">(Q3, Q8)</text>
+            <rect
+              x="710"
+              y="120"
+              width="210"
+              height="96"
+              rx="10"
+              fill="#eef5f0"
+              stroke="#2f6f4f"
+            />
+            <text x="815" y="144" text-anchor="middle" font-weight="600">
+              Language rules
+            </text>
+            <text x="815" y="164" text-anchor="middle">
+              per-locale data, RTL, plurals
+            </text>
+            <text x="815" y="182" text-anchor="middle">(Q9)</text>
+          </g>
+          <line
+            x1="400"
+            y1="66"
+            x2="125"
+            y2="118"
+            stroke="#59636e"
+            marker-end="url(#b)"
+          />
+          <line
+            x1="440"
+            y1="66"
+            x2="355"
+            y2="118"
+            stroke="#59636e"
+            marker-end="url(#b)"
+          />
+          <line
+            x1="500"
+            y1="66"
+            x2="585"
+            y2="118"
+            stroke="#59636e"
+            marker-end="url(#b)"
+          />
+          <line
+            x1="540"
+            y1="66"
+            x2="815"
+            y2="118"
+            stroke="#59636e"
+            marker-end="url(#b)"
+          />
+          <g font-size="12">
+            <rect
+              x="250"
+              y="250"
+              width="100"
+              height="44"
+              rx="8"
+              fill="#fff"
+              stroke="#8c959f"
+            />
+            <text x="300" y="270" text-anchor="middle">Bundled</text>
+            <text x="300" y="285" text-anchor="middle">assets</text>
+            <rect
+              x="360"
+              y="250"
+              width="100"
+              height="44"
+              rx="8"
+              fill="#fff"
+              stroke="#8c959f"
+              stroke-dasharray="5 4"
+            />
+            <text x="410" y="270" text-anchor="middle">Downloaded</text>
+            <text x="410" y="285" text-anchor="middle">cache (later)</text>
+            <rect
+              x="480"
+              y="250"
+              width="100"
+              height="44"
+              rx="8"
+              fill="#fff"
+              stroke="#8c959f"
+            />
+            <text x="530" y="270" text-anchor="middle">Shared</text>
+            <text x="530" y="285" text-anchor="middle">Preferences</text>
+            <rect
+              x="590"
+              y="250"
+              width="100"
+              height="44"
+              rx="8"
+              fill="#fff"
+              stroke="#8c959f"
+              stroke-dasharray="5 4"
+            />
+            <text x="640" y="270" text-anchor="middle">SQLite</text>
+            <text x="640" y="285" text-anchor="middle">(if needed)</text>
+          </g>
+          <line
+            x1="330"
+            y1="216"
+            x2="300"
+            y2="248"
+            stroke="#59636e"
+            marker-end="url(#b)"
+          />
+          <line
+            x1="380"
+            y1="216"
+            x2="410"
+            y2="248"
+            stroke="#59636e"
+            marker-end="url(#b)"
+          />
+          <line
+            x1="560"
+            y1="216"
+            x2="530"
+            y2="248"
+            stroke="#59636e"
+            marker-end="url(#b)"
+          />
+          <line
+            x1="610"
+            y1="216"
+            x2="640"
+            y2="248"
+            stroke="#59636e"
+            marker-end="url(#b)"
+          />
+          <rect
+            x="20"
+            y="318"
+            width="900"
+            height="50"
+            rx="10"
+            fill="#f6f8fa"
+            stroke="#59636e"
+          />
+          <text x="470" y="340" text-anchor="middle" font-weight="600">
+            Authoring side: one provider port per job (speech, transcription,
+            picture) + a shared budget ledger
+          </text>
+          <text x="470" y="358" text-anchor="middle" font-size="12">
+            Gemini is today's only adapter; Google Cloud TTS, Azure, local
+            Piper/Whisper could each be a second (Q10, Q11)
+          </text>
+        </svg>
+        <figcaption>
+          Dashed boxes are adapters that would only be written when the feature
+          is wanted.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>4. Audio, if it ever moves online</h2>
+      <figure>
+        <svg
+          viewBox="0 0 940 200"
+          role="img"
+          aria-label="Clip lookup order: bundled, then local cache, then online, then silent"
+        >
+          <defs>
+            <marker
+              id="c"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto"
+            >
+              <path d="M0,0 L10,5 L0,10 z" fill="#59636e" />
+            </marker>
+          </defs>
+          <g font-size="13">
+            <rect
+              x="10"
+              y="60"
+              width="150"
+              height="70"
+              rx="10"
+              fill="#fff"
+              stroke="#8c959f"
+            />
+            <text x="85" y="90" text-anchor="middle" font-weight="600">
+              Clip key
+            </text>
+            <text x="85" y="110" text-anchor="middle">→ content hash</text>
+            <rect
+              x="200"
+              y="60"
+              width="150"
+              height="70"
+              rx="10"
+              fill="#eef5f0"
+              stroke="#2f6f4f"
+            />
+            <text x="275" y="90" text-anchor="middle" font-weight="600">
+              1. In the APK?
+            </text>
+            <text x="275" y="110" text-anchor="middle">UI words, P1 core</text>
+            <rect
+              x="390"
+              y="60"
+              width="150"
+              height="70"
+              rx="10"
+              fill="#eef5f0"
+              stroke="#2f6f4f"
+            />
+            <text x="465" y="90" text-anchor="middle" font-weight="600">
+              2. In local cache?
+            </text>
+            <text x="465" y="110" text-anchor="middle">verified by hash</text>
+            <rect
+              x="580"
+              y="60"
+              width="160"
+              height="70"
+              rx="10"
+              fill="#fff8e6"
+              stroke="#9a6700"
+            />
+            <text x="660" y="90" text-anchor="middle" font-weight="600">
+              3. Fetch whole game
+            </text>
+            <text x="660" y="110" text-anchor="middle">
+              when a parent allows
+            </text>
+            <rect
+              x="780"
+              y="60"
+              width="150"
+              height="70"
+              rx="10"
+              fill="#f6f8fa"
+              stroke="#59636e"
+            />
+            <text x="855" y="90" text-anchor="middle" font-weight="600">
+              4. Play silently
+            </text>
+            <text x="855" y="110" text-anchor="middle">
+              text stays readable
+            </text>
+          </g>
+          <line
+            x1="160"
+            y1="95"
+            x2="198"
+            y2="95"
+            stroke="#59636e"
+            marker-end="url(#c)"
+          />
+          <line
+            x1="350"
+            y1="95"
+            x2="388"
+            y2="95"
+            stroke="#59636e"
+            marker-end="url(#c)"
+          />
+          <line
+            x1="540"
+            y1="95"
+            x2="578"
+            y2="95"
+            stroke="#59636e"
+            marker-end="url(#c)"
+          />
+          <line
+            x1="740"
+            y1="95"
+            x2="778"
+            y2="95"
+            stroke="#59636e"
+            marker-end="url(#c)"
+          />
+          <text
+            x="470"
+            y="170"
+            text-anchor="middle"
+            font-size="13"
+            fill="#59636e"
+          >
+            The game is always playable; the network only adds sound. A game's
+            clips download together, never mid-question.
+          </text>
+        </svg>
+      </figure>
+    </section>
+  </body>
+</html>
