@@ -15,7 +15,10 @@ fi
 
 attempts=${RETRY_ATTEMPTS:-3}
 delay=${RETRY_DELAY_SECONDS:-60}
-network_error='Received status code (408|429|5[0-9][0-9])|Could not (GET|HEAD) '"'"'https?://|Read timed out|Connect timed out|Connection reset|Remote host terminated the handshake'
+# Plugin lookups hide the status: a refused download of a published plugin reads as
+# "could not resolve plugin artifact" (Roborazzi 1.81.0 failed so in several runs and passed in others).
+# A plugin that truly does not exist prints the same line, so it fails only after the retries.
+network_error='Received status code (408|429|5[0-9][0-9])|Could not (GET|HEAD) '"'"'https?://|could not resolve plugin artifact|Read timed out|Connect timed out|Connection reset|Remote host terminated the handshake'
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
 
