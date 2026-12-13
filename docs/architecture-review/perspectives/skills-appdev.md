@@ -2,19 +2,21 @@
 
 # Local agent skills vs the architecture review (planning only)
 
+References to the former worksheet authoring skill describe the workflow before create-game.
+
 Skills live in `.agents/skills/<name>/` and are symlinked from `.claude/skills/`. Line numbers below are in each skill's `SKILL.md` unless stated. Read-only review; no repo file was edited.
 
 Reading key: **Stale today** = already wrong. **Stale if** = goes wrong when a named recommendation or ADR lands. **Add** = what a future plan must put in the skill.
 
 ## 0. Cross-cutting findings
 
-1. **The review's biggest ripple on skills is clip addressing.** `worksheet-to-game` tells the agent to "record … exact texts, keys and approval status" (l.71) and to "reuse an approved clip where the text matches" (`docs/game-mechanics.md:30`). Both are hand-run policies over `game-<id>-prompt-1` style keys (`docs/read-aloud.md:198`). Content-addressed audio (text, language, voice) turns this into a lookup the tooling does. After that the skill should say less, not more.
-2. **One thing is stale today: "all four looks" (`worksheet-to-game` l.75).** ADR 0009 retired selectable looks. The same line promises "each look shows its own star picture". `diagram-review.md:23` ("Pâte à modeler pictures") is fine. Fix the l.75 wording regardless of the review.
-3. **Data duplicated into skills.** `worksheet-to-game` l.30-34 is a table of app, review skill, level guidance and curriculum. `config/apps.json` routes already carry `reviewRequirements` (e.g. `"french-language-review"`, `config/apps.json:52`), and `scripts/worksheet_intake.py:137` returns them. `docs/add-an-app.md:67-68` also requires adding a row to the table by hand. That is a third copy of the same fact.
-4. **Policy enforced only in prose.** `worksheet-to-game` l.46-51 requires "three forms" per question ("the draft is done when…"). `scripts/game_format.py:233` only caps at 2 and does not enforce a minimum. The skill is the only enforcement, which is fragile (see §1).
+1. **The review's biggest ripple on skills is clip addressing.** the former worksheet authoring skill tells the agent to "record … exact texts, keys and approval status" (l.71) and to "reuse an approved clip where the text matches" (`docs/game-mechanics.md:30`). Both are hand-run policies over `game-<id>-prompt-1` style keys (`docs/read-aloud.md:198`). Content-addressed audio (text, language, voice) turns this into a lookup the tooling does. After that the skill should say less, not more.
+2. **One thing is stale today: "all four looks" (the former worksheet authoring skill l.75).** ADR 0009 retired selectable looks. The same line promises "each look shows its own star picture". `diagram-review.md:23` ("Pâte à modeler pictures") is fine. Fix the l.75 wording regardless of the review.
+3. **Data duplicated into skills.** the former worksheet authoring skill l.30-34 is a table of app, review skill, level guidance and curriculum. `config/apps.json` routes already carry `reviewRequirements` (e.g. `"french-language-review"`, `config/apps.json:52`), and `scripts/worksheet_intake.py:137` returns them. `docs/add-an-app.md:67-68` also requires adding a row to the table by hand. That is a third copy of the same fact.
+4. **Policy enforced only in prose.** the former worksheet authoring skill l.46-51 requires "three forms" per question ("the draft is done when…"). `scripts/game_format.py:233` only caps at 2 and does not enforce a minimum. The skill is the only enforcement, which is fragile (see §1).
 5. **Missing skill:** none is clearly called for yet. See §9.
 
-## 1. `worksheet-to-game` (SKILL.md, diagram-review.md, agents/openai.yaml)
+## 1. the former worksheet authoring skill (SKILL.md, diagram-review.md, agents/openai.yaml)
 
 It assumes today's code in these places.
 
@@ -120,7 +122,7 @@ What goes stale:
 
 ## 4. `pick-up-github-issue`
 
-Assumes: the repo workflow in AGENTS.md and `docs/agents/*.md`; skill names `$code-review`, `$pr`, `$tdd`, `$diagnosing-bugs`, `$worksheet-to-game`, `$improve-codebase-architecture`, `$handoff`, `$testing` (l.46-62); fresh-context reviewer subagents as approvers (l.34-38); Gemini as "the one checkpoint" (l.40-42).
+Assumes: the repo workflow in AGENTS.md and `docs/agents/*.md`; skill names `$code-review`, `$pr`, `$tdd`, `$diagnosing-bugs`, `the former worksheet authoring skill`, `$improve-codebase-architecture`, `$handoff`, `$testing` (l.46-62); fresh-context reviewer subagents as approvers (l.34-38); Gemini as "the one checkpoint" (l.40-42).
 
 What goes stale:
 
@@ -173,21 +175,21 @@ What goes stale:
 
 ## 8. Deletion test summary (what duplicates knowledge from code, validators or docs)
 
-| Skill content                                              | Verdict                                                                         | Move to                                                                       |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `worksheet-to-game` l.30-34 app/skill/guidance table       | Duplicate of `config/apps.json` + intake output + `add-an-app.md`               | Print from `worksheet_intake.py`; keep the curriculum column in guidance docs |
-| `worksheet-to-game` l.48-51 "two variations / three forms" | Duplicate of `game_format.py` and `game-mechanics.md:30`; minimum is unenforced | Shared constant; add a `--require-forms` check; skill keeps "do it" only      |
-| `worksheet-to-game` l.57 answer position                   | Duplicates a release-validation rule                                            | Pointer only                                                                  |
-| `worksheet-to-game` l.75 "all four looks"                  | Stale vs ADR 0009                                                               | Fix now                                                                       |
-| `gemini-calls` l.16, l.24 dated limits and prices          | Dated facts that rot (skill says 1 Dec; code says 11 Dec)                       | Policy record in `gemini_limits.py` and printed by the script                 |
-| `gemini-calls` l.24 model order                            | Duplicates `read_aloud.py` default                                              | Delete                                                                        |
-| `gemini-calls` l.38 batch-size experience                  | Evidence worth keeping, but belongs next to the code constant                   | Comment in `read_aloud.py` plus one skill line                                |
-| `testing` l.30-35 Petits Pas command lines                 | Duplicates build/test wiring                                                    | `scripts/test-devices.sh` subcommand per app                                  |
-| `testing` trust list (l.54-75)                             | Device-lore, not in code                                                        | Keep                                                                          |
-| French/Flemish typography tables and escape rules          | Duplicate `check_typography.py`, `typography.py`, language packs                | Checker (extend to `strings.xml`); keep one pointer line                      |
-| French/Flemish l.11 file paths                             | Duplicates registry/ADR 0008                                                    | Registry lookup                                                               |
-| `pick-up-github-issue`                                     | Pure policy                                                                     | Keep                                                                          |
-| `diagram-review.md`                                        | Reviewer rubric; facts live in `docs/diagrams.md` and `diagram.py verify`       | Keep; add RTL line only with an RTL app                                       |
+| Skill content                                                               | Verdict                                                                         | Move to                                                                       |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| the former worksheet authoring skill l.30-34 app/skill/guidance table       | Duplicate of `config/apps.json` + intake output + `add-an-app.md`               | Print from `worksheet_intake.py`; keep the curriculum column in guidance docs |
+| the former worksheet authoring skill l.48-51 "two variations / three forms" | Duplicate of `game_format.py` and `game-mechanics.md:30`; minimum is unenforced | Shared constant; add a `--require-forms` check; skill keeps "do it" only      |
+| the former worksheet authoring skill l.57 answer position                   | Duplicates a release-validation rule                                            | Pointer only                                                                  |
+| the former worksheet authoring skill l.75 "all four looks"                  | Stale vs ADR 0009                                                               | Fix now                                                                       |
+| `gemini-calls` l.16, l.24 dated limits and prices                           | Dated facts that rot (skill says 1 Dec; code says 11 Dec)                       | Policy record in `gemini_limits.py` and printed by the script                 |
+| `gemini-calls` l.24 model order                                             | Duplicates `read_aloud.py` default                                              | Delete                                                                        |
+| `gemini-calls` l.38 batch-size experience                                   | Evidence worth keeping, but belongs next to the code constant                   | Comment in `read_aloud.py` plus one skill line                                |
+| `testing` l.30-35 Petits Pas command lines                                  | Duplicates build/test wiring                                                    | `scripts/test-devices.sh` subcommand per app                                  |
+| `testing` trust list (l.54-75)                                              | Device-lore, not in code                                                        | Keep                                                                          |
+| French/Flemish typography tables and escape rules                           | Duplicate `check_typography.py`, `typography.py`, language packs                | Checker (extend to `strings.xml`); keep one pointer line                      |
+| French/Flemish l.11 file paths                                              | Duplicates registry/ADR 0008                                                    | Registry lookup                                                               |
+| `pick-up-github-issue`                                                      | Pure policy                                                                     | Keep                                                                          |
+| `diagram-review.md`                                                         | Reviewer rubric; facts live in `docs/diagrams.md` and `diagram.py verify`       | Keep; add RTL line only with an RTL app                                       |
 
 ## 9. Missing skills
 
@@ -202,10 +204,10 @@ The review's plan does not clearly call for any new skill yet.
 
 ## 10. Suggested order if the plan is adopted
 
-1. Fix now, independent of the review: "all four looks" (`worksheet-to-game` l.75); the Flemish vs French answer-key wording mismatch (§6); warn the parent that a correction resets that game's best score (§1, ADR 0007); drop `app/src/main/.../*.java` literals scope in the French skill if confirmed empty (§5).
+1. Fix now, independent of the review: "all four looks" (the former worksheet authoring skill l.75); the Flemish vs French answer-key wording mismatch (§6); warn the parent that a correction resets that game's best score (§1, ADR 0007); drop `app/src/main/.../*.java` literals scope in the French skill if confirmed empty (§5).
 2. With "versioned progress": `testing` gate-2 upgrade-in-place check and prefs-file-name assertion.
-3. With "variation cap from one constant": remove literals in `worksheet-to-game` l.48-51 and `game-mechanics.md:30`, add the forms-per-question check.
-4. With "clip addressing": slim l.71 and the audio lines in `worksheet-to-game`, add the clip-reuse lookup; adjust the Indian English clip-recheck line.
+3. With "variation cap from one constant": remove literals in the former worksheet authoring skill l.48-51 and `game-mechanics.md:30`, add the forms-per-question check.
+4. With "clip addressing": slim l.71 and the audio lines in the former worksheet authoring skill, add the clip-reuse lookup; adjust the Indian English clip-recheck line.
 5. With "narrowing filters": update l.86 preview checks.
 6. With "provider ports and ledger": slim `gemini-calls`; generalise the one-checkpoint line in `pick-up-github-issue`.
 7. With "language capability record": print the app/skill/guidance table from intake; shrink typography tables in the language skills.

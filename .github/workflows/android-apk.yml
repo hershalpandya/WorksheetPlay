@@ -137,6 +137,37 @@ jobs:
           output-format: table
           severity-cutoff: medium
 
+  skillspector:
+    name: SkillSpector agent skill scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check out SkillSpector v2.13.9
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: NVIDIA/SkillSpector
+          ref: 9af01233e8f77a83c230829787e243e56d5c24e7
+          path: .skillspector
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.17"
+          require-checksums: true
+          enable-cache: false
+      - name: Install SkillSpector from its own hash-locked uv.lock
+        # Python 3.13: yara-python ships no 3.14 wheels.
+        working-directory: .skillspector
+        run: |
+          uv sync --locked --no-dev --python 3.13
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Verify the scan script
+        run: bash tests/scan-skills.sh
+      - name: Scan every skill in .agents/skills, static analysis only
+        run: |
+          skillspector --version
+          bash scripts/scan-skills.sh
+
   screenshots:
     needs: change-scope
     if: ${{ !cancelled() && needs.change-scope.outputs.prose_only != 'true' }}
@@ -333,13 +364,15 @@ jobs:
 
   publish:
     name: Publish family-signed APKs
-    needs: [quality, grype, screenshots, offline-tablet, app-coverage]
+    needs:
+      [quality, grype, skillspector, screenshots, offline-tablet, app-coverage]
     # change-scope is skipped outside pull requests, so check each result by name.
     if: >-
       !cancelled() &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
       (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) &&
       needs.quality.result == 'success' && needs.grype.result == 'success' &&
+      needs.skillspector.result == 'success' &&
       needs.screenshots.result == 'success' && needs.offline-tablet.result == 'success' &&
       needs.app-coverage.result == 'success'
     runs-on: ubuntu-24.04
@@ -393,14 +426,15 @@ jobs:
         if: steps.key.outputs.present
         env:
           KEYSTORE: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
-          APPFORKIDS_KEY_ALIAS: appforkids-family
+          APPFORKIDS_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS || 'appforkids-family' }}
+          APPFORKIDS_PUBLISHER_CONFIG: ${{ secrets.APPFORKIDS_PUBLISHER_CONFIG }}
           APPFORKIDS_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           APPFORKIDS_KEY_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
         run: |
           export APPFORKIDS_KEYSTORE="$RUNNER_TEMP/family.p12"
           trap 'rm -f "$APPFORKIDS_KEYSTORE"' EXIT
           (umask 077; base64 --decode <<< "$KEYSTORE" > "$APPFORKIDS_KEYSTORE")
-          python3 scripts/publish_apks.py build "$RUNNER_TEMP/apks" \
+          bash scripts/retry-on-network-error.sh python3 scripts/publish_apks.py build "$RUNNER_TEMP/apks" \
             --version-code "$VERSION_CODE"
       - name: Publish the release
         if: steps.key.outputs.present

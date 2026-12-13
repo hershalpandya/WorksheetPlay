@@ -7,7 +7,7 @@ Language accuracy matters as much as answer correctness: an error in a prompt, c
 
 ## 1. List the strings
 
-- **Game draft:** every displayed string in the JSON: `title`, `objective`, `instructions`, `workedExample`, `completionMessage`, each `prompt`, `visualRows` entry and choice, or each `left` and `right` tile, and every `correctFeedback` and `retryFeedback`. The answer key's copies must match the JSON exactly.
+- **Game draft:** every displayed string in the JSON: `title`, `objective`, `instructions`, `workedExample`, `completionMessage`, the `story` `intro` and `ending`, each `prompt`, `visualRows` entry and choice, or each `left` and `right` tile, and every `correctFeedback` and `retryFeedback`. The answer key's copies must match the JSON exactly.
 - **App strings:** `app/src/kleineStapjes/res/values/strings.xml` and the preview name in `app/src/kleineStapjesDebug/res/values/strings.xml`. Classification labels in `app/src/kleineStapjes/assets/classification-v*.json` are reviewed vocabulary: flag errors there instead of renaming them.
 
 Done when each string has its field path (or file and line) next to it.
@@ -42,7 +42,7 @@ Write Flemish standard Dutch (_verzorgd Vlaams_), not the Netherlands' school wo
 ### Address and tone
 
 - _je_ in every child-facing string; rewrite _u_ and infinitive instructions (_Tellen._) to _je_ forms and imperatives (**fixed**).
-- Check every `retryFeedback`, `correctFeedback` and `completionMessage` against the [feedback wording rules](../../../docs/feedback-wording.md): a retry hint names a strategy without the answer, praise names what the child did (_Je hebt verder geteld._), never the child's ability.
+- Check every `retryFeedback`, `correctFeedback`, `completionMessage` and story line against the [feedback wording rules](../../../docs/feedback-wording.md): a retry hint names a strategy without the answer, praise names what the child did (_Je hebt verder geteld._), never the child's ability.
 
 ### Answers
 

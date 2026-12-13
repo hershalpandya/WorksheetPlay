@@ -8,6 +8,7 @@ import sys
 import tempfile
 from functools import partial
 from pathlib import Path
+from typing import Any
 from zipfile import ZipFile
 
 from android_screen import (
@@ -15,6 +16,7 @@ from android_screen import (
     airplane_mode_is_on,
     emulator_viewport,
     read_hierarchy,
+    spaced,
 )
 from app_registry import default_app_id, registry
 from app_strings import AppStrings
@@ -25,6 +27,7 @@ from smoke_test import (
     READ_ALOUD_ASSETS,
     UI,
     choose_filter,
+    only_one_on_screen,
     tap,
     visible,
     visible_matches,
@@ -37,13 +40,17 @@ PREVIEW = AppStrings.load(registry().app(default_app_id()), "debug")
 FIXTURES = Path(__file__).resolve().parents[1] / "tests/fixtures"
 P1_FIXTURE = FIXTURES / "les-jetons-a-reunir-preview.json"
 P3_FIXTURE = FIXTURES / "les-mots-classifies-preview.json"
+# Synthetic sorting games (#223): numbers below 5 or not for P1, words by syllables for P3.
+SORTING_FIXTURES = (FIXTURES / "les-nombres-a-ranger.json", FIXTURES / "les-syllabes-a-ranger.json")
 
 
 def open_fixture(fixture: Path) -> None:
     # The synthetic fixture reviews are recorded here; real worksheet reviews stay private.
     notes = {
-        "answers": "Synthetic counting totals 5 and 7, or the three documented synonym pairs.",
-        "gradeFit": "P1 counting to 10 or P3 synonym matching, as described in the preview guides.",
+        "answers": "Synthetic counting totals 5 and 7, the three documented synonym pairs,"
+        " numbers sorted around 5, or words sorted by their spoken syllables.",
+        "gradeFit": "P1 counting to 10, P3 synonym matching or P3 syllables, as described in"
+        " the preview guides.",
         "regionalWording": "French wording uses the Belgian terms in the fixture.",
         "language": "Synthetic fixture text checked for French typography and reading level.",
     }
@@ -188,6 +195,62 @@ def play_p3_worksheet() -> None:
     airplane_mode_is_on()
 
 
+def item_sets(game: dict[str, Any]) -> list[list[dict[str, Any]]]:
+    """A sorting game's items followed by its item variations; a round sorts one set."""
+    return [game["items"], *game.get("itemVariations", ())]
+
+
+def play_sorting_worksheet(fixture: Path) -> None:
+    """Sort every card of the set on screen, after one wrong basket, its hint and a rotation."""
+    airplane_mode_is_on()
+    open_fixture(fixture)
+    game = json.loads(fixture.read_text(encoding="utf-8"))
+    see = partial(visible, package=PACKAGE)
+    touch = partial(tap, package=PACKAGE)
+    see(UI.text("preview_draft"))
+    choose_filter(UI.text("year_filter", UI.text("all_years_short")), game["year"], PACKAGE)
+    touch(game["title"])
+    touch(UI.text("play"))
+    items: list[dict[str, Any]] = only_one_on_screen(
+        lambda labels: [
+            items
+            for items in item_sets(game)
+            if all(spaced(item["text"]) in labels for item in items)
+        ],
+        f"set of items of {game['id']}",
+    )
+    count = len(items)
+    see(UI.text("sort_progress", 0, count))
+    first = items[0]
+    wrong = next(b["label"] for b in game["baskets"] if b["label"] != first["basket"])
+    touch(first["text"])
+    see(UI.text("chosen_item", first["text"]))
+    touch(wrong)
+    see(first["retryFeedback"])
+
+    original_rotation = adb("shell", "wm", "user-rotation").stdout.split()
+    try:
+        adb("shell", "wm", "user-rotation", "lock", "0")
+        see(first["retryFeedback"], rotation=0)
+        adb("shell", "wm", "user-rotation", "lock", "1")
+        see(first["retryFeedback"], rotation=1)
+        if see("● " + first["text"]).get("selected") != "true":
+            raise AssertionError("Recreating the sorting round must restore the chosen card")
+    finally:
+        adb("shell", "wm", "user-rotation", *original_rotation)
+
+    for sorted_count, item in enumerate(items, start=1):
+        if sorted_count > 1:
+            touch(item["text"])
+        touch(item["basket"])
+        see(item["correctFeedback"])
+        see(UI.text("sort_progress", sorted_count, count))
+    touch(UI.text("finish"))
+    see(UI.text("game_over"))
+    see(game["completionMessage"])
+    airplane_mode_is_on()
+
+
 def verify_release_isolation(apk: str) -> None:
     # Inspect the exact signed artifact installed by the release smoke test.
     with ZipFile(apk) as archive:
@@ -208,9 +271,8 @@ def verify_release_isolation(apk: str) -> None:
             *LOOK_ART_ASSETS,
         }
         actual_assets = {entry for entry in entries if entry.startswith("assets/")}
-        if actual_assets != expected_assets or {P1_FIXTURE.name, P3_FIXTURE.name}.intersection(
-            bundled_games
-        ):
+        fixtures = {P1_FIXTURE.name, P3_FIXTURE.name, *(f.name for f in SORTING_FIXTURES)}
+        if actual_assets != expected_assets or fixtures.intersection(bundled_games):
             raise AssertionError(f"Unexpected release assets: {sorted(actual_assets)}")
         for entry in entries:
             if (
@@ -234,6 +296,8 @@ if __name__ == "__main__":
         raise SystemExit("Usage: worksheet_smoke_test.py SIGNED_RELEASE_APK")
     play_p1_worksheet()
     play_p3_worksheet()
+    for sorting_fixture in SORTING_FIXTURES:
+        play_sorting_worksheet(sorting_fixture)
     print("P1 and P3 worksheet previews passed the offline APK smoke test.")
     verify_release_isolation(sys.argv[1])
     print("Signed release APK excludes the worksheet preview.")

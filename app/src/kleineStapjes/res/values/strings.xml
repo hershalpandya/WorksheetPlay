@@ -6,7 +6,7 @@
   Read-aloud clips (assets/audio) are matched to these exact texts: change both together.
 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Kleine Stapjes</string>
+    <string name="app_name">Leerspelletjes</string>
 
     <!-- Child chooser -->
     <string name="who_plays">Wie gaat er spelen?</string>
@@ -50,6 +50,7 @@
     <string name="summary_in_progress">%1$s — %2$s%3$s</string>
     <!-- OpenMoji asks for this credit; CC BY-SA 4.0 asks to say the colours were changed. -->
     <string name="symbols_credit">Symbolen van OpenMoji (openmoji.org), kleuren aangepast. Licentie: CC BY-SA 4.0.</string>
+    <string name="privacy_policy">Privacybeleid</string>
 
     <!-- Damaged data -->
     <string name="repair_damaged_data">Beschadigde gegevens herstellen</string>
@@ -148,6 +149,18 @@
     <string name="right_column">Rechts</string>
     <string name="completion_questions">Goed zo, je hebt alle vragen beantwoord.</string>
     <string name="completion_pairs">Goed zo, je hebt alle paren gekoppeld!</string>
+    <!-- Sorting (#223): the child taps a card, then the basket it belongs in. -->
+    <string name="sort_progress" tools:ignore="PluralsCandidate">Kaartjes gesorteerd: %1$d van %2$d</string>
+    <plurals name="item_points">
+        <item quantity="one">Dit kaartje: %1$d punt · Score: %2$d/%3$d</item>
+        <item quantity="other">Dit kaartje: %1$d punten · Score: %2$d/%3$d</item>
+    </plurals>
+    <string name="pick_item">Tik op een kaartje en dan op zijn mand.</string>
+    <string name="chosen_item">Gekozen kaartje: %1$s</string>
+    <string name="sorted_item">%1$s, in de mand %2$s</string>
+    <string name="items_to_sort">Te sorteren</string>
+    <string name="baskets">Manden</string>
+    <string name="completion_sorting">Goed zo, je hebt alles gesorteerd!</string>
     <!-- A worksheet row starting with this word and a colon names the verb to conjugate. -->
     <string name="verb_cue">Werkwoord</string>
     <string name="listen_to">Luisteren: %1$s</string>

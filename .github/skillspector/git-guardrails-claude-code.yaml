@@ -1,0 +1,24 @@
+# SkillSpector baseline for git-guardrails-claude-code, reviewed 2026-12-13.
+# The skill installs a Claude Code PreToolUse hook that blocks dangerous git commands, so it
+# must name .claude/settings.json and the commands it blocks. Each fingerprint hashes the
+# flagged lines: an edit to them drops the suppression and the scan fails until re-reviewed.
+version: 2
+scanner_version: 2.13.9
+rules: []
+fingerprints:
+  - hash: sha256:e47a6fb503d5e991ed3ca56874551779ac71737d4bcf7dc2f0c8a4ed57400069
+    rule_id: AS1
+    file: SKILL.md
+    reason: Asks the user whether to add the hook to the project's or their own .claude/settings.json.
+  - hash: sha256:9b63b70ed16037ac8138aaf213b5bbc15eed957f305f4bcbc998537a2a1efbb4
+    rule_id: AS1
+    file: SKILL.md
+    reason: Shows the hook entry to merge into .claude/settings.json.
+  - hash: sha256:198e2e639fc8d15f70612d31e2f679bd5589c85dd3f8d86af4310fd57bbc5e80
+    rule_id: TM1
+    file: SKILL.md
+    reason: Lists `git reset --hard` among the commands the hook blocks.
+  - hash: sha256:4e2df628b664057db4d8cf8ef0d2535dc0ce39c30d43a99a3b5331a5e49f4120
+    rule_id: TM1
+    file: scripts/block-dangerous-git.sh
+    reason: The hook matches `git reset --hard` in order to refuse it.

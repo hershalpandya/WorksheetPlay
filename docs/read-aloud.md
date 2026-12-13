@@ -82,12 +82,13 @@ and review folder through generation, collection and transcription.
    clip that is too long and stops after a second long reading, and `batch-collect` keeps no
    too-long clip and names it for resubmission. When the parent has delegated listening (30 November 2026), a
    clean transcript is the approval: put `Claude (transcript check delegated by the parent)` in `by`.
-   Otherwise have the parent listen to the entire file and confirm the text, pronunciation and absence of
-   noise or music. Get the flavor with `python3 scripts/app_registry.py get "$app" flavor`.
+   In a [create-game run](../.agents/skills/create-game/SKILL.md), record the independent reviewer in
+   `by` after they review the clip. For manual approvals, have the parent listen to the entire
+   file and confirm the text, pronunciation and absence of noise or music.
+   Get the flavor with `python3 scripts/app_registry.py get "$app" flavor`.
    In its `app/src/<flavor>/assets/audio/` folder, save the approved bytes as `<key>.mp3` and
    add the entry under `clips` in `manifest.json`. Use a lowercase, hyphen-separated key. Set the entry's `text` and `settings` from the tool's output, and add
-   `approval` with the same `text` and `settings`, the output's `sha256`, the approving parent's
-   name in `by` and the approval `date` in YYYY-MM-DD form.
+   `approval` with the same `text` and `settings`, the output's `sha256`, the approving reviewer in `by` and the approval `date` in YYYY-MM-DD form.
 3. For each clip used by a screen, put its key and exact displayed text in `required` in the same
    manifest. Pass the text's view and that same key to `ReadAloudSpeakers.add`, which puts a 🔊
    beside it only while it shows the approved text. Any text, settings or audio change requires a
@@ -138,6 +139,7 @@ text through the [worksheet presentation fields](#worksheet-presentation).
 | Instructions   | the game's title, instructions and worked example, `play`, `back-to-catalogue`                                                                     |
 | Round (P1)     | `next` or `finish` once answered, `back-to-catalogue`                                                                                              |
 | Round (P3)     | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                                                                  |
+| Sorting round  | `finish` when done, `back-to-catalogue`; « Touche une carte, puis son panier. » has no clip yet                                                    |
 | End of game    | `game-over`, `replay`, `back-to-catalogue`                                                                                                         |
 
 A score line is read in parts: « Meilleur score » or « En cours », the number, « sur », then the
@@ -147,7 +149,8 @@ no clip gets no 🔊. The number clips were checked by Gemini transcript rather 
 parent's request; `number-1` uses Flash TTS because Flash-Lite garbles a lone « un ».
 
 A game's own clips are keyed `game-<id>-title`, `game-<id>-instructions` and
-`game-<id>-worked-example`.
+`game-<id>-worked-example`. A game with a `story` may add `game-<id>-story-intro` and
+`game-<id>-story-ending`; each line without an approved clip gets no 🔊.
 
 A filter value is keyed by its lowercase ID (`p1`, `mathematics`). A topic uses its subject and
 ID (`mathematics-counting`). A new filter value gets a 🔊 once its clip is recorded and approved.
@@ -199,7 +202,9 @@ hyphenated keys prefixed with `game-<id>-`, such as `game-<id>-prompt-1`. Keep e
 the precise displayed text. A 🔊 appears only when the bundled manifest and MP3 match that text.
 Recheck any `choice-N` entries if the choice order changes.
 
-Recordings are optional for a worksheet. After parent approval, bundle the MP3 and manifest entry
+The worksheet format allows drafts without recordings. For an agent-led game run, follow the
+[create-game skill](../.agents/skills/create-game/SKILL.md) for required coverage and independent
+review. After clip approval, bundle the MP3 and manifest entry
 using [Generate and approve](#generate-and-approve), then rebuild the preview. Approved worksheet
 feedback clips take precedence when automatic audio is enabled. Prompts, choices and completion audio
 play on tap. On narrow matching boards the 🔊 sits below its tile to leave room for the word.

@@ -1,16 +1,22 @@
 package be.hershalpandya.appforkids;
 
 /**
- * One play of one game, whatever its mechanic: a {@link GameRound} of questions or a {@link
- * MatchingRound} of pairs. A round knows its score and turns itself into the saved place a child
- * comes back to, so callers never branch on the mechanic to save, resume, count or score it.
+ * One play of one game, whatever its mechanic: a {@link GameRound} of questions, a {@link
+ * MatchingRound} of pairs or a {@link SortingRound} of items to sort into baskets. A round knows
+ * its score and turns itself into the saved place a child comes back to, so callers never branch on
+ * the mechanic to save, resume, count or score it.
  */
 interface Round {
   /** A new round of {@code game}, with its question order and forms or its set of pairs drawn. */
   static Round start(GameDefinition game) {
-    return game.type == GameDefinition.Type.MATCHING
-        ? MatchingRound.start(game)
-        : new GameRound(game);
+    switch (game.type) {
+      case MATCHING:
+        return MatchingRound.start(game);
+      case SORTING:
+        return SortingRound.start(game);
+      default:
+        return new GameRound(game);
+    }
   }
 
   /**
@@ -19,21 +25,26 @@ interface Round {
    */
   static Round resume(GameDefinition game, ExerciseProgress saved) {
     if (saved == null || saved.revision != game.revision || saved.type != game.type) return null;
-    return game.type == GameDefinition.Type.MATCHING
-        ? MatchingRound.restore(game, saved)
-        : GameRound.restore(game, saved);
+    switch (game.type) {
+      case MATCHING:
+        return MatchingRound.restore(game, saved);
+      case SORTING:
+        return SortingRound.restore(game, saved);
+      default:
+        return GameRound.restore(game, saved);
+    }
   }
 
   /** Points won so far: 2 for each item right on the first try, 1 on the second (ADR 0007). */
   int score();
 
-  /** Questions answered or pairs matched. */
+  /** Questions answered, pairs matched or items sorted. */
   int answeredCount();
 
-  /** Questions or pairs in the round. */
+  /** Questions, pairs or items in the round. */
   int itemCount();
 
-  /** Whether every question is answered or every pair matched. */
+  /** Whether every question is answered, every pair matched or every item sorted. */
   boolean isComplete();
 
   /** The saved place this round resumes from, without its play time. */

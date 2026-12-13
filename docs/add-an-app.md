@@ -25,7 +25,7 @@ Gradle builds an app only once `app/src/<flavor>/` exists:
 
 ```text
 app/src/myApp/
-├── res/values/strings.xml        # every string Petits Pas defines, translated
+├── res/values/strings.xml        # every string the French flavor defines, translated
 ├── assets/games/catalogue.json   # the games to bundle (may start empty: {"games": []})
 ├── assets/audio/manifest.json    # read-aloud clips; with none: {"required": {}, "clips": {}}
 └── assets/classification-v1.json # the subject/topic vocabulary
@@ -47,7 +47,7 @@ including the plurals: the shared engine has no fallback text, and
 ```
 
 The JVM unit and screenshot tests run only for the apps in `jvmTestedApps` in `app/build.gradle`:
-they drive the Petits Pas screens in French. Add the app there once it has its own tests and
+they drive the French flavor’s screens. Add the app there once it has its own tests and
 goldens.
 
 ## 4. Take worksheet drafts
@@ -64,8 +64,8 @@ what drafting and review need ([Kleine Stapjes](../app/src/kleineStapjes/) is th
   a `plural` rule if its small counts don't follow English (French says « 0 point »), and, before recording read-aloud clips, a `SpeechLanguage` for the app's locale. Add it to
   `LANGUAGES` in `scripts/languages.py`. `scripts/check_typography.py --language <code>` then
   checks drafts in it.
-- A language review skill and level guidance, and a row for the app in the
-  [worksheet skill](../.agents/skills/worksheet-to-game/SKILL.md)'s table.
+- A language review skill named in the route's review requirements, and a level-guidance entry in the
+  [create-game skill](../.agents/skills/create-game/SKILL.md).
 
 ## Release your app
 
@@ -95,3 +95,6 @@ These tools read the Petits Pas profile today and refuse or ignore other apps. E
 
 CI builds and tests only Petits Pas's APKs and runs `verifyRoborazzi*` for the
 apps in `jvmTestedApps`; `lint*` covers every flavor.
+
+For private display names and privacy-policy setup for a distribution build, see
+[Publisher setup](publisher-setup.md).

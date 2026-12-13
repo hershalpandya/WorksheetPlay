@@ -21,7 +21,8 @@ import org.json.JSONObject;
 final class GameDefinition {
   enum Type {
     TAP_TO_CHOOSE,
-    MATCHING
+    MATCHING,
+    SORTING
   }
 
   final Type type;
@@ -49,6 +50,29 @@ final class GameDefinition {
   /** A picture for the instructions screen, such as the solar system, or null. */
   final GamePicture picture;
 
+  /** The snail's optional intro before play and ending line after it, or null. */
+  final Story story;
+
+  /**
+   * One or two sentences told by the clay snail: {@code intro} on the instructions screen, {@code
+   * ending} on the completion screen. It frames the task and never changes per question.
+   */
+  record Story(String intro, String ending) {
+    static Story load(JSONObject owner, boolean schema2) throws JSONException {
+      if (!owner.has("story")) return null;
+      if (!schema2) throw new JSONException("A story requires schemaVersion 2");
+      JSONObject entry = owner.getJSONObject("story");
+      if (entry.length() != 2
+          || !(entry.opt("intro") instanceof String intro)
+          || !(entry.opt("ending") instanceof String ending)
+          || intro.trim().isEmpty()
+          || ending.trim().isEmpty()) {
+        throw new JSONException("Invalid story");
+      }
+      return new Story(intro, ending);
+    }
+  }
+
   /** An approved clay picture from {@code assets/art} with the words TalkBack reads for it. */
   record GamePicture(String art, String description) {
     String path() {
@@ -74,6 +98,15 @@ final class GameDefinition {
 
   /** The pairs followed by each alternative set of pairs; a round plays exactly one of them. */
   final List<List<Pair>> pairForms;
+
+  /** A sorting game's baskets, in the order they show; empty for other mechanics. */
+  final List<Basket> baskets;
+
+  /** A sorting game's items, in the order they wait to be sorted; empty for other mechanics. */
+  final List<Item> items;
+
+  /** The items followed by each alternative set of items; a round sorts exactly one of them. */
+  final List<List<Item>> itemForms;
 
   /** The bundled catalogue, with defaults and labels in the app's language. */
   static List<GameDefinition> loadCatalogue(Context context) throws IOException, JSONException {
@@ -114,6 +147,7 @@ final class GameDefinition {
     instructions = data.getString("instructions");
     workedExample = data.getString("workedExample");
     picture = GamePicture.load(data, schemaVersion == 2);
+    story = Story.load(data, schemaVersion == 2);
     String order = data.optString("questionOrder", "fixed");
     if (!order.equals("fixed") && !order.equals("shuffled")) {
       throw new JSONException("Unsupported questionOrder for " + id);
@@ -130,6 +164,9 @@ final class GameDefinition {
         questions = loadQuestions(data.getJSONArray("questions"), presentationId);
         pairs = Collections.emptyList();
         pairForms = Collections.emptyList();
+        baskets = Collections.emptyList();
+        items = Collections.emptyList();
+        itemForms = Collections.emptyList();
         break;
       case "matching":
         type = Type.MATCHING;
@@ -138,6 +175,21 @@ final class GameDefinition {
         questions = Collections.emptyList();
         pairs = loadPairs(data.getJSONArray("pairs"), presentationId);
         pairForms = loadPairForms(data, pairs, presentationId);
+        baskets = Collections.emptyList();
+        items = Collections.emptyList();
+        itemForms = Collections.emptyList();
+        break;
+      case "sorting":
+        if (presentationId == null) throw new JSONException("Sorting requires schemaVersion 2");
+        type = Type.SORTING;
+        completionMessage =
+            data.optString("completionMessage", texts.getString(R.string.completion_sorting));
+        questions = Collections.emptyList();
+        pairs = Collections.emptyList();
+        pairForms = Collections.emptyList();
+        baskets = loadBaskets(data.getJSONArray("baskets"), presentationId);
+        itemForms = loadItemForms(data, baskets, presentationId);
+        items = itemForms.get(0);
         break;
       default:
         throw new JSONException("Unsupported game type for " + id);
@@ -175,6 +227,62 @@ final class GameDefinition {
       }
     }
     return Collections.unmodifiableList(forms);
+  }
+
+  private static List<Basket> loadBaskets(JSONArray entries, String presentationId)
+      throws JSONException {
+    if (entries.length() < 2 || entries.length() > 3) {
+      throw new JSONException("A sorting game has two or three baskets");
+    }
+    List<Basket> baskets = new ArrayList<>();
+    Set<String> labels = new HashSet<>();
+    for (int i = 0; i < entries.length(); i++) {
+      Basket basket = new Basket(entries.getJSONObject(i), presentationId);
+      if (!labels.add(basket.label)) throw new JSONException("Duplicate basket " + basket.label);
+      baskets.add(basket);
+    }
+    return Collections.unmodifiableList(baskets);
+  }
+
+  private static List<List<Item>> loadItemForms(
+      JSONObject data, List<Basket> baskets, String presentationId) throws JSONException {
+    List<List<Item>> forms = new ArrayList<>();
+    forms.add(loadItems(data.getJSONArray("items"), baskets, presentationId));
+    if (data.has("itemVariations")) {
+      JSONArray sets = data.getJSONArray("itemVariations");
+      if (sets.length() == 0 || sets.length() > 2) {
+        throw new JSONException("A sorting game has one or two item variations");
+      }
+      for (int i = 0; i < sets.length(); i++) {
+        List<Item> form = loadItems(sets.getJSONArray(i), baskets, presentationId);
+        if (form.size() != forms.get(0).size()) {
+          throw new JSONException("Each item variation needs as many items as items");
+        }
+        forms.add(form);
+      }
+    }
+    return Collections.unmodifiableList(forms);
+  }
+
+  private static List<Item> loadItems(
+      JSONArray entries, List<Basket> baskets, String presentationId) throws JSONException {
+    if (entries.length() < 4) throw new JSONException("At least four items to sort are required");
+    List<Item> items = new ArrayList<>();
+    boolean[] filled = new boolean[baskets.size()];
+    for (int i = 0; i < entries.length(); i++) {
+      Item item = new Item(entries.getJSONObject(i), baskets, presentationId);
+      filled[item.basket] = true;
+      items.add(item);
+    }
+    for (boolean basket : filled) {
+      if (!basket) throw new JSONException("Every basket needs at least one item");
+    }
+    return Collections.unmodifiableList(items);
+  }
+
+  /** The items of one form; empty when that form does not exist. */
+  List<Item> itemsFor(int variant) {
+    return variant >= 0 && variant < itemForms.size() ? itemForms.get(variant) : List.of();
   }
 
   /** The pairs of one form; empty when that form does not exist. */
@@ -224,6 +332,54 @@ final class GameDefinition {
       presentation =
           GamePresentation.load(
               data, presentationId, List.of("left", "right", "correctFeedback", "retryFeedback"));
+    }
+
+    GamePresentation presentation(String role) {
+      return GamePresentation.forRole(presentation, role);
+    }
+  }
+
+  /** A place items are sorted into, with a short label and an optional symbol or picture. */
+  static final class Basket {
+    final String label;
+    final GamePicture picture;
+    private final Map<String, GamePresentation> presentation;
+
+    private Basket(JSONObject data, String presentationId) throws JSONException {
+      label = data.getString("label");
+      if (label.trim().isEmpty()) throw new JSONException("A basket needs a label");
+      picture = GamePicture.load(data, true);
+      presentation = GamePresentation.load(data, presentationId, List.of("label"));
+    }
+
+    GamePresentation presentation() {
+      return GamePresentation.forRole(presentation, "label");
+    }
+  }
+
+  /** Something to sort, with the index of the basket it belongs in. */
+  static final class Item {
+    final String text;
+    final int basket;
+    final String correctFeedback;
+    final String retryFeedback;
+    private final Map<String, GamePresentation> presentation;
+
+    private Item(JSONObject data, List<Basket> baskets, String presentationId)
+        throws JSONException {
+      text = data.getString("text");
+      String label = data.getString("basket");
+      int found = -1;
+      for (int i = 0; i < baskets.size(); i++) {
+        if (baskets.get(i).label.equals(label)) found = i;
+      }
+      if (found < 0) throw new JSONException("Unknown basket " + label + " for " + text);
+      basket = found;
+      correctFeedback = data.getString("correctFeedback");
+      retryFeedback = data.getString("retryFeedback");
+      presentation =
+          GamePresentation.load(
+              data, presentationId, List.of("text", "correctFeedback", "retryFeedback"));
     }
 
     GamePresentation presentation(String role) {

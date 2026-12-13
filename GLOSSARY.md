@@ -7,8 +7,8 @@ depends on.
 
 - **AppForKids** — this repository: the framework (shared engine, tools and docs) that builds the
   apps. Not an app itself.
-- **App** — one installable learning app for one language and school system, such as
-  **Petits Pas**. Identified by its _app ID_ (`petits-pas`).
+- **App** — one installable learning app for one language and school system, identified by its _app ID_ (for example `petits-pas`).
+- **Publisher** — the person or organisation responsible for a distributed app, including its display name, signing key and published privacy policy.
 - **Registry** — `config/apps.json`: the list of apps and routes. The only source of an app's
   identity; read through `scripts/app_registry.py`.
 - **App profile** — one registry entry: app ID, name, application ID, locale, school system,
@@ -30,11 +30,15 @@ depends on.
 ## Games and content
 
 - **Game** — one playable activity, defined by a JSON _game definition_ in the portable format.
-- **Mechanic** — the kind of interaction a game uses (counting, matching, choice, completion).
+- **Mechanic** — the kind of interaction a game uses: tap-to-choose, matching or sorting.
   Mechanics belong to the shared engine; games belong to an app.
-- **Round** — one play of one game, whatever its mechanic: questions (`GameRound`) or pairs
-  (`MatchingRound`). A round scores itself and turns into the _saved place_ (`ExerciseProgress`)
+- **Sorting** — the mechanic where the child taps an item, then the _basket_ it belongs in (two or
+  three baskets, such as « moins de 5 » and « 5 ou plus »). A wrong basket keeps the item chosen.
+- **Round** — one play of one game, whatever its mechanic: questions (`GameRound`), pairs
+  (`MatchingRound`) or items to sort (`SortingRound`). A round scores itself and turns into the _saved place_ (`ExerciseProgress`)
   a child resumes from, after a rotation or from the catalogue.
+- **Story** — a game's optional `intro` and `ending` lines told by the clay snail, before and after
+  play. It frames the task, has no name for the snail and promises no reward. Same in every app.
 - **Catalogue** — the games bundled in an app, listed in `assets/games/catalogue.json`.
 - **Starter** — a game bundled with a fresh install; approved in `starter-approvals.json`.
 - **Classification** — a game's subject and topics, chosen from an approved, versioned

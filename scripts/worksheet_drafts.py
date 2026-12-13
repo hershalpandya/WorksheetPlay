@@ -109,13 +109,30 @@ def pair_table(pairs: list[dict[str, Any]]) -> list[str]:
     return rows
 
 
+def item_table(items: list[dict[str, Any]]) -> list[str]:
+    def cell(text: str) -> str:
+        return text.replace("|", "\\|")
+
+    rows = ["| Item | Basket | Correct feedback | Retry hint |", "| --- | --- | --- | --- |"]
+    rows += [
+        "| "
+        + " | ".join(cell(i[key]) for key in ("text", "basket", "correctFeedback", "retryFeedback"))
+        + " |"
+        for i in items
+    ]
+    return rows
+
+
 def readable_key(game: dict[str, Any]) -> str:
+    story = game.get("story")
     lines = [
         f"**{game['title']}** · {game['year']}",
         "",
+        *([f"- Story intro: {story['intro']}"] if story else []),
         f"- Instructions: {game['instructions']}",
         f"- Worked example: {game['workedExample']}",
         f"- Completion: {game['completionMessage']}",
+        *([f"- Story ending: {story['ending']}"] if story else []),
     ]
     for number, question in enumerate(game.get("questions", []), 1):
         lines += ["", f"## Question {number}", "", *task_lines(question)]
@@ -125,6 +142,11 @@ def readable_key(game: dict[str, Any]) -> str:
         lines += ["", "## Pairs", "", *pair_table(game["pairs"])]
         for number, pairs in enumerate(game.get("pairVariations", []), 2):
             lines += ["", f"### Pair set {number}", "", *pair_table(pairs)]
+    if "items" in game:
+        lines += ["", "## Baskets", "", *(f"- {b['label']}" for b in game["baskets"])]
+        lines += ["", "## Items", "", *item_table(game["items"])]
+        for number, items in enumerate(game.get("itemVariations", []), 2):
+            lines += ["", f"### Item set {number}", "", *item_table(items)]
     return "\n".join(lines)
 
 

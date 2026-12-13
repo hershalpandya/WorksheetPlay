@@ -31,6 +31,13 @@ SYMBOL_ALIASES = {"french": "language"}
 
 FEEDBACK_ROLES = {"correctFeedback", "retryFeedback"}
 
+# The fields each mechanic plays from; a game may not carry another mechanic's fields.
+MECHANIC_FIELDS = {
+    "tap-to-choose": ("questions",),
+    "matching": ("pairs", "pairVariations"),
+    "sorting": ("baskets", "items", "itemVariations"),
+}
+
 CLASSIFICATION_STRINGS = {"subject_topics", "topic_separator", "subject_separator", "unclassified"}
 
 # A question or a matching game has at most four other forms, so five in all.
@@ -137,7 +144,16 @@ def validate_game(
         text_fields | classification_fields | {"schemaVersion", "id", "revision", "year", "type"},
         {"app", "completionMessage", "questions", "pairs"}
         | (
-            {"presentation", "picture", "questionOrder", "pairVariations"}
+            {
+                "presentation",
+                "picture",
+                "questionOrder",
+                "pairVariations",
+                "baskets",
+                "items",
+                "itemVariations",
+                "story",
+            }
             if version == 2
             else set()
         ),
@@ -160,19 +176,27 @@ def validate_game(
             f"{source}: unsupported year {game['year']!r}; expected one of {', '.join(grades)}"
         )
     validate_content: Callable[[Any, object, str | None], None]
+    required: tuple[str, ...]
     if game["type"] == "tap-to-choose":
-        required, unexpected = "questions", "pairs"
+        required = ("questions",)
         validate_content = partial(validate_questions, approved_art=approved_art)
     elif game["type"] == "matching":
-        required, unexpected, validate_content = "pairs", "questions", validate_pairs
+        required, validate_content = ("pairs",), validate_pairs
+    elif game["type"] == "sorting":
+        required = ("items", "baskets")
+        validate_content = partial(validate_sorting, game=game, approved_art=approved_art)
     else:
         raise GameError(
-            f"{source}: unsupported game type {game['type']!r}; expected tap-to-choose or matching"
+            f"{source}: unsupported game type {game['type']!r};"
+            " expected tap-to-choose, matching or sorting"
         )
-    if required not in game:
-        raise GameError(f"{source}: missing field {required!r} for {game['type']}")
-    if unexpected in game:
-        raise GameError(f"{source}: unsupported field {unexpected!r} for {game['type']}")
+    for field in required:
+        if field not in game:
+            raise GameError(f"{source}: missing field {field!r} for {game['type']}")
+    others = {field for names in MECHANIC_FIELDS.values() for field in names}
+    for field in sorted(others - set(MECHANIC_FIELDS[game["type"]])):
+        if field in game:
+            raise GameError(f"{source}: unsupported field {field!r} for {game['type']}")
     for key in sorted(text_fields | ({"completionMessage"} & game.keys())):
         nonempty(game[key], f"{source}: {key}")
     game_id = game["id"] if version == 2 else None
@@ -182,18 +206,25 @@ def validate_game(
         )
     if "picture" in game:
         validate_picture(game["picture"], f"{source}.picture", approved_art)
+    if "story" in game:
+        validate_story(game["story"], f"{source}.story")
     if "questionOrder" in game and (
         game["type"] != "tap-to-choose" or game["questionOrder"] not in ("fixed", "shuffled")
     ):
         raise GameError(
             f"{source}.questionOrder: expected fixed or shuffled, for tap-to-choose only"
         )
-    validate_content(game[required], source, game_id)
+    validate_content(game[required[0]], source, game_id)
     if "pairVariations" in game:
-        if game["type"] != "matching":
-            raise GameError(f"{source}.pairVariations: for matching games only")
         validate_pair_variations(game)
     return cast(dict[str, Any], game)
+
+
+def validate_story(story: Any, location: str) -> None:
+    """The snail's optional intro before play and ending line after it, for any mechanic."""
+    fields(story, {"intro", "ending"}, set(), location)
+    for line in ("intro", "ending"):
+        nonempty(story[line], f"{location}.{line}")
 
 
 def validate_presentation(presentation: Any, roles: set[str], game_id: str, source: object) -> None:
@@ -414,3 +445,76 @@ def validate_pairs(pairs: Any, source: object, game_id: str | None) -> None:
             validate_presentation(
                 pair["presentation"], {"left", "right"} | FEEDBACK_ROLES, game_id, location
             )
+
+
+def validate_sorting(
+    items: Any,
+    source: object,
+    game_id: str | None,
+    *,
+    game: dict[str, Any],
+    approved_art: set[str] | None = None,
+) -> None:
+    """Two or three baskets, and sets of at least four items that fill every basket."""
+    baskets = game["baskets"]
+    if not isinstance(baskets, list) or not 2 <= len(baskets) <= 3:
+        raise GameError(f"{source}.baskets: provide two or three baskets")
+    labels: list[str] = []
+    distinct: set[str] = set()
+    for index, basket in enumerate(baskets, 1):
+        location = f"{source}.baskets[{index}]"
+        fields(basket, {"label"}, {"presentation", "picture"}, location)
+        nonempty(basket["label"], f"{location}.label")
+        label = normalized_text(basket["label"])
+        if label in distinct:
+            raise GameError(f"{location}.label: use distinct basket labels")
+        distinct.add(label)
+        labels.append(basket["label"])
+        if "presentation" in basket and game_id is not None:
+            validate_presentation(basket["presentation"], {"label"}, game_id, location)
+        if "picture" in basket:
+            validate_picture(basket["picture"], f"{location}.picture", approved_art)
+    sets = [items]
+    if "itemVariations" in game:
+        variations = game["itemVariations"]
+        if not isinstance(variations, list) or not 1 <= len(variations) <= 2:
+            raise GameError(f"{source}.itemVariations: provide one or two sets of items")
+        sets += variations
+    contents = []
+    for number, chosen in enumerate(sets, 1):
+        location = f"{source}.items" if number == 1 else f"{source}.itemVariations[{number - 1}]"
+        validate_items(chosen, location, game_id, labels)
+        if number > 1 and len(chosen) != len(items):
+            raise GameError(f"{location}: provide as many items as the game's items")
+        contents.append(
+            {(normalized_text(i["text"]), normalized_text(i["basket"])) for i in chosen}
+        )
+    if any(contents[i] == contents[j] for i in range(len(contents)) for j in range(i)):
+        raise GameError(f"{source}.itemVariations: each set needs different items")
+
+
+def validate_items(items: Any, location: str, game_id: str | None, baskets: list[str]) -> None:
+    if not isinstance(items, list) or len(items) < 4:
+        raise GameError(f"{location}: provide at least four items")
+    item_fields = ("text", "basket", "correctFeedback", "retryFeedback")
+    texts: set[str] = set()
+    filled: set[str] = set()
+    for index, item in enumerate(items, 1):
+        place = f"{location}[{index}]"
+        fields(item, set(item_fields), {"presentation"}, place)
+        for key in item_fields:
+            nonempty(item[key], f"{place}.{key}")
+        text = normalized_text(item["text"])
+        if text in texts:
+            raise GameError(f"{place}.text: use distinct item texts")
+        texts.add(text)
+        if item["basket"] not in baskets:
+            raise GameError(
+                f"{place}.basket: unknown basket {item['basket']!r}; use a basket label exactly"
+            )
+        filled.add(item["basket"])
+        if "presentation" in item and game_id is not None:
+            validate_presentation(item["presentation"], {"text"} | FEEDBACK_ROLES, game_id, place)
+    for label in baskets:
+        if label not in filled:
+            raise GameError(f"{location}: basket {label!r} receives no item")

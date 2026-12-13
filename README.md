@@ -48,11 +48,11 @@ You can also follow these steps directly.
 5. To generate game pictures or read-aloud clips later, see
    [Set up a Gemini API key](docs/customize-your-own-app.md#set-up-a-gemini-api-key).
 
-| App            | Language                 | School system                        | Status                      |
-| -------------- | ------------------------ | ------------------------------------ | --------------------------- |
-| **Petits Pas** | Belgian French (`fr-BE`) | Fédération Wallonie-Bruxelles, P1–P6 | Shipped: 14 games           |
-| Kleine Stapjes | Flemish Dutch (`nl-BE`)  | Flanders, Leerjaar 1–6               | Worksheet preview available |
-| Little Steps   | Indian English (`en-IN`) | CBSE, Class 1–5                      | Worksheet preview available |
+| App                   | Language                 | School system                        | Status                      |
+| --------------------- | ------------------------ | ------------------------------------ | --------------------------- |
+| **Jeux pour enfants** | Belgian French (`fr-BE`) | Fédération Wallonie-Bruxelles, P1–P6 | Shipped: 14 games           |
+| Leerspelletjes        | Flemish Dutch (`nl-BE`)  | Flanders, Leerjaar 1–6               | Worksheet preview available |
+| Learning Games        | Indian English (`en-IN`) | CBSE, Class 1–5                      | Worksheet preview available |
 
 Terms such as _app_, _flavor_, _draft_, _revision_ and _catalogue_ are defined in the
 [glossary](GLOSSARY.md).
@@ -62,13 +62,13 @@ Terms such as _app_, _flavor_, _draft_, _revision_ and _catalogue_ are defined i
 ```text
 config/apps.json          # registry: every app's identity, grades and worksheet routes
 app/src/main/             # shared engine: Java code, layouts, clay art, symbols (no text)
-app/src/petitsPas/        # Petits Pas: everything that is specific to one app
+app/src/petitsPas/        # French flavor: everything that is specific to one app
 ├── res/values/strings.xml    # all of its on-screen text
 ├── assets/games/             # its games and catalogue.json
 ├── assets/audio/             # its read-aloud clips
 ├── assets/classification-v*.json  # its approved subject/topic vocabularies
 └── starter-approvals.json    # approvals for the games bundled with a fresh install
-app/src/petitsPasDebug/   # the preview's name, "Petits Pas · Aperçu"
+app/src/petitsPasDebug/   # the preview name, "Jeux pour enfants · Aperçu"
 scripts/                  # drafting, preview, release and read-aloud tools
 ```
 
@@ -82,7 +82,8 @@ keeps its original application ID, so family tablets update in place. See
 
 Follow [Add an app](docs/add-an-app.md): add a registry entry, create the flavor folder with a full
 `strings.xml` and a catalogue, and build. The guide lists which tools already work for any app and
-which still need work for a new one.
+which still need work for a new one. Use [Publisher setup](docs/publisher-setup.md) for private
+branding, policy publishing and your own release key.
 
 ## Add a game or install Petits Pas
 
@@ -119,7 +120,7 @@ npm test
 npm run lint:android
 ```
 
-The Python coverage gate covers the production release tool; the other Python files drive tests. Android lint treats new warnings as errors; existing findings are tracked in [the lint baseline](app/lint-baseline.xml). Android line coverage is enforced on pushes to `main`, on nightly runs and via manual workflow dispatch. The pull request gate runs change-scope, quality, Grype and JVM screenshot checks, with screenshots skipped for prose-only changes. For coverage, the `app-coverage` job installs the JaCoCo-instrumented `coverage` build (`be.hershalpandya.appforkids.coverage`, debug-signed, never for family devices), runs the installed-app suites in a shuffled order seeded by the run number, and fails below 70% of app lines. To replay it on a disposable, rooted, offline emulator — never a device with family data:
+The Python coverage gate covers the production release tool; the other Python files drive tests. Android lint treats new warnings as errors; existing findings are tracked in [the lint baseline](app/lint-baseline.xml). Android line coverage is enforced on pushes to `main`, on nightly runs and via manual workflow dispatch. The pull request gate runs change-scope, quality, Grype, SkillSpector and JVM screenshot checks, with screenshots skipped for prose-only changes. For coverage, the `app-coverage` job installs the JaCoCo-instrumented `coverage` build (`be.hershalpandya.appforkids.coverage`, debug-signed, never for family devices), runs the installed-app suites in a shuffled order seeded by the run number, and fails below 70% of app lines. To replay it on a disposable, rooted, offline emulator — never a device with family data:
 
 ```bash
 APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:assemblePetitsPasCoverage

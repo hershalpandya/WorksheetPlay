@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "id": "les-nombres-a-ranger",
+  "revision": 1,
+  "year": "P1",
+  "type": "sorting",
+  "title": "Les nombres à ranger",
+  "objective": "Range chaque nombre selon qu’il est plus petit que 5 ou pas.",
+  "instructions": "Touche un nombre, puis le panier où il va.",
+  "workedExample": "Exemple : 3 va dans le panier « moins de 5 ».",
+  "completionMessage": "Bravo, tu as rangé tous les nombres !",
+  "baskets": [
+    {
+      "label": "moins de 5"
+    },
+    {
+      "label": "5 ou plus"
+    }
+  ],
+  "items": [
+    {
+      "text": "2",
+      "basket": "moins de 5",
+      "correctFeedback": "Oui ! 2 est plus petit que 5.",
+      "retryFeedback": "Compte jusqu’à 5. Dis-tu 2 avant 5 ?"
+    },
+    {
+      "text": "7",
+      "basket": "5 ou plus",
+      "correctFeedback": "Oui ! 7 est plus grand que 5.",
+      "retryFeedback": "Compte jusqu’à 7. Dis-tu 5 avant 7 ?"
+    },
+    {
+      "text": "4",
+      "basket": "moins de 5",
+      "correctFeedback": "Oui ! 4 est plus petit que 5.",
+      "retryFeedback": "Compte jusqu’à 5. Dis-tu 4 avant 5 ?"
+    },
+    {
+      "text": "5",
+      "basket": "5 ou plus",
+      "correctFeedback": "Oui ! 5 va avec 5 ou plus.",
+      "retryFeedback": "Regarde bien le nom des paniers : 5 n’est pas plus petit que 5."
+    }
+  ],
+  "vocabularyVersion": 1,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["counting"]
+    }
+  ]
+}
