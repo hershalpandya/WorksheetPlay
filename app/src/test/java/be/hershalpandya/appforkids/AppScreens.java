@@ -27,8 +27,6 @@ import org.robolectric.Robolectric;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.shadows.ShadowDialog;
-import org.robolectric.util.ReflectionHelpers;
-import org.robolectric.util.ReflectionHelpers.ClassParameter;
 
 /**
  * Drives the real {@link MainActivity} the way a child or parent would, then records each screen.
@@ -67,9 +65,9 @@ final class AppScreens {
     SystemBars.simulate(Device.STATUS_BAR_DP, Device.NAVIGATION_BAR_DP);
     // A fixed seed keeps the parent check's question, and so its screenshot, the same each run.
     MainActivity.parentQuestions = new Random(52);
-    // Still screens: Robolectric plays an animation by moving the clock, which would change the
-    // play time and read-aloud rings the screenshots record. SnailCheerTest turns them back on.
-    animatorDurationScale(0f);
+    // Still screens: Robolectric plays the snail's cheer by moving the clock, which would change
+    // the play time and read-aloud rings the screenshots record. SnailCheerTest turns it on.
+    Cheer.enabled = false;
     controller = Robolectric.buildActivity(MainActivity.class).setup();
     activity = controller.get();
     idle();
@@ -250,12 +248,6 @@ final class AppScreens {
     }
     idle();
     return this;
-  }
-
-  /** What « Animator duration scale » in developer options sets; 0 turns animations off. */
-  static void animatorDurationScale(float scale) {
-    ReflectionHelpers.callStaticMethod(
-        ValueAnimator.class, "setDurationScale", ClassParameter.from(float.class, scale));
   }
 
   /** The cheer started on a picture on screen, such as the snail's (#221), or null. */

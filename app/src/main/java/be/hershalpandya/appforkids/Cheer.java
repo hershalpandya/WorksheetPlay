@@ -25,6 +25,12 @@ final class Cheer {
 
   private static final float WIGGLE_DEGREES = 6;
 
+  /**
+   * Off only in the JVM screen tests: Robolectric plays an animation by moving its clock, which
+   * would change the play time and read-aloud rings their screenshots record.
+   */
+  static boolean enabled = true;
+
   private Cheer() {}
 
   /**
@@ -33,7 +39,7 @@ final class Cheer {
    * does a system with animations off.
    */
   static void play(View snail, boolean earnedNow) {
-    if (snail == null || !earnedNow || !animationsOn(snail.getContext())) return;
+    if (snail == null || !earnedNow || !enabled || !animationsOn(snail.getContext())) return;
     float hop = -HOP_DP * snail.getResources().getDisplayMetrics().density;
     ObjectAnimator cheer =
         ObjectAnimator.ofPropertyValuesHolder(

@@ -16,6 +16,8 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
+import org.robolectric.util.ReflectionHelpers;
+import org.robolectric.util.ReflectionHelpers.ClassParameter;
 
 /**
  * The clay snail hops once, briefly, after a right answer and at the end of a game (#221). It stays
@@ -45,14 +47,22 @@ public final class SnailCheerTest {
 
   @After
   public void restore() {
-    AppScreens.animatorDurationScale(1f);
+    animatorDurationScale(1f);
     GameRound.shuffler = shuffler;
+  }
+
+  /** What « Animator duration scale » in developer options sets; 0 turns animations off. */
+  private static void animatorDurationScale(float scale) {
+    ReflectionHelpers.callStaticMethod(
+        ValueAnimator.class, "setDurationScale", ClassParameter.from(float.class, scale));
   }
 
   /** The first question, with animations on as the system's default, unless turned off. */
   private AppScreens firstQuestion(boolean animations) {
     AppScreens app = new AppScreens(Device.TABLET_100).launch();
-    AppScreens.animatorDurationScale(animations ? 1f : 0f);
+    // The screen tests keep the cheer off; this test is about it.
+    Cheer.enabled = true;
+    animatorDurationScale(animations ? 1f : 0f);
     return app.addChild("Zoe").tap("Zoe").tap(P1_GAME).tap("Jouer");
   }
 
