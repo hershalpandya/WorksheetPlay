@@ -1766,6 +1766,7 @@ public final class MainActivity extends Activity {
     if (guide != null) brand.addView(guide, new LinearLayout.LayoutParams(dp(64), dp(64)));
     TextView identity = text(getString(R.string.app_name), 26, c.brand());
     identity.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
+    identity.setTag(LOGOTYPE);
     LinearLayout.LayoutParams identityParams = new LinearLayout.LayoutParams(-2, -2);
     identityParams.setMarginStart(dp(guide != null ? 12 : 0));
     brand.addView(identity, identityParams);
@@ -1774,6 +1775,12 @@ public final class MainActivity extends Activity {
     }
     return content;
   }
+
+  /**
+   * Tags the app's name beside the snail: a logotype, which WCAG exempts from contrast (#210). The
+   * accessibility checks skip it.
+   */
+  static final String LOGOTYPE = "logotype";
 
   private LinearLayout card(LinearLayout parent, int color) {
     LinearLayout card = new LinearLayout(this);
