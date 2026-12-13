@@ -8,17 +8,17 @@ Family decisions of 27 November 2026, now implemented: save each child's best re
 
 Labels are quoted from Petits Pas; Kleine Stapjes and Little Steps show the same screens in their own language.
 
-1. Every fresh launch opens « Qui va jouer ? », listing each child's name as a large button and stating that profiles stay on the device. With no children it asks the child to fetch a parent. The app restores the selected child only after a configuration change such as rotation; after any other restart the chooser opens again.
+1. Every fresh launch opens « Qui va jouer ? », listing each child's name as a large button and stating that profiles stay on the device. With no children it asks the child to ask a parent to add one. The app restores the selected child only after a configuration change such as rotation; after any other restart the chooser opens again.
 2. **Ajouter un enfant** opens the parent check. After it passes, the parent types a first name or nickname. The app trims surrounding spaces and rejects an empty name, a name longer than 40 UTF-16 characters, a name with control characters, and a name that matches an existing one ignoring case; each rejection keeps the dialog open with a message.
 3. Choosing a name opens the game catalogue, which shows « Pour _name_ » and **Changer d'enfant**. That button appears only on the catalogue, never during a game.
 4. **Changer d'enfant** returns to the chooser and deletes nothing. A game left part-way keeps its saved place for that child only.
-5. **Espace parents**, a smaller button at the end of the chooser, opens the parent check, then a page with the automatic-audio switch and, for each child, their results, a **Supprimer** button and a **Réinitialiser les résultats** button. Each asks for confirmation and Cancel changes nothing.
+5. **Espace parents**, a smaller button at the end of the chooser, opens the parent check, then a page with the automatic-audio switch and, for each child, their results, a **Supprimer** _name_ button and a **Réinitialiser les résultats et la progression** button. Each asks for confirmation and Cancel changes nothing.
 
 The parent check asks an adult-level sum of two two-digit numbers, such as 38 + 47, or a times-table product such as 7 × 8. Every answer has at least two digits, and the question differs from the previous one. A wrong answer clears the field, shows « Essaie encore. » and allows another try. It keeps young children from routinely adding, deleting or resetting; it is not identity verification or a security boundary, and on a shared device any child can select any name.
 
 ## What is stored
 
-Everything is in one app-private SharedPreferences file of the app's main screen. There is no database, no other file and no server.
+Everything is in one app-private SharedPreferences file of the app's main screen. The family apps keep no database, no other file and no server.
 
 | Data                 | Contents                                                                                                                                                                                      | Lifecycle                                                                                                                                                                                                                                                                                                                                            |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -31,15 +31,15 @@ No answer text, answer history, dates or timestamps are stored. While the app ru
 
 ## Deletion and damaged data
 
-- **Supprimer** removes the child's profile, results and saved places in one storage commit. Other children and the games remain. Adding the same name later creates a new ID with no old results.
-- **Réinitialiser les résultats** removes one child's results and saved places and keeps the profile.
+- **Supprimer** _name_ removes the child's profile, results and saved places in one storage commit. Other children and the games remain. Adding the same name later creates a new ID with no old results.
+- **Réinitialiser les résultats et la progression** removes one child's results and saved places and keeps the profile.
 - If the profile list cannot be read, the app does not overwrite it. After the parent check and a warning, a parent can erase all profiles, results and saved places.
 - If results or saved places cannot be read, a parent can repair them after the parent check: readable entries are kept, unreadable ones are lost. Deletion waits until results are readable, so it never leaves orphaned results.
 - Uninstalling the app or clearing its data removes everything.
 
 ## Storage, backup and network boundary
 
-- **Nothing leaves the device.** The release APK asks for no Android permission other than the signature-level one that AndroidX Core declares for the app itself; it has no `INTERNET` permission, so it cannot open a network connection. It has no analytics, ads, crash reporting, accounts, cloud sync or export. Its only runtime library is AndroidX Core.
+- **Nothing leaves the device.** The release APK asks for no Android permission other than the signature-level one that AndroidX Core declares for the app itself; it has no `INTERNET` permission, so it cannot open a network connection. It has no analytics, ads, crash reporting, accounts, cloud sync or export. Its only declared library is AndroidX Core, with the AndroidX libraries it depends on.
 - **Backup and transfer are excluded.** The manifest sets `allowBackup="false"`, and the Android 12+ data extraction rules exclude every domain from both cloud backup and device transfer. A new device or a reinstall starts with no profiles. The checks on the family tablet (Android 12) and on emulators from Android 6 to 15 found no profile restored; real device-to-device transfer, such as Samsung Smart Switch, is untested ([ADR 0001](adr/0001-single-family-tablet.md)).
 - **Logs carry no names.** The app's log messages cover catalogue loading, saving a round's place and read-aloud clips, and none includes a child's name or ID.
 - App-private storage separates the data from ordinary other apps, not from someone holding the unlocked device or using privileged tools.
