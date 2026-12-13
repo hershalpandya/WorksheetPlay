@@ -54,6 +54,9 @@ def capture(game: dict[str, Any], vocabulary: AppVocabulary) -> dict[str, Any]:
         game["completionMessage"] = vocabulary.strings({key})[key]
     game_id = game["id"]
     clips = {f"game-{game_id}-{part}" for part in ("title", "instructions")}
+    # Story clips are optional: a line without one is captured as missing and gets no 🔊.
+    if "story" in game:
+        clips.update(f"game-{game_id}-story-{line}" for line in ("intro", "ending"))
     if "clip" not in game.get("presentation", {}).get("workedExample", {}):
         clips.add(f"game-{game_id}-worked-example")
     # Retry clips are addressed by position for question, matching and sorting games.

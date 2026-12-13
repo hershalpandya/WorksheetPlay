@@ -69,10 +69,11 @@ for verb practice and the [feedback wording rules](../../../docs/feedback-wordin
 - Vary the task for each concept. Use fill-the-gap, picture-to-answer, matching or a verb table
   with a gap through the supported mechanics. Use [sorting](../../../docs/game-mechanics.md#sorting)
   when the child puts each item into one of two or three groups (masculine or feminine, odd or
-  even, living or not). Snail stories are pending
-  [#222](https://github.com/hershalpandya/WorksheetPlay/issues/222) and
-  [#224](https://github.com/hershalpandya/WorksheetPlay/issues/224). Once both are merged, add a
-  short snail story.
+  even, living or not).
+- Give each game a short snail `story`: an `intro` the clay snail tells before play and an `ending`
+  after it, tied to the task and written to the [story-line rules](../../../docs/feedback-wording.md#story-lines).
+  Its lines go through the language review with the rest of the game; recordings for them are
+  optional.
 - Give every question three forms with different wording. For tap-to-choose, write the base
   question and two variations, with equivalent skill and difficulty. For matching, provide the
   base set and two equally sized `pairVariations` sets with different words. For sorting, provide
@@ -131,8 +132,8 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    bundle reviewed WebPs with the [art manifest workflow](../../../docs/game-art.md#draw-and-approve-pictures).
 2. **Before audio.** Save and play each game with its approved pictures bundled. Leave new clip
    references out of this revision. Check the title, card, year and classification in the catalogue. Open through the normal entry point and play each
-   game against its answer key through wrong answers, retries, correct feedback, completion and
-   replay. Check picture legibility and accessibility. For moves, check the old and new year
+   game against its answer key through the story intro, wrong answers, retries, correct feedback,
+   completion with the story ending, and replay. Check picture legibility and accessibility. For moves, check the old and new year
    filters and confirm every moved ID is still present exactly once.
 3. **Record and review.** Inventory the exact displayed text and clip keys for every form,
    including all answer choices and matching tiles. Include instructions, worked examples and

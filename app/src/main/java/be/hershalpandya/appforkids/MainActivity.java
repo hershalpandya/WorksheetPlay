@@ -572,6 +572,7 @@ public final class MainActivity extends Activity {
       case INSTRUCTIONS:
         Panes instructions = panes(content, 3, 2);
         speakers.add(heading(instructions.start, game.title, 38), gameClip(game, "title"));
+        if (game.story != null) storyLine(instructions.start, game.story.intro(), false);
         LinearLayout example = card(instructions.start, c.task());
         speakers.add(body(example, game.instructions), gameClip(game, "instructions"));
         TextView workedExample = heading(example, game.workedExample, 28);
@@ -580,7 +581,7 @@ public final class MainActivity extends Activity {
           speakers.add(workedExample, gameClip(game, "worked-example"));
         }
         if (game.picture != null) picture(example, game.picture, 220);
-        mascot(instructions.start, false, 150);
+        if (game.story == null) mascot(instructions.start, false, 150);
         speakers.add(
             button(
                 instructions.end,
@@ -605,7 +606,11 @@ public final class MainActivity extends Activity {
         Panes complete = panes(content, 3, 2);
         speakers.add(heading(complete.start, getString(R.string.game_over), 42), "game-over");
         present(body(complete.start, game.completionMessage), game.completionPresentation);
-        mascot(complete.start, true, 230);
+        if (game.story != null) {
+          storyLine(complete.start, game.story.ending(), true);
+        } else {
+          mascot(complete.start, true, 230);
+        }
         speakers.add(
             button(
                 complete.end,
@@ -2136,6 +2141,32 @@ public final class MainActivity extends Activity {
     LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(height));
     params.topMargin = dp(16);
     parent.addView(guide, params);
+  }
+
+  /**
+   * A story line told by the guide: on a wide screen the snail stands beside it, waiting before
+   * play and cheering after it; on a phone the words stand alone (C4). The line gets a 🔊 only when
+   * its own clip, such as {@code game-<id>-story-intro}, is approved.
+   */
+  private void storyLine(LinearLayout parent, String line, boolean ending) {
+    LinearLayout card = card(parent, c.surface());
+    LinearLayout words = card;
+    ImageView guide = wideScreen() ? picture(Look.mascot(ending)) : null;
+    if (guide != null) {
+      LinearLayout row = new LinearLayout(this);
+      row.setOrientation(LinearLayout.HORIZONTAL);
+      row.setGravity(Gravity.CENTER_VERTICAL);
+      row.setBaselineAligned(false);
+      card.addView(row, new LinearLayout.LayoutParams(-1, -2));
+      int size = ending ? 150 : 110;
+      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(size), dp(size));
+      params.setMarginEnd(dp(16));
+      row.addView(guide, params);
+      words = new LinearLayout(this);
+      words.setOrientation(LinearLayout.VERTICAL);
+      row.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
+    }
+    speakers.add(body(words, line), gameClip(game, ending ? "story-ending" : "story-intro"));
   }
 
   /** Where a game card's title button goes, and where its labels and result go. */
