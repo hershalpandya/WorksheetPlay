@@ -16,7 +16,7 @@ We give the app four looks the parent switches in « Espace parents ». Each is 
 `Look.java`, a chunky "press-down" button shape, and four pictures: a backdrop, a guide in two
 moods and a counting star. Every game also gets one card picture. The pictures are drawn with
 Gemini by `scripts/game_art.py`, approved by the parent and bundled, like the [read-aloud
-clips](../read-aloud.md). The worksheet-to-game workflow draws a card picture for each new game,
+clips](../read-aloud.md). The create-game workflow draws a card picture for each new game,
 so new games arrive as lively as the starters.
 
 The choice of looks follows a review of the current app by three agents and published studies:

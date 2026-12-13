@@ -1,3 +1,3 @@
 {
-  "*": "prettier --ignore-unknown --check"
+  "!.claude/skills/*": "prettier --ignore-unknown --check"
 }

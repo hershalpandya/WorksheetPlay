@@ -2,6 +2,8 @@
 
 # WorksheetPlay: security and children's-privacy review
 
+References to the former worksheet authoring skill describe the workflow before create-game.
+
 Scope: read-only review of the repo at the worktree root. Paths are relative to it. Not legal advice. Items marked VERIFY were not checked against live policy or a device.
 
 ## 1. Verdict
@@ -139,7 +141,7 @@ This means adding `android.permission.INTERNET`. From then on, every Play Data s
   - for audio, the transcription round-trip and a listen. A TTS model can misread silently or inject odd content;
   - for a new provider, rerun a fixed regression set of prompts and compare, since behaviour shifts between versions.
 - **Licensing and provenance.** Terms differ per provider (ownership, commercial use, whether outputs may be redistributed in an app, restrictions on training competing models, and indemnities). Record per asset: provider, model and version, date, terms version and the licence conclusion, in a machine-readable file (for example `provenance.json` beside the approvals), and update `docs/third-party-notices.md`. Review the terms for each new provider before first use. Copyright in AI output is uncertain or absent in several jurisdictions, so state honestly that the project can grant only the rights it holds (the notices already say this). A voice that imitates a real person is out. Keep to stock voices.
-- **Data going to providers.** Prompts and worksheets sent to a provider must contain no child data. A parent-supplied worksheet photo (for the `worksheet-to-game` flow) may contain a child's name or handwriting. Strip or crop before upload, and check provider data-retention and training terms (paid tier versus free tier differ). Never send a child profile or results.
+- **Data going to providers.** Prompts and worksheets sent to a provider must contain no child data. A parent-supplied worksheet photo (for the former worksheet authoring skill flow) may contain a child's name or handwriting. Strip or crop before upload, and check provider data-retention and training terms (paid tier versus free tier differ). Never send a child profile or results.
 
 ### Q9. Language packs from outside contributors
 
