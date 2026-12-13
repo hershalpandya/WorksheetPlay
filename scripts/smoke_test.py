@@ -601,7 +601,9 @@ def bundled_game(game_id: str) -> dict[str, Any]:
 
 
 def classification_label(subject: str, topic: str | None = None) -> str:
-    vocabulary = json.loads((APP.assets / "classification-v1.json").read_text())
+    # Later vocabularies only add labels, so the newest one names every subject and topic.
+    newest = max(APP.assets.glob("classification-v*.json"), key=lambda path: int(path.stem[16:]))
+    vocabulary = json.loads(newest.read_text())
     entry = vocabulary["subjects"][subject]
     return str(entry["label"] if topic is None else entry["topics"][topic])
 

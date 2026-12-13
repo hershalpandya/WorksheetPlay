@@ -33,6 +33,9 @@ FEEDBACK_ROLES = {"correctFeedback", "retryFeedback"}
 
 CLASSIFICATION_STRINGS = {"subject_topics", "topic_separator", "subject_separator", "unclassified"}
 
+# A question or a matching game has at most four other forms, so five in all.
+MAX_VARIATIONS = 4
+
 
 class GameError(DataError):
     """A game definition that does not fit the format or its app."""
@@ -230,8 +233,8 @@ def validate_questions(
         validate_question(question, location, game_id, question_fields, approved_art=approved_art)
         if "variations" in question:
             variations = question["variations"]
-            if not isinstance(variations, list) or not 1 <= len(variations) <= 2:
-                raise GameError(f"{location}.variations: provide one or two variations")
+            if not isinstance(variations, list) or not 1 <= len(variations) <= MAX_VARIATIONS:
+                raise GameError(f"{location}.variations: provide one to four variations")
             for number, variation in enumerate(variations, 1):
                 validate_question(
                     variation,
@@ -373,8 +376,8 @@ def validate_cake_diagrams(diagrams: Any, location: str) -> None:
 def validate_pair_variations(game: dict[str, Any]) -> None:
     source = game.get("id", "game")
     sets = game["pairVariations"]
-    if not isinstance(sets, list) or not 1 <= len(sets) <= 2:
-        raise GameError(f"{source}.pairVariations: provide one or two sets of pairs")
+    if not isinstance(sets, list) or not 1 <= len(sets) <= MAX_VARIATIONS:
+        raise GameError(f"{source}.pairVariations: provide one to four sets of pairs")
     for number, pairs in enumerate(sets, 1):
         location = f"{source}.pairVariations[{number}]"
         validate_pairs(pairs, location, game["id"])

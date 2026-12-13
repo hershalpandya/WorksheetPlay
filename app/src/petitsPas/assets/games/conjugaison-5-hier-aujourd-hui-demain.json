@@ -31,6 +31,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-1"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
         }
       },
       "prompt": "Nous irons à la mer. À quel temps est le verbe ?",
@@ -53,6 +62,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-31"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
             }
           }
         },
@@ -72,6 +90,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-32"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
             }
           }
         }
@@ -90,6 +117,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-2"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
         }
       },
       "prompt": "Tu as pris ton sac. À quel temps est le verbe ?",
@@ -112,6 +148,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-33"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
             }
           }
         },
@@ -131,6 +176,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-34"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
             }
           }
         }
@@ -149,6 +203,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-3"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
         }
       },
       "prompt": "Elles veulent jouer. À quel temps est le verbe ?",
@@ -171,6 +234,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-35"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
             }
           }
         },
@@ -190,6 +262,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-36"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
             }
           }
         }
@@ -208,6 +289,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-4"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
         }
       },
       "prompt": "Je serai grand. À quel temps est le verbe ?",
@@ -230,6 +320,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-37"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
             }
           }
         },
@@ -249,6 +348,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-38"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
             }
           }
         }
@@ -267,6 +375,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-5"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
         }
       },
       "prompt": "Vous avez vu le film. À quel temps est le verbe ?",
@@ -289,6 +406,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-39"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
             }
           }
         },
@@ -308,6 +434,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-40"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
             }
           }
         }
@@ -326,6 +461,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-6"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
         }
       },
       "prompt": "Il fait beau. À quel temps est le verbe ?",
@@ -348,6 +492,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-41"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
             }
           }
         },
@@ -367,6 +520,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-42"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
             }
           }
         }
@@ -385,6 +547,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-7"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
         }
       },
       "prompt": "Nous avons dit merci. À quel temps est le verbe ?",
@@ -407,6 +578,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-43"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
             }
           }
         },
@@ -426,6 +606,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-44"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-a647760831"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-8dd9ce7300"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-0f0d6c5c3f"
             }
           }
         }
@@ -444,6 +633,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-8"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-2cbab482cc"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-67403bfdba"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-5be58a3a0e"
         }
       },
       "prompt": "Hier, elle … bonjour. Quelle forme va avec le mot du temps ?",
@@ -466,6 +664,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-47"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-bbcf74501b"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-23feebe2c1"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-c907e33e59"
             }
           }
         },
@@ -485,6 +692,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-50"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-cce10947ee"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-975bc7936f"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-2632605a30"
             }
           }
         }
@@ -503,6 +719,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-9"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-99365bec5e"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-2c2a89c1c4"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-6f41bff1b2"
         }
       },
       "prompt": "Demain, tu … huit ans. Quelle forme va avec le mot du temps ?",
@@ -525,6 +750,15 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-69"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-12266cff89"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-246a3aab6d"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-013659bd76"
             }
           }
         },
@@ -544,6 +778,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-55"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-4ba0571b42"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-67d73f457f"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-194ae93af1"
             }
           }
         }
@@ -562,6 +805,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-10"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-24bd21459f"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-7e692b3952"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-e7d63fe4b8"
         }
       },
       "prompt": "En ce moment, nous … ensemble. Quelle forme va avec le mot du temps ?",
@@ -584,6 +836,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-57"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-39ed4115cc"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-e8b9499031"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-038d689119"
             }
           }
         },
@@ -603,6 +864,15 @@
             },
             "prompt": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-70"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-9e8080e3cc"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-caaa3b67c7"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-7470265b23"
             }
           }
         }
@@ -621,6 +891,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-11"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-72cb7da262"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-e772dcc00c"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-ebfb82bf97"
         }
       },
       "prompt": "En ce moment, vous … une photo. Quelle forme va avec le mot du temps ?",
@@ -643,6 +922,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-60"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-d7edaceef8"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-5be58a3a0e"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-bc354c91f9"
             }
           }
         },
@@ -662,6 +950,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-62"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-194ae93af1"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-ad7677c0f2"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-c23a54bbd5"
             }
           }
         }
@@ -680,6 +977,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-12"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-4ba0571b42"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-67d73f457f"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-291c1d8e18"
         }
       },
       "prompt": "Hier, ils … un renard. Quelle forme va avec le mot du temps ?",
@@ -702,6 +1008,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-65"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-72cb7da262"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-e772dcc00c"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-ebfb82bf97"
             }
           }
         },
@@ -721,17 +1036,26 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-68"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-e63c831418"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-9dc2f561c2"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-clip-28156a5e09"
             }
           }
         }
       ]
     }
   ],
-  "revision": 5,
+  "revision": 6,
   "schemaVersion": 2,
   "title": "Conjugaison 5 : hier, aujourd’hui, demain",
   "type": "tap-to-choose",
   "vocabularyVersion": 4,
   "workedExample": "Exemple : « Nous irons au parc. » → futur, car on peut dire demain.",
-  "year": "P3"
+  "year": "P4"
 }

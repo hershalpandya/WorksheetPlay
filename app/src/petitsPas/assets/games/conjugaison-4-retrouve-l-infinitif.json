@@ -7,8 +7,8 @@
   ],
   "completionMessage": "Bravo, tu as retrouvé l’infinitif de chaque verbe !",
   "id": "conjugaison-4-retrouve-l-infinitif",
-  "instructions": "Touche un verbe conjugué à gauche, puis son infinitif à droite. Astuce : dis « il faut … ».",
-  "objective": "Associe chaque verbe conjugué à son infinitif.",
+  "instructions": "Touche un verbe à gauche, puis son infinitif à droite. L’infinitif, c’est le nom du verbe, comme chanter. Astuce : dis « il faut … ».",
+  "objective": "Associe chaque verbe au présent à son infinitif.",
   "pairs": [
     {
       "correctFeedback": "Oui ! Ils vont : il faut aller.",
@@ -17,54 +17,58 @@
         "correctFeedback": {
           "clip": "game-conjugaison-4-retrouve-l-infinitif-correct-1"
         },
+        "left": {
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-64c700d2be"
+        },
+        "right": {
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-3f7a5e6185"
+        },
         "retryFeedback": {
-          "clip": "game-conjugaison-4-retrouve-l-infinitif-retry-1"
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-cf57665e9d"
         }
       },
-      "retryFeedback": "Pense à « nous allons » : cherche l’infinitif qui commence de la même façon.",
+      "retryFeedback": "Pense à « nous allons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
       "right": "aller"
     },
     {
-      "correctFeedback": "Oui ! Nous ferons : il faut faire.",
-      "left": "nous ferons",
+      "left": "tu fais",
+      "right": "faire",
+      "correctFeedback": "Oui ! Tu fais : il faut faire.",
+      "retryFeedback": "Pense à « nous faisons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
       "presentation": {
+        "left": {
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-77b2beee7d"
+        },
+        "right": {
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-9d62f39f91"
+        },
         "correctFeedback": {
-          "clip": "game-conjugaison-4-retrouve-l-infinitif-correct-2"
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-d7d18ea003"
         },
         "retryFeedback": {
-          "clip": "game-conjugaison-4-retrouve-l-infinitif-retry-2"
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-b9c3311b75"
         }
-      },
-      "retryFeedback": "Pense à « nous faisons » : cherche l’infinitif qui commence de la même façon.",
-      "right": "faire"
+      }
     },
     {
-      "correctFeedback": "Oui ! Tu as pris : il faut prendre.",
-      "left": "tu as pris",
+      "left": "elle prend",
+      "right": "prendre",
+      "correctFeedback": "Oui ! Elle prend : il faut prendre.",
+      "retryFeedback": "Pense à « nous prenons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
       "presentation": {
+        "left": {
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-f9c1449b16"
+        },
+        "right": {
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-f5cf5e12c1"
+        },
         "correctFeedback": {
-          "clip": "game-conjugaison-4-retrouve-l-infinitif-correct-3"
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-797bde5bd9"
         },
         "retryFeedback": {
-          "clip": "game-conjugaison-4-retrouve-l-infinitif-retry-3"
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-18714d2c7d"
         }
-      },
-      "retryFeedback": "Pense à « pris » : cherche l’infinitif qui commence de la même façon.",
-      "right": "prendre"
-    },
-    {
-      "correctFeedback": "Oui ! Elle peut : il faut pouvoir.",
-      "left": "elle peut",
-      "presentation": {
-        "correctFeedback": {
-          "clip": "game-conjugaison-4-retrouve-l-infinitif-correct-4"
-        },
-        "retryFeedback": {
-          "clip": "game-conjugaison-4-retrouve-l-infinitif-retry-4"
-        }
-      },
-      "retryFeedback": "Pense à « nous pouvons » : cherche l’infinitif qui commence de la même façon.",
-      "right": "pouvoir"
+      }
     },
     {
       "correctFeedback": "Oui ! Vous dites : il faut dire.",
@@ -73,26 +77,58 @@
         "correctFeedback": {
           "clip": "game-conjugaison-4-retrouve-l-infinitif-correct-5"
         },
+        "left": {
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-7f513a2109"
+        },
+        "right": {
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-2419cac36f"
+        },
         "retryFeedback": {
-          "clip": "game-conjugaison-4-retrouve-l-infinitif-retry-5"
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-7c9cf18601"
         }
       },
-      "retryFeedback": "Pense à « nous disons » : cherche l’infinitif qui commence de la même façon.",
+      "retryFeedback": "Pense à « nous disons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
       "right": "dire"
     },
     {
-      "correctFeedback": "Oui ! Je verrai : il faut voir.",
-      "left": "je verrai",
+      "left": "je veux",
+      "right": "vouloir",
+      "correctFeedback": "Oui ! Je veux : il faut vouloir.",
+      "retryFeedback": "Pense à « nous voulons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
       "presentation": {
+        "left": {
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-fa5c239ea4"
+        },
+        "right": {
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-1623eb89b0"
+        },
         "correctFeedback": {
-          "clip": "game-conjugaison-4-retrouve-l-infinitif-correct-6"
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-335fcc6d0a"
         },
         "retryFeedback": {
-          "clip": "game-conjugaison-4-retrouve-l-infinitif-retry-6"
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-589a79e0cf"
         }
-      },
-      "retryFeedback": "Pense à « nous voyons » : cherche l’infinitif qui commence de la même façon.",
-      "right": "voir"
+      }
+    },
+    {
+      "left": "ils ont",
+      "right": "avoir",
+      "correctFeedback": "Oui ! Ils ont : il faut avoir.",
+      "retryFeedback": "Pense à « nous avons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+      "presentation": {
+        "left": {
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-45ef1c0714"
+        },
+        "right": {
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-00300ba478"
+        },
+        "correctFeedback": {
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-2689378ea4"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-fe9e60a853"
+        }
+      }
     }
   ],
   "presentation": {
@@ -103,9 +139,9 @@
       "clip": "game-conjugaison-4-retrouve-l-infinitif-worked-example"
     }
   },
-  "revision": 6,
+  "revision": 7,
   "schemaVersion": 2,
-  "title": "Conjugaison 4 : retrouve l’infinitif",
+  "title": "Le présent 7 : retrouve l’infinitif",
   "type": "matching",
   "vocabularyVersion": 4,
   "workedExample": "Exemple : nous sommes ↔ être",
@@ -113,172 +149,488 @@
   "pairVariations": [
     [
       {
-        "left": "ils viennent",
+        "left": "je vais",
+        "right": "aller",
+        "correctFeedback": "Oui ! Je vais : il faut aller.",
+        "retryFeedback": "Pense à « nous allons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-959876647a"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-3f7a5e6185"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-df6c2bc38f"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-cf57665e9d"
+          }
+        }
+      },
+      {
+        "left": "ils font",
+        "right": "faire",
+        "correctFeedback": "Oui ! Ils font : il faut faire.",
+        "retryFeedback": "Pense à « nous faisons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-91261b05c1"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-9d62f39f91"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-96265acae6"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-b9c3311b75"
+          }
+        }
+      },
+      {
+        "left": "tu peux",
+        "right": "pouvoir",
+        "correctFeedback": "Oui ! Tu peux : il faut pouvoir.",
+        "retryFeedback": "Pense à « nous pouvons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-aabc0b1341"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-3db01bf62a"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-d061eb5c92"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-8293c7d0ea"
+          }
+        }
+      },
+      {
+        "left": "nous venons",
         "right": "venir",
-        "correctFeedback": "Oui ! Ils viennent : il faut venir.",
-        "retryFeedback": "Pense à « nous venons » : cherche l’infinitif qui commence de la même façon.",
+        "correctFeedback": "Oui ! Nous venons : il faut venir.",
+        "retryFeedback": "Cherche l’infinitif qui commence par les deux mêmes lettres que « venons ».",
         "presentation": {
-          "retryFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-1"
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-6c16028718"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-2b89b88600"
           },
           "correctFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-2"
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-5ce9aaf389"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-8c20988051"
           }
         }
       },
       {
-        "left": "nous voudrons",
-        "right": "vouloir",
-        "correctFeedback": "Oui ! Nous voudrons : il faut vouloir.",
-        "retryFeedback": "Pense à « nous voulons » : cherche l’infinitif qui commence de la même façon.",
+        "left": "elle voit",
+        "right": "voir",
+        "correctFeedback": "Oui ! Elle voit : il faut voir.",
+        "retryFeedback": "Pense à « nous voyons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
         "presentation": {
-          "retryFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-3"
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-0ba480bc10"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-f61d9bebb3"
           },
           "correctFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-4"
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-d579090d95"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-b8c34ba34b"
           }
         }
       },
       {
-        "left": "tu as mis",
-        "right": "mettre",
-        "correctFeedback": "Oui ! Tu as mis : il faut mettre.",
-        "retryFeedback": "Pense à « nous mettons » : cherche l’infinitif qui commence de la même façon.",
+        "left": "vous chantez",
+        "right": "chanter",
+        "correctFeedback": "Oui ! Vous chantez : il faut chanter.",
+        "retryFeedback": "Pense à « nous chantons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
         "presentation": {
-          "retryFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-5"
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-680b4292dd"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-b2754abcc4"
           },
           "correctFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-6"
-          }
-        }
-      },
-      {
-        "left": "elle sait",
-        "right": "savoir",
-        "correctFeedback": "Oui ! Elle sait : il faut savoir.",
-        "retryFeedback": "Pense à « nous savons » : cherche l’infinitif qui commence de la même façon.",
-        "presentation": {
-          "retryFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-7"
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-5a01c3c81c"
           },
-          "correctFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-8"
-          }
-        }
-      },
-      {
-        "left": "vous lisez",
-        "right": "lire",
-        "correctFeedback": "Oui ! Vous lisez : il faut lire.",
-        "retryFeedback": "Pense à « nous lisons » : cherche l’infinitif qui commence de la même façon.",
-        "presentation": {
           "retryFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-9"
-          },
-          "correctFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-10"
-          }
-        }
-      },
-      {
-        "left": "j’écrirai",
-        "right": "écrire",
-        "correctFeedback": "Oui ! J’écrirai : il faut écrire.",
-        "retryFeedback": "Pense à « nous écrivons » : cherche l’infinitif qui commence de la même façon.",
-        "presentation": {
-          "retryFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-11"
-          },
-          "correctFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-12"
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-4afefca74a"
           }
         }
       }
     ],
     [
       {
-        "left": "elles partent",
-        "right": "partir",
-        "correctFeedback": "Oui ! Elles partent : il faut partir.",
-        "retryFeedback": "Pense à « nous partons » : cherche l’infinitif qui commence de la même façon.",
+        "left": "ils viennent",
+        "right": "venir",
+        "correctFeedback": "Oui ! Ils viennent : il faut venir.",
+        "retryFeedback": "Pense à « nous venons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
         "presentation": {
-          "retryFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-13"
-          },
           "correctFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-14"
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-2"
+          },
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-b34648f933"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-2b89b88600"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-bf733159ba"
           }
         }
       },
       {
-        "left": "nous devrons",
-        "right": "devoir",
-        "correctFeedback": "Le verbe conjugué est « devrons ». Son infinitif est devoir.",
-        "retryFeedback": "Pense à « nous devons » : cherche l’infinitif qui commence de la même façon.",
+        "left": "tu veux",
+        "right": "vouloir",
+        "correctFeedback": "Oui ! Tu veux : il faut vouloir.",
+        "retryFeedback": "Pense à « nous voulons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
         "presentation": {
-          "retryFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-15"
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-0e71388017"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-1623eb89b0"
           },
           "correctFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-16"
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-a0e30beb9d"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-589a79e0cf"
           }
         }
       },
       {
-        "left": "j’ai ouvert",
-        "right": "ouvrir",
-        "correctFeedback": "Oui ! J’ai ouvert : il faut ouvrir.",
-        "retryFeedback": "Pense à « nous ouvrons » : cherche l’infinitif qui commence de la même façon.",
+        "left": "il dit",
+        "right": "dire",
+        "correctFeedback": "Oui ! Il dit : il faut dire.",
+        "retryFeedback": "Pense à « nous disons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
         "presentation": {
-          "retryFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-17"
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-0bb188bdd1"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-2419cac36f"
           },
           "correctFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-18"
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-b78c2ee015"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-7c9cf18601"
           }
         }
       },
       {
-        "left": "tu sortiras",
-        "right": "sortir",
-        "correctFeedback": "Oui ! Tu sortiras : il faut sortir.",
-        "retryFeedback": "Pense à « nous sortons » : cherche l’infinitif qui commence de la même façon.",
+        "left": "nous prenons",
+        "right": "prendre",
+        "correctFeedback": "Oui ! Nous prenons : il faut prendre.",
+        "retryFeedback": "Cherche l’infinitif qui commence par les deux mêmes lettres que « prenons ».",
         "presentation": {
-          "retryFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-19"
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-72e20a6045"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-f5cf5e12c1"
           },
           "correctFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-20"
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-36a7ed7dfe"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-c59baa0a84"
           }
         }
       },
       {
-        "left": "il a tenu",
-        "right": "tenir",
-        "correctFeedback": "Oui ! Il a tenu : il faut tenir.",
-        "retryFeedback": "Pense à « nous tenons » : cherche l’infinitif qui commence de la même façon.",
+        "left": "j’ai",
+        "right": "avoir",
+        "correctFeedback": "Oui ! J’ai : il faut avoir.",
+        "retryFeedback": "Pense à « nous avons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
         "presentation": {
-          "retryFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-21"
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-c4bc641e97"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-00300ba478"
           },
           "correctFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-22"
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-03a8dbacee"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-fe9e60a853"
           }
         }
       },
       {
-        "left": "vous courez",
-        "right": "courir",
-        "correctFeedback": "Oui ! Vous courez : il faut courir.",
-        "retryFeedback": "Pense à « nous courons » : cherche l’infinitif qui commence de la même façon.",
+        "left": "elles dansent",
+        "right": "danser",
+        "correctFeedback": "Oui ! Elles dansent : il faut danser.",
+        "retryFeedback": "Pense à « nous dansons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
         "presentation": {
-          "retryFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-23"
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-fa3b891816"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-8b03b1b6c6"
           },
           "correctFeedback": {
-            "clip": "game-conjugaison-4-retrouve-l-infinitif-variation-audio-24"
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-5c9d531edc"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-7569d296ec"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "left": "vous allez",
+        "right": "aller",
+        "correctFeedback": "Oui ! Vous allez : il faut aller.",
+        "retryFeedback": "Pense à « nous allons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-5bff0e2420"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-3f7a5e6185"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-722ce97b83"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-cf57665e9d"
+          }
+        }
+      },
+      {
+        "left": "ils peuvent",
+        "right": "pouvoir",
+        "correctFeedback": "Oui ! Ils peuvent : il faut pouvoir.",
+        "retryFeedback": "Pense à « nous pouvons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-aac9c8c69d"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-3db01bf62a"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-4db790a6d8"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-8293c7d0ea"
+          }
+        }
+      },
+      {
+        "left": "je vois",
+        "right": "voir",
+        "correctFeedback": "Oui ! Je vois : il faut voir.",
+        "retryFeedback": "Pense à « nous voyons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-f793b64f24"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-f61d9bebb3"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-a9afa1d087"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-b8c34ba34b"
+          }
+        }
+      },
+      {
+        "left": "elle fait",
+        "right": "faire",
+        "correctFeedback": "Oui ! Elle fait : il faut faire.",
+        "retryFeedback": "Pense à « nous faisons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-d2c11e13de"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-9d62f39f91"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-1eb2bb7708"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-b9c3311b75"
+          }
+        }
+      },
+      {
+        "left": "tu joues",
+        "right": "jouer",
+        "correctFeedback": "Oui ! Tu joues : il faut jouer.",
+        "retryFeedback": "Pense à « nous jouons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-830217dde5"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-54e6c1ed69"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-2f8b8cf38f"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-0e264d562d"
+          }
+        }
+      },
+      {
+        "left": "nous disons",
+        "right": "dire",
+        "correctFeedback": "Oui ! Nous disons : il faut dire.",
+        "retryFeedback": "Cherche l’infinitif qui commence par les deux mêmes lettres que « disons ».",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-dff6d9d02e"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-2419cac36f"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-1acef84462"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-5711951911"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "left": "tu viens",
+        "right": "venir",
+        "correctFeedback": "Oui ! Tu viens : il faut venir.",
+        "retryFeedback": "Pense à « nous venons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-7979332568"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-2b89b88600"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-814ddb0927"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-bf733159ba"
+          }
+        }
+      },
+      {
+        "left": "ils prennent",
+        "right": "prendre",
+        "correctFeedback": "Oui ! Ils prennent : il faut prendre.",
+        "retryFeedback": "Pense à « nous prenons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-6da53e6ec7"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-f5cf5e12c1"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-1e14b824ab"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-18714d2c7d"
+          }
+        }
+      },
+      {
+        "left": "nous voulons",
+        "right": "vouloir",
+        "correctFeedback": "Oui ! Nous voulons : il faut vouloir.",
+        "retryFeedback": "Cherche l’infinitif qui commence par les deux mêmes lettres que « voulons ».",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-29f33aa8bf"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-1623eb89b0"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-48dee93ae6"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-348866baf4"
+          }
+        }
+      },
+      {
+        "left": "il va",
+        "right": "aller",
+        "correctFeedback": "Oui ! Il va : il faut aller.",
+        "retryFeedback": "Pense à « nous allons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-1cb365e9ba"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-3f7a5e6185"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-ec1ef7c8e5"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-cf57665e9d"
+          }
+        }
+      },
+      {
+        "left": "vous êtes",
+        "right": "être",
+        "correctFeedback": "Oui ! Vous êtes : il faut être.",
+        "retryFeedback": "Ce verbe ne ressemble pas à son nom. Récite-le : je suis, tu es, il est… Quel infinitif est-ce ?",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-351f685e2c"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-6b230159f2"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-c4cb88b865"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-16a4a292a9"
+          }
+        }
+      },
+      {
+        "left": "je regarde",
+        "right": "regarder",
+        "correctFeedback": "Oui ! Je regarde : il faut regarder.",
+        "retryFeedback": "Pense à « nous regardons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+        "presentation": {
+          "left": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-74c6f1a4f6"
+          },
+          "right": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-25320ba0ec"
+          },
+          "correctFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-3a0b579741"
+          },
+          "retryFeedback": {
+            "clip": "game-conjugaison-4-retrouve-l-infinitif-clip-5bde750658"
           }
         }
       }

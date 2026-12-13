@@ -225,8 +225,8 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(0, accepted.returncode, accepted.stderr)
 
         for change, message in (
-            ([], "one or two"),
-            ([form, form, form], "one or two"),
+            ([], "one to four"),
+            ([form] * 5, "one to four"),
             (
                 [{key: value for key, value in question.items() if key != "variations"}],
                 "something different",
@@ -358,7 +358,7 @@ class ReleaseTest(unittest.TestCase):
         accepted = self.approve()
         self.assertEqual(0, accepted.returncode, accepted.stderr)
         for change, message in (
-            ([], "one or two"),
+            ([], "one to four"),
             ([[*other, {**pairs[0], "left": "x", "right": "y"}]], "as many pairs"),
             ([[other[0], {**other[1], "left": other[0]["left"]}]], "distinct labels"),
             ([list(reversed(pairs))], "different pairs"),

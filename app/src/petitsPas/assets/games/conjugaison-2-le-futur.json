@@ -31,6 +31,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-2-le-futur-retry-1"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-2-le-futur-clip-450ace1228"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-2-le-futur-clip-194ae93af1"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-2-le-futur-clip-55c51d1638"
         }
       },
       "prompt": "Demain, je … mes grands-parents. Quelle forme complète la phrase ?",
@@ -53,6 +62,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-101"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-47a98fb0be"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-200b80299b"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-52881db6dd"
             }
           }
         },
@@ -72,6 +90,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-151"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-e0b1997b79"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-b532b34162"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-f165149115"
             }
           }
         }
@@ -90,6 +117,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-2-le-futur-retry-2"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-2-le-futur-clip-4617f4d0da"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-2-le-futur-clip-eb01997ba2"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-2-le-futur-clip-8c498fd881"
         }
       },
       "prompt": "Demain, ils … chez nous. Quelle forme complète la phrase ?",
@@ -112,6 +148,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-106"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-52881db6dd"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-b97c56039f"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-0fbe7aeb04"
             }
           }
         },
@@ -131,6 +176,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-108"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-013659bd76"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-246a3aab6d"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-e63c831418"
             }
           }
         }
@@ -149,6 +203,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-2-le-futur-retry-3"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-2-le-futur-clip-e63c831418"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-2-le-futur-clip-39ed4115cc"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-2-le-futur-clip-2632605a30"
         }
       },
       "prompt": "Plus tard, tu … une fusée. Quelle forme complète la phrase ?",
@@ -171,6 +234,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-110"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-2cbab482cc"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-d7edaceef8"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-a6339f96ae"
             }
           }
         },
@@ -190,6 +262,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-152"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-55c09810e6"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-46a3775d2e"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-a7c17ec4d7"
             }
           }
         }
@@ -208,6 +289,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-2-le-futur-retry-4"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-2-le-futur-clip-8c697a8063"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-2-le-futur-clip-d493b84131"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-2-le-futur-clip-55c09810e6"
         }
       },
       "prompt": "Samedi, nous … à la mer. Quelle forme complète la phrase ?",
@@ -230,6 +320,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-113"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-23a156b7de"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-b97c56039f"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-0fbe7aeb04"
             }
           }
         },
@@ -249,6 +348,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-116"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-1da0e85e07"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-c45a10dae1"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-541707f870"
             }
           }
         }
@@ -267,6 +375,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-2-le-futur-retry-5"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-2-le-futur-clip-b46ecbed77"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-2-le-futur-clip-d7fd3fb50a"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-2-le-futur-clip-81ff50d5b0"
         }
       },
       "prompt": "L’an prochain, nous … un chien. Quelle forme complète la phrase ?",
@@ -289,6 +406,15 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-154"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-8ba68cb3b2"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-4a76680342"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-b063337faf"
             }
           }
         },
@@ -308,6 +434,15 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-154"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-23feebe2c1"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-4ba0571b42"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-ebfcf3a0e9"
             }
           }
         }
@@ -326,6 +461,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-2-le-futur-retry-6"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-2-le-futur-clip-9517d9e713"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-2-le-futur-clip-6f351416d6"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-2-le-futur-clip-fca156d313"
         }
       },
       "prompt": "Bientôt, elle … partir. Quelle forme complète la phrase ?",
@@ -348,6 +492,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-122"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-4617f4d0da"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-afeeacdd7a"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-eb01997ba2"
             }
           }
         },
@@ -367,6 +520,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-125"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-200b80299b"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-52881db6dd"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-b97c56039f"
             }
           }
         }
@@ -385,6 +547,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-2-le-futur-retry-7"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-2-le-futur-clip-ac3daf66ff"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-2-le-futur-clip-1a432a70bc"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-2-le-futur-clip-b44892b7f8"
         }
       },
       "prompt": "Quel sujet va avec « pourrez venir demain » ?",
@@ -407,6 +578,15 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-155"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-1a432a70bc"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-4298a4b6b2"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-b44892b7f8"
             }
           }
         },
@@ -426,6 +606,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-129"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-9e855a218f"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-ac3daf66ff"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-4298a4b6b2"
             }
           }
         }
@@ -444,6 +633,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-2-le-futur-retry-8"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-2-le-futur-clip-9e855a218f"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-2-le-futur-clip-a08568aca9"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-2-le-futur-clip-b44892b7f8"
         }
       },
       "prompt": "Quel sujet va avec « irai à l’école à vélo » ?",
@@ -466,6 +664,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-131"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-9e855a218f"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-ac3daf66ff"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-a207fb969f"
             }
           }
         },
@@ -485,6 +692,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-133"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-9e855a218f"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-a08568aca9"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-1a432a70bc"
             }
           }
         }
@@ -503,6 +719,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-2-le-futur-retry-9"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-2-le-futur-clip-6309f68c81"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-2-le-futur-clip-f5cf5e12c1"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-2-le-futur-clip-3db01bf62a"
         }
       },
       "prompt": "Nous prendrons le train. Quel est l’infinitif du verbe ?",
@@ -525,6 +750,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-135"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-f61d9bebb3"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-1623eb89b0"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-2b89b88600"
             }
           }
         },
@@ -544,6 +778,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-137"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-f61d9bebb3"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-3f7a5e6185"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-6b230159f2"
             }
           }
         }
@@ -562,6 +805,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-2-le-futur-retry-10"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-2-le-futur-clip-3f7a5e6185"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-2-le-futur-clip-f61d9bebb3"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-2-le-futur-clip-2419cac36f"
         }
       },
       "prompt": "Tu iras au parc. Quel est l’infinitif du verbe ?",
@@ -584,6 +836,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-139"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-6b230159f2"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-9d62f39f91"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-2419cac36f"
             }
           }
         },
@@ -603,6 +864,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-141"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-00300ba478"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-6b230159f2"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-3f7a5e6185"
             }
           }
         }
@@ -621,6 +891,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-2-le-futur-retry-11"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-2-le-futur-clip-3a470f3a44"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-2-le-futur-clip-79f1e6cf45"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-2-le-futur-clip-e7d63fe4b8"
         }
       },
       "prompt": "Aujourd’hui, je chante. Comment dit-on « je chante » demain ?",
@@ -643,6 +922,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-143"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-2a0dc37be3"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-aef9afa67e"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-7470265b23"
             }
           }
         },
@@ -662,6 +950,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-146"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-e7118dc4e9"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-367fc4d28c"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-eb1bb63a4b"
             }
           }
         }
@@ -680,6 +977,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-2-le-futur-retry-12"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-2-le-futur-clip-665a4dc918"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-2-le-futur-clip-8723baf2cf"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-2-le-futur-clip-0fc163d0f6"
         }
       },
       "prompt": "Attention, le bus … partir ! Quelle forme complète le futur proche ?",
@@ -702,6 +1008,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-148"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-665a4dc918"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-8723baf2cf"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-0fc163d0f6"
             }
           }
         },
@@ -721,17 +1036,26 @@
             },
             "prompt": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-156"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-2-le-futur-clip-d68d2687cf"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-2-le-futur-clip-f905f9bcb4"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-2-le-futur-clip-0fc163d0f6"
             }
           }
         }
       ]
     }
   ],
-  "revision": 6,
+  "revision": 7,
   "schemaVersion": 2,
   "title": "Conjugaison 2 : le futur",
   "type": "tap-to-choose",
   "vocabularyVersion": 4,
   "workedExample": "Exemple : demain, je (chanter) → je chanterai.",
-  "year": "P3"
+  "year": "P4"
 }

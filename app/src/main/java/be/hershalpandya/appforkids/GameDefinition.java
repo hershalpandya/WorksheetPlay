@@ -27,6 +27,10 @@ final class GameDefinition {
   final Type type;
   final String id;
   final int revision;
+
+  /** The most other forms a question or a matching game may have, so five forms in all. */
+  static final int MAX_VARIATIONS = 4;
+
   final String year;
   final String classificationLabel;
   final List<Classification> classifications;
@@ -159,8 +163,8 @@ final class GameDefinition {
     if (data.has("pairVariations")) {
       if (presentationId == null) throw new JSONException("pairVariations require schemaVersion 2");
       JSONArray sets = data.getJSONArray("pairVariations");
-      if (sets.length() == 0 || sets.length() > 2) {
-        throw new JSONException("A matching game has one or two pair variations");
+      if (sets.length() == 0 || sets.length() > MAX_VARIATIONS) {
+        throw new JSONException("A matching game has one to four pair variations");
       }
       for (int i = 0; i < sets.length(); i++) {
         List<Pair> form = loadPairs(sets.getJSONArray(i), presentationId);
@@ -268,8 +272,8 @@ final class GameDefinition {
           throw new JSONException("Variations require schemaVersion 2, on a question only");
         }
         JSONArray entries = data.getJSONArray("variations");
-        if (entries.length() == 0 || entries.length() > 2) {
-          throw new JSONException("A question has one or two variations");
+        if (entries.length() == 0 || entries.length() > MAX_VARIATIONS) {
+          throw new JSONException("A question has one to four variations");
         }
         List<Question> forms = new ArrayList<>();
         for (int i = 0; i < entries.length(); i++) {
