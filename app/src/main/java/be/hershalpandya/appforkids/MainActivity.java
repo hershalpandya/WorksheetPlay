@@ -117,6 +117,12 @@ public final class MainActivity extends Activity {
   private ReadAloudSpeakers speakers;
   private LocalData.Child selectedChild;
 
+  /**
+   * True only while a screen is drawn right after the child's own answer or finish, so the snail
+   * cheers then and stays still when the same screen is rebuilt, as after a rotation (#221).
+   */
+  private boolean cheerEarned;
+
   /** Replaced by screenshot tests so the parent check asks a known question. */
   static Random parentQuestions = new Random();
 
@@ -380,7 +386,8 @@ public final class MainActivity extends Activity {
     else timer.stop(SystemClock.elapsedRealtime());
     if (leavingRound) saveProgress();
     startSpeakerScreen();
-    render();
+    // Only a finished round reaches the end screen through show(), so its snail cheers once.
+    render(next == Screen.COMPLETE);
     if (next == Screen.INSTRUCTIONS) {
       playAutomatically(gameClip(game, "instructions"), game.instructions);
     }
@@ -411,7 +418,20 @@ public final class MainActivity extends Activity {
     render(false);
   }
 
-  private void render(boolean announceFeedback) {
+  /**
+   * Draws the current screen. {@code fresh} is true when the child's own answer or finish led here,
+   * so the feedback is announced and the snail cheers; a rebuild of the same screen passes false.
+   */
+  private void render(boolean fresh) {
+    cheerEarned = fresh;
+    try {
+      renderScreen(fresh);
+    } finally {
+      cheerEarned = false;
+    }
+  }
+
+  private void renderScreen(boolean fresh) {
     updateBackCallback();
     LinearLayout content = screen.isGame() ? page(Width.GAME) : page(Width.READING);
     // Only on the game list: during a game, a stray tap here would lose the round.
@@ -591,14 +611,14 @@ public final class MainActivity extends Activity {
         if (game.type == GameDefinition.Type.MATCHING) {
           new MatchingBoard(content);
         } else {
-          renderRound(content, announceFeedback);
+          renderRound(content, fresh);
         }
         break;
       case COMPLETE:
         Panes complete = panes(content, 3, 2);
         speakers.add(heading(complete.start, getString(R.string.game_over), 42), "game-over");
         present(body(complete.start, game.completionMessage), game.completionPresentation);
-        mascot(complete.start, true, 230);
+        Cheer.play(mascot(complete.start, true, 230), cheerEarned);
         speakers.add(
             button(
                 complete.end,
@@ -1789,11 +1809,16 @@ public final class MainActivity extends Activity {
     row.setGravity(Gravity.CENTER_VERTICAL);
     row.setBaselineAligned(false);
     card.addView(row, new LinearLayout.LayoutParams(-1, -2));
+    // The cheering snail's hop rises into the card's padding rather than being cut off.
+    card.setClipToPadding(false);
+    card.setClipChildren(false);
+    row.setClipChildren(false);
     ImageView guide = picture(Look.mascot(correct));
     if (guide != null) {
       LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(76), dp(76));
       params.setMarginEnd(dp(12));
       row.addView(guide, params);
+      if (correct) Cheer.play(guide, cheerEarned);
     }
     LinearLayout words = new LinearLayout(this);
     words.setOrientation(LinearLayout.VERTICAL);
@@ -1872,14 +1897,18 @@ public final class MainActivity extends Activity {
     return view;
   }
 
-  /** The guide, on a wide screen only, where it sits beside the task and never in it (C4). */
-  private void mascot(LinearLayout parent, boolean cheering, int height) {
-    if (!wideScreen()) return;
+  /**
+   * The guide, on a wide screen only, where it sits beside the task and never in it (C4). Returns
+   * it, or null when none is shown.
+   */
+  private ImageView mascot(LinearLayout parent, boolean cheering, int height) {
+    if (!wideScreen()) return null;
     ImageView guide = picture(Look.mascot(cheering));
-    if (guide == null) return;
+    if (guide == null) return null;
     LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(height));
     params.topMargin = dp(16);
     parent.addView(guide, params);
+    return guide;
   }
 
   /** Where a game card's title button goes, and where its labels and result go. */
