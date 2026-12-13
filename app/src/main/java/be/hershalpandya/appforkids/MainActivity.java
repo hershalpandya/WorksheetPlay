@@ -644,6 +644,8 @@ public final class MainActivity extends Activity {
     LinearLayout content = new LinearLayout(this);
     content.setOrientation(LinearLayout.VERTICAL);
     content.setPadding(dp(24), 0, dp(24), 0);
+    // A 48 dp touch target, like every other control (#210).
+    input.setMinHeight(dp(48));
     content.addView(input, new LinearLayout.LayoutParams(-1, -2));
     error.setVisibility(View.GONE);
     input.addTextChangedListener(
@@ -698,21 +700,26 @@ public final class MainActivity extends Activity {
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.check, null)
             .create();
+    answer.setId(View.generateViewId());
     dialog.setOnShowListener(
-        ignored ->
-            dialog
-                .getButton(AlertDialog.BUTTON_POSITIVE)
-                .setOnClickListener(
-                    v -> {
-                      if (!answer.getText().toString().equals(String.valueOf(question.answer()))) {
-                        // Clear first: editing the field hides the error message.
-                        answer.setText("");
-                        showDialogError(error, getString(R.string.try_again));
-                        return;
-                      }
-                      dialog.dismiss();
-                      passed.run();
-                    }));
+        ignored -> {
+          // The question names the field, so TalkBack reads it rather than « Champ de texte ».
+          TextView asked = dialog.findViewById(android.R.id.message);
+          if (asked != null) asked.setLabelFor(answer.getId());
+          dialog
+              .getButton(AlertDialog.BUTTON_POSITIVE)
+              .setOnClickListener(
+                  v -> {
+                    if (!answer.getText().toString().equals(String.valueOf(question.answer()))) {
+                      // Clear first: editing the field hides the error message.
+                      answer.setText("");
+                      showDialogError(error, getString(R.string.try_again));
+                      return;
+                    }
+                    dialog.dismiss();
+                    passed.run();
+                  });
+        });
     showForInput(dialog, answer);
   }
 
@@ -1707,7 +1714,8 @@ public final class MainActivity extends Activity {
     }
     ImageButton speaker = new ImageButton(this);
     speaker.setImageResource(R.drawable.symbol_listen);
-    speaker.setImageTintList(ColorStateList.valueOf(c.edge()));
+    // Ink, not the lighter edge colour: the 🔊 needs 3:1 on the clay backdrop too (#210).
+    speaker.setImageTintList(ColorStateList.valueOf(c.ink()));
     speaker.setScaleType(ImageView.ScaleType.FIT_CENTER);
     speaker.setBackground(new RippleDrawable(ColorStateList.valueOf(0x22000000), null, null));
     speaker.setPadding(dp(10), dp(10), dp(10), dp(10));
@@ -1758,6 +1766,7 @@ public final class MainActivity extends Activity {
     if (guide != null) brand.addView(guide, new LinearLayout.LayoutParams(dp(64), dp(64)));
     TextView identity = text(getString(R.string.app_name), 26, c.brand());
     identity.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
+    identity.setTag(LOGOTYPE);
     LinearLayout.LayoutParams identityParams = new LinearLayout.LayoutParams(-2, -2);
     identityParams.setMarginStart(dp(guide != null ? 12 : 0));
     brand.addView(identity, identityParams);
@@ -1766,6 +1775,12 @@ public final class MainActivity extends Activity {
     }
     return content;
   }
+
+  /**
+   * Tags the app's name beside the snail: a logotype, which WCAG exempts from contrast (#210). The
+   * accessibility checks skip it.
+   */
+  static final String LOGOTYPE = "logotype";
 
   private LinearLayout card(LinearLayout parent, int color) {
     LinearLayout card = new LinearLayout(this);

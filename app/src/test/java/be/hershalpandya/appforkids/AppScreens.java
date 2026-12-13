@@ -388,9 +388,11 @@ final class AppScreens {
     idle();
     View screen = activity.getWindow().getDecorView();
     List<String> problems = new ArrayList<>(LayoutChecks.problems(screen, screen));
+    problems.addAll(AccessibilityChecks.problems(screen));
     Dialog open = ShadowDialog.getLatestDialog();
     if (open != null && open.isShowing()) {
       problems.addAll(LayoutChecks.problems(open.getWindow().getDecorView(), screen));
+      problems.addAll(AccessibilityChecks.problems(open.getWindow().getDecorView()));
     }
     return problems;
   }
