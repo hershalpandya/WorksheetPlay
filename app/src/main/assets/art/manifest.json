@@ -1004,6 +1004,11 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "7011aa984959b06b881fdc94dc385e065a940ae9ae7278438ad5051202e24f4a"
   },
+  "games/les-nombres-a-ranger.webp": {
+    "prompt": "A picture for a children's learning game card: Two small open woven baskets made of soft modelling clay, beside three small number-game tiles showing only non-countable abstract markings, no digits or text, friendly muted terracotta and sage, front three-quarter perspective, a clear gap between the baskets, modelled clay texture, no people. The baskets are empty.. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "3237ef99fd9d71452442e86a138bfb81c5a508176094fc4cda8167545adc2b21"
+  },
   "games/les-planetes.webp": {
     "prompt": "A picture for a children's learning game card: a smiling clay rocket flying past a blue and green Earth and a red Mars. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",

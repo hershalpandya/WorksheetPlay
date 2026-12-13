@@ -340,6 +340,14 @@ final class AppScreens {
    * screen, so a child reaches it without scrolling. The phone may scroll.
    */
   AppScreens onFirstScreen(String... labels) {
+    return onFirstScreen(true, labels);
+  }
+
+  AppScreens textOnFirstScreen(String label) {
+    return onFirstScreen(false, label);
+  }
+
+  private AppScreens onFirstScreen(boolean controls, String... labels) {
     if (!device.landscape()) return this;
     idle();
     View root = activity.getWindow().getDecorView();
@@ -352,7 +360,15 @@ final class AppScreens {
     firstScreen.bottom -= scroll.getPaddingBottom();
     List<String> missing = new ArrayList<>();
     for (String label : labels) {
-      View control = findControl(root, text -> text.equals(label) || text.endsWith(" " + label));
+      View control =
+          controls
+              ? findControl(root, text -> text.equals(label) || text.endsWith(" " + label))
+              : find(
+                  root,
+                  view ->
+                      view.isShown()
+                          && view instanceof TextView text
+                          && text.getText().toString().equals(label));
       Rect visible = new Rect();
       if (control == null) {
         missing.add("« " + label + " » is not on screen");

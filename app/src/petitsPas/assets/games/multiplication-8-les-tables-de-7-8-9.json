@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-8-les-tables-de-7-8-9",
-  "revision": 2,
+  "revision": 3,
   "year": "P4",
   "type": "tap-to-choose",
   "title": "8. Les tables de 7, 8 et 9",
@@ -676,5 +676,9 @@
     "completionMessage": {
       "clip": "game-multiplication-8-les-tables-de-7-8-9-completion"
     }
+  },
+  "story": {
+    "intro": "Je compte des groupes de 7, de 8 et de 9. Cherchons leurs nombres ensemble.",
+    "ending": "Nous avons exploré les tables de 7, de 8 et de 9."
   }
 }

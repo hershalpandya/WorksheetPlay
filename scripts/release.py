@@ -16,7 +16,14 @@ from typing import Any
 from app_registry import AppProfile, app_of, default_app_id, registry
 from game_format import GAME_ID, AppVocabulary, classification_labels, validate_game
 from jsonio import DataError, encoded, fields, nonempty, read_json, text_array, unique_fields
-from release_snapshot import fingerprint, opened, stage_media, verified_approval, verify_preview_apk
+from release_snapshot import (
+    ART,
+    fingerprint,
+    opened,
+    stage_media,
+    verified_approval,
+    verify_preview_apk,
+)
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -216,8 +223,48 @@ def package_catalogue(
     for game_id, game in games.items():
         (assets / f"{game_id}.json").write_bytes(encoded(game))
     (assets / "catalogue.json").write_bytes(encoded({"games": filenames}))
+    # Saved places can refer to an older bundled definition. Keep these out of the
+    # playable catalogue, but package them alongside it for resuming those rounds.
+    archive_source = context.app.assets / "game-archives"
+    archive_target = output / "game-archives"
+    if archive_target.exists():
+        shutil.rmtree(archive_target)
+    if archive_source.is_dir():
+        shutil.copytree(archive_source, archive_target)
     if with_media or snapshots:
         stage_media(output, context.app, snapshots)
+        if archive_source.is_dir():
+            check_archive_media(archive_source, output, context.app)
+
+
+def check_archive_media(archives: Path, output: Path, app: AppProfile) -> None:
+    """Keep the explicit media of archived rounds at its shipped bytes."""
+    references: set[str] = set()
+
+    def collect(value: Any) -> None:
+        if isinstance(value, dict):
+            if "clip" in value:
+                references.add(f"audio/{value['clip']}.mp3")
+            if "art" in value:
+                references.add(f"art/{value['art']}.webp")
+            for item in value.values():
+                collect(item)
+        elif isinstance(value, list):
+            for item in value:
+                collect(item)
+
+    for path in archives.glob("*@*.json"):
+        collect(read_json(path))
+    lock = read_json(archives / "media-sha256.json")
+    if not isinstance(lock, dict) or set(lock) != references:
+        raise ReleaseError(f"{archives}: archived media lock does not match definitions")
+    for name, digest in lock.items():
+        if not re.fullmatch(r"(?:audio/[a-z0-9-]+\.mp3|art/[a-z0-9-]+/[a-z0-9-]+\.webp)", name):
+            raise ReleaseError(f"{archives}: invalid archived media path {name!r}")
+        source = ART / name.removeprefix("art/") if name.startswith("art/") else app.assets / name
+        for path in (source, output / name):
+            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                raise ReleaseError(f"{archives}: archived round needs unchanged media {name}")
 
 
 def inspect_apk(apk: Path, sdk_tools: Path) -> tuple[str, int, list[str]]:

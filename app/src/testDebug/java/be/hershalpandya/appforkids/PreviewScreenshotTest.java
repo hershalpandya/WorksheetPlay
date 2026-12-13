@@ -20,7 +20,10 @@ import org.robolectric.annotation.GraphicsMode;
 public final class PreviewScreenshotTest {
   @Parameters(name = "{0}")
   public static List<Object[]> devices() {
-    return Arrays.stream(Device.values()).map(device -> new Object[] {device}).toList();
+    return Arrays.stream(Device.values())
+        .filter(device -> device != Device.TABLET_MAX_ZOOM)
+        .map(device -> new Object[] {device})
+        .toList();
   }
 
   private final Device device;

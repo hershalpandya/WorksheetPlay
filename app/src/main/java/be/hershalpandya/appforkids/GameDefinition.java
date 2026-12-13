@@ -10,6 +10,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -119,6 +120,85 @@ final class GameDefinition {
       }
     }
     return games;
+  }
+
+  /** Definitions retained solely to finish places saved by an earlier release. */
+  /**
+   * Never fails: a damaged archive costs only the places it would have resumed, not the catalogue.
+   */
+  static Archives loadArchives(Context context) {
+    try {
+      return new Archives(context, true);
+    } catch (IOException | JSONException | RuntimeException error) {
+      android.util.Log.e("AppForKids", "Could not open the archived games", error);
+      try {
+        return new Archives(context, false);
+      } catch (IOException | JSONException impossible) {
+        throw new IllegalStateException(impossible);
+      }
+    }
+  }
+
+  /** Loads an archived definition only when a child actually resumes it. */
+  static final class Archives {
+    private final Context context;
+    private final Map<String, Map<Integer, String>> files = new HashMap<>();
+    private final Map<String, Map<Integer, GameDefinition>> loaded = new HashMap<>();
+
+    private Archives(Context context, boolean read) throws IOException, JSONException {
+      this.context = context;
+      if (!read) return;
+      AssetManager assets = context.getAssets();
+      String[] names = assets.list("game-archives");
+      if (names == null || !java.util.Arrays.asList(names).contains("index.json")) return;
+      try (InputStream index = assets.open("game-archives/index.json")) {
+        JSONArray entries = readJson(index).getJSONArray("games");
+        for (int i = 0; i < entries.length(); i++) {
+          String name = entries.getString(i);
+          int at = name.lastIndexOf('@');
+          if (at <= 0 || !name.endsWith(".json") || name.contains("/"))
+            throw new JSONException("Invalid archived game filename");
+          int revision;
+          try {
+            revision = Integer.parseInt(name.substring(at + 1, name.length() - 5));
+          } catch (NumberFormatException error) {
+            throw new JSONException("Invalid archived game revision");
+          }
+          String id = name.substring(0, at);
+          Map<Integer, String> revisions = files.get(id);
+          if (revisions == null) {
+            revisions = new HashMap<>();
+            files.put(id, revisions);
+          }
+          if (revision < 1 || revisions.put(revision, name) != null)
+            throw new JSONException("Duplicate or invalid archived game revision");
+        }
+      }
+    }
+
+    boolean contains(String id, int revision) {
+      return files.containsKey(id) && files.get(id).containsKey(revision);
+    }
+
+    GameDefinition get(String id, int revision) {
+      if (!contains(id, revision)) return null;
+      Map<Integer, GameDefinition> versions = loaded.get(id);
+      if (versions == null) {
+        versions = new HashMap<>();
+        loaded.put(id, versions);
+      }
+      if (versions.containsKey(revision)) return versions.get(revision);
+      try (InputStream input =
+          context.getAssets().open("game-archives/" + files.get(id).get(revision))) {
+        GameDefinition game = load(input, context);
+        if (!game.id.equals(id) || game.revision != revision) return null;
+        versions.put(revision, game);
+        return game;
+      } catch (IOException | JSONException error) {
+        android.util.Log.e("AppForKids", "Could not open archived game " + id, error);
+        return null;
+      }
+    }
   }
 
   private GameDefinition(JSONObject data, JSONObject vocabulary, Resources texts)

@@ -1237,7 +1237,7 @@
       }
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "schemaVersion": 2,
   "title": "Writing and cutting fractions",
   "type": "tap-to-choose",
@@ -1249,5 +1249,9 @@
     "completionMessage": {
       "clip": "game-ecrire-et-decouper-les-fractions-completion"
     }
+  },
+  "story": {
+    "intro": "I am looking at shapes divided into parts. Let us find the fractions that describe them.",
+    "ending": "We have found fractions that describe the divided shapes."
   }
 }

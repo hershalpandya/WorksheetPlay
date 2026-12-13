@@ -897,11 +897,15 @@
       ]
     }
   ],
-  "revision": 3,
+  "revision": 4,
   "schemaVersion": 2,
   "title": "Les planètes",
   "type": "tap-to-choose",
   "vocabularyVersion": 3,
   "workedExample": "Exemple : la planète rouge, c’est Mars.",
-  "year": "P1"
+  "year": "P1",
+  "story": {
+    "intro": "Je pars découvrir les planètes. Viens regarder le ciel avec moi.",
+    "ending": "Notre voyage parmi les planètes se termine. Nous avons découvert le ciel ensemble."
+  }
 }

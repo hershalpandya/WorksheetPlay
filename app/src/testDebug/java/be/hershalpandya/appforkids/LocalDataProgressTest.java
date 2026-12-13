@@ -75,10 +75,39 @@ public final class LocalDataProgressTest {
   }
 
   @Test
+  public void archivedPlacesSurviveAnUpdateAndResumeTheOriginalRound() throws Exception {
+    Context context = RuntimeEnvironment.getApplication();
+    GameDefinition.Archives archives = GameDefinition.loadArchives(context);
+    GameDefinition old = archives.get("conjugaison-4-retrouve-l-infinitif", 6);
+    Round started = Round.start(old);
+    ExerciseProgress saved = started.progress().withSeconds(42);
+    assertTrue(data.saveProgress(ZOE, old.id, saved));
+    assertTrue(data.saveProgress(ZOE, "removed", FIRST_QUESTION));
+
+    data.dropStaleProgress(Map.of(old.id, 7), archives);
+
+    ExerciseProgress restored = data.progress(ZOE, old.id);
+    assertNotNull(restored);
+    assertEquals(42, restored.seconds);
+    assertEquals(saved.variants, restored.variants);
+    assertNotNull(Round.resume(old, restored));
+    assertNull(data.progress(ZOE, "removed"));
+  }
+
+  @Test
   public void savedPlayTimeSurvivesAReload() {
     assertTrue(data.saveProgress(ZOE, "game", FIRST_QUESTION.withSeconds(75)));
     assertEquals(75, data.progress(ZOE, "game").seconds);
     assertEquals(0, FIRST_QUESTION.seconds);
+  }
+
+  @Test
+  public void finishingAnArchivedRoundDoesNotReplaceANewerResult() {
+    assertTrue(data.finishRound(ZOE, "game", 2, 3, 5, 6, 90));
+    assertTrue(data.saveProgress(ZOE, "game", FIRST_QUESTION));
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 6, 6, 30));
+    assertEquals(5, data.result(ZOE, "game", 2).score);
+    assertNull(data.progress(ZOE, "game"));
   }
 
   @Test

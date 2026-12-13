@@ -1051,11 +1051,15 @@
       ]
     }
   ],
-  "revision": 7,
+  "revision": 8,
   "schemaVersion": 2,
   "title": "Conjugaison 2 : le futur",
   "type": "tap-to-choose",
   "vocabularyVersion": 4,
   "workedExample": "Exemple : demain, je (chanter) → je chanterai.",
-  "year": "P4"
+  "year": "P4",
+  "story": {
+    "intro": "Je pense à ce qui arrivera plus tard. Explorons les verbes au futur.",
+    "ending": "Nous avons exploré les formes des verbes au futur."
+  }
 }

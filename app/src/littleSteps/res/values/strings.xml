@@ -74,6 +74,7 @@
     <string name="preview_draft">Draft preview</string>
     <string name="preview_draft_failed">Couldn’t open the draft.</string>
     <string name="filters">Filters</string>
+    <string name="active_filters">Filters: %1$s</string>
     <string name="no_games_for_filter">No games match these filters.</string>
     <string name="clear_filters">Clear filters</string>
     <string name="back_to_filters">Back to filters</string>
@@ -91,6 +92,7 @@
     <string name="all_topics_short">All</string>
     <string name="game_done">★ Game complete</string>
     <string name="previous_version_done">★ Earlier version complete</string>
+    <string name="round_score">Your points: %1$d/%2$d</string>
     <string name="best_score">Best score: %1$d/%2$d</string>
     <!-- Points, then answered items, by the number of items. -->
     <plurals name="in_progress">
@@ -143,6 +145,7 @@
         <item quantity="one">This card: %1$d point · Score: %2$d/%3$d</item>
         <item quantity="other">This card: %1$d points · Score: %2$d/%3$d</item>
     </plurals>
+    <string name="sort_steps">1. Tap a card. 2. Tap its basket.</string>
     <string name="pick_item">Tap a card, then its basket.</string>
     <string name="chosen_item">Selected card: %1$s</string>
     <string name="sorted_item">%1$s, in the basket %2$s</string>

@@ -108,6 +108,7 @@ public final class MainActivity extends Activity {
   }
 
   private List<GameDefinition> games;
+  private GameDefinition.Archives archives;
   private String previewMessage;
   private Screen screen = Screen.CATALOGUE;
   private CatalogueFilter filter = CatalogueFilter.ALL;
@@ -156,6 +157,7 @@ public final class MainActivity extends Activity {
     configureSystemBars();
     try {
       games = GameDefinition.loadCatalogue(this);
+      archives = GameDefinition.loadArchives(this);
     } catch (IOException | JSONException error) {
       Log.e("AppForKids", "Could not open the bundled catalogue", error);
       heading(page(Width.READING), getString(R.string.games_unavailable), 28);
@@ -165,7 +167,7 @@ public final class MainActivity extends Activity {
     loadWorksheetPreview();
     if (!BuildConfig.PREVIEW) {
       localData.loadChildren();
-      localData.dropStaleProgress(currentRevisions());
+      localData.dropStaleProgress(currentRevisions(), archives);
       screen = Screen.CHOOSER;
     }
     if (savedState != null) {
@@ -214,6 +216,21 @@ public final class MainActivity extends Activity {
     return revisions;
   }
 
+  private GameDefinition currentGame(String id) {
+    for (GameDefinition entry : games) if (entry.id.equals(id)) return entry;
+    return null;
+  }
+
+  private GameDefinition roundDefinition(GameDefinition current, ExerciseProgress saved) {
+    if (saved == null || saved.revision == current.revision || BuildConfig.PREVIEW) return current;
+    return archives.get(current.id, saved.revision);
+  }
+
+  private Round resumeRound(GameDefinition current, ExerciseProgress saved) {
+    GameDefinition definition = roundDefinition(current, saved);
+    return definition == null ? null : Round.resume(definition, saved);
+  }
+
   @Override
   public Object onRetainNonConfigurationInstance() {
     // A configuration change can resume the round, but a fresh process starts at the chooser.
@@ -225,13 +242,7 @@ public final class MainActivity extends Activity {
     filter = CatalogueFilter.restore(state::getString);
     if (!screen.isGame()) return;
 
-    String gameId = state.getString("game");
-    for (GameDefinition entry : games) {
-      if (entry.id.equals(gameId)) {
-        game = entry;
-        break;
-      }
-    }
+    game = currentGame(state.getString("game"));
     if (game == null) {
       screen = Screen.CATALOGUE;
       return;
@@ -239,9 +250,13 @@ public final class MainActivity extends Activity {
     if (screen == Screen.INSTRUCTIONS) return;
 
     // The round comes back from the same saved place a child resumes from the catalogue.
-    round = Round.resume(game, savedRound(state.getString("round")));
+    ExerciseProgress saved = savedRound(state.getString("round"));
+    GameDefinition definition = roundDefinition(game, saved);
+    round = definition == null ? null : Round.resume(definition, saved);
     if (round == null || (screen == Screen.COMPLETE && !round.isComplete())) {
       screen = Screen.INSTRUCTIONS;
+    } else {
+      game = definition;
     }
   }
 
@@ -547,30 +562,52 @@ public final class MainActivity extends Activity {
           if (!localData.resultsReadable() || !localData.progressReadable())
             recoveryButton(content);
         }
+        // The active filters show in the button itself (#238), so the first games stay on screen.
+        List<String> active = new ArrayList<>();
+        for (Facet facet : Facet.values()) {
+          String chosen = filter.chosen(facet);
+          if (chosen != null) {
+            String label = CatalogueFilter.options(facet, games, AppProfile.GRADES).get(chosen);
+            if (label != null) active.add(label);
+          }
+        }
         speakers.add(
             button(
                 content,
-                getString(R.string.filters),
+                active.isEmpty()
+                    ? getString(R.string.filters)
+                    : getString(R.string.active_filters, String.join(" · ", active)),
                 20,
                 false,
                 R.drawable.symbol_filters,
                 () -> show(Screen.FILTERS)),
             "filters");
-        int count = 0;
+        Map<String, ExerciseProgress> places =
+            selectedChild == null ? Map.of() : localData.progressFor(selectedChild);
+        Map<String, Round> resumable = new HashMap<>();
+        List<GameDefinition> ordered = new ArrayList<>();
+        List<GameDefinition> otherGames = new ArrayList<>();
         for (GameDefinition entry : games) {
-          if (filter.accepts(entry)) {
-            count++;
-            GameCard card = gameCard(content, entry);
-            speakers.add(
-                button(
-                    card.top(), entry.title, 26, true, gamePicture(entry), () -> openGame(entry)),
-                gameClip(entry, "title"));
-            tags(card.details(), entry);
-            body(card.details(), entry.objective);
-            showResult(card.details(), entry);
+          if (!filter.accepts(entry)) continue;
+          Round saved = resumeRound(entry, places.get(entry.id));
+          if (saved == null) {
+            otherGames.add(entry);
+          } else {
+            resumable.put(entry.id, saved);
+            ordered.add(entry);
           }
         }
-        if (count == 0) {
+        ordered.addAll(otherGames);
+        for (GameDefinition entry : ordered) {
+          GameCard card = gameCard(content, entry);
+          speakers.add(
+              button(card.top(), entry.title, 26, true, gamePicture(entry), () -> openGame(entry)),
+              gameClip(entry, "title"));
+          tags(card.details(), entry);
+          body(card.details(), entry.objective);
+          showResult(card.details(), entry, resumable.get(entry.id));
+        }
+        if (ordered.isEmpty()) {
           speakers.add(body(content, getString(R.string.no_games_for_filter)), "no-games");
           speakers.add(
               button(
@@ -623,9 +660,19 @@ public final class MainActivity extends Activity {
         }
         break;
       case COMPLETE:
-        Panes complete = panes(content, 3, 2);
-        speakers.add(heading(complete.start, getString(R.string.game_over), 42), "game-over");
+        Panes complete = panes(content, 1, 1);
+        int actionSize =
+            getResources().getConfiguration().screenWidthDp <= 1000
+                    && getResources().getConfiguration().fontScale >= 1.5f
+                ? 16
+                : 26;
+        speakers.add(
+            heading(complete.start, getString(R.string.game_over), actionSize == 16 ? 26 : 42),
+            "game-over");
         present(body(complete.start, game.completionMessage), game.completionPresentation);
+        body(
+            complete.start,
+            getString(R.string.round_score, round.score(), GameRound.maximum(round.itemCount())));
         // The story's ending, told by the snail, takes the place of the standalone snail.
         ImageView cheering =
             game.story != null
@@ -636,12 +683,20 @@ public final class MainActivity extends Activity {
             button(
                 complete.end,
                 getString(R.string.replay),
-                26,
+                actionSize,
                 true,
                 R.drawable.symbol_replay,
                 this::startRound),
             "replay");
-        catalogueButton(complete.end);
+        Button catalogue =
+            button(
+                complete.end,
+                getString(R.string.back_to_catalogue),
+                actionSize,
+                true,
+                R.drawable.symbol_back,
+                () -> show(Screen.CATALOGUE));
+        speakers.add(catalogue, "back-to-catalogue");
         break;
     }
     speakers.refresh();
@@ -873,7 +928,7 @@ public final class MainActivity extends Activity {
         .show();
   }
 
-  private void showResult(LinearLayout card, GameDefinition entry) {
+  private void showResult(LinearLayout card, GameDefinition entry, Round resumed) {
     if (selectedChild == null) return; // Worksheet preview has no profile or progress.
     LocalData.ResultStatus status = localData.resultStatus(selectedChild, entry.id, entry.revision);
     if (status == LocalData.ResultStatus.UNREADABLE)
@@ -888,7 +943,6 @@ public final class MainActivity extends Activity {
     } else if (status == LocalData.ResultStatus.PREVIOUS)
       speakers.add(body(card, getString(R.string.previous_version_done)), "game-previous-done");
 
-    Round resumed = Round.resume(entry, localData.progress(selectedChild, entry.id));
     // Only the count is read aloud: points are hard to follow at six (#92).
     if (resumed != null)
       speakers.addSequence(
@@ -929,6 +983,7 @@ public final class MainActivity extends Activity {
 
   private void addProgressSummary(LinearLayout card, LocalData.Child child) {
     List<String> summaries = new ArrayList<>();
+    Map<String, ExerciseProgress> places = localData.progressFor(child);
     for (GameDefinition entry : games) {
       LocalData.Result result = localData.result(child, entry.id, entry.revision);
       if (result != null && result.scored) {
@@ -942,8 +997,8 @@ public final class MainActivity extends Activity {
       } else if (result != null) {
         summaries.add(getString(R.string.summary_unscored, entry.title));
       }
-      ExerciseProgress saved = localData.progress(child, entry.id);
-      Round resumed = Round.resume(entry, saved);
+      ExerciseProgress saved = places.get(entry.id);
+      Round resumed = resumeRound(entry, saved);
       if (resumed != null) {
         summaries.add(
             getString(
@@ -966,8 +1021,10 @@ public final class MainActivity extends Activity {
     round = null;
     if (selectedChild != null) {
       ExerciseProgress saved = localData.progress(selectedChild, game.id);
-      round = Round.resume(game, saved);
+      GameDefinition definition = roundDefinition(entry, saved);
+      round = definition == null ? null : Round.resume(definition, saved);
       if (round != null) {
+        game = definition;
         timer.reset(saved.seconds);
         show(Screen.ROUND);
         return;
@@ -1168,6 +1225,7 @@ public final class MainActivity extends Activity {
   }
 
   private void startRound() {
+    game = currentGame(game.id);
     timer.reset(0);
     round = Round.start(game);
     saveProgress();
@@ -1188,7 +1246,9 @@ public final class MainActivity extends Activity {
     present(heading(task, question.prompt, 34), question.presentation("prompt"));
     renderQuestionVisuals(task, question);
 
-    new PointsCard(answers).show(round.pointsLine(), R.plurals.question_points);
+    if (round.feedbackMessage() != null) {
+      new PointsCard(answers).show(round.pointsLine(), R.plurals.question_points);
+    }
 
     if (!round.isAnswered()) {
       LinearLayout choices = new LinearLayout(this);
@@ -1274,6 +1334,8 @@ public final class MainActivity extends Activity {
     PointsCard(LinearLayout parent) {
       card = card(parent, c.surface());
       card.setPadding(dp(18), dp(10), dp(18), dp(10));
+      // It appears with feedback, so TalkBack announces the new points (#238).
+      card.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
       LinearLayout row = new LinearLayout(MainActivity.this);
       row.setOrientation(LinearLayout.HORIZONTAL);
       row.setGravity(Gravity.CENTER_VERTICAL);
@@ -1373,9 +1435,9 @@ public final class MainActivity extends Activity {
       // The words on one side; what the child chose, feedback and the way out on the other.
       Panes panes = panes(content, 2, 3);
       LinearLayout status = panes.start;
-      heading(status, game.title, 34);
+      heading(status, game.title, 22);
       progress = body(status, "");
-      selection = body(status, "");
+      selection = body(panes.end, "");
       // Read when it shows « Touche un mot à gauche. »; a chosen word has no clip.
       speakers.add(selection, "pick-left-word");
 
@@ -1386,7 +1448,13 @@ public final class MainActivity extends Activity {
       board.setOrientation(LinearLayout.HORIZONTAL);
       // The French instructions refer to the physical left and right columns.
       board.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-      add(panes.end, board, 6);
+      // At the tablet sizes all three rows fit without scrolling, including at 200% text. At the
+      // tablet's maximum zoom (#238) the board scrolls, keeping the chosen word above it in view.
+      if (getResources().getConfiguration().screenWidthDp < 1000) {
+        boundedScroll(panes.end, board, 240);
+      } else {
+        add(panes.end, board, 6);
+      }
       LinearLayout left = column(board, getString(R.string.left_column), 8);
       LinearLayout right = column(board, getString(R.string.right_column), 0);
       for (int i = 0; i < leftTiles.length; i++) {
@@ -1477,6 +1545,7 @@ public final class MainActivity extends Activity {
       progress.setText(
           getString(R.string.pair_progress, matchingRound.matchedCount(), leftTiles.length));
       points.show(matchingRound.pointsLine(), R.plurals.pair_points);
+      points.card.setVisibility(matchingRound.feedbackMessage() == null ? View.GONE : View.VISIBLE);
       selection.setText(
           selected == MatchingRound.NO_SELECTION
               ? getString(R.string.pick_left_word)
@@ -1576,11 +1645,12 @@ public final class MainActivity extends Activity {
       // The cards and baskets on one side; the chosen card, feedback and the way out on the other.
       Panes panes = panes(content, 2, 3);
       LinearLayout status = panes.start;
-      heading(status, game.title, 34);
+      heading(status, game.title, 22);
       progress = body(status, "");
-      selection = body(status, "");
+      body(panes.end, getString(R.string.sort_steps));
+      selection = body(panes.end, "");
 
-      points = new PointsCard(panes.end);
+      points = new PointsCard(status);
       heading(panes.end, getString(R.string.items_to_sort), 20);
       List<GameDefinition.Item> items = sorting.items();
       itemTiles = new Button[items.size()];
@@ -1589,7 +1659,8 @@ public final class MainActivity extends Activity {
       List<Button> words = new ArrayList<>();
       LinearLayout waiting = new LinearLayout(MainActivity.this);
       waiting.setOrientation(LinearLayout.VERTICAL);
-      add(panes.end, waiting, 0);
+      boundedScroll(
+          panes.end, waiting, getResources().getConfiguration().screenWidthDp <= 1000 ? 110 : 180);
       for (int i = 0; i < items.size(); i++) {
         if (i % perRow == 0) row = tileRow(waiting);
         int index = i;
@@ -1607,8 +1678,13 @@ public final class MainActivity extends Activity {
         gap.getLayoutParams().height = 0;
       }
 
-      heading(panes.end, getString(R.string.baskets), 20);
-      LinearLayout basketRow = tileRow(panes.end);
+      // In portrait the panes have no card behind them: one keeps the heading's contrast there.
+      LinearLayout basketArea =
+          getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE
+              ? panes.end
+              : card(panes.end, c.surface());
+      heading(basketArea, getString(R.string.baskets), 20);
+      LinearLayout basketRow = tileRow(basketArea);
       basketTiles = new Button[baskets.size()];
       basketContents = new LinearLayout[baskets.size()];
       for (int b = 0; b < baskets.size(); b++) {
@@ -1624,7 +1700,9 @@ public final class MainActivity extends Activity {
         words.add(basketTiles[b]);
         basketContents[b] = new LinearLayout(MainActivity.this);
         basketContents[b].setOrientation(LinearLayout.VERTICAL);
-        add(column, basketContents[b], 4);
+        basketContents[b].setBackground(rounded(c.task(), Look.RADIUS));
+        basketContents[b].setPadding(dp(6), dp(6), dp(6), dp(6));
+        boundedScroll(column, basketContents[b], 100);
       }
       keepWordsWhole(panes.end, words);
 
@@ -1720,6 +1798,7 @@ public final class MainActivity extends Activity {
       progress.setText(
           getString(R.string.sort_progress, sorting.answeredCount(), sorting.itemCount()));
       points.show(sorting.pointsLine(), R.plurals.item_points);
+      points.card.setVisibility(sorting.feedbackMessage() == null ? View.GONE : View.VISIBLE);
       selection.setText(
           selected == SortingRound.NO_SELECTION
               ? getString(R.string.pick_item)
@@ -1741,7 +1820,7 @@ public final class MainActivity extends Activity {
         boolean available = selected != SortingRound.NO_SELECTION;
         basketTiles[b].setEnabled(available);
         basketTiles[b].setFocusable(available);
-        styleTile(basketTiles[b], Tile.RIGHT);
+        basketTiles[b].setBackgroundResource(R.drawable.sorting_basket);
         basketContents[b].removeAllViews();
       }
       for (int i = 0; i < items.size(); i++) {
@@ -1767,6 +1846,21 @@ public final class MainActivity extends Activity {
       finish.setVisibility(complete ? View.VISIBLE : View.GONE);
       speakers.refresh();
     }
+  }
+
+  /** Keep long boards scrollable without pushing their destination or selection away. */
+  private void boundedScroll(LinearLayout parent, View child, int maxHeightDp) {
+    // In portrait the panes stack and the page itself scrolls.
+    if (getResources().getConfiguration().orientation != Configuration.ORIENTATION_LANDSCAPE) {
+      add(parent, child, 6);
+      return;
+    }
+    ScrollView area = new ScrollView(this);
+    area.setFillViewport(false);
+    area.setNestedScrollingEnabled(true);
+    area.addView(child, new ScrollView.LayoutParams(-1, -2));
+    add(parent, area, 6);
+    area.getLayoutParams().height = dp(maxHeightDp);
   }
 
   private static String feedbackRole(boolean correct) {
@@ -1824,8 +1918,14 @@ public final class MainActivity extends Activity {
 
   /** The way out of a game, set well apart from the answers above it (R5). */
   private void catalogueButton(LinearLayout content) {
+    int size =
+        getResources().getConfiguration().screenWidthDp <= 1000
+                && getResources().getConfiguration().fontScale >= 1.5f
+            ? 16
+            : 20;
     Button back =
-        makeButton(getString(R.string.back_to_catalogue), 20, false, () -> show(Screen.CATALOGUE));
+        makeButton(
+            getString(R.string.back_to_catalogue), size, false, () -> show(Screen.CATALOGUE));
     add(content, withSymbol(back, R.drawable.symbol_back), 40);
     speakers.add(back, "back-to-catalogue");
   }
@@ -2258,6 +2358,11 @@ public final class MainActivity extends Activity {
     FrameLayout.LayoutParams pictureParams = new FrameLayout.LayoutParams(-1, -1);
     pictureParams.setMargins(inset, inset, inset, inset);
     art.addView(picture, pictureParams);
+    // The title is the single screen-reader target; the picture shares its tap action.
+    art.setOnClickListener(view -> openGame(entry));
+    art.setContentDescription(entry.title);
+    art.setFocusable(false);
+    art.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     LinearLayout info = new LinearLayout(this);
     info.setOrientation(LinearLayout.VERTICAL);
     row.addView(info, new LinearLayout.LayoutParams(0, -2, 1));

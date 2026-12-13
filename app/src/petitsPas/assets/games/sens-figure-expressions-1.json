@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "sens-figure-expressions-1",
-  "revision": 6,
+  "revision": 7,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Les images qui parlent (3)",
@@ -473,5 +473,9 @@
       ]
     }
   ],
-  "questionOrder": "shuffled"
+  "questionOrder": "shuffled",
+  "story": {
+    "intro": "Je collectionne des expressions qui font des images. Cherchons ce qu’elles veulent dire.",
+    "ending": "Notre collection contient maintenant des expressions dont nous connaissons le sens."
+  }
 }

@@ -1238,11 +1238,15 @@
       ]
     }
   ],
-  "revision": 9,
+  "revision": 10,
   "schemaVersion": 2,
   "title": "L’atelier des fractions",
   "type": "tap-to-choose",
   "vocabularyVersion": 2,
   "workedExample": "Une pomme est coupée en 4 parts égales. Les 4 quarts (4/4) refont la pomme entière.",
-  "year": "P3"
+  "year": "P3",
+  "story": {
+    "intro": "Dans mon atelier, je partage des formes. Explorons les fractions ensemble.",
+    "ending": "Notre atelier se ferme après avoir exploré les fractions."
+  }
 }

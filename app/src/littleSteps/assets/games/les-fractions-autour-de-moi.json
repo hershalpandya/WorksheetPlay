@@ -1156,7 +1156,7 @@
       }
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "schemaVersion": 2,
   "title": "Fractions around me",
   "type": "tap-to-choose",
@@ -1168,5 +1168,9 @@
     "completionMessage": {
       "clip": "game-les-fractions-autour-de-moi-completion"
     }
+  },
+  "story": {
+    "intro": "I can see parts of things around me. Let us look for the fractions they show.",
+    "ending": "We have found fractions in the parts around us."
   }
 }

@@ -85,6 +85,7 @@
     <string name="preview_draft">Aperçu du brouillon</string>
     <string name="preview_draft_failed">Impossible d’ouvrir le brouillon.</string>
     <string name="filters">Filtres</string>
+    <string name="active_filters">Filtres\u00A0: %1$s</string>
     <string name="no_games_for_filter">Aucun jeu pour ce choix.</string>
     <string name="clear_filters">Effacer les filtres</string>
     <string name="back_to_filters">Retour aux filtres</string>
@@ -102,6 +103,7 @@
     <string name="all_topics_short">Tous</string>
     <string name="game_done">★ Jeu terminé</string>
     <string name="previous_version_done">★ Ancienne version terminée</string>
+    <string name="round_score">Tes points : %1$d/%2$d</string>
     <string name="best_score">Meilleur score\u00A0: %1$d/%2$d</string>
     <!-- Points, then answered items, by the number of items: « En cours\u00A0: 3/8 · 2/4 éléments ». -->
     <plurals name="in_progress">
@@ -161,6 +163,7 @@
         <item quantity="many">Cette carte\u00A0: %1$d points · Score\u00A0: %2$d/%3$d</item>
         <item quantity="other">Cette carte\u00A0: %1$d points · Score\u00A0: %2$d/%3$d</item>
     </plurals>
+    <string name="sort_steps">1. Touche une carte. 2. Touche son panier.</string>
     <string name="pick_item">Touche une carte, puis son panier.</string>
     <string name="chosen_item">Carte choisie\u00A0: %1$s</string>
     <string name="sorted_item">%1$s, dans le panier %2$s</string>

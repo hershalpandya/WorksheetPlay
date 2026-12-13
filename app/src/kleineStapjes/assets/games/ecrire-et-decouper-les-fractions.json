@@ -1245,7 +1245,7 @@
       }
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "schemaVersion": 2,
   "title": "Breuken schrijven en verdelen",
   "type": "tap-to-choose",
@@ -1257,5 +1257,9 @@
     "completionMessage": {
       "clip": "game-ecrire-et-decouper-les-fractions-completion"
     }
+  },
+  "story": {
+    "intro": "Ik bekijk verdeelde vormen. Zoeken we de breuken die erbij horen?",
+    "ending": "We hebben de breuken bij de verdeelde vormen gevonden."
   }
 }

@@ -1233,7 +1233,7 @@
       }
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "schemaVersion": 2,
   "title": "De breukenwerkplaats",
   "type": "tap-to-choose",
@@ -1245,5 +1245,9 @@
     "completionMessage": {
       "clip": "game-l-atelier-des-fractions-completion"
     }
+  },
+  "story": {
+    "intro": "In mijn werkplaats verdeel ik vormen. Ontdekken we samen de breuken?",
+    "ending": "In onze werkplaats hebben we breuken ontdekt."
   }
 }

@@ -16,13 +16,12 @@ The child sees « ★ Jeu terminé » and « Meilleur score : x/y » on the game
 shows « En cours : points/maximum · answered/total éléments ». Espace parents lists both for every
 child. Scores stay on the tablet with the profiles.
 
-During play (#125, parent decisions of 7 December 2026), a points card in its own box shows how
-the rule works, apart from the question: above the answers, and above the words on a matching
-board. Two blossoms (`symbol_point`) show what the question or chosen pair is still worth; a wrong
-try fades one, then the other. A right answer adds « +2 », « +1 » or « 0 ». Beside them, a blossom
-and « 4/20 » give the score so far. Only numbers show; TalkBack reads the words, « Cette question :
-2 points · Score : 4/20 ». The card has no 🔊, like the score lines on the game's card. Blossoms,
-not stars, because the counting games count stars.
+During play, the child sees how many questions, pairs or cards are left to work through. After an
+attempt, the feedback shows the available or awarded points and the score so far. Two blossoms
+(`symbol_point`) show what the question or chosen item is still worth after a wrong try. A right
+answer adds « +2 », « +1 » or « 0 ». TalkBack reads the full score description. The completion
+screen shows the round's total. The scoring controls use blossoms so they are distinct from the
+stars children count in the games. This display follows the usability review in #238.
 
 Play time (#107) is the seconds the game spends on screen, paused when the app leaves the
 foreground or the child returns to the catalogue, and resumed from the saved place. Espace parents

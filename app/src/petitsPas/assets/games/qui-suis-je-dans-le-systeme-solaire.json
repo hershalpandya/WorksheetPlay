@@ -903,11 +903,15 @@
       ]
     }
   ],
-  "revision": 3,
+  "revision": 4,
   "schemaVersion": 2,
   "title": "Qui suis-je dans le système solaire ?",
   "type": "tap-to-choose",
   "vocabularyVersion": 3,
   "workedExample": "Exemple : je tourne autour de la Terre. Je suis la Lune.",
-  "year": "P1"
+  "year": "P1",
+  "story": {
+    "intro": "Dans le ciel, des astres se cachent derrière des indices. Cherchons qui ils sont.",
+    "ending": "Nous savons quels astres se cachaient."
+  }
 }

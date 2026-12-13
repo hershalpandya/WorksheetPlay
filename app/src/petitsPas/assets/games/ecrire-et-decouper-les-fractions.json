@@ -1242,11 +1242,15 @@
       ]
     }
   ],
-  "revision": 4,
+  "revision": 5,
   "schemaVersion": 2,
   "title": "Écrire et découper les fractions",
   "type": "tap-to-choose",
   "vocabularyVersion": 2,
   "workedExample": "Dans 3/8, le 8 dit en combien de parts égales on coupe. Le 3 dit combien de parts on prend.",
-  "year": "P3"
+  "year": "P3",
+  "story": {
+    "intro": "Je regarde des formes partagées. Cherchons les fractions qui les décrivent.",
+    "ending": "Nous avons découvert les fractions qui décrivent ces formes partagées."
+  }
 }

@@ -1051,11 +1051,15 @@
       ]
     }
   ],
-  "revision": 6,
+  "revision": 7,
   "schemaVersion": 2,
   "title": "Conjugaison 5 : hier, aujourd’hui, demain",
   "type": "tap-to-choose",
   "vocabularyVersion": 4,
   "workedExample": "Exemple : « Nous irons au parc. » → futur, car on peut dire demain.",
-  "year": "P4"
+  "year": "P4",
+  "story": {
+    "intro": "Je raconte des choses d’hier, d’aujourd’hui et de demain. Regardons les verbes.",
+    "ending": "Nous avons exploré les verbes pour parler du temps."
+  }
 }

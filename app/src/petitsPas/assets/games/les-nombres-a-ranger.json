@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 2,
+  "id": "les-nombres-a-ranger",
+  "revision": 1,
+  "year": "P1",
+  "type": "sorting",
+  "title": "Les nombres à ranger",
+  "objective": "Range chaque nombre selon qu’il est plus petit que 5 ou pas.",
+  "instructions": "Touche un nombre, puis le panier où il va.",
+  "workedExample": "Exemple : 3 va dans le panier « moins de 5 ».",
+  "completionMessage": "Bravo, tu as rangé tous les nombres !",
+  "baskets": [
+    {
+      "label": "moins de 5",
+      "presentation": {
+        "label": {
+          "clip": "game-les-nombres-a-ranger-clip-417fe3274f"
+        }
+      }
+    },
+    {
+      "label": "5 ou plus",
+      "presentation": {
+        "label": {
+          "clip": "game-les-nombres-a-ranger-clip-9041fa686c"
+        }
+      }
+    }
+  ],
+  "items": [
+    {
+      "text": "2",
+      "basket": "moins de 5",
+      "correctFeedback": "Oui ! 2 est plus petit que 5.",
+      "retryFeedback": "Compte jusqu’à 5. Dis-tu 2 avant 5 ?",
+      "presentation": {
+        "text": {
+          "clip": "game-les-nombres-a-ranger-clip-d4735e3a26"
+        },
+        "correctFeedback": {
+          "clip": "game-les-nombres-a-ranger-clip-28400a3a82"
+        },
+        "retryFeedback": {
+          "clip": "game-les-nombres-a-ranger-clip-ce74373dda"
+        }
+      }
+    },
+    {
+      "text": "7",
+      "basket": "5 ou plus",
+      "correctFeedback": "Oui ! 7 est plus grand que 5.",
+      "retryFeedback": "Compte jusqu’à 7. Dis-tu 5 avant 7 ?",
+      "presentation": {
+        "text": {
+          "clip": "game-les-nombres-a-ranger-clip-7902699be4"
+        },
+        "correctFeedback": {
+          "clip": "game-les-nombres-a-ranger-clip-62ac154b9a"
+        },
+        "retryFeedback": {
+          "clip": "game-les-nombres-a-ranger-clip-9c0d6e5e5e"
+        }
+      }
+    },
+    {
+      "text": "4",
+      "basket": "moins de 5",
+      "correctFeedback": "Oui ! 4 est plus petit que 5.",
+      "retryFeedback": "Compte jusqu’à 5. Dis-tu 4 avant 5 ?",
+      "presentation": {
+        "text": {
+          "clip": "game-les-nombres-a-ranger-clip-4b227777d4"
+        },
+        "correctFeedback": {
+          "clip": "game-les-nombres-a-ranger-clip-6126c1fb64"
+        },
+        "retryFeedback": {
+          "clip": "game-les-nombres-a-ranger-clip-47bfc09fc4"
+        }
+      }
+    },
+    {
+      "text": "5",
+      "basket": "5 ou plus",
+      "correctFeedback": "Oui ! 5 va avec 5 ou plus.",
+      "retryFeedback": "Regarde bien le nom des paniers : 5 n’est pas plus petit que 5.",
+      "presentation": {
+        "text": {
+          "clip": "game-les-nombres-a-ranger-clip-ef2d127de3"
+        },
+        "correctFeedback": {
+          "clip": "game-les-nombres-a-ranger-clip-abf8bd7e69"
+        },
+        "retryFeedback": {
+          "clip": "game-les-nombres-a-ranger-clip-77bac5e0a2"
+        }
+      }
+    }
+  ],
+  "vocabularyVersion": 1,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["counting"]
+    }
+  ],
+  "story": {
+    "intro": "Je prépare deux paniers pour ranger des nombres. Regardons où placer chacun.",
+    "ending": "Les nombres sont rangés dans les deux paniers. Nous avons comparé chacun à 5."
+  },
+  "itemVariations": [
+    [
+      {
+        "text": "1",
+        "basket": "moins de 5",
+        "correctFeedback": "Oui ! 1 est plus petit que 5.",
+        "retryFeedback": "Compte de 0 à 5. Où entends-tu 1 par rapport à 5 ?",
+        "presentation": {
+          "text": {
+            "clip": "game-les-nombres-a-ranger-clip-6b86b273ff"
+          },
+          "correctFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-6f65805f08"
+          },
+          "retryFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-14e29b54ad"
+          }
+        }
+      },
+      {
+        "text": "6",
+        "basket": "5 ou plus",
+        "correctFeedback": "Oui ! 6 est plus grand que 5.",
+        "retryFeedback": "Compte de 0 à 6. Où entends-tu 6 par rapport à 5 ?",
+        "presentation": {
+          "text": {
+            "clip": "game-les-nombres-a-ranger-clip-e7f6c01177"
+          },
+          "correctFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-a92d754b9d"
+          },
+          "retryFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-2b6882bba4"
+          }
+        }
+      },
+      {
+        "text": "3",
+        "basket": "moins de 5",
+        "correctFeedback": "Oui ! 3 est plus petit que 5.",
+        "retryFeedback": "Compte de 0 à 5. Où entends-tu 3 par rapport à 5 ?",
+        "presentation": {
+          "text": {
+            "clip": "game-les-nombres-a-ranger-clip-4e07408562"
+          },
+          "correctFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-345a123dc5"
+          },
+          "retryFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-e2b17f3df3"
+          }
+        }
+      },
+      {
+        "text": "8",
+        "basket": "5 ou plus",
+        "correctFeedback": "Oui ! 8 est plus grand que 5.",
+        "retryFeedback": "Compte de 0 à 8. Où entends-tu 8 par rapport à 5 ?",
+        "presentation": {
+          "text": {
+            "clip": "game-les-nombres-a-ranger-clip-2c624232cd"
+          },
+          "correctFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-bd8e853f33"
+          },
+          "retryFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-3489aab053"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "text": "0",
+        "basket": "moins de 5",
+        "correctFeedback": "Oui ! 0 est plus petit que 5.",
+        "retryFeedback": "Compte de 0 à 5. Où entends-tu 0 par rapport à 5 ?",
+        "presentation": {
+          "text": {
+            "clip": "game-les-nombres-a-ranger-clip-5feceb66ff"
+          },
+          "correctFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-bb702a584a"
+          },
+          "retryFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-77175236f3"
+          }
+        }
+      },
+      {
+        "text": "9",
+        "basket": "5 ou plus",
+        "correctFeedback": "Oui ! 9 est plus grand que 5.",
+        "retryFeedback": "Compte de 0 à 9. Où entends-tu 9 par rapport à 5 ?",
+        "presentation": {
+          "text": {
+            "clip": "game-les-nombres-a-ranger-clip-19581e27de"
+          },
+          "correctFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-3f74bffb53"
+          },
+          "retryFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-9759c629c1"
+          }
+        }
+      },
+      {
+        "text": "2",
+        "basket": "moins de 5",
+        "correctFeedback": "Oui ! 2 est plus petit que 5.",
+        "retryFeedback": "Compte de 0 à 5. Où entends-tu 2 par rapport à 5 ?",
+        "presentation": {
+          "text": {
+            "clip": "game-les-nombres-a-ranger-clip-d4735e3a26"
+          },
+          "correctFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-28400a3a82"
+          },
+          "retryFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-2dac84b9e6"
+          }
+        }
+      },
+      {
+        "text": "10",
+        "basket": "5 ou plus",
+        "correctFeedback": "Oui ! 10 est plus grand que 5.",
+        "retryFeedback": "Compte de 0 à 10. Où entends-tu 10 par rapport à 5 ?",
+        "presentation": {
+          "text": {
+            "clip": "game-les-nombres-a-ranger-clip-4a44dc1536"
+          },
+          "correctFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-c7cfc6ca1d"
+          },
+          "retryFeedback": {
+            "clip": "game-les-nombres-a-ranger-clip-1f8f83b807"
+          }
+        }
+      }
+    ]
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-les-nombres-a-ranger-clip-bb2925177c"
+    }
+  }
+}

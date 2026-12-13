@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "les-mots-de-meme-sens",
-  "revision": 2,
+  "revision": 3,
   "year": "P3",
   "type": "matching",
   "title": "Les mots de même sens",
@@ -125,5 +125,9 @@
         }
       }
     ]
-  ]
+  ],
+  "story": {
+    "intro": "Je cherche des mots qui veulent dire la même chose. Relions ceux qui vont ensemble.",
+    "ending": "Nous avons réuni les mots qui veulent dire la même chose."
+  }
 }

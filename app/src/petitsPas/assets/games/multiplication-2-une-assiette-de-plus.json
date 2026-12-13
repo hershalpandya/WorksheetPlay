@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-2-une-assiette-de-plus",
-  "revision": 2,
+  "revision": 3,
   "year": "P1",
   "type": "tap-to-choose",
   "title": "2. Une assiette de plus",
@@ -1081,5 +1081,9 @@
     "completionMessage": {
       "clip": "game-multiplication-2-une-assiette-de-plus-completion"
     }
+  },
+  "story": {
+    "intro": "J’ajoute une assiette à ma table. Regardons comment le nombre de chocolats change.",
+    "ending": "Nous avons vu ce qui change quand une assiette rejoint la table."
   }
 }

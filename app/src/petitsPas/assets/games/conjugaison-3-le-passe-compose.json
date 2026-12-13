@@ -1036,11 +1036,15 @@
       ]
     }
   ],
-  "revision": 7,
+  "revision": 8,
   "schemaVersion": 2,
   "title": "Conjugaison 3 : le passé composé",
   "type": "tap-to-choose",
   "vocabularyVersion": 4,
   "workedExample": "Exemple : hier, j’ai chanté (avoir + chanté).",
-  "year": "P4"
+  "year": "P4",
+  "story": {
+    "intro": "Je raconte ce qui s’est déjà passé. Explorons le passé composé.",
+    "ending": "Nous avons exploré les formes du passé composé."
+  }
 }

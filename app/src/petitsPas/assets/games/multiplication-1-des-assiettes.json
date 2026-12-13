@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-1-des-assiettes",
-  "revision": 2,
+  "revision": 3,
   "year": "P1",
   "type": "tap-to-choose",
   "title": "1. Des assiettes de chocolats",
@@ -1007,5 +1007,9 @@
     "completionMessage": {
       "clip": "game-multiplication-1-des-assiettes-completion"
     }
+  },
+  "story": {
+    "intro": "Je prépare des assiettes de chocolats. Comptons les chocolats ensemble.",
+    "ending": "Les assiettes sont prêtes et nous avons compté leurs chocolats."
   }
 }

@@ -1290,11 +1290,15 @@
       ]
     }
   ],
-  "revision": 5,
+  "revision": 6,
   "schemaVersion": 2,
   "title": "Partager et comparer les parts",
   "type": "tap-to-choose",
   "vocabularyVersion": 2,
   "workedExample": "Deux tartes ont la même taille. Tu coupes la première en 8 parts égales et la seconde en 4 parts égales. Les huitièmes sont plus petits.",
-  "year": "P3"
+  "year": "P3",
+  "story": {
+    "intro": "Je prépare des parts à partager. Regardons leur taille et comparons-les.",
+    "ending": "Les parts sont prêtes et nous avons comparé leurs tailles."
+  }
 }

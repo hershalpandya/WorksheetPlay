@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "le-present-3-verbes-en-er",
-  "revision": 1,
+  "revision": 2,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Le présent 3 : les verbes en -er",
@@ -18,379 +18,41 @@
   "vocabularyVersion": 4,
   "questions": [
     {
-      "prompt": "Voici le verbe chanter. Quelle forme manque à côté de « nous » ?",
-      "visualRows": [
-        "Verbe : chanter",
-        "je chante   nous …",
-        "tu chantes   vous chantez",
-        "il chante   ils chantent"
-      ],
-      "choices": ["chantez", "chantons", "chantent"],
-      "answer": "chantons",
-      "correctFeedback": "Oui ! Tu as complété le tableau : nous chantons.",
-      "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « nous », quelle forme dis-tu ?",
-      "variations": [
-        {
-          "prompt": "Voici le verbe danser. Quelle forme manque à côté de « vous » ?",
-          "visualRows": [
-            "Verbe : danser",
-            "je danse   nous dansons",
-            "tu danses   vous …",
-            "il danse   ils dansent"
-          ],
-          "choices": ["dansent", "dansez", "dansons"],
-          "answer": "dansez",
-          "correctFeedback": "Oui ! Tu as complété le tableau : vous dansez.",
-          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « vous », quelle forme dis-tu ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-933e2f0bd7"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-c46bd2b94a"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-7746487e13"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-dd5789e127"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-a4626c41bb"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-db8b4c9027"
-            }
-          }
-        },
-        {
-          "prompt": "Voici le verbe jouer. Quelle forme manque à côté de « nous » ?",
-          "visualRows": [
-            "Verbe : jouer",
-            "je joue   nous …",
-            "tu joues   vous jouez",
-            "elle joue   ils jouent"
-          ],
-          "choices": ["jouez", "jouons", "jouent"],
-          "answer": "jouons",
-          "correctFeedback": "Oui ! Tu as complété le tableau : nous jouons.",
-          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « nous », quelle forme dis-tu ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-cfbae29e1f"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-7e7e997bde"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-b99e0e0647"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-caaa3b67c7"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-08c05ceaf5"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-7765a40324"
-            }
-          }
-        },
-        {
-          "prompt": "Voici le verbe parler. Quelle forme manque à côté de « vous » ?",
-          "visualRows": [
-            "Verbe : parler",
-            "je parle   nous parlons",
-            "tu parles   vous …",
-            "il parle   ils parlent"
-          ],
-          "choices": ["parlons", "parle", "parlez"],
-          "answer": "parlez",
-          "correctFeedback": "Oui ! Tu as complété le tableau : vous parlez.",
-          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « vous », quelle forme dis-tu ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-1a71785ac8"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-560caa8aaa"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-543a226c6c"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-affcaa17ce"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-c43f8356c1"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-db8b4c9027"
-            }
-          }
-        },
-        {
-          "prompt": "Voici le verbe dessiner. Quelle forme manque à côté de « nous » ?",
-          "visualRows": [
-            "Verbe : dessiner",
-            "je dessine   nous …",
-            "tu dessines   vous dessinez",
-            "il dessine   ils dessinent"
-          ],
-          "choices": ["dessinent", "dessinons", "dessinez"],
-          "answer": "dessinons",
-          "correctFeedback": "Oui ! Tu as complété le tableau : nous dessinons.",
-          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « nous », quelle forme dis-tu ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-3dbd22d580"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-10ef570676"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-6bd887413e"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-62b97ca8da"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-42ca79d551"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-7765a40324"
-            }
-          }
-        }
-      ],
+      "prompt": "Je … une chanson. Quelle forme complète la phrase ?",
+      "visualRows": ["Verbe : chanter"],
+      "choices": ["chante", "chantons", "chantez"],
+      "answer": "chante",
+      "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « chante » : je chante une chanson.",
+      "retryFeedback": "Le sujet est « je ». Pense à « je danse » : quelle forme finit par les mêmes lettres ?",
+      "picture": {
+        "art": "games/cj-chanson",
+        "description": "Des notes de musique."
+      },
       "presentation": {
         "prompt": {
-          "clip": "game-le-present-3-verbes-en-er-clip-8f12e04e9c"
+          "clip": "game-le-present-3-verbes-en-er-clip-acbad45a09"
         },
         "choice-1": {
-          "clip": "game-le-present-3-verbes-en-er-clip-db095d4cff"
+          "clip": "game-le-present-3-verbes-en-er-clip-fc9e0c8310"
         },
         "choice-2": {
           "clip": "game-le-present-3-verbes-en-er-clip-24bd21459f"
         },
         "choice-3": {
-          "clip": "game-le-present-3-verbes-en-er-clip-25a77b52ab"
+          "clip": "game-le-present-3-verbes-en-er-clip-db095d4cff"
         },
         "correctFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-3ed44c0c93"
+          "clip": "game-le-present-3-verbes-en-er-clip-072f4f37d2"
         },
         "retryFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-7765a40324"
+          "clip": "game-le-present-3-verbes-en-er-clip-58018829ee"
         }
-      }
-    },
-    {
-      "prompt": "Voici le verbe regarder. Quelle forme manque à côté de « ils » ?",
-      "visualRows": [
-        "Verbe : regarder",
-        "je regarde   nous regardons",
-        "tu regardes   vous regardez",
-        "il regarde   ils …"
-      ],
-      "choices": ["regardez", "regardent", "regardons"],
-      "answer": "regardent",
-      "correctFeedback": "Oui ! Tu as complété le tableau : ils regardent.",
-      "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « ils », quelle forme dis-tu ?",
+      },
       "variations": [
-        {
-          "prompt": "Voici le verbe sauter. Quelle forme manque à côté de « tu » ?",
-          "visualRows": [
-            "Verbe : sauter",
-            "je saute   nous sautons",
-            "tu …   vous sautez",
-            "il saute   ils sautent"
-          ],
-          "choices": ["sautent", "sautes", "sautons"],
-          "answer": "sautes",
-          "correctFeedback": "Oui ! Tu as complété le tableau : tu sautes.",
-          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « tu », quelle forme dis-tu ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-cb34aec25d"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-4dd0a5d64c"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-4886f2238a"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-3c9c01f4b7"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-1d46f5b04d"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-3e444c1071"
-            }
-          }
-        },
-        {
-          "prompt": "Voici le verbe marcher. Quelle forme manque à côté de « elles » ?",
-          "visualRows": [
-            "Verbe : marcher",
-            "je marche   nous marchons",
-            "tu marches   vous marchez",
-            "elle marche   elles …"
-          ],
-          "choices": ["marchent", "marchons", "marchez"],
-          "answer": "marchent",
-          "correctFeedback": "Oui ! Tu as complété le tableau : elles marchent.",
-          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « elles », quelle forme dis-tu ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-63893b4d9a"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-e5528a80b3"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-3f21682655"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-6783bb66e3"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-b2c5743b8d"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-620574b276"
-            }
-          }
-        },
-        {
-          "prompt": "Voici le verbe chanter. Quelle forme manque à côté de « tu » ?",
-          "visualRows": [
-            "Verbe : chanter",
-            "je chante   nous chantons",
-            "tu …   vous chantez",
-            "elle chante   ils chantent"
-          ],
-          "choices": ["chantes", "chantent", "chantez"],
-          "answer": "chantes",
-          "correctFeedback": "Oui ! Tu as complété le tableau : tu chantes.",
-          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « tu », quelle forme dis-tu ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-f872ff1b83"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-166da8b13d"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-25a77b52ab"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-db095d4cff"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-ac88c8a6f2"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-3e444c1071"
-            }
-          }
-        },
-        {
-          "prompt": "Voici le verbe danser. Quelle forme manque à côté de « ils » ?",
-          "visualRows": [
-            "Verbe : danser",
-            "je danse   nous dansons",
-            "tu danses   vous dansez",
-            "il danse   ils …"
-          ],
-          "choices": ["dansent", "dansez", "dansons"],
-          "answer": "dansent",
-          "correctFeedback": "Oui ! Tu as complété le tableau : ils dansent.",
-          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « ils », quelle forme dis-tu ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-9af5e6052d"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-c46bd2b94a"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-7746487e13"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-dd5789e127"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-740aeb3e0b"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-4b160bbe7d"
-            }
-          }
-        }
-      ],
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-3-verbes-en-er-clip-201abb0b90"
-        },
-        "choice-1": {
-          "clip": "game-le-present-3-verbes-en-er-clip-0d5b3909aa"
-        },
-        "choice-2": {
-          "clip": "game-le-present-3-verbes-en-er-clip-cac6e892a3"
-        },
-        "choice-3": {
-          "clip": "game-le-present-3-verbes-en-er-clip-bb6dc479e1"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-f429be99ef"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-4b160bbe7d"
-        }
-      }
-    },
-    {
-      "prompt": "Je … une chanson. Quelle forme complète la phrase ?",
-      "visualRows": ["Verbe : chanter"],
-      "choices": ["chantez", "chantons", "chante"],
-      "answer": "chante",
-      "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « chante » : je chante une chanson.",
-      "retryFeedback": "Le sujet est « je ». Pense à « je danse » : quelle forme finit par les mêmes lettres ?",
-      "variations": [
-        {
-          "prompt": "Tu … avec Léa. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : danser"],
-          "choices": ["danses", "dansons", "dansez"],
-          "answer": "danses",
-          "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « danses » : tu danses avec Léa.",
-          "retryFeedback": "Le sujet est « tu ». Pense à « tu joues » : quelle forme finit par les mêmes lettres ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-d69f272839"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-370fa4fac1"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-dd5789e127"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-7746487e13"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-7455c9e2ca"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-186a4829a1"
-            }
-          }
-        },
         {
           "prompt": "Je … au ballon. Quelle forme complète la phrase ?",
           "visualRows": ["Verbe : jouer"],
-          "choices": ["jouons", "jouez", "joue"],
+          "choices": ["joue", "jouez", "jouons"],
           "answer": "joue",
           "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « joue » : je joue au ballon.",
           "retryFeedback": "Le sujet est « je ». Pense à « je danse » : quelle forme finit par les mêmes lettres ?",
@@ -403,19 +65,345 @@
               "clip": "game-le-present-3-verbes-en-er-clip-368ee0e2ae"
             },
             "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-b99e0e0647"
+              "clip": "game-le-present-3-verbes-en-er-clip-d99616985a"
             },
             "choice-2": {
               "clip": "game-le-present-3-verbes-en-er-clip-7e7e997bde"
             },
             "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-d99616985a"
+              "clip": "game-le-present-3-verbes-en-er-clip-b99e0e0647"
             },
             "correctFeedback": {
               "clip": "game-le-present-3-verbes-en-er-clip-f12414157b"
             },
             "retryFeedback": {
               "clip": "game-le-present-3-verbes-en-er-clip-58018829ee"
+            }
+          }
+        },
+        {
+          "prompt": "Je … très haut. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : sauter"],
+          "choices": ["saute", "sautez", "sautons"],
+          "answer": "saute",
+          "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « saute » : je saute très haut.",
+          "retryFeedback": "Le sujet est « je ». Pense à « je danse » : quelle forme finit par les mêmes lettres ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-424ebc4512"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-93e486b9b1"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-999342c242"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-3c9c01f4b7"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-8430fe6712"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-58018829ee"
+            }
+          }
+        },
+        {
+          "prompt": "Je … au ballon. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : jouer"],
+          "choices": ["joue", "jouent", "joues"],
+          "answer": "joue",
+          "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « joue » : je joue au ballon.",
+          "retryFeedback": "Le sujet est « je ». Pense à « je danse » : quelle forme finit par les mêmes lettres ?",
+          "picture": {
+            "art": "games/cj-ballon",
+            "description": "Un ballon sur l’herbe."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-368ee0e2ae"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-d99616985a"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-caaa3b67c7"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-4cabdbe453"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-f12414157b"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-58018829ee"
+            }
+          }
+        },
+        {
+          "prompt": "Je … vite. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : marcher"],
+          "choices": ["marche", "marches", "marchent"],
+          "answer": "marche",
+          "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « marche » : je marche vite.",
+          "retryFeedback": "Le sujet est « je ». Pense à « je danse » : quelle forme finit par les mêmes lettres ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-195dd8dfd3"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-7028141d6b"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-ffbc0b30de"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-e5528a80b3"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-4aa8a31122"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-58018829ee"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Quel pronom va avec « aime les pommes » ?",
+      "visualRows": ["Verbe : aimer"],
+      "choices": ["je", "j’", "vous"],
+      "answer": "j’",
+      "correctFeedback": "Oui ! Devant une voyelle, je devient j’ : j’aime les pommes.",
+      "retryFeedback": "« aime » commence par une voyelle. Que devient je devant une voyelle ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-3-verbes-en-er-clip-1f14c663b1"
+        },
+        "choice-1": {
+          "clip": "game-le-present-3-verbes-en-er-clip-68d2ad23b5"
+        },
+        "choice-3": {
+          "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-9e05399cfe"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-33a6c1cfa3"
+        },
+        "choice-2": {
+          "clip": "game-le-present-3-verbes-en-er-clip-51158f8a16"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Quel pronom va avec « écoute la musique » ?",
+          "visualRows": ["Verbe : écouter"],
+          "choices": ["vous", "j’", "je"],
+          "answer": "j’",
+          "correctFeedback": "Oui ! Devant une voyelle, je devient j’ : j’écoute la musique.",
+          "retryFeedback": "« écoute » commence par une voyelle. Que devient je devant une voyelle ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-8d597dec2d"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-68d2ad23b5"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-1d9dea2b4a"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-46325aaea3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-51158f8a16"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « arrive à l’école » ?",
+          "visualRows": ["Verbe : arriver"],
+          "choices": ["je", "j’", "vous"],
+          "answer": "j’",
+          "correctFeedback": "Oui ! Devant une voyelle, je devient j’ : j’arrive à l’école.",
+          "retryFeedback": "« arrive » commence par une voyelle. Que devient je devant une voyelle ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-bc4608398a"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-68d2ad23b5"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-1692a56fe7"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-a3acc7f8b3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-51158f8a16"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « aime les chats » ?",
+          "visualRows": ["Verbe : aimer"],
+          "choices": ["je", "j’", "vous"],
+          "answer": "j’",
+          "correctFeedback": "Oui ! Devant une voyelle, je devient j’ : j’aime les chats.",
+          "retryFeedback": "« aime » commence par une voyelle. Que devient je devant une voyelle ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-8028cd8d65"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-51158f8a16"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-72af5d3260"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-33a6c1cfa3"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-68d2ad23b5"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « écoute la maîtresse » ?",
+          "visualRows": ["Verbe : écouter"],
+          "choices": ["vous", "j’", "je"],
+          "answer": "j’",
+          "correctFeedback": "Oui ! Devant une voyelle, je devient j’ : j’écoute la maîtresse.",
+          "retryFeedback": "« écoute » commence par une voyelle. Que devient je devant une voyelle ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-8fd8a03f6a"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-51158f8a16"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-4b9bbdecd1"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-46325aaea3"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-68d2ad23b5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Voici le verbe sauter. Quelle forme manque à côté de « tu » ?",
+      "visualRows": [
+        "Verbe : sauter",
+        "je saute   nous sautons",
+        "tu …   vous sautez",
+        "il saute   ils sautent"
+      ],
+      "choices": ["sautent", "sautons", "sautes"],
+      "answer": "sautes",
+      "correctFeedback": "Oui ! Tu as complété le tableau : tu sautes.",
+      "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « tu », quelle forme dis-tu ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-3-verbes-en-er-clip-cb34aec25d"
+        },
+        "choice-1": {
+          "clip": "game-le-present-3-verbes-en-er-clip-4dd0a5d64c"
+        },
+        "choice-2": {
+          "clip": "game-le-present-3-verbes-en-er-clip-3c9c01f4b7"
+        },
+        "choice-3": {
+          "clip": "game-le-present-3-verbes-en-er-clip-4886f2238a"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-1d46f5b04d"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-3e444c1071"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Voici le verbe chanter. Quelle forme manque à côté de « tu » ?",
+          "visualRows": [
+            "Verbe : chanter",
+            "je chante   nous chantons",
+            "tu …   vous chantez",
+            "elle chante   ils chantent"
+          ],
+          "choices": ["chantez", "chantent", "chantes"],
+          "answer": "chantes",
+          "correctFeedback": "Oui ! Tu as complété le tableau : tu chantes.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « tu », quelle forme dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-f872ff1b83"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-db095d4cff"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-25a77b52ab"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-166da8b13d"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-ac88c8a6f2"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-3e444c1071"
+            }
+          }
+        },
+        {
+          "prompt": "Tu … avec Léa. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : danser"],
+          "choices": ["dansez", "dansons", "danses"],
+          "answer": "danses",
+          "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « danses » : tu danses avec Léa.",
+          "retryFeedback": "Le sujet est « tu ». Pense à « tu joues » : quelle forme finit par les mêmes lettres ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-d69f272839"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-7746487e13"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-dd5789e127"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-370fa4fac1"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-7455c9e2ca"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-186a4829a1"
             }
           }
         },
@@ -452,41 +440,520 @@
           }
         },
         {
-          "prompt": "Je … très haut. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : sauter"],
-          "choices": ["sautez", "saute", "sautons"],
-          "answer": "saute",
-          "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « saute » : je saute très haut.",
-          "retryFeedback": "Le sujet est « je ». Pense à « je danse » : quelle forme finit par les mêmes lettres ?",
+          "prompt": "Tu … dans la maison. Quelle forme complète la phrase ?",
+          "picture": {
+            "art": "games/cj-maison",
+            "description": "Une maison."
+          },
+          "visualRows": ["Verbe : chanter"],
+          "choices": ["chantons", "chante", "chantes"],
+          "answer": "chantes",
+          "correctFeedback": "Oui ! Avec « tu », on dit : tu chantes.",
+          "retryFeedback": "Avec « nous », on dit « nous chantons ». Quelle forme va avec « tu » ?",
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-424ebc4512"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-999342c242"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-93e486b9b1"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-3c9c01f4b7"
+              "clip": "game-le-present-3-verbes-en-er-clip-4ed4fefc0c"
             },
             "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-8430fe6712"
+              "clip": "game-le-present-3-verbes-en-er-clip-f7c8797483"
             },
             "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-58018829ee"
+              "clip": "game-le-present-3-verbes-en-er-clip-0bc691c21e"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-24bd21459f"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-fc9e0c8310"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-166da8b13d"
             }
           }
         }
-      ],
+      ]
+    },
+    {
+      "prompt": "Tu … dans le jardin. Quelle forme complète la phrase ?",
       "picture": {
-        "art": "games/cj-chanson",
-        "description": "Des notes de musique."
+        "art": "games/cj-jardin",
+        "description": "Un jardin."
+      },
+      "visualRows": ["Verbe : jouer"],
+      "choices": ["joue", "joues", "jouons"],
+      "answer": "joues",
+      "correctFeedback": "Oui ! Avec « tu », on dit : tu joues.",
+      "retryFeedback": "Avec « nous », on dit « nous jouons ». Quelle forme va avec « tu » ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-3-verbes-en-er-clip-f3a1e2386a"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-ccbb121bc8"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-843a8a763e"
+        },
+        "choice-1": {
+          "clip": "game-le-present-3-verbes-en-er-clip-d99616985a"
+        },
+        "choice-2": {
+          "clip": "game-le-present-3-verbes-en-er-clip-4cabdbe453"
+        },
+        "choice-3": {
+          "clip": "game-le-present-3-verbes-en-er-clip-b99e0e0647"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Tu … une chanson. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : chanter"],
+          "choices": ["chantes", "chante", "chantent"],
+          "answer": "chantes",
+          "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « chantes » : tu chantes une chanson.",
+          "retryFeedback": "Le sujet est « tu ». Pense à « tu danses » : quelle forme finit par les mêmes lettres ?",
+          "picture": {
+            "art": "games/cj-chanson",
+            "description": "Des notes de musique."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-0df5346dff"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-166da8b13d"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-fc9e0c8310"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-25a77b52ab"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-0b2e49eec0"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-35a136fa73"
+            }
+          }
+        },
+        {
+          "prompt": "Tu … la télé. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : regarder"],
+          "choices": ["regardent", "regarde", "regardes"],
+          "answer": "regardes",
+          "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « regardes » : tu regardes la télé.",
+          "retryFeedback": "Le sujet est « tu ». Pense à « tu danses » : quelle forme finit par les mêmes lettres ?",
+          "picture": {
+            "art": "games/cj-tele",
+            "description": "Une télévision."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-1108934994"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-cac6e892a3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-0b1a7fc03e"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-d3bc0006b0"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-e91c7066de"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-35a136fa73"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « joues aux billes » ?",
+          "visualRows": ["Verbe : jouer"],
+          "choices": ["nous", "vous", "tu"],
+          "answer": "tu",
+          "correctFeedback": "Oui ! Tu as trouvé : tu joues aux billes.",
+          "retryFeedback": "Cherche « joues » dans le verbe jouer : je joue, tu joues, il joue, nous jouons, vous jouez, ils jouent. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-b10ffd06ee"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-fd6392d045"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-a3da4c6307"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-14892d16f9"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-56ae55ac82"
+            }
+          }
+        },
+        {
+          "prompt": "Nous dessinons un bateau. Avec « tu », que devient « dessinons » ?",
+          "visualRows": ["Verbe : dessiner"],
+          "choices": ["dessines", "dessinons", "dessinez"],
+          "answer": "dessines",
+          "correctFeedback": "Oui ! Avec « tu », le verbe change : tu dessines un bateau.",
+          "retryFeedback": "Le sujet est « tu ». Pense à « tu danses » : quelle forme finit par les mêmes lettres ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-491157241f"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-c9da4a80b8"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-6bd887413e"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-62b97ca8da"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-bfb34c693b"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-35a136fa73"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Il … les étoiles. Quelle forme complète la phrase ?",
+      "visualRows": ["Verbe : regarder"],
+      "choices": ["regardes", "regardons", "regarde"],
+      "answer": "regarde",
+      "correctFeedback": "Oui ! Avec « il », on dit : il regarde.",
+      "retryFeedback": "Avec « nous », on dit « nous regardons ». Quelle forme va avec « il » ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-3-verbes-en-er-clip-45455af843"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-b6c90a3f40"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-3b2390bd47"
+        },
+        "choice-1": {
+          "clip": "game-le-present-3-verbes-en-er-clip-d3bc0006b0"
+        },
+        "choice-2": {
+          "clip": "game-le-present-3-verbes-en-er-clip-bb6dc479e1"
+        },
+        "choice-3": {
+          "clip": "game-le-present-3-verbes-en-er-clip-0b1a7fc03e"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Il … avec la classe. Quelle forme complète la phrase ?",
+          "picture": {
+            "art": "games/cj-classe-vide",
+            "description": "Une classe."
+          },
+          "visualRows": ["Verbe : marcher"],
+          "choices": ["marche", "marches", "marchons"],
+          "answer": "marche",
+          "correctFeedback": "Oui ! Avec « il », on dit : il marche.",
+          "retryFeedback": "Avec « nous », on dit « nous marchons ». Quelle forme va avec « il » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-5465940e81"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-27e3aa514c"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-a3eec6b328"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-7028141d6b"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-ffbc0b30de"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-3f21682655"
+            }
+          }
+        },
+        {
+          "prompt": "Il … avec mes amis. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : danser"],
+          "choices": ["danses", "danse", "dansons"],
+          "answer": "danse",
+          "correctFeedback": "Oui ! Avec « il », on dit : il danse.",
+          "retryFeedback": "Avec « nous », on dit « nous dansons ». Quelle forme va avec « il » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-4b9a53cc0d"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-55a914f3f4"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-3d77f46163"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-370fa4fac1"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-3785ba87d2"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-dd5789e127"
+            }
+          }
+        },
+        {
+          "prompt": "Léa … dans sa chambre. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : danser"],
+          "choices": ["dansez", "danse", "dansons"],
+          "answer": "danse",
+          "correctFeedback": "Oui ! Le sujet est « elle », et tu as choisi « danse » : Léa danse dans sa chambre.",
+          "retryFeedback": "Remplace « Léa » par « elle ». Pense à « elle joue » : quelle forme finit par les mêmes lettres ?",
+          "picture": {
+            "art": "games/cj-chambre",
+            "description": "Une chambre d’enfant."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-df046b9679"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-7746487e13"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-3785ba87d2"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-dd5789e127"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-ddde9af157"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-d6b59524d3"
+            }
+          }
+        },
+        {
+          "prompt": "Tom … aux billes. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : jouer"],
+          "choices": ["joue", "jouez", "jouons"],
+          "answer": "joue",
+          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « joue » : Tom joue aux billes.",
+          "retryFeedback": "Remplace « Tom » par « il ». Pense à « il danse » : quelle forme finit par les mêmes lettres ?",
+          "picture": {
+            "art": "games/cj-billes",
+            "description": "Des billes de couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-ead503040e"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-d99616985a"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-7e7e997bde"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-b99e0e0647"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-2a5f567198"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-55a98f1896"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Maman … dans la cuisine. Quelle forme complète la phrase ?",
+      "visualRows": ["Verbe : chanter"],
+      "choices": ["chante", "chantez", "chantons"],
+      "answer": "chante",
+      "correctFeedback": "Oui ! Le sujet est « elle », et tu as choisi « chante » : Maman chante dans la cuisine.",
+      "retryFeedback": "Remplace « Maman » par « elle ». Pense à « elle danse » : quelle forme finit par les mêmes lettres ?",
+      "picture": {
+        "art": "games/cj-cuisine",
+        "description": "Une cuisine."
       },
       "presentation": {
         "prompt": {
-          "clip": "game-le-present-3-verbes-en-er-clip-acbad45a09"
+          "clip": "game-le-present-3-verbes-en-er-clip-14e8b6ab45"
+        },
+        "choice-1": {
+          "clip": "game-le-present-3-verbes-en-er-clip-fc9e0c8310"
+        },
+        "choice-2": {
+          "clip": "game-le-present-3-verbes-en-er-clip-db095d4cff"
+        },
+        "choice-3": {
+          "clip": "game-le-present-3-verbes-en-er-clip-24bd21459f"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-9be709732b"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-4302b49686"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Le chat … les oiseaux. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : regarder"],
+          "choices": ["regardent", "regarde", "regardons"],
+          "answer": "regarde",
+          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « regarde » : le chat regarde les oiseaux.",
+          "retryFeedback": "Remplace « le chat » par « il ». Pense à « il danse » : quelle forme finit par les mêmes lettres ?",
+          "picture": {
+            "art": "games/cj-oiseaux",
+            "description": "Des oiseaux sur une branche."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-ec555b466d"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-cac6e892a3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-0b1a7fc03e"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-bb6dc479e1"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-097f22628a"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-7e0e9b56aa"
+            }
+          }
+        },
+        {
+          "prompt": "Emma … une fleur. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : dessiner"],
+          "choices": ["dessinent", "dessine", "dessinez"],
+          "answer": "dessine",
+          "correctFeedback": "Oui ! Le sujet est « elle », et tu as choisi « dessine » : Emma dessine une fleur.",
+          "retryFeedback": "Remplace « Emma » par « elle ». Pense à « elle danse » : quelle forme finit par les mêmes lettres ?",
+          "picture": {
+            "art": "games/cj-fleur",
+            "description": "Une fleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-bd0abfe08f"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-10ef570676"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-6edc0ad861"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-62b97ca8da"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-a40b32fa83"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-adb0de361b"
+            }
+          }
+        },
+        {
+          "prompt": "Papa … dans la forêt. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : marcher"],
+          "choices": ["marchent", "marche", "marchons"],
+          "answer": "marche",
+          "correctFeedback": "Oui ! Papa, c’est il : il marche dans la forêt.",
+          "retryFeedback": "Remplace « Papa » par « il ». Quelle forme va avec il ?",
+          "picture": {
+            "art": "games/cj-foret",
+            "description": "Un chemin dans la forêt."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-19155fff00"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-e5528a80b3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-7028141d6b"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-3f21682655"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-5c7a8d061c"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-0db00f50fa"
+            }
+          }
+        },
+        {
+          "prompt": "Tom … avec moi. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : danser"],
+          "choices": ["danses", "danse", "dansent"],
+          "answer": "danse",
+          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « danse » : Tom danse avec moi.",
+          "retryFeedback": "Remplace « Tom » par « il ». Pense à « il joue » : quelle forme finit par les mêmes lettres ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-7574f0dfaa"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-370fa4fac1"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-3785ba87d2"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-c46bd2b94a"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-c0d00a2074"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-2d2a6d1ec7"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Voici le verbe chanter. Quelle forme manque à côté de « nous » ?",
+      "visualRows": [
+        "Verbe : chanter",
+        "je chante   nous …",
+        "tu chantes   vous chantez",
+        "il chante   ils chantent"
+      ],
+      "choices": ["chantez", "chantons", "chantent"],
+      "answer": "chantons",
+      "correctFeedback": "Oui ! Tu as complété le tableau : nous chantons.",
+      "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « nous », quelle forme dis-tu ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-3-verbes-en-er-clip-8f12e04e9c"
         },
         "choice-1": {
           "clip": "game-le-present-3-verbes-en-er-clip-db095d4cff"
@@ -495,117 +962,79 @@
           "clip": "game-le-present-3-verbes-en-er-clip-24bd21459f"
         },
         "choice-3": {
-          "clip": "game-le-present-3-verbes-en-er-clip-fc9e0c8310"
+          "clip": "game-le-present-3-verbes-en-er-clip-25a77b52ab"
         },
         "correctFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-072f4f37d2"
+          "clip": "game-le-present-3-verbes-en-er-clip-3ed44c0c93"
         },
         "retryFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-58018829ee"
+          "clip": "game-le-present-3-verbes-en-er-clip-7765a40324"
         }
-      }
-    },
-    {
-      "prompt": "Nous … une chanson. Quelle forme complète la phrase ?",
-      "visualRows": ["Verbe : chanter"],
-      "choices": ["chantons", "chantez", "chantent"],
-      "answer": "chantons",
-      "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « chantons » : nous chantons une chanson.",
-      "retryFeedback": "Le sujet est « nous ». Pense à « nous dansons » : quelle forme finit par les mêmes lettres ?",
+      },
       "variations": [
         {
-          "prompt": "Nous … dans la cour. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : jouer"],
-          "choices": ["jouez", "joue", "jouons"],
+          "prompt": "Voici le verbe jouer. Quelle forme manque à côté de « nous » ?",
+          "visualRows": [
+            "Verbe : jouer",
+            "je joue   nous …",
+            "tu joues   vous jouez",
+            "elle joue   ils jouent"
+          ],
+          "choices": ["jouez", "jouons", "jouent"],
           "answer": "jouons",
-          "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « jouons » : nous jouons dans la cour.",
-          "retryFeedback": "Le sujet est « nous ». Pense à « nous dansons » : quelle forme finit par les mêmes lettres ?",
-          "picture": {
-            "art": "games/cj-cour",
-            "description": "La cour de l’école."
-          },
+          "correctFeedback": "Oui ! Tu as complété le tableau : nous jouons.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « nous », quelle forme dis-tu ?",
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-8305615039"
+              "clip": "game-le-present-3-verbes-en-er-clip-cfbae29e1f"
             },
             "choice-1": {
               "clip": "game-le-present-3-verbes-en-er-clip-7e7e997bde"
             },
             "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-d99616985a"
-            },
-            "choice-3": {
               "clip": "game-le-present-3-verbes-en-er-clip-b99e0e0647"
             },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-caaa3b67c7"
+            },
             "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-57e8231442"
+              "clip": "game-le-present-3-verbes-en-er-clip-08c05ceaf5"
             },
             "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-47adbec92b"
+              "clip": "game-le-present-3-verbes-en-er-clip-7765a40324"
             }
           }
         },
         {
-          "prompt": "Nous … un film. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : regarder"],
-          "choices": ["regardent", "regardons", "regardez"],
-          "answer": "regardons",
-          "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « regardons » : nous regardons un film.",
-          "retryFeedback": "Le sujet est « nous ». Pense à « nous dansons » : quelle forme finit par les mêmes lettres ?",
-          "picture": {
-            "art": "games/cj-film",
-            "description": "Du pop-corn devant un écran."
-          },
+          "prompt": "Voici le verbe dessiner. Quelle forme manque à côté de « nous » ?",
+          "visualRows": [
+            "Verbe : dessiner",
+            "je dessine   nous …",
+            "tu dessines   vous dessinez",
+            "il dessine   ils dessinent"
+          ],
+          "choices": ["dessinent", "dessinons", "dessinez"],
+          "answer": "dessinons",
+          "correctFeedback": "Oui ! Tu as complété le tableau : nous dessinons.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « nous », quelle forme dis-tu ?",
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-8b6cbd4487"
+              "clip": "game-le-present-3-verbes-en-er-clip-3dbd22d580"
             },
             "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-cac6e892a3"
+              "clip": "game-le-present-3-verbes-en-er-clip-10ef570676"
             },
             "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-bb6dc479e1"
+              "clip": "game-le-present-3-verbes-en-er-clip-6bd887413e"
             },
             "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-0d5b3909aa"
+              "clip": "game-le-present-3-verbes-en-er-clip-62b97ca8da"
             },
             "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-5df9850b5d"
+              "clip": "game-le-present-3-verbes-en-er-clip-42ca79d551"
             },
             "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-47adbec92b"
-            }
-          }
-        },
-        {
-          "prompt": "Nous … jusqu’à l’école. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : marcher"],
-          "choices": ["marchez", "marchons", "marchent"],
-          "answer": "marchons",
-          "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « marchons » : nous marchons jusqu’à l’école.",
-          "retryFeedback": "Le sujet est « nous ». Pense à « nous dansons » : quelle forme finit par les mêmes lettres ?",
-          "picture": {
-            "art": "games/cj-ecole",
-            "description": "Une école."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-bb8ef3c756"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-6783bb66e3"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-3f21682655"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-e5528a80b3"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-66cf6eb2eb"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-47adbec92b"
+              "clip": "game-le-present-3-verbes-en-er-clip-7765a40324"
             }
           }
         },
@@ -636,70 +1065,254 @@
               "clip": "game-le-present-3-verbes-en-er-clip-8145b83650"
             }
           }
+        },
+        {
+          "prompt": "Quel pronom va avec « chantons ensemble » ?",
+          "visualRows": ["Verbe : chanter"],
+          "choices": ["nous", "ils", "vous"],
+          "answer": "nous",
+          "correctFeedback": "Oui ! Tu as trouvé : nous chantons ensemble.",
+          "retryFeedback": "Cherche « chantons » dans le verbe chanter : je chante, tu chantes, il chante, nous chantons, vous chantez, ils chantent. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-91632c3117"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-fd6392d045"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-43f57e1fc0"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-9c5b7d9691"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-4ea7cd0d8f"
+            }
+          }
         }
-      ],
-      "picture": {
-        "art": "games/cj-chanson",
-        "description": "Des notes de musique."
-      },
+      ]
+    },
+    {
+      "prompt": "Je joue au ballon. Avec « nous », que devient « joue » ?",
+      "visualRows": ["Verbe : jouer"],
+      "choices": ["jouons", "joue", "jouez"],
+      "answer": "jouons",
+      "correctFeedback": "Oui ! Avec « nous », le verbe change : nous jouons au ballon.",
+      "retryFeedback": "Le sujet est « nous ». Pense à « nous dansons » : quelle forme finit par les mêmes lettres ?",
       "presentation": {
         "prompt": {
-          "clip": "game-le-present-3-verbes-en-er-clip-bcb4d7b551"
+          "clip": "game-le-present-3-verbes-en-er-clip-c3f4c6ab8a"
         },
         "choice-1": {
-          "clip": "game-le-present-3-verbes-en-er-clip-24bd21459f"
+          "clip": "game-le-present-3-verbes-en-er-clip-b99e0e0647"
         },
         "choice-2": {
-          "clip": "game-le-present-3-verbes-en-er-clip-db095d4cff"
+          "clip": "game-le-present-3-verbes-en-er-clip-d99616985a"
         },
         "choice-3": {
-          "clip": "game-le-present-3-verbes-en-er-clip-25a77b52ab"
+          "clip": "game-le-present-3-verbes-en-er-clip-7e7e997bde"
         },
         "correctFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-c3123cfd66"
+          "clip": "game-le-present-3-verbes-en-er-clip-de6e300105"
         },
         "retryFeedback": {
           "clip": "game-le-present-3-verbes-en-er-clip-47adbec92b"
         }
-      }
-    },
-    {
-      "prompt": "Vous … très bien. Quelle forme complète la phrase ?",
-      "visualRows": ["Verbe : danser"],
-      "choices": ["dansons", "dansez", "dansent"],
-      "answer": "dansez",
-      "correctFeedback": "Oui ! Le sujet est « vous », et tu as choisi « dansez » : vous dansez très bien.",
-      "retryFeedback": "Le sujet est « vous ». Pense à « vous jouez » : quelle forme finit par les mêmes lettres ?",
+      },
       "variations": [
         {
-          "prompt": "Vous … une maison. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : dessiner"],
-          "choices": ["dessinez", "dessine", "dessinons"],
-          "answer": "dessinez",
-          "correctFeedback": "Oui ! Le sujet est « vous », et tu as choisi « dessinez » : vous dessinez une maison.",
-          "retryFeedback": "Le sujet est « vous ». Pense à « vous dansez » : quelle forme finit par les mêmes lettres ?",
+          "prompt": "Elle regarde un livre. Avec « nous », que devient « regarde » ?",
+          "visualRows": ["Verbe : regarder"],
+          "choices": ["regardez", "regarde", "regardons"],
+          "answer": "regardons",
+          "correctFeedback": "Oui ! Avec « nous », le verbe change : nous regardons un livre.",
+          "retryFeedback": "Le sujet est « nous ». Pense à « nous dansons » : quelle forme finit par les mêmes lettres ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-63939d5145"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-0d5b3909aa"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-0b1a7fc03e"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-bb6dc479e1"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-4f1da7af96"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-47adbec92b"
+            }
+          }
+        },
+        {
+          "prompt": "Tom et moi, nous … au parc. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : jouer"],
+          "choices": ["jouent", "jouons", "jouez"],
+          "answer": "jouons",
+          "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « jouons » : Tom et moi, nous jouons au parc.",
+          "retryFeedback": "Le sujet est « nous ». Pense à « nous dansons » : quelle forme finit par les mêmes lettres ?",
           "picture": {
-            "art": "games/cj-maison",
-            "description": "Une maison."
+            "art": "games/cj-parc",
+            "description": "Un parc avec un toboggan."
           },
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-774b9d0d39"
+              "clip": "game-le-present-3-verbes-en-er-clip-10d4fa9d7f"
             },
             "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-62b97ca8da"
+              "clip": "game-le-present-3-verbes-en-er-clip-caaa3b67c7"
             },
             "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-6edc0ad861"
+              "clip": "game-le-present-3-verbes-en-er-clip-b99e0e0647"
             },
             "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-6bd887413e"
+              "clip": "game-le-present-3-verbes-en-er-clip-7e7e997bde"
             },
             "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-bca7b4e21e"
+              "clip": "game-le-present-3-verbes-en-er-clip-f97ae66581"
             },
             "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-4242fb6c02"
+              "clip": "game-le-present-3-verbes-en-er-clip-47adbec92b"
+            }
+          }
+        },
+        {
+          "prompt": "Ma sœur et moi, nous … un arbre. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : dessiner"],
+          "choices": ["dessinons", "dessinez", "dessinent"],
+          "answer": "dessinons",
+          "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « dessinons » : ma sœur et moi, nous dessinons un arbre.",
+          "retryFeedback": "Le sujet est « nous ». Pense à « nous dansons » : quelle forme finit par les mêmes lettres ?",
+          "picture": {
+            "art": "games/cj-arbre",
+            "description": "Un grand arbre."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-75fcded2d9"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-6bd887413e"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-62b97ca8da"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-10ef570676"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-3d575f191f"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-47adbec92b"
+            }
+          }
+        },
+        {
+          "prompt": "Papa et moi, nous … le match. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : regarder"],
+          "choices": ["regardons", "regardent", "regardez"],
+          "answer": "regardons",
+          "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « regardons » : Papa et moi, nous regardons le match.",
+          "retryFeedback": "Le sujet est « nous ». Pense à « nous dansons » : quelle forme finit par les mêmes lettres ?",
+          "picture": {
+            "art": "games/cj-match",
+            "description": "Un terrain de foot."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-425efe2848"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-bb6dc479e1"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-cac6e892a3"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-0d5b3909aa"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-01131edf11"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-47adbec92b"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Voici le verbe danser. Quelle forme manque à côté de « vous » ?",
+      "visualRows": [
+        "Verbe : danser",
+        "je danse   nous dansons",
+        "tu danses   vous …",
+        "il danse   ils dansent"
+      ],
+      "choices": ["dansent", "dansez", "dansons"],
+      "answer": "dansez",
+      "correctFeedback": "Oui ! Tu as complété le tableau : vous dansez.",
+      "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « vous », quelle forme dis-tu ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-3-verbes-en-er-clip-933e2f0bd7"
+        },
+        "choice-1": {
+          "clip": "game-le-present-3-verbes-en-er-clip-c46bd2b94a"
+        },
+        "choice-2": {
+          "clip": "game-le-present-3-verbes-en-er-clip-7746487e13"
+        },
+        "choice-3": {
+          "clip": "game-le-present-3-verbes-en-er-clip-dd5789e127"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-a4626c41bb"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-db8b4c9027"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Voici le verbe parler. Quelle forme manque à côté de « vous » ?",
+          "visualRows": [
+            "Verbe : parler",
+            "je parle   nous parlons",
+            "tu parles   vous …",
+            "il parle   ils parlent"
+          ],
+          "choices": ["parlons", "parle", "parlez"],
+          "answer": "parlez",
+          "correctFeedback": "Oui ! Tu as complété le tableau : vous parlez.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « vous », quelle forme dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-1a71785ac8"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-560caa8aaa"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-543a226c6c"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-affcaa17ce"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-c43f8356c1"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-db8b4c9027"
             }
           }
         },
@@ -795,82 +1408,74 @@
             }
           }
         }
-      ],
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-3-verbes-en-er-clip-9486871b73"
-        },
-        "choice-1": {
-          "clip": "game-le-present-3-verbes-en-er-clip-dd5789e127"
-        },
-        "choice-2": {
-          "clip": "game-le-present-3-verbes-en-er-clip-7746487e13"
-        },
-        "choice-3": {
-          "clip": "game-le-present-3-verbes-en-er-clip-c46bd2b94a"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-4e8a055377"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-6611b8d3db"
-        }
-      }
+      ]
     },
     {
-      "prompt": "Léa … dans sa chambre. Quelle forme complète la phrase ?",
+      "prompt": "Quel pronom va avec « dansez dans la cour » ?",
       "visualRows": ["Verbe : danser"],
-      "choices": ["dansez", "danse", "dansons"],
-      "answer": "danse",
-      "correctFeedback": "Oui ! Le sujet est « elle », et tu as choisi « danse » : Léa danse dans sa chambre.",
-      "retryFeedback": "Remplace « Léa » par « elle ». Pense à « elle joue » : quelle forme finit par les mêmes lettres ?",
+      "choices": ["nous", "ils", "vous"],
+      "answer": "vous",
+      "correctFeedback": "Oui ! Tu as trouvé : vous dansez dans la cour.",
+      "retryFeedback": "Cherche « dansez » dans le verbe danser : je danse, tu danses, il danse, nous dansons, vous dansez, ils dansent. Quel pronom est devant ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-3-verbes-en-er-clip-2010751764"
+        },
+        "choice-1": {
+          "clip": "game-le-present-3-verbes-en-er-clip-fd6392d045"
+        },
+        "choice-2": {
+          "clip": "game-le-present-3-verbes-en-er-clip-43f57e1fc0"
+        },
+        "choice-3": {
+          "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-81d9a3aa62"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-740e6dea46"
+        }
+      },
       "variations": [
         {
-          "prompt": "Tom … aux billes. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : jouer"],
-          "choices": ["joue", "jouez", "jouons"],
-          "answer": "joue",
-          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « joue » : Tom joue aux billes.",
-          "retryFeedback": "Remplace « Tom » par « il ». Pense à « il danse » : quelle forme finit par les mêmes lettres ?",
-          "picture": {
-            "art": "games/cj-billes",
-            "description": "Des billes de couleur."
-          },
+          "prompt": "Quel pronom va avec « dessinez un robot » ?",
+          "visualRows": ["Verbe : dessiner"],
+          "choices": ["nous", "tu", "vous"],
+          "answer": "vous",
+          "correctFeedback": "Oui ! Tu as trouvé : vous dessinez un robot.",
+          "retryFeedback": "Cherche « dessinez » dans le verbe dessiner : je dessine, tu dessines, il dessine, nous dessinons, vous dessinez, ils dessinent. Quel pronom est devant ?",
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-ead503040e"
+              "clip": "game-le-present-3-verbes-en-er-clip-b38ef5b970"
             },
             "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-d99616985a"
+              "clip": "game-le-present-3-verbes-en-er-clip-fd6392d045"
             },
             "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-7e7e997bde"
+              "clip": "game-le-present-3-verbes-en-er-clip-a3da4c6307"
             },
             "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-b99e0e0647"
+              "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
             },
             "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-2a5f567198"
+              "clip": "game-le-present-3-verbes-en-er-clip-b529bb0cf6"
             },
             "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-55a98f1896"
+              "clip": "game-le-present-3-verbes-en-er-clip-dd5bb8625a"
             }
           }
         },
         {
-          "prompt": "Maman … dans la cuisine. Quelle forme complète la phrase ?",
+          "prompt": "Il chante fort. Avec « vous », que devient « chante » ?",
           "visualRows": ["Verbe : chanter"],
           "choices": ["chante", "chantez", "chantons"],
-          "answer": "chante",
-          "correctFeedback": "Oui ! Le sujet est « elle », et tu as choisi « chante » : Maman chante dans la cuisine.",
-          "retryFeedback": "Remplace « Maman » par « elle ». Pense à « elle danse » : quelle forme finit par les mêmes lettres ?",
-          "picture": {
-            "art": "games/cj-cuisine",
-            "description": "Une cuisine."
-          },
+          "answer": "chantez",
+          "correctFeedback": "Oui ! Avec « vous », le verbe change : vous chantez fort.",
+          "retryFeedback": "Le sujet est « vous ». Pense à « vous dansez » : quelle forme finit par les mêmes lettres ?",
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-14e8b6ab45"
+              "clip": "game-le-present-3-verbes-en-er-clip-81c4296396"
             },
             "choice-1": {
               "clip": "game-le-present-3-verbes-en-er-clip-fc9e0c8310"
@@ -882,143 +1487,268 @@
               "clip": "game-le-present-3-verbes-en-er-clip-24bd21459f"
             },
             "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-9be709732b"
+              "clip": "game-le-present-3-verbes-en-er-clip-6a639e5407"
             },
             "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-4302b49686"
+              "clip": "game-le-present-3-verbes-en-er-clip-4242fb6c02"
             }
           }
         },
         {
-          "prompt": "Le chat … les oiseaux. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : regarder"],
-          "choices": ["regardent", "regarde", "regardons"],
-          "answer": "regarde",
-          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « regarde » : le chat regarde les oiseaux.",
-          "retryFeedback": "Remplace « le chat » par « il ». Pense à « il danse » : quelle forme finit par les mêmes lettres ?",
-          "picture": {
-            "art": "games/cj-oiseaux",
-            "description": "Des oiseaux sur une branche."
-          },
+          "prompt": "Toi et Léa, vous … très bien. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : chanter"],
+          "choices": ["chantent", "chantez", "chantons"],
+          "answer": "chantez",
+          "correctFeedback": "Oui ! Le sujet est « vous », et tu as choisi « chantez » : toi et Léa, vous chantez très bien.",
+          "retryFeedback": "Le sujet est « vous ». Pense à « vous dansez » : quelle forme finit par les mêmes lettres ?",
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-ec555b466d"
+              "clip": "game-le-present-3-verbes-en-er-clip-99d890f8d6"
             },
             "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-cac6e892a3"
+              "clip": "game-le-present-3-verbes-en-er-clip-25a77b52ab"
             },
             "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-0b1a7fc03e"
+              "clip": "game-le-present-3-verbes-en-er-clip-db095d4cff"
             },
             "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-bb6dc479e1"
+              "clip": "game-le-present-3-verbes-en-er-clip-24bd21459f"
             },
             "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-097f22628a"
+              "clip": "game-le-present-3-verbes-en-er-clip-2854046e7d"
             },
             "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-7e0e9b56aa"
+              "clip": "game-le-present-3-verbes-en-er-clip-4242fb6c02"
             }
           }
         },
         {
-          "prompt": "Emma … une fleur. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : dessiner"],
-          "choices": ["dessinent", "dessine", "dessinez"],
-          "answer": "dessine",
-          "correctFeedback": "Oui ! Le sujet est « elle », et tu as choisi « dessine » : Emma dessine une fleur.",
-          "retryFeedback": "Remplace « Emma » par « elle ». Pense à « elle danse » : quelle forme finit par les mêmes lettres ?",
-          "picture": {
-            "art": "games/cj-fleur",
-            "description": "Une fleur."
-          },
+          "prompt": "Emma et toi, vous … ensemble. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : danser"],
+          "choices": ["dansez", "dansons", "dansent"],
+          "answer": "dansez",
+          "correctFeedback": "Oui ! Le sujet est « vous », et tu as choisi « dansez » : Emma et toi, vous dansez ensemble.",
+          "retryFeedback": "Le sujet est « vous ». Pense à « vous jouez » : quelle forme finit par les mêmes lettres ?",
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-bd0abfe08f"
+              "clip": "game-le-present-3-verbes-en-er-clip-c1d90048f4"
             },
             "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-10ef570676"
+              "clip": "game-le-present-3-verbes-en-er-clip-7746487e13"
             },
             "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-6edc0ad861"
+              "clip": "game-le-present-3-verbes-en-er-clip-dd5789e127"
             },
             "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-62b97ca8da"
+              "clip": "game-le-present-3-verbes-en-er-clip-c46bd2b94a"
             },
             "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-a40b32fa83"
+              "clip": "game-le-present-3-verbes-en-er-clip-c12190abc4"
             },
             "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-adb0de361b"
+              "clip": "game-le-present-3-verbes-en-er-clip-6611b8d3db"
             }
           }
         }
+      ]
+    },
+    {
+      "prompt": "Voici le verbe regarder. Quelle forme manque à côté de « ils » ?",
+      "visualRows": [
+        "Verbe : regarder",
+        "je regarde   nous regardons",
+        "tu regardes   vous regardez",
+        "il regarde   ils …"
       ],
+      "choices": ["regardez", "regardent", "regardons"],
+      "answer": "regardent",
+      "correctFeedback": "Oui ! Tu as complété le tableau : ils regardent.",
+      "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « ils », quelle forme dis-tu ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-3-verbes-en-er-clip-201abb0b90"
+        },
+        "choice-1": {
+          "clip": "game-le-present-3-verbes-en-er-clip-0d5b3909aa"
+        },
+        "choice-2": {
+          "clip": "game-le-present-3-verbes-en-er-clip-cac6e892a3"
+        },
+        "choice-3": {
+          "clip": "game-le-present-3-verbes-en-er-clip-bb6dc479e1"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-f429be99ef"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-3-verbes-en-er-clip-4b160bbe7d"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Voici le verbe marcher. Quelle forme manque à côté de « elles » ?",
+          "visualRows": [
+            "Verbe : marcher",
+            "je marche   nous marchons",
+            "tu marches   vous marchez",
+            "elle marche   elles …"
+          ],
+          "choices": ["marchent", "marchons", "marchez"],
+          "answer": "marchent",
+          "correctFeedback": "Oui ! Tu as complété le tableau : elles marchent.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « elles », quelle forme dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-63893b4d9a"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-e5528a80b3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-3f21682655"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-6783bb66e3"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-b2c5743b8d"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-620574b276"
+            }
+          }
+        },
+        {
+          "prompt": "Voici le verbe danser. Quelle forme manque à côté de « ils » ?",
+          "visualRows": [
+            "Verbe : danser",
+            "je danse   nous dansons",
+            "tu danses   vous dansez",
+            "il danse   ils …"
+          ],
+          "choices": ["dansent", "dansez", "dansons"],
+          "answer": "dansent",
+          "correctFeedback": "Oui ! Tu as complété le tableau : ils dansent.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « ils », quelle forme dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-9af5e6052d"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-c46bd2b94a"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-7746487e13"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-dd5789e127"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-740aeb3e0b"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-4b160bbe7d"
+            }
+          }
+        },
+        {
+          "prompt": "Ils … une maison. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : dessiner"],
+          "choices": ["dessine", "dessines", "dessinent"],
+          "answer": "dessinent",
+          "correctFeedback": "Oui ! Avec « ils », on dit : ils dessinent.",
+          "retryFeedback": "Avec « nous », on dit « nous dessinons ». Quelle forme va avec « ils » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-1b5713d0e8"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-2866a73431"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-d818c112e7"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-6edc0ad861"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-c9da4a80b8"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-10ef570676"
+            }
+          },
+          "picture": {
+            "art": "games/cj-maison",
+            "description": "Une maison."
+          }
+        },
+        {
+          "prompt": "Les enfants … une chanson. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : chanter"],
+          "choices": ["chantons", "chantent", "chante"],
+          "answer": "chantent",
+          "correctFeedback": "Oui ! Le sujet est « ils », et tu as choisi « chantent » : les enfants chantent une chanson. On écrit la fin, mais on ne l’entend pas.",
+          "retryFeedback": "Remplace « les enfants » par « ils ». Pense à « ils dansent » : quelle forme finit par les mêmes lettres ?",
+          "picture": {
+            "art": "games/cj-chanson",
+            "description": "Des notes de musique."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-3-verbes-en-er-clip-ddaec63e6a"
+            },
+            "choice-1": {
+              "clip": "game-le-present-3-verbes-en-er-clip-24bd21459f"
+            },
+            "choice-2": {
+              "clip": "game-le-present-3-verbes-en-er-clip-25a77b52ab"
+            },
+            "choice-3": {
+              "clip": "game-le-present-3-verbes-en-er-clip-fc9e0c8310"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-4c83ba3c9f"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-3-verbes-en-er-clip-77bf5a395a"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Mes amis … au foot. Quelle forme complète la phrase ?",
+      "visualRows": ["Verbe : jouer"],
+      "choices": ["jouons", "jouent", "joue"],
+      "answer": "jouent",
+      "correctFeedback": "Oui ! Le sujet est « ils », et tu as choisi « jouent » : mes amis jouent au foot. On écrit la fin, mais on ne l’entend pas.",
+      "retryFeedback": "Remplace « mes amis » par « ils ». Pense à « ils dansent » : quelle forme finit par les mêmes lettres ?",
       "picture": {
-        "art": "games/cj-chambre",
-        "description": "Une chambre d’enfant."
+        "art": "games/cj-foot",
+        "description": "Un ballon de foot et un but."
       },
       "presentation": {
         "prompt": {
-          "clip": "game-le-present-3-verbes-en-er-clip-df046b9679"
+          "clip": "game-le-present-3-verbes-en-er-clip-ddbef738bc"
         },
         "choice-1": {
-          "clip": "game-le-present-3-verbes-en-er-clip-7746487e13"
+          "clip": "game-le-present-3-verbes-en-er-clip-b99e0e0647"
         },
         "choice-2": {
-          "clip": "game-le-present-3-verbes-en-er-clip-3785ba87d2"
+          "clip": "game-le-present-3-verbes-en-er-clip-caaa3b67c7"
         },
         "choice-3": {
-          "clip": "game-le-present-3-verbes-en-er-clip-dd5789e127"
+          "clip": "game-le-present-3-verbes-en-er-clip-d99616985a"
         },
         "correctFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-ddde9af157"
+          "clip": "game-le-present-3-verbes-en-er-clip-aced1413bb"
         },
         "retryFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-d6b59524d3"
+          "clip": "game-le-present-3-verbes-en-er-clip-97c1483692"
         }
-      }
-    },
-    {
-      "prompt": "Les enfants … une chanson. Quelle forme complète la phrase ?",
-      "visualRows": ["Verbe : chanter"],
-      "choices": ["chantons", "chantent", "chante"],
-      "answer": "chantent",
-      "correctFeedback": "Oui ! Le sujet est « ils », et tu as choisi « chantent » : les enfants chantent une chanson. On écrit la fin, mais on ne l’entend pas.",
-      "retryFeedback": "Remplace « les enfants » par « ils ». Pense à « ils dansent » : quelle forme finit par les mêmes lettres ?",
+      },
       "variations": [
-        {
-          "prompt": "Mes amis … au foot. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : jouer"],
-          "choices": ["jouons", "jouent", "joue"],
-          "answer": "jouent",
-          "correctFeedback": "Oui ! Le sujet est « ils », et tu as choisi « jouent » : mes amis jouent au foot. On écrit la fin, mais on ne l’entend pas.",
-          "retryFeedback": "Remplace « mes amis » par « ils ». Pense à « ils dansent » : quelle forme finit par les mêmes lettres ?",
-          "picture": {
-            "art": "games/cj-foot",
-            "description": "Un ballon de foot et un but."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-ddbef738bc"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-b99e0e0647"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-caaa3b67c7"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-d99616985a"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-aced1413bb"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-97c1483692"
-            }
-          }
-        },
         {
           "prompt": "Les filles … dans la cour. Quelle forme complète la phrase ?",
           "visualRows": ["Verbe : danser"],
@@ -1048,38 +1778,6 @@
             },
             "retryFeedback": {
               "clip": "game-le-present-3-verbes-en-er-clip-1b5252636c"
-            }
-          }
-        },
-        {
-          "prompt": "Papa et Tom … dans la forêt. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : marcher"],
-          "choices": ["marchent", "marche", "marchons"],
-          "answer": "marchent",
-          "correctFeedback": "Oui ! Le sujet est « ils », et tu as choisi « marchent » : Papa et Tom marchent dans la forêt. On écrit la fin, mais on ne l’entend pas.",
-          "retryFeedback": "Remplace « Papa et Tom » par « ils ». Pense à « ils dansent » : quelle forme finit par les mêmes lettres ?",
-          "picture": {
-            "art": "games/cj-foret",
-            "description": "Un chemin dans la forêt."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-1070fef7a0"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-e5528a80b3"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-7028141d6b"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-3f21682655"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-1fa02b8f2a"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-e664d70237"
             }
           }
         },
@@ -1114,250 +1812,6 @@
               "clip": "game-le-present-3-verbes-en-er-clip-b074707ac1"
             }
           }
-        }
-      ],
-      "picture": {
-        "art": "games/cj-chanson",
-        "description": "Des notes de musique."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-3-verbes-en-er-clip-ddaec63e6a"
-        },
-        "choice-1": {
-          "clip": "game-le-present-3-verbes-en-er-clip-24bd21459f"
-        },
-        "choice-2": {
-          "clip": "game-le-present-3-verbes-en-er-clip-25a77b52ab"
-        },
-        "choice-3": {
-          "clip": "game-le-present-3-verbes-en-er-clip-fc9e0c8310"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-4c83ba3c9f"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-77bf5a395a"
-        }
-      }
-    },
-    {
-      "prompt": "Tu … une chanson. Quelle forme complète la phrase ?",
-      "visualRows": ["Verbe : chanter"],
-      "choices": ["chantes", "chante", "chantent"],
-      "answer": "chantes",
-      "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « chantes » : tu chantes une chanson.",
-      "retryFeedback": "Le sujet est « tu ». Pense à « tu danses » : quelle forme finit par les mêmes lettres ?",
-      "variations": [
-        {
-          "prompt": "Je … au ballon. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : jouer"],
-          "choices": ["joue", "jouent", "joues"],
-          "answer": "joue",
-          "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « joue » : je joue au ballon.",
-          "retryFeedback": "Le sujet est « je ». Pense à « je danse » : quelle forme finit par les mêmes lettres ?",
-          "picture": {
-            "art": "games/cj-ballon",
-            "description": "Un ballon sur l’herbe."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-368ee0e2ae"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-d99616985a"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-caaa3b67c7"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-4cabdbe453"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-f12414157b"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-58018829ee"
-            }
-          }
-        },
-        {
-          "prompt": "Tu … la télé. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : regarder"],
-          "choices": ["regardent", "regarde", "regardes"],
-          "answer": "regardes",
-          "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « regardes » : tu regardes la télé.",
-          "retryFeedback": "Le sujet est « tu ». Pense à « tu danses » : quelle forme finit par les mêmes lettres ?",
-          "picture": {
-            "art": "games/cj-tele",
-            "description": "Une télévision."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-1108934994"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-cac6e892a3"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-0b1a7fc03e"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-d3bc0006b0"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-e91c7066de"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-35a136fa73"
-            }
-          }
-        },
-        {
-          "prompt": "Tom … avec moi. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : danser"],
-          "choices": ["danses", "danse", "dansent"],
-          "answer": "danse",
-          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « danse » : Tom danse avec moi.",
-          "retryFeedback": "Remplace « Tom » par « il ». Pense à « il joue » : quelle forme finit par les mêmes lettres ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-7574f0dfaa"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-370fa4fac1"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-3785ba87d2"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-c46bd2b94a"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-c0d00a2074"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-2d2a6d1ec7"
-            }
-          }
-        },
-        {
-          "prompt": "Je … vite. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : marcher"],
-          "choices": ["marches", "marche", "marchent"],
-          "answer": "marche",
-          "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « marche » : je marche vite.",
-          "retryFeedback": "Le sujet est « je ». Pense à « je danse » : quelle forme finit par les mêmes lettres ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-195dd8dfd3"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-ffbc0b30de"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-7028141d6b"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-e5528a80b3"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-4aa8a31122"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-58018829ee"
-            }
-          }
-        }
-      ],
-      "picture": {
-        "art": "games/cj-chanson",
-        "description": "Des notes de musique."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-3-verbes-en-er-clip-0df5346dff"
-        },
-        "choice-1": {
-          "clip": "game-le-present-3-verbes-en-er-clip-166da8b13d"
-        },
-        "choice-2": {
-          "clip": "game-le-present-3-verbes-en-er-clip-fc9e0c8310"
-        },
-        "choice-3": {
-          "clip": "game-le-present-3-verbes-en-er-clip-25a77b52ab"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-0b2e49eec0"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-35a136fa73"
-        }
-      }
-    },
-    {
-      "prompt": "Quel pronom va avec « dansez dans la cour » ?",
-      "visualRows": ["Verbe : danser"],
-      "choices": ["nous", "ils", "vous"],
-      "answer": "vous",
-      "correctFeedback": "Oui ! Tu as trouvé : vous dansez dans la cour.",
-      "retryFeedback": "Cherche « dansez » dans le verbe danser : je danse, tu danses, il danse, nous dansons, vous dansez, ils dansent. Quel pronom est devant ?",
-      "variations": [
-        {
-          "prompt": "Quel pronom va avec « chantons ensemble » ?",
-          "visualRows": ["Verbe : chanter"],
-          "choices": ["nous", "ils", "vous"],
-          "answer": "nous",
-          "correctFeedback": "Oui ! Tu as trouvé : nous chantons ensemble.",
-          "retryFeedback": "Cherche « chantons » dans le verbe chanter : je chante, tu chantes, il chante, nous chantons, vous chantez, ils chantent. Quel pronom est devant ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-91632c3117"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-fd6392d045"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-43f57e1fc0"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-9c5b7d9691"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-4ea7cd0d8f"
-            }
-          }
-        },
-        {
-          "prompt": "Quel pronom va avec « joues aux billes » ?",
-          "visualRows": ["Verbe : jouer"],
-          "choices": ["nous", "vous", "tu"],
-          "answer": "tu",
-          "correctFeedback": "Oui ! Tu as trouvé : tu joues aux billes.",
-          "retryFeedback": "Cherche « joues » dans le verbe jouer : je joue, tu joues, il joue, nous jouons, vous jouez, ils jouent. Quel pronom est devant ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-b10ffd06ee"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-fd6392d045"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-a3da4c6307"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-14892d16f9"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-56ae55ac82"
-            }
-          }
         },
         {
           "prompt": "Quel pronom va avec « regardent le ciel » ?",
@@ -1388,92 +1842,6 @@
           }
         },
         {
-          "prompt": "Quel pronom va avec « dessinez un robot » ?",
-          "visualRows": ["Verbe : dessiner"],
-          "choices": ["nous", "tu", "vous"],
-          "answer": "vous",
-          "correctFeedback": "Oui ! Tu as trouvé : vous dessinez un robot.",
-          "retryFeedback": "Cherche « dessinez » dans le verbe dessiner : je dessine, tu dessines, il dessine, nous dessinons, vous dessinez, ils dessinent. Quel pronom est devant ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-b38ef5b970"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-fd6392d045"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-a3da4c6307"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-b529bb0cf6"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-dd5bb8625a"
-            }
-          }
-        }
-      ],
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-3-verbes-en-er-clip-2010751764"
-        },
-        "choice-1": {
-          "clip": "game-le-present-3-verbes-en-er-clip-fd6392d045"
-        },
-        "choice-2": {
-          "clip": "game-le-present-3-verbes-en-er-clip-43f57e1fc0"
-        },
-        "choice-3": {
-          "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-81d9a3aa62"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-740e6dea46"
-        }
-      }
-    },
-    {
-      "prompt": "Je joue au ballon. Avec « nous », que devient « joue » ?",
-      "visualRows": ["Verbe : jouer"],
-      "choices": ["jouons", "joue", "jouez"],
-      "answer": "jouons",
-      "correctFeedback": "Oui ! Avec « nous », le verbe change : nous jouons au ballon.",
-      "retryFeedback": "Le sujet est « nous ». Pense à « nous dansons » : quelle forme finit par les mêmes lettres ?",
-      "variations": [
-        {
-          "prompt": "Il chante fort. Avec « vous », que devient « chante » ?",
-          "visualRows": ["Verbe : chanter"],
-          "choices": ["chante", "chantez", "chantons"],
-          "answer": "chantez",
-          "correctFeedback": "Oui ! Avec « vous », le verbe change : vous chantez fort.",
-          "retryFeedback": "Le sujet est « vous ». Pense à « vous dansez » : quelle forme finit par les mêmes lettres ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-81c4296396"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-fc9e0c8310"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-db095d4cff"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-24bd21459f"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-6a639e5407"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-4242fb6c02"
-            }
-          }
-        },
-        {
           "prompt": "Tu danses dans la cour. Avec « ils », que devient « danses » ?",
           "visualRows": ["Verbe : danser"],
           "choices": ["dansent", "danses", "dansons"],
@@ -1500,380 +1868,8 @@
               "clip": "game-le-present-3-verbes-en-er-clip-10005d2f7c"
             }
           }
-        },
-        {
-          "prompt": "Elle regarde un livre. Avec « nous », que devient « regarde » ?",
-          "visualRows": ["Verbe : regarder"],
-          "choices": ["regardez", "regarde", "regardons"],
-          "answer": "regardons",
-          "correctFeedback": "Oui ! Avec « nous », le verbe change : nous regardons un livre.",
-          "retryFeedback": "Le sujet est « nous ». Pense à « nous dansons » : quelle forme finit par les mêmes lettres ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-63939d5145"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-0d5b3909aa"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-0b1a7fc03e"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-bb6dc479e1"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-4f1da7af96"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-47adbec92b"
-            }
-          }
-        },
-        {
-          "prompt": "Nous dessinons un bateau. Avec « tu », que devient « dessinons » ?",
-          "visualRows": ["Verbe : dessiner"],
-          "choices": ["dessines", "dessinons", "dessinez"],
-          "answer": "dessines",
-          "correctFeedback": "Oui ! Avec « tu », le verbe change : tu dessines un bateau.",
-          "retryFeedback": "Le sujet est « tu ». Pense à « tu danses » : quelle forme finit par les mêmes lettres ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-491157241f"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-c9da4a80b8"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-6bd887413e"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-62b97ca8da"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-bfb34c693b"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-35a136fa73"
-            }
-          }
         }
-      ],
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-3-verbes-en-er-clip-c3f4c6ab8a"
-        },
-        "choice-1": {
-          "clip": "game-le-present-3-verbes-en-er-clip-b99e0e0647"
-        },
-        "choice-2": {
-          "clip": "game-le-present-3-verbes-en-er-clip-d99616985a"
-        },
-        "choice-3": {
-          "clip": "game-le-present-3-verbes-en-er-clip-7e7e997bde"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-de6e300105"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-47adbec92b"
-        }
-      }
-    },
-    {
-      "prompt": "Quel pronom va avec « aime les pommes » ?",
-      "visualRows": ["Verbe : aimer"],
-      "choices": ["j’", "je", "vous"],
-      "answer": "j’",
-      "correctFeedback": "Oui ! Devant une voyelle, je devient j’ : j’aime les pommes.",
-      "retryFeedback": "« aime » commence par une voyelle. Que devient je devant une voyelle ?",
-      "variations": [
-        {
-          "prompt": "Quel pronom va avec « écoute la musique » ?",
-          "visualRows": ["Verbe : écouter"],
-          "choices": ["vous", "je", "j’"],
-          "answer": "j’",
-          "correctFeedback": "Oui ! Devant une voyelle, je devient j’ : j’écoute la musique.",
-          "retryFeedback": "« écoute » commence par une voyelle. Que devient je devant une voyelle ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-8d597dec2d"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-51158f8a16"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-1d9dea2b4a"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-46325aaea3"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-68d2ad23b5"
-            }
-          }
-        },
-        {
-          "prompt": "Quel pronom va avec « arrive à l’école » ?",
-          "visualRows": ["Verbe : arriver"],
-          "choices": ["j’", "je", "vous"],
-          "answer": "j’",
-          "correctFeedback": "Oui ! Devant une voyelle, je devient j’ : j’arrive à l’école.",
-          "retryFeedback": "« arrive » commence par une voyelle. Que devient je devant une voyelle ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-bc4608398a"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-51158f8a16"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-1692a56fe7"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-a3acc7f8b3"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-68d2ad23b5"
-            }
-          }
-        },
-        {
-          "prompt": "Quel pronom va avec « aime les chats » ?",
-          "visualRows": ["Verbe : aimer"],
-          "choices": ["je", "vous", "j’"],
-          "answer": "j’",
-          "correctFeedback": "Oui ! Devant une voyelle, je devient j’ : j’aime les chats.",
-          "retryFeedback": "« aime » commence par une voyelle. Que devient je devant une voyelle ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-8028cd8d65"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-51158f8a16"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-72af5d3260"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-33a6c1cfa3"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-68d2ad23b5"
-            }
-          }
-        },
-        {
-          "prompt": "Quel pronom va avec « écoute la maîtresse » ?",
-          "visualRows": ["Verbe : écouter"],
-          "choices": ["vous", "j’", "je"],
-          "answer": "j’",
-          "correctFeedback": "Oui ! Devant une voyelle, je devient j’ : j’écoute la maîtresse.",
-          "retryFeedback": "« écoute » commence par une voyelle. Que devient je devant une voyelle ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-8fd8a03f6a"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-51158f8a16"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-4b9bbdecd1"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-46325aaea3"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-68d2ad23b5"
-            }
-          }
-        }
-      ],
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-3-verbes-en-er-clip-1f14c663b1"
-        },
-        "choice-1": {
-          "clip": "game-le-present-3-verbes-en-er-clip-51158f8a16"
-        },
-        "choice-3": {
-          "clip": "game-le-present-3-verbes-en-er-clip-e136abe34d"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-9e05399cfe"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-33a6c1cfa3"
-        },
-        "choice-2": {
-          "clip": "game-le-present-3-verbes-en-er-clip-68d2ad23b5"
-        }
-      }
-    },
-    {
-      "prompt": "Tom et moi, nous … au parc. Quelle forme complète la phrase ?",
-      "visualRows": ["Verbe : jouer"],
-      "choices": ["jouent", "jouons", "jouez"],
-      "answer": "jouons",
-      "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « jouons » : Tom et moi, nous jouons au parc.",
-      "retryFeedback": "Le sujet est « nous ». Pense à « nous dansons » : quelle forme finit par les mêmes lettres ?",
-      "variations": [
-        {
-          "prompt": "Toi et Léa, vous … très bien. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : chanter"],
-          "choices": ["chantent", "chantez", "chantons"],
-          "answer": "chantez",
-          "correctFeedback": "Oui ! Le sujet est « vous », et tu as choisi « chantez » : toi et Léa, vous chantez très bien.",
-          "retryFeedback": "Le sujet est « vous ». Pense à « vous dansez » : quelle forme finit par les mêmes lettres ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-99d890f8d6"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-25a77b52ab"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-db095d4cff"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-24bd21459f"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-2854046e7d"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-4242fb6c02"
-            }
-          }
-        },
-        {
-          "prompt": "Ma sœur et moi, nous … un arbre. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : dessiner"],
-          "choices": ["dessinons", "dessinez", "dessinent"],
-          "answer": "dessinons",
-          "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « dessinons » : ma sœur et moi, nous dessinons un arbre.",
-          "retryFeedback": "Le sujet est « nous ». Pense à « nous dansons » : quelle forme finit par les mêmes lettres ?",
-          "picture": {
-            "art": "games/cj-arbre",
-            "description": "Un grand arbre."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-75fcded2d9"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-6bd887413e"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-62b97ca8da"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-10ef570676"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-3d575f191f"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-47adbec92b"
-            }
-          }
-        },
-        {
-          "prompt": "Emma et toi, vous … ensemble. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : danser"],
-          "choices": ["dansez", "dansons", "dansent"],
-          "answer": "dansez",
-          "correctFeedback": "Oui ! Le sujet est « vous », et tu as choisi « dansez » : Emma et toi, vous dansez ensemble.",
-          "retryFeedback": "Le sujet est « vous ». Pense à « vous jouez » : quelle forme finit par les mêmes lettres ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-c1d90048f4"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-7746487e13"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-dd5789e127"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-c46bd2b94a"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-c12190abc4"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-6611b8d3db"
-            }
-          }
-        },
-        {
-          "prompt": "Papa et moi, nous … le match. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : regarder"],
-          "choices": ["regardons", "regardent", "regardez"],
-          "answer": "regardons",
-          "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « regardons » : Papa et moi, nous regardons le match.",
-          "retryFeedback": "Le sujet est « nous ». Pense à « nous dansons » : quelle forme finit par les mêmes lettres ?",
-          "picture": {
-            "art": "games/cj-match",
-            "description": "Un terrain de foot."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-3-verbes-en-er-clip-425efe2848"
-            },
-            "choice-1": {
-              "clip": "game-le-present-3-verbes-en-er-clip-bb6dc479e1"
-            },
-            "choice-2": {
-              "clip": "game-le-present-3-verbes-en-er-clip-cac6e892a3"
-            },
-            "choice-3": {
-              "clip": "game-le-present-3-verbes-en-er-clip-0d5b3909aa"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-01131edf11"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-3-verbes-en-er-clip-47adbec92b"
-            }
-          }
-        }
-      ],
-      "picture": {
-        "art": "games/cj-parc",
-        "description": "Un parc avec un toboggan."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-3-verbes-en-er-clip-10d4fa9d7f"
-        },
-        "choice-1": {
-          "clip": "game-le-present-3-verbes-en-er-clip-caaa3b67c7"
-        },
-        "choice-2": {
-          "clip": "game-le-present-3-verbes-en-er-clip-b99e0e0647"
-        },
-        "choice-3": {
-          "clip": "game-le-present-3-verbes-en-er-clip-7e7e997bde"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-f97ae66581"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-3-verbes-en-er-clip-47adbec92b"
-        }
-      }
+      ]
     }
   ],
   "presentation": {
@@ -1883,5 +1879,9 @@
     "completionMessage": {
       "clip": "game-le-present-3-verbes-en-er-clip-31b0f0024b"
     }
+  },
+  "story": {
+    "intro": "Je rencontre des verbes en -er. Regardons comment ils changent au présent.",
+    "ending": "Nous avons exploré les formes des verbes en -er au présent."
   }
 }

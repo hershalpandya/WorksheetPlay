@@ -652,11 +652,15 @@
       ]
     }
   ],
-  "revision": 3,
+  "revision": 4,
   "schemaVersion": 2,
   "title": "Les syllabes des planètes",
   "type": "tap-to-choose",
   "vocabularyVersion": 3,
   "workedExample": "Exemple : Lu-ne commence par Lu.",
-  "year": "P1"
+  "year": "P1",
+  "story": {
+    "intro": "Je voyage de planète en planète en écoutant leurs noms. Lisons les syllabes de leurs noms.",
+    "ending": "Notre voyage se termine après la lecture des syllabes des noms de planètes."
+  }
 }
