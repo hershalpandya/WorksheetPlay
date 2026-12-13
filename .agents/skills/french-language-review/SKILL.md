@@ -7,7 +7,7 @@ Language accuracy matters as much as answer correctness: an error in a prompt, c
 
 ## 1. List the strings
 
-- **Game draft:** every displayed string in the JSON: `title`, `objective`, `instructions`, `workedExample`, `completionMessage`, each `prompt`, `visualRows` entry and choice, or each `left` and `right` tile, and every `correctFeedback` and `retryFeedback`. Review the answer key's copies too: they must match the JSON exactly.
+- **Game draft:** every displayed string in the JSON: `title`, `objective`, `instructions`, `workedExample`, `completionMessage`, the `story` `intro` and `ending`, each `prompt`, `visualRows` entry and choice, or each `left` and `right` tile, and every `correctFeedback` and `retryFeedback`. Review the answer key's copies too: they must match the JSON exactly.
 - **App strings:** every user-visible literal in `app/src/main/java/be/hershalpandya/appforkids/*.java` and `app/src/petitsPas/res/values/strings.xml`: headings, buttons, dialog titles and messages, input hints, filter labels, content descriptions and built-in default messages. Exception messages that never reach the screen are out of scope. Classification labels in `app/src/petitsPas/assets/classification-v1.json` are reviewed vocabulary: flag errors there instead of renaming them.
 
 Done when each string has its field path (or file and line) next to it.
@@ -54,7 +54,7 @@ Write Belgian French. Search every string for each row of the level guidance's *
 ### Address and tone
 
 - « tu » in every child-facing string. Rewrite « vous » and infinitive instructions to « tu » and report them **fixed**: this is the maintainer's decision, even where the worksheet differs.
-- Check every `retryFeedback`, `correctFeedback` and `completionMessage` against the [feedback wording rules](../../../docs/feedback-wording.md). A message that breaks a rule in text you wrote is **fixed**; one taken from the worksheet or already approved by the parent is **uncertain, for the parent**, with the rewording proposed.
+- Check every `retryFeedback`, `correctFeedback`, `completionMessage` and story line against the [feedback wording rules](../../../docs/feedback-wording.md). A message that breaks a rule in text you wrote is **fixed**; one taken from the worksheet or already approved by the parent is **uncertain, for the parent**, with the rewording proposed.
 
 ### Answers in language exercises
 
