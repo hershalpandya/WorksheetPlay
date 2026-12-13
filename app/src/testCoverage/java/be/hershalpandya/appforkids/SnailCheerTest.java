@@ -16,8 +16,6 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
-import org.robolectric.util.ReflectionHelpers;
-import org.robolectric.util.ReflectionHelpers.ClassParameter;
 
 /**
  * The clay snail hops once, briefly, after a right answer and at the end of a game (#221). It stays
@@ -27,11 +25,17 @@ import org.robolectric.util.ReflectionHelpers.ClassParameter;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = 35)
 public final class SnailCheerTest {
-  /** Every question in its first wording, so the right answers are 4, 6 and 8. */
+  private Random shuffler;
+
+  /**
+   * Every question in its first wording, so the right answers are 4, 6 and 8. The stub takes a
+   * fixed seed: an unseeded Random would shift the seeds of the tests that run after this one.
+   */
   @Before
   public void firstWordings() {
+    shuffler = GameRound.shuffler;
     GameRound.shuffler =
-        new Random() {
+        new Random(0) {
           @Override
           public int nextInt(int bound) {
             return 0;
@@ -41,23 +45,15 @@ public final class SnailCheerTest {
 
   @After
   public void restore() {
-    setAnimatorDurationScale(1f);
-    GameRound.shuffler = new Random();
+    AppScreens.animatorDurationScale(1f);
+    GameRound.shuffler = shuffler;
   }
 
-  /** What « Animator duration scale » in developer options sets; 0 turns animations off. */
-  private static void setAnimatorDurationScale(float scale) {
-    ReflectionHelpers.callStaticMethod(
-        ValueAnimator.class, "setDurationScale", ClassParameter.from(float.class, scale));
-  }
-
-  private AppScreens firstQuestion() {
-    return new AppScreens(Device.TABLET_100)
-        .launch()
-        .addChild("Zoe")
-        .tap("Zoe")
-        .tap(P1_GAME)
-        .tap("Jouer");
+  /** The first question, with animations on as the system's default, unless turned off. */
+  private AppScreens firstQuestion(boolean animations) {
+    AppScreens app = new AppScreens(Device.TABLET_100).launch();
+    AppScreens.animatorDurationScale(animations ? 1f : 0f);
+    return app.addChild("Zoe").tap("Zoe").tap(P1_GAME).tap("Jouer");
   }
 
   /** Fails unless {@code cheer} is a single short movement that starts and ends at rest. */
@@ -77,13 +73,13 @@ public final class SnailCheerTest {
 
   @Test
   public void rightAnswerHopsOnce() {
-    AppScreens app = firstQuestion().tap("4");
+    AppScreens app = firstQuestion(true).tap("4");
     assertBriefHop(app, app.cheer());
   }
 
   @Test
   public void nothingMovesWhileAQuestionWaitsOrAfterAWrongAnswer() {
-    AppScreens app = firstQuestion();
+    AppScreens app = firstQuestion(true);
     assertNull(app.cheer());
     app.tap("3");
     assertNull("A retry keeps the waiting snail still", app.cheer());
@@ -92,7 +88,7 @@ public final class SnailCheerTest {
 
   @Test
   public void rotationDoesNotReplayTheCheer() {
-    AppScreens app = firstQuestion().tap("4").rotate();
+    AppScreens app = firstQuestion(true).tap("4").rotate();
     assertTrue(app.hasText("Suivant"));
     assertNull("A rebuilt feedback card keeps the snail still", app.cheer());
   }
@@ -100,7 +96,13 @@ public final class SnailCheerTest {
   @Test
   public void completionHopsOnceAndNotAgainAfterRotation() {
     AppScreens app =
-        firstQuestion().tap("4").tap("Suivant").tap("6").tap("Suivant").tap("8").tap("Terminer");
+        firstQuestion(true)
+            .tap("4")
+            .tap("Suivant")
+            .tap("6")
+            .tap("Suivant")
+            .tap("8")
+            .tap("Terminer");
     assertTrue(app.hasText("Rejouer"));
     assertBriefHop(app, app.cheer());
 
@@ -111,9 +113,9 @@ public final class SnailCheerTest {
 
   @Test
   public void animationsOffShowTheStillPictureInTheSameLayout() {
-    setAnimatorDurationScale(0f);
+    AppScreens app = firstQuestion(false);
     assertFalse(ValueAnimator.areAnimatorsEnabled());
-    AppScreens app = firstQuestion().tap("4");
+    app.tap("4");
     assertNull(app.cheer());
     assertFalse(app.pictureMoves());
     // The same golden as the right-answer screenshot: the feedback card's layout is unchanged.
