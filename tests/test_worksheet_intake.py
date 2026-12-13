@@ -37,8 +37,8 @@ class WorksheetIntakeTest(unittest.TestCase):
         self.assertFalse(result["ok"])
         issues = {item["field"]: item for item in result["issues"]}
         self.assertEqual(set(issues), {"sourceLanguage", "targetApp", "grade", "learningGoal"})
-        self.assertIn("Petits Pas", issues["targetApp"]["options"])
-        self.assertIn("Little Steps", issues["targetApp"]["options"])
+        self.assertIn("Jeux pour enfants", issues["targetApp"]["options"])
+        self.assertIn("Learning Games", issues["targetApp"]["options"])
         self.assertEqual(
             issues["grade"]["options"],
             sorted(

@@ -6,7 +6,7 @@
   Read-aloud clips (assets/audio) are matched to these exact texts: change both together.
 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Kleine Stapjes</string>
+    <string name="app_name">Leerspelletjes</string>
 
     <!-- Child chooser -->
     <string name="who_plays">Wie gaat er spelen?</string>
@@ -50,6 +50,7 @@
     <string name="summary_in_progress">%1$s — %2$s%3$s</string>
     <!-- OpenMoji asks for this credit; CC BY-SA 4.0 asks to say the colours were changed. -->
     <string name="symbols_credit">Symbolen van OpenMoji (openmoji.org), kleuren aangepast. Licentie: CC BY-SA 4.0.</string>
+    <string name="privacy_policy">Privacybeleid</string>
 
     <!-- Damaged data -->
     <string name="repair_damaged_data">Beschadigde gegevens herstellen</string>

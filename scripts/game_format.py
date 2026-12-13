@@ -149,6 +149,7 @@ def validate_game(
                 "baskets",
                 "items",
                 "itemVariations",
+                "story",
             }
             if version == 2
             else set()
@@ -202,6 +203,8 @@ def validate_game(
         )
     if "picture" in game:
         validate_picture(game["picture"], f"{source}.picture", approved_art)
+    if "story" in game:
+        validate_story(game["story"], f"{source}.story")
     if "questionOrder" in game and (
         game["type"] != "tap-to-choose" or game["questionOrder"] not in ("fixed", "shuffled")
     ):
@@ -212,6 +215,13 @@ def validate_game(
     if "pairVariations" in game:
         validate_pair_variations(game)
     return cast(dict[str, Any], game)
+
+
+def validate_story(story: Any, location: str) -> None:
+    """The snail's optional intro before play and ending line after it, for any mechanic."""
+    fields(story, {"intro", "ending"}, set(), location)
+    for line in ("intro", "ending"):
+        nonempty(story[line], f"{location}.{line}")
 
 
 def validate_presentation(presentation: Any, roles: set[str], game_id: str, source: object) -> None:
