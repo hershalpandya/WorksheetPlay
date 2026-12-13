@@ -124,12 +124,15 @@ def item_table(items: list[dict[str, Any]]) -> list[str]:
 
 
 def readable_key(game: dict[str, Any]) -> str:
+    story = game.get("story")
     lines = [
         f"**{game['title']}** · {game['year']}",
         "",
+        *([f"- Story intro: {story['intro']}"] if story else []),
         f"- Instructions: {game['instructions']}",
         f"- Worked example: {game['workedExample']}",
         f"- Completion: {game['completionMessage']}",
+        *([f"- Story ending: {story['ending']}"] if story else []),
     ]
     for number, question in enumerate(game.get("questions", []), 1):
         lines += ["", f"## Question {number}", "", *task_lines(question)]

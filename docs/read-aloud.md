@@ -149,7 +149,8 @@ no clip gets no 🔊. The number clips were checked by Gemini transcript rather 
 parent's request; `number-1` uses Flash TTS because Flash-Lite garbles a lone « un ».
 
 A game's own clips are keyed `game-<id>-title`, `game-<id>-instructions` and
-`game-<id>-worked-example`.
+`game-<id>-worked-example`. A game with a `story` may add `game-<id>-story-intro` and
+`game-<id>-story-ending`; each line without an approved clip gets no 🔊.
 
 A filter value is keyed by its lowercase ID (`p1`, `mathematics`). A topic uses its subject and
 ID (`mathematics-counting`). A new filter value gets a 🔊 once its clip is recorded and approved.

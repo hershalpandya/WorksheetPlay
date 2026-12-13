@@ -46,6 +46,29 @@ final class GameDefinition {
   /** A picture for the instructions screen, such as the solar system, or null. */
   final GamePicture picture;
 
+  /** The snail's optional intro before play and ending line after it, or null. */
+  final Story story;
+
+  /**
+   * One or two sentences told by the clay snail: {@code intro} on the instructions screen, {@code
+   * ending} on the completion screen. It frames the task and never changes per question.
+   */
+  record Story(String intro, String ending) {
+    static Story load(JSONObject owner, boolean schema2) throws JSONException {
+      if (!owner.has("story")) return null;
+      if (!schema2) throw new JSONException("A story requires schemaVersion 2");
+      JSONObject entry = owner.getJSONObject("story");
+      if (entry.length() != 2
+          || !(entry.opt("intro") instanceof String intro)
+          || !(entry.opt("ending") instanceof String ending)
+          || intro.trim().isEmpty()
+          || ending.trim().isEmpty()) {
+        throw new JSONException("Invalid story");
+      }
+      return new Story(intro, ending);
+    }
+  }
+
   /** An approved clay picture from {@code assets/art} with the words TalkBack reads for it. */
   record GamePicture(String art, String description) {
     String path() {
@@ -120,6 +143,7 @@ final class GameDefinition {
     instructions = data.getString("instructions");
     workedExample = data.getString("workedExample");
     picture = GamePicture.load(data, schemaVersion == 2);
+    story = Story.load(data, schemaVersion == 2);
     String order = data.optString("questionOrder", "fixed");
     if (!order.equals("fixed") && !order.equals("shuffled")) {
       throw new JSONException("Unsupported questionOrder for " + id);
