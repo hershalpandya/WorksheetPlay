@@ -7,6 +7,9 @@ enum Device {
   TABLET_100("tablet-100", "fr-w1333dp-h800dp-land-hdpi", 1.0f),
   TABLET_130("tablet-130", "fr-w1333dp-h800dp-land-hdpi", 1.3f),
   TABLET_200("tablet-200", "fr-w1333dp-h800dp-land-hdpi", 2.0f),
+  // The largest display size and text together (#210): 320 dpi instead of 240 shrinks the tablet to
+  // 1000×600 dp, a larger zoom than Android's « Largest » display size (about 1.3 times) gives.
+  TABLET_LARGEST("tablet-largest", "fr-w1000dp-h600dp-land-xhdpi", 2.0f),
   // A common phone in portrait, because the app installs on any API 23+ device.
   PHONE_100("phone-100", "fr-w360dp-h800dp-port-xxhdpi", 1.0f);
 
