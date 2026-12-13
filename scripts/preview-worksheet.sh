@@ -59,7 +59,7 @@ if [[ -z $sdk ]]; then
     echo 'Set ANDROID_HOME or ANDROID_SDK_ROOT to the Android SDK.' >&2
     exit 1
 fi
-aapt="$sdk/build-tools/35.0.0/aapt"
+aapt="$sdk/build-tools/36.0.0/aapt"
 if "$build_preview"; then
     gradle_name=$(python3 "$repo/scripts/app_registry.py" get "$app" gradleName)
     "$repo/gradlew" -p "$repo" ":app:assemble${gradle_name}Debug"
@@ -80,7 +80,7 @@ identity=$("$aapt" dump badging "$temporary_apk")
 draft=$1
 freeze_args=()
 if [[ -n $snapshot ]]; then
-    freeze_args=(--aapt2 "$sdk/build-tools/35.0.0/aapt2" --freeze "$scratch/opened.json" --game-output "$scratch/game.json")
+    freeze_args=(--aapt2 "$sdk/build-tools/36.0.0/aapt2" --freeze "$scratch/opened.json" --game-output "$scratch/game.json")
     draft="$scratch/game.json"
 fi
 python3 "$repo/scripts/preview_review.py" --app "$app" --review "$review" --apk "$temporary_apk" ${freeze_args[@]+"${freeze_args[@]}"} "$1"

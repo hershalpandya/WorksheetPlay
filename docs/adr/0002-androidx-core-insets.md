@@ -4,7 +4,7 @@ status: accepted
 
 # Keep Java Views and handle system bars with AndroidX Core
 
-Petits Pas stays a native Java Views app. AndroidX Core `1.16.0` handles the system bars and window insets. Compose is not used. The app always draws behind the system bars, and each screen pads its content from `WindowInsetsCompat`. Android 6 to 15 then follow one code path, so the API 35 emulator in CI and the family's Android 12 tablet test the same behavior as the oldest supported devices. [Issue #49](https://github.com/hershalpandya/AppForKids/issues/49) · [Compatibility research](../android-compatibility-research.md)
+Petits Pas stays a native Java Views app. AndroidX Core handles the system bars and window insets. Compose is not used. The app always draws behind the system bars, and each screen pads its content from `WindowInsetsCompat`. Android 6 to 16 then follow one code path, so the API 36 emulator in CI and the family's Android 12 tablet test the same behavior as the oldest supported devices. [Issue #49](https://github.com/hershalpandya/AppForKids/issues/49) · [Compatibility research](../android-compatibility-research.md)
 
 ## Considered options
 
@@ -22,12 +22,12 @@ Compose would rewrite the screen that #35 is about to change and would touch pro
 
 - Build layouts with Views in `MainActivity`. Read insets only through `ViewCompat.setOnApplyWindowInsetsListener` and `WindowInsetsCompat.Type.systemBars() | displayCutout()`. Do not add `Build.VERSION` branches for the system bars.
 - When a screen splits into panes, for example filters beside a game grid, give each pane only the inset sides it touches.
-- Add another AndroidX library only when it removes a version branch or a workaround. Check its `minCompileSdk` and `minSdkVersion` in the AAR metadata against compileSdk 35 and API 23 first.
-- Raising compileSdk to 36 or later, which newer AndroidX Core releases need, is a separate decision. Dependabot ignores `androidx.core` 1.17 and later until then.
+- Add another AndroidX library only when it removes a version branch or a workaround. Check its `minCompileSdk` and `minSdkVersion` in the AAR metadata against compileSdk 36 and API 23 first.
+- Raising compileSdk past 36, which a newer AndroidX Core release may need, is a separate decision, made with the Google Play target-API requirement. Check a Dependabot update's `minCompileSdk` before merging it.
 
 ## When a device check is warranted
 
-- Inset or window changes: run the existing API 35 CI jobs. If the change can behave differently below Android 11, also run the matrix probe on the `verify/issue-49-insets` branch.
+- Inset or window changes: run the existing API 36 CI jobs. If the change can behave differently below Android 11, also run the matrix probe on the `verify/issue-49-insets` branch.
 - Anything the child sees and touches: the emulator first, then a family-tablet session only for what the `testing` skill lists as tablet-only, such as the Samsung keyboard, real touch and Android 12's large text. Share that session between tickets that change the same controls.
 
 ## Pilot result
@@ -38,6 +38,15 @@ The full before/after comparison is recorded on [issue #49](https://github.com/h
 - **The catalogue problem remains.** On the tablet's release build, no game is fully visible on the first screen at 100%, 130% or 200% text, before or after. That is layout work for #35. Insets only keep its controls clear of the bars.
 - **Cost.** About 1.5 MB, the manifest components listed above, and a two-file allowance in the release checks. The CI release-isolation check caught the extra files before merge.
 - **Below the bars, nothing changes visually.** On Android 6–10 a partly scrolled control's reported bounds now reach under the bars, as they already did on Android 11 and later, while the drawn control stays clipped. The existing tap helpers already scroll such controls clear.
+
+## AndroidX Core 1.17.0 with compileSdk 36
+
+[Issue #205](https://github.com/hershalpandya/AppForKids/issues/205) raised compileSdk and targetSdk to 36 for Google Play. That removed the only reason to hold AndroidX Core at 1.16.0, so the app now uses 1.17.0 and Dependabot no longer ignores newer releases.
+
+- **Why upgrade.** 1.16.0 was pinned only because 1.17.0 needs compileSdk 36. Staying on the old line would leave the app on an unmaintained release and keep a Dependabot exception for no benefit. The app still uses only `ViewCompat` and `WindowInsetsCompat`, and the inset code did not change.
+- **Cost.** No new manifest components or permissions: the merged manifest is the same as with 1.16.0. The release-isolation checks pass unchanged.
+- **Rollback.** Revert the version line to 1.16.0 and restore the Dependabot ignore rule. compileSdk 36 can stay, because 1.16.0 compiles against it.
+- **Back.** Targeting 36 means Android 16 no longer calls `onBackPressed`. AndroidX Activity's `OnBackPressedDispatcher` would hide the version check, but it needs `ComponentActivity`, which this ADR already rules out because it makes `onRetainNonConfigurationInstance` final. So `SystemBack` registers the platform `OnBackInvokedCallback` on Android 13 and later, only while Back stays inside the app, and `onBackPressed` stays for older Android. That one `Build.VERSION` check is for Back, not the system bars.
 
 ## Rollback
 

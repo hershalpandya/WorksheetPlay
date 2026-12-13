@@ -98,7 +98,7 @@ game, and build and install a signed APK. It includes a practice run with a
 
 ## Development quality checks
 
-Use [uv](https://docs.astral.sh/uv/), JDK 17, Android SDK 35, and Node.js 20.17 or newer. Install the local quality tools and Git hook in a normal checkout:
+Use [uv](https://docs.astral.sh/uv/), JDK 17, Android SDK 36, and Node.js 20.17 or newer. Install the local quality tools and Git hook in a normal checkout:
 
 ```bash
 uv sync

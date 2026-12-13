@@ -10,9 +10,9 @@ Start by [getting a copy of the project](../README.md#start-here).
    [Android Studio](https://developer.android.com/studio/install). On Windows,
    add Python to PATH so `python --version` works from PowerShell.
 2. Open Android Studio's **SDK Manager** and note **Android SDK Location**. Under
-   **SDK Platforms**, install **Android 15 (API 35)**. Under **SDK Tools**, enable
-   **Show Package Details** and install **Android SDK Build-Tools 35.0.0** for
-   the release checks and **36.0.0** for Gradle. Also install **Android SDK
+   **SDK Platforms**, install **Android 16 (API 36)**. Under **SDK Tools**, enable
+   **Show Package Details** and install **Android SDK Build-Tools 36.0.0** for
+   Gradle and the release checks. Also install **Android SDK
    Platform-Tools** and **Android Emulator**. Accept the SDK licenses when prompted.
 3. Open a terminal in the AppForKids folder. Set the tool paths there. Use the same
    terminal through signing, or set the paths again when you open a new one.
@@ -47,7 +47,7 @@ Start by [getting a copy of the project](../README.md#start-here).
    If Android Studio showed a different SDK location, use that instead.
 
 4. In Android Studio's **Device Manager**, create and start a virtual tablet
-   with an API 35 image for your computer's processor. Run `adb devices` and use
+   with an API 36 image for your computer's processor. Run `adb devices` and use
    the emulator's serial instead of `emulator-5554` if yours differs.
 
    - In Bash, run `export ANDROID_SERIAL=emulator-5554`.

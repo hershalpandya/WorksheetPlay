@@ -21,6 +21,7 @@ from android_screen import (
     read_hierarchy,
     spaced,
     status_bar_frames,
+    wait_out_other_app_hang,
 )
 from app_registry import default_app_id, registry
 from app_strings import AppStrings
@@ -59,6 +60,24 @@ def restart_app() -> None:
     launched = adb("shell", "am", "start", "-W", "-n", ACTIVITY)
     if "Status: ok" not in launched.stdout:
         raise AssertionError(launched.stdout + launched.stderr)
+
+
+def press_back() -> None:
+    """The system Back key, which Android 16 delivers only to a back callback (#205)."""
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    time.sleep(1)
+
+
+def app_left() -> None:
+    """Back from the first screen leaves the app instead of staying on it."""
+    focus: list[str] = []
+    for _ in range(10):
+        window = adb("shell", "dumpsys", "window").stdout
+        focus = [line.strip() for line in window.splitlines() if "mCurrentFocus" in line]
+        if focus and not any(f"{PACKAGE}/" in line for line in focus):
+            return
+        time.sleep(0.5)
+    raise AssertionError(f"Back from the first screen did not leave the app: {focus}")
 
 
 def visible_matches(
@@ -165,6 +184,10 @@ def visible_matches(
                     raise AssertionError(f"Unexpected visible labels: {sorted(unexpected)!r}")
                 return targets
             last_labels = [node.get("text") for node in nodes if node.get("text")]
+            if wait_out_other_app_hang(hierarchy, package):
+                reuse = False
+                time.sleep(1)
+                continue
         if reuse:
             # A cached miss may be a late UI update. Refresh before attempting to scroll.
             reuse = False
@@ -437,6 +460,10 @@ def play_starter() -> None:
     )
     tap(stars["title"])
     visible(stars["workedExample"])
+    press_back()
+    visible(stars["objective"], absent=(synonyms["title"], stars["workedExample"]))
+    tap(stars["title"])
+    visible(stars["workedExample"])
     tap(UI.text("play"))
     play_choices(stars)
     tap(UI.text("replay"))
@@ -473,7 +500,8 @@ def play_starter() -> None:
     tap(first["answer"])
     visible(first["correctFeedback"], absent=(SWITCH_CHILD,))
     tap(UI.text("back_to_catalogue"))
-    tap(SWITCH_CHILD, scroll_up_first=True)
+    press_back()
+    visible(UI.text("who_plays"))
     tap("Bob")
     visible(stars["title"], absent=(UI.text("game_done"),))
     tap(stars["title"])
@@ -551,6 +579,12 @@ def play_starter() -> None:
     tap(synonyms["title"])
     tap(UI.text("play"))
     visible(UI.text("pair_progress", 0, 3))
+    press_back()
+    visible(synonyms["title"], absent=(UI.text("pair_progress", 0, 3),))
+    press_back()
+    visible(UI.text("who_plays"))
+    press_back()
+    app_left()
     airplane_mode_is_on()
 
 
@@ -759,6 +793,10 @@ def play_two_starters(choices_id: str, pairs_id: str, empty_year: str) -> None:
     visible(choices["objective"], absent=(pairs["title"],))
     tap(choices["title"])
     visible(choices["workedExample"])
+    press_back()
+    visible(choices["objective"], absent=(choices["workedExample"],))
+    tap(choices["title"])
+    visible(choices["workedExample"])
     tap(UI.text("play"))
     play_choices(choices)
     tap(UI.text("back_to_catalogue"))
@@ -804,6 +842,8 @@ def play_two_starters(choices_id: str, pairs_id: str, empty_year: str) -> None:
     visible(UI.text("delete_child", "Alice"), absent=(UI.text("delete_child", "Bob"),))
     tap(UI.text("back"))
     visible("Alice", absent=("Bob",))
+    press_back()
+    app_left()
     airplane_mode_is_on()
 
 

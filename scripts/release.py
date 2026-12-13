@@ -266,7 +266,7 @@ def build_apk(args: argparse.Namespace, context: ReleaseContext) -> None:
     sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
     if not sdk:
         raise ReleaseError("Set ANDROID_HOME to the Android SDK; see the README")
-    sdk_tools = Path(sdk) / "build-tools/35.0.0"
+    sdk_tools = Path(sdk) / "build-tools/36.0.0"
     previous_certificates = None
     if args.previous_apk:
         previous_package, previous_version, previous_certificates = inspect_apk(
