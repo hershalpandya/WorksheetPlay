@@ -20,6 +20,15 @@ Feedback in a game helps the child learn how to succeed, not only whether they w
 - Keep praise about the task, never the child's ability: « Tu as compté chaque étoile. » rather than « Tu es très intelligent ».
 - Keep each message about this child's play in this round. Results are information only, the child's own ★ and best result shown after play, so messages promise nothing in advance and leave other children out.
 
+## Story lines
+
+A game's optional `story` ([game mechanics](game-mechanics.md)) follows the same rules. The clay snail tells the `intro` before play and the `ending` after it.
+
+- Frame the task as something to do together: « Aide l’escargot à traverser la rivière : chaque bonne réponse pose une pierre. »
+- Never pressure, hurry or guilt-trip: no « vite », no countdown, no « ne déçois pas l’escargot ».
+- Promise nothing. The ending describes what was done, like a `completionMessage`, never a prize, a gift or a next level: « Bravo, l’escargot est de l’autre côté ! »
+- Call it « l’escargot », « de slak » or "the snail". It has no name.
+
 ## Level
 
 Keep each message within the year's sentence length in the [French level guidance](french-level-guidance.md#practical-guidance-per-level-for-app-text). Naming what the child did uses « tu as » with a past participle (« tu as compté », « tu as trouvé »), which the approved P1 starter already uses in its completion message.
