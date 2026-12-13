@@ -2,12 +2,14 @@
 
 # Agent skills review: tech-stack and skill-practice perspectives
 
+References to the former worksheet authoring skill describe the workflow before create-game.
+
 Read-only. Values test for every tag: kid-friendly, non-addictive, free forever, no personal data, offline. Skills are authoring-time only, so most touch the values only indirectly (cost, privacy of drafts, quality of what a child reads).
 
 ## Facts found
 
 - `skills-lock.json` lists **39** skills (all mattpocock/skills, one pinned commit 6f7f783, `computedHash` per skill, copy mode), not 41. `.claude/skills/` holds 46 skill folders: 39 imported (incl. writing-for-agents) + 7 local. About 36k words of SKILL.md in total.
-- Local skills: `gemini-calls` (894 words), `testing` (960), `worksheet-to-game` (1795, links ~10 docs), `french-language-review` (1210), `flemish-dutch-language-review` (794), `indian-english-language-review` (249), `pick-up-github-issue` (582).
+- Local skills: `gemini-calls` (894 words), `testing` (960), the former worksheet authoring skill (1795, links ~10 docs), `french-language-review` (1210), `flemish-dutch-language-review` (794), `indian-english-language-review` (249), `pick-up-github-issue` (582).
 - No skill evals or trigger tests exist (no evals.json, no CI step that touches skills). Only the imported-skill hash is checked, and only by the installer.
 - Several imported skills carry an `agents/openai.yaml` (Codex metadata) the project does not use.
 
@@ -35,7 +37,7 @@ Trigger from the review's step 6 and Q10/Q11. Do not create it now; ADR first if
 ```
 
 - Numbers (RPM, RPD, price, monthly cap, read-on date) live in a data file beside the scripts (for example `scripts/providers/<name>.toml`), read by the script and the ledger; the skill says "run `... plan` and read its output", not the figures. This also meets the review's "approvals record provider+model+voice as data".
-- Keep `gemini-calls` as a thin pointer or rename it, so existing links in docs/read-aloud.md and worksheet-to-game keep working.
+- Keep `gemini-calls` as a thin pointer or rename it, so existing links in docs/read-aloud.md and the former worksheet authoring skill keep working.
 - Stay on the cheapest model per job and the existing keychain rule (no keys in the APK). Values: **Keep** (cost discipline protects "free forever"; no runtime AI protects "no personal data").
 
 ## Q3. Language-review skills and hi, ar, es
@@ -45,8 +47,8 @@ Today three skills, each written for one language, with a shared shape: 1 list s
 - Duplicated across them: string listing, "fixed vs uncertain, for the parent", report table, answer-key checks (one correct choice, one-to-one matching), feedback-wording link, "tu/je" address. Only the language rules differ (spelling norms, typography, regional forms, address).
 - **Recommendation: Adapt to one shared skill + per-language data files**, not a fourth to sixth skill.
   - `language-review/SKILL.md`: the shared procedure (steps 1, 2, 4, 5 and the answer checks).
-  - `language-review/languages/<code>.md` (fr-BE, nl-BE, en-IN, then es, hi, ar): spelling authority, typography row, regional-form table, address, level-guidance link. Loaded only for the target app (progressive disclosure; the worksheet-to-game table already picks by app).
-  - Keep the three current skill names as the skill-level entry points until the merge lands, to avoid breaking worksheet-to-game and AGENTS.md references. Merge is a refactor with a checkable result (same findings on a saved draft).
+  - `language-review/languages/<code>.md` (fr-BE, nl-BE, en-IN, then es, hi, ar): spelling authority, typography row, regional-form table, address, level-guidance link. Loaded only for the target app (progressive disclosure; the former worksheet authoring skill table already picks by app).
+  - Keep the three current skill names as the skill-level entry points until the merge lands, to avoid breaking the former worksheet authoring skill and AGENTS.md references. Merge is a refactor with a checkable result (same findings on a saved draft).
 - Per-language needs the review flagged (Q9):
   - **Spanish**: Latin script and elision-free, so it fits the shared model. Needs inverted `¿ ¡`, accents, ñ, tú/usted (use tú), Latin-American vs Spain choice (a decision, not for the skill). Typography checker: add a `--language es` rule. Low effort.
   - **Hindi**: Devanagari. Add: conjuncts and matras (no ASCII-folding of keys), danda `।` not a period, Devanagari vs Western digits choice (set one), gendered verb agreement, तुम/तू/आप address, font rendering check on the real tablet (review: system sans-serif only). Reviewer must read script; agent review is weaker here, so mark more items "uncertain, for the parent".
@@ -55,7 +57,7 @@ Today three skills, each written for one language, with a shared shape: 1 list s
 - Hi/ar: **Keep as speculative** until the owner plans those apps, same as the review's rating. Spanish is the cheap first proof of the shared design.
 - Values: **Keep** every rule that stops a child being mistaught; **Drop** nothing; **Adapt** the structure.
 
-## Q4. worksheet-to-game against Q1, Q2, Q9
+## Q4. the former worksheet authoring skill against Q1, Q2, Q9
 
 - **Variation cap (Q1): encoded and must change.** "Give every question three forms ... two `variations` ... two `pairVariations` sets" bakes in exactly two and ties to issue #126; "done when every question has its three forms". If the cap becomes N (one constant shared by Java and Python), this sentence and the done-test must read the shared limit, and say how a round picks among N (selection policy). Each variation multiplies audio clips: the skill's presentation step should say so. **Adapt**.
 - **Clip naming and reuse (Q2): not named in the skill**, which is good. It points to `docs/parent-handoff.md#symbols-and-read-aloud...` and "approved clip keys", and the per-game, per-question key scheme lives in the scripts. If clip addressing becomes a content hash (text + language + voice), the skill needs one sentence ("check existing clips for the same text before generating") but the main edit is in the docs and scripts. The skill's "describe each draft in the source review: exact texts, keys, approval status" fits hash keys. **Keep**, small **Adapt** later.
@@ -109,13 +111,13 @@ Cheap, valued additions (plan only):
 
 Against [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices):
 
-- Descriptions say what and when, third person: good (all seven). `indian-english-language-review` says only "Review every Little Steps worksheet draft..." (fine). `worksheet-to-game` lacks the trigger words "correction", "parent correction" (it has them in "revise them after parent corrections").
-- Progressive disclosure: references one level deep, good; but the language skills and worksheet-to-game keep long examples inline (fix: move report templates to a linked file, shared across languages).
+- Descriptions say what and when, third person: good (all seven). `indian-english-language-review` says only "Review every Little Steps worksheet draft..." (fine). the former worksheet authoring skill lacks the trigger words "correction", "parent correction" (it has them in "revise them after parent corrections").
+- Progressive disclosure: references one level deep, good; but the language skills and the former worksheet authoring skill keep long examples inline (fix: move report templates to a linked file, shared across languages).
 - Time-sensitive text inside skills: `gemini-calls` has dates ("checked 30 November 2026", prices on 2 December 2026, 1 January 2027 doubling) and `testing` none. The guidance says avoid time-sensitive info. **Adapt** by moving to data (Q2).
 - Consistency of terms: "parent", "lead developer", "maintainer" and "the owner" alternate across skills (pick-up-github-issue says "me"). Low-value cleanup.
 - Degrees of freedom: high for review, low (exact commands) for device and Gemini steps; sensible.
 - Feedback loops: present (checker exit 0 before preview). Good.
-- Workflow checklists: worksheet-to-game's flow is long; a numbered checklist at top would help.
+- Workflow checklists: the former worksheet authoring skill's flow is long; a numbered checklist at top would help.
 
 ## Recommendations table
 
@@ -123,8 +125,8 @@ Against [Skill authoring best practices](https://platform.claude.com/docs/en/age
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | -------------------------------------------- |
 | 1   | Do not rewrite `gemini-calls` now; extract the figures into a data file when ports and ledger are built, then create `ai-calls` (policy.md + providers/gemini.md) | Adapt                   | with review step 6                           |
 | 2   | One shared `language-review` skill + per-language files; start with es as the proof                                                                               | Adapt                   | when a new language app is planned           |
-| 3   | worksheet-to-game: replace "two variations / three forms" with the shared limit and the selection policy                                                          | Adapt                   | with Q1 change                               |
-| 4   | worksheet-to-game: search existing art and clips before drawing or speaking                                                                                       | Adapt                   | with Q2 module                               |
+| 3   | the former worksheet authoring skill: replace "two variations / three forms" with the shared limit and the selection policy                                       | Adapt                   | with Q1 change                               |
+| 4   | the former worksheet authoring skill: search existing art and clips before drawing or speaking                                                                    | Adapt                   | with Q2 module                               |
 | 5   | testing: add migration test with old-release data, permission-pinning test, RTL and PAD items                                                                     | Adapt                   | migration and permission now; RTL, PAD later |
 | 6   | Golden-draft evals for the language reviewers; trigger checks; skill lint in CI                                                                                   | Adapt                   | small, soon                                  |
 | 7   | CI check of lock hashes; document update procedure                                                                                                                | Adapt                   | small                                        |

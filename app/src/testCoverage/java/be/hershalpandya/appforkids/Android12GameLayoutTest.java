@@ -18,8 +18,9 @@ import org.robolectric.annotation.GraphicsMode;
  *
  * <p>Android 14 and later scale large text less than the font scale (a 34sp heading grows about 1.3
  * times at 200%), so the SDK 35 goldens understate the tablet, where text grows the full 2 times.
- * These checks have no goldens: they fail on layout faults and on a game control that needs
- * scrolling to reach.
+ * These checks have no goldens: they fail on layout and accessibility faults, and on a game control
+ * that needs scrolling to reach. At the largest display size a scroll is allowed (#210): its
+ * 1000×600 dp is a stricter zoom than the tablet's own largest setting.
  */
 @RunWith(ParameterizedRobolectricTestRunner.class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -31,13 +32,21 @@ public final class Android12GameLayoutTest {
     return List.of(
         new Object[] {Device.TABLET_100},
         new Object[] {Device.TABLET_130},
-        new Object[] {Device.TABLET_200});
+        new Object[] {Device.TABLET_200},
+        new Object[] {Device.TABLET_LARGEST});
   }
 
+  private final Device device;
   private final AppScreens app;
 
   public Android12GameLayoutTest(Device device) {
+    this.device = device;
     app = new AppScreens(device);
+  }
+
+  /** Every label on the first screen, except at the largest display size, where a scroll may do. */
+  private AppScreens first(String... labels) {
+    return device == Device.TABLET_LARGEST ? app : app.onFirstScreen(labels);
   }
 
   @Before
@@ -47,22 +56,33 @@ public final class Android12GameLayoutTest {
 
   @Test
   public void p1Game() {
-    app.tap(P1_GAME).onFirstScreen("Jouer").checkLayout("p1-instructions");
-    app.tap("Jouer").onFirstScreen("3", "4", "5").checkLayout("p1-round");
-    app.tap("4").onFirstScreen("Suivant").checkLayout("p1-right-answer");
-    app.tap("Suivant").tap("5").onFirstScreen("5", "7", "6").checkLayout("p1-wrong-answer");
-    app.tap("6").tap("Suivant").tap("8").onFirstScreen("Terminer").checkLayout("p1-last");
-    app.tap("Terminer").onFirstScreen("Rejouer").checkLayout("results");
+    app.tap(P1_GAME);
+    first("Jouer").checkLayout("p1-instructions");
+    app.tap("Jouer");
+    first("3", "4", "5").checkLayout("p1-round");
+    app.tap("4");
+    first("Suivant").checkLayout("p1-right-answer");
+    app.tap("Suivant").tap("5");
+    first("5", "7", "6").checkLayout("p1-wrong-answer");
+    app.tap("6").tap("Suivant").tap("8");
+    first("Terminer").checkLayout("p1-last");
+    app.tap("Terminer");
+    first("Rejouer").checkLayout("results");
   }
 
   @Test
   public void p3Game() {
-    app.tap(P3_GAME).onFirstScreen("Jouer").checkLayout("p3-instructions");
-    app.tap("Jouer").onFirstScreen(P3_TILES).checkLayout("p3-round");
-    app.tap("content").onFirstScreen(P3_TILES).checkLayout("p3-selected-tile");
-    app.tap("débuter").onFirstScreen(P3_TILES).checkLayout("p3-wrong-match");
+    app.tap(P3_GAME);
+    first("Jouer").checkLayout("p3-instructions");
+    app.tap("Jouer");
+    first(P3_TILES).checkLayout("p3-round");
+    app.tap("content");
+    first(P3_TILES).checkLayout("p3-selected-tile");
+    app.tap("débuter");
+    first(P3_TILES).checkLayout("p3-wrong-match");
     app.tap("heureux").tap("commencer").tap("débuter").tap("joli").tap("beau");
-    app.onFirstScreen("Terminer").checkLayout("p3-all-matched");
-    app.tap("Terminer").onFirstScreen("Rejouer").checkLayout("results");
+    first("Terminer").checkLayout("p3-all-matched");
+    app.tap("Terminer");
+    first("Rejouer").checkLayout("results");
   }
 }

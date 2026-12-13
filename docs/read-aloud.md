@@ -82,12 +82,13 @@ and review folder through generation, collection and transcription.
    clip that is too long and stops after a second long reading, and `batch-collect` keeps no
    too-long clip and names it for resubmission. When the parent has delegated listening (30 November 2026), a
    clean transcript is the approval: put `Claude (transcript check delegated by the parent)` in `by`.
-   Otherwise have the parent listen to the entire file and confirm the text, pronunciation and absence of
-   noise or music. Get the flavor with `python3 scripts/app_registry.py get "$app" flavor`.
+   In a [create-game run](../.agents/skills/create-game/SKILL.md), record the independent reviewer in
+   `by` after they review the clip. For manual approvals, have the parent listen to the entire
+   file and confirm the text, pronunciation and absence of noise or music.
+   Get the flavor with `python3 scripts/app_registry.py get "$app" flavor`.
    In its `app/src/<flavor>/assets/audio/` folder, save the approved bytes as `<key>.mp3` and
    add the entry under `clips` in `manifest.json`. Use a lowercase, hyphen-separated key. Set the entry's `text` and `settings` from the tool's output, and add
-   `approval` with the same `text` and `settings`, the output's `sha256`, the approving parent's
-   name in `by` and the approval `date` in YYYY-MM-DD form.
+   `approval` with the same `text` and `settings`, the output's `sha256`, the approving reviewer in `by` and the approval `date` in YYYY-MM-DD form.
 3. For each clip used by a screen, put its key and exact displayed text in `required` in the same
    manifest. Pass the text's view and that same key to `ReadAloudSpeakers.add`, which puts a 🔊
    beside it only while it shows the approved text. Any text, settings or audio change requires a
@@ -199,7 +200,9 @@ hyphenated keys prefixed with `game-<id>-`, such as `game-<id>-prompt-1`. Keep e
 the precise displayed text. A 🔊 appears only when the bundled manifest and MP3 match that text.
 Recheck any `choice-N` entries if the choice order changes.
 
-Recordings are optional for a worksheet. After parent approval, bundle the MP3 and manifest entry
+The worksheet format allows drafts without recordings. For an agent-led game run, follow the
+[create-game skill](../.agents/skills/create-game/SKILL.md) for required coverage and independent
+review. After clip approval, bundle the MP3 and manifest entry
 using [Generate and approve](#generate-and-approve), then rebuild the preview. Approved worksheet
 feedback clips take precedence when automatic audio is enabled. Prompts, choices and completion audio
 play on tap. On narrow matching boards the 🔊 sits below its tile to leave room for the word.

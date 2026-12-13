@@ -77,7 +77,7 @@ Portrait mode and other Android versions belong to the periodic check in [#181](
 
 ## 4. CI
 
-Push and let the pull request gate run: change scope, quality, Grype and the JVM screenshots. When the change reaches an APK, also run both emulator jobs on the branch before merging: `gh workflow run android-apk.yml --ref <branch>`. Run `gh` outside the sandbox.
+Push and let the pull request gate run: change scope, quality, Grype, the SkillSpector skill scan and the JVM screenshots. When the change reaches an APK, also run both emulator jobs on the branch before merging: `gh workflow run android-apk.yml --ref <branch>`. Run `gh` outside the sandbox.
 
 Done when every check on the merge candidate is green. Diagnose a red check; rerun a transient one and say so in the PR.
 

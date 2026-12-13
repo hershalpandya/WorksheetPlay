@@ -1,6 +1,6 @@
 # Conjugation games for P3
 
-How children learn French conjugation, how the P3 « Conjugaison » games are built, and the lessons learnt while making them on 1 December 2026. Read this before drafting or correcting a conjugation game. The general level rules are in the [French level guidance](french-level-guidance.md#evidence-by-domain), and the authoring steps are in the `worksheet-to-game` skill.
+How children learn French conjugation, how the P3 « Conjugaison » games are built, and the lessons learnt while making them on 1 December 2026. Read this before drafting or correcting a conjugation game. The general level rules are in the [French level guidance](french-level-guidance.md#evidence-by-domain), and the authoring steps are in the `create-game` skill.
 
 ## Scope for P3
 

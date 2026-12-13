@@ -37,9 +37,9 @@ with the evidence instead. Its APPROVE, with no blocking findings, is the approv
 the workflow records approvals and name the agent review as the approver. A REJECT is a finding to
 fix and review again.
 
-Gemini calls are the one checkpoint: they cost money. Before any Gemini call, follow
-`$gemini-calls`, then ask me in chat with the model, call count and estimated cost, and wait for
-my yes. Keep going on independent work while you wait.
+Before any Gemini call, follow `$gemini-calls`. For a `$create-game` run, Go authorizes Gemini
+calls within that skill's spending cap. For other issues, ask me in chat with the model, call
+count and estimated cost and wait for my yes. Keep going on independent work while you wait.
 
 ### Required skills
 
@@ -48,8 +48,7 @@ my yes. Keep going on independent work while you wait.
 - **`$pr`** when preparing or updating the pull request description.
 - **`$tdd`** when building behavior test-first or reproducing a regression.
 - **`$diagnosing-bugs`** when the cause of a bug or regression is unclear.
-- **`$worksheet-to-game`** for new or corrected worksheet drafts. Use the language review skill
-  it selects.
+- **`$create-game`** to create, improve, port or move games. Use the target app's language review.
 - **`$improve-codebase-architecture`** when I ask for an architecture review. Apply the agreed
   changes within the approved scope.
 - **`$handoff`** if another session needs to take over.

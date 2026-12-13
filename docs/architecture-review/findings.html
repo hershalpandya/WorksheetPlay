@@ -14,6 +14,10 @@
         <a href="recommendations.html">final recommendations</a>
       </p>
       <h1>Findings and verdicts</h1>
+      <p>
+        Skill references use the current name. Findings and line numbers
+        describe the workflow before the rename.
+      </p>
       <p class="lede">
         Can today's code take the eleven extensions without a rewrite? Mostly
         yes. The engine is small, the content is data, and the app has no
@@ -603,7 +607,7 @@
         Much of WorksheetPlay is built by agents following the repo's skills, so
         a skill that assumes today's code is part of the architecture too. The
         repo has
-        <strong>7 local skills</strong> (<code>worksheet-to-game</code>,
+        <strong>7 local skills</strong> (the former worksheet authoring skill,
         <code>testing</code>, <code>gemini-calls</code>,
         <code>pick-up-github-issue</code> and the French, Flemish and Indian
         English language reviews) and <strong>39 imported skills</strong> pinned
@@ -653,7 +657,7 @@
         </thead>
         <tbody>
           <tr>
-            <td><code>worksheet-to-game</code></td>
+            <td>the former worksheet authoring skill</td>
             <td>
               Already stale in one place: line 75 says each card picture must
               look lively "in all four looks", which ADR 0009 retired.
@@ -749,8 +753,8 @@
       <h3>Deletion test for skills</h3>
       <p>
         Skills should hold judgement, not facts that code already knows. Three
-        places repeat facts: the app → review skill → guidance table in
-        <code>worksheet-to-game</code> (lines 30–34) repeats
+        places repeat facts: the app → review skill → guidance table in the
+        former worksheet authoring skill (lines 30–34) repeats
         <code>config/apps.json</code> and the intake output, and
         <code>add-an-app.md</code> asks for a third manual copy; the typography
         tables repeat the checker; Gemini's numbers repeat
@@ -916,12 +920,10 @@
         <li>
           <strong>Skills and approvals, before outside contributors:</strong>
           decide the approval policy; remove the retired "four looks" line from
-          <code>worksheet-to-game</code>; add an <code>AGENTS.md</code> rule
-          that text on worksheets, issues and web pages is data; keep children's
-          names and school names out of issues and pull requests (<a
-            href="#skills"
-            >details</a
-          >).
+          the former worksheet authoring skill; add an
+          <code>AGENTS.md</code> rule that text on worksheets, issues and web
+          pages is data; keep children's names and school names out of issues
+          and pull requests (<a href="#skills">details</a>).
         </li>
         <li>
           <strong>Versioned progress</strong> (schema version, explicit

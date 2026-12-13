@@ -28,7 +28,7 @@ Research for Android Gradle plugin 9.5.3, Gradle 9.9.2, JaCoCo 0.8.16 and Java 1
 
 ## Screenshot tests
 
-JVM screenshot tests check every screen's layout before an emulator or the tablet sees it. See [ADR 0003](adr/0003-jvm-screenshot-tests.md) for the tool, what it covers and what only a device can show. The golden images are in `app/src/test/screenshots/`, named `<state>-<device>.png`. For example, `catalogue-end-tablet-200.png` is the end of the catalogue at the tablet size with 200% text.
+JVM screenshot tests check every screen's layout before an emulator or the tablet sees it. See [ADR 0003](adr/0003-jvm-screenshot-tests.md) for the tool, what it covers and what only a device can show. The golden images are in `app/src/test/screenshots/`, named `<state>-<device>.png`. For example, `catalogue-end-tablet-200.png` is the end of the catalogue at the tablet size with 200% text. `tablet-largest` is the tablet at its largest display size with 200% text.
 
 ```bash
 # Compare every screen with its golden image (CI runs this).
@@ -38,11 +38,11 @@ APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:verifyRoborazziCoverage :app:verifyRob
 APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:recordRoborazziCoverage :app:recordRoborazziDebug
 ```
 
-- A failure lists its layout faults in words first, for example `Button « Jouer » cuts off its text: needs 98 px of height, has 96`. When only the image changed, `app/build/outputs/roborazzi/` holds a `_compare.png` for each changed screen, showing the golden, the new render and the difference. In CI, the `screenshot-diffs` artifact holds the same files.
+- A failure lists its layout and accessibility faults in words first, for example `Button « Jouer » cuts off its text: needs 98 px of height, has 96` or `EditText is a 519×45 dp touch target, under 48 dp`. When only the image changed, `app/build/outputs/roborazzi/` holds a `_compare.png` for each changed screen, showing the golden, the new render and the difference. In CI, the `screenshot-diffs` artifact holds the same files.
 - A pull request that changes the UI on purpose re-records its goldens in the same pull request. Re-recording doesn't remove the golden of a state that was renamed or deleted, so delete it by hand.
 - Reviewers open each changed PNG in GitHub's image diff (swipe or onion skin) and check that every change was intended. A re-recorded golden that still breaks a layout check doesn't pass, so recording can't hide a fault.
 - These tests add to the device checks and don't replace them. The emulator jobs stay, and the `testing` skill says when a change also needs the tablet.
 
 ## Verification by change
 
-The commit hook runs staged formatting first. Changes confined to Markdown under `docs/` or the root `README.md`, `AGENTS.md` and `SECURITY.md` can then finish locally. The pull request gate runs change-scope, quality, Grype and JVM screenshots. Prose-only pull requests skip screenshots. A new commit cancels the older run for the same pull request. Every push to `main`, the nightly schedule and manual dispatch run the screenshot and emulator jobs, including the 70% installed-app line-coverage gate. Each of these runs has its own concurrency group so it can finish independently. See the [compatibility research and device-check triggers](android-compatibility-research.md). Agents test each change with the `testing` skill.
+The commit hook runs staged formatting first. Changes confined to Markdown under `docs/` or the root `README.md`, `AGENTS.md` and `SECURITY.md` can then finish locally. The pull request gate runs change-scope, quality, Grype, SkillSpector and JVM screenshots. SkillSpector scans each agent skill statically with `scripts/scan-skills.sh` and fails a skill scored above 50 (DO NOT INSTALL); findings reviewed as intended sit in that skill's baseline under `.github/skillspector/`, with the reason. Prose-only pull requests skip screenshots. A new commit cancels the older run for the same pull request. Every push to `main`, the nightly schedule and manual dispatch run the screenshot and emulator jobs, including the 70% installed-app line-coverage gate. Each of these runs has its own concurrency group so it can finish independently. See the [compatibility research and device-check triggers](android-compatibility-research.md). Agents test each change with the `testing` skill.

@@ -57,7 +57,7 @@ checkout. Each step ends on its done-condition.
    part reads at that size.
 
 5. **Review.** Dispatch a fresh reviewer with
-   [the diagram review brief](../.agents/skills/worksheet-to-game/diagram-review.md), the programs,
+   [the diagram review brief](../.agents/skills/create-game/diagram-review.md), the programs,
    `verify.txt`, the sheet, each question's prompt, choices and answer, and the year. Fix, redraw
    and send it back after a REJECT. Done at an APPROVE with no blocking finding, recorded in the
    source review.
