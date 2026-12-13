@@ -42,6 +42,15 @@ jobs:
         if: steps.inputs.outputs.configured == 'true'
         with:
           persist-credentials: false
+      # The runner's python3 is older than the project minimum; this puts the
+      # locked Python from .python-version first on PATH as python3.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: steps.inputs.outputs.configured == 'true'
+        with:
+          version: "0.12.17"
+          require-checksums: true
+          enable-cache: false
+          activate-environment: true
       - name: Render the publisher’s policy
         if: steps.inputs.outputs.configured == 'true'
         env:
