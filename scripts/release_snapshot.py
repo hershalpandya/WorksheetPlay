@@ -48,14 +48,16 @@ def capture(game: dict[str, Any], vocabulary: AppVocabulary) -> dict[str, Any]:
     """Produce canonical, self-contained bytes for a validated game and its assets."""
     game = validate_game(json.loads(encoded(game)), "preview snapshot", vocabulary)
     if "completionMessage" not in game:
-        key = "completion_pairs" if game["type"] == "matching" else "completion_questions"
+        key = {"matching": "completion_pairs", "sorting": "completion_sorting"}.get(
+            game["type"], "completion_questions"
+        )
         game["completionMessage"] = vocabulary.strings({key})[key]
     game_id = game["id"]
     clips = {f"game-{game_id}-{part}" for part in ("title", "instructions")}
     if "clip" not in game.get("presentation", {}).get("workedExample", {}):
         clips.add(f"game-{game_id}-worked-example")
-    # Retry clips are addressed by position for both question and matching games.
-    count = max(len(game.get("questions", [])), len(game.get("pairs", [])))
+    # Retry clips are addressed by position for question, matching and sorting games.
+    count = max(len(game.get(field, [])) for field in ("questions", "pairs", "items"))
     clips.update(f"game-{game_id}-retry-{index}" for index in range(1, count + 1))
     art = {f"games/{game_id}.webp"}
     _named_references(game, clips, art)

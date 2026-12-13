@@ -5,7 +5,7 @@
   has no text of its own, so an app never falls back to another app's language.
   Read-aloud clips (assets/audio) are matched to these exact texts: change both together.
 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Jeux pour enfants</string>
 
     <!-- Child chooser -->
@@ -154,6 +154,19 @@
     <string name="right_column">À droite</string>
     <string name="completion_questions">Bravo, tu as répondu à toutes les questions.</string>
     <string name="completion_pairs">Bravo, tu as associé toutes les paires\u202F!</string>
+    <!-- Sorting (#223): the child taps a card, then the basket it belongs in. -->
+    <string name="sort_progress" tools:ignore="PluralsCandidate">Cartes rangées\u00A0: %1$d sur %2$d</string>
+    <plurals name="item_points">
+        <item quantity="one">Cette carte\u00A0: %1$d point · Score\u00A0: %2$d/%3$d</item>
+        <item quantity="many">Cette carte\u00A0: %1$d points · Score\u00A0: %2$d/%3$d</item>
+        <item quantity="other">Cette carte\u00A0: %1$d points · Score\u00A0: %2$d/%3$d</item>
+    </plurals>
+    <string name="pick_item">Touche une carte, puis son panier.</string>
+    <string name="chosen_item">Carte choisie\u00A0: %1$s</string>
+    <string name="sorted_item">%1$s, dans le panier %2$s</string>
+    <string name="items_to_sort">À ranger</string>
+    <string name="baskets">Paniers</string>
+    <string name="completion_sorting">Bravo, tu as tout rangé\u202F!</string>
     <!-- A worksheet row starting with this word and a colon names the verb to conjugate. -->
     <string name="verb_cue">Verbe</string>
     <string name="listen_to">Écouter\u00A0: %1$s</string>

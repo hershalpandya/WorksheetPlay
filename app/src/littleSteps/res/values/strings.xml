@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Learning Games</string>
 
     <!-- Child chooser -->
@@ -137,6 +137,18 @@
     <string name="right_column">Right</string>
     <string name="completion_questions">You answered every question.</string>
     <string name="completion_pairs">You matched every pair!</string>
+    <!-- Sorting (#223): the child taps a card, then the basket it belongs in. -->
+    <string name="sort_progress" tools:ignore="PluralsCandidate">Cards sorted: %1$d of %2$d</string>
+    <plurals name="item_points">
+        <item quantity="one">This card: %1$d point · Score: %2$d/%3$d</item>
+        <item quantity="other">This card: %1$d points · Score: %2$d/%3$d</item>
+    </plurals>
+    <string name="pick_item">Tap a card, then its basket.</string>
+    <string name="chosen_item">Selected card: %1$s</string>
+    <string name="sorted_item">%1$s, in the basket %2$s</string>
+    <string name="items_to_sort">To sort</string>
+    <string name="baskets">Baskets</string>
+    <string name="completion_sorting">You sorted every card!</string>
     <string name="verb_cue">Verb</string>
     <string name="listen_to">Listen to %1$s</string>
 </resources>
