@@ -2,8 +2,11 @@ package be.hershalpandya.appforkids;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import android.animation.ValueAnimator;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -52,6 +55,25 @@ public final class SortingBoardTest {
     app.tap("Rejouer");
     assertTrue(app.hasText("Cartes rangées : 0 sur 4"));
     assertFalse(app.hasDescription("7, dans le panier 5 ou plus"));
+  }
+
+  @Test
+  public void aSortedCardMakesTheSnailCheerOnceAndAHintDoesNot() throws Exception {
+    AppScreens app = preview(SortingRoundTest.fixture("les-nombres-a-ranger"));
+    // The screen tests keep the cheer off; this test is about it (#221).
+    Cheer.enabled = true;
+    app.tap("7").tap(SMALL);
+    assertNull("a hint keeps the waiting snail still", app.cheer());
+
+    app.tap(LARGE);
+    ValueAnimator cheer = app.cheer();
+    assertNotNull("a sorted card makes the snail cheer", cheer);
+    assertTrue(cheer.getDuration() < 1000);
+    assertEquals(0, cheer.getRepeatCount());
+
+    app.rotate();
+    assertTrue(app.hasText("Cartes rangées\u00A0: 1 sur 4"));
+    assertNull("a rotation does not replay the cheer", app.cheer());
   }
 
   @Test

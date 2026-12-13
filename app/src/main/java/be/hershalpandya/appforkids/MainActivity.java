@@ -1536,6 +1536,7 @@ public final class MainActivity extends Activity {
     private final TextView selection;
     private final LinearLayout goodCard;
     private final TextView goodFeedback;
+    private final ImageView goodGuide;
     private final LinearLayout retryCard;
     private final TextView retryFeedback;
     private final Button finish;
@@ -1601,7 +1602,9 @@ public final class MainActivity extends Activity {
 
       // Green with the cheering guide for a sorted card, yellow with the waiting guide for a hint.
       goodCard = holder(status);
-      goodFeedback = body(feedbackCard(goodCard, true), "");
+      FeedbackCard good = feedbackCardWithGuide(goodCard, true);
+      goodFeedback = body(good.words(), "");
+      goodGuide = good.guide();
       retryCard = holder(status);
       retryFeedback = body(feedbackCard(retryCard, false), "");
       for (TextView feedback : List.of(goodFeedback, retryFeedback)) {
@@ -1659,6 +1662,8 @@ public final class MainActivity extends Activity {
       saveProgress();
       boolean correct = sorting.isSorted(item);
       refresh();
+      // The card shows and hides in place, so the cheer starts here, after the child's sort.
+      if (correct) Cheer.play(goodGuide, true);
       if (hadKeyboardFocus && correct) moveKeyboardFocus();
       String message = sorting.feedbackMessage();
       selection.announceForAccessibility(correct ? sortedLabel(item) + ". " + message : message);
@@ -2034,9 +2039,18 @@ public final class MainActivity extends Activity {
    * waiting for a retry. The words and symbol say which, so colour is never the only cue.
    */
   private LinearLayout feedbackCard(LinearLayout parent, boolean correct) {
+    FeedbackCard card = feedbackCardWithGuide(parent, correct);
+    if (correct) Cheer.play(card.guide(), cheerEarned);
+    return card.words();
+  }
+
+  /** Where a feedback card's words go, and its guide, or null on a narrow screen. */
+  private record FeedbackCard(LinearLayout words, ImageView guide) {}
+
+  private FeedbackCard feedbackCardWithGuide(LinearLayout parent, boolean correct) {
     LinearLayout card = card(parent, c.surface());
     card.setBackground(feedbackBackground(correct));
-    if (!wideScreen()) return card;
+    if (!wideScreen()) return new FeedbackCard(card, null);
     LinearLayout row = new LinearLayout(this);
     row.setOrientation(LinearLayout.HORIZONTAL);
     row.setGravity(Gravity.CENTER_VERTICAL);
@@ -2051,12 +2065,11 @@ public final class MainActivity extends Activity {
       LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(76), dp(76));
       params.setMarginEnd(dp(12));
       row.addView(guide, params);
-      if (correct) Cheer.play(guide, cheerEarned);
     }
     LinearLayout words = new LinearLayout(this);
     words.setOrientation(LinearLayout.VERTICAL);
     row.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
-    return words;
+    return new FeedbackCard(words, guide);
   }
 
   private Drawable feedbackBackground(boolean correct) {
