@@ -3,7 +3,9 @@ package be.hershalpandya.appforkids;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Color;
@@ -13,6 +15,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
@@ -484,6 +487,8 @@ public final class MainActivity extends Activity {
         break;
       case PARENTS:
         heading(content, getString(R.string.parents_area), 38);
+        if (!BuildConfig.PRIVACY_POLICY_URL.isEmpty())
+          button(content, getString(R.string.privacy_policy), 20, false, this::openPrivacyPolicy);
         Switch automaticAudio = new Switch(this);
         automaticAudio.setText(R.string.automatic_audio);
         automaticAudio.setTextSize(20);
@@ -638,6 +643,23 @@ public final class MainActivity extends Activity {
 
   private void openParents() {
     show(Screen.PARENTS);
+  }
+
+  private void openPrivacyPolicy() {
+    Uri policy =
+        Uri.parse(BuildConfig.PRIVACY_POLICY_URL)
+            .buildUpon()
+            .fragment(Locale.forLanguageTag(AppProfile.LOCALE).getLanguage())
+            .build();
+    try {
+      startActivity(new Intent(Intent.ACTION_VIEW, policy));
+    } catch (ActivityNotFoundException exception) {
+      new AlertDialog.Builder(this)
+          .setTitle(R.string.privacy_policy)
+          .setMessage(policy.toString())
+          .setPositiveButton(R.string.ok, null)
+          .show();
+    }
   }
 
   private LinearLayout dialogInput(EditText input, TextView error) {
@@ -1756,7 +1778,8 @@ public final class MainActivity extends Activity {
     content.addView(brand, new LinearLayout.LayoutParams(-1, -2));
     ImageView guide = picture(Look.mascot(false));
     if (guide != null) brand.addView(guide, new LinearLayout.LayoutParams(dp(64), dp(64)));
-    TextView identity = text(getString(R.string.app_name), 26, c.brand());
+    String appName = getApplicationInfo().loadLabel(getPackageManager()).toString();
+    TextView identity = text(appName, 26, c.brand());
     identity.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
     LinearLayout.LayoutParams identityParams = new LinearLayout.LayoutParams(-2, -2);
     identityParams.setMarginStart(dp(guide != null ? 12 : 0));

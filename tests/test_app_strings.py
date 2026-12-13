@@ -48,9 +48,9 @@ class AppStringsTest(unittest.TestCase):
 
     def test_a_build_type_overrides_the_app_name(self) -> None:
         app = registry().app("kleine-stapjes")
-        self.assertEqual("Kleine Stapjes", AppStrings.load(app).text("app_name"))
+        self.assertEqual("Leerspelletjes", AppStrings.load(app).text("app_name"))
         self.assertEqual(
-            "Kleine Stapjes · Proefversie", AppStrings.load(app, "debug").text("app_name")
+            "Leerspelletjes · Proefversie", AppStrings.load(app, "debug").text("app_name")
         )
 
     def test_a_missing_string_or_argument_is_an_error(self) -> None:

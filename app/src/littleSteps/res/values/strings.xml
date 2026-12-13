@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Little Steps</string>
+    <string name="app_name">Learning Games</string>
 
     <!-- Child chooser -->
     <string name="who_plays">Who will play?</string>
@@ -40,6 +40,7 @@
     <string name="summary_unscored">%1$s — Game complete, score unavailable.</string>
     <string name="summary_in_progress">%1$s — %2$s%3$s</string>
     <string name="symbols_credit">Symbols by OpenMoji (openmoji.org), with modified colours. Licence CC BY-SA 4.0.</string>
+    <string name="privacy_policy">Privacy policy</string>
 
     <!-- Damaged data -->
     <string name="repair_damaged_data">Repair damaged data</string>

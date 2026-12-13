@@ -426,14 +426,15 @@ jobs:
         if: steps.key.outputs.present
         env:
           KEYSTORE: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
-          APPFORKIDS_KEY_ALIAS: appforkids-family
+          APPFORKIDS_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS || 'appforkids-family' }}
+          APPFORKIDS_PUBLISHER_CONFIG: ${{ secrets.APPFORKIDS_PUBLISHER_CONFIG }}
           APPFORKIDS_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           APPFORKIDS_KEY_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
         run: |
           export APPFORKIDS_KEYSTORE="$RUNNER_TEMP/family.p12"
           trap 'rm -f "$APPFORKIDS_KEYSTORE"' EXIT
           (umask 077; base64 --decode <<< "$KEYSTORE" > "$APPFORKIDS_KEYSTORE")
-          python3 scripts/publish_apks.py build "$RUNNER_TEMP/apks" \
+          bash scripts/retry-on-network-error.sh python3 scripts/publish_apks.py build "$RUNNER_TEMP/apks" \
             --version-code "$VERSION_CODE"
       - name: Publish the release
         if: steps.key.outputs.present

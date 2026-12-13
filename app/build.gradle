@@ -38,6 +38,43 @@ def builtApps = new groovy.json.JsonSlurper().parse(appRegistryFile).apps.findAl
 if (!builtApps.any { it.id == 'petits-pas' }) {
     throw new GradleException('Petits Pas must be registered in config/apps.json and have src/petitsPas')
 }
+// Publisher settings contain display data only; the registry still defines app identity.
+def publisherConfigFile = providers.environmentVariable('APPFORKIDS_PUBLISHER_CONFIG_FILE')
+def publisherJson = publisherConfigFile.flatMap { path ->
+    def source = rootProject.layout.projectDirectory.file(path)
+    if (!source.asFile.isFile() || !source.asFile.canRead()) {
+        throw new GradleException('APPFORKIDS_PUBLISHER_CONFIG_FILE must point to a readable private file.')
+    }
+    providers.fileContents(source).asText
+}.orElse(providers.environmentVariable('APPFORKIDS_PUBLISHER_CONFIG').filter { !it.isBlank() })
+def publisherConfig
+try {
+    publisherConfig = new groovy.json.JsonSlurper().parseText(publisherJson.getOrElse('{}'))
+} catch (groovy.json.JsonException ignored) {
+    throw new GradleException('Publisher configuration must be valid JSON.')
+}
+if (!(publisherConfig instanceof Map)) {
+    throw new GradleException('Publisher configuration must be a JSON object.')
+}
+def publisherAppNames = publisherConfig.getOrDefault('app_names', [:])
+if (!(publisherAppNames instanceof Map)) {
+    throw new GradleException('Publisher app_names must be a JSON object.')
+}
+def privacyPolicyUrl = publisherConfig.getOrDefault('privacy_policy_url', '')
+if (!(privacyPolicyUrl instanceof String)) {
+    throw new GradleException('Publisher privacy_policy_url must be a string.')
+}
+if (privacyPolicyUrl) {
+    URI uri
+    try {
+        uri = new URI(privacyPolicyUrl)
+    } catch (URISyntaxException ignored) {
+        throw new GradleException('Publisher privacy_policy_url must be a valid HTTPS URL.')
+    }
+    if (uri.scheme != 'https' || !uri.host || uri.userInfo || uri.fragment) {
+        throw new GradleException('Publisher privacy_policy_url must be a public HTTPS URL without a fragment.')
+    }
+}
 def buildTypeNames = ['debug', 'release', 'coverage']
 def releaseSelection = providers.gradleProperty('appforkidsReleaseSelection')
 def pythonCommand = System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3'
@@ -142,6 +179,8 @@ android {
         // The draft worksheet preview. Not BuildConfig.DEBUG: AGP 9 makes the
         // coverage build type debuggable, and it must behave like a release.
         buildConfigField 'boolean', 'PREVIEW', 'false'
+        buildConfigField 'String', 'PRIVACY_POLICY_URL', groovy.json.JsonOutput.toJson(privacyPolicyUrl)
+        manifestPlaceholders.appLabel = '@string/app_name'
         minSdk 23
         targetSdk 36
         def appVersion = providers.gradleProperty('appforkidsVersionCode').getOrElse('1').toInteger()
@@ -155,6 +194,13 @@ android {
             create(flavor) {
                 dimension 'app'
                 applicationId staged.app.applicationId
+                def label = publisherAppNames[staged.app.id]
+                if (publisherAppNames.containsKey(staged.app.id)) {
+                    if (!(label instanceof String) || label.isBlank() || label.chars().anyMatch { it < 32 }) {
+                        throw new GradleException("Invalid publisher app name for ${staged.app.id}.")
+                    }
+                    resValue 'string', 'publisher_app_name', groovy.json.JsonOutput.toJson(label.trim())
+                }
             }
         }
     }
@@ -191,6 +237,7 @@ android {
 
     buildFeatures {
         buildConfig true
+        resValues true
     }
 
     // The app chooses its fixed profile locale even when the device uses another language.
@@ -253,6 +300,13 @@ roborazzi {
 // AGP 9 creates unit tests only for testBuildType (coverage, which behaves like a release).
 // The worksheet preview exists only in debug, so its screenshot test needs debug unit tests too.
 androidComponents {
+    onVariants(selector().all()) { variant ->
+        def flavor = variant.productFlavors.find { it.first == 'app' }?.second
+        if (variant.buildType != 'debug' && publisherAppNames[appStaging[flavor]?.app?.id]) {
+            variant.manifestPlaceholders.put('appLabel', '@string/publisher_app_name')
+        }
+    }
+
     beforeVariants(selector().withBuildType('debug')) { variant ->
         variant.hostTests[com.android.build.api.variant.HostTestBuilder.UNIT_TEST_TYPE].enable = true
     }
