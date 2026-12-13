@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "id": "les-syllabes-a-ranger",
+  "revision": 1,
+  "year": "P3",
+  "type": "sorting",
+  "title": "Les syllabes à ranger",
+  "objective": "Compte les syllabes d’un mot et range-le dans le bon panier.",
+  "instructions": "Touche un mot, puis le panier qui donne son nombre de syllabes.",
+  "workedExample": "Exemple : lu-ne a 2 syllabes.",
+  "completionMessage": "Bravo, tu as rangé tous les mots !",
+  "baskets": [
+    {
+      "label": "1 syllabe"
+    },
+    {
+      "label": "2 syllabes"
+    },
+    {
+      "label": "3 syllabes"
+    }
+  ],
+  "items": [
+    {
+      "text": "chat",
+      "basket": "1 syllabe",
+      "correctFeedback": "Oui ! « chat » a 1 syllabe : chat.",
+      "retryFeedback": "Dis « chat » en tapant dans tes mains. Combien de coups ?"
+    },
+    {
+      "text": "lapin",
+      "basket": "2 syllabes",
+      "correctFeedback": "Oui ! « lapin » a 2 syllabes : la-pin.",
+      "retryFeedback": "Dis « lapin » en tapant dans tes mains. Combien de coups ?"
+    },
+    {
+      "text": "papillon",
+      "basket": "3 syllabes",
+      "correctFeedback": "Oui ! « papillon » a 3 syllabes : pa-pi-llon.",
+      "retryFeedback": "Dis « papillon » en tapant dans tes mains. Combien de coups ?"
+    },
+    {
+      "text": "pain",
+      "basket": "1 syllabe",
+      "correctFeedback": "Oui ! « pain » a 1 syllabe : pain.",
+      "retryFeedback": "Dis « pain » en tapant dans tes mains. Combien de coups ?"
+    },
+    {
+      "text": "maison",
+      "basket": "2 syllabes",
+      "correctFeedback": "Oui ! « maison » a 2 syllabes : mai-son.",
+      "retryFeedback": "Dis « maison » en tapant dans tes mains. Combien de coups ?"
+    },
+    {
+      "text": "éléphant",
+      "basket": "3 syllabes",
+      "correctFeedback": "Oui ! « éléphant » a 3 syllabes : é-lé-phant.",
+      "retryFeedback": "Dis « éléphant » en tapant dans tes mains. Combien de coups ?"
+    }
+  ],
+  "itemVariations": [
+    [
+      {
+        "text": "lit",
+        "basket": "1 syllabe",
+        "correctFeedback": "Oui ! « lit » a 1 syllabe : lit.",
+        "retryFeedback": "Dis « lit » en tapant dans tes mains. Combien de coups ?"
+      },
+      {
+        "text": "vélo",
+        "basket": "2 syllabes",
+        "correctFeedback": "Oui ! « vélo » a 2 syllabes : vé-lo.",
+        "retryFeedback": "Dis « vélo » en tapant dans tes mains. Combien de coups ?"
+      },
+      {
+        "text": "chocolat",
+        "basket": "3 syllabes",
+        "correctFeedback": "Oui ! « chocolat » a 3 syllabes : cho-co-lat.",
+        "retryFeedback": "Dis « chocolat » en tapant dans tes mains. Combien de coups ?"
+      },
+      {
+        "text": "fleur",
+        "basket": "1 syllabe",
+        "correctFeedback": "Oui ! « fleur » a 1 syllabe : fleur.",
+        "retryFeedback": "Dis « fleur » en tapant dans tes mains. Combien de coups ?"
+      },
+      {
+        "text": "bateau",
+        "basket": "2 syllabes",
+        "correctFeedback": "Oui ! « bateau » a 2 syllabes : ba-teau.",
+        "retryFeedback": "Dis « bateau » en tapant dans tes mains. Combien de coups ?"
+      },
+      {
+        "text": "domino",
+        "basket": "3 syllabes",
+        "correctFeedback": "Oui ! « domino » a 3 syllabes : do-mi-no.",
+        "retryFeedback": "Dis « domino » en tapant dans tes mains. Combien de coups ?"
+      }
+    ]
+  ],
+  "vocabularyVersion": 3,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["syllables"]
+    }
+  ]
+}

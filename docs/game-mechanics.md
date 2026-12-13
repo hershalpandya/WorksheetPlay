@@ -1,6 +1,6 @@
 # Extend the game mechanics
 
-Choose the interaction that preserves what a pupil does on the worksheet. Use `tap-to-choose` for one answer among choices and `matching` for pairs spread across two columns. Add a game definition when these interactions fit the task. Add a mechanic through a reviewed code change when the pupil needs a different interaction.
+Choose the interaction that preserves what a pupil does on the worksheet. Use `tap-to-choose` for one answer among choices, `matching` for pairs spread across two columns, and `sorting` for items that go into one of two or three groups. Add a game definition when these interactions fit the task. Add a mechanic through a reviewed code change when the pupil needs a different interaction.
 
 ## Portable game definitions
 
@@ -12,7 +12,7 @@ A definition is UTF-8 JSON. Its top-level fields identify the game and provide t
 | `id`                            | Stable lowercase letters or digits separated by hyphens, such as `les-mots-de-meme-sens`. |
 | `revision`                      | Positive integer. Start at `1` and increase it for a changed definition.                  |
 | `year`                          | `P1` or `P3`.                                                                             |
-| `type`                          | `tap-to-choose` or `matching`.                                                            |
+| `type`                          | `tap-to-choose`, `matching` or `sorting` (schema 2).                                      |
 | `title`, `objective`            | Short French catalogue title and learning goal.                                           |
 | `instructions`, `workedExample` | French directions and a worked example before play.                                       |
 | `completionMessage`             | Optional French end-of-round message.                                                     |
@@ -22,6 +22,16 @@ Use the [P1 definition and field reference](p1-worksheet-preview.md#write-a-game
 For `matching`, add a `pairs` array with at least two objects. Each object gives the correct pairing through its `left` and `right` text, plus `correctFeedback` and `retryFeedback`. Use distinct labels within each column. Validation trims whitespace and normalizes Unicode when checking duplicates. Left entries appear in array order and the runtime offsets the right column. The pupil taps a left entry, then a right entry, and matching retires both tiles. A wrong attempt leaves the left entry selected for retry. Use short labels and a small set of pairs that fits comfortably on the tablet. [Complete P3 working example](../app/src/petitsPas/assets/games/les-mots-de-meme-sens.json)
 
 When Android recreates the activity, a matching round for the same game revision restores matched pairs, the selected left tile, and the last hint or success message. A changed revision or mechanic starts at the instructions. On completion, **Rejouer** starts with every pair unmatched, with no selection or feedback.
+
+## Sorting
+
+A schema 2 `sorting` game ([#223](https://github.com/hershalpandya/AppForKids/issues/223)) has `baskets` and `items` instead of `questions` or `pairs`. [P1 example](../tests/fixtures/les-nombres-a-ranger.json) · [P3 example with an item variation](../tests/fixtures/les-syllabes-a-ranger.json)
+
+- `baskets`: two or three objects, each with a distinct `label`, and optionally a `picture` (approved art, as above) and a `presentation` for the `label` role (a clip or a worksheet symbol).
+- `items`: at least four objects, each with `text`, `basket` (exactly one basket's label), `correctFeedback` and `retryFeedback`, and an optional `presentation` for the `text`, `correctFeedback` and `retryFeedback` roles. Every basket receives at least one item. Item texts are distinct after trimming and Unicode normalisation.
+- `itemVariations`: optional, one or two other sets of items with as many items, under the same rules. Each set must differ from the others as a set of item and basket, ignoring order, whitespace and Unicode composition. A round sorts one set drawn at random, saved with the child's progress, as for `pairVariations`.
+
+The board shows every item waiting to be sorted as a large card, in the order the definition gives, and the baskets under them. The pupil taps a card, then a basket. The right basket moves the card under that basket, with its `correctFeedback` and the cheering guide; TalkBack hears the card with its basket. A wrong basket keeps the card chosen and shows its `retryFeedback`. Tapping another card changes the choice. There is no dragging. Each card scores 2 points on the first try, 1 on the second and 0 after that ([ADR 0007](adr/0007-score-first-tries-keep-the-best.md)). A rotation or a resume from the catalogue restores the sorted cards, the chosen card and the last feedback; a changed revision or mechanic starts at the instructions; **Rejouer** starts with nothing sorted. Read-aloud follows the matching rules: an approved clip on a basket label, card or feedback shows its 🔊, and a retry without its own clip plays `game-<id>-retry-<n>` for the card's position.
 
 Keep source scans and review references in private authoring files. The portable definition contains game content and uses text, symbols or built-in diagrams for visual cues.
 
