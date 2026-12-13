@@ -37,6 +37,8 @@ Use the resolved app's guidance for curriculum, grade fit and language review.
 
 For a new draft, take the worksheet batch, intended year, learning goal and teaching constraints. Read each supplied JPG, PNG or PDF page with the available image or document tools. If a page is unreadable, ask for a page-labelled transcription, including the relevant diagram. Use the parent's prompt to select exercises. Record page and item references, what each item says or shows, and conflicts or missing information. Set uncertain exercises aside and use the readable ones. Ask specific questions for decisions that need the parent.
 
+Keep children's names, school and teacher names, and handwriting from worksheets in the private folder with the photos and drafts. Issues, pull requests, commit messages and committed files describe the exercise without them.
+
 With no worksheet, research the topic instead: dispatch a subagent on a cheaper model to find year-level teaching sources in the app's language and curriculum (for Petits Pas: FWB references, CP fiches, ESA, NASA, CNES pages; for Kleine Stapjes: minimumdoelen, leerplannen, Flemish method pages; for Little Steps: CBSE circulars, NCERT frameworks and class materials) and report each fact with its URL. Mark every claim it could not source, and settle it before it reaches a question. Record the sources in the source review.
 
 ## Create or revise the draft
@@ -72,7 +74,7 @@ After the language review, follow [worksheet presentation guidance](../../../doc
 
 ## Make it lively
 
-Every new game gets its own card picture, so it looks as lively as the starters in all four looks. Follow [Draw a game's card picture](../../../docs/game-art.md#draw-a-games-card-picture): describe what the picture shows in a few English words, draw it with `scripts/game_art.py card` into the private folder, and redraw it until it shows the activity without letters, numbers or the answer. Record the prompt and file in the source review. For counting, write objects as rows of `★` in `visualRows` so each look shows its own star picture; choose another character only when the worksheet counts something else, and say so in the source review. Show the parent the picture with the draft, approve it into the APK, then rebuild the preview. A draft without an approved picture shows its subject symbol, so the preview never waits on art.
+Every new game gets its own card picture, so it looks as lively as the starters. Follow [Draw a game's card picture](../../../docs/game-art.md#draw-a-games-card-picture): describe what the picture shows in a few English words, draw it with `scripts/game_art.py card` into the private folder, and redraw it until it shows the activity without letters, numbers or the answer. Record the prompt and file in the source review. For counting, write objects as rows of `★` in `visualRows` so the game shows the clay star pictures; choose another character only when the worksheet counts something else, and say so in the source review. Show the parent the picture with the draft, approve it into the APK, then rebuild the preview. A draft without an approved picture shows its subject symbol, so the preview never waits on art.
 
 ## Open the preview
 
