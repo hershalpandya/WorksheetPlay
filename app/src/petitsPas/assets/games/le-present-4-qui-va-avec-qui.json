@@ -1,0 +1,639 @@
+{
+  "schemaVersion": 2,
+  "id": "le-present-4-qui-va-avec-qui",
+  "revision": 1,
+  "year": "P3",
+  "type": "matching",
+  "title": "Le présent 4 : qui va avec qui ?",
+  "objective": "Relie chaque pronom à la forme du verbe qui va avec lui.",
+  "instructions": "Touche un pronom à gauche, puis la forme du verbe qui va avec à droite.",
+  "workedExample": "Exemple : nous ↔ chantons",
+  "completionMessage": "Bravo, tu as relié chaque pronom à sa forme du verbe !",
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["conjugation"]
+    }
+  ],
+  "vocabularyVersion": 4,
+  "pairs": [
+    {
+      "left": "je",
+      "right": "suis",
+      "correctFeedback": "Oui ! Tu as relié les deux : je suis.",
+      "retryFeedback": "Récite le verbe être dans ta tête : c’est la première forme que tu dis.",
+      "presentation": {
+        "left": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-68d2ad23b5"
+        },
+        "right": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-61709eaf29"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-fb868071f2"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-15a4b3fb13"
+        }
+      }
+    },
+    {
+      "left": "tu",
+      "right": "es",
+      "correctFeedback": "Oui ! Tu as relié les deux : tu es.",
+      "retryFeedback": "Récite le verbe être dans ta tête depuis je, et arrête-toi à « tu ».",
+      "presentation": {
+        "left": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-a3da4c6307"
+        },
+        "right": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-09cd68a2a7"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-5b68375be6"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-357bb67668"
+        }
+      }
+    },
+    {
+      "left": "il",
+      "right": "est",
+      "correctFeedback": "Oui ! Tu as relié les deux : il est.",
+      "retryFeedback": "Récite le verbe être dans ta tête depuis je, et arrête-toi à « il ».",
+      "presentation": {
+        "left": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-53c1d6afa3"
+        },
+        "right": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-665de1f277"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-b5fdc85b62"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-6cde4981ac"
+        }
+      }
+    },
+    {
+      "left": "nous",
+      "right": "sommes",
+      "correctFeedback": "Oui ! Tu as relié les deux : nous sommes.",
+      "retryFeedback": "Récite le verbe être dans ta tête depuis je, et arrête-toi à « nous ».",
+      "presentation": {
+        "left": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-fd6392d045"
+        },
+        "right": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-48cee82be9"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-ab63e81983"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-f1385ecf81"
+        }
+      }
+    },
+    {
+      "left": "vous",
+      "right": "êtes",
+      "correctFeedback": "Oui ! Tu as relié les deux : vous êtes.",
+      "retryFeedback": "Récite le verbe être dans ta tête depuis je, et arrête-toi à « vous ».",
+      "presentation": {
+        "left": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-e136abe34d"
+        },
+        "right": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-2399355ac3"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-d960e637b1"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-17613aea15"
+        }
+      }
+    },
+    {
+      "left": "ils",
+      "right": "sont",
+      "correctFeedback": "Oui ! Tu as relié les deux : ils sont.",
+      "retryFeedback": "Récite le verbe être dans ta tête depuis je, et arrête-toi à « ils ».",
+      "presentation": {
+        "left": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-43f57e1fc0"
+        },
+        "right": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-540fb4a592"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-4ec266e787"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-4-qui-va-avec-qui-clip-143cd0b62b"
+        }
+      }
+    }
+  ],
+  "pairVariations": [
+    [
+      {
+        "left": "j’",
+        "right": "ai",
+        "correctFeedback": "Oui ! Tu as relié les deux : j’ai.",
+        "retryFeedback": "Récite le verbe avoir dans ta tête : c’est la première forme que tu dis.",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-51158f8a16"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-141a92417f"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-7401f0dfab"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-adda9b607e"
+          }
+        }
+      },
+      {
+        "left": "tu",
+        "right": "as",
+        "correctFeedback": "Oui ! Tu as relié les deux : tu as.",
+        "retryFeedback": "Récite le verbe avoir dans ta tête depuis je, et arrête-toi à « tu ».",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-a3da4c6307"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-df211ccdd9"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-32ec65c2a1"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-d1b0607514"
+          }
+        }
+      },
+      {
+        "left": "elle",
+        "right": "a",
+        "correctFeedback": "Oui ! Tu as relié les deux : elle a.",
+        "retryFeedback": "Récite le verbe avoir dans ta tête depuis je, et arrête-toi à « elle ».",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-910a90401e"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-86f7e437fa"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-fbb2d8d875"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-44e9f84cca"
+          }
+        }
+      },
+      {
+        "left": "nous",
+        "right": "avons",
+        "correctFeedback": "Oui ! Tu as relié les deux : nous avons.",
+        "retryFeedback": "Récite le verbe avoir dans ta tête depuis je, et arrête-toi à « nous ».",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-fd6392d045"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-4d0595a216"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-8be00c6292"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-e09ad3a1e4"
+          }
+        }
+      },
+      {
+        "left": "vous",
+        "right": "avez",
+        "correctFeedback": "Oui ! Tu as relié les deux : vous avez.",
+        "retryFeedback": "Récite le verbe avoir dans ta tête depuis je, et arrête-toi à « vous ».",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-e136abe34d"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-77012fc275"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-dcdf490caf"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-39e6d14541"
+          }
+        }
+      },
+      {
+        "left": "elles",
+        "right": "ont",
+        "correctFeedback": "Oui ! Tu as relié les deux : elles ont.",
+        "retryFeedback": "Récite le verbe avoir dans ta tête depuis je, et arrête-toi à « elles ».",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-c7727a8de7"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-5b78082a86"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-33036097a8"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-0feca1e0e6"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "left": "je",
+        "right": "chante",
+        "correctFeedback": "Oui ! Tu as relié les deux : je chante.",
+        "retryFeedback": "Le verbe commence par une consonne. Pense à « je marche » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-68d2ad23b5"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-fc9e0c8310"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-d6c282d554"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-ed27a11741"
+          }
+        }
+      },
+      {
+        "left": "tu",
+        "right": "chantes",
+        "correctFeedback": "Oui ! Tu as relié les deux : tu chantes.",
+        "retryFeedback": "Pense à « tu marches » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-a3da4c6307"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-166da8b13d"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-22bb007c79"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-3f09e37325"
+          }
+        }
+      },
+      {
+        "left": "nous",
+        "right": "chantons",
+        "correctFeedback": "Oui ! Tu as relié les deux : nous chantons.",
+        "retryFeedback": "Pense à « nous marchons » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-fd6392d045"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-24bd21459f"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-66229018aa"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-dc9edab8dd"
+          }
+        }
+      },
+      {
+        "left": "vous",
+        "right": "chantez",
+        "correctFeedback": "Oui ! Tu as relié les deux : vous chantez.",
+        "retryFeedback": "Pense à « vous marchez » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-e136abe34d"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-db095d4cff"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-e92d847e3c"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-c32daee9cd"
+          }
+        }
+      },
+      {
+        "left": "ils",
+        "right": "chantent",
+        "correctFeedback": "Oui ! Tu as relié les deux : ils chantent.",
+        "retryFeedback": "Pense à « ils marchent » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-43f57e1fc0"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-25a77b52ab"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-1fca7cdd22"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-48af7388f1"
+          }
+        }
+      },
+      {
+        "left": "j’",
+        "right": "aime",
+        "correctFeedback": "Oui ! Tu as relié les deux : j’aime.",
+        "retryFeedback": "Regarde la première lettre du verbe : une voyelle ? Alors je devient j’.",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-51158f8a16"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-2c85af572f"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-56c50f72f2"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-ed89d0465e"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "left": "je",
+        "right": "danse",
+        "correctFeedback": "Oui ! Tu as relié les deux : je danse.",
+        "retryFeedback": "Le verbe commence par une consonne. Pense à « je marche » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-68d2ad23b5"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-3785ba87d2"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-6ee63c64c0"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-ed27a11741"
+          }
+        }
+      },
+      {
+        "left": "tu",
+        "right": "danses",
+        "correctFeedback": "Oui ! Tu as relié les deux : tu danses.",
+        "retryFeedback": "Pense à « tu marches » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-a3da4c6307"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-370fa4fac1"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-d219dc62f1"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-3f09e37325"
+          }
+        }
+      },
+      {
+        "left": "nous",
+        "right": "dansons",
+        "correctFeedback": "Oui ! Tu as relié les deux : nous dansons.",
+        "retryFeedback": "Pense à « nous marchons » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-fd6392d045"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-dd5789e127"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-86535371d6"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-dc9edab8dd"
+          }
+        }
+      },
+      {
+        "left": "vous",
+        "right": "dansez",
+        "correctFeedback": "Oui ! Tu as relié les deux : vous dansez.",
+        "retryFeedback": "Pense à « vous marchez » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-e136abe34d"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-7746487e13"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-ceb05ed90c"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-c32daee9cd"
+          }
+        }
+      },
+      {
+        "left": "elles",
+        "right": "dansent",
+        "correctFeedback": "Oui ! Tu as relié les deux : elles dansent.",
+        "retryFeedback": "Pense à « elles marchent » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-c7727a8de7"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-c46bd2b94a"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-5ae16dbd84"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-d79e2578cf"
+          }
+        }
+      },
+      {
+        "left": "j’",
+        "right": "écoute",
+        "correctFeedback": "Oui ! Tu as relié les deux : j’écoute.",
+        "retryFeedback": "Regarde la première lettre du verbe : une voyelle ? Alors je devient j’.",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-51158f8a16"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-d9d8d54d5f"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-9871abcbb9"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-ed89d0465e"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "left": "je",
+        "right": "chante",
+        "correctFeedback": "Oui ! Tu as relié les deux : je chante.",
+        "retryFeedback": "Le verbe commence par une consonne. Pense à « je marche » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-68d2ad23b5"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-fc9e0c8310"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-d6c282d554"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-ed27a11741"
+          }
+        }
+      },
+      {
+        "left": "tu",
+        "right": "joues",
+        "correctFeedback": "Oui ! Tu as relié les deux : tu joues.",
+        "retryFeedback": "Pense à « tu marches » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-a3da4c6307"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-4cabdbe453"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-1bcf73eecd"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-3f09e37325"
+          }
+        }
+      },
+      {
+        "left": "nous",
+        "right": "dansons",
+        "correctFeedback": "Oui ! Tu as relié les deux : nous dansons.",
+        "retryFeedback": "Pense à « nous marchons » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-fd6392d045"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-dd5789e127"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-86535371d6"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-dc9edab8dd"
+          }
+        }
+      },
+      {
+        "left": "vous",
+        "right": "parlez",
+        "correctFeedback": "Oui ! Tu as relié les deux : vous parlez.",
+        "retryFeedback": "Pense à « vous marchez » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-e136abe34d"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-affcaa17ce"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-208b6a3b5b"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-c32daee9cd"
+          }
+        }
+      },
+      {
+        "left": "elles",
+        "right": "regardent",
+        "correctFeedback": "Oui ! Tu as relié les deux : elles regardent.",
+        "retryFeedback": "Pense à « elles marchent » : quelle forme finit par les mêmes lettres ?",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-c7727a8de7"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-cac6e892a3"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-81526c810d"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-d79e2578cf"
+          }
+        }
+      },
+      {
+        "left": "j’",
+        "right": "arrive",
+        "correctFeedback": "Oui ! Tu as relié les deux : j’arrive.",
+        "retryFeedback": "Regarde la première lettre du verbe : une voyelle ? Alors je devient j’.",
+        "presentation": {
+          "left": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-51158f8a16"
+          },
+          "right": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-163001e290"
+          },
+          "correctFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-9a02b5f4fa"
+          },
+          "retryFeedback": {
+            "clip": "game-le-present-4-qui-va-avec-qui-clip-ed89d0465e"
+          }
+        }
+      }
+    ]
+  ],
+  "presentation": {
+    "workedExample": {
+      "clip": "game-le-present-4-qui-va-avec-qui-clip-1ce4dc5c9e"
+    },
+    "completionMessage": {
+      "clip": "game-le-present-4-qui-va-avec-qui-clip-0b6123f408"
+    }
+  }
+}

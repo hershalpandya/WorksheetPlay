@@ -27,6 +27,9 @@ REPO = Path(__file__).resolve().parents[1]
 ART = REPO / "app/src/main/assets/art"
 MANIFEST = ART / "manifest.json"
 MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-3.1-flash-image")
+# 512 costs $0.045 a picture against $0.067 at 1K (price list of 13 December 2026); a 560 px card
+# looks the same either way.
+IMAGE_SIZE = os.environ.get("GEMINI_IMAGE_SIZE", "")
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 RETRIES = 5
 # Requests run at --rpm, or at 60% of the model's stored limit (gemini_limits.py), and count
@@ -195,7 +198,10 @@ def draw(prompt: str, key: str, aspect: str) -> bytes:
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
             "responseModalities": ["IMAGE"],
-            "imageConfig": {"aspectRatio": aspect},
+            "imageConfig": {
+                "aspectRatio": aspect,
+                **({"imageSize": IMAGE_SIZE} if IMAGE_SIZE else {}),
+            },
         },
     }
     request = Request(

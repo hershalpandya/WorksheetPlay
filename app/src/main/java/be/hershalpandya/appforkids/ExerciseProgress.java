@@ -199,7 +199,8 @@ final class ExerciseProgress {
       int expected = isBoard(type) ? 1 : attempts.size();
       if (variants.size() != expected) throw new JSONException("Invalid question variants");
       for (int variant : variants) {
-        if (variant < 0 || variant > 2) throw new JSONException("Invalid question variants");
+        if (variant < 0 || variant > GameDefinition.MAX_VARIATIONS)
+          throw new JSONException("Invalid question variants");
       }
     }
     if (revision < 1 || attempts.isEmpty()) throw new JSONException("Invalid exercise progress");

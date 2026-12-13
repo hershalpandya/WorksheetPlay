@@ -31,6 +31,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-3-le-passe-compose-retry-1"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-c502a0d512"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-0b36913fa1"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-166da8b13d"
         }
       },
       "prompt": "Hier, tu … une chanson. Quelle forme complète la phrase ?",
@@ -53,6 +62,15 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-171"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-6214265f33"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-27db47d74b"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-fc62267e5a"
             }
           }
         },
@@ -72,6 +90,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-117"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-4b510e9775"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-d99616985a"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-9e8080e3cc"
             }
           }
         }
@@ -90,6 +117,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-3-le-passe-compose-retry-2"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-12266cff89"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-9ed7efd0be"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-e8b9499031"
         }
       },
       "prompt": "Hier, nous … une cabane. Quelle forme complète la phrase ?",
@@ -112,6 +148,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-120"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-302288bb8f"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-72cb7da262"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-ebfb82bf97"
             }
           }
         },
@@ -131,6 +176,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-123"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-052f2a553f"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-3f506ad938"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-67403bfdba"
             }
           }
         }
@@ -149,6 +203,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-3-le-passe-compose-retry-3"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-8d8801e239"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-f00aa9fe3a"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-f8eec57a91"
         }
       },
       "prompt": "Hier, elle … une glace. Quelle forme complète la phrase ?",
@@ -171,6 +234,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-126"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-9ad623be19"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-7230a8041b"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-1646f047e2"
             }
           }
         },
@@ -190,6 +262,15 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-172"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-81ff50d5b0"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-84545218ee"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-a2c4ec54c8"
             }
           }
         }
@@ -208,6 +289,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-3-le-passe-compose-retry-4"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-bdec21925e"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-51b091c671"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-bedac82577"
         }
       },
       "prompt": "Hier, ils … le train. Quelle forme complète la phrase ?",
@@ -230,6 +320,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-131"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-67d73f457f"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-291c1d8e18"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-ad7677c0f2"
             }
           }
         },
@@ -249,6 +348,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-134"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-93ca8d8ad6"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-4642576d84"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-28156a5e09"
             }
           }
         }
@@ -267,6 +375,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-3-le-passe-compose-retry-5"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-378e1b6a7a"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-c907e33e59"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-c4370fca6d"
         }
       },
       "prompt": "Hier, vous … la mer. Quelle forme complète la phrase ?",
@@ -289,6 +406,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-136"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-e9cab5b689"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-7e7e997bde"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-358372ce65"
             }
           }
         },
@@ -308,6 +434,15 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-173"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-f976881ef7"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-338909345f"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-3fb5065cf6"
             }
           }
         }
@@ -326,6 +461,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-3-le-passe-compose-retry-6"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-2598d057d6"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-d993b3272b"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-a29d050bee"
         }
       },
       "prompt": "J’ai … un arc-en-ciel. Quel participe passé complète la phrase ?",
@@ -348,6 +492,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-141"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-b46ffdd2a9"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-f03aa350a4"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-9dc2f561c2"
             }
           }
         },
@@ -367,6 +520,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-144"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-b46ffdd2a9"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-f03aa350a4"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-633290467e"
             }
           }
         }
@@ -385,6 +547,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-3-le-passe-compose-retry-7"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-9dc2f561c2"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-b46ffdd2a9"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-633290467e"
         }
       },
       "prompt": "Tu as … la vérité. Quel participe passé complète la phrase ?",
@@ -407,6 +578,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-146"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-b46ffdd2a9"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-9dc2f561c2"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-f03aa350a4"
             }
           }
         },
@@ -426,6 +606,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-148"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-633290467e"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-9dc2f561c2"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-b46ffdd2a9"
             }
           }
         }
@@ -444,6 +633,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-3-le-passe-compose-retry-8"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-633290467e"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-608e01334f"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-f03aa350a4"
         }
       },
       "prompt": "Nous avons … partir. Quel participe passé complète la phrase ?",
@@ -466,6 +664,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-151"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-2598d057d6"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-633290467e"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-b46ffdd2a9"
             }
           }
         },
@@ -485,6 +692,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-153"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-633290467e"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-f03aa350a4"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-608e01334f"
             }
           }
         }
@@ -503,6 +719,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-3-le-passe-compose-retry-9"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-64d0cbc5f0"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-608e01334f"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-f03aa350a4"
         }
       },
       "prompt": "Tu as … de la chance. Quel participe passé complète la phrase ?",
@@ -525,6 +750,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-155"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-633290467e"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-608e01334f"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-9dc2f561c2"
             }
           }
         },
@@ -544,6 +778,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-157"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-b46ffdd2a9"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-f03aa350a4"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-608e01334f"
             }
           }
         }
@@ -562,6 +805,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-3-le-passe-compose-retry-10"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-1a432a70bc"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-ac3daf66ff"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-b44892b7f8"
         }
       },
       "prompt": "Quel sujet va avec « avez mangé la tarte » ?",
@@ -584,6 +836,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-159"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-ac3daf66ff"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-1a432a70bc"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-4298a4b6b2"
             }
           }
         },
@@ -603,6 +864,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-162"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-9e855a218f"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-4b02ddc284"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-b44892b7f8"
             }
           }
         }
@@ -621,6 +891,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-3-le-passe-compose-retry-11"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-bdec21925e"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-e79443302e"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-3-le-passe-compose-clip-bedac82577"
         }
       },
       "prompt": "Aujourd’hui, il prend le bus. Comment dit-on « il prend le bus » hier ?",
@@ -643,6 +922,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-164"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-ad7677c0f2"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-42a27319e2"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-6695c13ed3"
             }
           }
         },
@@ -662,6 +950,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-166"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-7e7e997bde"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-e9cab5b689"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-3-le-passe-compose-clip-358372ce65"
             }
           }
         }
@@ -739,11 +1036,11 @@
       ]
     }
   ],
-  "revision": 6,
+  "revision": 7,
   "schemaVersion": 2,
   "title": "Conjugaison 3 : le passé composé",
   "type": "tap-to-choose",
   "vocabularyVersion": 4,
   "workedExample": "Exemple : hier, j’ai chanté (avoir + chanté).",
-  "year": "P3"
+  "year": "P4"
 }

@@ -10,6 +10,8 @@ The FWB référentiel (p. 71) sets P3 conjugation as the présent, futur simple,
 - no passé composé with _être_ for now (_je suis allé(e)_, _ils sont parti(e)s_), because it needs participle agreement;
 - 12 questions per tap-to-choose part.
 
+On 13 December 2026 ([#219](https://github.com/hershalpandya/AppForKids/issues/219)) the family narrowed P3 to the présent: the children are still learning the _je_, _nous_ and _vous_ forms. The futur, passé composé and « hier, aujourd'hui, demain » games moved to P4 unchanged, and the P3 series grew to eight parts on the présent alone.
+
 The topic is « Français → Conjugaison » (`french`/`conjugation`), added in [classification vocabulary v4](classification-contract.md).
 
 ## How children learn conjugation
@@ -29,17 +31,33 @@ French and Belgian teaching material works on the same forms in several ways, ra
 
 None of these sources measures how well the activities work. They are institutional guidance and teaching material, not research results.
 
-## The five parts
+## What children who don't speak French at home need
 
-| Part | Game ID                                 | Type              | Kinds of question                                                                                                         |
-| ---- | --------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| 1    | `conjugaison-1-le-present`              | tap-to-choose, 12 | complete, find the subject, « il faut » + infinitive, one → several, the correctly written sentence                       |
-| 2    | `conjugaison-2-le-futur`                | tap-to-choose, 12 | complete, find the subject from -ai / -ez, infinitive (_iras_ → _aller_), aujourd'hui → demain, futur proche with _aller_ |
-| 3    | `conjugaison-3-le-passe-compose`        | tap-to-choose, 12 | avoir + participle, choose the participle, find the subject from _avoir_, aujourd'hui → hier                              |
-| 4    | `conjugaison-4-retrouve-l-infinitif`    | matching, 6 pairs | conjugated form ↔ infinitive, across the three tenses                                                                     |
-| 5    | `conjugaison-5-hier-aujourd-hui-demain` | tap-to-choose, 12 | name the tense, then the form that fits a time word                                                                       |
+The children hear French only at school, so they cannot check a form by ear the way a francophone child does (« nous chantons » sounds right to them only once they have heard it often). The series therefore:
 
-Each part mixes several verbs, and each verb comes back in another kind of question in a later part. The worksheet tables supply the forms; the sentences are written for the game.
+- starts with the pronouns alone (who speaks, who is spoken to, one or several, boys, girls or a mix) before any verb;
+- teaches _être_ and _avoir_ by heart first, as the classroom does, then the regular -er verbs as one pattern, then the irregular verbs in small groups;
+- uses five forms per question, rotating verbs and persons, so each of the six persons comes back equally often;
+- reads every text aloud, choices included, so the child hears the form while reading it;
+- gives hints that show a strategy the child can reuse: a model -er form with the same ending, or the verb's row with the asked form blanked (« je vais, tu vas, il va, nous …, vous allez, ils vont »);
+- shows a picture of the people or the place, so the sentence has a meaning before it has a grammar.
+
+## The P3 présent series
+
+| Part | Game ID                              | Type                 | What it teaches                                                    |
+| ---- | ------------------------------------ | -------------------- | ------------------------------------------------------------------ |
+| 1    | `le-present-1-qui-parle`             | tap-to-choose, 12    | the six pronouns: who speaks, one or several, mixed groups → ils   |
+| 2    | `le-present-2-etre-et-avoir`         | tap-to-choose, 12    | _être_ and _avoir_: table with a gap, complete, find the subject   |
+| 3    | `le-present-3-verbes-en-er`          | tap-to-choose, 12    | -er verbs as one pattern; _j’_ before a vowel; silent -ent         |
+| 4    | `le-present-4-qui-va-avec-qui`       | matching, 6 pairs ×5 | pronoun ↔ form for _être_, _avoir_ and -er verbs                   |
+| 5    | `le-present-5-aller-faire-dire`      | tap-to-choose, 12    | _aller_, _faire_, _dire_ (_vous faites_, _vous dites_)             |
+| 6    | `le-present-6-prendre-vouloir-voir`  | tap-to-choose, 12    | _prendre_, _vouloir_, _pouvoir_, _venir_, _voir_                   |
+| 7    | `conjugaison-4-retrouve-l-infinitif` | matching, 6 pairs ×5 | présent form ↔ infinitive (« il faut … »)                          |
+| 8    | `conjugaison-1-le-present`           | tap-to-choose, 12    | review of all the above in the kinds of question of the first game |
+
+Parts 7 and 8 keep their old IDs so saved progress carries over; only their titles were renumbered. The P4 games (`conjugaison-2`, `-3`, `-5`) are unchanged apart from their year.
+
+The games are generated by a Python script kept in the family's private folder (`~/AppForKids-private/petits-pas/le-present/generator/`), so a correction is made there and the games are rebuilt rather than edited by hand.
 
 ## Lessons learnt
 
@@ -52,9 +70,14 @@ Each part mixes several verbs, and each verb comes back in another kind of quest
 - **Hints that list endings are read as sounds.** « Cherche une fin de futur : « ai », « as », « ons », « ont » » came out as « É, a, on, on », which only confuses. Say what to do instead: « Peux-tu dire demain devant la phrase ? Alors c'est le futur. »
 - **One text can hang.** A hint about « nous faisons » timed out twice on Flash TTS and worked on Flash-Lite. A timed-out request still counts against the daily budget, so retry on the other model rather than the same one.
 - **A transcript cannot tell « a » from « as ».** Spelled-out endings (« ent » read as e-n-t) and sound-alike words are read by the person checking, then accepted when the sound is right.
-- **Spoken choices are often homophones.** _verra / verras / verrai_ and _a voulu / as voulu_ sound the same, so choices stay text-only. Read-aloud can cover instructions, prompts and feedback.
+- **Spoken choices are often homophones.** _verra / verras / verrai_ and _chante / chantes / chantent_ sound the same. On 13 December 2026 the family chose to read the choices aloud anyway: the child hears the word while reading its spelling, and the spelling decides.
+- **A hint that names a model must not fit a distractor either.** « Pense à « nous voulons » : cherche l’infinitif qui commence de la même façon » also fits _voir_. Name the letters (« par « voul » ») or blank the asked form in the verb's row.
 - **Layout.** Six matching pairs fit the tablet board without scrolling. Full-sentence choices (« Je voulons du pain. ») fit on one line.
-- **Order of work.** Play every part in the emulator first, then in the Aperçu on the family tablet. Generate Gemini audio or pictures only after the parent has played the parts there.
+- **Order of work.** Write the questions, have independent reviewers check grammar, level and hints, play every part in the emulator, and only then generate Gemini audio and pictures (the family's process since 13 December 2026). `tests/test_game_assets.py` fails when a conjugation game lacks a clip for any text, or any game lacks its card picture.
+- **Misspelled choices stay silent.** Gemini reads « Nous veulons jouer » as « Nous voulons jouer » and « Vous êtez prêts » as « Vous étiez prêts »: speech cannot carry a misspelling, and the correct-sounding reading gives the answer away. « Quelle phrase est … ? » questions voice their prompt and feedback but none of their choices; `tests/test_game_assets.py` enforces both halves.
+- **Lone words need Flash TTS.** In the 13 December 2026 batch, Flash-Lite turned one-word choices into English (« est » → « It's »), music or another word (« tu » → « tout »). Re-recording them live on Flash fixed most; a transcript of a single word is itself unreliable, so homophones (« chante / chantes », « irai / irez ») were accepted by reading, and two unclear clips were bundled with an approval naming the parent's listen as outstanding.
+- **A blank after « Toi, » is filled in.** « Toi, … danses bien ! » was read « Toi, tu danses » or « Toi, on danse » until a recording left the blank silent. Check every quote-initial blank in the transcripts.
+- **A voice instruction in a hint is read as one.** « Lis le tableau à voix basse » was refused by the read-aloud script as an instruction to the voice; write « dans ta tête ».
 
 [eduscol]: https://eduscol.education.fr/document/31180/download
 [cartes]: https://ien-montelimar.web.ac-grenoble.fr/sites/default/files/Media/document/etude_de_la_langue_des_cartes_a_conjuguer.pdf

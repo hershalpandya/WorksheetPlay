@@ -1,0 +1,1899 @@
+{
+  "schemaVersion": 2,
+  "id": "le-present-2-etre-et-avoir",
+  "revision": 1,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "Le présent 2 : être et avoir",
+  "objective": "Conjugue être et avoir au présent avec tous les pronoms.",
+  "instructions": "Lis la phrase ou le tableau. Touche la forme qui va avec le pronom.",
+  "workedExample": "Exemple : nous (être) → nous sommes.",
+  "completionMessage": "Bravo, tu as conjugué être et avoir avec tous les pronoms !",
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["conjugation"]
+    }
+  ],
+  "vocabularyVersion": 4,
+  "questions": [
+    {
+      "prompt": "Voici le verbe être. Quelle forme manque à côté de « nous » ?",
+      "visualRows": [
+        "Verbe : être",
+        "je suis   nous …",
+        "tu es   vous êtes",
+        "il est   ils sont"
+      ],
+      "choices": ["sommes", "êtes", "sont"],
+      "answer": "sommes",
+      "correctFeedback": "Oui ! Tu as complété le tableau : nous sommes.",
+      "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « nous », quelle forme dis-tu ?",
+      "variations": [
+        {
+          "prompt": "Voici le verbe être. Quelle forme manque à côté de « je » ?",
+          "visualRows": [
+            "Verbe : être",
+            "je …   nous sommes",
+            "tu es   vous êtes",
+            "il est   ils sont"
+          ],
+          "choices": ["suis", "es", "sommes"],
+          "answer": "suis",
+          "correctFeedback": "Oui ! Tu as complété le tableau : je suis.",
+          "retryFeedback": "Récite le verbe être dans ta tête : c’est la première forme que tu dis.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-bea09ccff8"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-61709eaf29"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-09cd68a2a7"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-3b63348812"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-15a4b3fb13"
+            }
+          }
+        },
+        {
+          "prompt": "Voici le verbe être. Quelle forme manque à côté de « vous » ?",
+          "visualRows": [
+            "Verbe : être",
+            "je suis   nous sommes",
+            "tu es   vous …",
+            "elle est   ils sont"
+          ],
+          "choices": ["sont", "sommes", "êtes"],
+          "answer": "êtes",
+          "correctFeedback": "Oui ! Tu as complété le tableau : vous êtes.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « vous », quelle forme dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-6bc11df72c"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-fe18664195"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-db8b4c9027"
+            }
+          }
+        },
+        {
+          "prompt": "Voici le verbe être. Quelle forme manque à côté de « ils » ?",
+          "visualRows": [
+            "Verbe : être",
+            "je suis   nous sommes",
+            "tu es   vous êtes",
+            "il est   ils …"
+          ],
+          "choices": ["est", "êtes", "sont"],
+          "answer": "sont",
+          "correctFeedback": "Oui ! Tu as complété le tableau : ils sont.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « ils », quelle forme dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-261f6dcff2"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-665de1f277"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2a1e30fc34"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-4b160bbe7d"
+            }
+          }
+        },
+        {
+          "prompt": "Voici le verbe être. Quelle forme manque à côté de « tu » ?",
+          "visualRows": [
+            "Verbe : être",
+            "je suis   nous sommes",
+            "tu …   vous êtes",
+            "elle est   ils sont"
+          ],
+          "choices": ["suis", "êtes", "es"],
+          "answer": "es",
+          "correctFeedback": "Oui ! Tu as complété le tableau : tu es.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « tu », quelle forme dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-82c1beb7d4"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-61709eaf29"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-09cd68a2a7"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-b0335142bb"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-3e444c1071"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-c972596ac4"
+        },
+        "choice-1": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+        },
+        "choice-2": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+        },
+        "choice-3": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-61a4f48663"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-7765a40324"
+        }
+      }
+    },
+    {
+      "prompt": "Voici le verbe avoir. Quelle forme manque à côté de « vous » ?",
+      "visualRows": [
+        "Verbe : avoir",
+        "j’ai   nous avons",
+        "tu as   vous …",
+        "il a   ils ont"
+      ],
+      "choices": ["avons", "avez", "ont"],
+      "answer": "avez",
+      "correctFeedback": "Oui ! Tu as complété le tableau : vous avez.",
+      "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « vous », quelle forme dis-tu ?",
+      "variations": [
+        {
+          "prompt": "Voici le verbe avoir. Quelle forme manque à côté de « nous » ?",
+          "visualRows": [
+            "Verbe : avoir",
+            "j’ai   nous …",
+            "tu as   vous avez",
+            "elle a   ils ont"
+          ],
+          "choices": ["ont", "avez", "avons"],
+          "answer": "avons",
+          "correctFeedback": "Oui ! Tu as complété le tableau : nous avons.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « nous », quelle forme dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-52de7978f3"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-77012fc275"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-6bd8a097fa"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-7765a40324"
+            }
+          }
+        },
+        {
+          "prompt": "Voici le verbe avoir. Quelle forme manque à côté de « tu » ?",
+          "visualRows": [
+            "Verbe : avoir",
+            "j’ai   nous avons",
+            "tu …   vous avez",
+            "il a   ils ont"
+          ],
+          "choices": ["a", "as", "avons"],
+          "answer": "as",
+          "correctFeedback": "Oui ! Tu as complété le tableau : tu as.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « tu », quelle forme dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-fed6712f93"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-df211ccdd9"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-b3c516d9d6"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-3e444c1071"
+            }
+          }
+        },
+        {
+          "prompt": "Voici le verbe avoir. Quelle forme manque à côté de « elles » ?",
+          "visualRows": [
+            "Verbe : avoir",
+            "j’ai   nous avons",
+            "tu as   vous avez",
+            "elle a   elles …"
+          ],
+          "choices": ["avez", "ont", "a"],
+          "answer": "ont",
+          "correctFeedback": "Oui ! Tu as complété le tableau : elles ont.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « elles », quelle forme dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-a3b41c39ec"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-77012fc275"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5cbd1c25e7"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-620574b276"
+            }
+          }
+        },
+        {
+          "prompt": "Voici le verbe avoir. Quelle forme manque à côté de « il » ?",
+          "visualRows": [
+            "Verbe : avoir",
+            "j’ai   nous avons",
+            "tu as   vous avez",
+            "il …   ils ont"
+          ],
+          "choices": ["ont", "a", "as"],
+          "answer": "a",
+          "correctFeedback": "Oui ! Tu as complété le tableau : il a.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « il », quelle forme dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-b94bf0794d"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-df211ccdd9"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-bc04ab1215"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-9503df4b00"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-4858272e9a"
+        },
+        "choice-1": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+        },
+        "choice-2": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-77012fc275"
+        },
+        "choice-3": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-6de27570d9"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-db8b4c9027"
+        }
+      }
+    },
+    {
+      "prompt": "Nous … à la maison. Quelle forme complète la phrase ?",
+      "visualRows": ["Verbe : être"],
+      "choices": ["sont", "sommes", "êtes"],
+      "answer": "sommes",
+      "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « sommes » : nous sommes à la maison.",
+      "retryFeedback": "Le sujet est « nous ». Lis le verbe être : je suis, tu es, il est, nous …, vous êtes, ils sont. Quelle forme manque ?",
+      "variations": [
+        {
+          "prompt": "Vous … dans le jardin. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["êtes", "sommes", "sont"],
+          "answer": "êtes",
+          "correctFeedback": "Oui ! Le sujet est « vous », et tu as choisi « êtes » : vous êtes dans le jardin.",
+          "retryFeedback": "Le sujet est « vous ». Lis le verbe être : je suis, tu es, il est, nous sommes, vous …, ils sont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-jardin",
+            "description": "Un jardin fleuri."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-23c93f9da7"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-a150f01af9"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-76e2c1d244"
+            }
+          }
+        },
+        {
+          "prompt": "Je … à l’école. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["sommes", "es", "suis"],
+          "answer": "suis",
+          "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « suis » : je suis à l’école.",
+          "retryFeedback": "Le sujet est « je ». Lis le verbe être : je …, tu es, il est, nous sommes, vous êtes, ils sont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-ecole",
+            "description": "Une école."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-e87fc52926"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-09cd68a2a7"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-61709eaf29"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-ed3e8f1ff7"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-3a1de4d165"
+            }
+          }
+        },
+        {
+          "prompt": "Tu … en classe. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["êtes", "es", "suis"],
+          "answer": "es",
+          "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « es » : tu es en classe.",
+          "retryFeedback": "Le sujet est « tu ». Lis le verbe être : je suis, tu …, il est, nous sommes, vous êtes, ils sont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-classe-vide",
+            "description": "Une classe."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-fbba829b37"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-09cd68a2a7"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-61709eaf29"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-db67ccd1ae"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-ea2c650759"
+            }
+          }
+        },
+        {
+          "prompt": "Elle … au parc. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["est", "sont", "sommes"],
+          "answer": "est",
+          "correctFeedback": "Oui ! Le sujet est « elle », et tu as choisi « est » : elle est au parc.",
+          "retryFeedback": "Le sujet est « elle ». Lis le verbe être : je suis, tu es, il …, nous sommes, vous êtes, ils sont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-parc",
+            "description": "Un parc avec un toboggan."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-04bb89ac89"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-665de1f277"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-92a1e1e557"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-84fad5982b"
+            }
+          }
+        }
+      ],
+      "picture": {
+        "art": "games/cj-maison",
+        "description": "Une maison."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-fff2c76859"
+        },
+        "choice-1": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+        },
+        "choice-2": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+        },
+        "choice-3": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-36038d6a88"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-98edccd7c8"
+        }
+      }
+    },
+    {
+      "prompt": "Nous … un chien. Quelle forme complète la phrase ?",
+      "visualRows": ["Verbe : avoir"],
+      "choices": ["avons", "avez", "ont"],
+      "answer": "avons",
+      "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « avons » : nous avons un chien.",
+      "retryFeedback": "Le sujet est « nous ». Lis le verbe avoir : j’ai, tu as, il a, nous …, vous avez, ils ont. Quelle forme manque ?",
+      "variations": [
+        {
+          "prompt": "Vous … un vélo. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["avons", "avez", "ont"],
+          "answer": "avez",
+          "correctFeedback": "Oui ! Le sujet est « vous », et tu as choisi « avez » : vous avez un vélo.",
+          "retryFeedback": "Le sujet est « vous ». Lis le verbe avoir : j’ai, tu as, il a, nous avons, vous …, ils ont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-velo",
+            "description": "Un vélo d’enfant."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-f759d4226b"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-77012fc275"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-1882434bc1"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-d8f6252f1a"
+            }
+          }
+        },
+        {
+          "prompt": "Tu … une balle. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["avons", "a", "as"],
+          "answer": "as",
+          "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « as » : tu as une balle.",
+          "retryFeedback": "Le sujet est « tu ». Lis le verbe avoir : j’ai, tu …, il a, nous avons, vous avez, ils ont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-balle",
+            "description": "Une petite balle."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-a2fed2c0e1"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-df211ccdd9"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-e8593ea2e2"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-993eac34b4"
+            }
+          }
+        },
+        {
+          "prompt": "Il … faim. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["a", "ont", "avez"],
+          "answer": "a",
+          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « a » : il a faim.",
+          "retryFeedback": "Le sujet est « il ». Lis le verbe avoir : j’ai, tu as, il …, nous avons, vous avez, ils ont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-faim",
+            "description": "Une assiette vide."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-9e15f63f4f"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-77012fc275"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-dc205fc7ba"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-3a6fbfee26"
+            }
+          }
+        },
+        {
+          "prompt": "Elle … un ballon rouge. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["a", "as", "ont"],
+          "answer": "a",
+          "correctFeedback": "Oui ! Le sujet est « elle », et tu as choisi « a » : elle a un ballon rouge.",
+          "retryFeedback": "Le sujet est « elle ». Lis le verbe avoir : j’ai, tu as, il …, nous avons, vous avez, ils ont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-ballon-rouge",
+            "description": "Un ballon rouge."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-22bbb8fb09"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-df211ccdd9"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-1286c588d7"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-73059275af"
+            }
+          }
+        }
+      ],
+      "picture": {
+        "art": "games/cj-chien",
+        "description": "Un chien."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-aafafd4e43"
+        },
+        "choice-1": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+        },
+        "choice-2": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-77012fc275"
+        },
+        "choice-3": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-0f4f5d485a"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-8ee4ff9b7f"
+        }
+      }
+    },
+    {
+      "prompt": "Quel pronom va avec « sommes à l’école » ?",
+      "visualRows": ["Verbe : être"],
+      "choices": ["vous", "nous", "ils"],
+      "answer": "nous",
+      "correctFeedback": "Oui ! Tu as trouvé : nous sommes à l’école.",
+      "retryFeedback": "Cherche « sommes » dans le verbe être : je suis, tu es, il est, nous sommes, vous êtes, ils sont. Quel pronom est devant ?",
+      "variations": [
+        {
+          "prompt": "Quel pronom va avec « êtes dans la cour » ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["nous", "vous", "tu"],
+          "answer": "vous",
+          "correctFeedback": "Oui ! Tu as trouvé : vous êtes dans la cour.",
+          "retryFeedback": "Cherche « êtes » dans le verbe être : je suis, tu es, il est, nous sommes, vous êtes, ils sont. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-e873e9be1c"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-fd6392d045"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-e136abe34d"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-a3da4c6307"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-dfb97a4d9a"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-3dbe174818"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « suis en retard » ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["nous", "je", "il"],
+          "answer": "je",
+          "correctFeedback": "Oui ! Tu as trouvé : je suis en retard.",
+          "retryFeedback": "Cherche « suis » dans le verbe être : je suis, tu es, il est, nous sommes, vous êtes, ils sont. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-a7acdd8dda"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-fd6392d045"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-68d2ad23b5"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-53c1d6afa3"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-0e7857a8fa"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-245b2dd403"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « sont au parc » ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["ils", "il", "vous"],
+          "answer": "ils",
+          "correctFeedback": "Oui ! Tu as trouvé : ils sont au parc.",
+          "retryFeedback": "Cherche « sont » dans le verbe être : je suis, tu es, il est, nous sommes, vous êtes, ils sont. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-b6a387f509"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-43f57e1fc0"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-53c1d6afa3"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-e136abe34d"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-d25bdd6380"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-8e4f29d845"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « es ici » ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["nous", "tu", "ils"],
+          "answer": "tu",
+          "correctFeedback": "Oui ! Tu as trouvé : tu es ici.",
+          "retryFeedback": "Cherche « es » dans le verbe être : je suis, tu es, il est, nous sommes, vous êtes, ils sont. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-91a69f6125"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-fd6392d045"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-a3da4c6307"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-43f57e1fc0"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-59d3ae9bf9"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-1f8113be55"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-b2d0af0f36"
+        },
+        "choice-1": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-e136abe34d"
+        },
+        "choice-2": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-fd6392d045"
+        },
+        "choice-3": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-43f57e1fc0"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-6d28538e0c"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-a619fec5c1"
+        }
+      }
+    },
+    {
+      "prompt": "Quel pronom va avec « avons un chat » ?",
+      "visualRows": ["Verbe : avoir"],
+      "choices": ["vous", "nous", "ils"],
+      "answer": "nous",
+      "correctFeedback": "Oui ! Tu as trouvé : nous avons un chat.",
+      "retryFeedback": "Cherche « avons » dans le verbe avoir : j’ai, tu as, il a, nous avons, vous avez, ils ont. Quel pronom est devant ?",
+      "variations": [
+        {
+          "prompt": "Quel pronom va avec « avez soif » ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["vous", "nous", "il"],
+          "answer": "vous",
+          "correctFeedback": "Oui ! Tu as trouvé : vous avez soif.",
+          "retryFeedback": "Cherche « avez » dans le verbe avoir : j’ai, tu as, il a, nous avons, vous avez, ils ont. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-936fd117ec"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-e136abe34d"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-fd6392d045"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-53c1d6afa3"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-99f5ffcb19"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-8f1e2df285"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « ai sept ans » ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["ils", "j’", "nous"],
+          "answer": "j’",
+          "correctFeedback": "Oui ! Tu as trouvé : j’ai sept ans.",
+          "retryFeedback": "Cherche « ai » dans le verbe avoir : j’ai, tu as, il a, nous avons, vous avez, ils ont. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-224e4e56c1"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-43f57e1fc0"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-51158f8a16"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-fd6392d045"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-fcc0212571"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-0bde95ebb5"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « ont un jardin » ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["elles", "vous", "elle"],
+          "answer": "elles",
+          "correctFeedback": "Oui ! Tu as trouvé : elles ont un jardin.",
+          "retryFeedback": "Cherche « ont » dans le verbe avoir : j’ai, tu as, il a, nous avons, vous avez, ils ont. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-de1ea17ca0"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-c7727a8de7"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-e136abe34d"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-910a90401e"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-35db30af28"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-3d4bde36b7"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « as une idée » ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["tu", "vous", "nous"],
+          "answer": "tu",
+          "correctFeedback": "Oui ! Tu as trouvé : tu as une idée.",
+          "retryFeedback": "Cherche « as » dans le verbe avoir : j’ai, tu as, il a, nous avons, vous avez, ils ont. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-d45bb3297b"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-a3da4c6307"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-e136abe34d"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-fd6392d045"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2d8c2eccb0"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-a81138340e"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-64af4afa93"
+        },
+        "choice-1": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-e136abe34d"
+        },
+        "choice-2": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-fd6392d045"
+        },
+        "choice-3": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-43f57e1fc0"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-4473c37a73"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-8ba119ccb5"
+        }
+      }
+    },
+    {
+      "prompt": "Mes amis … au parc. Quelle forme complète la phrase ?",
+      "visualRows": ["Verbe : être"],
+      "choices": ["sont", "sommes", "est"],
+      "answer": "sont",
+      "correctFeedback": "Oui ! Le sujet est « ils », et tu as choisi « sont » : mes amis sont au parc.",
+      "retryFeedback": "Remplace « mes amis » par « ils ». Lis le verbe être : je suis, tu es, il est, nous sommes, vous êtes, ils …. Quelle forme manque ?",
+      "variations": [
+        {
+          "prompt": "Léa … dans sa chambre. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["êtes", "est", "sont"],
+          "answer": "est",
+          "correctFeedback": "Oui ! Le sujet est « elle », et tu as choisi « est » : Léa est dans sa chambre.",
+          "retryFeedback": "Remplace « Léa » par « elle ». Lis le verbe être : je suis, tu es, il …, nous sommes, vous êtes, ils sont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-chambre",
+            "description": "Une chambre d’enfant."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-df046b9679"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-665de1f277"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-65500524e2"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2ea6b32aab"
+            }
+          }
+        },
+        {
+          "prompt": "Tom et moi, nous … à la piscine. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["sommes", "sont", "êtes"],
+          "answer": "sommes",
+          "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « sommes » : Tom et moi, nous sommes à la piscine.",
+          "retryFeedback": "Le sujet est « nous ». Lis le verbe être : je suis, tu es, il est, nous …, vous êtes, ils sont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-piscine",
+            "description": "Une piscine."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-e2eb708d65"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-ae5f8091b1"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-98edccd7c8"
+            }
+          }
+        },
+        {
+          "prompt": "Les filles … dans la cour. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["est", "sont", "êtes"],
+          "answer": "sont",
+          "correctFeedback": "Oui ! Le sujet est « elles », et tu as choisi « sont » : les filles sont dans la cour.",
+          "retryFeedback": "Remplace « les filles » par « elles ». Lis le verbe être : je suis, tu es, il est, nous sommes, vous êtes, ils …. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-cour",
+            "description": "La cour de l’école."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-ef759b42ff"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-665de1f277"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-cdb796739b"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-ac6e3a0abc"
+            }
+          }
+        },
+        {
+          "prompt": "Papa … au travail. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["est", "sont", "es"],
+          "answer": "est",
+          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « est » : Papa est au travail.",
+          "retryFeedback": "Remplace « Papa » par « il ». Lis le verbe être : je suis, tu es, il …, nous sommes, vous êtes, ils sont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-travail",
+            "description": "Un bureau avec un ordinateur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-31c09acb0e"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-665de1f277"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-09cd68a2a7"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-8aca450bff"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2c8a94c46a"
+            }
+          }
+        }
+      ],
+      "picture": {
+        "art": "games/cj-parc",
+        "description": "Un parc avec un toboggan."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-9c3ab7408f"
+        },
+        "choice-1": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+        },
+        "choice-2": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+        },
+        "choice-3": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-665de1f277"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-5093ccc4b3"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-a74098bcf0"
+        }
+      }
+    },
+    {
+      "prompt": "Les enfants … faim. Quelle forme complète la phrase ?",
+      "visualRows": ["Verbe : avoir"],
+      "choices": ["ont", "a", "avez"],
+      "answer": "ont",
+      "correctFeedback": "Oui ! Le sujet est « ils », et tu as choisi « ont » : les enfants ont faim.",
+      "retryFeedback": "Remplace « les enfants » par « ils ». Lis le verbe avoir : j’ai, tu as, il a, nous avons, vous avez, ils …. Quelle forme manque ?",
+      "variations": [
+        {
+          "prompt": "Maman … une voiture. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["ont", "avons", "a"],
+          "answer": "a",
+          "correctFeedback": "Oui ! Le sujet est « elle », et tu as choisi « a » : Maman a une voiture.",
+          "retryFeedback": "Remplace « Maman » par « elle ». Lis le verbe avoir : j’ai, tu as, il …, nous avons, vous avez, ils ont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-voiture",
+            "description": "Une petite voiture."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-13ea7c4c51"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-bd2ae11607"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-6c3b25627c"
+            }
+          }
+        },
+        {
+          "prompt": "Léa et moi, nous … un chat. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["ont", "avons", "avez"],
+          "answer": "avons",
+          "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « avons » : Léa et moi, nous avons un chat.",
+          "retryFeedback": "Le sujet est « nous ». Lis le verbe avoir : j’ai, tu as, il a, nous …, vous avez, ils ont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-chat",
+            "description": "Un chat."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-c5cfe5ed9d"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-77012fc275"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5e60d6d1d1"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-8ee4ff9b7f"
+            }
+          }
+        },
+        {
+          "prompt": "Mes cousins … un chien. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["a", "ont", "avons"],
+          "answer": "ont",
+          "correctFeedback": "Oui ! Le sujet est « ils », et tu as choisi « ont » : mes cousins ont un chien.",
+          "retryFeedback": "Remplace « mes cousins » par « ils ». Lis le verbe avoir : j’ai, tu as, il a, nous avons, vous avez, ils …. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-chien",
+            "description": "Un chien."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-02167703e3"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-83eaab398e"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-9874398002"
+            }
+          }
+        },
+        {
+          "prompt": "Le chat … soif. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["as", "a", "ont"],
+          "answer": "a",
+          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « a » : le chat a soif.",
+          "retryFeedback": "Remplace « le chat » par « il ». Lis le verbe avoir : j’ai, tu as, il …, nous avons, vous avez, ils ont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-soif",
+            "description": "Un verre d’eau."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-7f51d00fca"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-df211ccdd9"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-1611c3605f"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-d3a842e350"
+            }
+          }
+        }
+      ],
+      "picture": {
+        "art": "games/cj-faim",
+        "description": "Une assiette vide."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-45bc890b08"
+        },
+        "choice-1": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+        },
+        "choice-2": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+        },
+        "choice-3": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-77012fc275"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-018331df70"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-df7b4cc91d"
+        }
+      }
+    },
+    {
+      "prompt": "Je suis à l’école. Avec « nous », que devient « suis » ?",
+      "visualRows": ["Verbe : être"],
+      "choices": ["êtes", "sommes", "suis"],
+      "answer": "sommes",
+      "correctFeedback": "Oui ! Avec « nous », le verbe change : nous sommes à l’école.",
+      "retryFeedback": "Le sujet est « nous ». Lis le verbe être : je suis, tu es, il est, nous …, vous êtes, ils sont. Quelle forme manque ?",
+      "variations": [
+        {
+          "prompt": "Il est dans le jardin. Avec « ils », que devient « est » ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["est", "sommes", "sont"],
+          "answer": "sont",
+          "correctFeedback": "Oui ! Avec « ils », le verbe change : ils sont dans le jardin.",
+          "retryFeedback": "Le sujet est « ils ». Lis le verbe être : je suis, tu es, il est, nous sommes, vous êtes, ils …. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-9ed436dccf"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-665de1f277"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-7543d82728"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-35d1aa4009"
+            }
+          }
+        },
+        {
+          "prompt": "Tu es en classe. Avec « vous », que devient « es » ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["sont", "es", "êtes"],
+          "answer": "êtes",
+          "correctFeedback": "Oui ! Avec « vous », le verbe change : vous êtes en classe.",
+          "retryFeedback": "Le sujet est « vous ». Lis le verbe être : je suis, tu es, il est, nous sommes, vous …, ils sont. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-65ddd6e8c1"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-09cd68a2a7"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-ee68af129b"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-76e2c1d244"
+            }
+          }
+        },
+        {
+          "prompt": "Nous sommes au parc. Avec « je », que devient « sommes » ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["suis", "sommes", "est"],
+          "answer": "suis",
+          "correctFeedback": "Oui ! Avec « je », le verbe change : je suis au parc.",
+          "retryFeedback": "Le sujet est « je ». Lis le verbe être : je …, tu es, il est, nous sommes, vous êtes, ils sont. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-8af7c8c933"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-61709eaf29"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-665de1f277"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-1be83f8fdf"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-3a1de4d165"
+            }
+          }
+        },
+        {
+          "prompt": "Elle est à la maison. Avec « elles », que devient « est » ?",
+          "visualRows": ["Verbe : être"],
+          "choices": ["êtes", "est", "sont"],
+          "answer": "sont",
+          "correctFeedback": "Oui ! Avec « elles », le verbe change : elles sont à la maison.",
+          "retryFeedback": "Le sujet est « elles ». Lis le verbe être : je suis, tu es, il est, nous sommes, vous êtes, ils …. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-6567a1b0d3"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-665de1f277"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-692ff8f73d"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-fec05b12f8"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-ee65f7b67c"
+        },
+        "choice-1": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+        },
+        "choice-2": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+        },
+        "choice-3": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-61709eaf29"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-f3f8b90d3f"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-98edccd7c8"
+        }
+      }
+    },
+    {
+      "prompt": "Il a un vélo. Avec « ils », que devient « a » ?",
+      "visualRows": ["Verbe : avoir"],
+      "choices": ["ont", "a", "avons"],
+      "answer": "ont",
+      "correctFeedback": "Oui ! Avec « ils », le verbe change : ils ont un vélo.",
+      "retryFeedback": "Le sujet est « ils ». Lis le verbe avoir : j’ai, tu as, il a, nous avons, vous avez, ils …. Quelle forme manque ?",
+      "variations": [
+        {
+          "prompt": "Tu as un chien. Avec « vous », que devient « as » ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["as", "avons", "avez"],
+          "answer": "avez",
+          "correctFeedback": "Oui ! Avec « vous », le verbe change : vous avez un chien.",
+          "retryFeedback": "Le sujet est « vous ». Lis le verbe avoir : j’ai, tu as, il a, nous avons, vous …, ils ont. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-82947bf34b"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-df211ccdd9"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-77012fc275"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-b0ba199300"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-d8f6252f1a"
+            }
+          }
+        },
+        {
+          "prompt": "J’ai faim. Avec « nous », que devient « ai » ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["avons", "avez", "ai"],
+          "answer": "avons",
+          "correctFeedback": "Oui ! Avec « nous », le verbe change : nous avons faim.",
+          "retryFeedback": "Le sujet est « nous ». Lis le verbe avoir : j’ai, tu as, il a, nous …, vous avez, ils ont. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-62157287f7"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-77012fc275"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-141a92417f"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-64ebb371cd"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-8ee4ff9b7f"
+            }
+          }
+        },
+        {
+          "prompt": "Elle a une poupée. Avec « elles », que devient « a » ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["a", "ont", "avez"],
+          "answer": "ont",
+          "correctFeedback": "Oui ! Avec « elles », le verbe change : elles ont une poupée.",
+          "retryFeedback": "Le sujet est « elles ». Lis le verbe avoir : j’ai, tu as, il a, nous avons, vous avez, ils …. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-c5dfb76a82"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-77012fc275"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-50a09fb395"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-8593408acf"
+            }
+          }
+        },
+        {
+          "prompt": "Nous avons un ballon. Avec « il », que devient « avons » ?",
+          "visualRows": ["Verbe : avoir"],
+          "choices": ["a", "ont", "avons"],
+          "answer": "a",
+          "correctFeedback": "Oui ! Avec « il », le verbe change : il a un ballon.",
+          "retryFeedback": "Le sujet est « il ». Lis le verbe avoir : j’ai, tu as, il …, nous avons, vous avez, ils ont. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-adcfc9b753"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-3676f0177d"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-3a6fbfee26"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-bada609b23"
+        },
+        "choice-1": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+        },
+        "choice-2": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+        },
+        "choice-3": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-d3e57258c8"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-31dc890e47"
+        }
+      }
+    },
+    {
+      "prompt": "Tu … un vélo. Quelle forme complète la phrase ?",
+      "visualRows": ["Verbe : être ou avoir ?"],
+      "choices": ["es", "a", "as"],
+      "answer": "as",
+      "correctFeedback": "Oui ! Tu as choisi le verbe avoir : tu as un vélo.",
+      "retryFeedback": "On a un vélo : c’est le verbe avoir. Puis cherche sa forme avec « tu ».",
+      "variations": [
+        {
+          "prompt": "Nous … en classe. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être ou avoir ?"],
+          "choices": ["êtes", "sommes", "avons"],
+          "answer": "sommes",
+          "correctFeedback": "Oui ! Tu as choisi le verbe être : nous sommes en classe.",
+          "retryFeedback": "On est en classe : c’est le verbe être. Puis cherche sa forme avec « nous ».",
+          "picture": {
+            "art": "games/cj-classe-vide",
+            "description": "Une classe."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-214f00b21b"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-9b0dd16ab1"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-6e6f226083"
+            }
+          }
+        },
+        {
+          "prompt": "Vous … un chien. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être ou avoir ?"],
+          "choices": ["êtes", "avez", "avons"],
+          "answer": "avez",
+          "correctFeedback": "Oui ! Tu as choisi le verbe avoir : vous avez un chien.",
+          "retryFeedback": "On a un chien : c’est le verbe avoir. Puis cherche sa forme avec « vous ».",
+          "picture": {
+            "art": "games/cj-chien",
+            "description": "Un chien."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-777229e765"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-77012fc275"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-53a7833bb3"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5d1f0b7dee"
+            }
+          }
+        },
+        {
+          "prompt": "Je … en retard. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être ou avoir ?"],
+          "choices": ["ai", "es", "suis"],
+          "answer": "suis",
+          "correctFeedback": "Oui ! Tu as choisi le verbe être : je suis en retard.",
+          "retryFeedback": "On est en retard : c’est le verbe être. Puis cherche sa forme avec « je ».",
+          "picture": {
+            "art": "games/cj-retard",
+            "description": "Un réveil."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-01a62de4b5"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-141a92417f"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-09cd68a2a7"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-61709eaf29"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-816aae85e4"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-967c0ad491"
+            }
+          }
+        },
+        {
+          "prompt": "Il … faim. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être ou avoir ?"],
+          "choices": ["ont", "a", "est"],
+          "answer": "a",
+          "correctFeedback": "Oui ! Tu as choisi le verbe avoir : il a faim.",
+          "retryFeedback": "On dit « avoir faim ». Puis cherche sa forme avec « il ».",
+          "picture": {
+            "art": "games/cj-faim",
+            "description": "Une assiette vide."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-9e15f63f4f"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-665de1f277"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-cb8bc296cd"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-c6f3b7508f"
+            }
+          }
+        }
+      ],
+      "picture": {
+        "art": "games/cj-velo",
+        "description": "Un vélo d’enfant."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-334777d742"
+        },
+        "choice-1": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-09cd68a2a7"
+        },
+        "choice-2": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+        },
+        "choice-3": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-df211ccdd9"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-99bf46bd97"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-d7ef41e360"
+        }
+      }
+    },
+    {
+      "prompt": "Mes sœurs … dans la cuisine. Quelle forme complète la phrase ?",
+      "visualRows": ["Verbe : être ou avoir ?"],
+      "choices": ["ont", "est", "sont"],
+      "answer": "sont",
+      "correctFeedback": "Oui ! Tu as choisi le verbe être : mes sœurs sont dans la cuisine.",
+      "retryFeedback": "On est dans la cuisine : c’est le verbe être. Puis cherche sa forme avec « elles ».",
+      "variations": [
+        {
+          "prompt": "Le bébé … sommeil. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être ou avoir ?"],
+          "choices": ["a", "est", "ont"],
+          "answer": "a",
+          "correctFeedback": "Oui ! Tu as choisi le verbe avoir : le bébé a sommeil.",
+          "retryFeedback": "On dit « avoir sommeil ». Puis cherche sa forme avec « il ».",
+          "picture": {
+            "art": "games/cj-sommeil",
+            "description": "Un lit et un ours en peluche."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-f41b61b8a4"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-86f7e437fa"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-665de1f277"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-18b8ec38bd"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-607967952d"
+            }
+          }
+        },
+        {
+          "prompt": "Emma et moi, nous … une idée. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être ou avoir ?"],
+          "choices": ["avons", "sommes", "avez"],
+          "answer": "avons",
+          "correctFeedback": "Oui ! Tu as choisi le verbe avoir : Emma et moi, nous avons une idée.",
+          "retryFeedback": "On a une idée : c’est le verbe avoir. Puis cherche sa forme avec « nous ».",
+          "picture": {
+            "art": "games/cj-idee",
+            "description": "Une ampoule allumée."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-edce42fa0d"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-4d0595a216"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-77012fc275"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-aa9cb47ae2"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-dbaf577d4e"
+            }
+          }
+        },
+        {
+          "prompt": "Les garçons … dehors. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être ou avoir ?"],
+          "choices": ["est", "sont", "ont"],
+          "answer": "sont",
+          "correctFeedback": "Oui ! Tu as choisi le verbe être : les garçons sont dehors.",
+          "retryFeedback": "On est dehors : c’est le verbe être. Puis cherche sa forme avec « ils ».",
+          "picture": {
+            "art": "games/cj-dehors",
+            "description": "Un jardin au soleil."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-fc13a3c110"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-665de1f277"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-bd1a8d4ccd"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-7026acd05b"
+            }
+          }
+        },
+        {
+          "prompt": "Vous … contents. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : être ou avoir ?"],
+          "choices": ["sommes", "avez", "êtes"],
+          "answer": "êtes",
+          "correctFeedback": "Oui ! Tu as choisi le verbe être : vous êtes contents.",
+          "retryFeedback": "On est content : c’est le verbe être. Puis cherche sa forme avec « vous ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-6dca007e0c"
+            },
+            "choice-1": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-48cee82be9"
+            },
+            "choice-2": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-77012fc275"
+            },
+            "choice-3": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-2399355ac3"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-574b4a1f15"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-2-etre-et-avoir-clip-67c1ebd732"
+            }
+          }
+        }
+      ],
+      "picture": {
+        "art": "games/cj-cuisine",
+        "description": "Une cuisine."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-0813076f6e"
+        },
+        "choice-1": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-5b78082a86"
+        },
+        "choice-2": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-665de1f277"
+        },
+        "choice-3": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-540fb4a592"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-b03557d95b"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-2-etre-et-avoir-clip-eeae275a2b"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "workedExample": {
+      "clip": "game-le-present-2-etre-et-avoir-clip-85065c6485"
+    },
+    "completionMessage": {
+      "clip": "game-le-present-2-etre-et-avoir-clip-623675fe34"
+    }
+  }
+}

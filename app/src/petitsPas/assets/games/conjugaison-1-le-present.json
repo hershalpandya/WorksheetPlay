@@ -8,7 +8,7 @@
   "completionMessage": "Bravo, tu as conjugué des verbes au présent !",
   "id": "conjugaison-1-le-present",
   "instructions": "Lis bien chaque question. Touche la bonne réponse.",
-  "objective": "Conjugue les verbes au présent de plusieurs façons.",
+  "objective": "Révise le présent de plusieurs façons.",
   "presentation": {
     "completionMessage": {
       "clip": "game-conjugaison-1-le-present-completion"
@@ -31,6 +31,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-1-le-present-retry-1"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-1-le-present-clip-f905f9bcb4"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-1-le-present-clip-d68d2687cf"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-1-le-present-clip-0fc163d0f6"
         }
       },
       "prompt": "Aujourd’hui, nous … à la piscine. Quelle forme complète la phrase ?",
@@ -40,7 +49,7 @@
         {
           "prompt": "Ce matin, vous … à l’école. Quelle forme complète la phrase ?",
           "visualRows": ["Verbe : aller"],
-          "choices": ["vont", "vas", "allez"],
+          "choices": ["allez", "vas", "vont"],
           "answer": "allez",
           "correctFeedback": "Oui ! Avec vous, tu as choisi la fin en « ez » : vous allez.",
           "retryFeedback": "Le sujet est vous. Pense à « vous chantez » : quelle forme finit de la même façon ?",
@@ -53,13 +62,22 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-113"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-d68d2687cf"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-8723baf2cf"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-0fc163d0f6"
             }
           }
         },
         {
           "prompt": "Mes parents … au marché. Quelle forme complète la phrase ?",
           "visualRows": ["Verbe : aller"],
-          "choices": ["va", "vont", "allons"],
+          "choices": ["vont", "allons", "va"],
           "answer": "vont",
           "correctFeedback": "Oui ! À la place de mes parents, on peut dire ils : ils vont.",
           "retryFeedback": "Remplace « mes parents » par « ils ». Cherche la forme du verbe aller qui va avec ce sujet.",
@@ -72,6 +90,71 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-115"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-f905f9bcb4"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-665a4dc918"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-0fc163d0f6"
+            }
+          }
+        },
+        {
+          "prompt": "Tu … au lit. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["vas", "allez", "vont"],
+          "answer": "vas",
+          "correctFeedback": "Oui ! Avec tu, tu as choisi la forme en « s » : tu vas.",
+          "retryFeedback": "Le sujet est tu. Récite aller : je vais, tu … Quelle forme suit ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-028f6d6dd5"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-8723baf2cf"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-d68d2687cf"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-703ca2c117"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-0fc163d0f6"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-571adf0a3f"
+            }
+          }
+        },
+        {
+          "prompt": "Je … à la plage. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["vais", "vont", "allons"],
+          "answer": "vais",
+          "correctFeedback": "Oui ! Avec je, on dit je vais : je vais à la plage.",
+          "retryFeedback": "Le sujet est je. Récite le verbe aller depuis le début : quelle forme dis-tu en premier ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-9a049e38c2"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-1ae052d493"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-f905f9bcb4"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-cdd14f007b"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-ab1e45fee7"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-0fc163d0f6"
             }
           }
         }
@@ -90,6 +173,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-1-le-present-retry-2"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-1-le-present-clip-9dc2f561c2"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-1-le-present-clip-975bc7936f"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-1-le-present-clip-038d689119"
         }
       },
       "prompt": "Tu … un puzzle. Quelle forme complète la phrase ?",
@@ -112,6 +204,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-118"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-631ab1e9c6"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-72cb7da262"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-e79443302e"
             }
           }
         },
@@ -131,6 +232,71 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-120"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-378e1b6a7a"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-c23a54bbd5"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-42a27319e2"
+            }
+          }
+        },
+        {
+          "prompt": "Tu … un biscuit. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : vouloir"],
+          "choices": ["veut", "veux", "voulez"],
+          "answer": "veux",
+          "correctFeedback": "Oui ! Avec tu, vouloir prend un x : tu veux.",
+          "retryFeedback": "Le sujet est tu. Pense à « tu peux » : quelle forme finit de la même façon ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-e0b0fbacea"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-8d8801e239"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-86de2895e8"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-6897407148"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-380601a46f"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-dbf6b8ef1f"
+            }
+          }
+        },
+        {
+          "prompt": "Tu … bonjour. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : dire"],
+          "choices": ["dites", "dis", "dit"],
+          "answer": "dis",
+          "correctFeedback": "Oui ! Tu as pensé au s : tu dis bonjour.",
+          "retryFeedback": "Le sujet est tu. Pense à « tu fais » : la forme finit par s.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-6512c61670"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-1e213c3f43"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-987e9bbfd2"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-348e3ea52f"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-5be58a3a0e"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-b46ffdd2a9"
             }
           }
         }
@@ -139,16 +305,25 @@
     {
       "answer": "chantent",
       "choices": ["chante", "chantons", "chantent"],
-      "correctFeedback": "Oui ! À la place de les enfants, on peut dire ils : ils chantent.",
+      "correctFeedback": "Oui ! À la place des enfants, on peut dire ils : ils chantent.",
       "presentation": {
-        "correctFeedback": {
-          "clip": "game-conjugaison-1-le-present-correct-3"
-        },
         "prompt": {
           "clip": "game-conjugaison-1-le-present-prompt-3"
         },
         "retryFeedback": {
           "clip": "game-conjugaison-1-le-present-retry-3"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-1-le-present-clip-24bd21459f"
+        },
+        "correctFeedback": {
+          "clip": "game-conjugaison-1-le-present-clip-155816f79b"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-1-le-present-clip-fc9e0c8310"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-1-le-present-clip-25a77b52ab"
         }
       },
       "prompt": "Les enfants … une chanson. Quelle forme complète la phrase ?",
@@ -171,6 +346,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-123"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-d99616985a"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-b99e0e0647"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-caaa3b67c7"
             }
           }
         },
@@ -190,6 +374,71 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-126"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-61871b3f85"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-8fdc0c13d3"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-d9d8d54d5f"
+            }
+          }
+        },
+        {
+          "prompt": "Les filles … dans la cour. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : danser"],
+          "choices": ["dansent", "danse", "dansons"],
+          "answer": "dansent",
+          "correctFeedback": "Oui ! À la place des filles, on peut dire elles : elles dansent.",
+          "retryFeedback": "Les filles : on peut dire elles. Pense à « elles chantent » : quelle forme finit de la même façon ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-ef759b42ff"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-c46bd2b94a"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-3785ba87d2"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-dd5789e127"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-4ec6389a73"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-0a42bdf682"
+            }
+          }
+        },
+        {
+          "prompt": "Mes cousins … la télé. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : regarder"],
+          "choices": ["regardez", "regardent", "regarde"],
+          "answer": "regardent",
+          "correctFeedback": "Oui ! À la place de mes cousins, on peut dire ils : ils regardent la télé.",
+          "retryFeedback": "Mes cousins : on peut dire ils. Pense à « ils chantent » : quelle forme finit de la même façon ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-1dc68ff020"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-0d5b3909aa"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-0b1a7fc03e"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-831afec065"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-cf7058d3ff"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-cac6e892a3"
             }
           }
         }
@@ -208,6 +457,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-1-le-present-retry-4"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-1-le-present-clip-1a432a70bc"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-1-le-present-clip-4298a4b6b2"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-1-le-present-clip-a207fb969f"
         }
       },
       "prompt": "Quel sujet va avec « prennent le bus » ?",
@@ -230,6 +488,15 @@
             },
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-162"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-1a432a70bc"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-4b02ddc284"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-a207fb969f"
             }
           }
         },
@@ -249,6 +516,71 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-129"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-9e855a218f"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-1a432a70bc"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-ac3daf66ff"
+            }
+          }
+        },
+        {
+          "prompt": "Quel sujet va avec « font du vélo » ?",
+          "visualRows": [],
+          "choices": ["Je", "Ils", "Nous"],
+          "answer": "Ils",
+          "correctFeedback": "Oui ! On dit ils font : ils font du vélo.",
+          "retryFeedback": "Essaie chaque sujet au début de la phrase. Quelle phrase sonne juste ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-66b2f7596d"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-4298a4b6b2"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-1a432a70bc"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-79d1baf54f"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-retry-ai-un-velo"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-a207fb969f"
+            }
+          }
+        },
+        {
+          "prompt": "Quel sujet va avec « voulez jouer » ?",
+          "visualRows": [],
+          "choices": ["Vous", "Il", "Nous"],
+          "answer": "Vous",
+          "correctFeedback": "Oui ! On dit vous voulez : vous voulez jouer.",
+          "retryFeedback": "Essaie chaque sujet au début de la phrase. Quelle phrase sonne juste ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-08ce9524fd"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-ac3daf66ff"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-9e855a218f"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-1a432a70bc"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-0806eeef42"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-retry-ai-un-velo"
             }
           }
         }
@@ -267,6 +599,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-1-le-present-retry-5"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-1-le-present-clip-ac3daf66ff"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-1-le-present-clip-4298a4b6b2"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-1-le-present-clip-b44892b7f8"
         }
       },
       "prompt": "Quel sujet va avec « êtes mes amis » ?",
@@ -289,6 +630,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-131"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-ac3daf66ff"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-4298a4b6b2"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-1a432a70bc"
             }
           }
         },
@@ -308,6 +658,71 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-133"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-76cb144780"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-ac3daf66ff"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-4298a4b6b2"
+            }
+          }
+        },
+        {
+          "prompt": "Quel sujet va avec « suis à la maison » ?",
+          "visualRows": [],
+          "choices": ["Nous", "Je", "Ils"],
+          "answer": "Je",
+          "correctFeedback": "Oui ! Tu as trouvé la bonne forme : je suis.",
+          "retryFeedback": "Récite le verbe être avec chaque sujet. Quel sujet va avec « suis » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-5832c8747f"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-1a432a70bc"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-4298a4b6b2"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-f69acc809b"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-5e80a52b01"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-a207fb969f"
+            }
+          }
+        },
+        {
+          "prompt": "Quel sujet va avec « sont au parc » ?",
+          "visualRows": [],
+          "choices": ["Vous", "Nous", "Ils"],
+          "answer": "Ils",
+          "correctFeedback": "Oui ! Tu as trouvé la bonne forme : ils sont.",
+          "retryFeedback": "Récite le verbe être avec chaque sujet. Quel sujet va avec « sont » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-fe93f185cf"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-ac3daf66ff"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-1a432a70bc"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-4298a4b6b2"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-ef3686504f"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-72854f2280"
             }
           }
         }
@@ -326,6 +741,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-1-le-present-retry-6"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-1-le-present-clip-9e855a218f"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-1-le-present-clip-a08568aca9"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-1-le-present-clip-b44892b7f8"
         }
       },
       "prompt": "Quel sujet va avec « as un chat » ?",
@@ -348,6 +772,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-134"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-1a432a70bc"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-9e855a218f"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-a08568aca9"
             }
           }
         },
@@ -367,6 +800,71 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-136"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-4b02ddc284"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-1a432a70bc"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-b44892b7f8"
+            }
+          }
+        },
+        {
+          "prompt": "Quel sujet va avec « avez une maison » ?",
+          "visualRows": [],
+          "choices": ["Nous", "Vous", "Ils"],
+          "answer": "Vous",
+          "correctFeedback": "Oui ! Avec vous, on dit vous avez : vous avez une maison.",
+          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « avez » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-88e68c818c"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-1a432a70bc"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-ac3daf66ff"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-4298a4b6b2"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-737a3c1f6b"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-c3983d9d33"
+            }
+          }
+        },
+        {
+          "prompt": "Quel sujet va avec « a une sœur » ?",
+          "visualRows": [],
+          "choices": ["Il", "Tu", "Nous"],
+          "answer": "Il",
+          "correctFeedback": "Oui ! Avec il, on dit il a : il a une sœur.",
+          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « a » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-06f19d0a42"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-9e855a218f"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-1a432a70bc"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-8f7f4d205e"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-64653d351a"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-b44892b7f8"
             }
           }
         }
@@ -385,6 +883,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-1-le-present-retry-7"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-1-le-present-clip-f61d9bebb3"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-1-le-present-clip-2b89b88600"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-1-le-present-clip-1623eb89b0"
         }
       },
       "prompt": "Elle vient à la fête. Quel est l’infinitif du verbe ?",
@@ -407,6 +914,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-138"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-2b89b88600"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-1623eb89b0"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-f61d9bebb3"
             }
           }
         },
@@ -426,6 +942,71 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-140"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-3db01bf62a"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-f5cf5e12c1"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-6309f68c81"
+            }
+          }
+        },
+        {
+          "prompt": "Tu veux une glace. Quel est l’infinitif du verbe ?",
+          "visualRows": [],
+          "choices": ["venir", "vouloir", "voir"],
+          "answer": "vouloir",
+          "correctFeedback": "Oui ! Tu veux : l’infinitif est vouloir.",
+          "retryFeedback": "Pense à « nous voulons » : cherche l’infinitif qui commence par « voul ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-3a146e41a3"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-2b89b88600"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-1623eb89b0"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-f61d9bebb3"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-7ca5a483be"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-59b88800ef"
+            }
+          }
+        },
+        {
+          "prompt": "Nous pouvons jouer. Quel est l’infinitif du verbe ?",
+          "visualRows": [],
+          "choices": ["prendre", "voir", "pouvoir"],
+          "answer": "pouvoir",
+          "correctFeedback": "Oui ! Nous pouvons : l’infinitif est pouvoir.",
+          "retryFeedback": "Pense à « nous pouvons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-c6e93b7476"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-f5cf5e12c1"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-f61d9bebb3"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-3db01bf62a"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-0522d7c275"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-8293c7d0ea"
             }
           }
         }
@@ -444,6 +1025,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-1-le-present-retry-8"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-1-le-present-clip-6b230159f2"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-1-le-present-clip-9d62f39f91"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-1-le-present-clip-2419cac36f"
         }
       },
       "prompt": "Ils font un gâteau. Quel est l’infinitif du verbe ?",
@@ -466,6 +1056,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-142"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-6b230159f2"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-9d62f39f91"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-2419cac36f"
             }
           }
         },
@@ -475,16 +1074,81 @@
           "choices": ["aller", "avoir", "être"],
           "answer": "être",
           "correctFeedback": "Oui ! Elles sont : il faut être en classe.",
-          "retryFeedback": "Dis « il faut » devant le verbe : il faut … en classe. Quel verbe va ?",
+          "retryFeedback": "Pense à « nous sommes » : cherche l’infinitif du verbe qu’on récite « je suis, tu es… ».",
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-79"
             },
-            "retryFeedback": {
-              "clip": "game-conjugaison-1-le-present-variation-audio-143"
-            },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-144"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-3f7a5e6185"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-00300ba478"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-6b230159f2"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-f1ace7201c"
+            }
+          }
+        },
+        {
+          "prompt": "Je vais à l’école. Quel est l’infinitif du verbe ?",
+          "visualRows": [],
+          "choices": ["avoir", "aller", "être"],
+          "answer": "aller",
+          "correctFeedback": "Oui ! Je vais : l’infinitif est aller.",
+          "retryFeedback": "Pense à « nous allons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-8384d845a7"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-00300ba478"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-3f7a5e6185"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-6b230159f2"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-72581d15cc"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-cf57665e9d"
+            }
+          }
+        },
+        {
+          "prompt": "Tu as un vélo. Quel est l’infinitif du verbe ?",
+          "visualRows": [],
+          "choices": ["aller", "faire", "avoir"],
+          "answer": "avoir",
+          "correctFeedback": "Oui ! Tu as : l’infinitif est avoir.",
+          "retryFeedback": "Pense à « nous avons » : cherche l’infinitif qui commence par les deux mêmes lettres.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-4ace0a3127"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-3f7a5e6185"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-9d62f39f91"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-00300ba478"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-3d8c983f11"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-fe9e60a853"
             }
           }
         }
@@ -503,6 +1167,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-1-le-present-retry-9"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-1-le-present-clip-de8a6435f0"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-1-le-present-clip-9ad623be19"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-1-le-present-clip-02b49a0c72"
         }
       },
       "prompt": "Il peut jouer. Avec ils, que devient « peut » ?",
@@ -525,6 +1198,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-147"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-8d8801e239"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-56e4de7122"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-eddb04f71a"
             }
           }
         },
@@ -544,6 +1226,71 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-150"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-86f7e437fa"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-4d0595a216"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-5b78082a86"
+            }
+          }
+        },
+        {
+          "prompt": "Je viens à la fête. Avec nous, que devient « viens » ?",
+          "visualRows": [],
+          "choices": ["viennent", "viens", "venons"],
+          "answer": "venons",
+          "correctFeedback": "Oui ! Je viens, nous venons : tu as changé la forme.",
+          "retryFeedback": "Récite venir : je viens, tu viens, il vient, nous … Quelle forme suit ?",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-0643c37cb7"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-56df0332d1"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-febc9303c9"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-85ac58d137"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-d4c46571cb"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-15caaa806c"
+            }
+          }
+        },
+        {
+          "prompt": "Tu prends le bus. Avec vous, que devient « prends » ?",
+          "visualRows": [],
+          "choices": ["prenez", "prennent", "prends"],
+          "answer": "prenez",
+          "correctFeedback": "Oui ! Tu prends, vous prenez : tu as changé la forme.",
+          "retryFeedback": "Récite prendre : je prends, tu prends, il prend, nous prenons, vous … Quelle forme suit ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-649d801d70"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-72cb7da262"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-51b091c671"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-631ab1e9c6"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-4a63e4a8c4"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-2ac19cc882"
             }
           }
         }
@@ -562,6 +1309,15 @@
         },
         "retryFeedback": {
           "clip": "game-conjugaison-1-le-present-retry-10"
+        },
+        "choice-1": {
+          "clip": "game-conjugaison-1-le-present-clip-665de1f277"
+        },
+        "choice-2": {
+          "clip": "game-conjugaison-1-le-present-clip-48cee82be9"
+        },
+        "choice-3": {
+          "clip": "game-conjugaison-1-le-present-clip-540fb4a592"
         }
       },
       "prompt": "Elle est contente. Avec elles, que devient « est » ?",
@@ -584,6 +1340,15 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-152"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-665a4dc918"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-f905f9bcb4"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-0fc163d0f6"
             }
           }
         },
@@ -603,6 +1368,71 @@
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-153"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-b46ffdd2a9"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-338909345f"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-3f506ad938"
+            }
+          }
+        },
+        {
+          "prompt": "Nous faisons un gâteau. Avec je, que devient « faisons » ?",
+          "visualRows": [],
+          "choices": ["fais", "faisons", "font"],
+          "answer": "fais",
+          "correctFeedback": "Oui ! Nous faisons, je fais : tu as changé la forme.",
+          "retryFeedback": "Récite faire depuis le début : je … Quelle est la première forme ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-978f023285"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-9ed7efd0be"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-b10b23c7df"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-975bc7936f"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-4642576d84"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-c16e85ea9a"
+            }
+          }
+        },
+        {
+          "prompt": "Il voit la mer. Avec vous, que devient « voit » ?",
+          "visualRows": [],
+          "choices": ["voient", "voyez", "voit"],
+          "answer": "voyez",
+          "correctFeedback": "Oui ! Il voit, vous voyez : tu as changé la forme.",
+          "retryFeedback": "Récite voir : je vois, tu vois, il voit, nous voyons, vous … Quelle forme suit ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-clip-0bd1f3989e"
+            },
+            "choice-1": {
+              "clip": "game-conjugaison-1-le-present-clip-291c1d8e18"
+            },
+            "choice-2": {
+              "clip": "game-conjugaison-1-le-present-clip-378e1b6a7a"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-c1972dcccb"
+            },
+            "choice-3": {
+              "clip": "game-conjugaison-1-le-present-clip-c23a54bbd5"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-a5cdf3b926"
             }
           }
         }
@@ -672,6 +1502,52 @@
               "clip": "game-conjugaison-1-le-present-variation-audio-157"
             }
           }
+        },
+        {
+          "prompt": "Quelle phrase est bien écrite ?",
+          "visualRows": ["Verbe : vouloir"],
+          "choices": [
+            "Nous veulons jouer.",
+            "Nous voulons jouer.",
+            "Nous voulez jouer."
+          ],
+          "answer": "Nous voulons jouer.",
+          "correctFeedback": "Oui ! Nous voulons : la fin est « ons » et le début reste comme dans « vouloir ».",
+          "retryFeedback": "Avec nous, le verbe commence comme « vouloir » et finit comme « nous chantons ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-prompt-11"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-69812c73c8"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-7f7b1e526d"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle phrase est correcte ?",
+          "visualRows": ["Verbe : pouvoir"],
+          "choices": [
+            "Elle peux venir.",
+            "Elle peuvent venir.",
+            "Elle peut venir."
+          ],
+          "answer": "Elle peut venir.",
+          "correctFeedback": "Oui ! Elle peut : avec elle, pouvoir prend un t.",
+          "retryFeedback": "Pense à « elle veut » : pour pouvoir, change seulement la première lettre.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-104"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-93dea7f391"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-0cb4467b13"
+            }
+          }
         }
       ]
     },
@@ -739,13 +1615,59 @@
               "clip": "game-conjugaison-1-le-present-variation-audio-161"
             }
           }
+        },
+        {
+          "prompt": "Quelle phrase est bien écrite ?",
+          "visualRows": ["Verbe : prendre"],
+          "choices": [
+            "Vous prends le bus.",
+            "Vous prennent le bus.",
+            "Vous prenez le bus."
+          ],
+          "answer": "Vous prenez le bus.",
+          "correctFeedback": "Oui ! Vous prenez : avec vous, la fin est « ez ».",
+          "retryFeedback": "Regarde la fin du verbe avec vous. Pense à « vous chantez » : cherche la même fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-prompt-11"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-dd73700439"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-2d7b802d4a"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle phrase est correcte ?",
+          "visualRows": ["Verbe : venir"],
+          "choices": [
+            "Vous venez avec nous.",
+            "Vous viens avec nous.",
+            "Vous viennent avec nous."
+          ],
+          "answer": "Vous venez avec nous.",
+          "correctFeedback": "Oui ! Vous venez : avec vous, la fin est « ez ».",
+          "retryFeedback": "Regarde la fin du verbe avec vous. Pense à « vous chantez » : cherche la même fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-104"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-edea6bf925"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-clip-2d7b802d4a"
+            }
+          }
         }
       ]
     }
   ],
-  "revision": 6,
+  "revision": 7,
   "schemaVersion": 2,
-  "title": "Conjugaison 1 : le présent",
+  "title": "Le présent 8 : je révise",
   "type": "tap-to-choose",
   "vocabularyVersion": 4,
   "workedExample": "Exemple : nous (aller) → nous allons.",
