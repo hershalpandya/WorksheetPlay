@@ -56,6 +56,30 @@ public final class LayoutScreenshotTest {
   }
 
   @Test
+  public void parentCheckWrongAnswer() {
+    // No question's answer is under 10, so « 1 » is always wrong.
+    app.tap("Ajouter un enfant").type("1").confirmDialog().capture("parent-check-retry");
+  }
+
+  @Test
+  public void deleteConfirmation() {
+    app.addChild("Zoe")
+        .tap("Espace parents")
+        .passParentCheck()
+        .tapStartingWith("Supprimer")
+        .capture("delete-confirmation");
+  }
+
+  @Test
+  public void resetConfirmation() {
+    app.addChild("Zoe")
+        .tap("Espace parents")
+        .passParentCheck()
+        .tapStartingWith("Réinitialiser")
+        .capture("reset-confirmation");
+  }
+
+  @Test
   public void nameEntry() {
     app.tap("Ajouter un enfant").passParentCheck().capture("name-entry");
   }
@@ -156,6 +180,11 @@ public final class LayoutScreenshotTest {
   @Test
   public void instructions() {
     openCatalogue().tap(P1_GAME).onFirstScreen("Jouer").capture("p1-instructions");
+  }
+
+  @Test
+  public void p3Instructions() {
+    openCatalogue().tap(P3_GAME).onFirstScreen("Jouer").capture("p3-instructions");
   }
 
   @Test
