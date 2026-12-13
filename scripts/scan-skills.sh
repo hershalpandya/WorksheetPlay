@@ -24,6 +24,7 @@ for skill_dir in .agents/skills/*/; do
         summary=$(jq -r '"\(.risk_assessment.score)/100 \(.risk_assessment.recommendation)"' "$reports/$skill.json")
     else
         summary="no report"
+        status=2
     fi
     printf '%-32s %s\n' "$skill" "$summary"
     if [[ $status != 0 ]]; then
