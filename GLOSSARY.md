@@ -7,8 +7,8 @@ depends on.
 
 - **AppForKids** — this repository: the framework (shared engine, tools and docs) that builds the
   apps. Not an app itself.
-- **App** — one installable learning app for one language and school system, such as
-  **Petits Pas**. Identified by its _app ID_ (`petits-pas`).
+- **App** — one installable learning app for one language and school system, identified by its _app ID_ (for example `petits-pas`).
+- **Publisher** — the person or organisation responsible for a distributed app, including its display name, signing key and published privacy policy.
 - **Registry** — `config/apps.json`: the list of apps and routes. The only source of an app's
   identity; read through `scripts/app_registry.py`.
 - **App profile** — one registry entry: app ID, name, application ID, locale, school system,

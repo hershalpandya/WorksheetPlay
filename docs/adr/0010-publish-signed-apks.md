@@ -31,3 +31,6 @@ already public here).
   from them, so installing one over a hand-built APK removes that game from the app.
 - The Android version code is the workflow run number plus 100, above every hand-built APK. A
   later hand build needs a higher code than the installed one.
+
+Publisher branding and privacy material for a release come from private configuration. See
+[ADR 0011](0011-private-publisher-configuration.md).

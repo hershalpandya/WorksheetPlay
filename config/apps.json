@@ -2,7 +2,7 @@
   "apps": [
     {
       "id": "petits-pas",
-      "name": "Petits Pas",
+      "name": "Jeux pour enfants",
       "applicationId": "be.hershalpandya.appforkids",
       "locale": "fr-BE",
       "schoolSystem": "fwb",
@@ -11,7 +11,7 @@
     },
     {
       "id": "kleine-stapjes",
-      "name": "Kleine Stapjes",
+      "name": "Leerspelletjes",
       "applicationId": "be.hershalpandya.appforkids.kleinestapjes",
       "locale": "nl-BE",
       "schoolSystem": "flanders",
@@ -34,7 +34,7 @@
     },
     {
       "id": "little-steps",
-      "name": "Little Steps",
+      "name": "Learning Games",
       "applicationId": "be.hershalpandya.appforkids.littlesteps",
       "locale": "en-IN",
       "schoolSystem": "cbse",
