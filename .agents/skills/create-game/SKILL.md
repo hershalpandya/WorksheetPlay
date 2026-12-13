@@ -67,15 +67,17 @@ for verb practice and the [feedback wording rules](../../../docs/feedback-wordin
 - Ask an explicit question in every prompt. Teach unfamiliar words earlier or gloss them in
   context. Show a new verb form's link to its infinitive before asking the child to recognise it.
 - Vary the task for each concept. Use fill-the-gap, picture-to-answer, matching or a verb table
-  with a gap through the supported mechanics. Snail stories and sort-into-baskets are pending
-  [#222](https://github.com/hershalpandya/WorksheetPlay/issues/222),
-  [#223](https://github.com/hershalpandya/WorksheetPlay/issues/223) and
-  [#224](https://github.com/hershalpandya/WorksheetPlay/issues/224). Once all three are merged,
-  add a short snail story and use sort-into-baskets where it fits.
+  with a gap through the supported mechanics. Use [sorting](../../../docs/game-mechanics.md#sorting)
+  when the child puts each item into one of two or three groups (masculine or feminine, odd or
+  even, living or not). Snail stories are pending
+  [#222](https://github.com/hershalpandya/WorksheetPlay/issues/222) and
+  [#224](https://github.com/hershalpandya/WorksheetPlay/issues/224). Once both are merged, add a
+  short snail story.
 - Give every question three forms with different wording. For tap-to-choose, write the base
   question and two variations, with equivalent skill and difficulty. For matching, provide the
-  base set and two equally sized `pairVariations` sets with different words. The engine picks forms
-  at random for each new round, per question or per matching set. Shuffle question order only
+  base set and two equally sized `pairVariations` sets with different words. For sorting, provide
+  two `itemVariations` sets with as many items, sorted into the same baskets. The engine picks
+  forms at random for each new round, per question or per set. Shuffle question order only
   when questions stand alone. Check answer positions across forms and use picture descriptions
   that keep the answer hidden.
 
