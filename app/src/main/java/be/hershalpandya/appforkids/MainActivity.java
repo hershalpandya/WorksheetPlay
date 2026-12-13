@@ -1543,9 +1543,12 @@ public final class MainActivity extends Activity {
         presentTile(itemTiles[i], item.text, item.presentation("text"));
         words.add(itemTiles[i]);
       }
-      // Fill the last row, so every card keeps the same width.
+      // Fill the last row, so every card keeps the same width. A plain View at WRAP_CONTENT takes
+      // all the height on offer on a device and pushed the baskets off the board, so it has none.
       for (int i = items.size(); i % perRow != 0; i++) {
-        cell(row, new View(MainActivity.this), i % perRow < perRow - 1);
+        View gap = new View(MainActivity.this);
+        cell(row, gap, i % perRow < perRow - 1);
+        gap.getLayoutParams().height = 0;
       }
 
       heading(panes.end, getString(R.string.baskets), 20);
