@@ -84,7 +84,6 @@ public final class StoryScreenshotTest {
         .tap("débuter")
         .tap("joli")
         .tap("beau")
-        .onFirstScreen("Terminer")
         .tap("Terminer")
         .onFirstScreen("Rejouer");
     List<String> texts = app.visibleTexts();

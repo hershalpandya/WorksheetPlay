@@ -16,6 +16,7 @@ from release_snapshot import capture  # noqa: E402
 from worksheet_drafts import readable_key  # noqa: E402
 
 GAMES = REPO / "app/src/petitsPas/assets/games"
+SORTING = REPO / "tests/fixtures/les-nombres-a-ranger.json"
 NBSP, NNBSP = "\u00a0", "\u202f"
 STORY = {
     "intro": f"Aide l’escargot à traverser la rivière{NBSP}: chaque bonne réponse pose une pierre.",
@@ -28,18 +29,19 @@ class GameStoryTest(unittest.TestCase):
         self.vocabulary = AppVocabulary.for_app("petits-pas")
         self.questions: dict[str, Any] = read_json(GAMES / "compter-les-etoiles.json")
         self.pairs: dict[str, Any] = read_json(GAMES / "les-mots-de-meme-sens.json")
+        self.sorting: dict[str, Any] = read_json(SORTING)
 
     def with_story(self, game: dict[str, Any], story: Any = STORY) -> dict[str, Any]:
         return {**copy.deepcopy(game), "story": copy.deepcopy(story)}
 
     def test_a_story_validates_for_every_mechanic(self) -> None:
-        for game in (self.questions, self.pairs):
+        for game in (self.questions, self.pairs, self.sorting):
             with self.subTest(type=game["type"]):
                 checked = validate_game(self.with_story(game), "story", self.vocabulary)
                 self.assertEqual(STORY, checked["story"])
 
     def test_games_without_a_story_validate_unchanged(self) -> None:
-        for game in (self.questions, self.pairs):
+        for game in (self.questions, self.pairs, self.sorting):
             self.assertEqual(game, validate_game(copy.deepcopy(game), "plain", self.vocabulary))
 
     def test_each_malformed_story_is_rejected_with_its_field(self) -> None:
@@ -85,6 +87,11 @@ class GameStoryTest(unittest.TestCase):
             key.index(f"- Completion: {self.questions['completionMessage']}") + 1, ending
         )
         self.assertNotIn("Story", readable_key(self.questions))
+
+    def test_a_sorting_answer_key_shows_the_story(self) -> None:
+        key = readable_key(self.with_story(self.sorting))
+        self.assertIn(f"- Story intro: {STORY['intro']}", key)
+        self.assertIn(f"- Story ending: {STORY['ending']}", key)
 
     def test_a_snapshot_lists_story_clips_as_optional(self) -> None:
         assets = capture(self.with_story(self.pairs), self.vocabulary)["snapshot"]["assets"]
