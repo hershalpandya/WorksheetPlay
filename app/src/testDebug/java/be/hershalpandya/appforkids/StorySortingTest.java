@@ -1,5 +1,7 @@
 package be.hershalpandya.appforkids;
 
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -34,6 +36,27 @@ public final class StorySortingTest {
     app.tap("Terminer");
     assertTrue(app.hasText(draft.getString("completionMessage")));
     assertTrue(app.hasText(ENDING));
+  }
+
+  @Test
+  public void theSnailTellingTheEndingCheersOnceAndNotAfterRotation() throws Exception {
+    JSONObject draft = SortingRoundTest.fixture("les-nombres-a-ranger");
+    draft.put("story", new JSONObject().put("intro", INTRO).put("ending", ENDING));
+    Files.write(draftFile(), draft.toString().getBytes(StandardCharsets.UTF_8));
+
+    AppScreens app = new AppScreens(Device.TABLET_100).launch().tap("Les nombres à ranger");
+    // The screen tests keep the cheer off; this test is about it (#221).
+    Cheer.enabled = true;
+    app.tap("Jouer");
+    app.tap("2").tap("moins de 5").tap("7").tap("5 ou plus");
+    app.tap("4").tap("moins de 5").tap("5").tap("5 ou plus");
+    app.tap("Terminer");
+    assertTrue(app.hasText(ENDING));
+    assertNotNull("the story's snail cheers at the end", app.cheer());
+
+    app.rotate();
+    assertTrue(app.hasText(ENDING));
+    assertNull("a rotation does not replay the cheer", app.cheer());
   }
 
   private static Path draftFile() {

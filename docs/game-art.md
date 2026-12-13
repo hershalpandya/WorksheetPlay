@@ -11,13 +11,13 @@ only a short English description of each picture, never names, worksheets or pro
 
 ## Where pictures appear
 
-| Picture                    | Where                                             | Rule                                                 |
-| -------------------------- | ------------------------------------------------- | ---------------------------------------------------- |
-| `argile/backdrop.webp`     | Behind every screen, fixed while the page scrolls | Calm centre; decoration only at the edges and bottom |
-| `argile/mascot.webp`       | Beside the app name, instructions and retry hints | Decorative and hidden from TalkBack                  |
-| `argile/mascot-cheer.webp` | With a right answer and at the end of a game      | Brief and still; no animation or prize announcement  |
-| `argile/star.webp`         | In place of each `★` in a counting row            | Simple, no face; the row keeps its accessible name   |
-| `games/<game id>.webp`     | On the game's card, on its subject's colour       | Shows the activity, never an answer                  |
+| Picture                    | Where                                             | Rule                                                                                                     |
+| -------------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `argile/backdrop.webp`     | Behind every screen, fixed while the page scrolls | Calm centre; decoration only at the edges and bottom                                                     |
+| `argile/mascot.webp`       | Beside the app name, instructions and retry hints | Decorative and hidden from TalkBack                                                                      |
+| `argile/mascot-cheer.webp` | With a right answer and at the end of a game      | One silent hop and wiggle under 1 s, drawn in code; still when animations are off; no prize announcement |
+| `argile/star.webp`         | In place of each `★` in a counting row            | Simple, no face; the row keeps its accessible name                                                       |
+| `games/<game id>.webp`     | On the game's card, on its subject's colour       | Shows the activity, never an answer                                                                      |
 
 A `visualRows` entry that starts with `Verbe :` appears as plain text below the prompt.
 A row made only of `★` and spaces shows the shared clay stars. Other rows show their characters

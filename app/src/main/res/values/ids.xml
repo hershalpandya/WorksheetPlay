@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- The cheer playing on the snail's picture (#221), so tests can find it. -->
+  <item name="cheer" type="id" />
+</resources>

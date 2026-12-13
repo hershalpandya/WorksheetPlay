@@ -120,6 +120,12 @@ public final class MainActivity extends Activity {
   private ReadAloudSpeakers speakers;
   private LocalData.Child selectedChild;
 
+  /**
+   * True only while a screen is drawn right after the child's own answer or finish, so the snail
+   * cheers then and stays still when the same screen is rebuilt, as after a rotation (#221).
+   */
+  private boolean cheerEarned;
+
   /** Replaced by screenshot tests so the parent check asks a known question. */
   static Random parentQuestions = new Random();
 
@@ -383,7 +389,8 @@ public final class MainActivity extends Activity {
     else timer.stop(SystemClock.elapsedRealtime());
     if (leavingRound) saveProgress();
     startSpeakerScreen();
-    render();
+    // Only a finished round reaches the end screen through show(), so its snail cheers once.
+    render(next == Screen.COMPLETE);
     if (next == Screen.INSTRUCTIONS) {
       playAutomatically(gameClip(game, "instructions"), game.instructions);
     }
@@ -414,7 +421,20 @@ public final class MainActivity extends Activity {
     render(false);
   }
 
-  private void render(boolean announceFeedback) {
+  /**
+   * Draws the current screen. {@code fresh} is true when the child's own answer or finish led here,
+   * so the feedback is announced and the snail cheers; a rebuild of the same screen passes false.
+   */
+  private void render(boolean fresh) {
+    cheerEarned = fresh;
+    try {
+      renderScreen(fresh);
+    } finally {
+      cheerEarned = false;
+    }
+  }
+
+  private void renderScreen(boolean fresh) {
     updateBackCallback();
     LinearLayout content = screen.isGame() ? page(Width.GAME) : page(Width.READING);
     // Only on the game list: during a game, a stray tap here would lose the round.
@@ -599,18 +619,19 @@ public final class MainActivity extends Activity {
         } else if (game.type == GameDefinition.Type.SORTING) {
           new SortingBoard(content);
         } else {
-          renderRound(content, announceFeedback);
+          renderRound(content, fresh);
         }
         break;
       case COMPLETE:
         Panes complete = panes(content, 3, 2);
         speakers.add(heading(complete.start, getString(R.string.game_over), 42), "game-over");
         present(body(complete.start, game.completionMessage), game.completionPresentation);
-        if (game.story != null) {
-          storyLine(complete.start, game.story.ending(), true);
-        } else {
-          mascot(complete.start, true, 230);
-        }
+        // The story's ending, told by the snail, takes the place of the standalone snail.
+        ImageView cheering =
+            game.story != null
+                ? storyLine(complete.start, game.story.ending(), true)
+                : mascot(complete.start, true, 230);
+        Cheer.play(cheering, cheerEarned);
         speakers.add(
             button(
                 complete.end,
@@ -1543,6 +1564,7 @@ public final class MainActivity extends Activity {
     private final TextView selection;
     private final LinearLayout goodCard;
     private final TextView goodFeedback;
+    private final ImageView goodGuide;
     private final LinearLayout retryCard;
     private final TextView retryFeedback;
     private final Button finish;
@@ -1608,7 +1630,9 @@ public final class MainActivity extends Activity {
 
       // Green with the cheering guide for a sorted card, yellow with the waiting guide for a hint.
       goodCard = holder(status);
-      goodFeedback = body(feedbackCard(goodCard, true), "");
+      FeedbackCard good = feedbackCardWithGuide(goodCard, true);
+      goodFeedback = body(good.words(), "");
+      goodGuide = good.guide();
       retryCard = holder(status);
       retryFeedback = body(feedbackCard(retryCard, false), "");
       for (TextView feedback : List.of(goodFeedback, retryFeedback)) {
@@ -1666,6 +1690,8 @@ public final class MainActivity extends Activity {
       saveProgress();
       boolean correct = sorting.isSorted(item);
       refresh();
+      // The card shows and hides in place, so the cheer starts here, after the child's sort.
+      if (correct) Cheer.play(goodGuide, true);
       if (hadKeyboardFocus && correct) moveKeyboardFocus();
       String message = sorting.feedbackMessage();
       selection.announceForAccessibility(correct ? sortedLabel(item) + ". " + message : message);
@@ -2042,14 +2068,27 @@ public final class MainActivity extends Activity {
    * waiting for a retry. The words and symbol say which, so colour is never the only cue.
    */
   private LinearLayout feedbackCard(LinearLayout parent, boolean correct) {
+    FeedbackCard card = feedbackCardWithGuide(parent, correct);
+    if (correct) Cheer.play(card.guide(), cheerEarned);
+    return card.words();
+  }
+
+  /** Where a feedback card's words go, and its guide, or null on a narrow screen. */
+  private record FeedbackCard(LinearLayout words, ImageView guide) {}
+
+  private FeedbackCard feedbackCardWithGuide(LinearLayout parent, boolean correct) {
     LinearLayout card = card(parent, c.surface());
     card.setBackground(feedbackBackground(correct));
-    if (!wideScreen()) return card;
+    if (!wideScreen()) return new FeedbackCard(card, null);
     LinearLayout row = new LinearLayout(this);
     row.setOrientation(LinearLayout.HORIZONTAL);
     row.setGravity(Gravity.CENTER_VERTICAL);
     row.setBaselineAligned(false);
     card.addView(row, new LinearLayout.LayoutParams(-1, -2));
+    // The cheering snail's hop rises into the card's padding rather than being cut off.
+    card.setClipToPadding(false);
+    card.setClipChildren(false);
+    row.setClipChildren(false);
     ImageView guide = picture(Look.mascot(correct));
     if (guide != null) {
       LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(76), dp(76));
@@ -2059,7 +2098,7 @@ public final class MainActivity extends Activity {
     LinearLayout words = new LinearLayout(this);
     words.setOrientation(LinearLayout.VERTICAL);
     row.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
-    return words;
+    return new FeedbackCard(words, guide);
   }
 
   private Drawable feedbackBackground(boolean correct) {
@@ -2133,22 +2172,27 @@ public final class MainActivity extends Activity {
     return view;
   }
 
-  /** The guide, on a wide screen only, where it sits beside the task and never in it (C4). */
-  private void mascot(LinearLayout parent, boolean cheering, int height) {
-    if (!wideScreen()) return;
+  /**
+   * The guide, on a wide screen only, where it sits beside the task and never in it (C4). Returns
+   * it, or null when none is shown.
+   */
+  private ImageView mascot(LinearLayout parent, boolean cheering, int height) {
+    if (!wideScreen()) return null;
     ImageView guide = picture(Look.mascot(cheering));
-    if (guide == null) return;
+    if (guide == null) return null;
     LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(height));
     params.topMargin = dp(16);
     parent.addView(guide, params);
+    return guide;
   }
 
   /**
    * A story line told by the guide: on a wide screen the snail stands beside it, waiting before
    * play and cheering after it; on a phone the words stand alone (C4). The line gets a 🔊 only when
-   * its own clip, such as {@code game-<id>-story-intro}, is approved.
+   * its own clip, such as {@code game-<id>-story-intro}, is approved. Returns the snail, or null
+   * when none is shown.
    */
-  private void storyLine(LinearLayout parent, String line, boolean ending) {
+  private ImageView storyLine(LinearLayout parent, String line, boolean ending) {
     LinearLayout card = card(parent, c.surface());
     LinearLayout words = card;
     ImageView guide = wideScreen() ? picture(Look.mascot(ending)) : null;
@@ -2158,6 +2202,10 @@ public final class MainActivity extends Activity {
       row.setGravity(Gravity.CENTER_VERTICAL);
       row.setBaselineAligned(false);
       card.addView(row, new LinearLayout.LayoutParams(-1, -2));
+      // The cheering snail's hop rises into the card's padding rather than being cut off.
+      card.setClipToPadding(false);
+      card.setClipChildren(false);
+      row.setClipChildren(false);
       int size = ending ? 150 : 110;
       LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(size), dp(size));
       params.setMarginEnd(dp(16));
@@ -2167,6 +2215,7 @@ public final class MainActivity extends Activity {
       row.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
     }
     speakers.add(body(words, line), gameClip(game, ending ? "story-ending" : "story-intro"));
+    return guide;
   }
 
   /** Where a game card's title button goes, and where its labels and result go. */

@@ -2,6 +2,7 @@ package be.hershalpandya.appforkids;
 
 import static org.robolectric.Shadows.shadowOf;
 
+import android.animation.ValueAnimator;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.graphics.Rect;
@@ -11,6 +12,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import com.github.takahirom.roborazzi.RoborazziKt;
@@ -63,6 +65,9 @@ final class AppScreens {
     SystemBars.simulate(Device.STATUS_BAR_DP, Device.NAVIGATION_BAR_DP);
     // A fixed seed keeps the parent check's question, and so its screenshot, the same each run.
     MainActivity.parentQuestions = new Random(52);
+    // Still screens: Robolectric plays the snail's cheer by moving the clock, which would change
+    // the play time and read-aloud rings the screenshots record. SnailCheerTest turns it on.
+    Cheer.enabled = false;
     controller = Robolectric.buildActivity(MainActivity.class).setup();
     activity = controller.get();
     idle();
@@ -243,6 +248,30 @@ final class AppScreens {
     }
     idle();
     return this;
+  }
+
+  /** The cheer started on a picture on screen, such as the snail's (#221), or null. */
+  ValueAnimator cheer() {
+    idle();
+    View cheering =
+        find(
+            activity.getWindow().getDecorView(),
+            view -> view instanceof ImageView && view.getTag(R.id.cheer) != null);
+    return cheering == null ? null : (ValueAnimator) cheering.getTag(R.id.cheer);
+  }
+
+  /** Whether a picture on screen, such as the snail, is moved or turned from its place (#221). */
+  boolean pictureMoves() {
+    return find(
+            activity.getWindow().getDecorView(),
+            view ->
+                view instanceof ImageView
+                    && (view.getTranslationX() != 0
+                        || view.getTranslationY() != 0
+                        || view.getRotation() != 0
+                        || view.getScaleX() != 1
+                        || view.getScaleY() != 1))
+        != null;
   }
 
   AppScreens noDialogOpen() {
