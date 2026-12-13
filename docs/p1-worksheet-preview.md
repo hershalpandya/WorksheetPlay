@@ -4,7 +4,7 @@ Crop or cover names, school identifiers and unrelated handwriting before attachi
 
 Open Codex in the AppForKids checkout and send a request like this with the redacted pages or a transcription.
 
-> Use `$worksheet-to-game` to make a P1 game in French from the attached JPG or PNG pages, or the attached scanned PDF. Practise counting two groups together with totals up to 10. Use numerals for the answers, a short worked example, large visual cues and a helpful retry hint. Use two or three questions and give the child time to think.
+> Use `$create-game` to make a P1 game in French from the attached JPG or PNG pages, or the attached scanned PDF. Practise counting two groups together with totals up to 10. Use numerals for the answers, a short worked example, large visual cues and a helpful retry hint. Use two or three questions and give the child time to think.
 >
 > Tell me what you read with a page and item reference for each exercise. Flag unreadable, missing or conflicting information and use the clear exercises for the first draft. Ask me to confirm any doubtful items you want to include. Give me a JSON draft and a separate answer key listing each question, its visual rows and choices, the solution, the success feedback and the retry hint. Keep the files in my private worksheet folder. Use the preview workflow in this guide to make the draft playable.
 

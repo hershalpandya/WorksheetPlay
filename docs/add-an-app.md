@@ -64,8 +64,8 @@ what drafting and review need ([Kleine Stapjes](../app/src/kleineStapjes/) is th
   a `plural` rule if its small counts don't follow English (French says « 0 point »), and, before recording read-aloud clips, a `SpeechLanguage` for the app's locale. Add it to
   `LANGUAGES` in `scripts/languages.py`. `scripts/check_typography.py --language <code>` then
   checks drafts in it.
-- A language review skill and level guidance, and a row for the app in the
-  [worksheet skill](../.agents/skills/worksheet-to-game/SKILL.md)'s table.
+- A language review skill named in the route's review requirements, and a level-guidance entry in the
+  [create-game skill](../.agents/skills/create-game/SKILL.md).
 
 ## Release your app
 

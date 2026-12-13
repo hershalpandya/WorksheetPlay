@@ -24,35 +24,22 @@ Photograph the pages in order or scan them to a PDF. Make working copies and cro
 
 Try this request with the sample [page 1](samples/parent-handoff/worksheet-page-1.png) and [page 2](samples/parent-handoff/worksheet-page-2.png). For your own material, replace P1, the skill and the teaching constraints. For a P3 example with pairs, see the [matching request](p3-worksheet-preview.md#sample-parent-request).
 
-> Use `$worksheet-to-game` to make a short French P1 game for Petits Pas from the attached pages. Practise choosing which of two rows has more counters, or whether there are as many in both. Use two questions, a worked example and a helpful retry hint. Use the choices « En haut », « En bas » and « Autant ». Skip exercises that ask the child to draw and give the child time to think.
+> Use `$create-game` to make a short French P1 game for Petits Pas from the attached pages. Practise choosing which of two rows has more counters, or whether there are as many in both. Use two questions, a worked example and a helpful retry hint. Use the choices « En haut », « En bas » and « Autant ». Skip exercises that ask the child to draw and give the child time to think.
 >
-> Tell me what you read with page and item references. Flag missing or conflicting information. Ask me about uncertain items and use the clear ones for the first draft. Give me a playable preview and an answer key for this revision with the diagrams, choices, correct answers and feedback. Save the draft and review in my private worksheet folder. Wait for my approval before including a draft in a release.
+> Tell me what you read with page and item references. Flag missing or conflicting information. Ask me about uncertain items and use the clear ones for the first draft. Play the draft on the emulator against its answer key, including the diagrams, choices, correct answers and feedback. Save the draft and review in my private worksheet folder.
+
+For an agent-led game run, the [create-game skill](../.agents/skills/create-game/SKILL.md)
+covers the reviews, emulator playthroughs and merge. Use the rest of this handoff when you want to
+review and approve a private draft yourself.
 
 Compare the source review with the pages. For the sample, the agent can use page 1 items A and B while it asks about a possible sixth counter on page 2 item C. For your own batch, confirm the exact item and supply the corrected text or diagram. Review the answer key by counting or solving each exercise yourself. Read the language review in the source review and answer key, and decide each point marked **uncertain, for the parent**, such as a France-only word copied from the worksheet or a second defensible answer.
 
 ### Symbols and read-aloud for worksheet drafts
 
-After the French language review, decide where a symbol or spoken text helps the child work
-independently. For P1, start with the prompt and retry hint. Read choices aloud if reading them is
-outside the learning goal. For P3, consider reading the instructions and feedback while keeping
-word tiles text-only when the exercise assesses reading or vocabulary. Choose symbols that signal
-the task or its state without revealing an answer or making paired tiles look alike.
-
-Record the rationale in the private source review and answer key. For each symbol or clip, list
-the worksheet item or draft field, exact displayed text, symbol or clip key, and approval status
-for audio. Record when the game needs neither. Put the chosen symbols and approved clip keys in
-the draft's [worksheet presentation fields](read-aloud.md#worksheet-presentation).
-
-Generate the selected speech with Gemini and the Kore voice. Keep the MP3s and generation
-settings with the private draft while the parent checks exact wording, pronunciation and clean
-speech. Regenerate and request approval when the text changes. Once approved, rebuild the preview
-with the recorded clips and check the expected 🔊 and symbols while playing offline.
-See [Generate and approve](read-aloud.md#generate-and-approve).
-
-Every new game also gets a card picture drawn with Gemini. The parent checks that it shows the
-activity, not the answer, and has no letters or numbers, then approves it with the draft. The
-parent picks the app's look in « Espace parents » › « Apparence ». See
-[Looks and game pictures](game-art.md).
+Put symbols where they help the child recognise the task or its state and use approved clip keys
+in the [worksheet presentation fields](read-aloud.md#worksheet-presentation). Keep the exact text,
+keys and approval evidence in the private source review. Rebuild the preview and check the 🔊
+controls while playing offline. See [game pictures](game-art.md) for the shared clay artwork.
 
 ## Play the preview and request changes
 

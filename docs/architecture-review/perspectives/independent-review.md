@@ -2,6 +2,8 @@
 
 # Independent review of docs/architecture-review/
 
+References to the former worksheet authoring skill describe the workflow before create-game.
+
 Reviewer: independent Opus agent, read-only. Date: 2026-12-12.
 Scope: plan.html, findings.html, diagrams.html, possibilities.html, audio-hosting.html and perspectives/*.md, checked against the code, ADRs, skills, GLOSSARY.md and the owner's original request (plan.html, "The original request").
 
@@ -35,7 +37,7 @@ Overall: the review is careful, mostly accurate on code facts, and answers all e
 | `allowBackup=false`, every domain excluded for cloud and device transfer                                                                  | `data_extraction_rules.xml`                                                                          |
 | 7 local skills + 39 imported in `skills-lock.json`                                                                                        | 46 folders, 39 lock entries                                                                          |
 | No CODEOWNERS, no tracked `.claude/settings.json`                                                                                         | confirmed                                                                                            |
-| `worksheet-to-game` line 75 "all four looks"; lines 44–51 three forms                                                                     | confirmed                                                                                            |
+| the former worksheet authoring skill line 75 "all four looks"; lines 44–51 three forms                                                    | confirmed                                                                                            |
 | `pick-up-github-issue` 34–38 agent review stands in for approval; it merges itself                                                        | confirmed                                                                                            |
 | `SECURITY.md` is the GitHub template                                                                                                      | confirmed                                                                                            |
 | `MainActivity` about 2,100 lines; `child-selection-privacy-proposal.md` stale ("no child profiles yet")                                   | 2,103 lines; line 3                                                                                  |
