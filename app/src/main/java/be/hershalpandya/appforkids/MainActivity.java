@@ -1985,7 +1985,11 @@ public final class MainActivity extends Activity {
     identityParams.setMarginStart(dp(guide != null ? 12 : 0));
     brand.addView(identity, identityParams);
     if (BuildConfig.PREVIEW) {
-      body(content, previewMessage);
+      // On a plate like the panes, so it reads on every part of the clay backdrop (#210).
+      TextView note = body(content, previewMessage);
+      note.setBackground(rounded(c.surface(), 12));
+      note.setPadding(dp(12), dp(4), dp(12), dp(4));
+      note.getLayoutParams().width = LinearLayout.LayoutParams.WRAP_CONTENT;
     }
     return content;
   }
