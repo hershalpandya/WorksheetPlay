@@ -44,6 +44,23 @@ public final class PreviewScreenshotTest {
     captureDraft("les-mots-classifies.json", "preview-multi-topic");
   }
 
+  /** The sorting board (#223): three baskets and six cards, with a hint, then a sorted card. */
+  @Test
+  public void sortingBoard() throws IOException {
+    GameRound.shuffler = new java.util.Random(0);
+    Path draft =
+        RuntimeEnvironment.getApplication().getFilesDir().toPath().resolve("worksheet-draft.json");
+    Files.copy(Path.of("..", "tests", "fixtures", "les-syllabes-a-ranger.json"), draft);
+    try {
+      AppScreens app = new AppScreens(device).launch().tap("Les syllabes à ranger").tap("Jouer");
+      String word = app.hasText("chat") ? "chat" : "lit";
+      app.tap(word).tap("2 syllabes").capture("sorting-hint");
+      app.tap("1 syllabe").capture("sorting-sorted");
+    } finally {
+      Files.delete(draft);
+    }
+  }
+
   private void captureDraft(String fixture, String state) throws IOException {
     Path draft =
         RuntimeEnvironment.getApplication().getFilesDir().toPath().resolve("worksheet-draft.json");

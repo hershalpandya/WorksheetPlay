@@ -139,6 +139,7 @@ text through the [worksheet presentation fields](#worksheet-presentation).
 | Instructions   | the game's title, instructions and worked example, `play`, `back-to-catalogue`                                                                     |
 | Round (P1)     | `next` or `finish` once answered, `back-to-catalogue`                                                                                              |
 | Round (P3)     | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                                                                  |
+| Sorting round  | `finish` when done, `back-to-catalogue`; « Touche une carte, puis son panier. » has no clip yet                                                    |
 | End of game    | `game-over`, `replay`, `back-to-catalogue`                                                                                                         |
 
 A score line is read in parts: « Meilleur score » or « En cours », the number, « sur », then the

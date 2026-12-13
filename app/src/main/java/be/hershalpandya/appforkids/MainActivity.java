@@ -590,6 +590,8 @@ public final class MainActivity extends Activity {
       case ROUND:
         if (game.type == GameDefinition.Type.MATCHING) {
           new MatchingBoard(content);
+        } else if (game.type == GameDefinition.Type.SORTING) {
+          new SortingBoard(content);
         } else {
           renderRound(content, announceFeedback);
         }
@@ -1353,7 +1355,9 @@ public final class MainActivity extends Activity {
         add(right, rightTiles[rightIndex], 8);
         presentTile(rightTiles[rightIndex], rightPair.right, rightPair.presentation("right"));
       }
-      keepWordsWhole(board);
+      List<Button> tiles = new ArrayList<>(List.of(leftTiles));
+      tiles.addAll(List.of(rightTiles));
+      keepWordsWhole(board, tiles);
       feedbackCard = card(status, c.surface());
       feedback = body(feedbackCard, "");
       speakers.add(
@@ -1372,30 +1376,6 @@ public final class MainActivity extends Activity {
       speakers.add(finish, "finish");
       catalogueButton(status);
       refresh();
-    }
-
-    /**
-     * Shrinks every tile together, a step at a time, while a word would break across two lines («
-     * commence-r » on a phone). It checks after every layout of the board, so the « ● » on a chosen
-     * word is fitted too. The text stays at least 16sp.
-     */
-    private void keepWordsWhole(LinearLayout board) {
-      List<Button> tiles = new ArrayList<>(List.of(leftTiles));
-      tiles.addAll(List.of(rightTiles));
-      board.addOnLayoutChangeListener(
-          (view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            float size = tiles.get(0).getTextSize() / getResources().getDisplayMetrics().density;
-            boolean split = false;
-            for (Button tile : tiles) split |= splitsWord(tile);
-            if (split && size > 16 * getResources().getConfiguration().fontScale) {
-              // After this layout pass: changing the size asks for another one.
-              board.post(
-                  () -> {
-                    for (Button tile : tiles)
-                      tile.setTextSize(TypedValue.COMPLEX_UNIT_DIP, size - 2);
-                  });
-            }
-          });
     }
 
     private LinearLayout column(LinearLayout board, String label, int endMargin) {
@@ -1499,6 +1479,240 @@ public final class MainActivity extends Activity {
         tile.setText("✓ " + label);
         tile.setContentDescription(getString(R.string.matched_word, label));
       }
+    }
+  }
+
+  /**
+   * Shrinks every tile together, a step at a time, while a word would break across two lines («
+   * commence-r » on a phone). It checks after every layout of the board, so the « ● » on a chosen
+   * word is fitted too. The text stays at least 16sp.
+   */
+  private void keepWordsWhole(LinearLayout board, List<Button> tiles) {
+    board.addOnLayoutChangeListener(
+        (view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+          float size = tiles.get(0).getTextSize() / getResources().getDisplayMetrics().density;
+          boolean split = false;
+          for (Button tile : tiles) split |= splitsWord(tile);
+          if (split && size > 16 * getResources().getConfiguration().fontScale) {
+            // After this layout pass: changing the size asks for another one.
+            board.post(
+                () -> {
+                  for (Button tile : tiles) tile.setTextSize(TypedValue.COMPLEX_UNIT_DIP, size - 2);
+                });
+          }
+        });
+  }
+
+  /**
+   * A sorting board (#223): the cards waiting to be sorted, then two or three baskets. The child
+   * taps a card, then its basket. A sorted card leaves the cards to sort and shows under its
+   * basket; a wrong basket keeps the card chosen and shows its hint.
+   */
+  private final class SortingBoard {
+    private final SortingRound sorting = (SortingRound) round;
+    private final List<GameDefinition.Basket> baskets = game.baskets;
+    private final TextView progress;
+    private final PointsCard points;
+    private final TextView selection;
+    private final LinearLayout goodCard;
+    private final TextView goodFeedback;
+    private final LinearLayout retryCard;
+    private final TextView retryFeedback;
+    private final Button finish;
+    private final Button[] itemTiles;
+    private final Button[] basketTiles;
+    private final LinearLayout[] basketContents;
+
+    SortingBoard(LinearLayout content) {
+      // The cards and baskets on one side; the chosen card, feedback and the way out on the other.
+      Panes panes = panes(content, 2, 3);
+      LinearLayout status = panes.start;
+      heading(status, game.title, 34);
+      progress = body(status, "");
+      selection = body(status, "");
+
+      points = new PointsCard(panes.end);
+      heading(panes.end, getString(R.string.items_to_sort), 20);
+      List<GameDefinition.Item> items = sorting.items();
+      itemTiles = new Button[items.size()];
+      int perRow = wideScreen() ? 3 : 2;
+      LinearLayout row = null;
+      List<Button> words = new ArrayList<>();
+      LinearLayout waiting = new LinearLayout(MainActivity.this);
+      waiting.setOrientation(LinearLayout.VERTICAL);
+      add(panes.end, waiting, 0);
+      for (int i = 0; i < items.size(); i++) {
+        if (i % perRow == 0) row = tileRow(waiting);
+        int index = i;
+        GameDefinition.Item item = items.get(i);
+        itemTiles[i] = makeButton(item.text, 28, false, () -> select(index));
+        cell(row, itemTiles[i], i % perRow < perRow - 1);
+        presentTile(itemTiles[i], item.text, item.presentation("text"));
+        words.add(itemTiles[i]);
+      }
+      // Fill the last row, so every card keeps the same width. A plain View at WRAP_CONTENT takes
+      // all the height on offer on a device and pushed the baskets off the board, so it has none.
+      for (int i = items.size(); i % perRow != 0; i++) {
+        View gap = new View(MainActivity.this);
+        cell(row, gap, i % perRow < perRow - 1);
+        gap.getLayoutParams().height = 0;
+      }
+
+      heading(panes.end, getString(R.string.baskets), 20);
+      LinearLayout basketRow = tileRow(panes.end);
+      basketTiles = new Button[baskets.size()];
+      basketContents = new LinearLayout[baskets.size()];
+      for (int b = 0; b < baskets.size(); b++) {
+        int index = b;
+        GameDefinition.Basket basket = baskets.get(b);
+        LinearLayout column = new LinearLayout(MainActivity.this);
+        column.setOrientation(LinearLayout.VERTICAL);
+        cell(basketRow, column, b < baskets.size() - 1);
+        if (basket.picture != null) picture(column, basket.picture, 90);
+        basketTiles[b] = makeButton(basket.label, 26, false, () -> sort(index));
+        add(column, basketTiles[b], 0);
+        presentTile(basketTiles[b], basket.label, basket.presentation());
+        words.add(basketTiles[b]);
+        basketContents[b] = new LinearLayout(MainActivity.this);
+        basketContents[b].setOrientation(LinearLayout.VERTICAL);
+        add(column, basketContents[b], 4);
+      }
+      keepWordsWhole(panes.end, words);
+
+      // Green with the cheering guide for a sorted card, yellow with the waiting guide for a hint.
+      goodCard = holder(status);
+      goodFeedback = body(feedbackCard(goodCard, true), "");
+      retryCard = holder(status);
+      retryFeedback = body(feedbackCard(retryCard, false), "");
+      for (TextView feedback : List.of(goodFeedback, retryFeedback)) {
+        speakers.add(
+            feedback,
+            () -> {
+              String clip = sorting.feedbackPresentation().clip();
+              return clip == null
+                  ? null
+                  : new ReadAloudPlayer.Clip(clip, feedback.getText().toString());
+            });
+      }
+      finish =
+          withSymbol(
+              makeButton(getString(R.string.finish), 26, true, MainActivity.this::finishRound),
+              R.drawable.symbol_finish);
+      add(status, finish, 12);
+      speakers.add(finish, "finish");
+      catalogueButton(status);
+      refresh();
+    }
+
+    private LinearLayout tileRow(LinearLayout parent) {
+      LinearLayout row = new LinearLayout(MainActivity.this);
+      row.setOrientation(LinearLayout.HORIZONTAL);
+      row.setBaselineAligned(false);
+      add(parent, row, 8);
+      return row;
+    }
+
+    private void cell(LinearLayout row, View view, boolean gapAfter) {
+      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
+      if (gapAfter) params.setMarginEnd(dp(8));
+      row.addView(view, params);
+    }
+
+    private LinearLayout holder(LinearLayout parent) {
+      LinearLayout holder = new LinearLayout(MainActivity.this);
+      holder.setOrientation(LinearLayout.VERTICAL);
+      add(parent, holder, 0);
+      return holder;
+    }
+
+    private void select(int index) {
+      sorting.select(index);
+      saveProgress();
+      refresh();
+      selection.announceForAccessibility(selection.getText());
+    }
+
+    private void sort(int basket) {
+      boolean hadKeyboardFocus = basketTiles[basket].hasFocus();
+      int item = sorting.selected();
+      if (!sorting.sort(basket)) return;
+      saveProgress();
+      boolean correct = sorting.isSorted(item);
+      refresh();
+      if (hadKeyboardFocus && correct) moveKeyboardFocus();
+      String message = sorting.feedbackMessage();
+      selection.announceForAccessibility(correct ? sortedLabel(item) + ". " + message : message);
+      readAnswer(correct, item, message, sorting.feedbackPresentation());
+    }
+
+    private String sortedLabel(int item) {
+      GameDefinition.Item sorted = sorting.items().get(item);
+      return getString(R.string.sorted_item, sorted.text, baskets.get(sorted.basket).label);
+    }
+
+    private void moveKeyboardFocus() {
+      if (sorting.isComplete()) {
+        finish.requestFocus();
+        return;
+      }
+      for (Button tile : itemTiles) {
+        if (tile.getVisibility() == View.VISIBLE && tile.requestFocus()) return;
+      }
+    }
+
+    private void refresh() {
+      int selected = sorting.selected();
+      boolean complete = sorting.isComplete();
+      List<GameDefinition.Item> items = sorting.items();
+      progress.setText(
+          getString(R.string.sort_progress, sorting.answeredCount(), sorting.itemCount()));
+      points.show(sorting.pointsLine(), R.plurals.item_points);
+      selection.setText(
+          selected == SortingRound.NO_SELECTION
+              ? getString(R.string.pick_item)
+              : getString(R.string.chosen_item, items.get(selected).text));
+      selection.setVisibility(complete ? View.GONE : View.VISIBLE);
+      for (int i = 0; i < itemTiles.length; i++) {
+        Button tile = itemTiles[i];
+        // A sorted card keeps its place in the grid, so the other cards do not move.
+        tile.setVisibility(sorting.isSorted(i) ? View.INVISIBLE : View.VISIBLE);
+        styleTile(tile, i == selected ? Tile.CHOSEN : Tile.LEFT);
+        if (tile.isSelected() != (i == selected)) {
+          tile.setSelected(i == selected);
+          // A shape as well as the colour shows the chosen card; its name stays the card's text.
+          tile.setText(i == selected ? "● " + items.get(i).text : items.get(i).text);
+          tile.setContentDescription(i == selected ? items.get(i).text : null);
+        }
+      }
+      for (int b = 0; b < basketTiles.length; b++) {
+        boolean available = selected != SortingRound.NO_SELECTION;
+        basketTiles[b].setEnabled(available);
+        basketTiles[b].setFocusable(available);
+        styleTile(basketTiles[b], Tile.RIGHT);
+        basketContents[b].removeAllViews();
+      }
+      for (int i = 0; i < items.size(); i++) {
+        if (!sorting.isSorted(i)) continue;
+        GameDefinition.Item item = items.get(i);
+        TextView chip = text("✓ " + item.text, 22, c.goodInk());
+        chip.setBackground(raised(c.goodSoft(), c.goodDepth(), Look.RADIUS, 2, 2));
+        chip.setPadding(dp(12), dp(6), dp(12), dp(6));
+        chip.setGravity(Gravity.CENTER);
+        chip.setContentDescription(sortedLabel(i));
+        add(basketContents[item.basket], chip, 6);
+      }
+      String message = sorting.feedbackMessage();
+      boolean hint = message != null && selected != SortingRound.NO_SELECTION;
+      boolean cheer = message != null && !hint;
+      goodFeedback.setText(cheer ? message : null);
+      retryFeedback.setText(hint ? message : null);
+      int symbol = sorting.feedbackPresentation().symbol();
+      setSymbol(goodFeedback, cheer ? symbol : 0);
+      setSymbol(retryFeedback, hint ? symbol : 0);
+      goodCard.setVisibility(cheer ? View.VISIBLE : View.GONE);
+      retryCard.setVisibility(hint ? View.VISIBLE : View.GONE);
+      finish.setVisibility(complete ? View.VISIBLE : View.GONE);
+      speakers.refresh();
     }
   }
 
@@ -1771,7 +1985,11 @@ public final class MainActivity extends Activity {
     identityParams.setMarginStart(dp(guide != null ? 12 : 0));
     brand.addView(identity, identityParams);
     if (BuildConfig.PREVIEW) {
-      body(content, previewMessage);
+      // On a plate like the panes, so it reads on every part of the clay backdrop (#210).
+      TextView note = body(content, previewMessage);
+      note.setBackground(rounded(c.surface(), 12));
+      note.setPadding(dp(12), dp(4), dp(12), dp(4));
+      note.getLayoutParams().width = LinearLayout.LayoutParams.WRAP_CONTENT;
     }
     return content;
   }

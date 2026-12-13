@@ -127,6 +127,37 @@ final class ExerciseProgress {
         0);
   }
 
+  /**
+   * A sorting round's place. It keeps the board fields matching uses: the sorted items in {@code
+   * matchedPairs}, the chosen item in {@code selectedPair} and the hint in {@code
+   * matchingFeedback}.
+   */
+  static ExerciseProgress sorting(
+      int revision,
+      List<Integer> sorted,
+      List<Integer> attempts,
+      int selected,
+      String feedback,
+      int variant) {
+    return new ExerciseProgress(
+        revision,
+        GameDefinition.Type.SORTING,
+        0,
+        GameRound.Feedback.NONE,
+        attempts,
+        sorted,
+        selected,
+        feedback,
+        List.of(),
+        variant == 0 ? List.of() : List.of(variant),
+        0);
+  }
+
+  /** Whether this place is for a board of tiles, matching or sorting, rather than questions. */
+  private static boolean isBoard(GameDefinition.Type type) {
+    return type != GameDefinition.Type.TAP_TO_CHOOSE;
+  }
+
   JSONObject toJson() throws JSONException {
     JSONObject value = new JSONObject();
     value.put("revision", revision);
@@ -165,7 +196,7 @@ final class ExerciseProgress {
     List<Integer> variants =
         value.has("variants") ? readArray(value.getJSONArray("variants")) : List.of();
     if (!variants.isEmpty()) {
-      int expected = type == GameDefinition.Type.MATCHING ? 1 : attempts.size();
+      int expected = isBoard(type) ? 1 : attempts.size();
       if (variants.size() != expected) throw new JSONException("Invalid question variants");
       for (int variant : variants) {
         if (variant < 0 || variant > 2) throw new JSONException("Invalid question variants");
@@ -183,14 +214,14 @@ final class ExerciseProgress {
             || matchingFeedback != null)) {
       throw new JSONException("Invalid question progress");
     }
-    if (type == GameDefinition.Type.MATCHING
+    if (isBoard(type)
         && (questionIndex != 0
             || feedback != GameRound.Feedback.NONE
             || selected < MatchingRound.NO_SELECTION
             || selected >= attempts.size())) {
       throw new JSONException("Invalid matching progress");
     }
-    if (type == GameDefinition.Type.MATCHING) {
+    if (isBoard(type)) {
       for (int index : matched) {
         if (index < 0
             || index >= attempts.size()
