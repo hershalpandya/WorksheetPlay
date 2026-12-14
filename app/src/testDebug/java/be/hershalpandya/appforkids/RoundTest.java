@@ -109,6 +109,29 @@ public final class RoundTest {
     assertNull("a matched pair needs a try", Round.resume(pairs, matchedUntried));
   }
 
+  @Test
+  public void shuffledRoundExposesOriginalSourceIndex() throws Exception {
+    JSONObject shuffled =
+        starter("compter-les-etoiles", "mathematics", "counting")
+            .put("vocabularyVersion", 3)
+            .put("questionOrder", "shuffled");
+    GameDefinition definition = load(shuffled);
+    GameRound.shuffler = new Random(3);
+    GameRound round = new GameRound(definition);
+    for (int i = 0; i < 20 && round.order().equals(List.of(0, 1, 2)); i++) {
+      round = new GameRound(definition);
+    }
+
+    List<Integer> order = round.order();
+    for (int i = 0; i < order.size(); i++) {
+      assertEquals(i, round.questionIndex());
+      assertEquals((int) order.get(i), round.sourceIndex());
+      assertEquals(definition.questions.get(order.get(i)), round.question());
+      round.answer(round.question().answer);
+      if (!round.isLastQuestion()) round.advanceToNextQuestion();
+    }
+  }
+
   /** The place as it is stored: through its JSON, as {@link LocalData} keeps it. */
   private static ExerciseProgress saved(Round round) throws Exception {
     return ExerciseProgress.fromJson(new JSONObject(round.progress().toJson().toString()));

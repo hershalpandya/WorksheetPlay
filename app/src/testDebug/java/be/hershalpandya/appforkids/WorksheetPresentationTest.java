@@ -11,16 +11,25 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.junit.After;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
+import org.robolectric.shadows.ShadowLog;
+import org.robolectric.shadows.ShadowMediaPlayer;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35)
 public final class WorksheetPresentationTest {
+  @After
+  public void resetTestHooks() {
+    GameRound.shuffler = new java.util.Random();
+    ShadowMediaPlayer.resetStaticState();
+  }
+
   @Test
   public void previewReadsApprovedPromptAndRetryButSkipsMismatchedChoice() throws Exception {
     String id = "compter-les-etoiles";
@@ -264,6 +273,46 @@ public final class WorksheetPresentationTest {
     AppScreens app = preview(draft, draft.getString("title"), Device.PHONE_100);
     app.capture("question-text-cue");
     app.tap("allons").tap("Suivant").capture("question-no-visual");
+  }
+
+  @Test
+  public void shuffledPreviewReadsRetryClipForOriginalQuestionSlot() throws Exception {
+    ShadowMediaPlayer.setMediaInfoProvider(ds -> new ShadowMediaPlayer.MediaInfo(500, 0));
+    JSONObject draft =
+        starter("compter-les-etoiles", "mathematics", "counting")
+            .put("vocabularyVersion", 3)
+            .put("questionOrder", "shuffled");
+    GameDefinition game = load(draft);
+    // Find a seed whose first shuffled question is not slot 0.
+    GameRound probe = null;
+    for (int seed = 0; seed < 40; seed++) {
+      GameRound.shuffler = new java.util.Random(seed);
+      probe = new GameRound(game);
+      if (probe.order().get(0) != 0) {
+        GameRound.shuffler = new java.util.Random(seed);
+        break;
+      }
+    }
+    int originalSlot = probe.order().get(0);
+    assertTrue(originalSlot != 0);
+    GameDefinition.Question asked = game.questions.get(originalSlot);
+    String wrongChoice = null;
+    for (String choice : asked.choices) {
+      if (!choice.equals(asked.answer)) {
+        wrongChoice = choice;
+        break;
+      }
+    }
+
+    ShadowLog.clear();
+    AppScreens app = preview(draft, AppScreens.P1_GAME);
+    app.tap(wrongChoice);
+
+    String expectedLog = "Naming game-compter-les-etoiles-retry-" + (originalSlot + 1);
+    boolean found =
+        ShadowLog.getLogsForTag("ReadAloud").stream()
+            .anyMatch(item -> expectedLog.equals(item.msg));
+    assertTrue("Expected " + expectedLog + " in " + ShadowLog.getLogsForTag("ReadAloud"), found);
   }
 
   private static GameDefinition load(JSONObject draft) throws Exception {

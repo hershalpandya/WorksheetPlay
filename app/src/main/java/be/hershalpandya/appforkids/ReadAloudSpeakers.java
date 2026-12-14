@@ -87,7 +87,9 @@ final class ReadAloudSpeakers {
   private final Runnable unlock = this::refresh;
   private final Runnable fill = this::fillRings;
   private Map<List<Clip>, Long> availableAt = Map.of();
+  private Map<List<Clip>, Long> pausedRemaining = Map.of();
   private boolean delaySpeakers;
+  private boolean paused;
   private View marked;
   private Drawable mark;
 
@@ -143,6 +145,35 @@ final class ReadAloudSpeakers {
   void startScreen(boolean delaySpeakers) {
     this.delaySpeakers = delaySpeakers;
     availableAt = Map.of();
+    pausedRemaining = Map.of();
+  }
+
+  /** Freezes waiting speaker deadlines and stops the 10 Hz ring timer while backgrounded. */
+  void pause() {
+    if (paused) return;
+    paused = true;
+    handler.removeCallbacks(unlock);
+    handler.removeCallbacks(fill);
+    long now = SystemClock.uptimeMillis();
+    Map<List<Clip>, Long> remaining = new HashMap<>();
+    for (Map.Entry<List<Clip>, Long> entry : availableAt.entrySet()) {
+      remaining.put(entry.getKey(), Math.max(0L, entry.getValue() - now));
+    }
+    pausedRemaining = remaining;
+  }
+
+  /** Restores frozen speaker deadlines and restarts ring/unlock timers if any wait remains. */
+  void resume() {
+    if (!paused) return;
+    paused = false;
+    long now = SystemClock.uptimeMillis();
+    Map<List<Clip>, Long> resumed = new HashMap<>();
+    for (Map.Entry<List<Clip>, Long> entry : pausedRemaining.entrySet()) {
+      resumed.put(entry.getKey(), now + entry.getValue());
+    }
+    availableAt = resumed;
+    pausedRemaining = Map.of();
+    if (!spoken.isEmpty()) refresh();
   }
 
   /**
@@ -196,7 +227,7 @@ final class ReadAloudSpeakers {
       }
     }
     availableAt = visible;
-    if (nextUnlock != Long.MAX_VALUE) {
+    if (!paused && nextUnlock != Long.MAX_VALUE) {
       handler.postAtTime(unlock, nextUnlock);
       fillRings();
     }
