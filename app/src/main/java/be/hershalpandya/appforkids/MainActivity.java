@@ -152,7 +152,7 @@ public final class MainActivity extends Activity {
     speakers =
         new ReadAloudSpeakers(
             readAloud, readAloudRing(), readAloudBand(), this::placeSpeaker, dp(4));
-    localData = new LocalData(getPreferences(MODE_PRIVATE));
+    localData = LocalData.open(this);
     pictures = new Pictures(getAssets());
     configureSystemBars();
     try {
@@ -533,6 +533,7 @@ public final class MainActivity extends Activity {
         automaticAudio.setOnCheckedChangeListener(
             (button, enabled) -> localData.setAutomaticAudioEnabled(enabled));
         add(content, automaticAudio, 12);
+        if (!localData.resultsReadable() || !localData.progressReadable()) recoveryButton(content);
         if (localData.children().isEmpty()) body(content, getString(R.string.no_child_profiles));
         for (LocalData.Child child : localData.children()) {
           LinearLayout card = card(content, c.surface());
@@ -982,20 +983,36 @@ public final class MainActivity extends Activity {
   }
 
   private void addProgressSummary(LinearLayout card, LocalData.Child child) {
+    boolean resultsReadable = localData.resultsReadable();
+    if (!resultsReadable) {
+      body(card, getString(R.string.results_unreadable));
+    }
     List<String> summaries = new ArrayList<>();
     Map<String, ExerciseProgress> places = localData.progressFor(child);
     for (GameDefinition entry : games) {
-      LocalData.Result result = localData.result(child, entry.id, entry.revision);
-      if (result != null && result.scored) {
-        summaries.add(
-            getString(
-                R.string.summary_best_score,
-                entry.title,
-                result.score,
-                result.maximum,
-                timeSuffix(result)));
-      } else if (result != null) {
-        summaries.add(getString(R.string.summary_unscored, entry.title));
+      if (resultsReadable) {
+        LocalData.ResultStatus status = localData.resultStatus(child, entry.id, entry.revision);
+        if (status == LocalData.ResultStatus.CURRENT) {
+          LocalData.Result result = localData.result(child, entry.id, entry.revision);
+          if (result != null && result.scored) {
+            summaries.add(
+                getString(
+                    R.string.summary_best_score,
+                    entry.title,
+                    result.score,
+                    result.maximum,
+                    timeSuffix(result)));
+          } else if (result != null) {
+            summaries.add(getString(R.string.summary_unscored, entry.title));
+          }
+        } else if (status == LocalData.ResultStatus.PREVIOUS) {
+          summaries.add(
+              getString(
+                  R.string.summary_in_progress,
+                  entry.title,
+                  getString(R.string.previous_version_done),
+                  ""));
+        }
       }
       ExerciseProgress saved = places.get(entry.id);
       Round resumed = resumeRound(entry, saved);
@@ -1009,7 +1026,7 @@ public final class MainActivity extends Activity {
       }
     }
     if (summaries.isEmpty()) {
-      body(card, getString(R.string.no_games_started));
+      if (resultsReadable) body(card, getString(R.string.no_games_started));
     } else {
       heading(card, getString(R.string.results_and_progress), 22);
       for (String summary : summaries) body(card, summary);

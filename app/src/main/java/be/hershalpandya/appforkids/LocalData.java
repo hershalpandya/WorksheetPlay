@@ -1,10 +1,16 @@
 package be.hershalpandya.appforkids;
 
+import android.content.Context;
 import android.content.SharedPreferences;
+import android.util.Log;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -12,6 +18,10 @@ import org.json.JSONObject;
 
 /** Profiles and completed results share one local store so deletion can commit atomically. */
 final class LocalData {
+  static final String PREFERENCES_NAME = "appforkids";
+  static final String LEGACY_PREFERENCES_NAME = "MainActivity";
+  static final String SCHEMA_VERSION = "schemaVersion";
+  static final int CURRENT_SCHEMA_VERSION = 1;
   private static final String PROFILES = "children";
   private static final String RESULTS = "results";
   private static final String PROGRESS = "progress";
@@ -19,6 +29,8 @@ final class LocalData {
   private final SharedPreferences preferences;
   private final List<Child> children = new ArrayList<>();
   private boolean profilesDamaged;
+  private final SnapshotCache<ResultsSnapshot> resultsCache = new SnapshotCache<>();
+  private final SnapshotCache<ProgressSnapshot> progressCache = new SnapshotCache<>();
 
   static final class Child {
     final String id, name;
@@ -85,6 +97,66 @@ final class LocalData {
     this.preferences = preferences;
   }
 
+  /**
+   * Opens the named app store and runs a one-time lossless migration from legacy activity
+   * preferences when {@code schemaVersion} is not yet current.
+   */
+  static LocalData open(Context context) {
+    SharedPreferences preferences =
+        context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+    migrateLegacyPreferences(context, preferences);
+    return new LocalData(preferences);
+  }
+
+  private static void migrateLegacyPreferences(Context context, SharedPreferences preferences) {
+    if (readSchemaVersion(preferences) >= CURRENT_SCHEMA_VERSION) return;
+    SharedPreferences.Editor editor = preferences.edit();
+    Set<String> copiedKeys = new HashSet<>();
+    for (String legacyName : List.of(LEGACY_PREFERENCES_NAME, MainActivity.class.getName())) {
+      SharedPreferences legacy = context.getSharedPreferences(legacyName, Context.MODE_PRIVATE);
+      for (Map.Entry<String, ?> entry : legacy.getAll().entrySet()) {
+        String key = entry.getKey();
+        if (SCHEMA_VERSION.equals(key) || preferences.contains(key) || !copiedKeys.add(key)) {
+          continue;
+        }
+        putPreference(editor, key, entry.getValue());
+      }
+    }
+    editor.putInt(SCHEMA_VERSION, CURRENT_SCHEMA_VERSION);
+    if (!editor.commit()) {
+      Log.w("AppForKids", "Could not commit migrated preferences");
+    }
+  }
+
+  private static int readSchemaVersion(SharedPreferences preferences) {
+    try {
+      return preferences.getInt(SCHEMA_VERSION, 0);
+    } catch (ClassCastException error) {
+      return 0;
+    }
+  }
+
+  private static void putPreference(SharedPreferences.Editor editor, String key, Object value) {
+    if (value instanceof String text) {
+      editor.putString(key, text);
+    } else if (value instanceof Boolean flag) {
+      editor.putBoolean(key, flag);
+    } else if (value instanceof Integer number) {
+      editor.putInt(key, number);
+    } else if (value instanceof Long number) {
+      editor.putLong(key, number);
+    } else if (value instanceof Float number) {
+      editor.putFloat(key, number);
+    } else if (value instanceof Set<?> rawSet) {
+      Set<String> strings = new HashSet<>();
+      for (Object item : rawSet) {
+        if (!(item instanceof String text)) return;
+        strings.add(text);
+      }
+      editor.putStringSet(key, strings);
+    }
+  }
+
   boolean automaticAudioEnabled() {
     return preferences.getBoolean(AUTOMATIC_AUDIO, true);
   }
@@ -102,6 +174,7 @@ final class LocalData {
   }
 
   void loadChildren() {
+    invalidateSnapshots();
     children.clear();
     profilesDamaged = false;
     try {
@@ -172,21 +245,131 @@ final class LocalData {
     if (!editor.commit()) return false;
     children.clear();
     children.addAll(updated);
+    if (results != null) resultsCache.invalidate();
+    if (progress != null) progressCache.invalidate();
     return true;
   }
 
-  private static boolean validGameResult(JSONObject result) {
-    if (result == null) return false;
+  private void invalidateSnapshots() {
+    resultsCache.invalidate();
+    progressCache.invalidate();
+  }
+
+  private boolean commitResultsAndProgress(JSONObject results, JSONObject progress) {
+    if (!preferences
+        .edit()
+        .putString(RESULTS, results.toString())
+        .putString(PROGRESS, progress.toString())
+        .commit()) {
+      return false;
+    }
+    invalidateSnapshots();
+    return true;
+  }
+
+  private interface Parser<T> {
+    T parse(String raw);
+  }
+
+  private static final class SnapshotCache<T> {
+    private String raw;
+    private T value;
+
+    void invalidate() {
+      raw = null;
+      value = null;
+    }
+
+    T get(SharedPreferences preferences, String key, Parser<T> parser, T onCastError) {
+      String current;
+      try {
+        current = preferences.getString(key, "{}");
+      } catch (ClassCastException error) {
+        invalidate();
+        return onCastError;
+      }
+      if (value != null && current.equals(raw)) return value;
+      T parsed = parser.parse(current);
+      raw = current;
+      value = parsed;
+      return parsed;
+    }
+  }
+
+  private static <T> T lookup(Map<String, Map<String, T>> byChild, String childId, String gameId) {
+    Map<String, T> games = byChild.get(childId);
+    return games == null ? null : games.get(gameId);
+  }
+
+  private record ResultsSnapshot(boolean readable, Map<String, Map<String, Result>> byChild) {
+    static final ResultsSnapshot UNREADABLE = new ResultsSnapshot(false, Map.of());
+
+    Result get(String childId, String gameId) {
+      return lookup(byChild, childId, gameId);
+    }
+  }
+
+  private record ProgressSnapshot(
+      boolean damaged, Map<String, Map<String, ExerciseProgress>> byChild) {
+    static final ProgressSnapshot UNREADABLE = new ProgressSnapshot(true, Map.of());
+
+    ExerciseProgress get(String childId, String gameId) {
+      return lookup(byChild, childId, gameId);
+    }
+
+    Map<String, ExerciseProgress> forChild(String childId) {
+      Map<String, ExerciseProgress> games = byChild.get(childId);
+      return games == null ? Map.of() : games;
+    }
+  }
+
+  private static Result parseResult(JSONObject result) {
+    if (result == null) return null;
     try {
       int revision = result.getInt("revision"), count = result.getInt("count");
       boolean hasScore = result.has("score"), hasMaximum = result.has("maximum");
-      if (result.optInt("seconds", 0) < 0) return false;
-      if (hasScore != hasMaximum) return false;
-      if (!hasScore) return revision >= 1 && count >= 1;
+      int seconds = result.optInt("seconds", 0);
+      if (seconds < 0 || hasScore != hasMaximum || revision < 1 || count < 1) return null;
+      if (!hasScore) return new Result(revision, count, 0, 0, false, seconds);
       int score = result.getInt("score"), maximum = result.getInt("maximum");
-      return revision >= 1 && count >= 1 && maximum >= 2 && score >= 0 && score <= maximum;
+      if (maximum < 2 || score < 0 || score > maximum) return null;
+      return new Result(revision, count, score, maximum, true, seconds);
     } catch (JSONException error) {
-      return false;
+      return null;
+    }
+  }
+
+  private static boolean validGameResult(JSONObject result) {
+    return parseResult(result) != null;
+  }
+
+  private ResultsSnapshot resultsSnapshot() {
+    return resultsCache.get(
+        preferences, RESULTS, LocalData::parseResultsSnapshot, ResultsSnapshot.UNREADABLE);
+  }
+
+  private static ResultsSnapshot parseResultsSnapshot(String raw) {
+    try {
+      JSONObject results = new JSONObject(raw);
+      Map<String, Map<String, Result>> byChild = new HashMap<>();
+      java.util.Iterator<String> ids = results.keys();
+      while (ids.hasNext()) {
+        String childId = ids.next();
+        JSONObject games = results.optJSONObject(childId);
+        if (games == null) return ResultsSnapshot.UNREADABLE;
+        Map<String, Result> parsedGames = new HashMap<>();
+        java.util.Iterator<String> gameIds = games.keys();
+        while (gameIds.hasNext()) {
+          String gameId = gameIds.next();
+          Result parsed = parseResult(games.optJSONObject(gameId));
+          if (parsed == null) return ResultsSnapshot.UNREADABLE;
+          parsedGames.put(gameId, parsed);
+        }
+        byChild.put(childId, Collections.unmodifiableMap(parsedGames));
+      }
+      return new ResultsSnapshot(true, Collections.unmodifiableMap(byChild));
+    } catch (JSONException error) {
+      return ResultsSnapshot.UNREADABLE;
     }
   }
 
@@ -208,16 +391,36 @@ final class LocalData {
   }
 
   /** Saved places are a convenience: an unreadable entry is skipped, never a reason to block. */
-  private record ProgressScan(JSONObject readable, boolean damaged) {}
+  private record ProgressScan(
+      JSONObject readable, Map<String, Map<String, ExerciseProgress>> byChild, boolean damaged) {}
+
+  private ProgressSnapshot progressSnapshot() {
+    return progressCache.get(
+        preferences, PROGRESS, LocalData::parseProgressSnapshot, ProgressSnapshot.UNREADABLE);
+  }
+
+  private static ProgressSnapshot parseProgressSnapshot(String raw) {
+    ProgressScan scan = scanProgress(raw);
+    return new ProgressSnapshot(scan.damaged(), scan.byChild());
+  }
 
   private ProgressScan scanProgress() {
+    try {
+      return scanProgress(preferences.getString(PROGRESS, "{}"));
+    } catch (ClassCastException error) {
+      return new ProgressScan(new JSONObject(), Map.of(), true);
+    }
+  }
+
+  private static ProgressScan scanProgress(String raw) {
     JSONObject stored;
     try {
-      stored = new JSONObject(preferences.getString(PROGRESS, "{}"));
-    } catch (JSONException | ClassCastException error) {
-      return new ProgressScan(new JSONObject(), true);
+      stored = new JSONObject(raw);
+    } catch (JSONException error) {
+      return new ProgressScan(new JSONObject(), Map.of(), true);
     }
     JSONObject readable = new JSONObject();
+    Map<String, Map<String, ExerciseProgress>> byChild = new HashMap<>();
     boolean damaged = false;
     for (java.util.Iterator<String> ids = stored.keys(); ids.hasNext(); ) {
       String id = ids.next();
@@ -227,28 +430,29 @@ final class LocalData {
         continue;
       }
       JSONObject validGames = new JSONObject();
+      Map<String, ExerciseProgress> parsedGames = new HashMap<>();
       for (java.util.Iterator<String> gameIds = games.keys(); gameIds.hasNext(); ) {
         String gameId = gameIds.next();
         JSONObject item = games.optJSONObject(gameId);
         try {
           if (item == null) throw new JSONException("Invalid game progress");
-          ExerciseProgress.fromJson(item);
+          ExerciseProgress parsed = ExerciseProgress.fromJson(item);
           validGames.put(gameId, item);
+          parsedGames.put(gameId, parsed);
         } catch (JSONException | IllegalArgumentException error) {
           damaged = true;
         }
       }
       try {
-        if (validGames.length() > 0) readable.put(id, validGames);
+        if (validGames.length() > 0) {
+          readable.put(id, validGames);
+          byChild.put(id, Collections.unmodifiableMap(parsedGames));
+        }
       } catch (JSONException error) {
         damaged = true;
       }
     }
-    return new ProgressScan(readable, damaged);
-  }
-
-  private JSONObject readProgress() {
-    return scanProgress().readable();
+    return new ProgressScan(readable, Collections.unmodifiableMap(byChild), damaged);
   }
 
   /**
@@ -264,33 +468,15 @@ final class LocalData {
   }
 
   boolean progressReadable() {
-    return !scanProgress().damaged();
+    return !progressSnapshot().damaged;
   }
 
   ExerciseProgress progress(Child child, String gameId) {
-    JSONObject games = readProgress().optJSONObject(child.id);
-    JSONObject value = games == null ? null : games.optJSONObject(gameId);
-    if (value == null) return null;
-    try {
-      return ExerciseProgress.fromJson(value);
-    } catch (JSONException | IllegalArgumentException error) {
-      return null;
-    }
+    return progressSnapshot().get(child.id, gameId);
   }
 
   java.util.Map<String, ExerciseProgress> progressFor(Child child) {
-    JSONObject games = readProgress().optJSONObject(child.id);
-    if (games == null) return java.util.Map.of();
-    java.util.Map<String, ExerciseProgress> places = new java.util.HashMap<>();
-    for (java.util.Iterator<String> ids = games.keys(); ids.hasNext(); ) {
-      String id = ids.next();
-      try {
-        places.put(id, ExerciseProgress.fromJson(games.getJSONObject(id)));
-      } catch (JSONException | IllegalArgumentException error) {
-        // A damaged entry already stays out of readProgress().
-      }
-    }
-    return places;
+    return progressSnapshot().forChild(child.id);
   }
 
   boolean saveProgress(Child child, String gameId, ExerciseProgress value) {
@@ -302,7 +488,9 @@ final class LocalData {
         progress.put(child.id, games);
       }
       games.put(gameId, value.toJson());
-      return preferences.edit().putString(PROGRESS, progress.toString()).commit();
+      if (!preferences.edit().putString(PROGRESS, progress.toString()).commit()) return false;
+      progressCache.invalidate();
+      return true;
     } catch (JSONException error) {
       return false;
     }
@@ -326,32 +514,34 @@ final class LocalData {
 
   void dropStaleProgress(
       java.util.Map<String, Integer> currentRevisions, GameDefinition.Archives archives) {
-    JSONObject readable = readProgress();
-    JSONObject progress = storedProgress();
+    ProgressSnapshot snapshot = progressSnapshot();
+    if (snapshot.byChild.isEmpty()) return;
+    JSONObject progress = null;
     boolean changed = false;
-    List<String> childIds = new ArrayList<>();
-    for (java.util.Iterator<String> ids = readable.keys(); ids.hasNext(); )
-      childIds.add(ids.next());
-    for (String childId : childIds) {
-      JSONObject games = readable.optJSONObject(childId);
-      List<String> gameIds = new ArrayList<>();
-      for (java.util.Iterator<String> ids = games.keys(); ids.hasNext(); ) gameIds.add(ids.next());
-      for (String gameId : gameIds) {
+    for (Map.Entry<String, Map<String, ExerciseProgress>> childEntry :
+        snapshot.byChild.entrySet()) {
+      String childId = childEntry.getKey();
+      for (Map.Entry<String, ExerciseProgress> gameEntry : childEntry.getValue().entrySet()) {
+        String gameId = gameEntry.getKey();
         Integer revision = currentRevisions.get(gameId);
-        int savedRevision = games.optJSONObject(gameId).optInt("revision");
+        int savedRevision = gameEntry.getValue().revision;
         // Only a definition that still opens can finish the place; otherwise it starts afresh.
         boolean archived = archives != null && archives.get(gameId, savedRevision) != null;
         if (revision == null || (savedRevision != revision && !archived)) {
+          if (progress == null) progress = storedProgress();
           clearProgress(progress, childId, gameId);
           changed = true;
         }
       }
     }
-    if (changed) preferences.edit().putString(PROGRESS, progress.toString()).apply();
+    if (changed) {
+      preferences.edit().putString(PROGRESS, progress.toString()).apply();
+      progressCache.invalidate();
+    }
   }
 
   boolean resultsReadable() {
-    return readResults() != null;
+    return resultsSnapshot().readable;
   }
 
   Recovery prepareRecovery() {
@@ -382,35 +572,23 @@ final class LocalData {
   }
 
   boolean recoverResults(Recovery recovery) {
-    return preferences
-        .edit()
-        .putString(RESULTS, recovery.results.toString())
-        .putString(PROGRESS, recovery.progress.toString())
-        .commit();
+    return commitResultsAndProgress(recovery.results, recovery.progress);
   }
 
   ResultStatus resultStatus(Child child, String gameId, int revision) {
-    JSONObject results = readResults();
-    if (results == null) return ResultStatus.UNREADABLE;
-    JSONObject games = results.optJSONObject(child.id);
-    JSONObject result = games == null ? null : games.optJSONObject(gameId);
-    if (result == null) return ResultStatus.NONE;
-    return result.optInt("revision") == revision ? ResultStatus.CURRENT : ResultStatus.PREVIOUS;
+    ResultsSnapshot snapshot = resultsSnapshot();
+    if (!snapshot.readable) return ResultStatus.UNREADABLE;
+    Result stored = snapshot.get(child.id, gameId);
+    if (stored == null) return ResultStatus.NONE;
+    return stored.revision == revision ? ResultStatus.CURRENT : ResultStatus.PREVIOUS;
   }
 
   Result result(Child child, String gameId, int revision) {
-    JSONObject results = readResults();
-    if (results == null) return null;
-    JSONObject games = results.optJSONObject(child.id);
-    JSONObject value = games == null ? null : games.optJSONObject(gameId);
-    if (value == null || value.optInt("revision") != revision) return null;
-    return new Result(
-        value.optInt("revision"),
-        value.optInt("count"),
-        value.optInt("score"),
-        value.optInt("maximum"),
-        value.has("score") && value.has("maximum"),
-        Math.max(0, value.optInt("seconds", 0)));
+    ResultsSnapshot snapshot = resultsSnapshot();
+    if (!snapshot.readable) return null;
+    Result stored = snapshot.get(child.id, gameId);
+    if (stored == null || stored.revision != revision) return null;
+    return stored;
   }
 
   boolean finishRound(Child child, String gameId, int revision, int count, int score, int maximum) {
@@ -454,11 +632,7 @@ final class LocalData {
         games.put(gameId, result);
       }
       clearProgress(progress, child.id, gameId);
-      return preferences
-          .edit()
-          .putString(RESULTS, results.toString())
-          .putString(PROGRESS, progress.toString())
-          .commit();
+      return commitResultsAndProgress(results, progress);
     } catch (JSONException error) {
       return false;
     }
@@ -470,10 +644,6 @@ final class LocalData {
     if (results == null) return false;
     results.remove(child.id);
     progress.remove(child.id);
-    return preferences
-        .edit()
-        .putString(RESULTS, results.toString())
-        .putString(PROGRESS, progress.toString())
-        .commit();
+    return commitResultsAndProgress(results, progress);
   }
 }
