@@ -18,6 +18,7 @@ from android_screen import (
 from jsonio import encoded, read_json, unique_fields
 from smoke_test import (
     ART_PROFILE_ASSETS,
+    GAME_ARCHIVE_ASSETS,
     LOOK_ART_ASSETS,
     PACKAGE,
     READ_ALOUD_ASSETS,
@@ -49,24 +50,25 @@ def verify_catalogue(apk: Path) -> None:
                 f"Expected one entry per approved game {sorted(approved)}, got {entries}"
             )
 
-        assets = sorted(entry for entry in archive.namelist() if entry.startswith("assets/"))
-        expected_assets = sorted(
-            [
-                "assets/classification-v1.json",
-                "assets/classification-v2.json",
-                "assets/classification-v3.json",
-                "assets/classification-v4.json",
-                "assets/classification-v5.json",
-                "assets/classification-v6.json",
-                catalogue,
-                *(f"assets/games/{entry}" for entry in approved),
-                *ART_PROFILE_ASSETS,
-                *READ_ALOUD_ASSETS,
-                *LOOK_ART_ASSETS,
-            ]
-        )
-        if assets != expected_assets:
-            raise AssertionError(f"Expected APK assets {expected_assets}, got {assets}")
+        actual_assets = {entry for entry in archive.namelist() if entry.startswith("assets/")}
+        expected_assets = {
+            "assets/classification-v1.json",
+            "assets/classification-v2.json",
+            "assets/classification-v3.json",
+            "assets/classification-v4.json",
+            "assets/classification-v5.json",
+            "assets/classification-v6.json",
+            catalogue,
+            *(f"assets/games/{entry}" for entry in approved),
+            *ART_PROFILE_ASSETS,
+            *READ_ALOUD_ASSETS,
+            *LOOK_ART_ASSETS,
+            *GAME_ARCHIVE_ASSETS,
+        }
+        extra = sorted(actual_assets - expected_assets)
+        missing = sorted(expected_assets - actual_assets)
+        if extra or missing:
+            raise AssertionError(f"Unexpected APK assets (extra={extra}, missing={missing})")
 
         for name, fixture in approved.items():
             game = json.loads(archive.read(f"assets/games/{name}"), object_pairs_hook=unique_fields)

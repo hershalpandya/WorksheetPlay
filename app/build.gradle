@@ -173,6 +173,7 @@ builtApps.each { app ->
             into catalogue
             from("src/${flavor}/assets") {
                 include 'games/**', 'game-archives/**', 'classification-v*.json'
+                exclude 'game-archives/media-sha256.json'
             }
         }
     def checkReadAloud = tasks.register("check${name}ReadAloud", Exec) {
