@@ -240,26 +240,41 @@ Use this optional setup to generate new [game pictures](game-art.md) or
 [read-aloud recordings](read-aloud.md) on your computer. The practice run,
 signing and the installed app work without a Gemini key.
 
-1. Sign in to [Google AI Studio](https://aistudio.google.com/apikey) and create an
-   API key in a project you control. Check the project's billing and rate limits
-   before generating media. Store the key in your password manager and keep it out of
-   Git, AI chats and anything you ship. [Google's API key guide](https://ai.google.dev/gemini-api/docs/api-key)
-2. Give the media tools the key on your computer.
+1. Sign in to [Google AI Studio](https://aistudio.google.com/api-keys) and create API keys in
+   projects you control. To conserve cost, create **two separate projects**: an unbilled **Free
+   tier** project (used first for TTS and transcription at $0) and a billed **Paid Tier 1** project
+   (fallback when Free daily quota is spent, plus Batch API, Flex, and image generation). Check
+   each project's billing and rate limits before generating media. Store keys in your password
+   manager and keep them out of Git, AI chats and anything you ship.
+   [Google's API key guide](https://ai.google.dev/gemini-api/docs/api-key) ·
+   [Gemini cost conservation](gemini-cost-research.md)
+2. Give the media tools the keys on your computer.
 
-   **macOS** — In **Keychain Access**, add a password item named `GEMINI API KEY`
-   in your login keychain and paste the key in the password field. For a different
-   item name, set `GEMINI_KEYCHAIN_ITEM` to that name in your terminal.
+   **macOS** — Run the interactive Keychain wizard:
 
-   **Windows (PowerShell)** — Paste this snippet into your own terminal. It asks for
-   the key with typing hidden, and the media tools launched from that terminal can
-   read it while the session is open.
+   ```sh
+   scripts/setup-gemini-keys.sh
+   ```
+
+   It saves your Free key as `GEMINI FREE API KEY` and your Paid key as `GEMINI API KEY` in your
+   macOS **login keychain** with `/usr/bin/security` access so CLI scripts and agents can read them
+   without interactive popups. (Apple's **Passwords** app stores items in iCloud Keychain, which
+   `security` cannot read.) To use different Keychain item names, set `GEMINI_FREE_KEYCHAIN_ITEM`
+   and `GEMINI_KEYCHAIN_ITEM`.
+
+   **Windows (PowerShell)** — Paste this snippet into your own terminal. It asks for each key with
+   typing hidden, and the media tools launched from that terminal can read them while the session
+   is open.
 
    ```powershell
-   $secret = Read-Host 'Gemini API key' -AsSecureString
+   $free = Read-Host 'Gemini Free-tier API key (optional, Enter to skip)' -AsSecureString
+   $paid = Read-Host 'Gemini Paid-tier API key' -AsSecureString
    try {
-       $env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new('', $secret).Password
+       $env:GEMINI_FREE_API_KEY = [System.Net.NetworkCredential]::new('', $free).Password
+       $env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new('', $paid).Password
    } finally {
-       $secret.Dispose()
+       $free.Dispose()
+       $paid.Dispose()
    }
    ```
 
