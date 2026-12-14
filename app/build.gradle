@@ -310,6 +310,8 @@ android {
             all {
                 // See docs/adr/0003-jvm-screenshot-tests.md.
                 systemProperty 'robolectric.pixelCopyRenderMode', 'hardware'
+                systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2'
+                systemProperty 'robolectric.dependency.repo.id', 'google-maven-central-mirror'
                 maxHeapSize = '2g'
             }
         }

@@ -99,6 +99,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.17"
@@ -182,7 +183,12 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: robolectric-m2-${{ runner.os }}-${{ hashFiles('app/build.gradle', 'settings.gradle', 'gradle.properties') }}
+          restore-keys: robolectric-m2-${{ runner.os }}-
 
       - name: Install the SDK platform, without an emulator
         run: bash scripts/install-android-sdk.sh
@@ -239,19 +245,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      # Its own Gradle cache: the shared setup-java cache is often saved by the screenshot job,
-      # which never runs lint, so this job downloaded the lint tool every time and Maven Central
-      # refused it with HTTP 429. Restore the newest earlier copy and save after every attempt,
-      # failed ones included, so a refused run still keeps what it did download.
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: offline-tablet-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            offline-tablet-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}-
-            offline-tablet-gradle-${{ runner.os }}-
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
       - name: Install SDK and tablet system image
         run: bash scripts/install-android-sdk.sh
@@ -295,14 +289,6 @@ jobs:
             --game les-jetons-a-reunir@2 --game compter-les-etoiles@2 --game les-mots-de-meme-sens@2 \
             --version-code 2 --previous-apk "$baseline" --output build/ci/app-release-update.apk \
             2>&1 | tee build/ci/gradle-update.log
-
-      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: ${{ !cancelled() }}
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: offline-tablet-gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Enable KVM for the hosted runner
         run: |
@@ -359,7 +345,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
       - name: Install SDK and tablet system image
         run: bash scripts/install-android-sdk.sh
