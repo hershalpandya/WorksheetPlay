@@ -25,15 +25,14 @@ from smoke_test import (
     visible,
 )
 
-# Activity.getPreferences names the file after getLocalClassName(), which keeps the
-# Java package when the application ID differs from it (as in the coverage build).
-_ACTIVITY_NAME = "be.hershalpandya.appforkids.MainActivity".removeprefix(f"{PACKAGE}.")
-PREFS = f"/data/user/0/{PACKAGE}/shared_prefs/{_ACTIVITY_NAME}.xml"
+# LocalData.open stores all profiles, results, and saved places in the explicit "appforkids" file.
+PREFS = f"/data/user/0/{PACKAGE}/shared_prefs/appforkids.xml"
 
 
 def seed(profiles: list[dict[str, str]], results: str) -> None:
     stop_app()
-    xml = '<map><string name="children">' + html.escape(json.dumps(profiles), quote=False)
+    xml = '<map><int name="schemaVersion" value="1" />'
+    xml += '<string name="children">' + html.escape(json.dumps(profiles), quote=False)
     xml += (
         '</string><string name="results">' + html.escape(results, quote=False) + "</string></map>"
     )
