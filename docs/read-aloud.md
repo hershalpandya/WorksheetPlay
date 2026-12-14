@@ -19,9 +19,14 @@ itself never calls Gemini: it plays the approved MP3s bundled in the APK, offlin
 read Gemini's API terms as allowing this, since an adult uses the API on their own computer and
 only the finished audio ships.
 
-The script reads `GEMINI_API_KEY` from the terminal environment or uses the macOS
-Keychain item named `GEMINI API KEY`. See [Gemini API key setup](customize-your-own-app.md#set-up-a-gemini-api-key)
-for both systems and the Windows command options.
+The script uses a **Free-tier-first, Paid-tier-fallback** ladder: for live generation and
+transcription it reads `GEMINI_FREE_API_KEY` (or macOS Keychain `GEMINI FREE API KEY`) first, then
+falls back to `GEMINI_API_KEY` (or macOS Keychain `GEMINI API KEY`) when Free daily quota is spent
+or a `429` reports daily RPD/TPD exhaustion. Any Paid call requires `--max-budget-usd <USD>` (or
+`GEMINI_MAX_BUDGET_USD`; pass `0` for Free-only). Batch jobs use the Paid key. See
+[Gemini API key setup](customize-your-own-app.md#set-up-a-gemini-api-key) for the macOS Keychain
+wizard (`scripts/setup-gemini-keys.sh`) and Windows commands, and
+[Gemini cost conservation](gemini-cost-research.md) for the pricing and tier process.
 
 ## Generate and approve
 
@@ -33,7 +38,7 @@ and review folder through generation, collection and transcription.
    submit once with the Batch API and collect the same job later:
 
    ```sh
-   uv run --with lameenc python scripts/read_aloud.py batch-submit --app "$app" texts.json "$review"
+   uv run --with lameenc python scripts/read_aloud.py batch-submit --app "$app" --max-budget-usd "$budget" texts.json "$review"
    uv run --with lameenc python scripts/read_aloud.py batch-collect --app "$app" "$review"
    ```
 
@@ -57,18 +62,28 @@ and review folder through generation, collection and transcription.
    For an immediate preview, use live generation instead:
 
    ```sh
-   uv run --with lameenc python scripts/read_aloud.py generate --app "$app" texts.json "$review"
+   uv run --with lameenc python scripts/read_aloud.py generate --app "$app" --max-budget-usd "$budget" texts.json "$review"
    ```
 
    Live generation combines up to 600 characters per call and cuts the pauses between texts.
    Failed cuts split in halves; a text with a « … » blank or worked example is sent alone. Do not
    raise the cap: a 1,468-character batch failed to cut and cost more requests than 600-character
-   batches. `read_aloud.py plan --app "$app" texts.json` estimates requests; live runs use 60% of stored RPM and
-   stop at 90% of RPD, including retries. `--rpm` overrides the pace. Resume a stopped live run
-   with the same command and folder. Both paths write MP3s and `review.json` for approval.
+   batches. Live runs start on Free tier (when configured) and fall back to Paid Flex (50% off
+   Standard while keeping `speech_metadata.style`; pass `--service-tier standard` for immediate
+   latency) once Free quota is exhausted, gated by `--max-budget-usd` (`0` for Free-only).
+   `read_aloud.py plan --app "$app" texts.json` shows Free/Paid remaining requests and estimated
+   Paid USD cost; live runs pace at 60% of documented RPM
+   (<https://aistudio.google.com/docs/rate-limits#current-rate-limits>) and stop at 90% of RPD,
+   including retries. `--rpm` overrides the pace. Resume a stopped live run with the same command
+   and folder. Both paths write MP3s and `review.json` for approval.
 
-2. Run `uv run python scripts/read_aloud.py transcribe --app "$app" "$review"`. It sends 8 clips per live
-   request, saves `transcripts.json` after each, and resumes from it if stopped. It marks words
+2. Run `uv run python scripts/read_aloud.py transcribe --app "$app" --max-budget-usd "$budget" "$review"`.
+   It defaults to `gemini-3.5-flash-lite` (auto-stepping to `gemini-3.8-flash` on daily exhaustion),
+   starts on Free tier and falls back to Paid Flex (50% off Standard), sends 8 clips per request,
+   saves `transcripts.json` after each, and resumes from it if stopped. For large paid transcription
+   runs that can wait, use Paid Batch (50% off, separate quota):
+   `read_aloud.py transcribe-batch-submit --app "$app" --max-budget-usd "$budget" "$review"` and
+   `read_aloud.py transcribe-batch-collect --app "$app" "$review"`. It marks words
    that differ from the exact text with `≠` and exits 1 if any differ. Read each difference before
    regenerating: the transcript can flag homophones such as « ses » and « ces », or digits. For
    actual errors, regenerate alone or with `--model gemini-3.8-flash-tts`; Flash-Lite can garble a

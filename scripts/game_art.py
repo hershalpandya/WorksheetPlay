@@ -14,28 +14,45 @@ import os
 import shutil
 import sys
 import time
+import uuid
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+import gemini_batch
 from gemini_credentials import api_key
-from gemini_limits import LimitError, default_rpm, record_request, wait_for_slot
-from jsonio import DataError, read_json
+from gemini_limits import (
+    BudgetTracker,
+    LimitError,
+    classify_429,
+    default_rpm,
+    estimate_image_usd,
+    mark_spent,
+    record_request,
+    wait_for_slot,
+)
+from jsonio import DataError, fields, read_json
 
 REPO = Path(__file__).resolve().parents[1]
 ART = REPO / "app/src/main/assets/art"
 MANIFEST = ART / "manifest.json"
-MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-3.1-flash-image")
-# 512 costs $0.045 a picture against $0.067 at 1K (price list of 13 December 2026); a 560 px card
-# looks the same either way.
+DEFAULT_MODEL = "gemini-nano-banana-3"
+MODEL = os.environ.get("GEMINI_IMAGE_MODEL", DEFAULT_MODEL)
+# Nano Banana 3 costs $0.0336 live / $0.0168 Batch at 1K (14 December 2026) and supports native
+# transparent backgrounds; GEMINI_IMAGE_SIZE overrides the size (e.g. "512" on 3.1 Flash Image).
 IMAGE_SIZE = os.environ.get("GEMINI_IMAGE_SIZE", "")
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 RETRIES = 5
 # Requests run at --rpm, or at 60% of the model's stored limit (gemini_limits.py), and count
-# against its daily budget.
+# against its Paid Tier daily budget (Nano Banana image models do not support the Free tier).
 rpm_override: float | None = None
 next_start = 0.0
+
+
+def supports_native_transparency(model: str) -> bool:
+    """Whether `model` supports native RGBA transparency (`imageConfig.background=TRANSPARENT`)."""
+    return model == "gemini-nano-banana-3"
 
 
 def set_rpm(rpm: float) -> None:
@@ -58,6 +75,10 @@ SPRITE_SIZES = {
 
 ON_WHITE = (
     " Full figure, centred, with generous margin, on a plain solid pure white background."
+    " No ground shadow, no text, no letters, no frame."
+)
+ON_TRANSPARENT = (
+    " Full figure, centred, with generous margin, on a transparent background."
     " No ground shadow, no text, no letters, no frame."
 )
 CALM_CENTRE = (
@@ -170,58 +191,51 @@ class ArtError(Exception):
     pass
 
 
-def prompt_for(look: str, asset: str) -> str:
+def sprite_suffix(model: str | None = None) -> str:
+    return ON_TRANSPARENT if supports_native_transparency(model or MODEL) else ON_WHITE
+
+
+def prompt_for(look: str, asset: str, model: str | None = None) -> str:
     spec = LOOKS[look]
     if asset == "backdrop":
         return f"{spec['style']} {spec['backdrop']}{CALM_CENTRE}"
     style = spec.get("sprite_style", spec["style"])
+    suffix = sprite_suffix(model)
     if asset == "mascot":
-        return f"{style} {spec['mascot']}, standing, calm and happy.{ON_WHITE}"
+        return f"{style} {spec['mascot']}, standing, calm and happy.{suffix}"
     if asset == "mascot-cheer":
-        return f"{style} {spec['mascot']}, cheering with both arms up, delighted.{ON_WHITE}"
+        return f"{style} {spec['mascot']}, cheering with both arms up, delighted.{suffix}"
     if asset == "star":
-        return f"{style} {STAR}{ON_WHITE}"
+        return f"{style} {STAR}{suffix}"
     raise ArtError(f"Unknown asset {asset!r}; choose from {', '.join(ASSETS)}")
 
 
-def pace_request() -> None:
-    """Keep image generation at its pace and daily budget, including after a slow response."""
-    global next_start
-    rpm = rpm_override if rpm_override is not None else default_rpm(MODEL)
-    next_start = wait_for_slot(MODEL, 60 / rpm, next_start)
-    record_request(MODEL)
-
-
-def draw(prompt: str, key: str, aspect: str) -> bytes:
-    """Return Gemini's image for the prompt."""
-    body = {
+def image_request(
+    prompt: str,
+    aspect: str,
+    *,
+    transparent: bool = False,
+    size: str = "1K",
+    model: str | None = None,
+) -> dict[str, Any]:
+    """Build a GenerateContentRequest for live or Batch image generation."""
+    active_model = model or MODEL
+    image_config: dict[str, str] = {"aspectRatio": aspect}
+    if supports_native_transparency(active_model):
+        image_config["imageSize"] = IMAGE_SIZE or size
+        image_config["background"] = "TRANSPARENT" if transparent else "OPAQUE"
+    elif IMAGE_SIZE:
+        image_config["imageSize"] = IMAGE_SIZE
+    return {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
             "responseModalities": ["IMAGE"],
-            "imageConfig": {
-                "aspectRatio": aspect,
-                **({"imageSize": IMAGE_SIZE} if IMAGE_SIZE else {}),
-            },
+            "imageConfig": image_config,
         },
     }
-    request = Request(
-        ENDPOINT.format(model=MODEL),
-        data=json.dumps(body).encode("utf-8"),
-        headers={"Content-Type": "application/json", "x-goog-api-key": key},
-    )
-    for attempt in range(RETRIES):
-        pace_request()
-        try:
-            with urlopen(request, timeout=300) as response:
-                result: dict[str, Any] = json.load(response)
-            break
-        except HTTPError as error:
-            if error.code not in (429, 500, 503) or attempt == RETRIES - 1:
-                raise ArtError(f"Gemini returned HTTP {error.code}") from error
-            print("Gemini is busy: waiting a minute", file=sys.stderr, flush=True)
-            time.sleep(65)
-        except URLError as error:
-            raise ArtError("Could not reach Gemini") from error
+
+
+def _extract_image_bytes(result: dict[str, Any]) -> bytes:
     try:
         return next(
             base64.b64decode(part["inlineData"]["data"])
@@ -230,6 +244,58 @@ def draw(prompt: str, key: str, aspect: str) -> bytes:
         )
     except (StopIteration, KeyError, IndexError, TypeError, ValueError) as error:
         raise ArtError("Gemini did not return a picture; try again or reword it") from error
+
+
+def pace_request(model: str | None = None) -> None:
+    """Keep image generation at its Paid Tier pace and daily budget."""
+    global next_start
+    active = model or MODEL
+    rpm = rpm_override if rpm_override is not None else default_rpm(active, tier="paid")
+    next_start = wait_for_slot(active, 60 / rpm, next_start, tier="paid")
+    record_request(active, tier="paid")
+
+
+def draw(
+    prompt: str,
+    key: str,
+    aspect: str,
+    *,
+    transparent: bool = False,
+    size: str = "1K",
+    model: str | None = None,
+) -> bytes:
+    """Return Gemini's image for the prompt."""
+    active = model or MODEL
+    body = image_request(prompt, aspect, transparent=transparent, size=size, model=active)
+    request = Request(
+        ENDPOINT.format(model=active),
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": key},
+    )
+    for attempt in range(RETRIES):
+        pace_request(active)
+        try:
+            with urlopen(request, timeout=300) as response:
+                result: dict[str, Any] = json.load(response)
+            break
+        except HTTPError as error:
+            if error.code == 429:
+                info = classify_429(error)
+                if info.is_daily_or_exhausted:
+                    mark_spent(active, tier="paid")
+                    raise LimitError(f"paid tier {active}: {info.summary}") from error
+                if attempt == RETRIES - 1:
+                    raise ArtError(info.summary) from error
+                print(info.summary, file=sys.stderr, flush=True)
+                time.sleep(info.retry_seconds)
+                continue
+            if error.code not in (500, 503) or attempt == RETRIES - 1:
+                raise ArtError(f"Gemini returned HTTP {error.code}") from error
+            print("Gemini is busy: waiting a minute", file=sys.stderr, flush=True)
+            time.sleep(65)
+        except URLError as error:
+            raise ArtError("Could not reach Gemini") from error
+    return _extract_image_bytes(result)
 
 
 def backdrop(raw: bytes) -> bytes:
@@ -251,10 +317,26 @@ def backdrop(raw: bytes) -> bytes:
 
 
 def sprite(raw: bytes, size: int) -> bytes:
-    """Cut the figure out of its white background, trim it and fit it in a size×size box."""
+    """Trim a transparent sprite (or cut it out of a white background) and fit it in a size×size box."""
     from PIL import Image, ImageDraw, ImageFilter
 
-    picture = Image.open(io.BytesIO(raw)).convert("RGB")
+    source = Image.open(io.BytesIO(raw))
+    has_alpha = source.mode in ("RGBA", "LA") or "transparency" in source.info
+    if has_alpha:
+        rgba = source.convert("RGBA")
+        alpha_band = rgba.getchannel("A")
+        extrema = alpha_band.getextrema()
+        if isinstance(extrema, tuple) and isinstance(extrema[0], (int, float)) and extrema[0] < 250:
+            box = alpha_band.point(lambda value: 255 if value > 16 else 0).getbbox()
+            if box is None:
+                raise ArtError("The transparent picture is empty; draw it again")
+            figure = rgba.crop(box)
+            figure.thumbnail((size, size), Image.Resampling.LANCZOS)
+            out = io.BytesIO()
+            figure.save(out, "WEBP", quality=88, method=6)
+            return out.getvalue()
+
+    picture = source.convert("RGB")
     marked = picture.copy()
     sentinel = (255, 0, 254)
     width, height = marked.size
@@ -281,51 +363,301 @@ def sprite(raw: bytes, size: int) -> bytes:
     return out.getvalue()
 
 
-def save_for_review(review: Path, path: str, picture: bytes, prompt: str) -> None:
+def _validate_output_path(path: str, root: Path | None = None) -> None:
+    """Reject empty, absolute, non-WebP, or path-traversing relative art paths."""
+    candidate = Path(path)
+    if (
+        not path
+        or candidate.is_absolute()
+        or ".." in candidate.parts
+        or candidate.suffix.lower() != ".webp"
+    ):
+        raise ArtError(f"{path!r}: expected a safe relative .webp path")
+    if root is not None:
+        resolved_root = root.resolve()
+        if not (resolved_root / candidate).resolve().is_relative_to(resolved_root):
+            raise ArtError(f"{path!r}: path escapes {root}")
+
+
+def save_for_review(
+    review: Path, path: str, picture: bytes, prompt: str, model: str | None = None
+) -> None:
+    _validate_output_path(path, review)
     target = review / path
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(picture)
     log = review / "review.json"
-    entries: dict[str, Any] = json.loads(log.read_text()) if log.exists() else {}
-    entries[path] = {"prompt": prompt, "model": MODEL}
+    entries: dict[str, Any] = {}
+    if log.exists():
+        loaded = read_json(log)
+        if not isinstance(loaded, dict):
+            raise ArtError(f"{log}: expected a JSON object")
+        entries = loaded
+    entries[path] = {"prompt": prompt, "model": model or MODEL}
     log.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n")
     print(f"{target}\n  {prompt}")
 
 
-def generate(look: str, assets: list[str], review: Path, key: str) -> None:
+def card_item(picture: str, model: str | None = None) -> dict[str, Any]:
+    return {
+        "prompt": CARD.format(picture=picture) + sprite_suffix(model),
+        "aspect": "1:1",
+        "kind": "sprite",
+        "size": SPRITE_SIZES["card"],
+        "transparent": True,
+        "imageSize": "1K",
+    }
+
+
+def look_items(look: str, assets: list[str], model: str | None = None) -> dict[str, dict[str, Any]]:
     if look not in LOOKS:
         raise ArtError(f"Unknown look {look!r}; choose from {', '.join(LOOKS)}")
+    items: dict[str, dict[str, Any]] = {}
     for asset in assets:
-        prompt = prompt_for(look, asset)
-        if asset == "backdrop":
-            picture = backdrop(draw(prompt, key, "16:9"))
-        else:
-            picture = sprite(draw(prompt, key, "1:1"), SPRITE_SIZES[asset])
-        save_for_review(review, f"argile/{asset}.webp", picture, prompt)
+        is_backdrop = asset == "backdrop"
+        items[f"{look}/{asset}.webp"] = {
+            "prompt": prompt_for(look, asset, model),
+            "aspect": "16:9" if is_backdrop else "1:1",
+            "kind": "backdrop" if is_backdrop else "sprite",
+            "size": 0 if is_backdrop else SPRITE_SIZES[asset],
+            "transparent": not is_backdrop,
+            "imageSize": "2K" if is_backdrop else "1K",
+        }
+    return items
 
 
-def card(game: str, picture: str, review: Path, key: str) -> None:
-    prompt = CARD.format(picture=picture) + ON_WHITE
-    image = sprite(draw(prompt, key, "1:1"), SPRITE_SIZES["card"])
-    save_for_review(review, f"games/{game}.webp", image, prompt)
-
-
-def generate_planets(review: Path, key: str, names: list[str]) -> None:
-    """Draw the Sun, the eight planets and the solar system, in series."""
+def planet_items(names: list[str], model: str | None = None) -> dict[str, dict[str, Any]]:
+    suffix = sprite_suffix(model)
+    items: dict[str, dict[str, Any]] = {}
     for name in names:
-        if name == "systeme-solaire":
-            prompt = PLANET.format(picture=SOLAR_SYSTEM) + ON_WHITE
-            image = sprite(draw(prompt, key, "16:9"), SPRITE_SIZES["diagram"])
-        else:
-            prompt = PLANET.format(picture=PLANET_PICTURES[name]) + ON_WHITE
-            image = sprite(draw(prompt, key, "1:1"), SPRITE_SIZES["planet"])
-        save_for_review(review, f"planets/{name}.webp", image, prompt)
+        is_diagram = name == "systeme-solaire"
+        picture = SOLAR_SYSTEM if is_diagram else PLANET_PICTURES[name]
+        items[f"planets/{name}.webp"] = {
+            "prompt": PLANET.format(picture=picture) + suffix,
+            "aspect": "16:9" if is_diagram else "1:1",
+            "kind": "sprite",
+            "size": SPRITE_SIZES["diagram" if is_diagram else "planet"],
+            "transparent": True,
+            "imageSize": "1K",
+        }
+    return items
 
 
-def generate_cards(review: Path, key: str) -> None:
+def _render_item(raw: bytes, spec: dict[str, Any]) -> bytes:
+    if spec["kind"] == "backdrop":
+        return backdrop(raw)
+    return sprite(raw, int(spec["size"]))
+
+
+def _generate_items(
+    items: dict[str, dict[str, Any]],
+    review: Path,
+    key: str,
+    *,
+    max_budget_usd: float | None = None,
+) -> None:
+    budget = BudgetTracker(max_budget_usd)
+    for path, spec in items.items():
+        size = IMAGE_SIZE or str(spec["imageSize"])
+        est = estimate_image_usd([size], MODEL, mode="standard")
+        budget.reserve(est, tier="paid", description=f"Image {MODEL} ({size})")
+        try:
+            raw = draw(
+                spec["prompt"],
+                key,
+                spec["aspect"],
+                transparent=bool(spec["transparent"]),
+                size=str(spec["imageSize"]),
+            )
+        except (ArtError, LimitError) as _error:
+            del _error
+            budget.refund(est, tier="paid")
+            raise
+        save_for_review(review, path, _render_item(raw, spec), spec["prompt"])
+    if budget.paid_requests:
+        print(
+            f"Estimated Gemini image spend: ${budget.spent_usd:.4f} ({budget.paid_requests} call(s))",
+            file=sys.stderr,
+            flush=True,
+        )
+
+
+def generate(
+    look: str,
+    assets: list[str],
+    review: Path,
+    key: str,
+    *,
+    max_budget_usd: float | None = None,
+) -> None:
+    _generate_items(look_items(look, assets), review, key, max_budget_usd=max_budget_usd)
+
+
+def card(
+    game: str,
+    picture: str,
+    review: Path,
+    key: str,
+    *,
+    max_budget_usd: float | None = None,
+) -> None:
+    _generate_items(
+        {f"games/{game}.webp": card_item(picture)}, review, key, max_budget_usd=max_budget_usd
+    )
+
+
+def generate_planets(
+    review: Path,
+    key: str,
+    names: list[str],
+    *,
+    max_budget_usd: float | None = None,
+) -> None:
+    """Draw the Sun, the eight planets and the solar system, in series."""
+    _generate_items(planet_items(names), review, key, max_budget_usd=max_budget_usd)
+
+
+def generate_cards(
+    review: Path,
+    key: str,
+    *,
+    max_budget_usd: float | None = None,
+) -> None:
     """Draw all shared game cards in series, preserving the per-request Gemini delay."""
-    for game, picture in GAME_CARD_PICTURES.items():
-        card(game, picture, review, key)
+    _generate_items(
+        {f"games/{game}.webp": card_item(picture) for game, picture in GAME_CARD_PICTURES.items()},
+        review,
+        key,
+        max_budget_usd=max_budget_usd,
+    )
+
+
+def batch_submit(
+    items: dict[str, dict[str, Any]],
+    review: Path,
+    key: str,
+    model: str | None = None,
+    *,
+    max_budget_usd: float | None = None,
+) -> None:
+    """Queue one Paid Batch API job (50% off Standard) for `items` into `review`."""
+    if not items:
+        raise ArtError("Provide at least one picture to generate")
+    active = model or MODEL
+    sizes = [IMAGE_SIZE or str(spec["imageSize"]) for spec in items.values()]
+    est = estimate_image_usd(sizes, active, mode="batch")
+    budget = BudgetTracker(max_budget_usd)
+    budget.reserve(est, tier="paid", description=f"Image batch {active}")
+    review.mkdir(parents=True, exist_ok=True)
+    state_path = review / "batch.json"
+    if state_path.exists():
+        saved = read_json(state_path)
+        raise ArtError(
+            f"{review}: existing batch {saved.get('job') or saved['display']}; use batch-collect"
+        )
+    display = f"appforkids-game-art-{uuid.uuid4().hex[:12]}"
+    state: dict[str, Any] = {"display": display, "model": active, "items": items}
+    print(
+        f"Submitting {len(items)} picture(s) to {active} Batch as {display} (est. ${est:.4f})",
+        flush=True,
+    )
+    with state_path.open("x", encoding="utf-8") as file:
+        json.dump(state, file, ensure_ascii=False, indent=2)
+    try:
+        source = gemini_batch.upload(
+            key,
+            display,
+            (
+                {
+                    "key": path,
+                    "request": image_request(
+                        spec["prompt"],
+                        spec["aspect"],
+                        transparent=bool(spec["transparent"]),
+                        size=str(spec["imageSize"]),
+                        model=active,
+                    ),
+                }
+                for path, spec in items.items()
+            ),
+        )
+    except (OSError, DataError) as error:
+        del error
+        state_path.unlink()
+        raise
+    state["job"] = gemini_batch.submit(key, active, display, source)
+    tmp = state_path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+    tmp.replace(state_path)
+    print(f"{state['job']} queued. Use batch-collect {review} to check or collect it.")
+
+
+def batch_collect(review: Path, key: str, job: str | None = None) -> None:
+    """Check a queued image Batch job; once done, save processed WebP files into `review`."""
+    state_path = review / "batch.json"
+    state = read_json(state_path)
+    fields(state, {"display", "model", "items"}, {"job"}, "art batch state")
+    if (
+        not isinstance(state["display"], str)
+        or not isinstance(state["model"], str)
+        or not isinstance(state["items"], dict)
+    ):
+        raise ArtError(f"{state_path}: invalid art batch state types")
+    name = state.get("job") or job
+    if not name or (job and job != name):
+        raise ArtError(f"Find the job named {state['display']} and pass its name with --job")
+    status = gemini_batch.status(key, name)
+    if status.get("metadata", {}).get("displayName") != state["display"]:
+        raise ArtError(f"{name} does not match the saved Batch display name")
+    if "job" not in state:
+        state["job"] = name
+        tmp = state_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+        tmp.replace(state_path)
+    print(f"{name}: {status.get('metadata', {}).get('state', 'unknown')}", flush=True)
+    if not status.get("done"):
+        return
+    if status.get("error"):
+        raise ArtError(f"{name}: {status['error'].get('message', 'batch failed')}")
+
+    items: dict[str, dict[str, Any]] = state["items"]
+    model = str(state["model"])
+    missing = {path for path in items if not (review / path).is_file()}
+    if not missing:
+        print(f"{len(items)} picture(s) are ready for review.")
+        return
+    for row in gemini_batch.results(key, status):
+        path = row.get("key")
+        if path not in missing or "error" in row:
+            continue
+        try:
+            raw = _extract_image_bytes(row["response"])
+            spec = items[path]
+            save_for_review(review, path, _render_item(raw, spec), spec["prompt"], model=model)
+            missing.remove(path)
+        except (ArtError, OSError, KeyError, TypeError, ValueError) as error:
+            print(f"{path}: {error}", file=sys.stderr)
+    if missing:
+        raise ArtError(f"No usable Batch picture for: {', '.join(sorted(missing))}")
+
+
+def items_from_spec(path: Path, model: str | None = None) -> dict[str, dict[str, Any]]:
+    """Load batch items from a JSON file mapping output relative paths to card descriptions."""
+    raw = read_json(path)
+    if not isinstance(raw, dict):
+        raise ArtError(f"{path}: expected a JSON object of output path to picture spec")
+    items: dict[str, dict[str, Any]] = {}
+    for output_path, entry in raw.items():
+        if not isinstance(output_path, str):
+            raise ArtError(f"{output_path!r}: expected a relative .webp path string")
+        _validate_output_path(output_path)
+        if isinstance(entry, str):
+            items[output_path] = card_item(entry, model)
+        elif isinstance(entry, dict) and "picture" in entry:
+            items[output_path] = card_item(str(entry["picture"]), model)
+        else:
+            raise ArtError(f"{output_path}: expected a picture description string or object")
+    return items
 
 
 def digest(path: Path) -> str:
@@ -417,42 +749,98 @@ RPM_HELP = "requests per minute; default: 60%% of the model's stored limit (gemi
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    budget_help = "max Paid USD spend for this job (or GEMINI_MAX_BUDGET_USD)"
     looks = commands.add_parser("look", help="draw a look's pictures for review")
     looks.add_argument("look", choices=sorted(LOOKS))
     looks.add_argument("--asset", action="append", choices=ASSETS)
     looks.add_argument("--out", type=Path, required=True)
     looks.add_argument("--rpm", type=float, help=RPM_HELP)
+    looks.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
     cards = commands.add_parser("card", help="draw a game's card picture for review")
     cards.add_argument("game", help="the game ID, such as compter-les-etoiles")
     cards.add_argument("picture", help="what the sticker shows, in English")
     cards.add_argument("--out", type=Path, required=True)
     cards.add_argument("--rpm", type=float, help=RPM_HELP)
+    cards.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
     all_cards = commands.add_parser("cards", help="draw every shared game-card picture for review")
     all_cards.add_argument("--out", type=Path, required=True)
     all_cards.add_argument("--rpm", type=float, help=RPM_HELP)
+    all_cards.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
     planets = commands.add_parser("planets", help="draw the solar-system pictures for review")
     planets.add_argument(
         "--only", action="append", choices=[*PLANET_PICTURES, "systeme-solaire"], default=None
     )
     planets.add_argument("--out", type=Path, required=True)
     planets.add_argument("--rpm", type=float, help=RPM_HELP)
+    planets.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
     approving = commands.add_parser("approve", help="bundle reviewed pictures in the APK")
     approving.add_argument("review", type=Path)
     approving.add_argument("paths", nargs="*", help="only these, such as games/mon-jeu.webp")
+    bsub = commands.add_parser(
+        "batch-submit", help="queue one Paid Batch API job (50%% off Standard) for pictures"
+    )
+    bsub.add_argument("--out", type=Path, required=True)
+    bsub.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
+    source_group = bsub.add_mutually_exclusive_group(required=True)
+    source_group.add_argument("--cards", action="store_true", help="all shared game cards")
+    source_group.add_argument("--planets", action="store_true", help="all solar-system pictures")
+    source_group.add_argument("--look", choices=sorted(LOOKS), help="a look's shared pictures")
+    source_group.add_argument(
+        "--spec", type=Path, help='JSON file: {"games/<id>.webp": "picture description"}'
+    )
+    bcol = commands.add_parser(
+        "batch-collect", help="check a queued Batch job and write reviewed WebP pictures"
+    )
+    bcol.add_argument("review", type=Path)
+    bcol.add_argument("--job", help="batches/… name, if batch-submit lost the response")
     commands.add_parser("check", help="check the bundled pictures against the manifest")
     arguments = parser.parse_args()
     if getattr(arguments, "rpm", None) is not None:
         set_rpm(arguments.rpm)
     try:
         if arguments.command == "look":
-            generate(arguments.look, arguments.asset or list(ASSETS), arguments.out, api_key())
+            generate(
+                arguments.look,
+                arguments.asset or list(ASSETS),
+                arguments.out,
+                api_key("paid"),
+                max_budget_usd=arguments.max_budget_usd,
+            )
         elif arguments.command == "card":
-            card(arguments.game, arguments.picture, arguments.out, api_key())
+            card(
+                arguments.game,
+                arguments.picture,
+                arguments.out,
+                api_key("paid"),
+                max_budget_usd=arguments.max_budget_usd,
+            )
         elif arguments.command == "planets":
             names = arguments.only or [*PLANET_PICTURES, "systeme-solaire"]
-            generate_planets(arguments.out, api_key(), names)
+            generate_planets(
+                arguments.out, api_key("paid"), names, max_budget_usd=arguments.max_budget_usd
+            )
         elif arguments.command == "cards":
-            generate_cards(arguments.out, api_key())
+            generate_cards(arguments.out, api_key("paid"), max_budget_usd=arguments.max_budget_usd)
+        elif arguments.command == "batch-submit":
+            if arguments.cards:
+                items = {
+                    f"games/{game}.webp": card_item(picture)
+                    for game, picture in GAME_CARD_PICTURES.items()
+                }
+            elif arguments.planets:
+                items = planet_items([*PLANET_PICTURES, "systeme-solaire"])
+            elif arguments.look:
+                items = look_items(arguments.look, list(ASSETS))
+            else:
+                items = items_from_spec(arguments.spec)
+            batch_submit(
+                items,
+                arguments.out,
+                api_key("paid"),
+                max_budget_usd=arguments.max_budget_usd,
+            )
+        elif arguments.command == "batch-collect":
+            batch_collect(arguments.review, api_key("paid"), arguments.job)
         elif arguments.command == "approve":
             approve(arguments.review, arguments.paths)
         else:

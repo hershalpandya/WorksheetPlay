@@ -1,0 +1,287 @@
+"""Tests for scripts/game_art.py: Nano Banana 3 transparency, Batch API, and paid-only keying."""
+
+import base64
+import io
+import json
+import os
+import sys
+import tempfile
+import unittest
+from email.message import Message
+from pathlib import Path
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+import game_art  # noqa: E402
+import gemini_batch  # noqa: E402
+from gemini_limits import BudgetExceededError, BudgetRequiredError, LimitError  # noqa: E402
+
+
+def png_bytes(mode: str, color: tuple[int, ...], inner: tuple[int, ...] | None = None) -> bytes:
+    image = Image.new(mode, (32, 32), color)
+    if inner is not None:
+        for x in range(8, 24):
+            for y in range(8, 24):
+                image.putpixel((x, y), inner)
+    buf = io.BytesIO()
+    image.save(buf, "PNG")
+    return buf.getvalue()
+
+
+class GameArtCostAndTransparencyTest(unittest.TestCase):
+    def test_default_model_is_nano_banana_3_with_native_transparency(self) -> None:
+        self.assertEqual("gemini-nano-banana-3", game_art.DEFAULT_MODEL)
+        self.assertTrue(game_art.supports_native_transparency("gemini-nano-banana-3"))
+        self.assertFalse(game_art.supports_native_transparency("gemini-3.1-flash-lite-image"))
+
+    def test_image_request_sets_transparent_background_only_on_nano_banana_3(self) -> None:
+        nb3 = game_art.image_request(
+            "a clay star", "1:1", transparent=True, size="1K", model="gemini-nano-banana-3"
+        )
+        self.assertEqual(
+            {"aspectRatio": "1:1", "imageSize": "1K", "background": "TRANSPARENT"},
+            nb3["generationConfig"]["imageConfig"],
+        )
+
+        lite = game_art.image_request(
+            "a clay star", "1:1", transparent=True, size="1K", model="gemini-3.1-flash-lite-image"
+        )
+        self.assertEqual({"aspectRatio": "1:1"}, lite["generationConfig"]["imageConfig"])
+
+    def test_sprite_preserves_native_rgba_alpha_without_destroying_white_pixels(self) -> None:
+        # Pure white clay figure on a native transparent background must survive intact.
+        raw = png_bytes("RGBA", (0, 0, 0, 0), inner=(255, 255, 255, 255))
+        webp = game_art.sprite(raw, 64)
+        out = Image.open(io.BytesIO(webp)).convert("RGBA")
+        self.assertEqual((16, 16), out.size)
+        self.assertEqual((255, 255, 255, 255), out.getpixel((8, 8)))
+
+    def test_sprite_still_cuts_white_background_for_opaque_rgb_images(self) -> None:
+        raw = png_bytes("RGB", (255, 255, 255), inner=(220, 120, 80))
+        webp = game_art.sprite(raw, 64)
+        out = Image.open(io.BytesIO(webp)).convert("RGBA")
+        self.assertLessEqual(out.width, 16)
+        self.assertLessEqual(out.height, 16)
+
+    def test_batch_submit_and_collect_generate_review_assets(self) -> None:
+        raw = png_bytes("RGBA", (0, 0, 0, 0), inner=(255, 210, 80, 255))
+        row = {
+            "key": "games/etoiles.webp",
+            "response": {
+                "candidates": [
+                    {
+                        "content": {
+                            "parts": [
+                                {
+                                    "inlineData": {
+                                        "mimeType": "image/png",
+                                        "data": base64.b64encode(raw).decode(),
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+        }
+        items = {
+            "games/etoiles.webp": game_art.card_item("three golden clay stars"),
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            review = Path(directory) / "review"
+            with (
+                patch.object(gemini_batch, "upload", return_value="files/art") as upload,
+                patch.object(gemini_batch, "submit", return_value="batches/art") as submit,
+            ):
+                game_art.batch_submit(
+                    items,
+                    review,
+                    "paid-key",
+                    model="gemini-nano-banana-3",
+                    max_budget_usd=1.0,
+                )
+            rows = list(upload.call_args.args[2])
+            self.assertEqual(["games/etoiles.webp"], [entry["key"] for entry in rows])
+            self.assertEqual(
+                "TRANSPARENT",
+                rows[0]["request"]["generationConfig"]["imageConfig"]["background"],
+            )
+            self.assertEqual("gemini-nano-banana-3", submit.call_args.args[1])
+
+            # Resubmitting into the same folder is refused.
+            with self.assertRaises(game_art.ArtError):
+                game_art.batch_submit(
+                    items,
+                    review,
+                    "paid-key",
+                    model="gemini-nano-banana-3",
+                    max_budget_usd=1.0,
+                )
+
+            display = json.loads((review / "batch.json").read_text())["display"]
+            done = {"done": True, "metadata": {"displayName": display, "state": "SUCCEEDED"}}
+            with (
+                patch.object(gemini_batch, "status", return_value=done),
+                patch.object(gemini_batch, "results", return_value=[row]),
+            ):
+                game_art.batch_collect(review, "paid-key")
+
+            self.assertTrue((review / "games/etoiles.webp").is_file())
+            log = json.loads((review / "review.json").read_text())
+            self.assertEqual("gemini-nano-banana-3", log["games/etoiles.webp"]["model"])
+
+    def test_look_items_use_2k_opaque_for_backdrop_and_1k_transparent_for_sprites(self) -> None:
+        items = game_art.look_items("argile", ["backdrop", "star"], model="gemini-nano-banana-3")
+        self.assertEqual("2K", items["argile/backdrop.webp"]["imageSize"])
+        self.assertFalse(items["argile/backdrop.webp"]["transparent"])
+        self.assertEqual("1K", items["argile/star.webp"]["imageSize"])
+        self.assertTrue(items["argile/star.webp"]["transparent"])
+
+    def test_items_from_spec_rejects_traversal_and_non_webp_paths(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            for bad in ("../escape.webp", "/tmp/abs.webp", "games/no-ext.png"):
+                spec = Path(directory) / "spec.json"
+                spec.write_text(json.dumps({bad: "a clay star"}))
+                with self.assertRaisesRegex(game_art.ArtError, "safe relative .webp"):
+                    game_art.items_from_spec(spec)
+            good = Path(directory) / "good.json"
+            good.write_text(json.dumps({"games/star.webp": "a clay star"}))
+            items = game_art.items_from_spec(good, model="gemini-nano-banana-3")
+            self.assertEqual(["games/star.webp"], list(items))
+
+    def test_batch_collect_saves_valid_images_when_another_row_is_corrupt(self) -> None:
+        good_raw = png_bytes("RGBA", (0, 0, 0, 0), inner=(255, 210, 80, 255))
+        rows = [
+            {
+                "key": "games/bad.webp",
+                "response": {
+                    "candidates": [
+                        {
+                            "content": {
+                                "parts": [
+                                    {
+                                        "inlineData": {
+                                            "mimeType": "image/png",
+                                            "data": base64.b64encode(b"not-a-png").decode(),
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+            },
+            {
+                "key": "games/good.webp",
+                "response": {
+                    "candidates": [
+                        {
+                            "content": {
+                                "parts": [
+                                    {
+                                        "inlineData": {
+                                            "mimeType": "image/png",
+                                            "data": base64.b64encode(good_raw).decode(),
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+            },
+        ]
+        items = {
+            "games/bad.webp": game_art.card_item("bad"),
+            "games/good.webp": game_art.card_item("good"),
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            review = Path(directory) / "review"
+            with (
+                patch.object(gemini_batch, "upload", return_value="files/art"),
+                patch.object(gemini_batch, "submit", return_value="batches/art"),
+            ):
+                game_art.batch_submit(
+                    items,
+                    review,
+                    "paid-key",
+                    model="gemini-nano-banana-3",
+                    max_budget_usd=1.0,
+                )
+            display = json.loads((review / "batch.json").read_text())["display"]
+            done = {"done": True, "metadata": {"displayName": display, "state": "SUCCEEDED"}}
+            with (
+                patch.object(gemini_batch, "status", return_value=done),
+                patch.object(gemini_batch, "results", return_value=rows),
+                self.assertRaisesRegex(game_art.ArtError, "games/bad.webp"),
+            ):
+                game_art.batch_collect(review, "paid-key")
+            self.assertTrue((review / "games/good.webp").is_file())
+            self.assertFalse((review / "games/bad.webp").exists())
+
+    def test_paid_image_calls_require_and_enforce_max_budget(self) -> None:
+        items = {"games/etoiles.webp": game_art.card_item("stars")}
+        with tempfile.TemporaryDirectory() as directory:
+            review = Path(directory) / "review"
+            with patch.dict(os.environ, {}, clear=False):
+                os.environ.pop("GEMINI_MAX_BUDGET_USD", None)
+                with (
+                    patch.object(gemini_batch, "upload") as upload,
+                    self.assertRaises(BudgetRequiredError),
+                ):
+                    game_art.batch_submit(items, review, "paid-key", model="gemini-nano-banana-3")
+                upload.assert_not_called()
+
+                with (
+                    patch.object(game_art, "draw") as draw,
+                    self.assertRaises(BudgetRequiredError),
+                ):
+                    game_art.card("etoiles", "stars", review, "paid-key")
+                draw.assert_not_called()
+
+            with self.assertRaises(BudgetExceededError):
+                game_art.batch_submit(
+                    items,
+                    review,
+                    "paid-key",
+                    model="gemini-nano-banana-3",
+                    max_budget_usd=0.01,
+                )
+
+    def test_draw_stops_immediately_without_sleeping_on_daily_429(self) -> None:
+        rpd_error = HTTPError(
+            "https://example.invalid",
+            429,
+            "Too Many Requests",
+            Message(),
+            io.BytesIO(
+                json.dumps(
+                    {
+                        "error": {
+                            "message": "Quota exceeded for RequestsPerDay.",
+                            "details": [
+                                {"violations": [{"quotaId": "GenerateRequestsPerDayPerProject"}]}
+                            ],
+                        }
+                    }
+                ).encode()
+            ),
+        )
+        with (
+            patch.object(game_art, "pace_request"),
+            patch.object(game_art, "mark_spent") as mark_spent,
+            patch.object(game_art, "urlopen", side_effect=rpd_error),
+            patch("game_art.time.sleep") as sleep,
+            self.assertRaisesRegex(LimitError, "daily RPD/TPD quota exhausted"),
+        ):
+            game_art.draw("a clay star", "paid-key", "1:1", model="gemini-nano-banana-3")
+        mark_spent.assert_called_once_with("gemini-nano-banana-3", tier="paid")
+        sleep.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

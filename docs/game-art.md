@@ -26,11 +26,25 @@ A game without a card picture shows its subject's symbol until its picture is ap
 
 ## Draw and approve pictures
 
-Set up your [Gemini API key](customize-your-own-app.md#set-up-a-gemini-api-key).
-Draw all game cards in a single sequential run, paced by the `--rpm` the `gemini-calls` skill sets:
+Set up your [Gemini API key](customize-your-own-app.md#set-up-a-gemini-api-key). Image generation
+uses `gemini-nano-banana-3` on the **Paid tier** (Google does not offer Nano Banana models on the
+Free tier), requesting native transparent backgrounds (`background: TRANSPARENT`) at `1K` for
+sprites, stars, cards and planets (`2K` opaque for backdrops), and requires `--max-budget-usd` (or
+`GEMINI_MAX_BUDGET_USD`).
+
+For non-urgent sets, prefer the **Batch API** (50% off Standard — $0.0168 per 1K image):
 
 ```sh
-uv run --locked scripts/game_art.py cards --rpm "$rpm" --out "$review"
+uv run --locked scripts/game_art.py batch-submit --cards --max-budget-usd "$budget" --out "$review"
+uv run --locked scripts/game_art.py batch-collect "$review"
+```
+
+Pass `--planets`, `--look argile`, or `--spec <pictures.json>` to `batch-submit` for other sets.
+For immediate previews, draw sequentially with live calls paced from
+<https://aistudio.google.com/docs/rate-limits#current-rate-limits>:
+
+```sh
+uv run --locked scripts/game_art.py cards --max-budget-usd "$budget" --out "$review"
 ```
 
 The review folder stays outside the checkout. Open each WebP and check that it reads clearly at the

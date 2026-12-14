@@ -1,10 +1,12 @@
 """Check the approval gate with files that never enter an APK."""
 
 import ast
+import base64
 import hashlib
 import io
 import json
 import math
+import os
 import subprocess
 import sys
 import tempfile
@@ -20,7 +22,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import gemini_batch  # noqa: E402
 import read_aloud  # noqa: E402
-from gemini_limits import LimitError  # noqa: E402
+from gemini_limits import (  # noqa: E402
+    BudgetExceededError,
+    BudgetRequiredError,
+    BudgetTracker,
+    LimitError,
+    estimate_stt_usd,
+    estimate_tts_usd,
+)
 from release import ReleaseError, read_json  # noqa: E402
 
 COMMAND = Path(__file__).resolve().parents[1] / "scripts/read_aloud.py"
@@ -272,7 +281,15 @@ class SplitSpeechTest(unittest.TestCase):
                 raise ReleaseError("A cut piece does not match the length of its text")
             return [f"{text}!".encode() for text in texts]
 
-        def synthesize(text: str, key: str, model: str) -> bytes:
+        def synthesize(
+            text: str,
+            key: str,
+            model: str,
+            *,
+            tier: str = "paid",
+            service_tier: str = "standard",
+        ) -> bytes:
+            del key, model, tier, service_tier
             calls.append(text)
             return text.encode()
 
@@ -307,7 +324,15 @@ class SplitSpeechTest(unittest.TestCase):
     def test_a_cut_piece_too_long_for_its_text_splits_the_batch(self) -> None:
         calls = []
 
-        def synthesize(text: str, key: str, model: str) -> bytes:
+        def synthesize(
+            text: str,
+            key: str,
+            model: str,
+            *,
+            tier: str = "paid",
+            service_tier: str = "standard",
+        ) -> bytes:
+            del key, model, tier, service_tier
             calls.append(text)
             return text.encode()
 
@@ -329,8 +354,14 @@ class SplitSpeechTest(unittest.TestCase):
         resumed = False
 
         def group_audio(
-            group: list[str], key: str, chain: tuple[str, ...]
+            group: list[str],
+            key: object,
+            chain: tuple[str, ...],
+            *,
+            service_tier: str = "standard",
+            budget: object = None,
         ) -> list[tuple[bytes, str]]:
+            del key, chain, service_tier, budget
             calls.append(group)
             if len(calls) == 2 and not resumed:
                 raise LimitError("spent")
@@ -343,18 +374,18 @@ class SplitSpeechTest(unittest.TestCase):
                 patch.object(read_aloud, "mp3_encoder", return_value=lambda: None),
                 patch.object(read_aloud, "encode_mp3", return_value=b"mp3"),
                 patch.object(read_aloud, "audio_digest", return_value="hash"),
-                patch.object(read_aloud, "api_key", return_value="key"),
+                patch.object(read_aloud, "live_keys", return_value=[("paid", "key")]),
                 patch.object(read_aloud, "remaining_today", return_value=10),
                 patch("sys.stdout", new_callable=io.StringIO),
             ):
                 with self.assertRaises(LimitError):
-                    read_aloud.generate(texts, output)
+                    read_aloud.generate(texts, output, max_budget_usd=1.0)
                 saved = json.loads((output / "review.json").read_text())
                 self.assertEqual(["one"], list(saved))
                 self.assertEqual("gemini-3.8-flash-tts", saved["one"]["settings"]["model"])
                 calls.clear()
                 resumed = True
-                read_aloud.generate(texts, output)  # resumes in the same folder
+                read_aloud.generate(texts, output, max_budget_usd=1.0)  # resumes in the same folder
             self.assertEqual([["Deux … trois."], ["Trois … quatre."]], calls)
             self.assertEqual(
                 {"one", "two", "three"}, set(json.loads((output / "review.json").read_text()))
@@ -364,18 +395,23 @@ class SplitSpeechTest(unittest.TestCase):
         texts = {"a": "Un … deux.", "b": "Deux … trois."}
         with (
             tempfile.TemporaryDirectory() as directory,
+            patch.object(read_aloud, "live_keys", return_value=[("paid", "key")]),
             patch.object(read_aloud, "remaining_today", return_value=1),
             patch.object(read_aloud, "mp3_encoder"),
             patch.object(read_aloud, "synthesize_group") as synthesize_group,
             self.assertRaisesRegex(LimitError, "needs at least 2 requests"),
         ):
-            read_aloud.generate(texts, Path(directory) / "review", "gemini-3.8-flash-tts")
+            read_aloud.generate(
+                texts, Path(directory) / "review", "gemini-3.8-flash-tts", max_budget_usd=1.0
+            )
         synthesize_group.assert_not_called()
 
     def test_a_request_goes_to_the_first_model_with_requests_left(self) -> None:
         chain = ("first", "second")
         with patch.object(
-            read_aloud, "remaining_today", side_effect=lambda m: 0 if m == "first" else 5
+            read_aloud,
+            "remaining_today",
+            side_effect=lambda m, tier="paid": 0 if m == "first" else 5,
         ):
             self.assertEqual("second", read_aloud.pick_model(chain))
         with (
@@ -420,7 +456,19 @@ class GeminiBatchTest(unittest.TestCase):
                 patch.object(gemini_batch, "upload") as upload,
                 self.assertRaisesRegex(ReleaseError, "instruction to the voice"),
             ):
-                read_aloud.batch_submit({"yes": text}, self.review, read_aloud.DEFAULT_MODEL)
+                read_aloud.batch_submit(
+                    {"yes": text}, self.review, read_aloud.DEFAULT_MODEL, max_budget_usd=1.0
+                )
+            upload.assert_not_called()
+
+    def test_batch_submit_requires_max_budget_before_uploading(self) -> None:
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("GEMINI_MAX_BUDGET_USD", None)
+            with (
+                patch.object(gemini_batch, "upload") as upload,
+                self.assertRaises(BudgetRequiredError),
+            ):
+                read_aloud.batch_submit({"one": "Bravo !"}, self.review, read_aloud.DEFAULT_MODEL)
             upload.assert_not_called()
 
     def test_a_batch_clip_too_long_for_its_text_is_not_kept(self) -> None:
@@ -429,7 +477,9 @@ class GeminiBatchTest(unittest.TestCase):
             patch.object(gemini_batch, "upload", return_value="files/x"),
             patch.object(gemini_batch, "submit", return_value="batches/x"),
         ):
-            read_aloud.batch_submit(texts, self.review, read_aloud.DEFAULT_MODEL)
+            read_aloud.batch_submit(
+                texts, self.review, read_aloud.DEFAULT_MODEL, max_budget_usd=1.0
+            )
         display = read_json(self.review / "batch.json")["display"]
         done = {"done": True, "metadata": {"displayName": display}}
         with (
@@ -450,11 +500,15 @@ class GeminiBatchTest(unittest.TestCase):
             patch.object(gemini_batch, "upload", return_value="files/x") as upload,
             patch.object(gemini_batch, "submit", return_value="batches/x"),
         ):
-            read_aloud.batch_submit(texts, self.review, read_aloud.DEFAULT_MODEL)
+            read_aloud.batch_submit(
+                texts, self.review, read_aloud.DEFAULT_MODEL, max_budget_usd=1.0
+            )
         rows = list(upload.call_args.args[2])
         self.assertEqual([row["key"] for row in rows], ["one", "three"])
         with self.assertRaises(ReleaseError):
-            read_aloud.batch_submit(texts, self.review, read_aloud.DEFAULT_MODEL)
+            read_aloud.batch_submit(
+                texts, self.review, read_aloud.DEFAULT_MODEL, max_budget_usd=1.0
+            )
 
         display = read_json(self.review / "batch.json")["display"]
         done = {
@@ -487,7 +541,9 @@ class TranscribeTest(unittest.TestCase):
         expected = {"short": {"text": "Oui !"}, "styled": {"text": "Oui !"}}
         (review / "review.json").write_text(json.dumps(expected))
         (review / "transcripts.json").write_text(json.dumps({"short": "Oui", "styled": "Oui"}))
-        self.assertEqual(read_aloud.transcribe(review), ["styled"])
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("GEMINI_MAX_BUDGET_USD", None)
+            self.assertEqual(read_aloud.transcribe(review), ["styled"])
 
     def test_clips_are_sent_in_groups_and_a_stopped_run_resumes(self) -> None:
         directory = tempfile.TemporaryDirectory()
@@ -500,15 +556,398 @@ class TranscribeTest(unittest.TestCase):
         (review / "transcripts.json").write_text(json.dumps({"c0": "mot 0", "c1": "mot 1"}))
         groups = []
 
-        def heard(_review: Path, keys: list[str], _model: str, _api: str) -> list[str]:
+        def heard(
+            _review: Path,
+            keys: list[str],
+            _model: str,
+            _api: str,
+            *,
+            tier: str = "paid",
+            service_tier: str = "standard",
+            budget: object = None,
+            extra_standard_usd: float = 0.0,
+        ) -> list[str]:
+            del tier, service_tier, budget, extra_standard_usd
             groups.append(keys)
             return ["faux" if key == "c9" else expected[key]["text"] for key in keys]
 
         with (
             patch.object(read_aloud, "transcribe_group", side_effect=heard),
-            patch.object(read_aloud, "api_key", return_value="key"),
+            patch.object(read_aloud, "live_keys", return_value=[("paid", "key")]),
+            patch.object(read_aloud, "remaining_today", return_value=50),
         ):
-            flagged = read_aloud.transcribe(review)
+            flagged = read_aloud.transcribe(review, max_budget_usd=1.0)
         self.assertEqual([len(group) for group in groups], [8])
         self.assertEqual(flagged, ["c9"])
         self.assertEqual(len(read_json(review / "transcripts.json")), 10)
+
+    def test_default_transcribe_model_is_flash_lite(self) -> None:
+        self.assertEqual("gemini-3.5-flash-lite", read_aloud.TRANSCRIBE_MODEL)
+
+    def test_transcribe_walks_full_ladder_on_daily_429(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        review = Path(directory.name)
+        expected = {f"c{n}": {"text": f"mot {n}"} for n in range(10)}
+        for key in expected:
+            (review / f"{key}.mp3").write_bytes(MP3_FRAME)
+        (review / "review.json").write_text(json.dumps(expected))
+        calls: list[tuple[str, str, str, str, int]] = []
+        spent: set[tuple[str, str]] = set()
+
+        def fake_group(
+            _review: Path,
+            keys: list[str],
+            model: str,
+            api: str,
+            *,
+            tier: str = "paid",
+            service_tier: str = "standard",
+            budget: object = None,
+            extra_standard_usd: float = 0.0,
+        ) -> list[str]:
+            del budget, extra_standard_usd
+            calls.append((tier, api, model, service_tier, len(keys)))
+            if tier == "free" and model == "gemini-3.5-flash-lite" and len(calls) == 2:
+                raise read_aloud.DailyLimitSpent("free 3.5-flash-lite daily limit spent")
+            if tier == "free" and model == "gemini-3.8-flash":
+                raise read_aloud.DailyLimitSpent("free 3.8-flash daily limit spent")
+            return [expected[k]["text"] for k in keys]
+
+        with (
+            patch.object(
+                read_aloud,
+                "live_keys",
+                return_value=[("free", "free-key"), ("paid", "paid-key")],
+            ),
+            patch.object(
+                read_aloud,
+                "remaining_today",
+                side_effect=lambda m, tier="paid": 0 if (tier, m) in spent else 50,
+            ),
+            patch.object(
+                read_aloud,
+                "mark_spent",
+                side_effect=lambda m, tier="paid": spent.add((tier, m)),
+            ),
+            patch.object(read_aloud, "transcribe_group", side_effect=fake_group),
+        ):
+            flagged = read_aloud.transcribe(review, max_budget_usd=1.0)
+        self.assertEqual([], flagged)
+        self.assertEqual(
+            [
+                ("free", "free-key", "gemini-3.5-flash-lite", "standard", 8),
+                ("free", "free-key", "gemini-3.5-flash-lite", "standard", 2),
+                ("free", "free-key", "gemini-3.8-flash", "standard", 2),
+                ("paid", "paid-key", "gemini-3.5-flash-lite", "flex", 2),
+            ],
+            calls,
+        )
+
+    def test_transcribe_batch_submits_and_collects_groups(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        review = Path(directory.name)
+        expected = {"one": {"text": "Oui !"}, "two": {"text": "Non !"}}
+        for key in expected:
+            (review / f"{key}.mp3").write_bytes(MP3_FRAME * 2)
+        (review / "review.json").write_text(json.dumps(expected))
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("GEMINI_MAX_BUDGET_USD", None)
+            with self.assertRaises(BudgetRequiredError):
+                read_aloud.transcribe_batch_submit(review)
+        with (
+            patch.object(read_aloud, "api_key", return_value="paid-key"),
+            patch.object(gemini_batch, "upload", return_value="files/t") as upload,
+            patch.object(gemini_batch, "submit", return_value="batches/t") as submit,
+        ):
+            read_aloud.transcribe_batch_submit(review, max_budget_usd=1.0)
+        rows = list(upload.call_args.args[2])
+        self.assertEqual(1, len(rows))
+        self.assertEqual("group-0", rows[0]["key"])
+        self.assertEqual(read_aloud.TRANSCRIBE_MODEL, submit.call_args.args[1])
+
+        display = read_json(review / "transcribe-batch.json")["display"]
+        done = {"done": True, "metadata": {"displayName": display}}
+        batch_row = {
+            "key": "group-0",
+            "response": {
+                "candidates": [{"content": {"parts": [{"text": json.dumps(["Oui !", "Faux !"])}]}}]
+            },
+        }
+        with (
+            patch.object(read_aloud, "api_key", return_value="paid-key"),
+            patch.object(gemini_batch, "status", return_value=done),
+            patch.object(gemini_batch, "results", return_value=[batch_row]),
+        ):
+            flagged = read_aloud.transcribe_batch_collect(review)
+        self.assertEqual(["two"], flagged)
+        self.assertEqual({"one": "Oui !", "two": "Faux !"}, read_json(review / "transcripts.json"))
+
+
+class FreeToPaidTtsFailoverTest(unittest.TestCase):
+    def test_tts_uses_free_tier_before_paid_flex(self) -> None:
+        calls: list[tuple[str, str, str, str]] = []
+
+        def fake_synth(
+            text: str,
+            key: str,
+            model: str = read_aloud.DEFAULT_MODEL,
+            *,
+            tier: str = "paid",
+            service_tier: str = "standard",
+        ) -> bytes:
+            calls.append((tier, key, model, service_tier))
+            if tier == "free" and model == read_aloud.DEFAULT_MODEL:
+                raise read_aloud.DailyLimitSpent("free lite spent")
+            return b"wav"
+
+        free_remaining = {
+            ("free", read_aloud.DEFAULT_MODEL): 1,
+            ("free", read_aloud.FLASH_MODEL): 0,
+            ("paid", read_aloud.DEFAULT_MODEL): 10,
+            ("paid", read_aloud.FLASH_MODEL): 10,
+        }
+
+        def remaining(model: str, tier: str = "paid") -> int:
+            return free_remaining[(tier, model)]
+
+        def spend(model: str, tier: str = "paid") -> None:
+            free_remaining[(tier, model)] = 0
+
+        with (
+            patch.object(read_aloud, "synthesize", side_effect=fake_synth),
+            patch.object(read_aloud, "remaining_today", side_effect=remaining),
+            patch.object(read_aloud, "mark_spent", side_effect=spend),
+            patch.object(read_aloud, "wav_seconds", return_value=1.0),
+        ):
+            pieces = read_aloud.synthesize_group(
+                ["Bonjour."],
+                [("free", "free-k"), ("paid", "paid-k")],
+                read_aloud.TTS_CHAIN,
+                service_tier="flex",
+            )
+        self.assertEqual([(b"wav", read_aloud.DEFAULT_MODEL)], pieces)
+        self.assertEqual(
+            [
+                ("free", "free-k", read_aloud.DEFAULT_MODEL, "standard"),
+                ("paid", "paid-k", read_aloud.DEFAULT_MODEL, "flex"),
+            ],
+            calls,
+        )
+
+    def test_flex_service_tier_is_added_only_when_requested(self) -> None:
+        self.assertEqual(
+            "flex",
+            read_aloud._interaction_body("Bonjour", read_aloud.DEFAULT_MODEL, "flex")[
+                "service_tier"
+            ],
+        )
+        self.assertNotIn(
+            "service_tier",
+            read_aloud._interaction_body("Bonjour", read_aloud.DEFAULT_MODEL, "standard"),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            review = Path(directory)
+            (review / "a.mp3").write_bytes(MP3_FRAME)
+            self.assertEqual(
+                "flex",
+                read_aloud.transcribe_request(review, ["a"], service_tier="flex")["serviceTier"],
+            )
+            self.assertNotIn(
+                "serviceTier",
+                read_aloud.transcribe_request(review, ["a"], service_tier="standard"),
+            )
+
+    def test_flex_503_retries_with_backoff_then_falls_back_to_standard(self) -> None:
+        with patch("read_aloud.time.sleep") as sleep:
+            self.assertEqual("flex", read_aloud._handle_flex_503(0, "flex", "test"))
+            self.assertEqual("standard", read_aloud._handle_flex_503(3, "flex", "test"))
+            self.assertIsNone(read_aloud._handle_flex_503(4, "flex", "test"))
+            self.assertIsNone(read_aloud._handle_flex_503(0, "standard", "test"))
+        sleep.assert_called_once_with(5)
+
+    def test_plan_prints_both_free_and_paid_remaining_budgets(self) -> None:
+        buf = io.StringIO()
+        with (
+            patch.object(read_aloud, "optional_api_key", return_value="free-key"),
+            patch.object(
+                read_aloud,
+                "remaining_today",
+                side_effect=lambda _m, tier="paid": 12 if tier == "free" else 88,
+            ),
+            patch("sys.stdout", buf),
+        ):
+            read_aloud.plan({"a": "Bonjour."}, "auto", read_aloud.BATCH_CHARACTERS)
+        output = buf.getvalue()
+        self.assertIn("(free): 12 requests left today", output)
+        self.assertIn("(paid): 88 requests left today", output)
+        self.assertIn("Estimated Paid cost", output)
+
+    def test_free_only_generate_runs_at_zero_budget_and_blocks_paid_failover(self) -> None:
+        texts = {"one": "Un … deux.", "two": "Deux … trois."}
+        calls: list[str] = []
+
+        def fake_synth(
+            _text: str,
+            _key: str,
+            _model: str = read_aloud.DEFAULT_MODEL,
+            *,
+            tier: str = "paid",
+            service_tier: str = "standard",
+        ) -> bytes:
+            del service_tier
+            calls.append(tier)
+            return b"wav"
+
+        free_left = {"free": 1, "paid": 10}
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "review"
+            with (
+                patch.object(
+                    read_aloud,
+                    "live_keys",
+                    return_value=[("free", "free-k"), ("paid", "paid-k")],
+                ),
+                patch.object(
+                    read_aloud,
+                    "remaining_today",
+                    side_effect=lambda _m, tier="paid": free_left[tier],
+                ),
+                patch.object(read_aloud, "synthesize", side_effect=fake_synth),
+                patch.object(read_aloud, "wav_seconds", return_value=1.0),
+                patch.object(read_aloud, "mp3_encoder", return_value=lambda: None),
+                patch.object(read_aloud, "encode_mp3", return_value=b"mp3"),
+                patch.object(read_aloud, "audio_digest", return_value="hash"),
+                patch("sys.stdout", new_callable=io.StringIO),
+            ):
+                # Consume first clip on Free tier, then simulate Free exhausted for second clip.
+                def step_and_exhaust(
+                    text: str,
+                    key: str,
+                    model: str = read_aloud.DEFAULT_MODEL,
+                    *,
+                    tier: str = "paid",
+                    service_tier: str = "standard",
+                ) -> bytes:
+                    free_left["free"] = 0
+                    return fake_synth(text, key, model, tier=tier, service_tier=service_tier)
+
+                with (
+                    patch.object(read_aloud, "synthesize", side_effect=step_and_exhaust),
+                    self.assertRaises(BudgetExceededError),
+                ):
+                    read_aloud.generate(texts, output, max_budget_usd=0.0)
+            self.assertEqual(["free"], calls)
+            self.assertEqual(["one"], list(read_json(output / "review.json")))
+
+    def test_synthesize_flex_503_upgrades_budget_and_preserves_style(self) -> None:
+        audio_b64 = base64.b64encode(b"wav-bytes").decode("ascii")
+        success_payload = json.dumps({"steps": [{"content": [{"data": audio_b64}]}]}).encode()
+        seen_bodies: list[dict[str, Any]] = []
+
+        def fake_urlopen(req: Any, timeout: int = 0) -> Any:
+            del timeout
+            body = json.loads(req.data.decode("utf-8"))
+            seen_bodies.append(body)
+            if len(seen_bodies) == 1:
+                raise HTTPError("https://example.invalid", 503, "Busy", Message(), io.BytesIO())
+            return io.BytesIO(success_payload)
+
+        budget = BudgetTracker(1.0)
+        with (
+            patch.object(read_aloud, "pace_request"),
+            patch.object(read_aloud, "_handle_flex_503", side_effect=["standard"]),
+            patch.object(read_aloud, "urlopen", side_effect=fake_urlopen),
+            patch("sys.stderr", new_callable=io.StringIO),
+        ):
+            result, used_model = read_aloud._synthesize_with_failover(
+                "Bonjour !",
+                [("paid", "paid-k")],
+                (read_aloud.DEFAULT_MODEL,),
+                service_tier="flex",
+                budget=budget,
+            )
+        self.assertEqual(b"wav-bytes", result)
+        self.assertEqual(read_aloud.DEFAULT_MODEL, used_model)
+        self.assertEqual("flex", seen_bodies[0].get("service_tier"))
+        self.assertNotIn("service_tier", seen_bodies[1])
+        # Preserve speech_metadata style annotation when falling back from Flex to Standard.
+        content0 = seen_bodies[1]["input"][0]["content"][0]
+        self.assertEqual(read_aloud.LANGUAGE.style, content0["annotations"][0]["style"])
+        std_cost = estimate_tts_usd(
+            ["Bonjour !"], read_aloud.DEFAULT_MODEL, tier="paid", mode="standard"
+        )
+        self.assertEqual(1, budget.paid_requests)
+        self.assertAlmostEqual(std_cost, budget.spent_usd)
+
+    def test_flex_503_budget_exceeded_and_daily_429_refunds_upgrade(self) -> None:
+        flex_cost = estimate_tts_usd(
+            ["Bonjour !"], read_aloud.DEFAULT_MODEL, tier="paid", mode="flex"
+        )
+        tight_budget = BudgetTracker(flex_cost + 1e-7)
+
+        def fail_503(req: Any, timeout: int = 0) -> Any:
+            del req, timeout
+            raise HTTPError("https://example.invalid", 503, "Busy", Message(), io.BytesIO())
+
+        with (
+            patch.object(read_aloud, "pace_request"),
+            patch.object(read_aloud, "_handle_flex_503", return_value="standard"),
+            patch.object(read_aloud, "urlopen", side_effect=fail_503),
+            self.assertRaises(BudgetExceededError),
+        ):
+            read_aloud._synthesize_with_failover(
+                "Bonjour !",
+                [("paid", "paid-k")],
+                (read_aloud.DEFAULT_MODEL,),
+                service_tier="flex",
+                budget=tight_budget,
+            )
+
+        # Next: 503 upgrades Flex -> Standard, then Standard hits daily 429; both est and upgrade refund.
+        with tempfile.TemporaryDirectory() as directory:
+            review = Path(directory)
+            (review / "a.mp3").write_bytes(MP3_FRAME * 10)
+            budget = BudgetTracker(1.0)
+            stt_flex = estimate_stt_usd(
+                1.0, 1, read_aloud.TRANSCRIBE_MODEL, tier="paid", mode="flex"
+            )
+            stt_std = estimate_stt_usd(
+                1.0, 1, read_aloud.TRANSCRIBE_MODEL, tier="paid", mode="standard"
+            )
+            extra = stt_std - stt_flex
+            budget.reserve(stt_flex, tier="paid", description="STT flex")
+            seen_service_tiers: list[object] = []
+
+            def fake_stt_urlopen(req: Any, timeout: int = 0) -> Any:
+                del timeout
+                body = json.loads(req.data.decode("utf-8"))
+                seen_service_tiers.append(body.get("serviceTier"))
+                if len(seen_service_tiers) == 1:
+                    raise HTTPError("https://example.invalid", 503, "Busy", Message(), io.BytesIO())
+                daily = io.BytesIO(
+                    b'{"error":{"message":"Quota exceeded for quota metric PerDay"}}'
+                )
+                raise HTTPError("https://example.invalid", 429, "Quota", Message(), daily)
+
+            with (
+                patch.object(read_aloud, "pace_request"),
+                patch.object(read_aloud, "mark_spent"),
+                patch.object(read_aloud, "_handle_flex_503", return_value="standard"),
+                patch.object(read_aloud, "urlopen", side_effect=fake_stt_urlopen),
+                self.assertRaises(read_aloud.DailyLimitSpent),
+            ):
+                read_aloud.transcribe_group(
+                    review,
+                    ["a"],
+                    read_aloud.TRANSCRIBE_MODEL,
+                    "paid-k",
+                    tier="paid",
+                    service_tier="flex",
+                    budget=budget,
+                    extra_standard_usd=extra,
+                )
+            self.assertEqual(["flex", None], seen_service_tiers)
+            self.assertAlmostEqual(stt_flex, budget.spent_usd)
+            self.assertEqual(1, budget.paid_requests)

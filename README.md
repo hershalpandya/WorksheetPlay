@@ -45,8 +45,8 @@ You can also follow these steps directly.
    prompts that set up a separate app, preview a small change and check it with the
    invented worksheet sample. Then [create your own signing key](docs/customize-your-own-app.md#create-your-own-signing-key)
    and try installing and updating your signed APK.
-5. To generate game pictures or read-aloud clips later, see
-   [Set up a Gemini API key](docs/customize-your-own-app.md#set-up-a-gemini-api-key).
+5. To generate game pictures or read-aloud clips later, run `scripts/setup-gemini-keys.sh` on macOS
+   or follow [Set up a Gemini API key](docs/customize-your-own-app.md#set-up-a-gemini-api-key).
 
 | App                   | Language                 | School system                        | Status                      |
 | --------------------- | ------------------------ | ------------------------------------ | --------------------------- |
