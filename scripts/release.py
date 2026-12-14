@@ -267,7 +267,28 @@ def check_archive_media(archives: Path, output: Path, app: AppProfile) -> None:
                 raise ReleaseError(f"{archives}: archived round needs unchanged media {name}")
 
 
-def inspect_apk(apk: Path, sdk_tools: Path) -> tuple[str, int, list[str]]:
+@dataclass(frozen=True)
+class ApkInfo:
+    """Identity, version metadata, and signing certificates extracted from an APK."""
+
+    package: str
+    version_code: int
+    version_name: str
+    certificates: list[str]
+
+
+def validate_version_name(raw: str) -> str:
+    """Normalize and validate an Android versionName override."""
+    name = raw.strip()
+    if not name or len(name) > 64 or any(ord(ch) < 32 for ch in name):
+        raise ReleaseError(
+            "--version-name must be 1..64 printable characters without control characters"
+        )
+    return name
+
+
+def inspect_apk_details(apk: Path, sdk_tools: Path) -> ApkInfo:
+    """Read package ID, versionCode, versionName, and SHA-256 signing certs from an APK."""
     signature = subprocess.run(
         [
             sdk_tools / ("apksigner.bat" if sys.platform == "win32" else "apksigner"),
@@ -286,10 +307,19 @@ def inspect_apk(apk: Path, sdk_tools: Path) -> tuple[str, int, list[str]]:
         capture_output=True,
         text=True,
     ).stdout
-    identity = re.search(r"^package: name='([^']+)' versionCode='(\d+)'", manifest, re.M)
+    identity = re.search(
+        r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'",
+        manifest,
+        re.M,
+    )
     if not certificates or not identity:
         raise ReleaseError(f"{apk}: could not read the signed APK identity and version")
-    return identity[1], int(identity[2]), certificates
+    return ApkInfo(identity[1], int(identity[2]), identity[3], certificates)
+
+
+def inspect_apk(apk: Path, sdk_tools: Path) -> tuple[str, int, list[str]]:
+    info = inspect_apk_details(apk, sdk_tools)
+    return info.package, info.version_code, info.certificates
 
 
 def build_apk(args: argparse.Namespace, context: ReleaseContext) -> None:
@@ -299,6 +329,9 @@ def build_apk(args: argparse.Namespace, context: ReleaseContext) -> None:
     release_games(args.store, args.game, context, snapshots)
     if not 1 <= args.version_code <= 2100000000:
         raise ReleaseError("--version-code must be between 1 and 2100000000")
+    version_name = (
+        validate_version_name(args.version_name) if args.version_name is not None else None
+    )
     if args.output.suffix != ".apk":
         raise ReleaseError("--output must end in .apk")
 
@@ -337,22 +370,27 @@ def build_apk(args: argparse.Namespace, context: ReleaseContext) -> None:
             )
         )
         build = work / "build"
-        subprocess.run(
-            [
-                REPO / ("gradlew.bat" if sys.platform == "win32" else "gradlew"),
-                f":app:assemble{context.app.gradle_variant('release')}",
-                f"-PappforkidsReleaseSelection={manifest}",
-                f"-PappforkidsReleaseBuildDir={build}",
-                f"-PappforkidsVersionCode={args.version_code}",
-            ],
-            cwd=REPO,
-            check=True,
-        )
+        gradle_command: list[str | Path] = [
+            REPO / ("gradlew.bat" if sys.platform == "win32" else "gradlew"),
+            f":app:assemble{context.app.gradle_variant('release')}",
+            f"-PappforkidsReleaseSelection={manifest}",
+            f"-PappforkidsReleaseBuildDir={build}",
+            f"-PappforkidsVersionCode={args.version_code}",
+        ]
+        if version_name is not None:
+            gradle_command.append(f"-PappforkidsVersionName={version_name}")
+        subprocess.run(gradle_command, cwd=REPO, check=True)
         apk = context.app.apk(build, "release")
-        package, version, certificates = inspect_apk(apk, sdk_tools)
-        if package != context.app.application_id or version != args.version_code:
-            raise ReleaseError(f"{apk}: unexpected APK identity {package!r} or version {version}")
-        if previous_certificates is not None and certificates != previous_certificates:
+        info = inspect_apk_details(apk, sdk_tools)
+        if (
+            info.package != context.app.application_id
+            or info.version_code != args.version_code
+            or (version_name is not None and info.version_name != version_name)
+        ):
+            raise ReleaseError(
+                f"{apk}: unexpected APK identity {info.package!r}, versionCode {info.version_code}, or versionName {info.version_name!r}"
+            )
+        if previous_certificates is not None and info.certificates != previous_certificates:
             raise ReleaseError("The update was signed with a different key from the previous APK")
         from zipfile import ZipFile
 
@@ -388,6 +426,7 @@ def main() -> int:
     release.add_argument("--store", type=Path)
     release.add_argument("--game", action="append", default=[], metavar="ID@REVISION")
     release.add_argument("--version-code", required=True, type=int)
+    release.add_argument("--version-name", help="Android versionName (defaults to <versionCode>.0)")
     release.add_argument("--output", required=True, type=Path)
     release.add_argument(
         "--previous-apk", type=Path, help="verify an update against this signed APK"

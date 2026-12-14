@@ -62,6 +62,10 @@ Test the change with `$testing`: the deterministic checks, the emulator, the fam
 when that skill calls for it, then CI. Exercise the changed behavior through its normal entry
 point.
 
+When opening a PR, apply the matching release-notes category label per `docs/release-policy.md`
+and `.github/release.yml`. Never push `v*` release tags or cut a versioned release unless
+explicitly asked by the user.
+
 Track CI on the merge candidate. Diagnose failures, retry transient failures, and rerun checks
 affected by fixes. Record which acceptance items passed, which still need evidence, and which I
 explicitly waived.

@@ -33,3 +33,7 @@ Read [developing](docs/agents/developing.md) before branching, committing, openi
 ### Domain docs
 
 Read [domain docs](docs/agents/domain.md) when exploring the app, naming domain concepts or making design decisions.
+
+### Releases
+
+Read [release policy](docs/release-policy.md) before opening a PR or touching release workflows: apply the matching release-notes label to PRs, follow SemVer (`vMAJOR.MINOR.PATCH`), and never push `v*` tags unless explicitly asked.

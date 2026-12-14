@@ -151,7 +151,7 @@ The build checks the Android app ID, signing certificate and version code. Keep 
 
 ## Or download a published APK
 
-CI also builds all three apps with the family key and publishes them for anyone to download ([why](adr/0010-publish-signed-apks.md)). [`latest`](https://github.com/hershalpandya/AppForKids/releases/tag/latest) follows `main`. To keep a version, push a `v` tag on `main`, such as `v3`. A tagged build has a higher version code than `latest` until `main` is published again, so Android refuses to go from the tagged APK back to that `latest`.
+CI also builds all three apps with the family key and publishes them for anyone to download ([why](adr/0010-publish-signed-apks.md), [release policy](release-policy.md)). [`latest`](https://github.com/hershalpandya/WorksheetPlay/releases/tag/latest) is a rolling pre-release that follows `main`. Versioned releases pushed as SemVer tags on `main` (such as `v1.0.0`) are kept and marked **Latest**. A build with a higher `versionCode` prevents Android from downgrading back to an older APK.
 
 Set this up once, from the AppForKids folder. The script asks for the signing password in your terminal; keep it out of the chat.
 

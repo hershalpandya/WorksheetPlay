@@ -440,7 +440,7 @@ jobs:
           require-checksums: true
           enable-cache: false
           activate-environment: true
-      - name: Refuse a tag that is not on main, before using the key
+      - name: Refuse an invalid or off-main tag, before using the key
         if: steps.key.outputs.present
         env:
           GH_TOKEN: ${{ github.token }}
@@ -461,7 +461,7 @@ jobs:
           trap 'rm -f "$APPFORKIDS_KEYSTORE"' EXIT
           (umask 077; base64 --decode <<< "$KEYSTORE" > "$APPFORKIDS_KEYSTORE")
           bash scripts/retry-on-network-error.sh python3 scripts/publish_apks.py build "$RUNNER_TEMP/apks" \
-            --version-code "$VERSION_CODE"
+            --version-code "$VERSION_CODE" --ref "$GITHUB_REF" --sha "$GITHUB_SHA"
       - name: Publish the release
         if: steps.key.outputs.present
         env:

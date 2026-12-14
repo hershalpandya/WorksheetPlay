@@ -1,0 +1,28 @@
+changelog:
+  exclude:
+    labels:
+      - duplicate
+      - ignore-for-release
+      - invalid
+      - wontfix
+  categories:
+    - title: New features & games
+      labels:
+        - enhancement
+    - title: Accessibility
+      labels:
+        - accessibility
+    - title: Bug fixes
+      labels:
+        - bug
+    - title: Documentation
+      labels:
+        - documentation
+    - title: Maintenance & CI
+      labels:
+        - dependencies
+        - github_actions
+        - python:uv
+    - title: Other changes
+      labels:
+        - "*"

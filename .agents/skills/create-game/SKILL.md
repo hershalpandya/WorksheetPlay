@@ -160,9 +160,10 @@ revisions and approval snapshots.
 
 Before opening the PR, confirm every game has three forms per question, a card picture and approved
 read-aloud including choices; all review blockers are fixed and every review has approved; and both muted emulator
-passes are complete. Run code-review, use the pr skill, and follow testing through green CI on the
+passes are complete. Run code-review, use the pr skill, apply the `enhancement` label to the PR
+so new games appear under **New features & games** in release notes, and follow testing through green CI on the
 merge candidate. Test on the family tablet only if the parent asks. Main CI builds the signed
-family APK. Leave tags and tablet installation outside the run.
+family APK. Leave `v*` tags and tablet installation outside the run; see `docs/release-policy.md`.
 
 In the same PR, report Gemini spend and list what the parent had to correct, including when nothing
 needed correction. Propose corresponding create-game skill edits in that PR so the next run
