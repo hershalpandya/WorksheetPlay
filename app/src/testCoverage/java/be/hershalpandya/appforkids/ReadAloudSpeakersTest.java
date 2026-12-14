@@ -84,7 +84,7 @@ public final class ReadAloudSpeakersTest {
 
   @Test
   public void atelierFractionWorkedExampleHasApprovedAudio() {
-    ReadAloudPlayer player = new ReadAloudPlayer(RuntimeEnvironment.getApplication().getAssets());
+    ReadAloudPlayer player = new ReadAloudPlayer(RuntimeEnvironment.getApplication());
     assertTrue(
         player.canPlay(
             List.of(
@@ -123,6 +123,30 @@ public final class ReadAloudSpeakersTest {
     assertFalse(app.speaker("Touche un mot à gauche.").isEnabled());
     shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(15));
     assertTrue(app.speaker("Touche un mot à gauche.").isEnabled());
+  }
+
+  @Test
+  public void p3SpeakersFreezeTheirWaitWhilePaused() {
+    app.addChild("Zoe").tap("Zoe").tap(P3_GAME);
+    assertFalse(app.speaker("Jouer").isEnabled());
+
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(7_500));
+    assertEquals(5_000, ringLevel("Jouer"), 500);
+
+    app.controller().pause();
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(60));
+    assertFalse(app.speaker("Jouer").isEnabled());
+    assertEquals(5_000, ringLevel("Jouer"), 500);
+
+    app.controller().resume();
+    assertFalse(app.speaker("Jouer").isEnabled());
+    assertEquals(5_000, ringLevel("Jouer"), 500);
+
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(7_400));
+    assertFalse(app.speaker("Jouer").isEnabled());
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100));
+    assertTrue(app.speaker("Jouer").isEnabled());
+    assertNull(app.speaker("Jouer").getForeground());
   }
 
   @Test

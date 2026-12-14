@@ -99,6 +99,22 @@ final class AppScreens {
     return tapWhere(label, text -> text.equals(label));
   }
 
+  /** Returns the on-screen clickable control whose label is exactly {@code label}. */
+  View control(String label) {
+    idle();
+    View control = findControl(activity.getWindow().getDecorView(), label::equals);
+    if (control == null) throw new AssertionError("No control « " + label + " » on screen");
+    return control;
+  }
+
+  ActivityController<MainActivity> controller() {
+    return controller;
+  }
+
+  MainActivity activity() {
+    return activity;
+  }
+
   /** Taps the on-screen control whose label starts with {@code prefix}, such as a filter. */
   AppScreens tapStartingWith(String prefix) {
     return tapWhere(prefix + "…", text -> text.startsWith(prefix));

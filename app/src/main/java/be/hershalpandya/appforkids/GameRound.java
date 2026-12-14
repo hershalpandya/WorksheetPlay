@@ -109,7 +109,7 @@ final class GameRound implements Round {
   }
 
   GameDefinition.Question question() {
-    int slot = order[questionIndex];
+    int slot = sourceIndex();
     return game.questions.get(slot).forms().get(variants[slot]);
   }
 
@@ -129,6 +129,11 @@ final class GameRound implements Round {
 
   int questionIndex() {
     return questionIndex;
+  }
+
+  /** The 0-based index of the current question in {@code game.questions}, before shuffling. */
+  int sourceIndex() {
+    return order[questionIndex];
   }
 
   int questionCount() {

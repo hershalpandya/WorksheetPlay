@@ -130,10 +130,17 @@ public final class MainActivity extends Activity {
   /** Replaced by screenshot tests so the parent check asks a known question. */
   static Random parentQuestions = new Random();
 
+  /** Replaced by tests to simulate a preferences write failure. */
+  static Function<MainActivity, LocalData> localDataFactory = LocalData::open;
+
   private ParentQuestion parentQuestion;
 
   /** The registered back callback on Android 13 and later; null while Back leaves the app. */
   private Object backCallback;
+
+  private AlertDialog activeDialog;
+  private boolean paused;
+  private boolean pendingSaveFailureDialog;
 
   @Override
   // Language splitting is disabled in the bundle: the profile's locale is always installed.
@@ -148,11 +155,11 @@ public final class MainActivity extends Activity {
   @Override
   protected void onCreate(Bundle savedState) {
     super.onCreate(savedState);
-    readAloud = new ReadAloudPlayer(getAssets());
+    readAloud = new ReadAloudPlayer(this);
     speakers =
         new ReadAloudSpeakers(
             readAloud, readAloudRing(), readAloudBand(), this::placeSpeaker, dp(4));
-    localData = LocalData.open(this);
+    localData = localDataFactory.apply(this);
     pictures = new Pictures(getAssets());
     configureSystemBars();
     try {
@@ -171,6 +178,7 @@ public final class MainActivity extends Activity {
       screen = Screen.CHOOSER;
     }
     if (savedState != null) {
+      pendingSaveFailureDialog = savedState.getBoolean("pendingSaveFailureDialog", false);
       if (BuildConfig.PREVIEW) {
         restoreScreen(savedState);
       } else if (getLastNonConfigurationInstance() != null) {
@@ -285,6 +293,7 @@ public final class MainActivity extends Activity {
         Log.e("AppForKids", "Could not keep the round's place", error);
       }
     }
+    if (pendingSaveFailureDialog) state.putBoolean("pendingSaveFailureDialog", true);
   }
 
   /** Where Back goes from the current screen; null leaves the app. */
@@ -481,16 +490,16 @@ public final class MainActivity extends Activity {
               () ->
                   parentCheck(
                       () ->
-                          new AlertDialog.Builder(this)
-                              .setTitle(getString(R.string.erase_all_profiles_title))
-                              .setMessage(getString(R.string.erase_all_profiles_message))
-                              .setNegativeButton(R.string.cancel, null)
-                              .setPositiveButton(
-                                  R.string.erase,
-                                  (d, w) -> {
-                                    if (localData.eraseDamagedProfiles()) render();
-                                  })
-                              .show()));
+                          showDialog(
+                              new AlertDialog.Builder(this)
+                                  .setTitle(getString(R.string.erase_all_profiles_title))
+                                  .setMessage(getString(R.string.erase_all_profiles_message))
+                                  .setNegativeButton(R.string.cancel, null)
+                                  .setPositiveButton(
+                                      R.string.erase,
+                                      (d, w) -> {
+                                        if (localData.eraseDamagedProfiles()) render();
+                                      }))));
           break;
         }
         if (!localData.resultsReadable() || !localData.progressReadable()) recoveryButton(content);
@@ -738,11 +747,11 @@ public final class MainActivity extends Activity {
     try {
       startActivity(new Intent(Intent.ACTION_VIEW, policy));
     } catch (ActivityNotFoundException exception) {
-      new AlertDialog.Builder(this)
-          .setTitle(R.string.privacy_policy)
-          .setMessage(policy.toString())
-          .setPositiveButton(R.string.ok, null)
-          .show();
+      showDialog(
+          new AlertDialog.Builder(this)
+              .setTitle(R.string.privacy_policy)
+              .setMessage(policy.toString())
+              .setPositiveButton(R.string.ok, null));
     }
   }
 
@@ -777,19 +786,45 @@ public final class MainActivity extends Activity {
     error.announceForAccessibility(message);
   }
 
+  private void showDialog(AlertDialog.Builder builder) {
+    if (isFinishing() || isDestroyed()) return;
+    showDialog(builder.create());
+  }
+
+  private void showDialog(AlertDialog dialog) {
+    if (isFinishing() || isDestroyed()) return;
+    dismissActiveDialog();
+    activeDialog = dialog;
+    dialog.setOnDismissListener(
+        ignored -> {
+          if (activeDialog == dialog) activeDialog = null;
+        });
+    dialog.show();
+  }
+
+  private void dismissActiveDialog() {
+    if (activeDialog != null) {
+      activeDialog.dismiss();
+      activeDialog = null;
+    }
+  }
+
   /**
    * Opens a one-field dialog ready to type: field focused and keyboard up, near the top of the
    * screen so a docked or floating keyboard lower down cannot cover the field.
    */
   private void showForInput(AlertDialog dialog, EditText input) {
+    if (isFinishing() || isDestroyed()) return;
     android.view.Window window = dialog.getWindow();
-    window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
-    window.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-    WindowManager.LayoutParams position = window.getAttributes();
-    position.y = dp(24);
-    window.setAttributes(position);
+    if (window != null) {
+      window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+      window.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+      WindowManager.LayoutParams position = window.getAttributes();
+      position.y = dp(24);
+      window.setAttributes(position);
+    }
     input.requestFocus();
-    dialog.show();
+    showDialog(dialog);
   }
 
   private void parentCheck(Runnable passed) {
@@ -868,31 +903,31 @@ public final class MainActivity extends Activity {
   }
 
   private void confirmDeletion(LocalData.Child child) {
-    new AlertDialog.Builder(this)
-        .setTitle(getString(R.string.delete_child_title, child.name))
-        .setMessage(R.string.delete_child_message)
-        .setNegativeButton(R.string.cancel, null)
-        .setPositiveButton(
-            R.string.delete,
-            (dialog, which) -> {
-              LocalData.DeleteResult result = localData.deleteChild(child);
-              if (result == LocalData.DeleteResult.UNREADABLE) {
-                new AlertDialog.Builder(this)
-                    .setMessage(R.string.results_progress_unreadable)
-                    .setPositiveButton(R.string.ok, null)
-                    .show();
-                return;
-              }
-              if (result == LocalData.DeleteResult.FAILED) {
-                new AlertDialog.Builder(this)
-                    .setMessage(R.string.delete_failed)
-                    .setPositiveButton(R.string.ok, null)
-                    .show();
-                return;
-              }
-              render();
-            })
-        .show();
+    showDialog(
+        new AlertDialog.Builder(this)
+            .setTitle(getString(R.string.delete_child_title, child.name))
+            .setMessage(R.string.delete_child_message)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(
+                R.string.delete,
+                (dialog, which) -> {
+                  LocalData.DeleteResult result = localData.deleteChild(child);
+                  if (result == LocalData.DeleteResult.UNREADABLE) {
+                    showDialog(
+                        new AlertDialog.Builder(this)
+                            .setMessage(R.string.results_progress_unreadable)
+                            .setPositiveButton(R.string.ok, null));
+                    return;
+                  }
+                  if (result == LocalData.DeleteResult.FAILED) {
+                    showDialog(
+                        new AlertDialog.Builder(this)
+                            .setMessage(R.string.delete_failed)
+                            .setPositiveButton(R.string.ok, null));
+                    return;
+                  }
+                  render();
+                }));
   }
 
   private void recoveryButton(LinearLayout content) {
@@ -910,23 +945,23 @@ public final class MainActivity extends Activity {
         recovery.unreadable || recovery.progressUnreadable
             ? getString(R.string.repair_loses_unreadable)
             : getString(R.string.repair_keeps_readable);
-    new AlertDialog.Builder(this)
-        .setTitle(R.string.repair_title)
-        .setMessage(message)
-        .setNegativeButton(R.string.cancel, null)
-        .setPositiveButton(
-            R.string.repair,
-            (dialog, which) -> {
-              if (localData.recoverResults(recovery)) {
-                render();
-              } else {
-                new AlertDialog.Builder(this)
-                    .setMessage(R.string.repair_failed)
-                    .setPositiveButton(R.string.ok, null)
-                    .show();
-              }
-            })
-        .show();
+    showDialog(
+        new AlertDialog.Builder(this)
+            .setTitle(R.string.repair_title)
+            .setMessage(message)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(
+                R.string.repair,
+                (dialog, which) -> {
+                  if (localData.recoverResults(recovery)) {
+                    render();
+                  } else {
+                    showDialog(
+                        new AlertDialog.Builder(this)
+                            .setMessage(R.string.repair_failed)
+                            .setPositiveButton(R.string.ok, null));
+                  }
+                }));
   }
 
   private void showResult(LinearLayout card, GameDefinition entry, Round resumed) {
@@ -1055,14 +1090,23 @@ public final class MainActivity extends Activity {
     ExerciseProgress saved = round.progress();
     saved = saved.withSeconds(timer.seconds(SystemClock.elapsedRealtime()));
     if (!localData.saveProgress(selectedChild, game.id, saved)) {
-      new AlertDialog.Builder(this)
-          .setMessage(R.string.progress_save_failed)
-          .setPositiveButton(R.string.ok, null)
-          .show();
+      if (paused) {
+        pendingSaveFailureDialog = true;
+      } else {
+        showSaveFailureDialog();
+      }
     }
   }
 
+  private void showSaveFailureDialog() {
+    showDialog(
+        new AlertDialog.Builder(this)
+            .setMessage(R.string.progress_save_failed)
+            .setPositiveButton(R.string.ok, null));
+  }
+
   private void finishRound() {
+    if (screen != Screen.ROUND) return;
     if (selectedChild == null) {
       show(Screen.COMPLETE);
       return;
@@ -1076,30 +1120,30 @@ public final class MainActivity extends Activity {
       show(Screen.COMPLETE);
       return;
     }
-    new AlertDialog.Builder(this)
-        .setMessage(R.string.result_save_failed)
-        .setPositiveButton(R.string.ok, null)
-        .show();
+    showDialog(
+        new AlertDialog.Builder(this)
+            .setMessage(R.string.result_save_failed)
+            .setPositiveButton(R.string.ok, null));
   }
 
   private void confirmReset(LocalData.Child child) {
-    new AlertDialog.Builder(this)
-        .setTitle(getString(R.string.reset_child_title, of(child.name)))
-        .setMessage(R.string.reset_child_message)
-        .setNegativeButton(R.string.cancel, null)
-        .setPositiveButton(
-            R.string.reset,
-            (dialog, which) -> {
-              if (localData.resetResults(child)) {
-                render();
-                return;
-              }
-              new AlertDialog.Builder(this)
-                  .setMessage(R.string.reset_failed)
-                  .setPositiveButton(R.string.ok, null)
-                  .show();
-            })
-        .show();
+    showDialog(
+        new AlertDialog.Builder(this)
+            .setTitle(getString(R.string.reset_child_title, of(child.name)))
+            .setMessage(R.string.reset_child_message)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(
+                R.string.reset,
+                (dialog, which) -> {
+                  if (localData.resetResults(child)) {
+                    render();
+                    return;
+                  }
+                  showDialog(
+                      new AlertDialog.Builder(this)
+                          .setMessage(R.string.reset_failed)
+                          .setPositiveButton(R.string.ok, null));
+                }));
   }
 
   private LanguageText language;
@@ -1290,12 +1334,13 @@ public final class MainActivity extends Activity {
                 40,
                 false,
                 () -> {
+                  if (screen != Screen.ROUND || this.round != round || round.isAnswered()) return;
                   round.answer(choice);
                   saveProgress();
                   render(true);
                   readAnswer(
                       round.isAnswered(),
-                      round.questionIndex(),
+                      round.sourceIndex(),
                       round.feedbackMessage(),
                       question.presentation(feedbackRole(round.isAnswered())));
                 });
@@ -1326,6 +1371,7 @@ public final class MainActivity extends Activity {
               true,
               last ? R.drawable.symbol_finish : R.drawable.symbol_next,
               () -> {
+                if (screen != Screen.ROUND || this.round != round || !round.isAnswered()) return;
                 if (round.advanceToNextQuestion()) {
                   saveProgress();
                   show(Screen.ROUND);
@@ -2008,7 +2054,9 @@ public final class MainActivity extends Activity {
 
   @Override
   protected void onPause() {
+    paused = true;
     readAloud.stop();
+    speakers.pause();
     if (screen == Screen.ROUND && timer.running() && round != null) {
       timer.stop(SystemClock.elapsedRealtime());
       saveProgress();
@@ -2018,6 +2066,7 @@ public final class MainActivity extends Activity {
 
   @Override
   protected void onDestroy() {
+    dismissActiveDialog();
     speakers.clear();
     super.onDestroy();
   }
@@ -2025,7 +2074,13 @@ public final class MainActivity extends Activity {
   @Override
   protected void onResume() {
     super.onResume();
+    paused = false;
+    speakers.resume();
     if (screen == Screen.ROUND) timer.start(SystemClock.elapsedRealtime());
+    if (pendingSaveFailureDialog) {
+      pendingSaveFailureDialog = false;
+      showSaveFailureDialog();
+    }
   }
 
   /**
