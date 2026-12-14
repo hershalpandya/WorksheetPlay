@@ -198,13 +198,14 @@ def check(audio_dir: Path, language: SpeechLanguage | None = None) -> None:
         if date.isoformat() != approval["date"]:
             raise DataError(f"{key}: expected an approval date in YYYY-MM-DD form")
         path = audio_dir / filename
+        audio = path.read_bytes()
         if (
             approval["text"] != clip["text"]
             or approval["settings"] != clip["settings"]
-            or approval["sha256"] != audio_digest(path.read_bytes(), path)
+            or approval["sha256"] != audio_digest(audio, path)
         ):
             raise DataError(f"{key}: approval does not match the text, settings and audio")
-        seconds = mp3_seconds(path.read_bytes(), path)
+        seconds = mp3_seconds(audio, path)
         if too_long(clip["text"], seconds):
             raise DataError(
                 f"{key}: {seconds:.1f} s is too long for its text; it may speak a style line or"

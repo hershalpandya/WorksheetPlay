@@ -5,6 +5,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -274,6 +275,10 @@ class ProgramTest(unittest.TestCase):
                 diagram.verify(review)
             self.assertIn("program differs", out.getvalue())
 
+    @unittest.skipIf(
+        os.environ.get("APPFORKIDS_FAST_TESTS") == "1",
+        "skipped in fast test mode: redraws and measures every example diagram",
+    )
     def test_every_example_program_draws_and_measures_clean(self) -> None:
         examples = sorted((diagram.REPO / "scripts/diagram_examples").glob("*.py"))
         self.assertGreaterEqual(len(examples), 6)
@@ -281,6 +286,10 @@ class ProgramTest(unittest.TestCase):
             diagram.draw(examples, Path(folder))
             diagram.verify(Path(folder))
 
+    @unittest.skipIf(
+        os.environ.get("APPFORKIDS_FAST_TESTS") == "1",
+        "skipped in fast test mode: redraws and measures every bundled diagram",
+    )
     def test_the_bundled_programs_redraw_their_approved_pictures(self) -> None:
         with contextlib.redirect_stdout(io.StringIO()):
             diagram.verify(None)

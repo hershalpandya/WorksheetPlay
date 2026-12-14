@@ -2,6 +2,7 @@
 """Run the release unittest suite in a reproducible shuffled order."""
 
 import argparse
+import os
 import random
 import sys
 import unittest
@@ -20,7 +21,14 @@ def cases(suite: unittest.TestSuite) -> Iterator[unittest.TestCase]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", required=True, type=int, help="reproducible shuffle seed")
+    parser.add_argument(
+        "--fast",
+        action="store_true",
+        help="skip slow whole-corpus media and diagram re-audit tests",
+    )
     args = parser.parse_args()
+    if args.fast:
+        os.environ["APPFORKIDS_FAST_TESTS"] = "1"
     tests_dir = Path(__file__).resolve().parents[1] / "tests"
     discovered = unittest.defaultTestLoader.discover(str(tests_dir), pattern="test_*.py")
     tests = list(cases(discovered))

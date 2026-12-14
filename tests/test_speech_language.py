@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -130,6 +131,10 @@ class SpeechLanguageTest(unittest.TestCase):
             finally:
                 read_aloud.use_language(FRENCH)
 
+    @unittest.skipIf(
+        os.environ.get("APPFORKIDS_FAST_TESTS") == "1",
+        "skipped in fast test mode: checks every bundled MP3 across all apps",
+    )
     def test_check_command_uses_the_app_language_and_audio(self) -> None:
         for app in ("petits-pas", "kleine-stapjes", "little-steps"):
             with self.subTest(app=app):
