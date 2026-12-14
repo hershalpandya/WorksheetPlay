@@ -2122,10 +2122,12 @@ public final class MainActivity extends Activity {
     LinearLayout parent = (LinearLayout) text.getParent();
     int index = parent.indexOfChild(text);
     LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) text.getLayoutParams();
-    // A full-width button keeps the rest of the row. Plain text keeps its own width, so the 🔊
-    // sits just after the words, and a longer text wraps before the 🔊.
+    // A full-width or weighted button keeps the rest of the row. Plain text keeps its own width,
+    // so the 🔊 sits just after the words, and a longer text wraps before the 🔊.
     boolean fullWidth =
-        text instanceof Button && params.width == LinearLayout.LayoutParams.MATCH_PARENT;
+        text instanceof Button
+            && (params.width == LinearLayout.LayoutParams.MATCH_PARENT
+                || (params.width == 0 && params.weight > 0));
     parent.removeViewAt(index);
     LinearLayout row = new LinearLayout(this);
     row.setOrientation(stack ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);

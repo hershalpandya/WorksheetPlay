@@ -7,9 +7,12 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.animation.ValueAnimator;
+import android.graphics.Rect;
+import android.view.View;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Test;
@@ -123,8 +126,113 @@ public final class SortingBoardTest {
     assertEquals(0, app.speakers().stream().filter(s -> s.startsWith("Oui")).count());
   }
 
+  @Test
+  public void itemsWithApprovedClipsKeepEqualColumnsAndStayStillWhenSorted() throws Exception {
+    assertReadAloudGridStaysEqualAndStill(Device.TABLET_100);
+    assertReadAloudGridStaysEqualAndStill(Device.PHONE_100);
+  }
+
+  private static void assertReadAloudGridStaysEqualAndStill(Device device) throws Exception {
+    JSONObject draft = SortingRoundTest.fixture("les-nombres-a-ranger");
+    draft.put("id", "compter-les-etoiles");
+    JSONArray items = draft.getJSONArray("items");
+    String[] clips = {
+      "variation-audio-7", "variation-audio-10", null, "variation-audio-5",
+    };
+    for (int i = 0; i < clips.length; i++) {
+      if (clips[i] != null) {
+        items
+            .getJSONObject(i)
+            .put(
+                "presentation",
+                new JSONObject().put("text", gameClip("compter-les-etoiles", clips[i])));
+      }
+    }
+
+    AppScreens app = preview(draft, device);
+    String[] labels = {"2", "7", "4", "5"};
+    View[] tiles = new View[labels.length];
+    int[] cellWidths = new int[labels.length];
+    for (int i = 0; i < labels.length; i++) {
+      tiles[i] = app.control(labels[i]);
+      View cell = clips[i] != null ? (View) tiles[i].getParent() : tiles[i];
+      cellWidths[i] = cell.getWidth();
+    }
+    for (int i = 1; i < cellWidths.length; i++) {
+      assertEquals(
+          "equal column widths on " + device + " for item " + labels[i],
+          cellWidths[0],
+          cellWidths[i],
+          1.0);
+    }
+
+    View cell0 = (View) tiles[0].getParent();
+    View row0 = (View) cell0.getParent();
+    View waiting = (View) row0.getParent();
+    int row0HeightBefore = row0.getHeight();
+    int waitingHeightBefore = waiting.getHeight();
+
+    String[] stableLabels = {"7", "4", "5", SMALL, LARGE};
+    TrackedView[] tracked = new TrackedView[stableLabels.length];
+    for (int i = 0; i < stableLabels.length; i++) {
+      View view = app.control(stableLabels[i]);
+      tracked[i] =
+          new TrackedView(stableLabels[i], relativeTo(view, waiting), LayoutChecks.onScreen(view));
+    }
+
+    sortAndVerifyStable(
+        app, device, "2", SMALL, row0, waiting, row0HeightBefore, waitingHeightBefore, tracked, 0);
+    sortAndVerifyStable(
+        app, device, "7", LARGE, row0, waiting, row0HeightBefore, waitingHeightBefore, tracked, 1);
+  }
+
+  private record TrackedView(String label, Rect gridBounds, Rect screenBounds) {}
+
+  private static void sortAndVerifyStable(
+      AppScreens app,
+      Device device,
+      String item,
+      String basket,
+      View row0,
+      View waiting,
+      int row0HeightBefore,
+      int waitingHeightBefore,
+      TrackedView[] tracked,
+      int startIndex) {
+    app.tap(item).tap(basket);
+    assertFalse("sorted item " + item + " speaker is hidden", app.speakers().contains(item));
+    assertEquals("row 0 height unchanged on " + device, row0HeightBefore, row0.getHeight());
+    assertEquals(
+        "waiting grid height unchanged on " + device, waitingHeightBefore, waiting.getHeight());
+    for (int i = startIndex; i < tracked.length; i++) {
+      TrackedView entry = tracked[i];
+      View view = app.control(entry.label());
+      assertEquals(
+          "unchanged grid-relative bounds on " + device + " for « " + entry.label() + " »",
+          entry.gridBounds(),
+          relativeTo(view, waiting));
+      if (device.landscape()) {
+        assertEquals(
+            "unchanged screen bounds on " + device + " for « " + entry.label() + " »",
+            entry.screenBounds(),
+            LayoutChecks.onScreen(view));
+      }
+    }
+  }
+
+  private static Rect relativeTo(View view, View ancestor) {
+    Rect bounds = LayoutChecks.onScreen(view);
+    Rect origin = LayoutChecks.onScreen(ancestor);
+    bounds.offset(-origin.left, -origin.top);
+    return bounds;
+  }
+
   private static JSONObject clip(String suffix) throws Exception {
-    return new JSONObject().put("clip", "game-les-mots-de-meme-sens-" + suffix);
+    return gameClip("les-mots-de-meme-sens", suffix);
+  }
+
+  private static JSONObject gameClip(String gameId, String suffix) throws Exception {
+    return new JSONObject().put("clip", "game-" + gameId + "-" + suffix);
   }
 
   private static JSONObject starter(String id) throws Exception {
@@ -146,7 +254,11 @@ public final class SortingBoardTest {
   }
 
   private static AppScreens preview(JSONObject draft) throws Exception {
+    return preview(draft, Device.TABLET_100);
+  }
+
+  private static AppScreens preview(JSONObject draft, Device device) throws Exception {
     Files.write(draftFile(), draft.toString().getBytes(StandardCharsets.UTF_8));
-    return new AppScreens(Device.TABLET_100).launch().tap(TITLE).tap("Jouer");
+    return new AppScreens(device).launch().tap(TITLE).tap("Jouer");
   }
 }
