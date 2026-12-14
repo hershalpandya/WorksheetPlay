@@ -10,32 +10,63 @@ import android.graphics.Paint;
 import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
+import android.util.LruCache;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
- * The bundled pictures in {@code assets/art}, decoded once. A missing picture is {@code null}: a
- * worksheet draft may have no card picture yet, and the screen then shows its subject colour.
+ * The bundled pictures in {@code assets/art}, cached in a bounded LRU bitmap cache. A missing
+ * picture is {@code null}: a worksheet draft may have no card picture yet, and the screen then
+ * shows its subject colour.
  */
 final class Pictures {
-  private final AssetManager assets;
-  private final Map<String, Bitmap> decoded = new HashMap<>();
+  @FunctionalInterface
+  interface Opener {
+    InputStream open(String path) throws IOException;
+  }
+
+  private final Opener opener;
+  private final LruCache<String, Bitmap> decoded;
+  private final Set<String> missing = new HashSet<>();
 
   Pictures(AssetManager assets) {
-    this.assets = assets;
+    this(assets::open, defaultMaxCacheKiB());
+  }
+
+  Pictures(Opener opener, int maxSizeKiB) {
+    this.opener = opener;
+    this.decoded =
+        new LruCache<>(Math.max(1, maxSizeKiB)) {
+          @Override
+          protected int sizeOf(String key, Bitmap bitmap) {
+            return Math.max(1, (bitmap.getAllocationByteCount() + 1023) / 1024);
+          }
+        };
+  }
+
+  static int defaultMaxCacheKiB() {
+    long eighthKiB = Runtime.getRuntime().maxMemory() / 8L / 1024L;
+    return (int) Math.max(4 * 1024L, Math.min(32 * 1024L, eighthKiB));
   }
 
   Bitmap get(String path) {
-    if (decoded.containsKey(path)) return decoded.get(path);
+    if (path == null) return null;
+    Bitmap cached = decoded.get(path);
+    if (cached != null) return cached;
+    if (missing.contains(path)) return null;
     Bitmap bitmap = null;
-    try (InputStream in = assets.open(path)) {
+    try (InputStream in = opener.open(path)) {
       bitmap = BitmapFactory.decodeStream(in);
-    } catch (IOException missing) {
+    } catch (IOException ignored) {
       // Shown without the picture.
     }
-    decoded.put(path, bitmap);
+    if (bitmap == null) {
+      missing.add(path);
+    } else {
+      decoded.put(path, bitmap);
+    }
     return bitmap;
   }
 

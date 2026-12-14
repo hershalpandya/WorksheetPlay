@@ -109,15 +109,40 @@ final class GameDefinition {
   /** The items followed by each alternative set of items; a round sorts exactly one of them. */
   final List<List<Item>> itemForms;
 
+  @FunctionalInterface
+  interface AssetOpener {
+    InputStream open(String path) throws IOException;
+  }
+
   /** The bundled catalogue, with defaults and labels in the app's language. */
   static List<GameDefinition> loadCatalogue(Context context) throws IOException, JSONException {
-    AssetManager assets = context.getAssets();
-    JSONArray entries = readJson(assets, "catalogue.json").getJSONArray("games");
+    return loadCatalogue(context.getAssets()::open, context.getResources());
+  }
+
+  static List<GameDefinition> loadCatalogue(AssetOpener assets, Resources texts)
+      throws IOException, JSONException {
+    JSONArray entries;
+    try (InputStream input = assets.open("games/catalogue.json")) {
+      entries = readJson(input).getJSONArray("games");
+    }
+    Map<Integer, JSONObject> vocabularies = new HashMap<>();
     List<GameDefinition> games = new ArrayList<>();
     for (int i = 0; i < entries.length(); i++) {
-      try (InputStream input = assets.open("games/" + entries.getString(i))) {
-        games.add(load(input, context));
+      String name = null;
+      try {
+        name = entries.getString(i);
+        try (InputStream input = assets.open("games/" + name)) {
+          games.add(load(input, assets, texts, vocabularies));
+        }
+      } catch (IOException | JSONException error) {
+        android.util.Log.e(
+            "AppForKids",
+            "Skipping broken game in catalogue: " + (name != null ? name : "#" + i),
+            error);
       }
+    }
+    if (entries.length() > 0 && games.isEmpty()) {
+      throw new JSONException("No valid games in catalogue");
     }
     return games;
   }
@@ -554,20 +579,33 @@ final class GameDefinition {
   }
 
   static GameDefinition load(InputStream input, Context context) throws IOException, JSONException {
-    AssetManager assets = context.getAssets();
+    return load(input, context.getAssets()::open, context.getResources(), null);
+  }
+
+  private static GameDefinition load(
+      InputStream input, AssetOpener assets, Resources texts, Map<Integer, JSONObject> vocabularies)
+      throws IOException, JSONException {
     JSONObject data = readJson(input);
-    Object version = data.getInt("schemaVersion") == 2 ? data.get("vocabularyVersion") : 1;
-    if (!Integer.valueOf(1).equals(version)
-        && !Integer.valueOf(2).equals(version)
-        && !Integer.valueOf(3).equals(version)
-        && !Integer.valueOf(4).equals(version)
-        && !Integer.valueOf(5).equals(version)
-        && !Integer.valueOf(6).equals(version)) {
+    Object rawVersion = data.getInt("schemaVersion") == 2 ? data.get("vocabularyVersion") : 1;
+    if (!Integer.valueOf(1).equals(rawVersion)
+        && !Integer.valueOf(2).equals(rawVersion)
+        && !Integer.valueOf(3).equals(rawVersion)
+        && !Integer.valueOf(4).equals(rawVersion)
+        && !Integer.valueOf(5).equals(rawVersion)
+        && !Integer.valueOf(6).equals(rawVersion)) {
       throw new JSONException("Unsupported vocabularyVersion");
     }
-    try (InputStream vocabulary = assets.open("classification-v" + version + ".json")) {
-      return new GameDefinition(data, readJson(vocabulary), context.getResources());
+    int version = (Integer) rawVersion;
+    JSONObject vocabulary = vocabularies != null ? vocabularies.get(version) : null;
+    if (vocabulary == null) {
+      try (InputStream stream = assets.open("classification-v" + version + ".json")) {
+        vocabulary = readJson(stream);
+      }
+      if (vocabularies != null) {
+        vocabularies.put(version, vocabulary);
+      }
     }
+    return new GameDefinition(data, vocabulary, texts);
   }
 
   private static String classification(
@@ -620,13 +658,6 @@ final class GameDefinition {
               TextUtils.join(texts.getString(R.string.topic_separator), topicLabels)));
     }
     return TextUtils.join(texts.getString(R.string.subject_separator), labels);
-  }
-
-  private static JSONObject readJson(AssetManager assets, String file)
-      throws IOException, JSONException {
-    try (InputStream input = assets.open("games/" + file)) {
-      return readJson(input);
-    }
   }
 
   static JSONObject readJson(InputStream input) throws IOException, JSONException {
