@@ -898,7 +898,7 @@
       }
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "schemaVersion": 2,
   "title": "Who am I in the solar system?",
   "type": "tap-to-choose",
@@ -910,5 +910,9 @@
     "completionMessage": {
       "clip": "game-qui-suis-je-dans-le-systeme-solaire-completion"
     }
+  },
+  "story": {
+    "intro": "Some objects in space are hiding behind clues. Let us find out what they are.",
+    "ending": "We have found the space objects behind the clues."
   }
 }

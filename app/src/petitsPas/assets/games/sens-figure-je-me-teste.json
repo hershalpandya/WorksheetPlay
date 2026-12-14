@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "sens-figure-je-me-teste",
-  "revision": 3,
+  "revision": 4,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Je me teste ! (5)",
@@ -522,5 +522,9 @@
     "workedExample": {
       "clip": "game-sens-figure-je-me-teste-worked-example"
     }
+  },
+  "story": {
+    "intro": "Je retrouve des expressions déjà rencontrées. Regardons ce qu’elles veulent dire.",
+    "ending": "Nous avons retrouvé le sens des expressions de notre parcours."
   }
 }

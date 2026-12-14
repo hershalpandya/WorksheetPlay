@@ -1,3 +1,6 @@
 # Reviewed classification vocabularies are frozen byte for byte: release.py checks their
 # SHA-256. Add a new version instead of reformatting one.
 app/src/*/assets/classification-v*.json
+
+# Archived game revisions are kept exactly as shipped to finish saved rounds.
+app/src/*/assets/game-archives/

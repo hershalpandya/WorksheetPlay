@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-3-le-signe-fois",
-  "revision": 2,
+  "revision": 3,
   "year": "P2",
   "type": "tap-to-choose",
   "title": "3. Le signe ×",
@@ -686,5 +686,9 @@
     "completionMessage": {
       "clip": "game-multiplication-3-le-signe-fois-completion"
     }
+  },
+  "story": {
+    "intro": "Je range des groupes de chocolats. Découvrons comment le signe × les décrit.",
+    "ending": "Nous avons utilisé le signe × pour décrire des groupes."
   }
 }

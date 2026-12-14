@@ -2,6 +2,16 @@
 
 Gotchas the README and config don't state. For toolchain versions, quality gates and the `coverage` build, read the [README](../../README.md) and [quality practices](../quality-practices.md).
 
+## Saved places across releases
+
+Before a shipped game revision is replaced, retain its exact definition in that app's
+`assets/game-archives/` as `game-id@revision.json` and add it to `index.json`. Archived games
+are used only to finish a child's saved place; they do not appear in the catalogue. Keep their
+explicitly referenced audio and art available in future releases, and record their shipped SHA-256
+hashes in `media-sha256.json`. Release staging checks both source and packaged media against those
+hashes. Removing an archived definition
+can discard a child's saved place, including when a family skips intermediate updates.
+
 ## Branches and commits
 
 - Cut branches from `origin/main` after `git fetch`. Local `main` is often checked out in another worktree and stale.

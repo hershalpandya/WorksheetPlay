@@ -33,6 +33,10 @@ def forms(game: dict[str, Any]) -> list[dict[str, Any]]:
         return [
             pair for pairs in [game["pairs"], *game.get("pairVariations", [])] for pair in pairs
         ]
+    if game["type"] == "sorting":
+        return [
+            item for items in [game["items"], *game.get("itemVariations", [])] for item in items
+        ]
     return [form for q in game["questions"] for form in [q, *q.get("variations", [])]]
 
 
@@ -43,12 +47,35 @@ def voiced_texts(game: dict[str, Any]) -> list[tuple[str, str | None, str | None
         ("instructions", game["instructions"], f"game-{game['id']}-instructions"),
     ]
     presentation = game.get("presentation", {})
-    for role in ("workedExample", "completionMessage"):
-        texts.append((role, game[role], presentation.get(role, {}).get("clip")))
+    texts.append(
+        (
+            "completionMessage",
+            game["completionMessage"],
+            presentation.get("completionMessage", {}).get("clip"),
+        )
+    )
+    texts.append(
+        (
+            "workedExample",
+            game["workedExample"],
+            presentation.get("workedExample", {}).get("clip", f"game-{game['id']}-worked-example"),
+        )
+    )
+    if game["type"] == "sorting":
+        texts.extend(
+            (
+                "basket label",
+                basket["label"],
+                basket.get("presentation", {}).get("label", {}).get("clip"),
+            )
+            for basket in game["baskets"]
+        )
     for number, form in enumerate(forms(game), 1):
         own = form.get("presentation", {})
         if game["type"] == "matching":
             roles = [(role, form[role]) for role in ("left", "right")]
+        elif game["type"] == "sorting":
+            roles = [("text", form["text"])]
         else:
             roles = [("prompt", form["prompt"])]
             if voices_choices(form):
@@ -77,10 +104,14 @@ class GameAssetTest(unittest.TestCase):
                         f"{game['id']} has no card picture",
                     )
                     topics = {t for c in game.get("classification", []) for t in c["topics"]}
-                    if not topics & FULLY_VOICED_TOPICS:
-                        continue
+                    texts: list[tuple[str, str | None, str | None]] = [
+                        (f"story {part}", game["story"][part], f"game-{game['id']}-story-{part}")
+                        for part in ("intro", "ending")
+                    ]
+                    if topics & FULLY_VOICED_TOPICS or game["type"] == "sorting":
+                        texts.extend(voiced_texts(game))
                     missing = []
-                    for where, text, key in voiced_texts(game):
+                    for where, text, key in texts:
                         if text is None:  # a spelling choice: it must stay silent
                             if key:
                                 missing.append(f"{where}: a misspelled choice has clip {key}")

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "le-present-4-qui-va-avec-qui",
-  "revision": 1,
+  "revision": 2,
   "year": "P3",
   "type": "matching",
   "title": "Le présent 4 : qui va avec qui ?",
@@ -635,5 +635,9 @@
     "completionMessage": {
       "clip": "game-le-present-4-qui-va-avec-qui-clip-0b6123f408"
     }
+  },
+  "story": {
+    "intro": "Je cherche les pronoms et les formes de verbe qui vont ensemble. Relions-les.",
+    "ending": "Nous avons relié les pronoms aux formes de verbe qui leur vont."
   }
 }

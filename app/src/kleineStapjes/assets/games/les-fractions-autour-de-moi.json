@@ -1156,7 +1156,7 @@
       }
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "schemaVersion": 2,
   "title": "Breuken rondom mij",
   "type": "tap-to-choose",
@@ -1168,5 +1168,9 @@
     "completionMessage": {
       "clip": "game-les-fractions-autour-de-moi-completion"
     }
+  },
+  "story": {
+    "intro": "Ik zie overal delen van een geheel. Bekijken we welke breuken erbij horen?",
+    "ending": "We hebben breuken gevonden in de delen om ons heen."
   }
 }

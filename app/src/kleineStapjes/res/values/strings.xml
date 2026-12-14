@@ -84,6 +84,7 @@
     <string name="preview_draft">Voorbeeld van het ontwerp</string>
     <string name="preview_draft_failed">Het ontwerp kan niet geopend worden.</string>
     <string name="filters">Filters</string>
+    <string name="active_filters">Filters: %1$s</string>
     <string name="no_games_for_filter">Geen spelletjes voor deze keuze.</string>
     <string name="clear_filters">Filters wissen</string>
     <string name="back_to_filters">Terug naar de filters</string>
@@ -101,6 +102,7 @@
     <string name="all_topics_short">Alle</string>
     <string name="game_done">★ Spel gedaan</string>
     <string name="previous_version_done">★ Vorige versie gedaan</string>
+    <string name="round_score">Je punten: %1$d/%2$d</string>
     <string name="best_score">Beste score: %1$d/%2$d</string>
     <!-- Points, then answered items, by the number of items: “Bezig: 3/8 · 2/4 opdrachten”. -->
     <plurals name="in_progress">
@@ -155,6 +157,7 @@
         <item quantity="one">Dit kaartje: %1$d punt · Score: %2$d/%3$d</item>
         <item quantity="other">Dit kaartje: %1$d punten · Score: %2$d/%3$d</item>
     </plurals>
+    <string name="sort_steps">1. Tik op een kaartje. 2. Tik op de mand.</string>
     <string name="pick_item">Tik op een kaartje en dan op zijn mand.</string>
     <string name="chosen_item">Gekozen kaartje: %1$s</string>
     <string name="sorted_item">%1$s, in de mand %2$s</string>

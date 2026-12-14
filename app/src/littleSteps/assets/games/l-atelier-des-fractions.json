@@ -1233,7 +1233,7 @@
       }
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "schemaVersion": 2,
   "title": "The fraction workshop",
   "type": "tap-to-choose",
@@ -1245,5 +1245,9 @@
     "completionMessage": {
       "clip": "game-l-atelier-des-fractions-completion"
     }
+  },
+  "story": {
+    "intro": "I am sharing shapes in my workshop. Let us explore fractions together.",
+    "ending": "We have explored fractions in the workshop."
   }
 }

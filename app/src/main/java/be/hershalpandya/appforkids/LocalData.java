@@ -278,6 +278,21 @@ final class LocalData {
     }
   }
 
+  java.util.Map<String, ExerciseProgress> progressFor(Child child) {
+    JSONObject games = readProgress().optJSONObject(child.id);
+    if (games == null) return java.util.Map.of();
+    java.util.Map<String, ExerciseProgress> places = new java.util.HashMap<>();
+    for (java.util.Iterator<String> ids = games.keys(); ids.hasNext(); ) {
+      String id = ids.next();
+      try {
+        places.put(id, ExerciseProgress.fromJson(games.getJSONObject(id)));
+      } catch (JSONException | IllegalArgumentException error) {
+        // A damaged entry already stays out of readProgress().
+      }
+    }
+    return places;
+  }
+
   boolean saveProgress(Child child, String gameId, ExerciseProgress value) {
     JSONObject progress = storedProgress();
     try {
@@ -306,6 +321,11 @@ final class LocalData {
    * revision. Results are kept, since the catalogue still shows « ★ Ancienne version terminée ».
    */
   void dropStaleProgress(java.util.Map<String, Integer> currentRevisions) {
+    dropStaleProgress(currentRevisions, null);
+  }
+
+  void dropStaleProgress(
+      java.util.Map<String, Integer> currentRevisions, GameDefinition.Archives archives) {
     JSONObject readable = readProgress();
     JSONObject progress = storedProgress();
     boolean changed = false;
@@ -318,7 +338,10 @@ final class LocalData {
       for (java.util.Iterator<String> ids = games.keys(); ids.hasNext(); ) gameIds.add(ids.next());
       for (String gameId : gameIds) {
         Integer revision = currentRevisions.get(gameId);
-        if (revision == null || games.optJSONObject(gameId).optInt("revision") != revision) {
+        int savedRevision = games.optJSONObject(gameId).optInt("revision");
+        // Only a definition that still opens can finish the place; otherwise it starts afresh.
+        boolean archived = archives != null && archives.get(gameId, savedRevision) != null;
+        if (revision == null || (savedRevision != revision && !archived)) {
           clearProgress(progress, childId, gameId);
           changed = true;
         }
@@ -413,12 +436,14 @@ final class LocalData {
       JSONObject old = games.optJSONObject(gameId);
       boolean replace =
           old == null
-              || old.getInt("revision") != revision
-              || !old.has("score")
-              || score > old.getInt("score")
-              || (score == old.getInt("score")
-                  && seconds > 0
-                  && (old.optInt("seconds", 0) <= 0 || seconds < old.optInt("seconds", 0)));
+              || old.getInt("revision") < revision
+              || (old.getInt("revision") == revision
+                  && (!old.has("score")
+                      || score > old.getInt("score")
+                      || (score == old.getInt("score")
+                          && seconds > 0
+                          && (old.optInt("seconds", 0) <= 0
+                              || seconds < old.optInt("seconds", 0)))));
       if (replace) {
         JSONObject result = new JSONObject();
         result.put("revision", revision);

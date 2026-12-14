@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-9-problemes-sans-images",
-  "revision": 2,
+  "revision": 3,
   "year": "P4",
   "type": "tap-to-choose",
   "title": "9. Problèmes sans images",
@@ -732,5 +732,9 @@
     "completionMessage": {
       "clip": "game-multiplication-9-problemes-sans-images-completion"
     }
+  },
+  "story": {
+    "intro": "Je lis de petites histoires de groupes. Cherchons les nombres sans images.",
+    "ending": "Nous avons résolu les histoires de groupes avec les nombres du texte."
   }
 }

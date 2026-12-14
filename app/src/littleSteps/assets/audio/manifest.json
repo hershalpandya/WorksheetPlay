@@ -19940,6 +19940,558 @@
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-08"
       }
+    },
+    "game-opposite-words-title": {
+      "text": "Opposite Words",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Opposite Words",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "f829e7a33a6294b74996ec1e3f560ca7272d44b09356ef44bf797d73d9716bc2"
+      }
+    },
+    "game-opposite-words-instructions": {
+      "text": "Tap a word on the left. Then tap its opposite on the right.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tap a word on the left. Then tap its opposite on the right.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "d833cac0ba21d22b61d4ab83292c959d4917a307416e9814d848c2b3e1fed92e"
+      }
+    },
+    "game-opposite-words-worked-example": {
+      "text": "Example: up ↔ down",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Example: up ↔ down",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "0cd940e1415ffcb82f82f486eb80081bc3c2ef7f6573483da9abd1d7352e640d"
+      }
+    },
+    "game-opposite-words-story-intro": {
+      "text": "I have a box of word cards. Let us pair words with opposite meanings.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "I have a box of word cards. Let us pair words with opposite meanings.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "08a4e41f19aee61afc6355abf3ad9d48a35e6b1b1e58d779b098ae778b5c02c4"
+      }
+    },
+    "game-opposite-words-story-ending": {
+      "text": "The word cards are paired and back in the box.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "The word cards are paired and back in the box.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "65210176f3ce768b9fefd93f8e50a4e0ceac71809afcd7f500fb7298e6930f19"
+      }
+    },
+    "game-tens-and-ones-title": {
+      "text": "Tens and Ones",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tens and Ones",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "0ad8cd9a415657aa7abebc2370f78f4c80683e3871c9eb4794f9209df1a7bb6f"
+      }
+    },
+    "game-tens-and-ones-instructions": {
+      "text": "Look at the tens and ones. Tap one answer.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Look at the tens and ones. Tap one answer.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "fd655b2e94eb9cc299138b743840f5336c902471211286b3f6fe645c2f829aae"
+      }
+    },
+    "game-tens-and-ones-worked-example": {
+      "text": "Example: 3 tens make 30. Add 4 ones to make 34.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Example: 3 tens make 30. Add 4 ones to make 34.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "f789b4c719f56b95d927e06110e0cd75b3442d7504f1bd55a3d98d162979b470"
+      }
+    },
+    "game-tens-and-ones-story-intro": {
+      "text": "I am arranging groups of ten and single ones. Let us count them together.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "I am arranging groups of ten and single ones. Let us count them together.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "6c0a010a7d6a885fbbdbd2ce7b134ee70c2935e896c3a7d207898001521314d1"
+      }
+    },
+    "game-tens-and-ones-story-ending": {
+      "text": "We have counted the tens and ones in our groups.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "We have counted the tens and ones in our groups.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "93a0607eb0d4a08a1da53f1d39fe30dadb790d6ac011708aceb2d1bc94f04c78"
+      }
+    },
+    "game-les-planetes-story-intro": {
+      "text": "I am travelling past the planets. Come and look at the sky with me.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "I am travelling past the planets. Come and look at the sky with me.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "edf295d85ecda10457c449920f8ceae3b2cd50a70464d708fdbe0037e2ec3675"
+      }
+    },
+    "game-les-planetes-story-ending": {
+      "text": "Our journey past the planets is over. We have explored the sky together.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Our journey past the planets is over. We have explored the sky together.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "686c5e106cab83b7f345dba86e39e834814d8eb1dcbbb5fd7528d80bda41912a"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-story-intro": {
+      "text": "Some objects in space are hiding behind clues. Let us find out what they are.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Some objects in space are hiding behind clues. Let us find out what they are.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "5d9f0bb4ae12d16dcb7e607cc4f63bff390bbe3f5aea0fa1c450ae45ccb2cbf6"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-story-ending": {
+      "text": "We have found the space objects behind the clues.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "We have found the space objects behind the clues.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "00a06b8c1ff786ce0f535af969e4062efa03a477ec7eb4157f32a06201433d0e"
+      }
+    },
+    "game-ecrire-et-decouper-les-fractions-story-intro": {
+      "text": "I am looking at shapes divided into parts. Let us find the fractions that describe them.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "I am looking at shapes divided into parts. Let us find the fractions that describe them.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "1deb787c2d4ec8c3b5517dc7aa4e648db8ad03a05601cf5c97b5019e7e3d9809"
+      }
+    },
+    "game-ecrire-et-decouper-les-fractions-story-ending": {
+      "text": "We have found fractions that describe the divided shapes.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "We have found fractions that describe the divided shapes.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "3a6e0f89b8606e646e857c928b8e7a9bba589e906899634f16c920d5a47c9a1d"
+      }
+    },
+    "game-l-atelier-des-fractions-story-intro": {
+      "text": "I am sharing shapes in my workshop. Let us explore fractions together.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "I am sharing shapes in my workshop. Let us explore fractions together.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "52269e4f284a0242a5a7eeeeb8efb9dc9e672a730e75c02d36536ee40e589f7f"
+      }
+    },
+    "game-l-atelier-des-fractions-story-ending": {
+      "text": "We have explored fractions in the workshop.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "We have explored fractions in the workshop.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "e61110de7ca6ea27b74f388e7dd9fb7f84ed2fbfcbf99fbe82350ee80d836c02"
+      }
+    },
+    "game-les-fractions-autour-de-moi-story-intro": {
+      "text": "I can see parts of things around me. Let us look for the fractions they show.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "I can see parts of things around me. Let us look for the fractions they show.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "11fc4de2ebf509a65753b7634bc36c4168b50ee4585fac008008a6494c871698"
+      }
+    },
+    "game-les-fractions-autour-de-moi-story-ending": {
+      "text": "We have found fractions in the parts around us.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "We have found fractions in the parts around us.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "10bbb6a0ebd5d0e3b5df00df22df83cefa33944169ac7f3eb3ef6cb78fbc1d46"
+      }
+    },
+    "game-partager-et-comparer-les-parts-story-intro": {
+      "text": "I am preparing parts to share. Let us compare their sizes.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "I am preparing parts to share. Let us compare their sizes.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "1dcf354312cb354dfda622ca5115ae93ad6261c47d380bdcefd9e9a0d195e5cb"
+      }
+    },
+    "game-partager-et-comparer-les-parts-story-ending": {
+      "text": "We have compared the sizes of the parts.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "We have compared the sizes of the parts.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "c1cfcd1c2128b59fed3234d96578a9130a0d8751ccc213700a407bdf62ea32ae"
+      }
+    },
+    "game-les-syllabes-des-planetes-story-intro": {
+      "text": "I am travelling past planets and listening to their names. Let us read the syllables in their names.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "I am travelling past planets and listening to their names. Let us read the syllables in their names.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "0e4854518064a9c2b6431cace64c5a2797e58b5d74a6036380dff1eb51c40917"
+      }
+    },
+    "game-les-syllabes-des-planetes-story-ending": {
+      "text": "Our space journey ends after reading the syllables in the planet names.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Our space journey ends after reading the syllables in the planet names.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "1d2a31a53c227cc04f3a33c1cb0b0f027c4e05c0d772ea741182e9fba1e56574"
+      }
     }
   }
 }

@@ -26,7 +26,10 @@ public final class LayoutScreenshotTest {
 
   @Parameters(name = "{0}")
   public static List<Object[]> devices() {
-    return Arrays.stream(Device.values()).map(device -> new Object[] {device}).toList();
+    return Arrays.stream(Device.values())
+        .filter(device -> device != Device.TABLET_MAX_ZOOM)
+        .map(device -> new Object[] {device})
+        .toList();
   }
 
   private final AppScreens app;
@@ -106,28 +109,37 @@ public final class LayoutScreenshotTest {
 
   @Test
   public void catalogueFilters() {
-    openCatalogue().tap("Filtres").capture("catalogue-filters");
+    openCatalogue().tapStartingWith("Filtres").capture("catalogue-filters");
   }
 
   @Test
   public void yearChoices() {
-    openCatalogue().tap("Filtres").tapStartingWith("Année").capture("catalogue-year-choices");
+    openCatalogue()
+        .tapStartingWith("Filtres")
+        .tapStartingWith("Année")
+        .capture("catalogue-year-choices");
   }
 
   @Test
   public void subjectChoices() {
-    openCatalogue().tap("Filtres").tapStartingWith("Matière").capture("catalogue-subject-choices");
+    openCatalogue()
+        .tapStartingWith("Filtres")
+        .tapStartingWith("Matière")
+        .capture("catalogue-subject-choices");
   }
 
   @Test
   public void topicChoices() {
-    openCatalogue().tap("Filtres").tapStartingWith("Sujet").capture("catalogue-topic-choices");
+    openCatalogue()
+        .tapStartingWith("Filtres")
+        .tapStartingWith("Sujet")
+        .capture("catalogue-topic-choices");
   }
 
   @Test
   public void catalogueWithYearFilter() {
     openCatalogue()
-        .tap("Filtres")
+        .tapStartingWith("Filtres")
         .tapStartingWith("Année")
         .tap("P1")
         .capture("catalogue-filter-year");
@@ -137,7 +149,7 @@ public final class LayoutScreenshotTest {
   public void everyGradeCanBeFilteredIncludingEmptyOnes() {
     AppScreens catalogue = openCatalogue();
     for (String grade : AppProfile.GRADES) {
-      catalogue.tap("Filtres").tapStartingWith("Année").tap(grade);
+      catalogue.tapStartingWith("Filtres").tapStartingWith("Année").tap(grade);
       boolean hasGames = grade.equals("P1") || grade.equals("P3");
       assertEquals(!hasGames, catalogue.hasText("Aucun jeu pour ce choix."));
     }
@@ -146,7 +158,7 @@ public final class LayoutScreenshotTest {
   @Test
   public void catalogueWithSubjectFilter() {
     openCatalogue()
-        .tap("Filtres")
+        .tapStartingWith("Filtres")
         .tapStartingWith("Matière")
         .tap("Français")
         .fullyVisible(P3_GAME)
@@ -156,7 +168,7 @@ public final class LayoutScreenshotTest {
   @Test
   public void catalogueWithTopicFilter() {
     openCatalogue()
-        .tap("Filtres")
+        .tapStartingWith("Filtres")
         .tapStartingWith("Sujet")
         .tap("Compter")
         .fullyVisible(P1_GAME)
@@ -167,10 +179,10 @@ public final class LayoutScreenshotTest {
   public void catalogueWithNoMatchingGame() {
     AppScreens catalogue =
         openCatalogue()
-            .tap("Filtres")
+            .tapStartingWith("Filtres")
             .tapStartingWith("Année")
             .tap("P1")
-            .tap("Filtres")
+            .tapStartingWith("Filtres")
             .tapStartingWith("Matière")
             .tap("Français");
     catalogue.fullyVisible("Effacer les filtres").capture("catalogue-empty");

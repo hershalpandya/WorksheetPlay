@@ -643,7 +643,7 @@
       }
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "schemaVersion": 2,
   "title": "Syllables in planet names",
   "type": "tap-to-choose",
@@ -655,5 +655,9 @@
     "completionMessage": {
       "clip": "game-les-syllabes-des-planetes-completion"
     }
+  },
+  "story": {
+    "intro": "I am travelling past planets and listening to their names. Let us read the syllables in their names.",
+    "ending": "Our space journey ends after reading the syllables in the planet names."
   }
 }

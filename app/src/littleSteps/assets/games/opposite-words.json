@@ -2,7 +2,7 @@
   "app": "little-steps",
   "schemaVersion": 2,
   "id": "opposite-words",
-  "revision": 1,
+  "revision": 2,
   "year": "Class 1",
   "type": "matching",
   "title": "Opposite Words",
@@ -36,5 +36,9 @@
       "subject": "language",
       "topics": ["reading"]
     }
-  ]
+  ],
+  "story": {
+    "intro": "I have a box of word cards. Let us pair words with opposite meanings.",
+    "ending": "The word cards are paired and back in the box."
+  }
 }

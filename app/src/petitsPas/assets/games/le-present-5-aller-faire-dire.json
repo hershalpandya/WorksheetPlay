@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "le-present-5-aller-faire-dire",
-  "revision": 1,
+  "revision": 2,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Le présent 5 : aller, faire, dire",
@@ -18,6 +18,944 @@
   "vocabularyVersion": 4,
   "questions": [
     {
+      "prompt": "Voici le verbe aller. Quelle forme manque à côté de « je » ?",
+      "visualRows": [
+        "Verbe : aller",
+        "je …   nous allons",
+        "tu vas   vous allez",
+        "il va   ils vont"
+      ],
+      "choices": ["vais", "va", "vas"],
+      "answer": "vais",
+      "correctFeedback": "Oui ! Tu as complété le tableau : je vais.",
+      "retryFeedback": "Récite le verbe aller dans ta tête : c’est la première forme que tu dis.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-73c0fd6d72"
+        },
+        "choice-1": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-1ae052d493"
+        },
+        "choice-2": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
+        },
+        "choice-3": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-8723baf2cf"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-c616d59c05"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-2aa53dd2cf"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Je … au parc. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["vais", "vas", "va"],
+          "answer": "vais",
+          "correctFeedback": "Oui ! Avec « je », on dit : je vais.",
+          "retryFeedback": "Avec « nous », on dit « nous allons ». Quelle forme va avec « je » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-89492f2e67"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-5b76087d73"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-3e6b155712"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1ae052d493"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-8723baf2cf"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
+            }
+          },
+          "picture": {
+            "art": "games/cj-parc",
+            "description": "Un parc."
+          }
+        },
+        {
+          "prompt": "Je … à l’école. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["vais", "va", "allons"],
+          "answer": "vais",
+          "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « vais » : je vais à l’école.",
+          "retryFeedback": "Le sujet est « je ». Lis le verbe aller : je …, tu vas, il va, nous allons, vous allez, ils vont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-ecole",
+            "description": "Une école."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-e87fc52926"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1ae052d493"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-f905f9bcb4"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-449011160f"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-4335252b9a"
+            }
+          }
+        },
+        {
+          "prompt": "Je … à la piscine. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["vais", "vas", "va"],
+          "answer": "vais",
+          "correctFeedback": "Oui ! Avec « je », on dit : je vais.",
+          "retryFeedback": "Avec « nous », on dit « nous allons ». Quelle forme va avec « je » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-d4d03b2dfc"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-5b76087d73"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-3e6b155712"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1ae052d493"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-8723baf2cf"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
+            }
+          },
+          "picture": {
+            "art": "games/cj-piscine",
+            "description": "Une piscine."
+          }
+        },
+        {
+          "prompt": "Je … un gâteau. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["fais", "faisons", "fait"],
+          "answer": "fais",
+          "correctFeedback": "Oui ! Avec « je », on dit : je fais.",
+          "retryFeedback": "Avec « nous », on dit « nous faisons ». Quelle forme va avec « je » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-31080c6102"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-2d9766b902"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-b043e053d2"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-975bc7936f"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
+            }
+          },
+          "picture": {
+            "art": "games/cj-gateau",
+            "description": "Un gâteau."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Je … mes devoirs. Quelle forme complète la phrase ?",
+      "visualRows": ["Verbe : faire"],
+      "choices": ["font", "fais", "faites"],
+      "answer": "fais",
+      "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « fais » : je fais mes devoirs.",
+      "retryFeedback": "Le sujet est « je ». Lis le verbe faire : je …, tu fais, il fait, nous faisons, vous faites, ils font. Quelle forme manque ?",
+      "picture": {
+        "art": "games/cj-devoirs",
+        "description": "Un cahier et un crayon."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-6b5aafb733"
+        },
+        "choice-1": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
+        },
+        "choice-2": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-975bc7936f"
+        },
+        "choice-3": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-604ca90810"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-53ed7efbfd"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Je … oui. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : dire"],
+          "choices": ["dit", "dis", "disons"],
+          "answer": "dis",
+          "correctFeedback": "Oui ! Avec « je », on dit : je dis.",
+          "retryFeedback": "Avec « nous », on dit « nous disons ». Quelle forme va avec « je » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-c28a7f52d4"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-5c19dc9360"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-83c8042272"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-b46ffdd2a9"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-5be58a3a0e"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-338909345f"
+            }
+          }
+        },
+        {
+          "prompt": "Je … au revoir. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : dire"],
+          "choices": ["disons", "dis", "disent"],
+          "answer": "dis",
+          "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « dis » : je dis au revoir.",
+          "retryFeedback": "Le sujet est « je ». Lis le verbe dire : je …, tu dis, il dit, nous disons, vous dites, ils disent. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-35133f44f7"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-338909345f"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-5be58a3a0e"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-3f506ad938"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-f58aeba4bd"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9cacb4a90f"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « vais au lit » ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["il", "je", "nous"],
+          "answer": "je",
+          "correctFeedback": "Oui ! Tu as trouvé : je vais au lit.",
+          "retryFeedback": "Cherche « vais » dans le verbe aller : je vais, tu vas, il va, nous allons, vous allez, ils vont. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-2189c735c3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-68d2ad23b5"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-fd6392d045"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9d31a53084"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-7f9868b982"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-53c1d6afa3"
+            }
+          }
+        },
+        {
+          "prompt": "Je … une course. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["faisons", "fais", "faites"],
+          "answer": "fais",
+          "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « fais » : je fais une course.",
+          "retryFeedback": "Le sujet est « je ». Lis le verbe faire : je …, tu fais, il fait, nous faisons, vous faites, ils font. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-course",
+            "description": "Une piste de course."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-cd1eac2051"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-975bc7936f"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9a1fa12d5c"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-53ed7efbfd"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Tu … au parc. Quelle forme complète la phrase ?",
+      "visualRows": ["Verbe : aller"],
+      "choices": ["vont", "allez", "vas"],
+      "answer": "vas",
+      "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « vas » : tu vas au parc.",
+      "retryFeedback": "Le sujet est « tu ». Lis le verbe aller : je vais, tu …, il va, nous allons, vous allez, ils vont. Quelle forme manque ?",
+      "picture": {
+        "art": "games/cj-parc",
+        "description": "Un parc avec un toboggan."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-6c4c4bff39"
+        },
+        "choice-1": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
+        },
+        "choice-2": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-d68d2687cf"
+        },
+        "choice-3": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-8723baf2cf"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-6bbecb4672"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-b3a9da8f76"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Tu … un puzzle. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["faites", "fait", "fais"],
+          "answer": "fais",
+          "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « fais » : tu fais un puzzle.",
+          "retryFeedback": "Le sujet est « tu ». Lis le verbe faire : je fais, tu …, il fait, nous faisons, vous faites, ils font. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-puzzle",
+            "description": "Des pièces de puzzle."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1d3685240a"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-975bc7936f"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-17ff1cea07"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-0db373e62c"
+            }
+          }
+        },
+        {
+          "prompt": "Tu … la vérité. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : dire"],
+          "choices": ["dit", "dites", "dis"],
+          "answer": "dis",
+          "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « dis » : tu dis la vérité.",
+          "retryFeedback": "Le sujet est « tu ». Lis le verbe dire : je dis, tu …, il dit, nous disons, vous dites, ils disent. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-7f5538976c"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-b46ffdd2a9"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1e213c3f43"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-5be58a3a0e"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-32faa9e0ff"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1af8f8e42e"
+            }
+          }
+        },
+        {
+          "prompt": "Tu … à la maison. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["vais", "va", "vas"],
+          "answer": "vas",
+          "correctFeedback": "Oui ! Avec « tu », on dit : tu vas.",
+          "retryFeedback": "Avec « nous », on dit « nous allons ». Quelle forme va avec « tu » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-fd0f8615a1"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-c9739c0ac9"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-51b9c7873b"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1ae052d493"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-8723baf2cf"
+            }
+          },
+          "picture": {
+            "art": "games/cj-maison",
+            "description": "Une maison."
+          }
+        },
+        {
+          "prompt": "Tu … un gâteau. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["fait", "faisons", "fais"],
+          "answer": "fais",
+          "correctFeedback": "Oui ! Avec « tu », on dit : tu fais.",
+          "retryFeedback": "Avec « nous », on dit « nous faisons ». Quelle forme va avec « tu » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-3cbee9bfd5"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-69d24977cb"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-be9d52491f"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-975bc7936f"
+            }
+          },
+          "picture": {
+            "art": "games/cj-gateau",
+            "description": "Un gâteau."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Tu … merci. Quelle forme complète la phrase ?",
+      "visualRows": ["Verbe : dire"],
+      "choices": ["dis", "dit", "disons"],
+      "answer": "dis",
+      "correctFeedback": "Oui ! Avec « tu », on dit : tu dis.",
+      "retryFeedback": "Avec « nous », on dit « nous disons ». Quelle forme va avec « tu » ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-300d6d6338"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-abb8454417"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-77d02bca74"
+        },
+        "choice-1": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-5be58a3a0e"
+        },
+        "choice-2": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-b46ffdd2a9"
+        },
+        "choice-3": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-338909345f"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Quel pronom va avec « vas à la bibliothèque » ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["il", "nous", "tu"],
+          "answer": "tu",
+          "correctFeedback": "Oui ! Tu as trouvé : tu vas à la bibliothèque.",
+          "retryFeedback": "Cherche « vas » dans le verbe aller : je vais, tu vas, il va, nous allons, vous allez, ils vont. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1ac74891b8"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-53c1d6afa3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-fd6392d045"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-a3da4c6307"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-191d43847a"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-cf8f416e00"
+            }
+          }
+        },
+        {
+          "prompt": "Vous allez à la piscine. Avec « tu », que devient « allez » ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["vas", "va", "allez"],
+          "answer": "vas",
+          "correctFeedback": "Oui ! Avec « tu », le verbe change : tu vas à la piscine.",
+          "retryFeedback": "Le sujet est « tu ». Lis le verbe aller : je vais, tu …, il va, nous allons, vous allez, ils vont. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-112ad8e677"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-8723baf2cf"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-d68d2687cf"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-52afd1a2c5"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-b3a9da8f76"
+            }
+          }
+        },
+        {
+          "prompt": "Tu … un dessin. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["font", "fais", "faites"],
+          "answer": "fais",
+          "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « fais » : tu fais un dessin.",
+          "retryFeedback": "Le sujet est « tu ». Lis le verbe faire : je fais, tu …, il fait, nous faisons, vous faites, ils font. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-dessin",
+            "description": "Un dessin et des crayons."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-246c4f67ab"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-975bc7936f"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-55259eeff9"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-0db373e62c"
+            }
+          }
+        },
+        {
+          "prompt": "Tu … à l’école. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["vais", "vas", "va"],
+          "answer": "vas",
+          "correctFeedback": "Oui ! Avec « tu », on dit : tu vas.",
+          "retryFeedback": "Avec « nous », on dit « nous allons ». Quelle forme va avec « tu » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-50633db9d6"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-c9739c0ac9"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-51b9c7873b"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1ae052d493"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-8723baf2cf"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
+            }
+          },
+          "picture": {
+            "art": "games/cj-ecole",
+            "description": "Une école."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Voici le verbe aller. Quelle forme manque à côté de « elle » ?",
+      "visualRows": [
+        "Verbe : aller",
+        "je vais   nous allons",
+        "tu vas   vous allez",
+        "elle …   elles vont"
+      ],
+      "choices": ["allons", "vont", "va"],
+      "answer": "va",
+      "correctFeedback": "Oui ! Tu as complété le tableau : elle va.",
+      "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « elle », quelle forme dis-tu ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-006ae72a3e"
+        },
+        "choice-1": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-f905f9bcb4"
+        },
+        "choice-2": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
+        },
+        "choice-3": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-82edf7f0c9"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-e5671809fc"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Il … chez Mamie. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["vont", "allons", "va"],
+          "answer": "va",
+          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « va » : il va chez Mamie.",
+          "retryFeedback": "Le sujet est « il ». Lis le verbe aller : je vais, tu vas, il …, nous allons, vous allez, ils vont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-mamie",
+            "description": "La petite maison de Mamie."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-c69909f0f5"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-f905f9bcb4"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-3aacefc497"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9871568264"
+            }
+          }
+        },
+        {
+          "prompt": "Elle … du vélo. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["font", "faisons", "fait"],
+          "answer": "fait",
+          "correctFeedback": "Oui ! Le sujet est « elle », et tu as choisi « fait » : elle fait du vélo.",
+          "retryFeedback": "Le sujet est « elle ». Lis le verbe faire : je fais, tu fais, il …, nous faisons, vous faites, ils font. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-velo",
+            "description": "Un vélo d’enfant."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-b87e4d95aa"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-49460f3678"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-3b1270e7d2"
+            }
+          }
+        },
+        {
+          "prompt": "Il … oui. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : dire"],
+          "choices": ["dites", "disent", "dit"],
+          "answer": "dit",
+          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « dit » : il dit oui.",
+          "retryFeedback": "Le sujet est « il ». Lis le verbe dire : je dis, tu dis, il …, nous disons, vous dites, ils disent. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-bdb6774207"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1e213c3f43"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-3f506ad938"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-b46ffdd2a9"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-d5c2371d47"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-b016a84338"
+            }
+          }
+        },
+        {
+          "prompt": "Léa … au cours de danse. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["vont", "allez", "va"],
+          "answer": "va",
+          "correctFeedback": "Oui ! Le sujet est « elle », et tu as choisi « va » : Léa va au cours de danse.",
+          "retryFeedback": "Remplace « Léa » par « elle ». Lis le verbe aller : je vais, tu vas, il …, nous allons, vous allez, ils vont. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-danse",
+            "description": "Une salle de danse."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-13556fb15e"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-d68d2687cf"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9a6164d4a9"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-4b4a825a84"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Papa … la vaisselle. Quelle forme complète la phrase ?",
+      "visualRows": ["Verbe : faire"],
+      "choices": ["font", "fait", "faisons"],
+      "answer": "fait",
+      "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « fait » : Papa fait la vaisselle.",
+      "retryFeedback": "Remplace « Papa » par « il ». Lis le verbe faire : je fais, tu fais, il …, nous faisons, vous faites, ils font. Quelle forme manque ?",
+      "picture": {
+        "art": "games/cj-vaisselle",
+        "description": "De la vaisselle dans l’évier."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-4a38203eff"
+        },
+        "choice-1": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
+        },
+        "choice-2": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
+        },
+        "choice-3": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-8b11132a6d"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-9bbde0a851"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Il … merci. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : dire"],
+          "choices": ["dit", "dites", "disent"],
+          "answer": "dit",
+          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « dit » : il dit merci.",
+          "retryFeedback": "Le sujet est « il ». Lis le verbe dire : je dis, tu dis, il …, nous disons, vous dites, ils disent. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-6dc80dd7ea"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-b46ffdd2a9"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1e213c3f43"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-3f506ad938"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-a2c273252e"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-b016a84338"
+            }
+          }
+        },
+        {
+          "prompt": "Il … un puzzle. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["fais", "faisons", "fait"],
+          "answer": "fait",
+          "correctFeedback": "Oui ! Avec « il », on dit : il fait.",
+          "retryFeedback": "Avec « nous », on dit « nous faisons ». Quelle forme va avec « il » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-d4b027de4d"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-5efd07e541"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-c28c520ef3"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-975bc7936f"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
+            }
+          },
+          "picture": {
+            "art": "games/cj-puzzle",
+            "description": "Un puzzle."
+          }
+        },
+        {
+          "prompt": "Il … à la maison. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["va", "vais", "vas"],
+          "answer": "va",
+          "correctFeedback": "Oui ! Avec « il », on dit : il va.",
+          "retryFeedback": "Avec « nous », on dit « nous allons ». Quelle forme va avec « il » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-a965f42a0e"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-99521bb09e"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-116e870cb1"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1ae052d493"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-8723baf2cf"
+            }
+          },
+          "picture": {
+            "art": "games/cj-maison",
+            "description": "Une maison."
+          }
+        },
+        {
+          "prompt": "Il … un dessin. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["fais", "fait", "faisons"],
+          "answer": "fait",
+          "correctFeedback": "Oui ! Avec « il », on dit : il fait.",
+          "retryFeedback": "Avec « nous », on dit « nous faisons ». Quelle forme va avec « il » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-27253369c4"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-5efd07e541"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-c28c520ef3"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-975bc7936f"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
+            }
+          },
+          "picture": {
+            "art": "games/cj-dessin",
+            "description": "Un dessin."
+          }
+        }
+      ]
+    },
+    {
       "prompt": "Voici le verbe aller. Quelle forme manque à côté de « nous » ?",
       "visualRows": [
         "Verbe : aller",
@@ -29,140 +967,6 @@
       "answer": "allons",
       "correctFeedback": "Oui ! Tu as complété le tableau : nous allons.",
       "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « nous », quelle forme dis-tu ?",
-      "variations": [
-        {
-          "prompt": "Voici le verbe aller. Quelle forme manque à côté de « je » ?",
-          "visualRows": [
-            "Verbe : aller",
-            "je …   nous allons",
-            "tu vas   vous allez",
-            "il va   ils vont"
-          ],
-          "choices": ["vas", "va", "vais"],
-          "answer": "vais",
-          "correctFeedback": "Oui ! Tu as complété le tableau : je vais.",
-          "retryFeedback": "Récite le verbe aller dans ta tête : c’est la première forme que tu dis.",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-73c0fd6d72"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-8723baf2cf"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-1ae052d493"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-c616d59c05"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-2aa53dd2cf"
-            }
-          }
-        },
-        {
-          "prompt": "Voici le verbe aller. Quelle forme manque à côté de « ils » ?",
-          "visualRows": [
-            "Verbe : aller",
-            "je vais   nous allons",
-            "tu vas   vous allez",
-            "elle va   ils …"
-          ],
-          "choices": ["vont", "allez", "va"],
-          "answer": "vont",
-          "correctFeedback": "Oui ! Tu as complété le tableau : ils vont.",
-          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « ils », quelle forme dis-tu ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-d9ac5d8434"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-d68d2687cf"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-3c34510881"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4b160bbe7d"
-            }
-          }
-        },
-        {
-          "prompt": "Voici le verbe aller. Quelle forme manque à côté de « vous » ?",
-          "visualRows": [
-            "Verbe : aller",
-            "je vais   nous allons",
-            "tu vas   vous …",
-            "il va   ils vont"
-          ],
-          "choices": ["allons", "vont", "allez"],
-          "answer": "allez",
-          "correctFeedback": "Oui ! Tu as complété le tableau : vous allez.",
-          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « vous », quelle forme dis-tu ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-82d9b24f9a"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-f905f9bcb4"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-d68d2687cf"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-219faf0b64"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-db8b4c9027"
-            }
-          }
-        },
-        {
-          "prompt": "Voici le verbe aller. Quelle forme manque à côté de « elle » ?",
-          "visualRows": [
-            "Verbe : aller",
-            "je vais   nous allons",
-            "tu vas   vous allez",
-            "elle …   elles vont"
-          ],
-          "choices": ["allons", "vont", "va"],
-          "answer": "va",
-          "correctFeedback": "Oui ! Tu as complété le tableau : elle va.",
-          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « elle », quelle forme dis-tu ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-006ae72a3e"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-f905f9bcb4"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-82edf7f0c9"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-e5671809fc"
-            }
-          }
-        }
-      ],
       "presentation": {
         "prompt": {
           "clip": "game-le-present-5-aller-faire-dire-clip-b55c8ac900"
@@ -182,20 +986,7 @@
         "retryFeedback": {
           "clip": "game-le-present-5-aller-faire-dire-clip-7765a40324"
         }
-      }
-    },
-    {
-      "prompt": "Voici le verbe faire. Quelle forme manque à côté de « vous » ?",
-      "visualRows": [
-        "Verbe : faire",
-        "je fais   nous faisons",
-        "tu fais   vous …",
-        "il fait   ils font"
-      ],
-      "choices": ["font", "faisons", "faites"],
-      "answer": "faites",
-      "correctFeedback": "Oui ! Tu as complété le tableau : vous faites.",
-      "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « vous », quelle forme dis-tu ?",
+      },
       "variations": [
         {
           "prompt": "Voici le verbe faire. Quelle forme manque à côté de « nous » ?",
@@ -231,468 +1022,47 @@
           }
         },
         {
-          "prompt": "Voici le verbe faire. Quelle forme manque à côté de « ils » ?",
-          "visualRows": [
-            "Verbe : faire",
-            "je fais   nous faisons",
-            "tu fais   vous faites",
-            "il fait   ils …"
-          ],
-          "choices": ["faites", "font", "fait"],
-          "answer": "font",
-          "correctFeedback": "Oui ! Tu as complété le tableau : ils font.",
-          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « ils », quelle forme dis-tu ?",
+          "prompt": "Nous … un gâteau. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["faites", "faisons", "font"],
+          "answer": "faisons",
+          "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « faisons » : nous faisons un gâteau.",
+          "retryFeedback": "Le sujet est « nous ». Lis le verbe faire : je fais, tu fais, il fait, nous …, vous faites, ils font. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-gateau",
+            "description": "Un gâteau."
+          },
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-7be291dfe1"
+              "clip": "game-le-present-5-aller-faire-dire-clip-36d2447582"
             },
             "choice-1": {
               "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-3960e44cda"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4b160bbe7d"
-            }
-          }
-        },
-        {
-          "prompt": "Voici le verbe dire. Quelle forme manque à côté de « vous » ?",
-          "visualRows": [
-            "Verbe : dire",
-            "je dis   nous disons",
-            "tu dis   vous …",
-            "il dit   ils disent"
-          ],
-          "choices": ["disent", "dites", "disons"],
-          "answer": "dites",
-          "correctFeedback": "Oui ! Tu as complété le tableau : vous dites.",
-          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « vous », quelle forme dis-tu ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-0e9103ca56"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-3f506ad938"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-1e213c3f43"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-338909345f"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-01a9b09f01"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-db8b4c9027"
-            }
-          }
-        },
-        {
-          "prompt": "Voici le verbe dire. Quelle forme manque à côté de « ils » ?",
-          "visualRows": [
-            "Verbe : dire",
-            "je dis   nous disons",
-            "tu dis   vous dites",
-            "elle dit   ils …"
-          ],
-          "choices": ["disons", "disent", "dit"],
-          "answer": "disent",
-          "correctFeedback": "Oui ! Tu as complété le tableau : ils disent.",
-          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « ils », quelle forme dis-tu ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-2162ca019f"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-338909345f"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-3f506ad938"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-b46ffdd2a9"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-7a3348739d"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4b160bbe7d"
-            }
-          }
-        }
-      ],
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-6fb804570e"
-        },
-        "choice-1": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
-        },
-        "choice-2": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
-        },
-        "choice-3": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-099b32d924"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-db8b4c9027"
-        }
-      }
-    },
-    {
-      "prompt": "Nous … à la piscine. Quelle forme complète la phrase ?",
-      "visualRows": ["Verbe : aller"],
-      "choices": ["allez", "allons", "vont"],
-      "answer": "allons",
-      "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « allons » : nous allons à la piscine.",
-      "retryFeedback": "Le sujet est « nous ». Lis le verbe aller : je vais, tu vas, il va, nous …, vous allez, ils vont. Quelle forme manque ?",
-      "variations": [
-        {
-          "prompt": "Je … à l’école. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : aller"],
-          "choices": ["vais", "va", "allons"],
-          "answer": "vais",
-          "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « vais » : je vais à l’école.",
-          "retryFeedback": "Le sujet est « je ». Lis le verbe aller : je …, tu vas, il va, nous allons, vous allez, ils vont. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-ecole",
-            "description": "Une école."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-e87fc52926"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-1ae052d493"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-f905f9bcb4"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-449011160f"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4335252b9a"
-            }
-          }
-        },
-        {
-          "prompt": "Vous … au marché. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : aller"],
-          "choices": ["allez", "vont", "allons"],
-          "answer": "allez",
-          "correctFeedback": "Oui ! Le sujet est « vous », et tu as choisi « allez » : vous allez au marché.",
-          "retryFeedback": "Le sujet est « vous ». Lis le verbe aller : je vais, tu vas, il va, nous allons, vous …, ils vont. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-marche",
-            "description": "Un marché avec des fruits."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-6ccf9be226"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-d68d2687cf"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-f905f9bcb4"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-5cf296b4b8"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-ecb9a496cd"
-            }
-          }
-        },
-        {
-          "prompt": "Tu … au parc. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : aller"],
-          "choices": ["vont", "allez", "vas"],
-          "answer": "vas",
-          "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « vas » : tu vas au parc.",
-          "retryFeedback": "Le sujet est « tu ». Lis le verbe aller : je vais, tu …, il va, nous allons, vous allez, ils vont. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-parc",
-            "description": "Un parc avec un toboggan."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-6c4c4bff39"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-d68d2687cf"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-8723baf2cf"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-6bbecb4672"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-b3a9da8f76"
-            }
-          }
-        },
-        {
-          "prompt": "Il … chez Mamie. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : aller"],
-          "choices": ["vont", "allons", "va"],
-          "answer": "va",
-          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « va » : il va chez Mamie.",
-          "retryFeedback": "Le sujet est « il ». Lis le verbe aller : je vais, tu vas, il …, nous allons, vous allez, ils vont. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-mamie",
-            "description": "La petite maison de Mamie."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-c69909f0f5"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-f905f9bcb4"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-3aacefc497"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9871568264"
-            }
-          }
-        }
-      ],
-      "picture": {
-        "art": "games/cj-piscine",
-        "description": "Une piscine."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-a8edac424c"
-        },
-        "choice-1": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-d68d2687cf"
-        },
-        "choice-2": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-f905f9bcb4"
-        },
-        "choice-3": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-447520797f"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-11750416fc"
-        }
-      }
-    },
-    {
-      "prompt": "Nous … un gâteau. Quelle forme complète la phrase ?",
-      "visualRows": ["Verbe : faire"],
-      "choices": ["faites", "faisons", "font"],
-      "answer": "faisons",
-      "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « faisons » : nous faisons un gâteau.",
-      "retryFeedback": "Le sujet est « nous ». Lis le verbe faire : je fais, tu fais, il fait, nous …, vous faites, ils font. Quelle forme manque ?",
-      "variations": [
-        {
-          "prompt": "Vous … un dessin. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : faire"],
-          "choices": ["faisons", "fait", "faites"],
-          "answer": "faites",
-          "correctFeedback": "Oui ! Le sujet est « vous », et tu as choisi « faites » : vous faites un dessin.",
-          "retryFeedback": "Le sujet est « vous ». Lis le verbe faire : je fais, tu fais, il fait, nous faisons, vous …, ils font. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-dessin",
-            "description": "Un dessin et des crayons."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-6e89964463"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-3a9baae727"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-b392b18652"
-            }
-          }
-        },
-        {
-          "prompt": "Tu … un puzzle. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : faire"],
-          "choices": ["fais", "fait", "faites"],
-          "answer": "fais",
-          "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « fais » : tu fais un puzzle.",
-          "retryFeedback": "Le sujet est « tu ». Lis le verbe faire : je fais, tu …, il fait, nous faisons, vous faites, ils font. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-puzzle",
-            "description": "Des pièces de puzzle."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-1d3685240a"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-975bc7936f"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-17ff1cea07"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-0db373e62c"
-            }
-          }
-        },
-        {
-          "prompt": "Je … mes devoirs. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : faire"],
-          "choices": ["font", "faites", "fais"],
-          "answer": "fais",
-          "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « fais » : je fais mes devoirs.",
-          "retryFeedback": "Le sujet est « je ». Lis le verbe faire : je …, tu fais, il fait, nous faisons, vous faites, ils font. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-devoirs",
-            "description": "Un cahier et un crayon."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-6b5aafb733"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-975bc7936f"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-604ca90810"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-53ed7efbfd"
-            }
-          }
-        },
-        {
-          "prompt": "Elle … du vélo. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : faire"],
-          "choices": ["font", "faisons", "fait"],
-          "answer": "fait",
-          "correctFeedback": "Oui ! Le sujet est « elle », et tu as choisi « fait » : elle fait du vélo.",
-          "retryFeedback": "Le sujet est « elle ». Lis le verbe faire : je fais, tu fais, il …, nous faisons, vous faites, ils font. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-velo",
-            "description": "Un vélo d’enfant."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-b87e4d95aa"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
             },
             "choice-2": {
               "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
             },
             "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
+              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
             },
             "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-49460f3678"
+              "clip": "game-le-present-5-aller-faire-dire-clip-1fd2adfc24"
             },
             "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-3b1270e7d2"
+              "clip": "game-le-present-5-aller-faire-dire-clip-0c0c1407e6"
             }
           }
-        }
-      ],
-      "picture": {
-        "art": "games/cj-gateau",
-        "description": "Un gâteau."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-36d2447582"
         },
-        "choice-1": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
-        },
-        "choice-2": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
-        },
-        "choice-3": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-1fd2adfc24"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-0c0c1407e6"
-        }
-      }
-    },
-    {
-      "prompt": "Nous … bonjour. Quelle forme complète la phrase ?",
-      "visualRows": ["Verbe : dire"],
-      "choices": ["disent", "disons", "dites"],
-      "answer": "disons",
-      "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « disons » : nous disons bonjour.",
-      "retryFeedback": "Le sujet est « nous ». Lis le verbe dire : je dis, tu dis, il dit, nous …, vous dites, ils disent. Quelle forme manque ?",
-      "variations": [
         {
-          "prompt": "Vous … merci. Quelle forme complète la phrase ?",
+          "prompt": "Nous … bonjour. Quelle forme complète la phrase ?",
           "visualRows": ["Verbe : dire"],
           "choices": ["disent", "disons", "dites"],
-          "answer": "dites",
-          "correctFeedback": "Oui ! Le sujet est « vous », et tu as choisi « dites » : vous dites merci.",
-          "retryFeedback": "Le sujet est « vous ». Lis le verbe dire : je dis, tu dis, il dit, nous disons, vous …, ils disent. Quelle forme manque ?",
+          "answer": "disons",
+          "correctFeedback": "Oui ! Le sujet est « nous », et tu as choisi « disons » : nous disons bonjour.",
+          "retryFeedback": "Le sujet est « nous ». Lis le verbe dire : je dis, tu dis, il dit, nous …, vous dites, ils disent. Quelle forme manque ?",
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-0372181c21"
+              "clip": "game-le-present-5-aller-faire-dire-clip-cc36cd7b8f"
             },
             "choice-1": {
               "clip": "game-le-present-5-aller-faire-dire-clip-3f506ad938"
@@ -704,401 +1074,53 @@
               "clip": "game-le-present-5-aller-faire-dire-clip-1e213c3f43"
             },
             "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-015790677f"
+              "clip": "game-le-present-5-aller-faire-dire-clip-ca39f7c61f"
             },
             "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-500ffbcd65"
+              "clip": "game-le-present-5-aller-faire-dire-clip-19cf50392c"
             }
           }
         },
         {
-          "prompt": "Tu … la vérité. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : dire"],
-          "choices": ["dit", "dis", "dites"],
-          "answer": "dis",
-          "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « dis » : tu dis la vérité.",
-          "retryFeedback": "Le sujet est « tu ». Lis le verbe dire : je dis, tu …, il dit, nous disons, vous dites, ils disent. Quelle forme manque ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-7f5538976c"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-b46ffdd2a9"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-5be58a3a0e"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-1e213c3f43"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-32faa9e0ff"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-1af8f8e42e"
-            }
-          }
-        },
-        {
-          "prompt": "Je … au revoir. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : dire"],
-          "choices": ["dis", "disons", "disent"],
-          "answer": "dis",
-          "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « dis » : je dis au revoir.",
-          "retryFeedback": "Le sujet est « je ». Lis le verbe dire : je …, tu dis, il dit, nous disons, vous dites, ils disent. Quelle forme manque ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-35133f44f7"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-5be58a3a0e"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-338909345f"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-3f506ad938"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-f58aeba4bd"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9cacb4a90f"
-            }
-          }
-        },
-        {
-          "prompt": "Il … oui. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : dire"],
-          "choices": ["dites", "disent", "dit"],
-          "answer": "dit",
-          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « dit » : il dit oui.",
-          "retryFeedback": "Le sujet est « il ». Lis le verbe dire : je dis, tu dis, il …, nous disons, vous dites, ils disent. Quelle forme manque ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-bdb6774207"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-1e213c3f43"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-3f506ad938"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-b46ffdd2a9"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-d5c2371d47"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-b016a84338"
-            }
-          }
-        }
-      ],
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-cc36cd7b8f"
-        },
-        "choice-1": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-3f506ad938"
-        },
-        "choice-2": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-338909345f"
-        },
-        "choice-3": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-1e213c3f43"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-ca39f7c61f"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-19cf50392c"
-        }
-      }
-    },
-    {
-      "prompt": "Les enfants … à la mer. Quelle forme complète la phrase ?",
-      "visualRows": ["Verbe : aller"],
-      "choices": ["vont", "allons", "va"],
-      "answer": "vont",
-      "correctFeedback": "Oui ! Le sujet est « ils », et tu as choisi « vont » : les enfants vont à la mer.",
-      "retryFeedback": "Remplace « les enfants » par « ils ». Lis le verbe aller : je vais, tu vas, il va, nous allons, vous allez, ils …. Quelle forme manque ?",
-      "variations": [
-        {
-          "prompt": "Mes parents … les courses. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : faire"],
-          "choices": ["fait", "font", "faites"],
-          "answer": "font",
-          "correctFeedback": "Oui ! Le sujet est « ils », et tu as choisi « font » : mes parents font les courses.",
-          "retryFeedback": "Remplace « mes parents » par « ils ». Lis le verbe faire : je fais, tu fais, il fait, nous faisons, vous faites, ils …. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-courses",
-            "description": "Un sac de courses."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-ebf9cc0699"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-d1e0582f49"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-6929ca5c01"
-            }
-          }
-        },
-        {
-          "prompt": "Les filles … bonjour. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : dire"],
-          "choices": ["disent", "dit", "disons"],
-          "answer": "disent",
-          "correctFeedback": "Oui ! Le sujet est « elles », et tu as choisi « disent » : les filles disent bonjour.",
-          "retryFeedback": "Remplace « les filles » par « elles ». Lis le verbe dire : je dis, tu dis, il dit, nous disons, vous dites, ils …. Quelle forme manque ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9553c48c8e"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-3f506ad938"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-b46ffdd2a9"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-338909345f"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-69b6355ceb"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-d500cbab0c"
-            }
-          }
-        },
-        {
-          "prompt": "Léa … au cours de danse. Quelle forme complète la phrase ?",
+          "prompt": "Quel pronom va avec « allons au zoo » ?",
           "visualRows": ["Verbe : aller"],
-          "choices": ["vont", "allez", "va"],
-          "answer": "va",
-          "correctFeedback": "Oui ! Le sujet est « elle », et tu as choisi « va » : Léa va au cours de danse.",
-          "retryFeedback": "Remplace « Léa » par « elle ». Lis le verbe aller : je vais, tu vas, il …, nous allons, vous allez, ils vont. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-danse",
-            "description": "Une salle de danse."
-          },
+          "choices": ["ils", "vous", "nous"],
+          "answer": "nous",
+          "correctFeedback": "Oui ! Tu as trouvé : nous allons au zoo.",
+          "retryFeedback": "Cherche « allons » dans le verbe aller : je vais, tu vas, il va, nous allons, vous allez, ils vont. Quel pronom est devant ?",
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-13556fb15e"
+              "clip": "game-le-present-5-aller-faire-dire-clip-1cbfbec222"
             },
             "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
+              "clip": "game-le-present-5-aller-faire-dire-clip-43f57e1fc0"
             },
             "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-d68d2687cf"
+              "clip": "game-le-present-5-aller-faire-dire-clip-e136abe34d"
             },
             "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
+              "clip": "game-le-present-5-aller-faire-dire-clip-fd6392d045"
             },
             "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9a6164d4a9"
+              "clip": "game-le-present-5-aller-faire-dire-clip-5275794ee9"
             },
             "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4b4a825a84"
-            }
-          }
-        },
-        {
-          "prompt": "Papa … la vaisselle. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : faire"],
-          "choices": ["font", "fait", "faisons"],
-          "answer": "fait",
-          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « fait » : Papa fait la vaisselle.",
-          "retryFeedback": "Remplace « Papa » par « il ». Lis le verbe faire : je fais, tu fais, il …, nous faisons, vous faites, ils font. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-vaisselle",
-            "description": "De la vaisselle dans l’évier."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4a38203eff"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-8b11132a6d"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9bbde0a851"
+              "clip": "game-le-present-5-aller-faire-dire-clip-5ad5927f58"
             }
           }
         }
-      ],
-      "picture": {
-        "art": "games/cj-mer",
-        "description": "La mer et la plage."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-7e5a9c74e7"
-        },
-        "choice-1": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
-        },
-        "choice-2": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-f905f9bcb4"
-        },
-        "choice-3": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-745051703a"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-c246078b97"
-        }
-      }
+      ]
     },
     {
-      "prompt": "Quel pronom va avec « allons au zoo » ?",
-      "visualRows": ["Verbe : aller"],
+      "prompt": "Quel pronom va avec « disons bonsoir » ?",
+      "visualRows": ["Verbe : dire"],
       "choices": ["ils", "vous", "nous"],
       "answer": "nous",
-      "correctFeedback": "Oui ! Tu as trouvé : nous allons au zoo.",
-      "retryFeedback": "Cherche « allons » dans le verbe aller : je vais, tu vas, il va, nous allons, vous allez, ils vont. Quel pronom est devant ?",
-      "variations": [
-        {
-          "prompt": "Quel pronom va avec « faites du bruit » ?",
-          "visualRows": ["Verbe : faire"],
-          "choices": ["nous", "ils", "vous"],
-          "answer": "vous",
-          "correctFeedback": "Oui ! Tu as trouvé : vous faites du bruit.",
-          "retryFeedback": "Cherche « faites » dans le verbe faire : je fais, tu fais, il fait, nous faisons, vous faites, ils font. Quel pronom est devant ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-df70a14ae5"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-fd6392d045"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-43f57e1fc0"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-e136abe34d"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-2f102bf364"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-1bf818d53d"
-            }
-          }
-        },
-        {
-          "prompt": "Quel pronom va avec « vais au lit » ?",
-          "visualRows": ["Verbe : aller"],
-          "choices": ["je", "il", "nous"],
-          "answer": "je",
-          "correctFeedback": "Oui ! Tu as trouvé : je vais au lit.",
-          "retryFeedback": "Cherche « vais » dans le verbe aller : je vais, tu vas, il va, nous allons, vous allez, ils vont. Quel pronom est devant ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-2189c735c3"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-53c1d6afa3"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-fd6392d045"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9d31a53084"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-7f9868b982"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-68d2ad23b5"
-            }
-          }
-        },
-        {
-          "prompt": "Quel pronom va avec « dites merci » ?",
-          "visualRows": ["Verbe : dire"],
-          "choices": ["ils", "vous", "nous"],
-          "answer": "vous",
-          "correctFeedback": "Oui ! Tu as trouvé : vous dites merci.",
-          "retryFeedback": "Cherche « dites » dans le verbe dire : je dis, tu dis, il dit, nous disons, vous dites, ils disent. Quel pronom est devant ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-d25ec4654d"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-43f57e1fc0"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-e136abe34d"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-fd6392d045"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-17c353cfd0"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-08be99ab03"
-            }
-          }
-        },
-        {
-          "prompt": "Quel pronom va avec « vont à la plage » ?",
-          "visualRows": ["Verbe : aller"],
-          "choices": ["il", "nous", "ils"],
-          "answer": "ils",
-          "correctFeedback": "Oui ! Tu as trouvé : ils vont à la plage.",
-          "retryFeedback": "Cherche « vont » dans le verbe aller : je vais, tu vas, il va, nous allons, vous allez, ils vont. Quel pronom est devant ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-af88815bda"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-53c1d6afa3"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-fd6392d045"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-43f57e1fc0"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-14171183ce"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-bdccab8fe2"
-            }
-          }
-        }
-      ],
+      "correctFeedback": "Oui ! Tu as trouvé : nous disons bonsoir.",
+      "retryFeedback": "Cherche « disons » dans le verbe dire : je dis, tu dis, il dit, nous disons, vous dites, ils disent. Quel pronom est devant ?",
       "presentation": {
         "prompt": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-1cbfbec222"
+          "clip": "game-le-present-5-aller-faire-dire-clip-2a7690bb21"
         },
         "choice-1": {
           "clip": "game-le-present-5-aller-faire-dire-clip-43f57e1fc0"
@@ -1110,77 +1132,13 @@
           "clip": "game-le-present-5-aller-faire-dire-clip-fd6392d045"
         },
         "correctFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-5275794ee9"
+          "clip": "game-le-present-5-aller-faire-dire-clip-6693825981"
         },
         "retryFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-5ad5927f58"
+          "clip": "game-le-present-5-aller-faire-dire-clip-7da7515806"
         }
-      }
-    },
-    {
-      "prompt": "Quel pronom va avec « font un château de sable » ?",
-      "visualRows": ["Verbe : faire"],
-      "choices": ["ils", "vous", "il"],
-      "answer": "ils",
-      "correctFeedback": "Oui ! Tu as trouvé : ils font un château de sable.",
-      "retryFeedback": "Cherche « font » dans le verbe faire : je fais, tu fais, il fait, nous faisons, vous faites, ils font. Quel pronom est devant ?",
+      },
       "variations": [
-        {
-          "prompt": "Quel pronom va avec « disons bonsoir » ?",
-          "visualRows": ["Verbe : dire"],
-          "choices": ["ils", "vous", "nous"],
-          "answer": "nous",
-          "correctFeedback": "Oui ! Tu as trouvé : nous disons bonsoir.",
-          "retryFeedback": "Cherche « disons » dans le verbe dire : je dis, tu dis, il dit, nous disons, vous dites, ils disent. Quel pronom est devant ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-2a7690bb21"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-43f57e1fc0"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-e136abe34d"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-fd6392d045"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-6693825981"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-7da7515806"
-            }
-          }
-        },
-        {
-          "prompt": "Quel pronom va avec « vas à la bibliothèque » ?",
-          "visualRows": ["Verbe : aller"],
-          "choices": ["il", "nous", "tu"],
-          "answer": "tu",
-          "correctFeedback": "Oui ! Tu as trouvé : tu vas à la bibliothèque.",
-          "retryFeedback": "Cherche « vas » dans le verbe aller : je vais, tu vas, il va, nous allons, vous allez, ils vont. Quel pronom est devant ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-1ac74891b8"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-53c1d6afa3"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-fd6392d045"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-a3da4c6307"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-191d43847a"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-cf8f416e00"
-            }
-          }
-        },
         {
           "prompt": "Quel pronom va avec « faisons une promenade » ?",
           "visualRows": ["Verbe : faire"],
@@ -1210,64 +1168,6 @@
           }
         },
         {
-          "prompt": "Quel pronom va avec « disent non » ?",
-          "visualRows": ["Verbe : dire"],
-          "choices": ["elles", "elle", "vous"],
-          "answer": "elles",
-          "correctFeedback": "Oui ! Tu as trouvé : elles disent non.",
-          "retryFeedback": "Cherche « disent » dans le verbe dire : je dis, tu dis, il dit, nous disons, vous dites, ils disent. Quel pronom est devant ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-66625e830a"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-c7727a8de7"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-910a90401e"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-e136abe34d"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-884c1d43fd"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-f8d513d607"
-            }
-          }
-        }
-      ],
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-b021336ae6"
-        },
-        "choice-1": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-43f57e1fc0"
-        },
-        "choice-2": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-e136abe34d"
-        },
-        "choice-3": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-53c1d6afa3"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-5272c512fe"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-ea238a6fad"
-        }
-      }
-    },
-    {
-      "prompt": "Il va au parc. Avec « ils », que devient « va » ?",
-      "visualRows": ["Verbe : aller"],
-      "choices": ["vont", "va", "allons"],
-      "answer": "vont",
-      "correctFeedback": "Oui ! Avec « ils », le verbe change : ils vont au parc.",
-      "retryFeedback": "Le sujet est « ils ». Lis le verbe aller : je vais, tu vas, il va, nous allons, vous allez, ils …. Quelle forme manque ?",
-      "variations": [
-        {
           "prompt": "Je vais à l’école. Avec « nous », que devient « vais » ?",
           "visualRows": ["Verbe : aller"],
           "choices": ["allons", "allez", "vais"],
@@ -1292,176 +1192,6 @@
             },
             "retryFeedback": {
               "clip": "game-le-present-5-aller-faire-dire-clip-11750416fc"
-            }
-          }
-        },
-        {
-          "prompt": "Tu fais un dessin. Avec « vous », que devient « fais » ?",
-          "visualRows": ["Verbe : faire"],
-          "choices": ["faisons", "fais", "faites"],
-          "answer": "faites",
-          "correctFeedback": "Oui ! Avec « vous », le verbe change : vous faites un dessin.",
-          "retryFeedback": "Le sujet est « vous ». Lis le verbe faire : je fais, tu fais, il fait, nous faisons, vous …, ils font. Quelle forme manque ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-953be3df7c"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-975bc7936f"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-6c76941ecc"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-b392b18652"
-            }
-          }
-        },
-        {
-          "prompt": "Elle dit oui. Avec « elles », que devient « dit » ?",
-          "visualRows": ["Verbe : dire"],
-          "choices": ["dites", "dit", "disent"],
-          "answer": "disent",
-          "correctFeedback": "Oui ! Avec « elles », le verbe change : elles disent oui.",
-          "retryFeedback": "Le sujet est « elles ». Lis le verbe dire : je dis, tu dis, il dit, nous disons, vous dites, ils …. Quelle forme manque ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-af0cda2d48"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-1e213c3f43"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-b46ffdd2a9"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-3f506ad938"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-31f0703815"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-ddf49a48c4"
-            }
-          }
-        },
-        {
-          "prompt": "Il fait du judo. Avec « ils », que devient « fait » ?",
-          "visualRows": ["Verbe : faire"],
-          "choices": ["fait", "faites", "font"],
-          "answer": "font",
-          "correctFeedback": "Oui ! Avec « ils », le verbe change : ils font du judo.",
-          "retryFeedback": "Le sujet est « ils ». Lis le verbe faire : je fais, tu fais, il fait, nous faisons, vous faites, ils …. Quelle forme manque ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-6c091a3122"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-7b7ce733b1"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-780e7218c5"
-            }
-          }
-        }
-      ],
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-58e2f81def"
-        },
-        "choice-1": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
-        },
-        "choice-2": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
-        },
-        "choice-3": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-f905f9bcb4"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-e64ff61d4b"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-5315784b8c"
-        }
-      }
-    },
-    {
-      "prompt": "Je dis bonjour. Avec « vous », que devient « dis » ?",
-      "visualRows": ["Verbe : dire"],
-      "choices": ["dis", "dites", "disons"],
-      "answer": "dites",
-      "correctFeedback": "Oui ! Avec « vous », le verbe change : vous dites bonjour.",
-      "retryFeedback": "Le sujet est « vous ». Lis le verbe dire : je dis, tu dis, il dit, nous disons, vous …, ils disent. Quelle forme manque ?",
-      "variations": [
-        {
-          "prompt": "Nous faisons un gâteau. Avec « vous », que devient « faisons » ?",
-          "visualRows": ["Verbe : faire"],
-          "choices": ["font", "faisons", "faites"],
-          "answer": "faites",
-          "correctFeedback": "Oui ! Avec « vous », le verbe change : vous faites un gâteau.",
-          "retryFeedback": "Le sujet est « vous ». Lis le verbe faire : je fais, tu fais, il fait, nous faisons, vous …, ils font. Quelle forme manque ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-0d945a6f07"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-d8a892ba85"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-b392b18652"
-            }
-          }
-        },
-        {
-          "prompt": "Vous allez à la piscine. Avec « tu », que devient « allez » ?",
-          "visualRows": ["Verbe : aller"],
-          "choices": ["vas", "va", "allez"],
-          "answer": "vas",
-          "correctFeedback": "Oui ! Avec « tu », le verbe change : tu vas à la piscine.",
-          "retryFeedback": "Le sujet est « tu ». Lis le verbe aller : je vais, tu …, il va, nous allons, vous allez, ils vont. Quelle forme manque ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-112ad8e677"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-8723baf2cf"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-d68d2687cf"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-52afd1a2c5"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-b3a9da8f76"
             }
           }
         },
@@ -1521,36 +1251,281 @@
             }
           }
         }
-      ],
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-568ebe8735"
-        },
-        "choice-1": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-5be58a3a0e"
-        },
-        "choice-2": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-1e213c3f43"
-        },
-        "choice-3": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-338909345f"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-51c184fef4"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-500ffbcd65"
-        }
-      }
+      ]
     },
     {
-      "prompt": "Vous … la cuisine. Quelle forme complète la phrase ?",
-      "visualRows": ["Verbe : faire"],
-      "choices": ["font", "faites", "faisons"],
-      "answer": "faites",
-      "correctFeedback": "Oui ! Le sujet est « vous », et tu as choisi « faites » : vous faites la cuisine.",
-      "retryFeedback": "Le sujet est « vous ». Lis le verbe faire : je fais, tu fais, il fait, nous faisons, vous …, ils font. Quelle forme manque ?",
+      "prompt": "Voici le verbe aller. Quelle forme manque à côté de « vous » ?",
+      "visualRows": [
+        "Verbe : aller",
+        "je vais   nous allons",
+        "tu vas   vous …",
+        "il va   ils vont"
+      ],
+      "choices": ["allons", "vont", "allez"],
+      "answer": "allez",
+      "correctFeedback": "Oui ! Tu as complété le tableau : vous allez.",
+      "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « vous », quelle forme dis-tu ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-82d9b24f9a"
+        },
+        "choice-1": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-f905f9bcb4"
+        },
+        "choice-2": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
+        },
+        "choice-3": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-d68d2687cf"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-219faf0b64"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-db8b4c9027"
+        }
+      },
       "variations": [
+        {
+          "prompt": "Voici le verbe faire. Quelle forme manque à côté de « vous » ?",
+          "visualRows": [
+            "Verbe : faire",
+            "je fais   nous faisons",
+            "tu fais   vous …",
+            "il fait   ils font"
+          ],
+          "choices": ["font", "faisons", "faites"],
+          "answer": "faites",
+          "correctFeedback": "Oui ! Tu as complété le tableau : vous faites.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « vous », quelle forme dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-6fb804570e"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-099b32d924"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-db8b4c9027"
+            }
+          }
+        },
+        {
+          "prompt": "Voici le verbe dire. Quelle forme manque à côté de « vous » ?",
+          "visualRows": [
+            "Verbe : dire",
+            "je dis   nous disons",
+            "tu dis   vous …",
+            "il dit   ils disent"
+          ],
+          "choices": ["disent", "dites", "disons"],
+          "answer": "dites",
+          "correctFeedback": "Oui ! Tu as complété le tableau : vous dites.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « vous », quelle forme dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-0e9103ca56"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-3f506ad938"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1e213c3f43"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-338909345f"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-01a9b09f01"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-db8b4c9027"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « faites du bruit » ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["nous", "ils", "vous"],
+          "answer": "vous",
+          "correctFeedback": "Oui ! Tu as trouvé : vous faites du bruit.",
+          "retryFeedback": "Cherche « faites » dans le verbe faire : je fais, tu fais, il fait, nous faisons, vous faites, ils font. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-df70a14ae5"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-fd6392d045"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-43f57e1fc0"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-e136abe34d"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-2f102bf364"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1bf818d53d"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « dites merci » ?",
+          "visualRows": ["Verbe : dire"],
+          "choices": ["ils", "vous", "nous"],
+          "answer": "vous",
+          "correctFeedback": "Oui ! Tu as trouvé : vous dites merci.",
+          "retryFeedback": "Cherche « dites » dans le verbe dire : je dis, tu dis, il dit, nous disons, vous dites, ils disent. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-d25ec4654d"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-43f57e1fc0"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-e136abe34d"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-fd6392d045"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-17c353cfd0"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-08be99ab03"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Tu fais un dessin. Avec « vous », que devient « fais » ?",
+      "visualRows": ["Verbe : faire"],
+      "choices": ["faisons", "fais", "faites"],
+      "answer": "faites",
+      "correctFeedback": "Oui ! Avec « vous », le verbe change : vous faites un dessin.",
+      "retryFeedback": "Le sujet est « vous ». Lis le verbe faire : je fais, tu fais, il fait, nous faisons, vous …, ils font. Quelle forme manque ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-953be3df7c"
+        },
+        "choice-1": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
+        },
+        "choice-2": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-975bc7936f"
+        },
+        "choice-3": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-6c76941ecc"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-b392b18652"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Je dis bonjour. Avec « vous », que devient « dis » ?",
+          "visualRows": ["Verbe : dire"],
+          "choices": ["dis", "dites", "disons"],
+          "answer": "dites",
+          "correctFeedback": "Oui ! Avec « vous », le verbe change : vous dites bonjour.",
+          "retryFeedback": "Le sujet est « vous ». Lis le verbe dire : je dis, tu dis, il dit, nous disons, vous …, ils disent. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-568ebe8735"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-5be58a3a0e"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-1e213c3f43"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-338909345f"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-51c184fef4"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-500ffbcd65"
+            }
+          }
+        },
+        {
+          "prompt": "Nous faisons un gâteau. Avec « vous », que devient « faisons » ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["font", "faisons", "faites"],
+          "answer": "faites",
+          "correctFeedback": "Oui ! Avec « vous », le verbe change : vous faites un gâteau.",
+          "retryFeedback": "Le sujet est « vous ». Lis le verbe faire : je fais, tu fais, il fait, nous faisons, vous …, ils font. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-0d945a6f07"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-d8a892ba85"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-b392b18652"
+            }
+          }
+        },
+        {
+          "prompt": "Vous … la cuisine. Quelle forme complète la phrase ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["font", "faites", "faisons"],
+          "answer": "faites",
+          "correctFeedback": "Oui ! Le sujet est « vous », et tu as choisi « faites » : vous faites la cuisine.",
+          "retryFeedback": "Le sujet est « vous ». Lis le verbe faire : je fais, tu fais, il fait, nous faisons, vous …, ils font. Quelle forme manque ?",
+          "picture": {
+            "art": "games/cj-cuisine",
+            "description": "Une cuisine."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-23f9e82ec4"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-3b114f43d0"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-b392b18652"
+            }
+          }
+        },
         {
           "prompt": "Vous … bonsoir. Quelle forme complète la phrase ?",
           "visualRows": ["Verbe : dire"],
@@ -1578,226 +1553,275 @@
               "clip": "game-le-present-5-aller-faire-dire-clip-500ffbcd65"
             }
           }
+        }
+      ]
+    },
+    {
+      "prompt": "Voici le verbe aller. Quelle forme manque à côté de « ils » ?",
+      "visualRows": [
+        "Verbe : aller",
+        "je vais   nous allons",
+        "tu vas   vous allez",
+        "elle va   ils …"
+      ],
+      "choices": ["vont", "allez", "va"],
+      "answer": "vont",
+      "correctFeedback": "Oui ! Tu as complété le tableau : ils vont.",
+      "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « ils », quelle forme dis-tu ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-d9ac5d8434"
         },
+        "choice-1": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
+        },
+        "choice-2": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-d68d2687cf"
+        },
+        "choice-3": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-3c34510881"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-4b160bbe7d"
+        }
+      },
+      "variations": [
         {
-          "prompt": "Tu … un dessin. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : faire"],
-          "choices": ["font", "fais", "faites"],
-          "answer": "fais",
-          "correctFeedback": "Oui ! Le sujet est « tu », et tu as choisi « fais » : tu fais un dessin.",
-          "retryFeedback": "Le sujet est « tu ». Lis le verbe faire : je fais, tu …, il fait, nous faisons, vous faites, ils font. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-dessin",
-            "description": "Un dessin et des crayons."
-          },
+          "prompt": "Voici le verbe faire. Quelle forme manque à côté de « ils » ?",
+          "visualRows": [
+            "Verbe : faire",
+            "je fais   nous faisons",
+            "tu fais   vous faites",
+            "il fait   ils …"
+          ],
+          "choices": ["faites", "font", "fait"],
+          "answer": "font",
+          "correctFeedback": "Oui ! Tu as complété le tableau : ils font.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « ils », quelle forme dis-tu ?",
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-246c4f67ab"
+              "clip": "game-le-present-5-aller-faire-dire-clip-7be291dfe1"
             },
             "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-975bc7936f"
-            },
-            "choice-3": {
               "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
             },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
+            },
             "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-55259eeff9"
+              "clip": "game-le-present-5-aller-faire-dire-clip-3960e44cda"
             },
             "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-0db373e62c"
+              "clip": "game-le-present-5-aller-faire-dire-clip-4b160bbe7d"
             }
           }
         },
         {
-          "prompt": "Il … merci. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : dire"],
-          "choices": ["dit", "dites", "disent"],
-          "answer": "dit",
-          "correctFeedback": "Oui ! Le sujet est « il », et tu as choisi « dit » : il dit merci.",
-          "retryFeedback": "Le sujet est « il ». Lis le verbe dire : je dis, tu dis, il …, nous disons, vous dites, ils disent. Quelle forme manque ?",
+          "prompt": "Voici le verbe dire. Quelle forme manque à côté de « ils » ?",
+          "visualRows": [
+            "Verbe : dire",
+            "je dis   nous disons",
+            "tu dis   vous dites",
+            "elle dit   ils …"
+          ],
+          "choices": ["disons", "disent", "dit"],
+          "answer": "disent",
+          "correctFeedback": "Oui ! Tu as complété le tableau : ils disent.",
+          "retryFeedback": "Lis le tableau dans ta tête depuis je. Quand tu arrives à « ils », quelle forme dis-tu ?",
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-6dc80dd7ea"
+              "clip": "game-le-present-5-aller-faire-dire-clip-2162ca019f"
             },
             "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-b46ffdd2a9"
+              "clip": "game-le-present-5-aller-faire-dire-clip-338909345f"
             },
             "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-3f506ad938"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-b46ffdd2a9"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-7a3348739d"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-4b160bbe7d"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « vont à la plage » ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["il", "nous", "ils"],
+          "answer": "ils",
+          "correctFeedback": "Oui ! Tu as trouvé : ils vont à la plage.",
+          "retryFeedback": "Cherche « vont » dans le verbe aller : je vais, tu vas, il va, nous allons, vous allez, ils vont. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-af88815bda"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-53c1d6afa3"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-fd6392d045"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-43f57e1fc0"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-14171183ce"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-bdccab8fe2"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom va avec « font un château de sable » ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["ils", "vous", "il"],
+          "answer": "ils",
+          "correctFeedback": "Oui ! Tu as trouvé : ils font un château de sable.",
+          "retryFeedback": "Cherche « font » dans le verbe faire : je fais, tu fais, il fait, nous faisons, vous faites, ils font. Quel pronom est devant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-b021336ae6"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-43f57e1fc0"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-e136abe34d"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-53c1d6afa3"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-5272c512fe"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-ea238a6fad"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Quel pronom va avec « disent non » ?",
+      "visualRows": ["Verbe : dire"],
+      "choices": ["elles", "elle", "vous"],
+      "answer": "elles",
+      "correctFeedback": "Oui ! Tu as trouvé : elles disent non.",
+      "retryFeedback": "Cherche « disent » dans le verbe dire : je dis, tu dis, il dit, nous disons, vous dites, ils disent. Quel pronom est devant ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-66625e830a"
+        },
+        "choice-1": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-c7727a8de7"
+        },
+        "choice-2": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-910a90401e"
+        },
+        "choice-3": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-e136abe34d"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-884c1d43fd"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-5-aller-faire-dire-clip-f8d513d607"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Il va au parc. Avec « ils », que devient « va » ?",
+          "visualRows": ["Verbe : aller"],
+          "choices": ["vont", "va", "allons"],
+          "answer": "vont",
+          "correctFeedback": "Oui ! Avec « ils », le verbe change : ils vont au parc.",
+          "retryFeedback": "Le sujet est « ils ». Lis le verbe aller : je vais, tu vas, il va, nous allons, vous allez, ils …. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-58e2f81def"
+            },
+            "choice-1": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
+            },
+            "choice-3": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-f905f9bcb4"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-e64ff61d4b"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-5315784b8c"
+            }
+          }
+        },
+        {
+          "prompt": "Elle dit oui. Avec « elles », que devient « dit » ?",
+          "visualRows": ["Verbe : dire"],
+          "choices": ["dites", "dit", "disent"],
+          "answer": "disent",
+          "correctFeedback": "Oui ! Avec « elles », le verbe change : elles disent oui.",
+          "retryFeedback": "Le sujet est « elles ». Lis le verbe dire : je dis, tu dis, il dit, nous disons, vous dites, ils …. Quelle forme manque ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-af0cda2d48"
+            },
+            "choice-1": {
               "clip": "game-le-present-5-aller-faire-dire-clip-1e213c3f43"
+            },
+            "choice-2": {
+              "clip": "game-le-present-5-aller-faire-dire-clip-b46ffdd2a9"
             },
             "choice-3": {
               "clip": "game-le-present-5-aller-faire-dire-clip-3f506ad938"
             },
             "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-a2c273252e"
+              "clip": "game-le-present-5-aller-faire-dire-clip-31f0703815"
             },
             "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-b016a84338"
+              "clip": "game-le-present-5-aller-faire-dire-clip-ddf49a48c4"
             }
           }
         },
         {
-          "prompt": "Je … une course. Quelle forme complète la phrase ?",
+          "prompt": "Il fait du judo. Avec « ils », que devient « fait » ?",
           "visualRows": ["Verbe : faire"],
-          "choices": ["faisons", "fais", "faites"],
-          "answer": "fais",
-          "correctFeedback": "Oui ! Le sujet est « je », et tu as choisi « fais » : je fais une course.",
-          "retryFeedback": "Le sujet est « je ». Lis le verbe faire : je …, tu fais, il fait, nous faisons, vous faites, ils font. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-course",
-            "description": "Une piste de course."
-          },
+          "choices": ["fait", "faites", "font"],
+          "answer": "font",
+          "correctFeedback": "Oui ! Avec « ils », le verbe change : ils font du judo.",
+          "retryFeedback": "Le sujet est « ils ». Lis le verbe faire : je fais, tu fais, il fait, nous faisons, vous faites, ils …. Quelle forme manque ?",
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-cd1eac2051"
+              "clip": "game-le-present-5-aller-faire-dire-clip-6c091a3122"
             },
             "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-975bc7936f"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9a1fa12d5c"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-53ed7efbfd"
-            }
-          }
-        }
-      ],
-      "picture": {
-        "art": "games/cj-cuisine",
-        "description": "Une cuisine."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-23f9e82ec4"
-        },
-        "choice-1": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
-        },
-        "choice-2": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
-        },
-        "choice-3": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-3b114f43d0"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-b392b18652"
-        }
-      }
-    },
-    {
-      "prompt": "Mes amis … au cinéma. Quelle forme complète la phrase ?",
-      "visualRows": ["Verbe : aller"],
-      "choices": ["vont", "va", "allez"],
-      "answer": "vont",
-      "correctFeedback": "Oui ! Le sujet est « ils », et tu as choisi « vont » : mes amis vont au cinéma.",
-      "retryFeedback": "Remplace « mes amis » par « ils ». Lis le verbe aller : je vais, tu vas, il va, nous allons, vous allez, ils …. Quelle forme manque ?",
-      "variations": [
-        {
-          "prompt": "Les garçons … du judo. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : faire"],
-          "choices": ["faisons", "font", "fait"],
-          "answer": "font",
-          "correctFeedback": "Oui ! Le sujet est « ils », et tu as choisi « font » : les garçons font du judo.",
-          "retryFeedback": "Remplace « les garçons » par « ils ». Lis le verbe faire : je fais, tu fais, il fait, nous faisons, vous faites, ils …. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-judo",
-            "description": "Une tenue de judo."
-          },
-          "presentation": {
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9ed7efd0be"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
-            },
-            "choice-3": {
               "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
             },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-c29036b644"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-13422b4fe3"
-            },
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-5fa8a8f7c7"
-            }
-          }
-        },
-        {
-          "prompt": "Emma et Sara … à la piscine. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : aller"],
-          "choices": ["va", "allons", "vont"],
-          "answer": "vont",
-          "correctFeedback": "Oui ! Le sujet est « elles », et tu as choisi « vont » : Emma et Sara vont à la piscine.",
-          "retryFeedback": "Remplace « Emma et Sara » par « elles ». Lis le verbe aller : je vais, tu vas, il va, nous allons, vous allez, ils …. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-piscine",
-            "description": "Une piscine."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-741ae4afbd"
-            },
-            "choice-1": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
-            },
             "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-f905f9bcb4"
-            },
-            "choice-3": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-7f0c86ae46"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-37d2855919"
-            }
-          }
-        },
-        {
-          "prompt": "Mes sœurs … un puzzle. Quelle forme complète la phrase ?",
-          "visualRows": ["Verbe : faire"],
-          "choices": ["faites", "fait", "font"],
-          "answer": "font",
-          "correctFeedback": "Oui ! Le sujet est « elles », et tu as choisi « font » : mes sœurs font un puzzle.",
-          "retryFeedback": "Remplace « mes sœurs » par « elles ». Lis le verbe faire : je fais, tu fais, il fait, nous faisons, vous faites, ils …. Quelle forme manque ?",
-          "picture": {
-            "art": "games/cj-puzzle",
-            "description": "Des pièces de puzzle."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-d405008e73"
-            },
-            "choice-1": {
               "clip": "game-le-present-5-aller-faire-dire-clip-038d689119"
-            },
-            "choice-2": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-9dc2f561c2"
             },
             "choice-3": {
               "clip": "game-le-present-5-aller-faire-dire-clip-4642576d84"
             },
             "correctFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-5f0f49e401"
+              "clip": "game-le-present-5-aller-faire-dire-clip-7b7ce733b1"
             },
             "retryFeedback": {
-              "clip": "game-le-present-5-aller-faire-dire-clip-db5902dd09"
+              "clip": "game-le-present-5-aller-faire-dire-clip-780e7218c5"
             }
           }
         },
@@ -1829,31 +1853,7 @@
             }
           }
         }
-      ],
-      "picture": {
-        "art": "games/cj-cinema",
-        "description": "Une salle de cinéma."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-cc3057ed9a"
-        },
-        "choice-1": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-0fc163d0f6"
-        },
-        "choice-2": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-665a4dc918"
-        },
-        "choice-3": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-d68d2687cf"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-ded3bb7a63"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-5-aller-faire-dire-clip-9300a2b361"
-        }
-      }
+      ]
     }
   ],
   "presentation": {
@@ -1863,5 +1863,9 @@
     "completionMessage": {
       "clip": "game-le-present-5-aller-faire-dire-clip-0373b581a5"
     }
+  },
+  "story": {
+    "intro": "Je retrouve les verbes aller, faire et dire. Regardons leurs formes au présent.",
+    "ending": "Nous avons exploré aller, faire et dire au présent."
   }
 }

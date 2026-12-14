@@ -19896,6 +19896,512 @@
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-08"
       }
+    },
+    "game-splitsen-en-optellen-tot-10-title": {
+      "text": "Splitsen en optellen tot 10",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Splitsen en optellen tot 10",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "b9d3bf46df431016b7b11ede23a81bffc507fc199eee1862e85c6e629211969f"
+      }
+    },
+    "game-splitsen-en-optellen-tot-10-instructions": {
+      "text": "Kijk goed. Tik op het juiste antwoord.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Kijk goed. Tik op het juiste antwoord.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "e241959c1bec4c9dbf782751492b3724de5737562758c0b8d5700c9f312f914b"
+      }
+    },
+    "game-splitsen-en-optellen-tot-10-worked-example": {
+      "text": "Voorbeeld: 2 + 1 = 3. 2 en 1 is samen 3.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Voorbeeld: 2 + 1 = 3. 2 en 1 is samen 3.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "3092fe8aa25b8d4ba0b9c0a8af894915778416404efdde3d5da442ec0b75d255"
+      }
+    },
+    "game-splitsen-en-optellen-tot-10-story-intro": {
+      "text": "Ik leg groepjes klaar op tafel. Splitsen en tellen we ze samen op?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Ik leg groepjes klaar op tafel. Splitsen en tellen we ze samen op?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "c2942964113d1438dea0791cad739e32ec62277c1090a0e2c861767b35ee2b6a"
+      }
+    },
+    "game-splitsen-en-optellen-tot-10-story-ending": {
+      "text": "De groepjes liggen weer samen op tafel.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "De groepjes liggen weer samen op tafel.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "11dacdfa767c914b1825c017e118d563ad9e9ecfa5f4991118a96ecf3ded9554"
+      }
+    },
+    "game-tel-en-koppel-title": {
+      "text": "Tel en koppel",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tel en koppel",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "7867f43e1c8b5d4891c57fe84e8cb43180abd2b483a13ea800cf253d4ee845f2"
+      }
+    },
+    "game-tel-en-koppel-story-intro": {
+      "text": "Ik zie groepjes om te tellen. Koppelen we ze aan de juiste getallen?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Ik zie groepjes om te tellen. Koppelen we ze aan de juiste getallen?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "59c9a6e6c8904064292cf715d956cbdec4f484b9e29dc038fb86ed3e11603cad"
+      }
+    },
+    "game-tel-en-koppel-story-ending": {
+      "text": "We hebben de groepjes geteld en aan getallen gekoppeld.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "We hebben de groepjes geteld en aan getallen gekoppeld.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "050a4ad85987ee15ea25ed5422701a0f55bba47512a26a564269e78bd71505be"
+      }
+    },
+    "game-les-planetes-story-intro": {
+      "text": "Ik reis langs de planeten. Kijk je mee naar de hemel?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Ik reis langs de planeten. Kijk je mee naar de hemel?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "b703fae493884e7ccb88177f2a9006103e4a5b2755ea0978163af4bde0650051"
+      }
+    },
+    "game-les-planetes-story-ending": {
+      "text": "Onze reis langs de planeten is voorbij. We hebben samen naar de hemel gekeken.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Onze reis langs de planeten is voorbij. We hebben samen naar de hemel gekeken.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "cacd4f322af4c03729ddb19b4de2fa1e38bbd967733d8b105663c13b00f94e45"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-story-intro": {
+      "text": "In de ruimte zitten hemellichamen verstopt achter aanwijzingen. Zoeken we uit wie ze zijn?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "In de ruimte zitten hemellichamen verstopt achter aanwijzingen. Zoeken we uit wie ze zijn?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "f4333a0206e45c780ee27f8c4b4bf8ec2c4129687d0914c17d6d7fad31a88a40"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-story-ending": {
+      "text": "We hebben de hemellichamen achter de aanwijzingen ontdekt.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "We hebben de hemellichamen achter de aanwijzingen ontdekt.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "a6a6c91472aaac50c68f5ae554092bff377fc53f783b6972f15a221b070e47ec"
+      }
+    },
+    "game-ecrire-et-decouper-les-fractions-story-intro": {
+      "text": "Ik bekijk verdeelde vormen. Zoeken we de breuken die erbij horen?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Ik bekijk verdeelde vormen. Zoeken we de breuken die erbij horen?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "6b3fbb36f29c223e03985e805ae143813fe0e2edad719cd6c1bf236049326acb"
+      }
+    },
+    "game-ecrire-et-decouper-les-fractions-story-ending": {
+      "text": "We hebben de breuken bij de verdeelde vormen gevonden.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "We hebben de breuken bij de verdeelde vormen gevonden.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "5892abf253131f5b31752248607feb4d15e3e95567f812472bb49e33a76c08ad"
+      }
+    },
+    "game-l-atelier-des-fractions-story-intro": {
+      "text": "In mijn werkplaats verdeel ik vormen. Ontdekken we samen de breuken?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "In mijn werkplaats verdeel ik vormen. Ontdekken we samen de breuken?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "40312a1bcbf73cf03525b3d4b3d2ba6a7f69a9596e1ed9ab313090e89b618035"
+      }
+    },
+    "game-l-atelier-des-fractions-story-ending": {
+      "text": "In onze werkplaats hebben we breuken ontdekt.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "In onze werkplaats hebben we breuken ontdekt.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "5c6f5865f6de25dc8ef40106181b008c3b261982f98117bec960fe56ab259276"
+      }
+    },
+    "game-les-fractions-autour-de-moi-story-intro": {
+      "text": "Ik zie overal delen van een geheel. Bekijken we welke breuken erbij horen?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Ik zie overal delen van een geheel. Bekijken we welke breuken erbij horen?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "73a138c350f8ce50c85beb1a86f16d7b4c645988a1a318a39a86e2204a73b033"
+      }
+    },
+    "game-les-fractions-autour-de-moi-story-ending": {
+      "text": "We hebben breuken gevonden in de delen om ons heen.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "We hebben breuken gevonden in de delen om ons heen.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "3df0c15e56ef14d342ca3dbfd2bb21b6b28d2bcf2769d9852e612ffd8e66616f"
+      }
+    },
+    "game-partager-et-comparer-les-parts-story-intro": {
+      "text": "Ik maak delen klaar om te verdelen. Vergelijken we hoe groot ze zijn?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Ik maak delen klaar om te verdelen. Vergelijken we hoe groot ze zijn?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "b6989a8a9ef61e3101b7a720a49096887b8f2bf3150163b4d9173b0867004897"
+      }
+    },
+    "game-partager-et-comparer-les-parts-story-ending": {
+      "text": "We hebben de grootte van de delen vergeleken.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "We hebben de grootte van de delen vergeleken.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "712a085af373e96a37cc5260fa0bcd307555802b23cff223b95e8fc887cbe50c"
+      }
+    },
+    "game-les-syllabes-des-planetes-story-intro": {
+      "text": "Ik reis langs de planeten en luister naar hun namen. Lezen we de lettergrepen van hun namen?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Ik reis langs de planeten en luister naar hun namen. Lezen we de lettergrepen van hun namen?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "d40628b97028b0184edffed991f54501af0820c6c7e2712d4d9c1ca11418a208"
+      }
+    },
+    "game-les-syllabes-des-planetes-story-ending": {
+      "text": "Onze ruimtereis eindigt na het lezen van de lettergrepen in de planeetnamen.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Onze ruimtereis eindigt na het lezen van de lettergrepen in de planeetnamen.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-13",
+        "sha256": "118a861a62fa01e802c601c73d36c982f5cab0533979eebbe2a7b17050065384"
+      }
     }
   }
 }

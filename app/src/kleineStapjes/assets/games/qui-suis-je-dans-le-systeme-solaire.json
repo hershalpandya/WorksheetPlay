@@ -898,7 +898,7 @@
       }
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "schemaVersion": 2,
   "title": "Wie ben ik in het zonnestelsel?",
   "type": "tap-to-choose",
@@ -910,5 +910,9 @@
     "completionMessage": {
       "clip": "game-qui-suis-je-dans-le-systeme-solaire-completion"
     }
+  },
+  "story": {
+    "intro": "In de ruimte zitten hemellichamen verstopt achter aanwijzingen. Zoeken we uit wie ze zijn?",
+    "ending": "We hebben de hemellichamen achter de aanwijzingen ontdekt."
   }
 }

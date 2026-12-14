@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-6-les-tables-de-3-4-6",
-  "revision": 2,
+  "revision": 3,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "6. Les tables de 3, 4 et 6",
@@ -689,5 +689,9 @@
     "completionMessage": {
       "clip": "game-multiplication-6-les-tables-de-3-4-6-completion"
     }
+  },
+  "story": {
+    "intro": "Je compte des groupes de 3, de 4 et de 6. Cherchons leurs nombres ensemble.",
+    "ending": "Nous avons exploré les tables de 3, de 4 et de 6."
   }
 }

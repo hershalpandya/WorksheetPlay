@@ -139,7 +139,7 @@
       "clip": "game-conjugaison-4-retrouve-l-infinitif-worked-example"
     }
   },
-  "revision": 7,
+  "revision": 8,
   "schemaVersion": 2,
   "title": "Le présent 7 : retrouve l’infinitif",
   "type": "matching",
@@ -635,5 +635,9 @@
         }
       }
     ]
-  ]
+  ],
+  "story": {
+    "intro": "Les verbes ont une forme au présent et un nom à l’infinitif. Relions-les.",
+    "ending": "Nous avons relié les formes au présent à leurs infinitifs."
+  }
 }

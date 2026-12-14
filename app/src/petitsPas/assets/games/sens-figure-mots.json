@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "sens-figure-mots",
-  "revision": 6,
+  "revision": 7,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Les mots nouveaux (1)",
@@ -553,5 +553,9 @@
       ]
     }
   ],
-  "questionOrder": "shuffled"
+  "questionOrder": "shuffled",
+  "story": {
+    "intro": "Je rencontre des mots nouveaux. Découvrons ce qu’ils veulent dire.",
+    "ending": "Nous avons découvert le sens de ces mots nouveaux."
+  }
 }

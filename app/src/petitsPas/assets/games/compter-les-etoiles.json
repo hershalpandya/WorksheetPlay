@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "compter-les-etoiles",
-  "revision": 2,
+  "revision": 3,
   "year": "P1",
   "type": "tap-to-choose",
   "title": "Les étoiles à compter",
@@ -215,5 +215,9 @@
       "subject": "mathematics",
       "topics": ["counting"]
     }
-  ]
+  ],
+  "story": {
+    "intro": "Je regarde les étoiles dans le ciel. Comptons-les ensemble.",
+    "ending": "Nous avons compté les étoiles de notre ciel."
+  }
 }

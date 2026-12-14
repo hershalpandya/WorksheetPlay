@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "le-present-1-qui-parle",
-  "revision": 1,
+  "revision": 2,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Le présent 1 : qui parle ?",
@@ -24,6 +24,30 @@
       "answer": "elle",
       "correctFeedback": "Oui ! Léa : c’est une seule fille ou une seule femme. On dit : elle lit un livre.",
       "retryFeedback": "Compte : une seule personne ou plusieurs ? Un garçon ou une fille ?",
+      "picture": {
+        "art": "games/cj-fille-lit",
+        "description": "Une fille lit un livre."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-1-qui-parle-clip-1c2c9c4036"
+        },
+        "choice-1": {
+          "clip": "game-le-present-1-qui-parle-clip-910a90401e"
+        },
+        "choice-2": {
+          "clip": "game-le-present-1-qui-parle-clip-53c1d6afa3"
+        },
+        "choice-3": {
+          "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-913d022454"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-e009307f98"
+        }
+      },
       "variations": [
         {
           "prompt": "« Tom mange une pomme. » Quel pronom remplace « Tom » ?",
@@ -153,31 +177,7 @@
             }
           }
         }
-      ],
-      "picture": {
-        "art": "games/cj-fille-lit",
-        "description": "Une fille lit un livre."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-1-qui-parle-clip-1c2c9c4036"
-        },
-        "choice-1": {
-          "clip": "game-le-present-1-qui-parle-clip-910a90401e"
-        },
-        "choice-2": {
-          "clip": "game-le-present-1-qui-parle-clip-53c1d6afa3"
-        },
-        "choice-3": {
-          "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-913d022454"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-e009307f98"
-        }
-      }
+      ]
     },
     {
       "prompt": "« Le chat dort sur le canapé. » Quel pronom remplace « Le chat » ?",
@@ -186,6 +186,30 @@
       "answer": "il",
       "correctFeedback": "Oui ! Le chat : c’est un seul garçon, un seul homme ou un seul animal. On dit : il dort sur le canapé.",
       "retryFeedback": "Compte : une seule personne ou plusieurs ? Un garçon ou une fille ?",
+      "picture": {
+        "art": "games/cj-chat-canape",
+        "description": "Un chat dort sur le canapé."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-1-qui-parle-clip-fc5d0a8403"
+        },
+        "choice-1": {
+          "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
+        },
+        "choice-2": {
+          "clip": "game-le-present-1-qui-parle-clip-910a90401e"
+        },
+        "choice-3": {
+          "clip": "game-le-present-1-qui-parle-clip-53c1d6afa3"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-f25c5a1b50"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-e009307f98"
+        }
+      },
       "variations": [
         {
           "prompt": "« Ma sœur dort dans son lit. » Quel pronom remplace « Ma sœur » ?",
@@ -315,31 +339,7 @@
             }
           }
         }
-      ],
-      "picture": {
-        "art": "games/cj-chat-canape",
-        "description": "Un chat dort sur le canapé."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-1-qui-parle-clip-fc5d0a8403"
-        },
-        "choice-1": {
-          "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-        },
-        "choice-2": {
-          "clip": "game-le-present-1-qui-parle-clip-910a90401e"
-        },
-        "choice-3": {
-          "clip": "game-le-present-1-qui-parle-clip-53c1d6afa3"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-f25c5a1b50"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-e009307f98"
-        }
-      }
+      ]
     },
     {
       "prompt": "« Les garçons courent. » Quel pronom remplace « Les garçons » ?",
@@ -348,6 +348,30 @@
       "answer": "ils",
       "correctFeedback": "Oui ! Les garçons : ils sont plusieurs, et il y a au moins un garçon ou un homme. On dit : ils courent.",
       "retryFeedback": "Compte : une seule personne ou plusieurs ? Que des filles, ou un garçon aussi ?",
+      "picture": {
+        "art": "games/cj-garcons-courent",
+        "description": "Deux garçons courent."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-1-qui-parle-clip-66bc20dd9d"
+        },
+        "choice-1": {
+          "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
+        },
+        "choice-2": {
+          "clip": "game-le-present-1-qui-parle-clip-53c1d6afa3"
+        },
+        "choice-3": {
+          "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-b7bedc7d3a"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-5615e010f3"
+        }
+      },
       "variations": [
         {
           "prompt": "« Les filles dansent. » Quel pronom remplace « Les filles » ?",
@@ -477,31 +501,7 @@
             }
           }
         }
-      ],
-      "picture": {
-        "art": "games/cj-garcons-courent",
-        "description": "Deux garçons courent."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-1-qui-parle-clip-66bc20dd9d"
-        },
-        "choice-1": {
-          "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
-        },
-        "choice-2": {
-          "clip": "game-le-present-1-qui-parle-clip-53c1d6afa3"
-        },
-        "choice-3": {
-          "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-b7bedc7d3a"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-5615e010f3"
-        }
-      }
+      ]
     },
     {
       "prompt": "« Mes sœurs jouent dans la cour. » Quel pronom remplace « Mes sœurs » ?",
@@ -510,6 +510,30 @@
       "answer": "elles",
       "correctFeedback": "Oui ! Mes sœurs : elles sont plusieurs, et ce sont toutes des filles ou des femmes. On dit : elles jouent dans la cour.",
       "retryFeedback": "Compte : une seule personne ou plusieurs ? Que des filles, ou un garçon aussi ?",
+      "picture": {
+        "art": "games/cj-filles-cour",
+        "description": "Deux filles jouent dans la cour."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-1-qui-parle-clip-d590f64052"
+        },
+        "choice-1": {
+          "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
+        },
+        "choice-2": {
+          "clip": "game-le-present-1-qui-parle-clip-910a90401e"
+        },
+        "choice-3": {
+          "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-d65d2519a6"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-5615e010f3"
+        }
+      },
       "variations": [
         {
           "prompt": "« Mes cousins courent dans le parc. » Quel pronom remplace « Mes cousins » ?",
@@ -639,31 +663,7 @@
             }
           }
         }
-      ],
-      "picture": {
-        "art": "games/cj-filles-cour",
-        "description": "Deux filles jouent dans la cour."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-1-qui-parle-clip-d590f64052"
-        },
-        "choice-1": {
-          "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-        },
-        "choice-2": {
-          "clip": "game-le-present-1-qui-parle-clip-910a90401e"
-        },
-        "choice-3": {
-          "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-d65d2519a6"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-5615e010f3"
-        }
-      }
+      ]
     },
     {
       "prompt": "Léa dit : « Moi, … danse. » Quel pronom manque ?",
@@ -672,39 +672,31 @@
       "answer": "je",
       "correctFeedback": "Oui ! Quand on parle de soi, on dit je : moi, je danse.",
       "retryFeedback": "Léa parle de soi. Quel pronom dis-tu quand tu parles de toi ?",
-      "variations": [
-        {
-          "prompt": "Tom parle à Emma : « Toi, … chantes bien ! » Quel pronom manque ?",
-          "visualRows": [],
-          "choices": ["vous", "je", "tu"],
-          "answer": "tu",
-          "correctFeedback": "Oui ! On parle à une seule personne, alors on dit tu : toi, tu chantes.",
-          "retryFeedback": "Tom parle à une seule personne. Quel pronom dit-on à une personne qu’on connaît bien ?",
-          "picture": {
-            "art": "games/cj-toi",
-            "description": "Un enfant montre son ami du doigt."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-b7674d19ef"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-d1ecaca2b8"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-23f2d2ba37"
-            }
-          }
+      "picture": {
+        "art": "games/cj-moi",
+        "description": "Un enfant se montre du doigt."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-1-qui-parle-clip-3b99cd09a1"
         },
+        "choice-1": {
+          "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
+        },
+        "choice-2": {
+          "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+        },
+        "choice-3": {
+          "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-4ad9bf4ad6"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-102d3f40d1"
+        }
+      },
+      "variations": [
         {
           "prompt": "Sami dit : « Moi, … dessine. » Quel pronom manque ?",
           "visualRows": [],
@@ -734,38 +726,6 @@
             },
             "retryFeedback": {
               "clip": "game-le-present-1-qui-parle-clip-2b67de32da"
-            }
-          }
-        },
-        {
-          "prompt": "Maman parle à Hugo : « Toi, … joues bien ! » Quel pronom manque ?",
-          "visualRows": [],
-          "choices": ["tu", "vous", "je"],
-          "answer": "tu",
-          "correctFeedback": "Oui ! On parle à une seule personne, alors on dit tu : toi, tu joues.",
-          "retryFeedback": "Maman parle à une seule personne. Quel pronom dit-on à une personne qu’on connaît bien ?",
-          "picture": {
-            "art": "games/cj-toi",
-            "description": "Un enfant montre son ami du doigt."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-fa70b2b19f"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-3918cfbf84"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-0dccc92bcf"
             }
           }
         },
@@ -800,41 +760,7 @@
               "clip": "game-le-present-1-qui-parle-clip-41fda97171"
             }
           }
-        }
-      ],
-      "picture": {
-        "art": "games/cj-moi",
-        "description": "Un enfant se montre du doigt."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-1-qui-parle-clip-3b99cd09a1"
         },
-        "choice-1": {
-          "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
-        },
-        "choice-2": {
-          "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-        },
-        "choice-3": {
-          "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-4ad9bf4ad6"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-102d3f40d1"
-        }
-      }
-    },
-    {
-      "prompt": "Sara parle à Inès : « Toi, … dessines bien ! » Quel pronom manque ?",
-      "visualRows": [],
-      "choices": ["nous", "tu", "je"],
-      "answer": "tu",
-      "correctFeedback": "Oui ! On parle à une seule personne, alors on dit tu : toi, tu dessines.",
-      "retryFeedback": "Sara parle à une seule personne. Quel pronom dit-on à une personne qu’on connaît bien ?",
-      "variations": [
         {
           "prompt": "Hugo dit : « Moi, … joue. » Quel pronom manque ?",
           "visualRows": [],
@@ -864,6 +790,298 @@
             },
             "retryFeedback": {
               "clip": "game-le-present-1-qui-parle-clip-39844515bb"
+            }
+          }
+        },
+        {
+          "prompt": "Tom dit : « Moi, … chante. » Quel pronom manque ?",
+          "visualRows": [],
+          "choices": ["nous", "je", "tu"],
+          "answer": "je",
+          "correctFeedback": "Oui ! Quand on parle de soi, on dit je : moi, je chante.",
+          "retryFeedback": "Tom parle de soi. Quel pronom dis-tu quand tu parles de toi ?",
+          "picture": {
+            "art": "games/cj-moi",
+            "description": "Un enfant se montre du doigt."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-6673a18581"
+            },
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-0d9095c16f"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-dd1f9673a5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Nina dit : « Moi, … lis. » Quel pronom manque ?",
+      "visualRows": [],
+      "choices": ["tu", "nous", "je"],
+      "answer": "je",
+      "correctFeedback": "Oui ! Quand on parle de soi, on dit je : moi, je lis.",
+      "retryFeedback": "La personne parle d’elle-même. Quel pronom utilises-tu quand tu parles de toi ?",
+      "picture": {
+        "art": "games/cj-moi",
+        "description": "Un enfant se montre du doigt."
+      },
+      "presentation": {
+        "choice-1": {
+          "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
+        },
+        "choice-2": {
+          "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+        },
+        "choice-3": {
+          "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-4948d8b872"
+        },
+        "prompt": {
+          "clip": "game-le-present-1-qui-parle-clip-4be410a5fa"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-4cd9af6dea"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Noé dit : « Moi, … trace les lettres. » Quel pronom manque ?",
+          "visualRows": [],
+          "choices": ["je", "tu", "vous"],
+          "answer": "je",
+          "correctFeedback": "Oui ! Quand on parle de soi, on dit je : moi, je trace les lettres.",
+          "retryFeedback": "La personne parle d’elle-même. Quel pronom utilises-tu quand tu parles de toi ?",
+          "picture": {
+            "art": "games/cj-moi",
+            "description": "Un enfant se montre du doigt."
+          },
+          "presentation": {
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-4948d8b872"
+            },
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-182474ecb6"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-25709657e5"
+            }
+          }
+        },
+        {
+          "prompt": "Julie dit : « Moi, … marche. » Quel pronom manque ?",
+          "visualRows": [],
+          "choices": ["tu", "nous", "je"],
+          "answer": "je",
+          "correctFeedback": "Oui ! Quand on parle de soi, on dit je : moi, je marche.",
+          "retryFeedback": "La personne parle d’elle-même. Quel pronom utilises-tu quand tu parles de toi ?",
+          "picture": {
+            "art": "games/cj-moi",
+            "description": "Un enfant se montre du doigt."
+          },
+          "presentation": {
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-4948d8b872"
+            },
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-15d27e57c3"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-66b489376f"
+            }
+          }
+        },
+        {
+          "prompt": "Adam dit : « Moi, … nage. » Quel pronom manque ?",
+          "visualRows": [],
+          "choices": ["je", "tu", "vous"],
+          "answer": "je",
+          "correctFeedback": "Oui ! Quand on parle de soi, on dit je : moi, je nage.",
+          "retryFeedback": "La personne parle d’elle-même. Quel pronom utilises-tu quand tu parles de toi ?",
+          "picture": {
+            "art": "games/cj-moi",
+            "description": "Un enfant se montre du doigt."
+          },
+          "presentation": {
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-4948d8b872"
+            },
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-6ee2e88903"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-caf06c801e"
+            }
+          }
+        },
+        {
+          "prompt": "Zoé dit : « Moi, … chante. » Quel pronom manque ?",
+          "visualRows": [],
+          "choices": ["tu", "nous", "je"],
+          "answer": "je",
+          "correctFeedback": "Oui ! Quand on parle de soi, on dit je : moi, je chante.",
+          "retryFeedback": "La personne parle d’elle-même. Quel pronom utilises-tu quand tu parles de toi ?",
+          "picture": {
+            "art": "games/cj-moi",
+            "description": "Un enfant se montre du doigt."
+          },
+          "presentation": {
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-4948d8b872"
+            },
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-bcdc335e84"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-f4f2cd6eb7"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Tom parle à Emma : « Toi, … chantes bien ! » Quel pronom manque ?",
+      "visualRows": [],
+      "choices": ["vous", "je", "tu"],
+      "answer": "tu",
+      "correctFeedback": "Oui ! On parle à une seule personne, alors on dit tu : toi, tu chantes.",
+      "retryFeedback": "Tom parle à une seule personne. Quel pronom dit-on à une personne qu’on connaît bien ?",
+      "picture": {
+        "art": "games/cj-toi",
+        "description": "Un enfant montre son ami du doigt."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-1-qui-parle-clip-b7674d19ef"
+        },
+        "choice-1": {
+          "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
+        },
+        "choice-2": {
+          "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
+        },
+        "choice-3": {
+          "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-d1ecaca2b8"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-23f2d2ba37"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Maman parle à Hugo : « Toi, … joues bien ! » Quel pronom manque ?",
+          "visualRows": [],
+          "choices": ["tu", "vous", "je"],
+          "answer": "tu",
+          "correctFeedback": "Oui ! On parle à une seule personne, alors on dit tu : toi, tu joues.",
+          "retryFeedback": "Maman parle à une seule personne. Quel pronom dit-on à une personne qu’on connaît bien ?",
+          "picture": {
+            "art": "games/cj-toi",
+            "description": "Un enfant montre son ami du doigt."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-fa70b2b19f"
+            },
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-3918cfbf84"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-0dccc92bcf"
+            }
+          }
+        },
+        {
+          "prompt": "Sara parle à Inès : « Toi, … dessines bien ! » Quel pronom manque ?",
+          "visualRows": [],
+          "choices": ["nous", "tu", "je"],
+          "answer": "tu",
+          "correctFeedback": "Oui ! On parle à une seule personne, alors on dit tu : toi, tu dessines.",
+          "retryFeedback": "Sara parle à une seule personne. Quel pronom dit-on à une personne qu’on connaît bien ?",
+          "picture": {
+            "art": "games/cj-toi",
+            "description": "Un enfant montre son ami du doigt."
+          },
+          "presentation": {
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-764de8891f"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-d296542177"
+            },
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-a99f97c62a"
             }
           }
         },
@@ -900,38 +1118,6 @@
           }
         },
         {
-          "prompt": "Tom dit : « Moi, … chante. » Quel pronom manque ?",
-          "visualRows": [],
-          "choices": ["nous", "je", "tu"],
-          "answer": "je",
-          "correctFeedback": "Oui ! Quand on parle de soi, on dit je : moi, je chante.",
-          "retryFeedback": "Tom parle de soi. Quel pronom dis-tu quand tu parles de toi ?",
-          "picture": {
-            "art": "games/cj-moi",
-            "description": "Un enfant se montre du doigt."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-6673a18581"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-0d9095c16f"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-dd1f9673a5"
-            }
-          }
-        },
-        {
           "prompt": "Léa parle à Tom : « Toi, … danses bien ! » Quel pronom manque ?",
           "visualRows": [],
           "choices": ["je", "tu", "nous"],
@@ -963,7 +1149,15 @@
             }
           }
         }
-      ],
+      ]
+    },
+    {
+      "prompt": "Mila parle à Paul : « Toi, … lis bien ! » Quel pronom manque ?",
+      "visualRows": [],
+      "choices": ["nous", "tu", "je"],
+      "answer": "tu",
+      "correctFeedback": "Oui ! On parle à une personne qu’on connaît bien, alors on peut dire tu : toi, tu lis.",
+      "retryFeedback": "La personne parle à quelqu’un qu’elle connaît bien. Quel pronom peut-elle utiliser ?",
       "picture": {
         "art": "games/cj-toi",
         "description": "Un enfant montre son ami du doigt."
@@ -978,16 +1172,146 @@
         "choice-3": {
           "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
         },
-        "correctFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-764de8891f"
-        },
         "retryFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-d296542177"
+          "clip": "game-le-present-1-qui-parle-clip-623f08a256"
         },
         "prompt": {
-          "clip": "game-le-present-1-qui-parle-clip-a99f97c62a"
+          "clip": "game-le-present-1-qui-parle-clip-c0d2fb585d"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-124299ed41"
         }
-      }
+      },
+      "variations": [
+        {
+          "prompt": "Léo parle à Ana : « Toi, … écris bien ! » Quel pronom manque ?",
+          "visualRows": [],
+          "choices": ["vous", "je", "tu"],
+          "answer": "tu",
+          "correctFeedback": "Oui ! On parle à une personne qu’on connaît bien, alors on peut dire tu : toi, tu écris.",
+          "retryFeedback": "La personne parle à quelqu’un qu’elle connaît bien. Quel pronom peut-elle utiliser ?",
+          "picture": {
+            "art": "games/cj-toi",
+            "description": "Un enfant montre son ami du doigt."
+          },
+          "presentation": {
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-623f08a256"
+            },
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-725fa6744d"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-3846136081"
+            }
+          }
+        },
+        {
+          "prompt": "Nora parle à Sam : « Toi, … marches bien ! » Quel pronom manque ?",
+          "visualRows": [],
+          "choices": ["nous", "tu", "je"],
+          "answer": "tu",
+          "correctFeedback": "Oui ! On parle à une personne qu’on connaît bien, alors on peut dire tu : toi, tu marches.",
+          "retryFeedback": "La personne parle à quelqu’un qu’elle connaît bien. Quel pronom peut-elle utiliser ?",
+          "picture": {
+            "art": "games/cj-toi",
+            "description": "Un enfant montre son ami du doigt."
+          },
+          "presentation": {
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-623f08a256"
+            },
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-dc8dc33167"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-f3820a30d7"
+            }
+          }
+        },
+        {
+          "prompt": "Eli parle à Lina : « Toi, … nages bien ! » Quel pronom manque ?",
+          "visualRows": [],
+          "choices": ["vous", "je", "tu"],
+          "answer": "tu",
+          "correctFeedback": "Oui ! On parle à une personne qu’on connaît bien, alors on peut dire tu : toi, tu nages.",
+          "retryFeedback": "La personne parle à quelqu’un qu’elle connaît bien. Quel pronom peut-elle utiliser ?",
+          "picture": {
+            "art": "games/cj-toi",
+            "description": "Un enfant montre son ami du doigt."
+          },
+          "presentation": {
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-623f08a256"
+            },
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-38502eeb79"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-0e2f3db4ba"
+            }
+          }
+        },
+        {
+          "prompt": "Lina parle à Eli : « Toi, … chantes bien ! » Quel pronom manque ?",
+          "visualRows": [],
+          "choices": ["nous", "tu", "je"],
+          "answer": "tu",
+          "correctFeedback": "Oui ! On parle à une personne qu’on connaît bien, alors on peut dire tu : toi, tu chantes.",
+          "retryFeedback": "La personne parle à quelqu’un qu’elle connaît bien. Quel pronom peut-elle utiliser ?",
+          "picture": {
+            "art": "games/cj-toi",
+            "description": "Un enfant montre son ami du doigt."
+          },
+          "presentation": {
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-a3da4c6307"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-68d2ad23b5"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-623f08a256"
+            },
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-d1a2d12072"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-fb3454bdd4"
+            }
+          }
+        }
+      ]
     },
     {
       "prompt": "Quel pronom remplace « Léa et moi » ?",
@@ -996,39 +1320,31 @@
       "answer": "nous",
       "correctFeedback": "Oui ! Dans « Léa et moi », il y a « moi » dans le groupe : nous.",
       "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
-      "variations": [
-        {
-          "prompt": "Quel pronom remplace « toi et Tom » ?",
-          "visualRows": [],
-          "choices": ["nous", "vous", "ils"],
-          "answer": "vous",
-          "correctFeedback": "Oui ! Dans « toi et Tom », il y a « toi » dans le groupe : vous.",
-          "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
-          "picture": {
-            "art": "games/cj-vous",
-            "description": "Un enfant montre deux autres enfants."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-958158abfa"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-58f1a79a28"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
-            }
-          }
+      "picture": {
+        "art": "games/cj-nous",
+        "description": "Deux amis, bras dessus bras dessous."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-1-qui-parle-clip-8ca0076004"
         },
+        "choice-1": {
+          "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+        },
+        "choice-2": {
+          "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
+        },
+        "choice-3": {
+          "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-9797c6b828"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
+        }
+      },
+      "variations": [
         {
           "prompt": "Quel pronom remplace « Papa et moi » ?",
           "visualRows": [],
@@ -1055,38 +1371,6 @@
             },
             "correctFeedback": {
               "clip": "game-le-present-1-qui-parle-clip-84177ab1f7"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
-            }
-          }
-        },
-        {
-          "prompt": "Quel pronom remplace « toi et ta sœur » ?",
-          "visualRows": [],
-          "choices": ["vous", "ils", "nous"],
-          "answer": "vous",
-          "correctFeedback": "Oui ! Dans « toi et ta sœur », il y a « toi » dans le groupe : vous.",
-          "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
-          "picture": {
-            "art": "games/cj-vous",
-            "description": "Un enfant montre deux autres enfants."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-76a970c4f6"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-ffc804205b"
             },
             "retryFeedback": {
               "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
@@ -1124,41 +1408,7 @@
               "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
             }
           }
-        }
-      ],
-      "picture": {
-        "art": "games/cj-nous",
-        "description": "Deux amis, bras dessus bras dessous."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-1-qui-parle-clip-8ca0076004"
         },
-        "choice-1": {
-          "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-        },
-        "choice-2": {
-          "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-        },
-        "choice-3": {
-          "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-9797c6b828"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
-        }
-      }
-    },
-    {
-      "prompt": "Quel pronom remplace « Léa et toi » ?",
-      "visualRows": [],
-      "choices": ["nous", "elles", "vous"],
-      "answer": "vous",
-      "correctFeedback": "Oui ! Dans « Léa et toi », il y a « toi » dans le groupe : vous.",
-      "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
-      "variations": [
         {
           "prompt": "Quel pronom remplace « Toi et moi » ?",
           "visualRows": [],
@@ -1185,38 +1435,6 @@
             },
             "correctFeedback": {
               "clip": "game-le-present-1-qui-parle-clip-92c15e0b32"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
-            }
-          }
-        },
-        {
-          "prompt": "Quel pronom remplace « toi et tes amis » ?",
-          "visualRows": [],
-          "choices": ["nous", "elles", "vous"],
-          "answer": "vous",
-          "correctFeedback": "Oui ! Dans « toi et tes amis », il y a « toi » dans le groupe : vous.",
-          "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
-          "picture": {
-            "art": "games/cj-vous",
-            "description": "Un enfant montre deux autres enfants."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-5811e0ceff"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-a7ad309109"
             },
             "retryFeedback": {
               "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
@@ -1254,137 +1472,41 @@
               "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
             }
           }
-        },
-        {
-          "prompt": "Quel pronom remplace « ton frère et toi » ?",
-          "visualRows": [],
-          "choices": ["nous", "vous", "elles"],
-          "answer": "vous",
-          "correctFeedback": "Oui ! Dans « ton frère et toi », il y a « toi » dans le groupe : vous.",
-          "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
-          "picture": {
-            "art": "games/cj-vous",
-            "description": "Un enfant montre deux autres enfants."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-003298f93c"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-5d93478a24"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
-            }
-          }
         }
-      ],
+      ]
+    },
+    {
+      "prompt": "Tom parle de lui et de ses amis. Quel pronom va avec « jouons au foot » ?",
+      "visualRows": [],
+      "choices": ["ils", "vous", "nous"],
+      "answer": "nous",
+      "correctFeedback": "Oui ! On dit : nous jouons au foot.",
+      "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
       "picture": {
-        "art": "games/cj-vous",
-        "description": "Un enfant montre deux autres enfants."
+        "art": "games/cj-nous",
+        "description": "Deux amis, bras dessus bras dessous."
       },
       "presentation": {
         "prompt": {
-          "clip": "game-le-present-1-qui-parle-clip-e7d9ae21b8"
+          "clip": "game-le-present-1-qui-parle-clip-5c78384475"
         },
         "choice-1": {
-          "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+          "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
         },
         "choice-2": {
-          "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
-        },
-        "choice-3": {
           "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
         },
+        "choice-3": {
+          "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+        },
         "correctFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-f50139190a"
+          "clip": "game-le-present-1-qui-parle-clip-921361c3ac"
         },
         "retryFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
+          "clip": "game-le-present-1-qui-parle-clip-a11ff41898"
         }
-      }
-    },
-    {
-      "prompt": "La maîtresse parle aux élèves. Quel pronom va avec « écoutez bien » ?",
-      "visualRows": [],
-      "choices": ["ils", "nous", "vous"],
-      "answer": "vous",
-      "correctFeedback": "Oui ! On dit : vous écoutez bien.",
-      "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
+      },
       "variations": [
-        {
-          "prompt": "Tom parle de lui et de ses amis. Quel pronom va avec « jouons au foot » ?",
-          "visualRows": [],
-          "choices": ["ils", "vous", "nous"],
-          "answer": "nous",
-          "correctFeedback": "Oui ! On dit : nous jouons au foot.",
-          "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
-          "picture": {
-            "art": "games/cj-nous",
-            "description": "Deux amis, bras dessus bras dessous."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-5c78384475"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-921361c3ac"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-a11ff41898"
-            }
-          }
-        },
-        {
-          "prompt": "Papa parle à ses enfants. Quel pronom va avec « rangez vos jouets » ?",
-          "visualRows": [],
-          "choices": ["vous", "nous", "ils"],
-          "answer": "vous",
-          "correctFeedback": "Oui ! On dit : vous rangez vos jouets.",
-          "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
-          "picture": {
-            "art": "games/cj-classe",
-            "description": "Une adulte parle à un groupe d’enfants."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-b7a9dfa796"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-10c5506d2a"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-a11ff41898"
-            }
-          }
-        },
         {
           "prompt": "Léa parle d’elle et de sa sœur. Quel pronom va avec « chantons ensemble » ?",
           "visualRows": [],
@@ -1418,85 +1540,19 @@
           }
         },
         {
-          "prompt": "Le maître parle à la classe. Quel pronom va avec « lisez la page » ?",
-          "visualRows": [],
-          "choices": ["ils", "nous", "vous"],
-          "answer": "vous",
-          "correctFeedback": "Oui ! On dit : vous lisez la page.",
-          "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
-          "picture": {
-            "art": "games/cj-classe",
-            "description": "Une adulte parle à un groupe d’enfants."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-4348eb988c"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-f624aabc41"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-a11ff41898"
-            }
-          }
-        }
-      ],
-      "picture": {
-        "art": "games/cj-classe",
-        "description": "Une adulte parle à un groupe d’enfants."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-1-qui-parle-clip-384bbaac08"
-        },
-        "choice-1": {
-          "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-        },
-        "choice-2": {
-          "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-        },
-        "choice-3": {
-          "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-eda46da7e9"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-a11ff41898"
-        }
-      }
-    },
-    {
-      "prompt": "Sami parle de lui et de son papa. Quel pronom va avec « allons au marché » ?",
-      "visualRows": [],
-      "choices": ["vous", "elles", "nous"],
-      "answer": "nous",
-      "correctFeedback": "Oui ! On dit : nous allons au marché.",
-      "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
-      "variations": [
-        {
-          "prompt": "Maman parle à Tom et Léa. Quel pronom va avec « mangez une pomme » ?",
+          "prompt": "Sami parle de lui et de son papa. Quel pronom va avec « allons au marché » ?",
           "visualRows": [],
           "choices": ["vous", "elles", "nous"],
-          "answer": "vous",
-          "correctFeedback": "Oui ! On dit : vous mangez une pomme.",
+          "answer": "nous",
+          "correctFeedback": "Oui ! On dit : nous allons au marché.",
           "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
           "picture": {
-            "art": "games/cj-classe",
-            "description": "Une adulte parle à un groupe d’enfants."
+            "art": "games/cj-nous",
+            "description": "Deux amis, bras dessus bras dessous."
           },
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-4590094e17"
+              "clip": "game-le-present-1-qui-parle-clip-f545fe4cb3"
             },
             "choice-1": {
               "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
@@ -1508,7 +1564,7 @@
               "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
             },
             "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-ce6ea83753"
+              "clip": "game-le-present-1-qui-parle-clip-cc0e6d9f90"
             },
             "retryFeedback": {
               "clip": "game-le-present-1-qui-parle-clip-a11ff41898"
@@ -1548,38 +1604,6 @@
           }
         },
         {
-          "prompt": "L’entraîneur parle à l’équipe. Quel pronom va avec « courez vite » ?",
-          "visualRows": [],
-          "choices": ["elles", "vous", "nous"],
-          "answer": "vous",
-          "correctFeedback": "Oui ! On dit : vous courez vite.",
-          "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
-          "picture": {
-            "art": "games/cj-classe",
-            "description": "Une adulte parle à un groupe d’enfants."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-28287f0183"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-bc15c25666"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-a11ff41898"
-            }
-          }
-        },
-        {
           "prompt": "Hugo parle de lui et de son frère. Quel pronom va avec « regardons un film » ?",
           "visualRows": [],
           "choices": ["elles", "nous", "vous"],
@@ -1611,283 +1635,251 @@
             }
           }
         }
-      ],
-      "picture": {
-        "art": "games/cj-nous",
-        "description": "Deux amis, bras dessus bras dessous."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-1-qui-parle-clip-f545fe4cb3"
-        },
-        "choice-1": {
-          "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-        },
-        "choice-2": {
-          "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
-        },
-        "choice-3": {
-          "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-cc0e6d9f90"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-a11ff41898"
-        }
-      }
+      ]
     },
     {
-      "prompt": "« Léa et Tom jouent. » Quel pronom remplace « Léa et Tom » ?",
+      "prompt": "Quel pronom remplace « toi et Tom » ?",
       "visualRows": [],
-      "choices": ["elle", "elles", "ils"],
-      "answer": "ils",
-      "correctFeedback": "Oui ! Le groupe est mélangé, alors on dit ils : ils jouent.",
-      "retryFeedback": "Le groupe est mélangé : il y a au moins un garçon ou un homme. Pour un groupe mélangé, on prend le même pronom que pour des garçons.",
-      "variations": [
-        {
-          "prompt": "« Papa et Maman parlent. » Quel pronom remplace « Papa et Maman » ?",
-          "visualRows": [],
-          "choices": ["ils", "elles", "elle"],
-          "answer": "ils",
-          "correctFeedback": "Oui ! Le groupe est mélangé, alors on dit ils : ils parlent.",
-          "retryFeedback": "Le groupe est mélangé : il y a au moins un garçon ou un homme. Pour un groupe mélangé, on prend le même pronom que pour des garçons.",
-          "picture": {
-            "art": "games/cj-parents-parlent",
-            "description": "Une maman et un papa parlent."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-853e2a14e5"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-910a90401e"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-da1985eba2"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-82f8dbc407"
-            }
-          }
-        },
-        {
-          "prompt": "« Ma sœur et mon frère dansent. » Quel pronom remplace « Ma sœur et mon frère » ?",
-          "visualRows": [],
-          "choices": ["elles", "elle", "ils"],
-          "answer": "ils",
-          "correctFeedback": "Oui ! Le groupe est mélangé, alors on dit ils : ils dansent.",
-          "retryFeedback": "Le groupe est mélangé : il y a au moins un garçon ou un homme. Pour un groupe mélangé, on prend le même pronom que pour des garçons.",
-          "picture": {
-            "art": "games/cj-fille-garcon-dansent",
-            "description": "Une fille et un garçon dansent."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-364a019d86"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-910a90401e"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-414d701dec"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-82f8dbc407"
-            }
-          }
-        },
-        {
-          "prompt": "« Emma et Hugo chantent. » Quel pronom remplace « Emma et Hugo » ?",
-          "visualRows": [],
-          "choices": ["elle", "ils", "elles"],
-          "answer": "ils",
-          "correctFeedback": "Oui ! Le groupe est mélangé, alors on dit ils : ils chantent.",
-          "retryFeedback": "Le groupe est mélangé : il y a au moins un garçon ou un homme. Pour un groupe mélangé, on prend le même pronom que pour des garçons.",
-          "picture": {
-            "art": "games/cj-fille-garcon-chantent",
-            "description": "Une fille et un garçon chantent."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-d5bdb88c79"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-910a90401e"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-e34aa91bd2"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-82f8dbc407"
-            }
-          }
-        },
-        {
-          "prompt": "« Les filles et les garçons courent. » Quel pronom remplace « Les filles et les garçons » ?",
-          "visualRows": [],
-          "choices": ["ils", "elle", "elles"],
-          "answer": "ils",
-          "correctFeedback": "Oui ! Le groupe est mélangé, alors on dit ils : ils courent.",
-          "retryFeedback": "Le groupe est mélangé : il y a au moins un garçon ou un homme. Pour un groupe mélangé, on prend le même pronom que pour des garçons.",
-          "picture": {
-            "art": "games/cj-enfants-courent",
-            "description": "Des filles et des garçons courent."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-dfd1982dec"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-910a90401e"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-a78a2ff6f6"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-82f8dbc407"
-            }
-          }
-        }
-      ],
+      "choices": ["nous", "vous", "ils"],
+      "answer": "vous",
+      "correctFeedback": "Oui ! Dans « toi et Tom », il y a « toi » dans le groupe : vous.",
+      "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
       "picture": {
-        "art": "games/cj-fille-garcon-jouent",
-        "description": "Une fille et un garçon jouent."
+        "art": "games/cj-vous",
+        "description": "Un enfant montre deux autres enfants."
       },
       "presentation": {
         "prompt": {
-          "clip": "game-le-present-1-qui-parle-clip-97595a084c"
+          "clip": "game-le-present-1-qui-parle-clip-958158abfa"
         },
         "choice-1": {
-          "clip": "game-le-present-1-qui-parle-clip-910a90401e"
+          "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
         },
         "choice-2": {
-          "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
+          "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
         },
         "choice-3": {
           "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
         },
         "correctFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-bf6b5163db"
+          "clip": "game-le-present-1-qui-parle-clip-58f1a79a28"
         },
         "retryFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-82f8dbc407"
+          "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
         }
-      }
-    },
-    {
-      "prompt": "Quel pronom remplace « Emma, Léa et Sara » ?",
-      "visualRows": [],
-      "choices": ["ils", "elles", "nous"],
-      "answer": "elles",
-      "correctFeedback": "Oui ! Tu as trouvé elles, car elles sont plusieurs, et ce sont toutes des filles ou des femmes.",
-      "retryFeedback": "Cherche d’abord : y a-t-il « moi » ou « toi » dans le groupe ? Puis : des filles, des garçons ou les deux ?",
+      },
       "variations": [
         {
-          "prompt": "Quel pronom remplace « Le chat et la souris » ?",
+          "prompt": "Quel pronom remplace « toi et ta sœur » ?",
           "visualRows": [],
-          "choices": ["vous", "elles", "ils"],
-          "answer": "ils",
-          "correctFeedback": "Oui ! Tu as trouvé ils, car ils sont plusieurs, et il y a au moins un garçon ou un homme.",
-          "retryFeedback": "Cherche d’abord : y a-t-il « moi » ou « toi » dans le groupe ? Puis : des filles, des garçons ou les deux ?",
-          "picture": {
-            "art": "games/cj-chat-souris",
-            "description": "Un chat et une souris."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-14de588d84"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-1e091c7223"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-3014fe5bf2"
-            }
-          }
-        },
-        {
-          "prompt": "Quel pronom remplace « Mon père et moi » ?",
-          "visualRows": [],
-          "choices": ["ils", "vous", "nous"],
-          "answer": "nous",
-          "correctFeedback": "Oui ! Tu as trouvé nous, car il y a « moi » dans le groupe.",
-          "retryFeedback": "Cherche d’abord : y a-t-il « moi » ou « toi » dans le groupe ? Puis : des filles, des garçons ou les deux ?",
-          "picture": {
-            "art": "games/cj-nous",
-            "description": "Deux amis, bras dessus bras dessous."
-          },
-          "presentation": {
-            "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-c776da2d7d"
-            },
-            "choice-1": {
-              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-            },
-            "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
-            },
-            "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-            },
-            "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-e90a3eab3c"
-            },
-            "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-3014fe5bf2"
-            }
-          }
-        },
-        {
-          "prompt": "Quel pronom remplace « Toi et ta maman » ?",
-          "visualRows": [],
-          "choices": ["elles", "nous", "vous"],
+          "choices": ["vous", "ils", "nous"],
           "answer": "vous",
-          "correctFeedback": "Oui ! Tu as trouvé vous, car il y a « toi » dans le groupe.",
-          "retryFeedback": "Cherche d’abord : y a-t-il « moi » ou « toi » dans le groupe ? Puis : des filles, des garçons ou les deux ?",
+          "correctFeedback": "Oui ! Dans « toi et ta sœur », il y a « toi » dans le groupe : vous.",
+          "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
           "picture": {
             "art": "games/cj-vous",
             "description": "Un enfant montre deux autres enfants."
           },
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-9ac34c727b"
+              "clip": "game-le-present-1-qui-parle-clip-76a970c4f6"
             },
             "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-ffc804205b"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom remplace « Léa et toi » ?",
+          "visualRows": [],
+          "choices": ["nous", "elles", "vous"],
+          "answer": "vous",
+          "correctFeedback": "Oui ! Dans « Léa et toi », il y a « toi » dans le groupe : vous.",
+          "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
+          "picture": {
+            "art": "games/cj-vous",
+            "description": "Un enfant montre deux autres enfants."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-e7d9ae21b8"
+            },
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+            },
+            "choice-2": {
               "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-f50139190a"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom remplace « toi et tes amis » ?",
+          "visualRows": [],
+          "choices": ["nous", "elles", "vous"],
+          "answer": "vous",
+          "correctFeedback": "Oui ! Dans « toi et tes amis », il y a « toi » dans le groupe : vous.",
+          "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
+          "picture": {
+            "art": "games/cj-vous",
+            "description": "Un enfant montre deux autres enfants."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-5811e0ceff"
+            },
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-a7ad309109"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
+            }
+          }
+        },
+        {
+          "prompt": "Quel pronom remplace « ton frère et toi » ?",
+          "visualRows": [],
+          "choices": ["nous", "vous", "elles"],
+          "answer": "vous",
+          "correctFeedback": "Oui ! Dans « ton frère et toi », il y a « toi » dans le groupe : vous.",
+          "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
+          "picture": {
+            "art": "games/cj-vous",
+            "description": "Un enfant montre deux autres enfants."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-003298f93c"
+            },
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-5d93478a24"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-e59a0b4944"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "La maîtresse parle aux élèves. Quel pronom va avec « écoutez bien » ?",
+      "visualRows": [],
+      "choices": ["ils", "nous", "vous"],
+      "answer": "vous",
+      "correctFeedback": "Oui ! On dit : vous écoutez bien.",
+      "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
+      "picture": {
+        "art": "games/cj-classe",
+        "description": "Une adulte parle à un groupe d’enfants."
+      },
+      "presentation": {
+        "prompt": {
+          "clip": "game-le-present-1-qui-parle-clip-384bbaac08"
+        },
+        "choice-1": {
+          "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
+        },
+        "choice-2": {
+          "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+        },
+        "choice-3": {
+          "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
+        },
+        "correctFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-eda46da7e9"
+        },
+        "retryFeedback": {
+          "clip": "game-le-present-1-qui-parle-clip-a11ff41898"
+        }
+      },
+      "variations": [
+        {
+          "prompt": "Papa parle à ses enfants. Quel pronom va avec « rangez vos jouets » ?",
+          "visualRows": [],
+          "choices": ["vous", "nous", "ils"],
+          "answer": "vous",
+          "correctFeedback": "Oui ! On dit : vous rangez vos jouets.",
+          "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
+          "picture": {
+            "art": "games/cj-classe",
+            "description": "Une adulte parle à un groupe d’enfants."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-b7a9dfa796"
+            },
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-10c5506d2a"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-a11ff41898"
+            }
+          }
+        },
+        {
+          "prompt": "Le maître parle à la classe. Quel pronom va avec « lisez la page » ?",
+          "visualRows": [],
+          "choices": ["ils", "nous", "vous"],
+          "answer": "vous",
+          "correctFeedback": "Oui ! On dit : vous lisez la page.",
+          "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
+          "picture": {
+            "art": "games/cj-classe",
+            "description": "Une adulte parle à un groupe d’enfants."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-4348eb988c"
+            },
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
             },
             "choice-2": {
               "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
@@ -1896,70 +1888,78 @@
               "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
             },
             "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-6b3e251318"
+              "clip": "game-le-present-1-qui-parle-clip-f624aabc41"
             },
             "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-3014fe5bf2"
+              "clip": "game-le-present-1-qui-parle-clip-a11ff41898"
             }
           }
         },
         {
-          "prompt": "Quel pronom remplace « Mes cousines » ?",
+          "prompt": "Maman parle à Tom et Léa. Quel pronom va avec « mangez une pomme » ?",
           "visualRows": [],
-          "choices": ["elles", "elle", "ils"],
-          "answer": "elles",
-          "correctFeedback": "Oui ! Tu as trouvé elles, car elles sont plusieurs, et ce sont toutes des filles ou des femmes.",
-          "retryFeedback": "Cherche d’abord : y a-t-il « moi » ou « toi » dans le groupe ? Puis : des filles, des garçons ou les deux ?",
+          "choices": ["vous", "elles", "nous"],
+          "answer": "vous",
+          "correctFeedback": "Oui ! On dit : vous mangez une pomme.",
+          "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
           "picture": {
-            "art": "games/cj-filles-dansent",
-            "description": "Deux filles dansent."
+            "art": "games/cj-classe",
+            "description": "Une adulte parle à un groupe d’enfants."
           },
           "presentation": {
             "prompt": {
-              "clip": "game-le-present-1-qui-parle-clip-7ae4b3e9cc"
+              "clip": "game-le-present-1-qui-parle-clip-4590094e17"
+            },
+            "choice-1": {
+              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
+            },
+            "choice-2": {
+              "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
+            },
+            "choice-3": {
+              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
+            },
+            "correctFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-ce6ea83753"
+            },
+            "retryFeedback": {
+              "clip": "game-le-present-1-qui-parle-clip-a11ff41898"
+            }
+          }
+        },
+        {
+          "prompt": "L’entraîneur parle à l’équipe. Quel pronom va avec « courez vite » ?",
+          "visualRows": [],
+          "choices": ["elles", "vous", "nous"],
+          "answer": "vous",
+          "correctFeedback": "Oui ! On dit : vous courez vite.",
+          "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
+          "picture": {
+            "art": "games/cj-classe",
+            "description": "Une adulte parle à un groupe d’enfants."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-le-present-1-qui-parle-clip-28287f0183"
             },
             "choice-1": {
               "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
             },
             "choice-2": {
-              "clip": "game-le-present-1-qui-parle-clip-910a90401e"
+              "clip": "game-le-present-1-qui-parle-clip-e136abe34d"
             },
             "choice-3": {
-              "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
+              "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
             },
             "correctFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-c0bc24d4cb"
+              "clip": "game-le-present-1-qui-parle-clip-bc15c25666"
             },
             "retryFeedback": {
-              "clip": "game-le-present-1-qui-parle-clip-3014fe5bf2"
+              "clip": "game-le-present-1-qui-parle-clip-a11ff41898"
             }
           }
         }
-      ],
-      "picture": {
-        "art": "games/cj-trois-filles",
-        "description": "Trois filles se tiennent la main."
-      },
-      "presentation": {
-        "prompt": {
-          "clip": "game-le-present-1-qui-parle-clip-c0fb7419a3"
-        },
-        "choice-1": {
-          "clip": "game-le-present-1-qui-parle-clip-43f57e1fc0"
-        },
-        "choice-2": {
-          "clip": "game-le-present-1-qui-parle-clip-c7727a8de7"
-        },
-        "choice-3": {
-          "clip": "game-le-present-1-qui-parle-clip-fd6392d045"
-        },
-        "correctFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-c0bc24d4cb"
-        },
-        "retryFeedback": {
-          "clip": "game-le-present-1-qui-parle-clip-3014fe5bf2"
-        }
-      }
+      ]
     }
   ],
   "presentation": {
@@ -1969,5 +1969,9 @@
     "completionMessage": {
       "clip": "game-le-present-1-qui-parle-clip-ac0c36bd61"
     }
+  },
+  "story": {
+    "intro": "Je rencontre des personnes qui parlent ensemble. Cherchons les pronoms qui les représentent.",
+    "ending": "Nous avons retrouvé les pronoms pour parler de ces personnes."
   }
 }

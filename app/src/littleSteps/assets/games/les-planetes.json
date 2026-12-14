@@ -892,7 +892,7 @@
       }
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "schemaVersion": 2,
   "title": "The planets",
   "type": "tap-to-choose",
@@ -904,5 +904,9 @@
     "completionMessage": {
       "clip": "game-les-planetes-completion"
     }
+  },
+  "story": {
+    "intro": "I am travelling past the planets. Come and look at the sky with me.",
+    "ending": "Our journey past the planets is over. We have explored the sky together."
   }
 }

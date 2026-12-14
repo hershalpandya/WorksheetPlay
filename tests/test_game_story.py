@@ -1,6 +1,7 @@
 """The snail's optional story: an intro before play and an ending line after it (#222)."""
 
 import copy
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -27,8 +28,11 @@ STORY = {
 class GameStoryTest(unittest.TestCase):
     def setUp(self) -> None:
         self.vocabulary = AppVocabulary.for_app("petits-pas")
+        # The shipped games all have a story now; these tests start from them without it.
         self.questions: dict[str, Any] = read_json(GAMES / "compter-les-etoiles.json")
         self.pairs: dict[str, Any] = read_json(GAMES / "les-mots-de-meme-sens.json")
+        for game in (self.questions, self.pairs):
+            game.pop("story", None)
         self.sorting: dict[str, Any] = read_json(SORTING)
 
     def with_story(self, game: dict[str, Any], story: Any = STORY) -> dict[str, Any]:
@@ -94,9 +98,18 @@ class GameStoryTest(unittest.TestCase):
         self.assertIn(f"- Story ending: {STORY['ending']}", key)
 
     def test_a_snapshot_lists_story_clips_as_optional(self) -> None:
-        assets = capture(self.with_story(self.pairs), self.vocabulary)["snapshot"]["assets"]
+        # A game whose story clips are not recorded yet lists them with no bytes.
+        old, new = "les-mots-de-meme-sens", "les-mots-sans-voix"
+        unrecorded = json.loads(json.dumps(self.with_story(self.pairs)).replace(old, new))
+        assets = capture(unrecorded, self.vocabulary)["snapshot"]["assets"]
         for line in ("intro", "ending"):
-            self.assertIsNone(assets[f"audio/game-les-mots-de-meme-sens-story-{line}.mp3"])
+            self.assertIsNone(assets[f"audio/game-les-mots-sans-voix-story-{line}.mp3"])
+        # A recorded story ships its clips.
+        recorded = capture(self.with_story(self.pairs), self.vocabulary)["snapshot"]["assets"]
+        for line in ("intro", "ending"):
+            self.assertIsInstance(
+                recorded[f"audio/game-les-mots-de-meme-sens-story-{line}.mp3"], str
+            )
         plain = capture(self.pairs, self.vocabulary)["snapshot"]["assets"]
         self.assertFalse(any("story" in name for name in plain))
 

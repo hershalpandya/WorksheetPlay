@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-7-problemes-en-images",
-  "revision": 2,
+  "revision": 3,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "7. Petits problèmes en images",
@@ -642,5 +642,9 @@
     "completionMessage": {
       "clip": "game-multiplication-7-problemes-en-images-completion"
     }
+  },
+  "story": {
+    "intro": "Des images racontent de petites histoires de groupes. Cherchons combien il y en a.",
+    "ending": "Nous avons résolu les histoires de groupes en regardant les images."
   }
 }

@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-4-les-mots-en-images",
-  "revision": 4,
+  "revision": 5,
   "year": "P2",
   "type": "tap-to-choose",
   "title": "4. Les mots de la multiplication",
@@ -737,5 +737,9 @@
     "completionMessage": {
       "clip": "game-multiplication-4-les-mots-en-images-completion"
     }
+  },
+  "story": {
+    "intro": "Je retrouve des groupes dans des images. Relions les mots de la multiplication aux images.",
+    "ending": "Nous avons relié les mots de la multiplication aux groupes en images."
   }
 }

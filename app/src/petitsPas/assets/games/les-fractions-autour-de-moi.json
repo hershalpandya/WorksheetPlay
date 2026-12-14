@@ -1161,11 +1161,15 @@
       ]
     }
   ],
-  "revision": 4,
+  "revision": 5,
   "schemaVersion": 2,
   "title": "Les fractions autour de moi",
   "type": "tap-to-choose",
   "vocabularyVersion": 2,
   "workedExample": "Une orange a 8 quartiers égaux. Tu en manges 1. Tu as mangé un huitième (1/8).",
-  "year": "P3"
+  "year": "P3",
+  "story": {
+    "intro": "Je découvre des parts autour de moi. Regardons les fractions qu’elles montrent.",
+    "ending": "Nous avons retrouvé des fractions dans les parts autour de nous."
+  }
 }

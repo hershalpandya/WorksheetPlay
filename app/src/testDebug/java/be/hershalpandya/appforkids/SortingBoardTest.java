@@ -32,6 +32,7 @@ public final class SortingBoardTest {
     JSONObject seven = draft.getJSONArray("items").getJSONObject(1);
     AppScreens app = preview(draft);
     assertTrue(app.hasText("Touche une carte, puis son panier."));
+    assertTrue(app.hasText("1. Touche une carte. 2. Touche son panier."));
     assertTrue(app.hasText("Cartes rangées : 0 sur 4"));
 
     app.tap("7");
@@ -52,6 +53,7 @@ public final class SortingBoardTest {
     app.tap("2").tap(SMALL).tap("4").tap(SMALL).tap("5").tap(LARGE);
     app.tap("Terminer");
     assertTrue(app.hasText("Bravo, tu as rangé tous les nombres !"));
+    assertTrue(app.hasText("Tes points : 7/8"));
     app.tap("Rejouer");
     assertTrue(app.hasText("Cartes rangées : 0 sur 4"));
     assertFalse(app.hasDescription("7, dans le panier 5 ou plus"));
@@ -74,6 +76,26 @@ public final class SortingBoardTest {
     app.rotate();
     assertTrue(app.hasText("Cartes rangées\u00A0: 1 sur 4"));
     assertNull("a rotation does not replay the cheer", app.cheer());
+  }
+
+  @Test
+  @Config(sdk = 31)
+  public void longWaitingListStillLeavesTheBasketsReachableAtMaximumZoom() throws Exception {
+    JSONObject draft = SortingRoundTest.fixture("les-nombres-a-ranger");
+    for (int number = 10; number < 22; number++) {
+      draft
+          .getJSONArray("items")
+          .put(
+              new JSONObject()
+                  .put("text", String.valueOf(number))
+                  .put("basket", LARGE)
+                  .put("correctFeedback", "Tu as trouvé son panier.")
+                  .put("retryFeedback", "Compare le nombre à 5."));
+    }
+    Files.write(draftFile(), draft.toString().getBytes(StandardCharsets.UTF_8));
+    AppScreens app = new AppScreens(Device.TABLET_MAX_ZOOM).launch().tap(TITLE).tap("Jouer");
+    app.onFirstScreen(SMALL, LARGE).tap("7").onFirstScreen(SMALL, LARGE).tap(LARGE);
+    assertTrue(app.hasDescription("7, dans le panier 5 ou plus"));
   }
 
   @Test

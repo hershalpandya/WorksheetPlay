@@ -19,8 +19,8 @@ import org.robolectric.annotation.GraphicsMode;
  * <p>Android 14 and later scale large text less than the font scale (a 34sp heading grows about 1.3
  * times at 200%), so the SDK 35 goldens understate the tablet, where text grows the full 2 times.
  * These checks have no goldens: they fail on layout and accessibility faults, and on a game control
- * that needs scrolling to reach. At the largest display size a scroll is allowed (#210): its
- * 1000×600 dp is a stricter zoom than the tablet's own largest setting.
+ * that needs scrolling to reach. At the largest display size a scroll is allowed (#210), and at the
+ * tablet's maximum zoom (360 dpi, about 889×533 dp, #238), where the selected word stays visible.
  */
 @RunWith(ParameterizedRobolectricTestRunner.class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -33,7 +33,8 @@ public final class Android12GameLayoutTest {
         new Object[] {Device.TABLET_100},
         new Object[] {Device.TABLET_130},
         new Object[] {Device.TABLET_200},
-        new Object[] {Device.TABLET_LARGEST});
+        new Object[] {Device.TABLET_LARGEST},
+        new Object[] {Device.TABLET_MAX_ZOOM});
   }
 
   private final Device device;
@@ -46,7 +47,9 @@ public final class Android12GameLayoutTest {
 
   /** Every label on the first screen, except at the largest display size, where a scroll may do. */
   private AppScreens first(String... labels) {
-    return device == Device.TABLET_LARGEST ? app : app.onFirstScreen(labels);
+    return device == Device.TABLET_LARGEST || device == Device.TABLET_MAX_ZOOM
+        ? app
+        : app.onFirstScreen(labels);
   }
 
   @Before
@@ -77,6 +80,7 @@ public final class Android12GameLayoutTest {
     app.tap("Jouer");
     first(P3_TILES).checkLayout("p3-round");
     app.tap("content");
+    app.textOnFirstScreen("Mot choisi : content");
     first(P3_TILES).checkLayout("p3-selected-tile");
     app.tap("débuter");
     first(P3_TILES).checkLayout("p3-wrong-match");

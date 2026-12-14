@@ -70,11 +70,11 @@ public final class ReadAloudSpeakersTest {
         List.of(
             P1_GAME,
             "Compte les étoiles. Touche le bon nombre.",
-            "Exemple : ★ ★ ★ = 3",
+            "Exemple\u00A0: ★ ★ ★ = 3",
             "Jouer",
             "Retour au catalogue"),
         app.speakers());
-    app.speakerBeside("Exemple : ★ ★ ★ = 3").speakerBeside("Jouer").tap("Jouer");
+    app.speakerBeside("Exemple\u00A0: ★ ★ ★ = 3").speakerBeside("Jouer").tap("Jouer");
     assertEquals(List.of("Retour au catalogue"), app.speakers());
     assertTrue(app.speaker("Retour au catalogue").isEnabled());
     app.tap("4");
@@ -141,7 +141,7 @@ public final class ReadAloudSpeakersTest {
   @Test
   public void matchingSpeakersFollowTheBoard() {
     app.addChild("Zoe").tap("Zoe").tap(P3_GAME).tap("Jouer");
-    assertEquals(List.of("Touche un mot à gauche.", "Retour au catalogue"), app.speakers());
+    assertEquals(List.of("Retour au catalogue", "Touche un mot à gauche."), app.speakers());
     app.tap("content");
     assertEquals(List.of("Retour au catalogue"), app.speakers());
     app.tap("heureux").tap("commencer").tap("débuter").tap("joli").tap("beau");
@@ -153,7 +153,7 @@ public final class ReadAloudSpeakersTest {
 
   @Test
   public void filterScreensShowASpeakerOnlyForRecordedTexts() {
-    app.addChild("Zoe").tap("Zoe").tap("Filtres");
+    app.addChild("Zoe").tap("Zoe").tapStartingWith("Filtres");
     assertEquals(
         List.of(
             "Filtres",
@@ -167,29 +167,37 @@ public final class ReadAloudSpeakersTest {
         List.of(
             "Année", "Toutes les années", "P1", "P2", "P3", "P4", "P5", "P6", "Retour aux filtres"),
         app.speakers());
-    app.tap("P1").tap("Filtres").speakerBeside("Année\u00A0: P1");
-    app.tapStartingWith("Année").tap("P3").tap("Filtres").speakerBeside("Année\u00A0: P3");
+    app.tap("P1").tapStartingWith("Filtres").speakerBeside("Année\u00A0: P1");
+    app.tapStartingWith("Année")
+        .tap("P3")
+        .tapStartingWith("Filtres")
+        .speakerBeside("Année\u00A0: P3");
     for (String grade : List.of("P2", "P4", "P5", "P6")) {
-      app.tapStartingWith("Année").tap(grade).tap("Filtres").speakerBeside("Année\u00A0: " + grade);
+      app.tapStartingWith("Année")
+          .tap(grade)
+          .tapStartingWith("Filtres")
+          .speakerBeside("Année\u00A0: " + grade);
     }
     app.tapStartingWith("Matière");
     assertEquals(
         List.of(
             "Matière", "Toutes les matières", "Mathématiques", "Français", "Retour aux filtres"),
         app.speakers());
-    app.tap("Mathématiques").tap("Filtres").speakerBeside("Matière\u00A0: Mathématiques");
+    app.tap("Mathématiques")
+        .tapStartingWith("Filtres")
+        .speakerBeside("Matière\u00A0: Mathématiques");
     app.tapStartingWith("Matière")
         .tap("Français")
-        .tap("Filtres")
+        .tapStartingWith("Filtres")
         .speakerBeside("Matière\u00A0: Français");
     app.tapStartingWith("Sujet");
     assertEquals(
         List.of("Sujet", "Tous les sujets", "Compter", "Mots de même sens", "Retour aux filtres"),
         app.speakers());
-    app.tap("Compter").tap("Filtres").speakerBeside("Sujet\u00A0: Compter");
+    app.tap("Compter").tapStartingWith("Filtres").speakerBeside("Sujet\u00A0: Compter");
     app.tapStartingWith("Sujet")
         .tap("Mots de même sens")
-        .tap("Filtres")
+        .tapStartingWith("Filtres")
         .speakerBeside("Sujet\u00A0: Mots de même sens");
   }
 }

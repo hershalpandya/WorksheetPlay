@@ -643,7 +643,7 @@
       }
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "schemaVersion": 2,
   "title": "Lettergrepen in de ruimte",
   "type": "tap-to-choose",
@@ -655,5 +655,9 @@
     "completionMessage": {
       "clip": "game-les-syllabes-des-planetes-completion"
     }
+  },
+  "story": {
+    "intro": "Ik reis langs de planeten en luister naar hun namen. Lezen we de lettergrepen van hun namen?",
+    "ending": "Onze ruimtereis eindigt na het lezen van de lettergrepen in de planeetnamen."
   }
 }

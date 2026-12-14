@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "sens-figure-decouvrir",
-  "revision": 5,
+  "revision": 6,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Propre ou figuré ? (2)",
@@ -449,5 +449,9 @@
     "completionMessage": {
       "clip": "game-sens-figure-decouvrir-completion"
     }
+  },
+  "story": {
+    "intro": "J’entends des phrases qui font des images dans ma tête. Cherchons leur sens.",
+    "ending": "Nous avons découvert quand les mots parlent au sens propre ou au sens figuré."
   }
 }

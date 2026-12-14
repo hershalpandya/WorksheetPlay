@@ -134,7 +134,7 @@ builtApps.each { app ->
         : tasks.register("prepare${name}ReleaseCatalogue", Sync) {
             into catalogue
             from("src/${flavor}/assets") {
-                include 'games/**', 'classification-v*.json'
+                include 'games/**', 'game-archives/**', 'classification-v*.json'
             }
         }
     def checkReadAloud = tasks.register("check${name}ReadAloud", Exec) {

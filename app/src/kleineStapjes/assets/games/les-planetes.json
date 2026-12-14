@@ -892,7 +892,7 @@
       }
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "schemaVersion": 2,
   "title": "De planeten",
   "type": "tap-to-choose",
@@ -904,5 +904,9 @@
     "completionMessage": {
       "clip": "game-les-planetes-completion"
     }
+  },
+  "story": {
+    "intro": "Ik reis langs de planeten. Kijk je mee naar de hemel?",
+    "ending": "Onze reis langs de planeten is voorbij. We hebben samen naar de hemel gekeken."
   }
 }

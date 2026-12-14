@@ -115,6 +115,15 @@ def visible_matches(
                 ]
                 if len({node.get("text") for node in matches}) > 1:
                     raise AssertionError(f"Ambiguous capitalization for {text!r}")
+            if not matches:
+                # A control that shows its current value after its label, such as the filters
+                # button once a filter is chosen: « Filtres : P1 » (#238).
+                matches = [
+                    node
+                    for node in nodes
+                    if re.match(re.escape(spaced(text)) + r" ?: ", spaced(node.get("text")))
+                    and node.get("enabled") == "true"
+                ]
             if matches and (rotation is None or hierarchy.get("rotation") == str(rotation)):
                 parents = {child: parent for parent in hierarchy.iter() for child in parent}
                 targets = []
@@ -684,7 +693,7 @@ def play_choices(game: dict[str, Any]) -> None:
     maximum, score = 2 * count, 0
     for number in range(1, count + 1):
         visible(UI.text("question_progress", number, count))
-        described(UI.quantity("question_points", 2, 2, score, maximum))
+        # The points card shows only with feedback (#238).
         question = shown_question(game)
         won = 2
         if number == 1:
@@ -706,10 +715,9 @@ def play_pairs(game: dict[str, Any]) -> None:
     pairs = shown_pairs(game)
     maximum, score = 2 * len(pairs), 0
     visible(UI.text("pair_progress", 0, len(pairs)))
-    described(UI.text("score_so_far", 0, maximum))
+    # The points card shows only with feedback (#238).
     tap(pairs[0]["left"])
     visible(UI.text("chosen_word", pairs[0]["left"]))
-    described(UI.quantity("pair_points", 2, 2, 0, maximum))
     tap(pairs[1]["right"])
     visible(pairs[0]["retryFeedback"])
     visible(UI.text("pair_progress", 0, len(pairs)))
@@ -718,7 +726,6 @@ def play_pairs(game: dict[str, Any]) -> None:
         # A wrong pair keeps its left tile chosen, so the retry taps only the right one.
         if matched > 1:
             tap(pair["left"])
-            described(UI.quantity("pair_points", 2, 2, score, maximum))
         tap(pair["right"])
         visible(pair["correctFeedback"])
         visible(UI.text("pair_progress", matched, len(pairs)))

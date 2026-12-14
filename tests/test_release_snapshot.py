@@ -2,17 +2,22 @@
 
 import base64
 import copy
+import hashlib
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from typing import cast
 from zipfile import ZipFile
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
+from app_registry import AppProfile  # noqa: E402
 from release import (  # noqa: E402
     ReleaseError,
     approve_opened,
+    check_archive_media,
     context_for,
     encoded,
     package_catalogue,
@@ -25,6 +30,31 @@ class ReleaseSnapshotTest(unittest.TestCase):
     def setUp(self) -> None:
         self.context = context_for("petits-pas")
         self.game = read_json(self.context.app.assets / "games/les-mots-de-meme-sens.json")
+
+    def test_archived_media_is_locked_to_original_bytes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archives = root / "archives"
+            source = root / "source"
+            output = root / "output"
+            archives.mkdir()
+            (source / "audio").mkdir(parents=True)
+            (output / "audio").mkdir(parents=True)
+            (archives / "game@1.json").write_bytes(encoded({"presentation": {"clip": "old"}}))
+            (archives / "media-sha256.json").write_bytes(
+                encoded({"audio/old.mp3": hashlib.sha256(b"original").hexdigest()})
+            )
+            original = source / "audio/old.mp3"
+            staged = output / "audio/old.mp3"
+            original.write_bytes(b"original")
+            staged.write_bytes(b"original")
+            app = cast(AppProfile, SimpleNamespace(assets=source))
+            check_archive_media(archives, output, app)
+            for path in (original, staged):
+                path.write_bytes(b"replacement")
+                with self.assertRaisesRegex(ReleaseError, "unchanged media"):
+                    check_archive_media(archives, output, app)
+                path.write_bytes(b"original")
 
     def test_snapshot_contains_explicit_and_implicit_assets(self) -> None:
         snapshot = capture(self.game, self.context.vocabulary)
@@ -98,7 +128,7 @@ class ReleaseSnapshotTest(unittest.TestCase):
                     {
                         "app": "petits-pas",
                         "store": str(store),
-                        "games": ["les-mots-de-meme-sens@2"],
+                        "games": [f"les-mots-de-meme-sens@{self.game['revision']}"],
                     }
                 )
             )

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A clay wicker basket (#238). Light enough that the dark label on it keeps 4.5:1 contrast. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp" android:height="100dp"
+    android:viewportWidth="160" android:viewportHeight="100">
+    <path android:fillColor="#E2B98E" android:pathData="M12,28 Q80,15 148,28 L137,86 Q80,101 23,86 Z" />
+    <path android:fillColor="#F6E3C8" android:pathData="M18,31 Q80,21 142,31 L132,80 Q80,92 28,80 Z" />
+    <path android:fillColor="#D9A877" android:pathData="M10,25 Q80,10 150,25 L148,37 Q80,25 12,37 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#EDCFAA" android:strokeWidth="3"
+        android:pathData="M32,48 Q80,55 128,48 M30,64 Q80,71 130,64 M52,37 L56,84 M80,35 L80,88 M108,37 L104,84" />
+</vector>

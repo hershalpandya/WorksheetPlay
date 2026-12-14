@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-5-les-tables-de-2-5-10",
-  "revision": 2,
+  "revision": 3,
   "year": "P2",
   "type": "tap-to-choose",
   "title": "5. Les tables de 2, 5 et 10",
@@ -641,5 +641,9 @@
     "completionMessage": {
       "clip": "game-multiplication-5-les-tables-de-2-5-10-completion"
     }
+  },
+  "story": {
+    "intro": "Je compte des groupes de 2, de 5 et de 10. Cherchons leurs nombres ensemble.",
+    "ending": "Nous avons exploré les tables de 2, de 5 et de 10."
   }
 }

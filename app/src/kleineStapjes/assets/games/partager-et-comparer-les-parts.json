@@ -1285,7 +1285,7 @@
       }
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "schemaVersion": 2,
   "title": "Verdelen en vergelijken",
   "type": "tap-to-choose",
@@ -1297,5 +1297,9 @@
     "completionMessage": {
       "clip": "game-partager-et-comparer-les-parts-completion"
     }
+  },
+  "story": {
+    "intro": "Ik maak delen klaar om te verdelen. Vergelijken we hoe groot ze zijn?",
+    "ending": "We hebben de grootte van de delen vergeleken."
   }
 }

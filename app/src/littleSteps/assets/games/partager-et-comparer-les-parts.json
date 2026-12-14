@@ -1293,7 +1293,7 @@
       }
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "schemaVersion": 2,
   "title": "Sharing and comparing parts",
   "type": "tap-to-choose",
@@ -1305,5 +1305,9 @@
     "completionMessage": {
       "clip": "game-partager-et-comparer-les-parts-completion"
     }
+  },
+  "story": {
+    "intro": "I am preparing parts to share. Let us compare their sizes.",
+    "ending": "We have compared the sizes of the parts."
   }
 }

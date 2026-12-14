@@ -2,7 +2,7 @@
   "app": "little-steps",
   "schemaVersion": 2,
   "id": "tens-and-ones",
-  "revision": 1,
+  "revision": 2,
   "year": "Class 2",
   "type": "tap-to-choose",
   "title": "Tens and Ones",
@@ -55,5 +55,9 @@
       "correctFeedback": "The 3 shows 3 tens. The 8 shows 8 ones.",
       "retryFeedback": "Read the tens on the left and the ones on the right."
     }
-  ]
+  ],
+  "story": {
+    "intro": "I am arranging groups of ten and single ones. Let us count them together.",
+    "ending": "We have counted the tens and ones in our groups."
+  }
 }

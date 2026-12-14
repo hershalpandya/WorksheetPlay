@@ -2,7 +2,7 @@
   "app": "kleine-stapjes",
   "schemaVersion": 2,
   "id": "tel-en-koppel",
-  "revision": 2,
+  "revision": 3,
   "year": "Leerjaar 1",
   "type": "matching",
   "title": "Tel en koppel",
@@ -49,9 +49,11 @@
   "classification": [
     {
       "subject": "mathematics",
-      "topics": [
-        "counting"
-      ]
+      "topics": ["counting"]
     }
-  ]
+  ],
+  "story": {
+    "intro": "Ik zie groepjes om te tellen. Koppelen we ze aan de juiste getallen?",
+    "ending": "We hebben de groepjes geteld en aan getallen gekoppeld."
+  }
 }

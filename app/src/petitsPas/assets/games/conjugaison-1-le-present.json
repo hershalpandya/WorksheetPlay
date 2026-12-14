@@ -72,6 +72,10 @@
             "choice-3": {
               "clip": "game-conjugaison-1-le-present-clip-0fc163d0f6"
             }
+          },
+          "picture": {
+            "art": "games/cj-ecole",
+            "description": "Une école."
           }
         },
         {
@@ -100,6 +104,10 @@
             "choice-1": {
               "clip": "game-conjugaison-1-le-present-clip-0fc163d0f6"
             }
+          },
+          "picture": {
+            "art": "games/cj-marche",
+            "description": "Un marché."
           }
         },
         {
@@ -128,6 +136,10 @@
             "retryFeedback": {
               "clip": "game-conjugaison-1-le-present-clip-571adf0a3f"
             }
+          },
+          "picture": {
+            "art": "games/cj-chambre",
+            "description": "Une chambre."
           }
         },
         {
@@ -156,9 +168,17 @@
             "choice-2": {
               "clip": "game-conjugaison-1-le-present-clip-0fc163d0f6"
             }
+          },
+          "picture": {
+            "art": "games/cj-mer",
+            "description": "La mer."
           }
         }
-      ]
+      ],
+      "picture": {
+        "art": "games/cj-piscine",
+        "description": "Une piscine."
+      }
     },
     {
       "answer": "fais",
@@ -214,6 +234,10 @@
             "choice-2": {
               "clip": "game-conjugaison-1-le-present-clip-e79443302e"
             }
+          },
+          "picture": {
+            "art": "games/cj-photo",
+            "description": "Un appareil photo."
           }
         },
         {
@@ -242,6 +266,10 @@
             "choice-3": {
               "clip": "game-conjugaison-1-le-present-clip-42a27319e2"
             }
+          },
+          "picture": {
+            "art": "games/cj-oiseaux",
+            "description": "Des oiseaux."
           }
         },
         {
@@ -300,7 +328,11 @@
             }
           }
         }
-      ]
+      ],
+      "picture": {
+        "art": "games/cj-puzzle",
+        "description": "Un puzzle."
+      }
     },
     {
       "answer": "chantent",
@@ -356,6 +388,10 @@
             "choice-2": {
               "clip": "game-conjugaison-1-le-present-clip-caaa3b67c7"
             }
+          },
+          "picture": {
+            "art": "games/cj-cour",
+            "description": "Une cour."
           }
         },
         {
@@ -384,6 +420,10 @@
             "choice-3": {
               "clip": "game-conjugaison-1-le-present-clip-d9d8d54d5f"
             }
+          },
+          "picture": {
+            "art": "games/cj-classe",
+            "description": "Une classe."
           }
         },
         {
@@ -412,6 +452,10 @@
             "retryFeedback": {
               "clip": "game-conjugaison-1-le-present-clip-0a42bdf682"
             }
+          },
+          "picture": {
+            "art": "games/cj-cour",
+            "description": "Une cour."
           }
         },
         {
@@ -440,9 +484,17 @@
             "choice-2": {
               "clip": "game-conjugaison-1-le-present-clip-cac6e892a3"
             }
+          },
+          "picture": {
+            "art": "games/cj-tele",
+            "description": "Une télévision."
           }
         }
-      ]
+      ],
+      "picture": {
+        "art": "games/cj-chanson",
+        "description": "Une chanson."
+      }
     },
     {
       "answer": "Ils",
@@ -1094,6 +1146,10 @@
             "retryFeedback": {
               "clip": "game-conjugaison-1-le-present-clip-f1ace7201c"
             }
+          },
+          "picture": {
+            "art": "games/cj-classe",
+            "description": "Une classe."
           }
         },
         {
@@ -1122,6 +1178,10 @@
             "retryFeedback": {
               "clip": "game-conjugaison-1-le-present-clip-cf57665e9d"
             }
+          },
+          "picture": {
+            "art": "games/cj-ecole",
+            "description": "Une école."
           }
         },
         {
@@ -1150,9 +1210,17 @@
             "retryFeedback": {
               "clip": "game-conjugaison-1-le-present-clip-fe9e60a853"
             }
+          },
+          "picture": {
+            "art": "games/cj-velo",
+            "description": "Un vélo."
           }
         }
-      ]
+      ],
+      "picture": {
+        "art": "games/cj-gateau",
+        "description": "Un gâteau."
+      }
     },
     {
       "answer": "peuvent",
@@ -1665,11 +1733,15 @@
       ]
     }
   ],
-  "revision": 7,
+  "revision": 8,
   "schemaVersion": 2,
   "title": "Le présent 8 : je révise",
   "type": "tap-to-choose",
   "vocabularyVersion": 4,
   "workedExample": "Exemple : nous (aller) → nous allons.",
-  "year": "P3"
+  "year": "P3",
+  "story": {
+    "intro": "Je retrouve des verbes au présent. Regardons leurs formes dans les phrases.",
+    "ending": "Nous avons revu les formes du présent dans les phrases."
+  }
 }
