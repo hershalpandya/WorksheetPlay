@@ -10,7 +10,6 @@ import tempfile
 import unittest
 from collections.abc import Mapping
 from pathlib import Path
-from unittest.mock import patch
 from zipfile import ZipFile
 
 REPO = Path(__file__).resolve().parents[1]
@@ -812,56 +811,25 @@ class ReleaseVersionMetadataTest(unittest.TestCase):
             with self.assertRaises(release_tool.ReleaseError):
                 release_tool.validate_version_name(invalid)
 
-    def test_inspect_apk_details_extracts_version_name_and_certificates(self) -> None:
+    def test_parse_apk_identity_extracts_version_name_and_certificates(self) -> None:
         cert = "a" * 64
-        responses = [
-            subprocess.CompletedProcess(
-                ["apksigner"],
-                0,
-                stdout=f"Signer #1 certificate SHA-256 digest: {cert}\n",
-                stderr="",
-            ),
-            subprocess.CompletedProcess(
-                ["aapt"],
-                0,
-                stdout=(
-                    "package: name='be.hershalpandya.appforkids' versionCode='610' "
-                    "versionName='1.0.0' compileSdkVersion='36'\n"
-                ),
-                stderr="",
-            ),
-        ]
-        with patch.object(subprocess, "run", side_effect=responses):
-            info = release_tool.inspect_apk_details(
-                Path("app.apk"), Path("/sdk/build-tools/36.0.0")
-            )
+        signature = f"Signer #1 certificate SHA-256 digest: {cert}\n"
+        badging = (
+            "package: name='be.hershalpandya.appforkids' versionCode='610' "
+            "versionName='1.0.0' compileSdkVersion='36'\n"
+        )
+        info = release_tool.parse_apk_identity(signature, badging, Path("app.apk"))
         self.assertEqual("be.hershalpandya.appforkids", info.package)
         self.assertEqual(610, info.version_code)
         self.assertEqual("1.0.0", info.version_name)
         self.assertEqual([cert], info.certificates)
 
-        with patch.object(
-            subprocess,
-            "run",
-            side_effect=[
-                subprocess.CompletedProcess(
-                    ["apksigner"],
-                    0,
-                    stdout=f"Signer #1 certificate SHA-256 digest: {cert}\n",
-                    stderr="",
-                ),
-                subprocess.CompletedProcess(
-                    ["aapt"],
-                    0,
-                    stdout="package: name='be.hershalpandya.appforkids' versionCode='610' versionName='1.0.0'\n",
-                    stderr="",
-                ),
-            ],
-        ):
-            pkg, code, certs = release_tool.inspect_apk(
-                Path("app.apk"), Path("/sdk/build-tools/36.0.0")
+        with self.assertRaises(release_tool.ReleaseError):
+            release_tool.parse_apk_identity("", badging, Path("app.apk"))
+        with self.assertRaises(release_tool.ReleaseError):
+            release_tool.parse_apk_identity(
+                signature, "application-label:'Petits Pas'\n", Path("app.apk")
             )
-        self.assertEqual(("be.hershalpandya.appforkids", 610, [cert]), (pkg, code, certs))
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -136,10 +137,9 @@ def select_previous_tag(releases: list[dict[str, Any]], current_tag: str) -> str
     if semver_candidates:
         current_semver = parse_semver(current_tag)
         if current_semver is not None:
-            older = [pair for pair in semver_candidates if pair[0] < current_semver]
-            if older:
-                return max(older)[1]
-        return max(semver_candidates)[1]
+            semver_candidates = [pair for pair in semver_candidates if pair[0] < current_semver]
+        if semver_candidates:
+            return max(semver_candidates)[1]
     if legacy_candidates:
         return max(legacy_candidates)[1]
     return None
@@ -206,6 +206,17 @@ def _escape_cell(text: str) -> str:
     return text.replace("|", "\\|").replace("\n", " ").strip()
 
 
+@dataclass(frozen=True)
+class BundledGame:
+    """One game entry sorted for the per-app bundled games release table."""
+
+    grade_rank: int
+    year: str
+    title: str
+    game_id: str
+    revision: int
+
+
 def bundled_games_markdown(apps: list[AppProfile] | None = None) -> str:
     """Render collapsible per-app tables of bundled games from each app's catalogue."""
     app_list = apps if apps is not None else built_apps()
@@ -214,15 +225,20 @@ def bundled_games_markdown(apps: list[AppProfile] | None = None) -> str:
         catalogue_path = app.assets / "games/catalogue.json"
         catalogue = read_json(catalogue_path)
         grade_rank = {grade: index for index, grade in enumerate(app.grades)}
-        rows: list[tuple[int, str, str, str, int]] = []
+        rows: list[BundledGame] = []
         for filename in catalogue["games"]:
             game = read_json(app.assets / "games" / filename)
             year = str(game["year"])
-            title = str(game["title"])
-            game_id = str(game["id"])
-            revision = int(game["revision"])
-            rows.append((grade_rank.get(year, len(grade_rank)), year, title, game_id, revision))
-        rows.sort(key=lambda row: (row[0], row[2].casefold(), row[3]))
+            rows.append(
+                BundledGame(
+                    grade_rank=grade_rank.get(year, len(grade_rank)),
+                    year=year,
+                    title=str(game["title"]),
+                    game_id=str(game["id"]),
+                    revision=int(game["revision"]),
+                )
+            )
+        rows.sort(key=lambda row: (row.grade_rank, row.title.casefold(), row.game_id))
         count_label = "1 game" if len(rows) == 1 else f"{len(rows)} games"
         lines = [
             "<details>",
@@ -231,9 +247,9 @@ def bundled_games_markdown(apps: list[AppProfile] | None = None) -> str:
             "| Grade | Game | Revision |",
             "| --- | --- | --- |",
         ]
-        for _, year, title, game_id, revision in rows:
+        for row in rows:
             lines.append(
-                f"| {_escape_cell(year)} | {_escape_cell(title)} (`{game_id}`) | r{revision} |"
+                f"| {_escape_cell(row.year)} | {_escape_cell(row.title)} (`{row.game_id}`) | r{row.revision} |"
             )
         lines.extend(["", "</details>"])
         sections.append("\n".join(lines))
@@ -302,15 +318,19 @@ def publish(directory: Path, ref: str, sha: str, version_code: int) -> None:
     if ref != "refs/heads/main":
         tag = ref.removeprefix("refs/tags/")
         existing = existing_release(tag)
+        flags = ["--prerelease=false", "--latest"]
         if existing is not None and str(existing.get("body") or "").strip():
             # Preserve hand-written notes on a pre-created draft or edited release.
-            gh("release", "upload", tag, *files, "--clobber")
-            edit_args = ["release", "edit", tag, "--draft=false", "--prerelease=false", "--latest"]
-            if not str(existing.get("name") or "").strip():
-                edit_args.extend(["--title", f"WorksheetPlay {tag}"])
-            gh(*edit_args)
+            has_title = bool(str(existing.get("name") or "").strip())
+            upsert_release(
+                tag,
+                files,
+                title=None if has_title else f"WorksheetPlay {tag}",
+                notes=None,
+                existing=True,
+                flags=flags,
+            )
             return
-        previous_tag = find_previous_tag(tag)
         notes = compose_release_notes(
             tag,
             sha,
@@ -318,15 +338,15 @@ def publish(directory: Path, ref: str, sha: str, version_code: int) -> None:
             version_name,
             is_rolling=False,
             tag_message=tag_annotation(tag),
-            pr_notes=generate_pr_notes(tag, sha, previous_tag),
+            pr_notes=generate_pr_notes(tag, sha, find_previous_tag(tag)),
         )
         upsert_release(
             tag,
             files,
-            f"WorksheetPlay {tag}",
-            notes,
+            title=f"WorksheetPlay {tag}",
+            notes=notes,
             existing=existing is not None,
-            flags=["--prerelease=false", "--latest"],
+            flags=flags,
         )
         return
 
@@ -335,20 +355,19 @@ def publish(directory: Path, ref: str, sha: str, version_code: int) -> None:
         print(f"main has moved on to {head}; its own run publishes {ROLLING}")
         return
     move_tag(ROLLING, sha)
-    previous_tag = find_previous_tag(ROLLING)
     notes = compose_release_notes(
         ROLLING,
         sha,
         version_code,
         version_name,
         is_rolling=True,
-        pr_notes=generate_pr_notes(ROLLING, sha, previous_tag),
+        pr_notes=generate_pr_notes(ROLLING, sha, find_previous_tag(ROLLING)),
     )
     upsert_release(
         ROLLING,
         files,
-        "Latest build of main",
-        notes,
+        title="Latest build of main",
+        notes=notes,
         existing=existing_release(ROLLING) is not None,
         flags=["--prerelease", "--latest=false"],
     )
@@ -366,25 +385,34 @@ def move_tag(tag: str, sha: str) -> None:
 def upsert_release(
     tag: str,
     files: list[str],
-    title: str,
-    notes: str,
+    title: str | None,
+    notes: str | None,
     *,
     existing: bool,
     flags: list[str],
 ) -> None:
-    """Create the release of an existing tag, or replace its files and notes."""
-    with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".md", delete=False) as handle:
-        handle.write(notes)
-        notes_file = Path(handle.name)
+    """Create the release of an existing tag, or upload APKs and update release metadata."""
+    notes_file: Path | None = None
     try:
-        described = ["--title", title, "--notes-file", str(notes_file), *flags]
+        described: list[str] = []
+        if title is not None:
+            described.extend(["--title", title])
+        if notes is not None:
+            with tempfile.NamedTemporaryFile(
+                "w", encoding="utf-8", suffix=".md", delete=False
+            ) as handle:
+                handle.write(notes)
+                notes_file = Path(handle.name)
+            described.extend(["--notes-file", str(notes_file)])
+        described.extend(flags)
         if existing:
             gh("release", "upload", tag, *files, "--clobber")
             gh("release", "edit", tag, "--draft=false", *described)
         else:
             gh("release", "create", tag, *files, "--verify-tag", *described)
     finally:
-        notes_file.unlink(missing_ok=True)
+        if notes_file is not None:
+            notes_file.unlink(missing_ok=True)
 
 
 def main() -> int:

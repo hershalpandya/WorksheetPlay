@@ -92,6 +92,14 @@ class PreviousTagSelectionTest(unittest.TestCase):
         releases = [{"tag_name": "latest", "draft": False, "prerelease": True}]
         self.assertIsNone(publish_apks.select_previous_tag(releases, "v1.0.0"))
 
+    def test_older_semver_tag_never_picks_newer_semver_tag(self) -> None:
+        releases = [
+            {"tag_name": "v1.1.0", "draft": False, "prerelease": False},
+            {"tag_name": "v2", "draft": False, "prerelease": False},
+        ]
+        self.assertEqual("v2", publish_apks.select_previous_tag(releases, "v1.0.1"))
+        self.assertIsNone(publish_apks.select_previous_tag(releases[:1], "v1.0.1"))
+
 
 class NotesGenerationTest(unittest.TestCase):
     def test_bundled_games_markdown_renders_all_built_apps_in_grade_order(self) -> None:

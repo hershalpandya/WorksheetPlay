@@ -287,6 +287,21 @@ def validate_version_name(raw: str) -> str:
     return name
 
 
+def parse_apk_identity(signature_output: str, badging_output: str, apk: Path) -> ApkInfo:
+    """Parse signing certs, package ID, versionCode, and versionName from tool outputs."""
+    certificates = re.findall(
+        r"^Signer #\d+ certificate SHA-256 digest: (\w+)$", signature_output, re.M
+    )
+    identity = re.search(
+        r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'",
+        badging_output,
+        re.M,
+    )
+    if not certificates or not identity:
+        raise ReleaseError(f"{apk}: could not read the signed APK identity and version")
+    return ApkInfo(identity[1], int(identity[2]), identity[3], certificates)
+
+
 def inspect_apk_details(apk: Path, sdk_tools: Path) -> ApkInfo:
     """Read package ID, versionCode, versionName, and SHA-256 signing certs from an APK."""
     signature = subprocess.run(
@@ -300,26 +315,13 @@ def inspect_apk_details(apk: Path, sdk_tools: Path) -> ApkInfo:
         capture_output=True,
         text=True,
     ).stdout
-    certificates = re.findall(r"^Signer #\d+ certificate SHA-256 digest: (\w+)$", signature, re.M)
     manifest = subprocess.run(
         [sdk_tools / ("aapt.exe" if sys.platform == "win32" else "aapt"), "dump", "badging", apk],
         check=True,
         capture_output=True,
         text=True,
     ).stdout
-    identity = re.search(
-        r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'",
-        manifest,
-        re.M,
-    )
-    if not certificates or not identity:
-        raise ReleaseError(f"{apk}: could not read the signed APK identity and version")
-    return ApkInfo(identity[1], int(identity[2]), identity[3], certificates)
-
-
-def inspect_apk(apk: Path, sdk_tools: Path) -> tuple[str, int, list[str]]:
-    info = inspect_apk_details(apk, sdk_tools)
-    return info.package, info.version_code, info.certificates
+    return parse_apk_identity(signature, manifest, apk)
 
 
 def build_apk(args: argparse.Namespace, context: ReleaseContext) -> None:
@@ -349,12 +351,14 @@ def build_apk(args: argparse.Namespace, context: ReleaseContext) -> None:
     sdk_tools = Path(sdk) / "build-tools/36.0.0"
     previous_certificates = None
     if args.previous_apk:
-        previous_package, previous_version, previous_certificates = inspect_apk(
-            args.previous_apk.resolve(), sdk_tools
-        )
-        if previous_package != context.app.application_id or args.version_code <= previous_version:
+        previous = inspect_apk_details(args.previous_apk.resolve(), sdk_tools)
+        previous_certificates = previous.certificates
+        if (
+            previous.package != context.app.application_id
+            or args.version_code <= previous.version_code
+        ):
             raise ReleaseError(
-                f"Use a previous {context.app.application_id} APK and a version code higher than {previous_version}"
+                f"Use a previous {context.app.application_id} APK and a version code higher than {previous.version_code}"
             )
 
     with tempfile.TemporaryDirectory(prefix="appforkids-release-") as directory:
