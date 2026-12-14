@@ -46,6 +46,20 @@ READ_ALOUD_ASSETS = (
 # manifest itself stays out of the APK.
 _ART_MANIFEST = Path(__file__).resolve().parents[1] / "app/src/main/assets/art/manifest.json"
 LOOK_ART_ASSETS = tuple(f"assets/art/{path}" for path in json.loads(_ART_MANIFEST.read_text()))
+# Archived definitions kept so a child's saved round from an older release can finish (#238);
+# media-sha256.json is a build-time lock and stays out of the APK like art/manifest.json.
+_ARCHIVE_INDEX = APP.assets / "game-archives/index.json"
+GAME_ARCHIVE_ASSETS: tuple[str, ...] = (
+    (
+        "assets/game-archives/index.json",
+        *(
+            f"assets/game-archives/{name}"
+            for name in json.loads(_ARCHIVE_INDEX.read_text())["games"]
+        ),
+    )
+    if _ARCHIVE_INDEX.is_file()
+    else ()
+)
 # The header control; search upward first because earlier steps often scroll down.
 SWITCH_CHILD = UI.text("change_child")
 

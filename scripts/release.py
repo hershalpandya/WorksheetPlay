@@ -230,7 +230,11 @@ def package_catalogue(
     if archive_target.exists():
         shutil.rmtree(archive_target)
     if archive_source.is_dir():
-        shutil.copytree(archive_source, archive_target)
+        shutil.copytree(
+            archive_source,
+            archive_target,
+            ignore=shutil.ignore_patterns("media-sha256.json"),
+        )
     if with_media or snapshots:
         stage_media(output, context.app, snapshots)
         if archive_source.is_dir():

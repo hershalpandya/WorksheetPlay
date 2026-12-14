@@ -23,6 +23,7 @@ from app_strings import AppStrings
 from preview_review import prepare
 from smoke_test import (
     ART_PROFILE_ASSETS,
+    GAME_ARCHIVE_ASSETS,
     LOOK_ART_ASSETS,
     READ_ALOUD_ASSETS,
     UI,
@@ -269,11 +270,17 @@ def verify_release_isolation(apk: str) -> None:
             *ART_PROFILE_ASSETS,
             *READ_ALOUD_ASSETS,
             *LOOK_ART_ASSETS,
+            *GAME_ARCHIVE_ASSETS,
         }
         actual_assets = {entry for entry in entries if entry.startswith("assets/")}
         fixtures = {P1_FIXTURE.name, P3_FIXTURE.name, *(f.name for f in SORTING_FIXTURES)}
-        if actual_assets != expected_assets or fixtures.intersection(bundled_games):
-            raise AssertionError(f"Unexpected release assets: {sorted(actual_assets)}")
+        extra = sorted(actual_assets - expected_assets)
+        missing = sorted(expected_assets - actual_assets)
+        leaked = sorted(fixtures.intersection(bundled_games))
+        if extra or missing or leaked:
+            raise AssertionError(
+                f"Unexpected release assets (extra={extra}, missing={missing}, leaked={leaked})"
+            )
         for entry in entries:
             if (
                 entry.startswith("classes")

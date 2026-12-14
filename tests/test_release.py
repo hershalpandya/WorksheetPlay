@@ -750,9 +750,9 @@ class ReleaseTest(unittest.TestCase):
 
 
 class ReleaseCatalogueTest(unittest.TestCase):
-    def test_apk_verification_rejects_an_edited_prompt_at_the_same_revision(self) -> None:
+    def _approved_games(self) -> dict[str, dict[str, object]]:
         fixtures = FIXTURE.parent
-        games = {
+        return {
             "compter-les-etoiles.json": json.loads(
                 (fixtures / "compter-les-etoiles-corrige.json").read_text(encoding="utf-8")
             ),
@@ -763,44 +763,84 @@ class ReleaseCatalogueTest(unittest.TestCase):
                 )
             ),
         }
-        games[FIXTURE.name]["questions"][1]["prompt"] = "Combien de jetons maintenant ?"
+
+    def _write_candidate_apk(
+        self,
+        apk: Path,
+        games: Mapping[str, Mapping[str, object]],
+        extra_assets: Mapping[str, bytes] | None = None,
+    ) -> subprocess.CompletedProcess[str]:
+        with ZipFile(apk, "w") as archive:
+            for vocabulary in (REPO / "app/src/petitsPas/assets").glob("classification-v*.json"):
+                archive.writestr(f"assets/{vocabulary.name}", vocabulary.read_bytes())
+            archive.writestr("assets/games/catalogue.json", json.dumps({"games": list(games)}))
+            for name, game in games.items():
+                archive.writestr(f"assets/games/{name}", json.dumps(game))
+            archives = REPO / "app/src/petitsPas/assets/game-archives"
+            archive.write(archives / "index.json", "assets/game-archives/index.json")
+            for archived in json.loads((archives / "index.json").read_text(encoding="utf-8"))[
+                "games"
+            ]:
+                archive.write(archives / archived, f"assets/game-archives/{archived}")
+            # AGP packages the AndroidX startup profile in every release APK.
+            archive.writestr("assets/dexopt/baseline.prof", b"")
+            archive.writestr("assets/dexopt/baseline.profm", b"")
+            # The build stages the approved read-aloud clips into every release APK.
+            audio = REPO / "app/src/petitsPas/assets/audio"
+            for clip in audio.iterdir():
+                archive.writestr(f"assets/audio/{clip.name}", clip.read_bytes())
+            # ...and the approved pictures, without their manifest.
+            art = REPO / "app/src/main/assets/art"
+            for picture in json.loads((art / "manifest.json").read_text(encoding="utf-8")):
+                archive.writestr(f"assets/art/{picture}", (art / picture).read_bytes())
+            for name, content in (extra_assets or {}).items():
+                archive.writestr(name, content)
+        return subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "import sys\n"
+                "from release_smoke_test import verify_catalogue\n"
+                "verify_catalogue(sys.argv[1])",
+                apk,
+            ],
+            cwd=REPO / "scripts",
+            capture_output=True,
+            text=True,
+        )
+
+    def test_apk_verification_rejects_an_edited_prompt_at_the_same_revision(self) -> None:
+        games = self._approved_games()
+        questions = games[FIXTURE.name]["questions"]
+        assert isinstance(questions, list)
+        questions[1]["prompt"] = "Combien de jetons maintenant ?"
         with tempfile.TemporaryDirectory() as directory:
-            apk = Path(directory) / "candidate.apk"
-            with ZipFile(apk, "w") as archive:
-                for vocabulary in (REPO / "app/src/petitsPas/assets").glob(
-                    "classification-v*.json"
-                ):
-                    archive.writestr(f"assets/{vocabulary.name}", vocabulary.read_bytes())
-                archive.writestr("assets/games/catalogue.json", json.dumps({"games": list(games)}))
-                for name, game in games.items():
-                    archive.writestr(f"assets/games/{name}", json.dumps(game))
-                # AGP packages the AndroidX startup profile in every release APK.
-                archive.writestr("assets/dexopt/baseline.prof", b"")
-                archive.writestr("assets/dexopt/baseline.profm", b"")
-                # The build stages the approved read-aloud clips into every release APK.
-                audio = REPO / "app/src/petitsPas/assets/audio"
-                for clip in audio.iterdir():
-                    archive.writestr(f"assets/audio/{clip.name}", clip.read_bytes())
-                # ...and the approved pictures, without their manifest.
-                art = REPO / "app/src/main/assets/art"
-                for picture in json.loads((art / "manifest.json").read_text(encoding="utf-8")):
-                    archive.writestr(f"assets/art/{picture}", (art / picture).read_bytes())
-            checked = subprocess.run(
-                [
-                    sys.executable,
-                    "-c",
-                    "import sys\n"
-                    "from release_smoke_test import verify_catalogue\n"
-                    "verify_catalogue(sys.argv[1])",
-                    apk,
-                ],
-                cwd=REPO / "scripts",
-                capture_output=True,
-                text=True,
-            )
+            checked = self._write_candidate_apk(Path(directory) / "candidate.apk", games)
 
         self.assertNotEqual(0, checked.returncode)
         self.assertIn(f"{FIXTURE.name} differs from its approved fixture", checked.stderr)
+
+    def test_apk_verification_rejects_archive_media_lockfile(self) -> None:
+        games = self._approved_games()
+        with tempfile.TemporaryDirectory() as directory:
+            checked = self._write_candidate_apk(
+                Path(directory) / "candidate.apk",
+                games,
+                extra_assets={"assets/game-archives/media-sha256.json": b"{}"},
+            )
+
+        self.assertNotEqual(0, checked.returncode)
+        self.assertIn("assets/game-archives/media-sha256.json", checked.stderr)
+
+    def test_package_catalogue_stages_game_archives_without_media_lockfile(self) -> None:
+        context = release_tool.context_for("petits-pas")
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "assets"
+            release_tool.package_catalogue(output, None, context)
+            index = json.loads((output / "game-archives/index.json").read_text(encoding="utf-8"))
+            self.assertGreater(len(index["games"]), 0)
+            self.assertTrue((output / "game-archives" / index["games"][0]).is_file())
+            self.assertFalse((output / "game-archives/media-sha256.json").exists())
 
 
 class ReleaseVersionMetadataTest(unittest.TestCase):
