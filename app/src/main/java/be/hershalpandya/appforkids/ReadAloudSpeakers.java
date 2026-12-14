@@ -200,8 +200,10 @@ final class ReadAloudSpeakers {
       }
       if (text.speaker == null) continue;
       View row = (View) text.speaker.getParent();
-      row.setVisibility(text.view.getVisibility());
-      text.speaker.setVisibility(playable ? View.VISIBLE : View.GONE);
+      int viewVisibility = text.view.getVisibility();
+      row.setVisibility(viewVisibility);
+      text.speaker.setVisibility(
+          playable ? View.VISIBLE : viewVisibility == View.INVISIBLE ? View.INVISIBLE : View.GONE);
       if (playable) {
         Long existingDeadline = availableAt.get(clips);
         long deadline = now;
