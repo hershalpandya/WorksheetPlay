@@ -1,6 +1,7 @@
 """Each app packages its own approved starters and refuses other apps' games and approvals."""
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -49,6 +50,10 @@ class StarterRelease(unittest.TestCase):
             "package-catalogue", self.workspace / "out", "--app", self.app, *arguments
         )
 
+    @unittest.skipIf(
+        os.environ.get("APPFORKIDS_FAST_TESTS") == "1",
+        "skipped in fast test mode: packages and audits all starter MP3s",
+    )
     def test_the_starters_package_as_this_apps_games(self) -> None:
         result = self.package("--with-media")
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -120,6 +125,10 @@ class KleineStapjesReleaseTest(StarterRelease):
     starters = {"splitsen-en-optellen-tot-10.json", "tel-en-koppel.json", *ADAPTED}
     matching = "tel-en-koppel.json"
 
+    @unittest.skipIf(
+        os.environ.get("APPFORKIDS_FAST_TESTS") == "1",
+        "skipped in fast test mode: packages and audits all Dutch starter MP3s",
+    )
     def test_the_starters_bring_their_dutch_clips_and_card_picture(self) -> None:
         self.assertEqual(self.package("--with-media").returncode, 0)
         out = self.workspace / "out"
@@ -135,6 +144,10 @@ class LittleStepsReleaseTest(StarterRelease):
     starters = {"tens-and-ones.json", "opposite-words.json", *ADAPTED}
     matching = "opposite-words.json"
 
+    @unittest.skipIf(
+        os.environ.get("APPFORKIDS_FAST_TESTS") == "1",
+        "skipped in fast test mode: packages and audits all English starter MP3s",
+    )
     def test_the_adapted_games_bring_their_english_clips(self) -> None:
         self.assertEqual(self.package("--with-media").returncode, 0)
         out = self.workspace / "out"

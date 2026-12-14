@@ -108,9 +108,9 @@ npm ci
 
 `uv sync` creates `.venv` with the Python version in `.python-version` (3.14, as in CI) and the tools pinned in `uv.lock`, downloading a standalone Python on first use. The npm scripts and the hook call `uv run --locked`, so no venv needs activating, in any shell or worktree. Change a tool version in `pyproject.toml`, then run `uv lock`. The release tool itself needs only the standard library, so `python3 scripts/release.py` works with any Python 3.14 or newer.
 
-`npm ci` activates Husky by setting Git's `core.hooksPath`. In a repository with multiple worktrees that setting may be shared; coordinate it with any existing hooks. The pre-commit hook checks staged formatting, Python lint and strict types, Java formatting, shuffled Python tests with a 70% release-tool line-coverage threshold, and Android debug/release lint. It requires the SDK and `JAVA_HOME`/`ANDROID_HOME` described in the [parent guide](docs/parent-handoff.md). The Java formatter downloads a pinned, checksum-verified release on first use; set `GOOGLE_JAVA_FORMAT_JAR` to a previously downloaded copy for offline use.
+`npm ci` activates Husky by setting Git's `core.hooksPath`. In a repository with multiple worktrees that setting may be shared; coordinate it with any existing hooks. The pre-commit hook runs staged formatting and fast checks scoped to the staged files: Python lint, strict types, and `npm run test:fast` (one shuffled seed, skipping whole-corpus MP3/diagram re-audits) for Python or release metadata; staged-file Java formatting and single-flavor Debug lint for Java, resources, or Gradle config; and targeted audio, art, or diagram checks when those assets change. It requires the SDK and `JAVA_HOME`/`ANDROID_HOME` described in the [parent guide](docs/parent-handoff.md). The Java formatter downloads a pinned, checksum-verified release on first use; set `GOOGLE_JAVA_FORMAT_JAR` to a previously downloaded copy for offline use.
 
-To run the same checks without committing:
+To run the full Gate 1 deterministic checks without committing (as CI does):
 
 ```bash
 npm run lint:python

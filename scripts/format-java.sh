@@ -9,11 +9,17 @@ jar=${GOOGLE_JAVA_FORMAT_JAR:-${XDG_CACHE_HOME:-$HOME/.cache}/appforkids/google-
 java=${JAVA_HOME:+$JAVA_HOME/bin/}java
 
 case "${1:---check}" in
-  --check) mode=(--dry-run --set-exit-if-changed) ;;
-  --fix) mode=(--replace) ;;
-  *) echo "Usage: $0 [--check|--fix]" >&2; exit 2 ;;
+  --check)
+    mode=(--dry-run --set-exit-if-changed)
+    if [ "$#" -gt 0 ]; then shift; fi
+    ;;
+  --fix)
+    mode=(--replace)
+    shift
+    ;;
+  -*) echo "Usage: $0 [--check|--fix] [file ...]" >&2; exit 2 ;;
+  *) mode=(--dry-run --set-exit-if-changed) ;;
 esac
-if [ "$#" -gt 1 ]; then echo "Usage: $0 [--check|--fix]" >&2; exit 2; fi
 
 if [ ! -f "$jar" ]; then
   mkdir -p "$(dirname "$jar")"
@@ -28,4 +34,8 @@ if [ ! -f "$jar" ]; then
 fi
 actual=$(shasum -a 256 "$jar" | awk '{print $1}')
 if [ "$actual" != "$sha256" ]; then echo "Formatter checksum mismatch: $jar" >&2; exit 1; fi
-find "$root/app/src" -type f -name '*.java' -print0 | xargs -0 "$java" -jar "$jar" "${mode[@]}"
+if [ "$#" -gt 0 ]; then
+  printf '%s\0' "$@" | xargs -0 "$java" -jar "$jar" "${mode[@]}"
+else
+  find "$root/app/src" -type f -name '*.java' -print0 | xargs -0 "$java" -jar "$jar" "${mode[@]}"
+fi

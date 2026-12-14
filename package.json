@@ -5,6 +5,7 @@
     "prepare": "husky",
     "typecheck": "uv run --locked python -m mypy",
     "test": "uv run --locked python -m coverage erase && uv run --locked python -m coverage run scripts/shuffled_tests.py --seed 11 && uv run --locked python -m coverage combine && uv run --locked python -m coverage report && uv run --locked python -m coverage erase && uv run --locked python -m coverage run scripts/shuffled_tests.py --seed 29 && uv run --locked python -m coverage combine && uv run --locked python -m coverage report",
+    "test:fast": "uv run --locked python scripts/shuffled_tests.py --seed 11 --fast",
     "lint:python": "uv run --locked python -m ruff check scripts tests && uv run --locked python -m ruff format --check scripts tests",
     "lint:android": "./gradlew :app:lintDebug :app:lintRelease",
     "lint:java": "bash scripts/format-java.sh --check"
