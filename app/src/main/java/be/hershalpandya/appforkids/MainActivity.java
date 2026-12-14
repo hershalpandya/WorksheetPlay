@@ -787,8 +787,12 @@ public final class MainActivity extends Activity {
   }
 
   private void showDialog(AlertDialog.Builder builder) {
-    if (isFinishing() || isDestroyed()) return;
     showDialog(builder.create());
+  }
+
+  private void showMessageDialog(int messageRes) {
+    showDialog(
+        new AlertDialog.Builder(this).setMessage(messageRes).setPositiveButton(R.string.ok, null));
   }
 
   private void showDialog(AlertDialog dialog) {
@@ -913,17 +917,11 @@ public final class MainActivity extends Activity {
                 (dialog, which) -> {
                   LocalData.DeleteResult result = localData.deleteChild(child);
                   if (result == LocalData.DeleteResult.UNREADABLE) {
-                    showDialog(
-                        new AlertDialog.Builder(this)
-                            .setMessage(R.string.results_progress_unreadable)
-                            .setPositiveButton(R.string.ok, null));
+                    showMessageDialog(R.string.results_progress_unreadable);
                     return;
                   }
                   if (result == LocalData.DeleteResult.FAILED) {
-                    showDialog(
-                        new AlertDialog.Builder(this)
-                            .setMessage(R.string.delete_failed)
-                            .setPositiveButton(R.string.ok, null));
+                    showMessageDialog(R.string.delete_failed);
                     return;
                   }
                   render();
@@ -956,10 +954,7 @@ public final class MainActivity extends Activity {
                   if (localData.recoverResults(recovery)) {
                     render();
                   } else {
-                    showDialog(
-                        new AlertDialog.Builder(this)
-                            .setMessage(R.string.repair_failed)
-                            .setPositiveButton(R.string.ok, null));
+                    showMessageDialog(R.string.repair_failed);
                   }
                 }));
   }
@@ -1099,10 +1094,7 @@ public final class MainActivity extends Activity {
   }
 
   private void showSaveFailureDialog() {
-    showDialog(
-        new AlertDialog.Builder(this)
-            .setMessage(R.string.progress_save_failed)
-            .setPositiveButton(R.string.ok, null));
+    showMessageDialog(R.string.progress_save_failed);
   }
 
   private void finishRound() {
@@ -1120,10 +1112,7 @@ public final class MainActivity extends Activity {
       show(Screen.COMPLETE);
       return;
     }
-    showDialog(
-        new AlertDialog.Builder(this)
-            .setMessage(R.string.result_save_failed)
-            .setPositiveButton(R.string.ok, null));
+    showMessageDialog(R.string.result_save_failed);
   }
 
   private void confirmReset(LocalData.Child child) {
@@ -1139,10 +1128,7 @@ public final class MainActivity extends Activity {
                     render();
                     return;
                   }
-                  showDialog(
-                      new AlertDialog.Builder(this)
-                          .setMessage(R.string.reset_failed)
-                          .setPositiveButton(R.string.ok, null));
+                  showMessageDialog(R.string.reset_failed);
                 }));
   }
 

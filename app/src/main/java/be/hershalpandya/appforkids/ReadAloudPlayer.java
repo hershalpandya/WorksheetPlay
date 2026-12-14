@@ -49,6 +49,7 @@ final class ReadAloudPlayer {
   private final AudioManager audioManager;
   private final JSONObject clips;
   private final Map<String, Boolean> assetAvailable = new HashMap<>();
+  int assetProbeCount;
   private final AudioManager.OnAudioFocusChangeListener focusListener =
       focusChange -> {
         if (focusChange == AudioManager.AUDIOFOCUS_LOSS
@@ -92,6 +93,7 @@ final class ReadAloudPlayer {
   private boolean hasAudioAsset(Clip clip) {
     Boolean cached = assetAvailable.get(clip.key());
     if (cached != null) return cached;
+    assetProbeCount++;
     boolean exists;
     try (AssetFileDescriptor audio = assets.openFd(path(clip))) {
       exists = audio.getLength() > 0;

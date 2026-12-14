@@ -14,6 +14,7 @@ import android.os.Looper;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -31,34 +32,43 @@ public final class ReadAloudPlayerTest {
   private static final ReadAloudPlayer.Clip NEXT = new ReadAloudPlayer.Clip("next", "Suivant");
   private static final ReadAloudPlayer.Clip FINISH = new ReadAloudPlayer.Clip("finish", "Terminer");
 
+  private Context context;
+  private ShadowAudioManager shadowAudio;
+  private ReadAloudPlayer player;
+
+  @Before
+  public void setUp() {
+    context = RuntimeEnvironment.getApplication();
+    AudioManager audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
+    shadowAudio = shadowOf(audioManager);
+    player = new ReadAloudPlayer(context);
+  }
+
   @After
   public void resetMediaPlayerShadows() {
     ShadowMediaPlayer.resetStaticState();
+  }
+
+  private static ReadAloudPlayer.Listener recordEvents(List<String> events) {
+    return new ReadAloudPlayer.Listener() {
+      @Override
+      public void naming(int step) {
+        events.add("naming:" + step);
+      }
+
+      @Override
+      public void stopped() {
+        events.add("stopped");
+      }
+    };
   }
 
   @Test
   @Config(sdk = 35)
   public void requestsAndAbandonsTransientAudioFocusOnApi26Plus() {
     ShadowMediaPlayer.setMediaInfoProvider(ds -> new ShadowMediaPlayer.MediaInfo(500, 0));
-    Context context = RuntimeEnvironment.getApplication();
-    AudioManager audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
-    ShadowAudioManager shadowAudio = shadowOf(audioManager);
-    ReadAloudPlayer player = new ReadAloudPlayer(context);
-
     List<String> events = new ArrayList<>();
-    player.play(
-        List.of(NEXT),
-        new ReadAloudPlayer.Listener() {
-          @Override
-          public void naming(int step) {
-            events.add("naming:" + step);
-          }
-
-          @Override
-          public void stopped() {
-            events.add("stopped");
-          }
-        });
+    player.play(List.of(NEXT), recordEvents(events));
 
     ShadowAudioManager.AudioFocusRequest requested = shadowAudio.getLastAudioFocusRequest();
     assertNotNull(requested);
@@ -74,19 +84,16 @@ public final class ReadAloudPlayerTest {
   @Config(sdk = 35)
   public void requestsAndAbandonsLegacyAudioFocusBeforeApi26() {
     ShadowMediaPlayer.setMediaInfoProvider(ds -> new ShadowMediaPlayer.MediaInfo(500, 0));
-    Context context = RuntimeEnvironment.getApplication();
-    AudioManager audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
-    ShadowAudioManager shadowAudio = shadowOf(audioManager);
     int originalSdk = Build.VERSION.SDK_INT;
     ReflectionHelpers.setStaticField(Build.VERSION.class, "SDK_INT", 23);
     try {
-      ReadAloudPlayer player = new ReadAloudPlayer(context);
-      player.play(List.of(NEXT), null);
+      ReadAloudPlayer legacyPlayer = new ReadAloudPlayer(context);
+      legacyPlayer.play(List.of(NEXT), null);
       ShadowAudioManager.AudioFocusRequest requested = shadowAudio.getLastAudioFocusRequest();
       assertNotNull(requested);
       assertEquals(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT, requested.durationHint);
 
-      player.stop();
+      legacyPlayer.stop();
       assertNotNull(shadowAudio.getLastAbandonedAudioFocusListener());
     } finally {
       ReflectionHelpers.setStaticField(Build.VERSION.class, "SDK_INT", originalSdk);
@@ -97,27 +104,10 @@ public final class ReadAloudPlayerTest {
   @Config(sdk = 35)
   public void stopsPlaybackAndAbandonsFocusOnFocusLoss() {
     ShadowMediaPlayer.setMediaInfoProvider(ds -> new ShadowMediaPlayer.MediaInfo(500, 0));
-    Context context = RuntimeEnvironment.getApplication();
-    AudioManager audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
-    ShadowAudioManager shadowAudio = shadowOf(audioManager);
-    ReadAloudPlayer player = new ReadAloudPlayer(context);
-
     for (int loss :
         new int[] {AudioManager.AUDIOFOCUS_LOSS, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT}) {
       List<String> events = new ArrayList<>();
-      player.play(
-          List.of(NEXT),
-          new ReadAloudPlayer.Listener() {
-            @Override
-            public void naming(int step) {
-              events.add("naming:" + step);
-            }
-
-            @Override
-            public void stopped() {
-              events.add("stopped");
-            }
-          });
+      player.play(List.of(NEXT), recordEvents(events));
 
       assertEquals(List.of("naming:0"), events);
       ShadowAudioManager.AudioFocusRequest requested = shadowAudio.getLastAudioFocusRequest();
@@ -131,27 +121,9 @@ public final class ReadAloudPlayerTest {
   @Test
   @Config(sdk = 35)
   public void doesNotStartPlaybackWhenAudioFocusIsDenied() {
-    Context context = RuntimeEnvironment.getApplication();
-    AudioManager audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
-    ShadowAudioManager shadowAudio = shadowOf(audioManager);
     shadowAudio.setNextFocusRequestResponse(AudioManager.AUDIOFOCUS_REQUEST_FAILED);
-    ReadAloudPlayer player = new ReadAloudPlayer(context);
-
     List<String> events = new ArrayList<>();
-    player.play(
-        List.of(NEXT),
-        new ReadAloudPlayer.Listener() {
-          @Override
-          public void naming(int step) {
-            events.add("naming:" + step);
-          }
-
-          @Override
-          public void stopped() {
-            events.add("stopped");
-          }
-        });
-
+    player.play(List.of(NEXT), recordEvents(events));
     assertTrue(events.isEmpty());
   }
 
@@ -159,8 +131,6 @@ public final class ReadAloudPlayerTest {
   @Config(sdk = 35)
   public void skipsClipWhenPreparedStartThrowsIllegalStateException() {
     ShadowMediaPlayer.setMediaInfoProvider(ds -> new ShadowMediaPlayer.MediaInfo(500, 0));
-    Context context = RuntimeEnvironment.getApplication();
-    ReadAloudPlayer player = new ReadAloudPlayer(context);
     List<MediaPlayer> created = new ArrayList<>();
     ShadowMediaPlayer.setCreateListener(
         (mp, shadow) -> {
@@ -192,11 +162,14 @@ public final class ReadAloudPlayerTest {
 
   @Test
   @Config(sdk = 35)
-  public void checksClipApprovalAndMissingAssets() {
-    ReadAloudPlayer player = new ReadAloudPlayer(RuntimeEnvironment.getApplication());
+  public void cachesAssetAvailabilityAcrossRepeatedCanPlayChecks() {
     assertTrue(player.canPlay(List.of(NEXT)));
     assertTrue(player.canPlay(List.of(NEXT)));
+    assertTrue(player.canPlay(List.of(NEXT)));
+    assertEquals(1, player.assetProbeCount);
+
     assertFalse(player.canPlay(List.of(new ReadAloudPlayer.Clip("next", "Wrong text"))));
     assertFalse(player.canPlay(List.of(new ReadAloudPlayer.Clip("missing-clip", "Missing"))));
+    assertEquals(1, player.assetProbeCount);
   }
 }

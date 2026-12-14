@@ -11,8 +11,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.view.View;
 import android.widget.TextView;
-import java.util.Map;
-import java.util.Set;
+import java.lang.reflect.Proxy;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.After;
 import org.junit.Test;
@@ -68,15 +67,7 @@ public final class PlayLoopLifecycleTest {
   @Test
   public void saveFailureDuringPauseDefersDialogUntilResume() {
     AtomicBoolean failCommit = new AtomicBoolean(false);
-    MainActivity.localDataFactory =
-        activity ->
-            new LocalData(
-                failingCommitPreferences(
-                    activity.getSharedPreferences(LocalData.PREFERENCES_NAME, Context.MODE_PRIVATE),
-                    failCommit));
-
-    AppScreens app = new AppScreens(Device.TABLET_100);
-    app.launch().addChild("Zoe").tap("Zoe").tap(P1_GAME).tap("Jouer");
+    AppScreens app = launchRoundWithFailingPreferences(failCommit);
 
     failCommit.set(true);
     app.controller().pause();
@@ -97,140 +88,45 @@ public final class PlayLoopLifecycleTest {
   @Test
   public void saveFailureDuringPauseFollowedByDestroyShowsNoDialog() {
     AtomicBoolean failCommit = new AtomicBoolean(false);
-    MainActivity.localDataFactory =
-        activity ->
-            new LocalData(
-                failingCommitPreferences(
-                    activity.getSharedPreferences(LocalData.PREFERENCES_NAME, Context.MODE_PRIVATE),
-                    failCommit));
-
-    AppScreens app = new AppScreens(Device.TABLET_100);
-    app.launch().addChild("Zoe").tap("Zoe").tap(P1_GAME).tap("Jouer");
+    AppScreens app = launchRoundWithFailingPreferences(failCommit);
 
     failCommit.set(true);
     app.controller().pause().stop().destroy();
     app.noDialogOpen();
   }
 
+  private static AppScreens launchRoundWithFailingPreferences(AtomicBoolean failCommit) {
+    MainActivity.localDataFactory =
+        activity ->
+            new LocalData(
+                failingCommitPreferences(
+                    activity.getSharedPreferences(LocalData.PREFERENCES_NAME, Context.MODE_PRIVATE),
+                    failCommit));
+    AppScreens app = new AppScreens(Device.TABLET_100);
+    return app.launch().addChild("Zoe").tap("Zoe").tap(P1_GAME).tap("Jouer");
+  }
+
   private static SharedPreferences failingCommitPreferences(
       SharedPreferences delegate, AtomicBoolean failCommit) {
-    return new SharedPreferences() {
-      @Override
-      public Map<String, ?> getAll() {
-        return delegate.getAll();
-      }
-
-      @Override
-      public String getString(String key, String defValue) {
-        return delegate.getString(key, defValue);
-      }
-
-      @Override
-      public Set<String> getStringSet(String key, Set<String> defValues) {
-        return delegate.getStringSet(key, defValues);
-      }
-
-      @Override
-      public int getInt(String key, int defValue) {
-        return delegate.getInt(key, defValue);
-      }
-
-      @Override
-      public long getLong(String key, long defValue) {
-        return delegate.getLong(key, defValue);
-      }
-
-      @Override
-      public float getFloat(String key, float defValue) {
-        return delegate.getFloat(key, defValue);
-      }
-
-      @Override
-      public boolean getBoolean(String key, boolean defValue) {
-        return delegate.getBoolean(key, defValue);
-      }
-
-      @Override
-      public boolean contains(String key) {
-        return delegate.contains(key);
-      }
-
-      @Override
-      public Editor edit() {
-        Editor inner = delegate.edit();
-        return new Editor() {
-          @Override
-          public Editor putString(String key, String value) {
-            inner.putString(key, value);
-            return this;
-          }
-
-          @Override
-          public Editor putStringSet(String key, Set<String> values) {
-            inner.putStringSet(key, values);
-            return this;
-          }
-
-          @Override
-          public Editor putInt(String key, int value) {
-            inner.putInt(key, value);
-            return this;
-          }
-
-          @Override
-          public Editor putLong(String key, long value) {
-            inner.putLong(key, value);
-            return this;
-          }
-
-          @Override
-          public Editor putFloat(String key, float value) {
-            inner.putFloat(key, value);
-            return this;
-          }
-
-          @Override
-          public Editor putBoolean(String key, boolean value) {
-            inner.putBoolean(key, value);
-            return this;
-          }
-
-          @Override
-          public Editor remove(String key) {
-            inner.remove(key);
-            return this;
-          }
-
-          @Override
-          public Editor clear() {
-            inner.clear();
-            return this;
-          }
-
-          @Override
-          public boolean commit() {
-            if (failCommit.get()) return false;
-            return inner.commit();
-          }
-
-          @Override
-          public void apply() {
-            inner.apply();
-          }
-        };
-      }
-
-      @Override
-      public void registerOnSharedPreferenceChangeListener(
-          OnSharedPreferenceChangeListener listener) {
-        delegate.registerOnSharedPreferenceChangeListener(listener);
-      }
-
-      @Override
-      public void unregisterOnSharedPreferenceChangeListener(
-          OnSharedPreferenceChangeListener listener) {
-        delegate.unregisterOnSharedPreferenceChangeListener(listener);
-      }
-    };
+    return (SharedPreferences)
+        Proxy.newProxyInstance(
+            SharedPreferences.class.getClassLoader(),
+            new Class<?>[] {SharedPreferences.class},
+            (proxy, method, args) -> {
+              if ("edit".equals(method.getName())) {
+                SharedPreferences.Editor inner = delegate.edit();
+                return Proxy.newProxyInstance(
+                    SharedPreferences.Editor.class.getClassLoader(),
+                    new Class<?>[] {SharedPreferences.Editor.class},
+                    (editorProxy, editorMethod, editorArgs) -> {
+                      if ("commit".equals(editorMethod.getName()) && failCommit.get()) {
+                        return false;
+                      }
+                      Object result = editorMethod.invoke(inner, editorArgs);
+                      return result == inner ? editorProxy : result;
+                    });
+              }
+              return method.invoke(delegate, args);
+            });
   }
 }
