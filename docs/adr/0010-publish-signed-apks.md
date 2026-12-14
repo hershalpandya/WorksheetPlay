@@ -33,4 +33,6 @@ already public here).
   later hand build needs a higher code than the installed one.
 
 Publisher branding and privacy material for a release come from private configuration. See
-[ADR 0011](0011-private-publisher-configuration.md).
+[ADR 0011](0011-private-publisher-configuration.md). For SemVer tagging (`vMAJOR.MINOR.PATCH`),
+pre-release rolling builds, `versionName`, and release notes, see the
+[release policy](../release-policy.md).

@@ -29,6 +29,7 @@ can discard a child's saved place, including when a family skips intermediate up
 - The Mac's `python3` has none of the quality tools. Run `uv sync` once per worktree, then commit as usual: the hook runs them through `uv run --locked` with the locked Python 3.14. Run uv outside the Claude Code sandbox, the commit included: it downloads Python and packages on first use, and even `uv run` needs `~/.cache/uv`.
 
 - In the Claude Code sandbox, `gh` fails TLS verification, and Gradle needs the network and the SDK outside the worktree. Run both outside the sandbox.
+- Apply the matching release-notes category label from `.github/release.yml` (`enhancement`, `bug`, `accessibility`, `documentation`, `dependencies`, `github_actions`, `python:uv`, or `ignore-for-release`) when opening a PR, and leave `v*` release tags to the maintainer unless explicitly asked ([release policy](../release-policy.md)).
 - A PR closes an issue (`Closes #n`) only when every acceptance item is done, physical checks included. Otherwise write `Part of #n` and comment on the issue with what remains.
 
 ## Layout changes

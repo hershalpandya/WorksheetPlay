@@ -223,8 +223,15 @@ android {
         minSdk 23
         targetSdk 36
         def appVersion = providers.gradleProperty('appforkidsVersionCode').getOrElse('1').toInteger()
+        def appVersionName = providers.gradleProperty('appforkidsVersionName')
+                .map { it.trim() }
+                .filter { !it.isEmpty() }
+                .getOrElse("${appVersion}.0")
+        if (appVersionName.chars().anyMatch { it < 32 }) {
+            throw new GradleException('appforkidsVersionName must be a single line without control characters.')
+        }
         versionCode appVersion
-        versionName "${appVersion}.0"
+        versionName appVersionName
     }
 
     flavorDimensions 'app'

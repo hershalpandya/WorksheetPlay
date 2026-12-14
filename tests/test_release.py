@@ -17,6 +17,9 @@ COMMAND = REPO / "scripts/release.py"
 FIXTURE = REPO / "tests/fixtures/les-jetons-a-reunir.json"
 MATCHING_FIXTURE = FIXTURE.with_name("les-mots-de-meme-sens-corrige.json")
 
+sys.path.insert(0, str(REPO / "scripts"))
+import release as release_tool  # noqa: E402
+
 
 class ReleaseTest(unittest.TestCase):
     def test_petit_pas_vocabulary_digests_are_unchanged(self) -> None:
@@ -798,6 +801,35 @@ class ReleaseCatalogueTest(unittest.TestCase):
 
         self.assertNotEqual(0, checked.returncode)
         self.assertIn(f"{FIXTURE.name} differs from its approved fixture", checked.stderr)
+
+
+class ReleaseVersionMetadataTest(unittest.TestCase):
+    def test_validate_version_name_accepts_and_rejects_expected_values(self) -> None:
+        self.assertEqual("1.0.0", release_tool.validate_version_name(" 1.0.0 "))
+        self.assertEqual("main-0123456", release_tool.validate_version_name("main-0123456"))
+        for invalid in ("", "   ", "1.0\n0", "x" * 65):
+            with self.assertRaises(release_tool.ReleaseError):
+                release_tool.validate_version_name(invalid)
+
+    def test_parse_apk_identity_extracts_version_name_and_certificates(self) -> None:
+        cert = "a" * 64
+        signature = f"Signer #1 certificate SHA-256 digest: {cert}\n"
+        badging = (
+            "package: name='be.hershalpandya.appforkids' versionCode='610' "
+            "versionName='1.0.0' compileSdkVersion='36'\n"
+        )
+        info = release_tool.parse_apk_identity(signature, badging, Path("app.apk"))
+        self.assertEqual("be.hershalpandya.appforkids", info.package)
+        self.assertEqual(610, info.version_code)
+        self.assertEqual("1.0.0", info.version_name)
+        self.assertEqual([cert], info.certificates)
+
+        with self.assertRaises(release_tool.ReleaseError):
+            release_tool.parse_apk_identity("", badging, Path("app.apk"))
+        with self.assertRaises(release_tool.ReleaseError):
+            release_tool.parse_apk_identity(
+                signature, "application-label:'Petits Pas'\n", Path("app.apk")
+            )
 
 
 if __name__ == "__main__":
