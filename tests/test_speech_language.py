@@ -24,6 +24,49 @@ class SpeechLanguageTest(unittest.TestCase):
         self.assertIs(for_app("kleine-stapjes"), DUTCH)
         self.assertIs(for_app("little-steps"), INDIAN_ENGLISH)
 
+    def test_each_speech_language_defines_bcp47_code_and_verification_lists(self) -> None:
+        for app_id, expected_code, expected_primary in (
+            ("petits-pas", "fr-FR", "fr"),
+            ("kleine-stapjes", "nl-NL", "nl"),
+            ("little-steps", "en-IN", "en"),
+        ):
+            with self.subTest(app_id=app_id):
+                lang = for_app(app_id)
+                self.assertRegex(lang.speech_code, r"^[a-z]{2,3}-[A-Z]{2}$")
+                self.assertEqual(lang.speech_code, expected_code)
+                self.assertEqual(lang.primary_language, expected_primary)
+                self.assertTrue(lang.homophones)
+                self.assertTrue(lang.lookalikes)
+                self.assertTrue(lang.risky_alone)
+                self.assertTrue(lang.carrier_prefix)
+                self.assertFalse(lang.voice_instruction.search(lang.carrier_prefix))
+                for word, traps in lang.lookalikes.items():
+                    self.assertNotIn(word, traps, f"{word} must not map to itself in lookalikes")
+
+    def test_lookalike_and_homophone_helpers_catch_cross_language_traps(self) -> None:
+        self.assertIsNotNone(FRENCH.lookalike_finding("Elles", "Else"))
+        self.assertIsNotNone(FRENCH.lookalike_finding("Elles", "els"))
+        self.assertIsNotNone(FRENCH.lookalike_finding("Elles", "L's"))
+        self.assertIsNotNone(FRENCH.lookalike_finding("est", "It's"))
+        self.assertIsNotNone(FRENCH.lookalike_finding("est", "East"))
+        self.assertIsNone(FRENCH.lookalike_finding("Elles", "Elles"))
+        self.assertIsNone(FRENCH.lookalike_finding("on", "on"))
+        self.assertEqual(("chantes", "chante"), FRENCH.homophone_match("Tu chantes", "tu chante"))
+
+        self.assertIsNotNone(DUTCH.lookalike_finding("is", "ease"))
+        self.assertIsNotNone(DUTCH.lookalike_finding("die", "dye"))
+        self.assertIsNone(DUTCH.lookalike_finding("want", "want"))
+        self.assertEqual(("wordt", "word"), DUTCH.homophone_match("Het wordt", "het word"))
+
+        self.assertIsNotNone(INDIAN_ENGLISH.lookalike_finding("two", "tu"))
+        self.assertIsNone(INDIAN_ENGLISH.lookalike_finding("read", "read"))
+        self.assertEqual(
+            ("their", "there"), INDIAN_ENGLISH.homophone_match("their book", "there book")
+        )
+        self.assertIn("read", INDIAN_ENGLISH.risky_alone)
+        self.assertIn("elles", FRENCH.risky_alone)
+        self.assertIn("want", DUTCH.risky_alone)
+
     def test_french_adapter_keeps_the_read_aloud_names(self) -> None:
         self.assertIs(read_aloud.LANGUAGE, FRENCH)
         self.assertEqual(read_aloud.SETTINGS["style"], FRENCH.style)

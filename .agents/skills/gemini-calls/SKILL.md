@@ -1,6 +1,6 @@
 ---
 name: gemini-calls
-description: Pace, budget, and price Gemini API calls. Use before running read_aloud.py generate, batch-submit, batch-collect, transcribe, transcribe-batch-submit, transcribe-batch-collect, game_art.py, or any script or curl of your own that calls Gemini.
+description: Pace, budget, and price Gemini API calls. Use before running read_aloud.py generate, batch-submit, batch-collect, transcribe, transcribe-batch-submit, transcribe-batch-collect, language-check, language-check-batch-submit, language-check-batch-collect, game_art.py, or any script or curl of your own that calls Gemini.
 ---
 
 Conserve Gemini API spend and quota on every run. Walk the cost-conservation ladder from cheapest
@@ -47,11 +47,14 @@ Follow this priority order on every job:
    its own separate quota (24 h target SLO, often ~10 minutes):
    - TTS: `read_aloud.py batch-submit --max-budget-usd <USD>` / `batch-collect` (bare text only).
    - STT: `read_aloud.py transcribe-batch-submit --max-budget-usd <USD>` /
-     `transcribe-batch-collect` (8 clips per row).
+     `transcribe-batch-collect` (8 clips per row, target-language hint).
+   - Spoken-language check: `read_aloud.py language-check-batch-submit --max-budget-usd <USD>` /
+     `language-check-batch-collect` (1 clip per row, unhinted `{transcript, language}`).
    - Images: `game_art.py batch-submit --max-budget-usd <USD>` / `batch-collect` (always Paid).
 3. **Paid Tier Flex Inference (50% off Standard, synchronous)** — default paid fallback for live
-   `read_aloud.py generate` (`service_tier: "flex"`, keeping `speech_metadata.style`) and live
-   `read_aloud.py transcribe` (`serviceTier: "flex"`). Uses live RPM/RPD, 1–15 min latency on
+   `read_aloud.py generate` (`service_tier: "flex"`, keeping `speech_metadata.style` and
+   `speech_config[].language`), live `read_aloud.py transcribe`, and live
+   `read_aloud.py language-check` (`serviceTier: "flex"`). Uses live RPM/RPD, 1–15 min latency on
    sheddable compute (`503` retries with backoff, then falls back to Paid Standard). Not supported
    on image models.
 4. **Paid Tier Standard (100% price)** — last resort when immediate latency is required and Free
@@ -61,9 +64,11 @@ Follow this priority order on every job:
 
 - **TTS:** `gemini-3.8-flash-lite-tts` → `gemini-3.8-flash-tts` (Free $0; Paid Batch & Flex: $0.25
   text / $3.00 audio per 1M tokens through 31 Dec 2026, $0.50 / $6.00 from 1 Jan 2027).
-- **STT (transcription check):** `gemini-3.5-flash-lite` → `gemini-3.8-flash` (Free $0; Paid Batch
-  & Flex: $0.15 in / $1.25 out per 1M tokens on `3.5-flash-lite` — up to 10× cheaper than
-  `3.8-flash` after 1 Jan 2027). Packs 8 clips per request with `thinkingBudget: 0`.
+- **STT (transcription & language check):** `gemini-3.5-flash-lite` → `gemini-3.8-flash` (Free $0;
+  Paid Batch & Flex: $0.15 in / $1.25 out per 1M tokens on `3.5-flash-lite` — up to 10× cheaper
+  than `3.8-flash` after 1 Jan 2027). `transcribe` packs 8 clips per request; `language-check`
+  sends 1 clip per request (with `thinkingLevel: "minimal"` on `3.5-flash-lite`). `gemini-transcribe-1`
+  is available as a 1-clip dedicated ASR option (`audioTranscriptionConfig.languageCodes`).
 - **Image generation:** `gemini-nano-banana-3` (Paid Tier only; $0.0336 live / **$0.0168 Batch**
   per 1K image, and the **only** model supporting native transparent backgrounds
   `background: TRANSPARENT` for clay sprites, stars, cards, and planets; 2K opaque for backdrops).
@@ -74,7 +79,7 @@ Follow this priority order on every job:
   estimated Paid Flex / Batch USD cost.
 - Keep live TTS batches at 600 characters (inner pauses like « … » or worked examples go alone),
   pack 8 clips per STT request, and never resubmit a pending Batch folder.
-- Always transcribe every TTS batch before bundling.
+- Always run both `transcribe` and `language-check` on every TTS batch before bundling.
 
 ## 4. Record
 

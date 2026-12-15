@@ -64,8 +64,66 @@ def dutch_comparable(text: str) -> str:
     return joined.translate(str.maketrans("áéíóúëïöü", "aeioueiou"))
 
 
+DUTCH_HOMOPHONES: tuple[frozenset[str], ...] = (
+    frozenset({"word", "wordt"}),
+    frozenset({"vind", "vindt"}),
+    frozenset({"hard", "hart"}),
+    frozenset({"een", "één"}),
+    frozenset({"zij", "zei"}),
+    frozenset({"wei", "wij"}),
+    frozenset({"mei", "mij"}),
+    frozenset({"reis", "rijs"}),
+    frozenset({"dood", "doot"}),
+    frozenset({"leiden", "lijden"}),
+    frozenset({"peil", "pijl"}),
+    frozenset({"eisen", "ijsen"}),
+    frozenset({"stijl", "steil"}),
+)
+DUTCH_LOOKALIKES: dict[str, frozenset[str]] = {
+    "is": frozenset({"ease"}),
+    "die": frozenset({"dye"}),
+    "ik": frozenset({"ick", "eek"}),
+    "een": frozenset({"ain"}),
+    "en": frozenset({"in", "and"}),
+    "of": frozenset({"off"}),
+    "wij": frozenset({"why", "way"}),
+    "zij": frozenset({"sigh", "say"}),
+    "hij": frozenset({"hi", "high", "hey"}),
+    "hoe": frozenset({"who", "how"}),
+    "niet": frozenset({"neat", "knit"}),
+    "wat": frozenset({"what", "watt"}),
+    "met": frozenset({"mate"}),
+    "van": frozenset({"fan"}),
+}
+DUTCH_RISKY_ALONE: frozenset[str] = frozenset(
+    {
+        "is",
+        "en",
+        "of",
+        "in",
+        "die",
+        "kind",
+        "want",
+        "hand",
+        "room",
+        "bad",
+        "hoe",
+        "ik",
+        "hij",
+        "zij",
+        "wij",
+        "jij",
+        "wat",
+        "met",
+        "van",
+        "een",
+    }
+)
+
+
 DUTCH = SpeechLanguage(
     locale="nl-BE",
+    speech_code="nl-NL",
     style=DUTCH_STYLE,
     voice_instruction=DUTCH_VOICE_INSTRUCTION,
     transcribe_prompt=DUTCH_TRANSCRIBE_PROMPT,
@@ -73,6 +131,10 @@ DUTCH = SpeechLanguage(
     worked_example="Voorbeeld",
     problem_marker="PROBLEEM",
     comparable=dutch_comparable,
+    homophones=DUTCH_HOMOPHONES,
+    lookalikes=DUTCH_LOOKALIKES,
+    risky_alone=DUTCH_RISKY_ALONE,
+    carrier_prefix="Goedendag allemaal.",
 )
 
 

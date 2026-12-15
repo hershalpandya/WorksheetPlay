@@ -46,8 +46,21 @@ depends on.
 - **Language subject** — the subject ID `language`: the app's own language (« Français »,
   « Nederlands »), whatever the app. Petits Pas's frozen vocabularies call it `french`.
 - **Read-aloud clip** — a verified recording of one piece of on-screen text, bundled in the APK.
-- **Speech language** — what read-aloud knows about one language: its style line, voice-instruction
-  guard and transcription rules. Part of its language pack.
+- **Speech engine** — a pluggable synthesis and transcription backend behind the `SpeechEngine`
+  contract (`scripts/speech_engine.py`), initialized from each app's `SpeechLanguage.speech_code`.
+  Gemini is the first engine; self-hosted models (such as Qwen TTS) fit the same seam.
+- **Language check** — the unhinted, verbatim 1-clip spoken-language check
+  (`read_aloud.py language-check`) that verifies each clip's spoken pronunciation matches the app's
+  `primary_language` and avoids cross-language look-alikes before bundling (`approval.languageCheck`).
+- **Carrier phrase** — a short natural phrase (`SpeechLanguage.carrier_prefix`) prepended in
+  `generate --carrier` to anchor stubborn lone words in the target language before slicing out only
+  the trailing target clip without falling back to an un-anchored call.
+- **Ambiguous short word** — a guarded `approval.languageCheck.status = "ambiguous-short-word"`
+  exception limited to `<= 2` word clips recorded with `settings.language == speech_code` whose
+  hinted transcription passes after `--carrier` and whose unhinted language tag remains ambiguous.
+- **Speech language** — what read-aloud knows about one language: its engine `speech_code`, style
+  line, voice-instruction guard, transcription rules, homophones, look-alikes, and `risky_alone`
+  words. Part of its language pack.
 - **Language** — what the tools know about one language: the names a parent may give it, its
   typography check, its speech languages by regional locale and its plural rule. Found through
   `scripts/languages.py`.

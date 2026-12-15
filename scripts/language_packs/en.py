@@ -88,8 +88,63 @@ def indian_english_comparable(text: str) -> str:
 ENGLISH_MANNER = r"(?:gently|slowly|clearly|softly|distinctly)"
 ENGLISH_VOICE = r"(?:Indian English|an? [^.!?]+\b(?:voice|accent))"
 
+ENGLISH_HOMOPHONES: tuple[frozenset[str], ...] = (
+    frozenset({"their", "there", "they're"}),
+    frozenset({"to", "too", "two"}),
+    frozenset({"write", "right"}),
+    frozenset({"for", "four"}),
+    frozenset({"one", "won"}),
+    frozenset({"see", "sea"}),
+    frozenset({"son", "sun"}),
+    frozenset({"here", "hear"}),
+    frozenset({"by", "buy", "bye"}),
+    frozenset({"no", "know"}),
+    frozenset({"pair", "pear"}),
+    frozenset({"whole", "hole"}),
+    frozenset({"hour", "our"}),
+    frozenset({"flower", "flour"}),
+    frozenset({"blue", "blew"}),
+    frozenset({"new", "knew"}),
+    frozenset({"ate", "eight"}),
+)
+ENGLISH_LOOKALIKES: dict[str, frozenset[str]] = {
+    "a": frozenset({"uh"}),
+    "the": frozenset({"da"}),
+    "to": frozenset({"tu"}),
+    "two": frozenset({"tu"}),
+    "no": frozenset({"non"}),
+    "on": frozenset({"en"}),
+}
+ENGLISH_RISKY_ALONE: frozenset[str] = frozenset(
+    {
+        "read",
+        "live",
+        "wind",
+        "tear",
+        "lead",
+        "close",
+        "bow",
+        "row",
+        "minute",
+        "present",
+        "object",
+        "record",
+        "a",
+        "i",
+        "o",
+        "u",
+        "b",
+        "c",
+        "r",
+        "t",
+        "y",
+    }
+)
+
+
 INDIAN_ENGLISH = SpeechLanguage(
     locale="en-IN",
+    speech_code="en-IN",
     style="Speak gently and clearly in Indian English to a young child.",
     voice_instruction=re.compile(
         r"\b(?:speak|read|say|pronounce)\s+(?:"
@@ -109,6 +164,10 @@ INDIAN_ENGLISH = SpeechLanguage(
     worked_example="Example",
     problem_marker="[PROBLEM:",
     comparable=indian_english_comparable,
+    homophones=ENGLISH_HOMOPHONES,
+    lookalikes=ENGLISH_LOOKALIKES,
+    risky_alone=ENGLISH_RISKY_ALONE,
+    carrier_prefix="Hello everyone.",
 )
 
 

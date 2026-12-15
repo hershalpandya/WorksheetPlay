@@ -138,8 +138,11 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
 3. **Record and review.** Inventory the exact displayed text and clip keys for every form,
    including all answer choices and matching tiles. Include instructions, worked examples and
    feedback where supported. Reuse approved clips when app language and text match exactly.
-   Follow [read-aloud](../../../docs/read-aloud.md#generate-and-approve) for generation and transcription. Give an
-   independent reviewer the exact text, clips, transcripts and any timing flags. Fix discrepancies and record the approving agent in
+   Follow [read-aloud](../../../docs/read-aloud.md#generate-and-approve) for generation, word-for-word
+   transcription (`transcribe`) and the unhinted spoken-language check (`language-check`). Give an
+   independent reviewer the exact text, clips, transcripts, language-check results, any timing
+   flags, and the app's language review skill (_Read-aloud verification_ section). Fix discrepancies
+   and record the approving agent in
    the audio manifest and source review. Bundle the approved clips, then use the [presentation fields](../../../docs/read-aloud.md#worksheet-presentation)
    to bind the approved clips to their exact text, including choice keys in displayed order.
 4. **After audio.** Save the definition with the new clip references as a new revision. Rebuild and
