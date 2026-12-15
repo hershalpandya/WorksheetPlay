@@ -100,8 +100,84 @@ def french_sound(word: str) -> str:
     return re.sub(r"(er|ez|é)$", "é", word)
 
 
+FRENCH_HOMOPHONES: tuple[frozenset[str], ...] = (
+    frozenset({"a", "à", "as"}),
+    frozenset({"et", "est", "es", "ai"}),
+    frozenset({"ces", "ses", "c'est", "s'est", "sais", "sait"}),
+    frozenset({"son", "sont"}),
+    frozenset({"on", "ont"}),
+    frozenset({"ou", "où"}),
+    frozenset({"mes", "mais", "met", "mets"}),
+    frozenset({"ce", "se"}),
+    frozenset({"la", "là", "l'a", "l'as"}),
+    frozenset({"peu", "peux", "peut"}),
+    frozenset({"verra", "verras", "verrai"}),
+    frozenset({"irai", "irais", "irez"}),
+    frozenset({"chante", "chantes", "chantent"}),
+    frozenset({"elle", "elles"}),
+    frozenset({"il", "ils"}),
+    frozenset({"demi", "demis"}),
+    frozenset({"quart", "quarts"}),
+    frozenset({"huitième", "huitièmes"}),
+    frozenset({"moitié", "moitiés"}),
+)
+# Only distinct non-French spellings produced when read in another language (never map word -> {word}).
+FRENCH_LOOKALIKES: dict[str, frozenset[str]] = {
+    "elles": frozenset({"else", "els", "l's", "ls"}),
+    "elle": frozenset({"el", "ale", "ell"}),
+    "est": frozenset({"it's", "its", "east"}),
+    "il": frozenset({"ill", "eel", "isle"}),
+    "ils": frozenset({"eels", "ills", "isles"}),
+    "tu": frozenset({"to", "two", "too", "chew"}),
+    "a": frozenset({"uh", "ah"}),
+    "et": frozenset({"eight", "eh", "ate"}),
+    "vont": frozenset({"want", "won't"}),
+    "as": frozenset({"ass", "us"}),
+    "pour": frozenset({"poor"}),
+    "jour": frozenset({"your"}),
+}
+FRENCH_RISKY_ALONE: frozenset[str] = frozenset(
+    {
+        "je",
+        "tu",
+        "il",
+        "elle",
+        "on",
+        "nous",
+        "vous",
+        "ils",
+        "elles",
+        "est",
+        "es",
+        "et",
+        "a",
+        "as",
+        "à",
+        "ou",
+        "où",
+        "en",
+        "un",
+        "une",
+        "son",
+        "sont",
+        "ont",
+        "vont",
+        "font",
+        "dire",
+        "pour",
+        "pain",
+        "main",
+        "chat",
+        "fin",
+        "vent",
+        "ton",
+    }
+)
+
+
 FRENCH = SpeechLanguage(
     locale="fr-BE",
+    speech_code="fr-FR",
     style=FRENCH_STYLE,
     voice_instruction=FRENCH_VOICE_INSTRUCTION,
     transcribe_prompt=FRENCH_TRANSCRIBE_PROMPT,
@@ -109,6 +185,10 @@ FRENCH = SpeechLanguage(
     worked_example="Exemple",
     problem_marker="PROBLÈME",
     comparable=french_comparable,
+    homophones=FRENCH_HOMOPHONES,
+    lookalikes=FRENCH_LOOKALIKES,
+    risky_alone=FRENCH_RISKY_ALONE,
+    carrier_prefix="Bonjour, les amis.",
 )
 
 

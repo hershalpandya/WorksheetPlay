@@ -7,14 +7,20 @@ Pass `--model gemini-3.8-flash-tts` to generate with Flash TTS for comparison.
 Good French pronunciation matters, not a Belgian accent. `scripts/read_aloud.py` runs on the
 maintainer's Mac and sends only the child-facing text, never names or profiles.
 
-Every command takes `--app` (default `APPFORKIDS_APP`, else `petits-pas`) and works in that app's language and audio
-folder. What the script knows about a language (the style line, the voice-instruction guard, the
-transcription prompt and how a transcript is compared with its text) is one `SpeechLanguage` in
-its language pack in `scripts/language_packs/`: Belgian French for Petits Pas, Flemish Dutch for
-Kleine Stapjes, and Indian English for Little Steps. Both of those hold clips for the planet and fraction games; their app buttons have none yet.
+Every command takes `--app` (default `APPFORKIDS_APP`, else `petits-pas`) and `--engine`
+(default `gemini`, via `SpeechEngine` in `scripts/speech_engine.py`), and works in that app's
+language and audio folder. What the script knows about a language (`speech_code`, style line,
+voice-instruction guard, transcription prompt, homophones, cross-language look-alikes, and
+`risky_alone` words) is one `SpeechLanguage` in its language pack in `scripts/language_packs/`:
+Belgian French (`speech_code="fr-FR"`) for Petits Pas, Flemish Dutch (`speech_code="nl-NL"`) for
+Kleine Stapjes, and Indian English (`speech_code="en-IN"`) for Little Steps. Both of those hold
+clips for the planet and fraction games; their app buttons have none yet.
 `scripts/languages.py` picks it from the app's locale.
-A clip's approved settings carry its language's style line, so a clip recorded for one app does
-not pass another app's check. The app
+Every TTS and STT call sends `speech_code` as an API parameter (`speechConfig.languageCode` on
+Batch, `speech_config[].language` on live Interactions; see [Speech engines](speech-engines.md) and
+[ADR 0012](adr/0012-speech-language-is-a-parameter.md)), never left to prompt text.
+A clip's approved settings carry its `engine`, `language` and style line, so a clip recorded for
+one app does not pass another app's check. The app
 itself never calls Gemini: it plays the approved MP3s bundled in the APK, offline. The maintainer
 read Gemini's API terms as allowing this, since an adult uses the API on their own computer and
 only the finished audio ships.
@@ -50,10 +56,12 @@ and review folder through generation, collection and transcription.
    `batch-collect` again while the job is pending; never submit the same folder twice. Exact
    duplicate texts are sent once and copied to each key.
 
-   A Batch row carries the bare text and nothing else. `generateContent` has no style annotation:
-   Flash-Lite TTS read a style line placed before the text aloud in 435 of 464 clips, and it
-   rejects a `systemInstruction`. Batch clips are therefore recorded with `"style": ""` in their
-   settings, in the same Kore voice. Always transcribe a batch before bundling it.
+   A Batch row carries the bare text plus `speechConfig.languageCode` and the Kore voice — no
+   style line and no `systemInstruction`. (`generateContent` has no style annotation: Flash-Lite TTS
+   read a style line placed before the text aloud in 435 of 464 clips, and it rejects a
+   `systemInstruction`.) Batch clips are therefore recorded with `"style": ""` and
+   `"language": "<speech_code>"` in their settings, in the same Kore voice. Always run both
+   `transcribe` and `language-check` on a batch before bundling it.
 
    [Google's Batch API documentation](https://ai.google.dev/gemini-api/docs/batch-api) gives a
    24-hour target, not a deadline, and a separate quota. Follow the `gemini-calls` skill before
@@ -66,7 +74,11 @@ and review folder through generation, collection and transcription.
    ```
 
    Live generation combines up to 600 characters per call and cuts the pauses between texts.
-   Failed cuts split in halves; a text with a « … » blank or worked example is sent alone. Do not
+   Failed cuts split in halves; a text with a « … » blank, worked example, or short `risky_alone`
+   word (such as a lone pronoun) is sent alone. When an isolated 1–2 word clip still drifts or fails
+   `language-check`, pass `--carrier` (`read_aloud.py generate --carrier ...`) to anchor each word
+   behind the pack's `carrier_prefix` (for example « Bonjour, les amis. ») in the same call and
+   slice out the target word without falling back to an un-anchored call. Do not
    raise the cap: a 1,468-character batch failed to cut and cost more requests than 600-character
    batches. Live runs start on Free tier (when configured) and fall back to Paid Flex (50% off
    Standard while keeping `speech_metadata.style`; pass `--service-tier standard` for immediate
@@ -102,15 +114,31 @@ and review folder through generation, collection and transcription.
    file and confirm the text, pronunciation and absence of noise or music.
    Get the flavor with `python3 scripts/app_registry.py get "$app" flavor`.
    In its `app/src/<flavor>/assets/audio/` folder, save the approved bytes as `<key>.mp3` and
-   add the entry under `clips` in `manifest.json`. Use a lowercase, hyphen-separated key. Set the entry's `text` and `settings` from the tool's output, and add
-   `approval` with the same `text` and `settings`, the output's `sha256`, the approving reviewer in `by` and the approval `date` in YYYY-MM-DD form.
-3. For each clip used by a screen, put its key and exact displayed text in `required` in the same
+   add the entry under `clips` in `manifest.json`. Use a lowercase, hyphen-separated key. Set the
+   entry's `text` and `settings` from the tool's output, and add `approval` with the same `text`
+   and `settings`, the output's `sha256`, the approving reviewer in `by`, the approval `date` in
+   YYYY-MM-DD form, and the passed `languageCheck` record (`engine`, `model`, `heard`, `date`).
+3. **Run the spoken-language check (required before bundling).** A French-hinted transcriber will
+   write « elles » even when the audio says English _else_. Run the unhinted 1-clip check:
+
+   ```sh
+   uv run python scripts/read_aloud.py language-check --app "$app" --max-budget-usd "$budget" "$review"
+   ```
+
+   (Or `language-check-batch-submit` / `language-check-batch-collect` for bulk Paid runs.) It
+   transcribes each clip 1 per request with **no language hint**, verbatim, returning
+   `{transcript, language}`, and flags any clip heard in another language (`🌐`) or matching a
+   cross-language look-alike in the language pack. Apply the app's language review skill
+   (_Read-aloud verification_ section) alongside `transcribe` and `language-check`.
+
+4. For each clip used by a screen, put its key and exact displayed text in `required` in the same
    manifest. Pass the text's view and that same key to `ReadAloudSpeakers.add`, which puts a 🔊
    beside it only while it shows the approved text. Any text, settings or audio change requires a
    new listen and approval.
 
 Run `python3 scripts/read_aloud.py check --app <app-id>` before committing. Gradle runs it for every app build.
-The check detects missing approved clips, mismatched approvals, clips too long for their text and
+The check detects missing approved clips, mismatched approvals, missing or wrong-language
+`languageCheck` records, mismatched `settings.language`, clips too long for their text and
 sources left in the asset directory. The app reads the approved bundle entirely offline.
 
 ## A 🔊 beside each text and button

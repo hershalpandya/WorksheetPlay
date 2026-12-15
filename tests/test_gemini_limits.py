@@ -97,7 +97,14 @@ class GeminiCredentialsTest(unittest.TestCase):
 class AndroidBuildPythonTest(unittest.TestCase):
     def test_scripts_the_build_runs_parse_with_the_build_python(self) -> None:
         # `ruff format` writes the Python 3.14 form `except A, B:`, which the build's python3 rejects.
-        for name in ("gemini_credentials.py", "gemini_limits.py", "read_aloud.py", "game_art.py"):
+        for name in (
+            "gemini_credentials.py",
+            "gemini_limits.py",
+            "speech_engine.py",
+            "gemini_speech.py",
+            "read_aloud.py",
+            "game_art.py",
+        ):
             path = Path(__file__).resolve().parents[1] / "scripts" / name
             ast.parse(path.read_text(), filename=str(path), feature_version=(3, 13))
 

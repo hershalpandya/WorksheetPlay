@@ -92,3 +92,26 @@ Revision 2 · P3 → CE2 (level guidance) · checker: exit 0
 Write **No findings** under the summary line only after every rule has been applied to every string. Repeat the review after each correction and replace the section for the new revision.
 
 For app strings, put the same table in the pull request body. Fix the clear errors in the code, then search `scripts/*.py` for each changed literal: the installed-app tests match on-screen text exactly and must use the new text, with the escapes above.
+
+## Read-aloud verification
+
+Before approving French clips (alongside `read_aloud.py transcribe` and `language-check`), apply this checklist. The machine-readable source of truth for accepted homophones, other-language look-alikes, and risky lone words lives in [`scripts/language_packs/fr.py`](../../../scripts/language_packs/fr.py) (`FRENCH_HOMOPHONES`, `FRENCH_LOOKALIKES`, `FRENCH_RISKY_ALONE`).
+
+- **Wrong-language look-alikes (must never pass):** When spoken without context, short French words can drift to English or another language. Reject any clip that `language-check` detects as non-`fr` or whose unhinted transcript hits a look-alike:
+  - `elles` → _else_, _els_, _L’s_
+  - `elle` → _el_, _ale_, _ell_
+  - `est` → _it’s_, _its_, _east_
+  - `il` / `ils` → _ill_, _eel_, _ills_, _eels_
+  - `tu` → _to_, _two_, _too_, _chew_
+  - `a` → _uh_, _ah_
+  - `et` → _eight_, _eh_, _ate_
+  - `vont` → _want_, _won’t_; `pour` → _poor_; `jour` → _your_; `as` → _ass_, _us_
+  - Also check `risky_alone` words spelled identically in English (`on`, `son`, `ton`, `fin`, `pain`, `main`, `chat`, `vent`, `dire`, `font`, `en`) — verify `language-check` hears `fr`.
+- **Homophones accepted by sound (do NOT regenerate for spelling alone):** A French-hinted transcript cannot distinguish words that sound identical; accept them when the spoken sound matches:
+  - Verb endings: `-e / -es / -ent` (_chante / chantes / chantent_), `-ai / -ais / -ait / -ez / -er / -é` (_irai / irais / irez_, _jouer / joué_), `-a / -as / -à`, `-on / -ont`, `-son / -sont`, `-verra / -verras / -verrai`.
+  - Grammatical homophones: `et / est / es / ai`, `ces / ses / c’est / s’est / sais / sait`, `ou / où`, `mes / mais / met / mets`, `ce / se`, `la / là / l’a / l’as`, `peu / peux / peut`, `elle / elles`, `il / ils`, `demi / demis`, `quart / quarts`.
+- **Liaison and elision:** Liaison is mandatory between pronoun + vowel-initial verb or determiner + vowel-initial noun (_ils‿ont_ `/ilzɔ̃/` vs _ils sont_ `/ilsɔ̃/`, _les‿enfants_ `/lezɑ̃fɑ̃/`, _un‿arbre_). Check that liaison distinguishes _ils ont_ from _ils sont_; flag a missing or misplaced liaison that merges the two. Check elision (`l’`, `d’`, `qu’`, `j’`) flows cleanly with no inserted pause, and no liaison before aspirated _h_ (_le hibou_, _la haie_).
+- **Silent final letters and nasal vowels:** Final `-s`, `-t`, `-d`, `-x`, `-e`, and verb `-ent` are silent (except in liaison); reject any English-style reading that pronounces a final `-s` (_elles_ as _else_, _est_ as _est/east_). Verify nasal vowels (`an`/`en`, `on`, `in`/`ain`/`ein`, `un`) are nasalized rather than read with an audible trailing `-n` consonant.
+- **Digits, fractions, and blanks:** Small numbers (`un`, `deux`, `trois quarts` ↔ `3/4`) match by `french_comparable`. Mid-sentence `…` blanks must stay brief/silent and never be filled in by the voice (for example, « Toi, … danses » read as « Toi, tu danses » is a reject).
+- **French-only vs Belgian French:** Standard metropolitan French pronunciation (`fr-FR`) is expected; do not reject a clip for lacking a Belgian accent, provided Belgian words (_septante_, _nonante_, _déjeuner_) are pronounced accurately in French.
+- **Stubborn 1–2 word clips:** If a lone word still fails `language-check`, regenerate it with `read_aloud.py generate --carrier` (which anchors it behind `FRENCH.carrier_prefix` and slices out the target word). Only after `--carrier` plus hinted transcription may a genuinely ambiguous 1–2 word item (such as `16`=`seize`) carry `status: "ambiguous-short-word"` with an explanatory `note` for the parent's ear check.

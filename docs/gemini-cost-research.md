@@ -62,9 +62,11 @@ models → dearer`) instead of sleeping.
 5. **Pick the cheapest model that meets the quality and feature requirement:**
    - **TTS:** `gemini-3.8-flash-lite-tts` first, `gemini-3.8-flash-tts` only after Flash-Lite's
      daily quota is spent or for clips Flash-Lite garbles.
-   - **STT (transcription check):** `gemini-3.5-flash-lite` first, stepping down to
-     `gemini-3.8-flash` on daily exhaustion (audio input + structured JSON array +
-     `thinkingBudget: 0`, 8 clips per request).
+   - **STT (transcription & language check):** `gemini-3.5-flash-lite` first, stepping down to
+     `gemini-3.8-flash` on daily exhaustion (`thinkingLevel: "minimal"` on `3.5-flash-lite` —
+     note `3.5-flash-lite` rejects `thinkingBudget: 0` with HTTP 400; 8 clips/req for `transcribe`,
+     **1 clip/req** for `language-check` because 8 mixed-length clips shift indices on
+     `3.5-flash-lite`). `gemini-transcribe-1` is supported 1 clip/req with `audioTranscriptionConfig.languageCodes`.
    - **Image generation:** `gemini-nano-banana-3` at `1K` with native alpha transparency
      (`imageConfig.background = "TRANSPARENT"`) for sprites/cards/planets/stars, and `2K` opaque
      for backdrops.
@@ -151,3 +153,13 @@ AI Studio readings in `scripts/gemini_limits.py`.
   - Tier 1 enqueued tokens: `gemini-3.5-flash-lite` = `10,000,000`; `gemini-3.8-flash` =
     `3,000,000`; `gemini-nano-banana-3` = `2,000,000`; `gemini-3.1-flash-lite-image` = `2,000,000`;
     `gemini-3.1-flash-image-preview` = `1,000,000`; `gemini-2.5-flash-tts` = `100,000`.
+
+## 3. Probe Findings: Speech Language Parameters & STT (14 December 2026)
+
+Verified against live Gemini endpoints (`Free` tier) for [#264](https://github.com/hershalpandya/WorksheetPlay/issues/264); full endpoint table lives in [Speech engines](speech-engines.md):
+
+- **TTS `generateContent` `speechConfig.languageCode`:** `fr-FR` produced French `"elle"`, whereas `fr-BE` (omitted from Google's 30-code list) mispronounced `"Elles"` as `"ells"` (`ca`); `nl-NL` produced Dutch `"want"` on `gemini-3.8-flash-tts`.
+- **TTS `v1beta/interactions` `speech_config[].language`:** Accepted `"fr-FR"` (HTTP 200) and produced French `"elle"`.
+- **Voices API (`GET /v1beta/voices`):** Returns `fr-FR` (50+), `fr-CA` (50+), `nl-NL` (33), `en-IN` (50+); `fr-BE` and `nl-BE` return `0` voices.
+- **`gemini-3.5-flash-lite` STT:** Rejects `thinkingBudget: 0` (`400 INVALID_ARGUMENT`), accepts `thinkingLevel: "minimal"` (`200 OK`), and shifts clip indices when 8 short/mixed-length clips are sent together (`language-check` therefore sends **1 clip per request** live or via Paid Batch at ~$0.00005/clip).
+- **`gemini-transcribe-1`:** `audioTranscriptionConfig.languageCodes: []` in `VERBATIM` mode reports `audioTranscription.languageCode`, catching English-spoken `"Elles"` as `"L's"` (`ru`) and `"est"` as `"east"` (`en`).

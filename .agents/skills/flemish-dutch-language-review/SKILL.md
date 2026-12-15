@@ -74,3 +74,18 @@ Revision 1 · Leerjaar 1 (Flemish level guidance) · checker: exit 0
 ```
 
 Write **No findings** under the summary line only after every rule has been applied to every string. Repeat the review after each correction and replace the section for the new revision. For app strings, put the same table in the pull request body.
+
+## Read-aloud verification
+
+Before approving Dutch clips (alongside `read_aloud.py transcribe` and `language-check`), apply this checklist. The machine-readable source of truth lives in [`scripts/language_packs/nl.py`](../../../scripts/language_packs/nl.py) (`DUTCH_HOMOPHONES`, `DUTCH_LOOKALIKES`, `DUTCH_RISKY_ALONE`).
+
+- **Dutch–English look-alikes when read alone (must never pass):** Short Dutch words spelled like or sounding close to English words must be spoken in Dutch (`/ʋ/`, `/x/`, Dutch short vowels), never English:
+  - Distinct mishearings: `is` → _ease_, `die` → _dye_, `ik` → _ick_/_eek_, `een` → _ain_, `en` → _in_/_and_, `of` → _off_, `wij` → _why_/_way_, `zij` → _sigh_/_say_, `hij` → _hi_/_high_, `hoe` → _who_/_how_, `niet` → _neat_/_knit_, `wat` → _what_, `met` → _mate_, `van` → _fan_.
+  - Identically spelled cross-language traps (`risky_alone`): `want` (must be Dutch `/ʋɑnt/`, not English `/wɒnt/`), `hand`, `kind`, `room`, `bad`, `is`, `in`, `of`, `die`, `en`, `een`, `hoe`, `ik`, `hij`, `zij`, `wij`, `jij`, `wat`, `met`, `van`. Confirm `language-check` hears `nl`.
+- **Homophones accepted by sound (do NOT regenerate for spelling alone):**
+  - Final devoicing and `-d` / `-t` / `-dt` endings sound identical: `word / wordt`, `vind / vindt`, `hard / hart`, `dood / doot` (accept when the spoken sound is right).
+  - Vowel/diphthong pairs: `ij / ei` (_zij / zei_, _wij / wei_, _mij / mei_, _rijs / reis_, _stijl / steil_, _lijden / leiden_, _pijl / peil_, _ijsen / eisen_) and `een / één`.
+- **Flemish vs. Netherlands pronunciation (acceptable):** `nl-NL` is sent to Gemini because `nl-BE` is unsupported by Gemini TTS and Voices. Both a softer Flemish _g_ (`/ɣ/`/`/ʝ/`) and a harder northern _g/ch_ (`/x/`), as well as Flemish vs. Netherlands _w_ (`/w/` vs. `/ʋ/`) and _r_, are acceptable when the word is unmistakably Dutch. Reject English _w_ (`/w/` with English vowels in `want`) or _g_ pronounced as English `/g/` (`goed` as _good_).
+- **Diphthongs (`ij`/`ei`, `au`/`ou`, `ui`, `eu`, `oe`, `ie`) and schwa:** Verify `ui` (`/œy/`), `ij`/`ei` (`/ɛi/`), `oe` (`/u/`), and `eu` (`/ø/`) keep their Dutch vowel quality (not read like English _eye_, _oh_, _you_). Unstressed `-en` endings and `de` / `het` / `een` use natural Dutch schwa.
+- **Diminutives and numbers:** Diminutives (`-je`, `-tje`, `-etje`, `-pje`, `-kje`, e.g. _huisje_, _sterretje_) must keep Dutch palatalized `-tje`/`-je` without splitting into two words. Digits and fractions (`één` ↔ `een` ↔ `1`, `3/4` ↔ `drie kwart`, `3 + 4 = 7` ↔ `drie plus vier is zeven`) match via `dutch_comparable`.
+- **Stubborn 1–2 word clips:** If a lone word still fails `language-check`, regenerate it with `read_aloud.py generate --carrier` (using `DUTCH.carrier_prefix`). Only after `--carrier` plus hinted transcription may an isolated proper noun or homograph (`Mars`, `Venus`, `Uranus`) carry `status: "ambiguous-short-word"` with an explanatory `note` for the parent's ear check.

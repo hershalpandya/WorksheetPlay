@@ -16,6 +16,7 @@ from jsonio import DataError
 SILENCE = 400  # 16-bit amplitude below which a sample counts as silent
 MIN_GAP_SECONDS = 0.35
 EDGE_SECONDS = 0.15
+MIN_SPOKEN_CHARS = 6  # floor so 1-2 char digits/words stay comparable to longer texts
 
 
 def mp3_frame(audio: bytes, offset: int, location: Path) -> tuple[int, float]:
@@ -124,17 +125,18 @@ def split_speech(audio: bytes, texts: list[str]) -> list[bytes]:
     )
     edge = int(EDGE_SECONDS * rate)
     pieces = []
-    for start, end in zip(bounds[::2], bounds[1::2], strict=True):
-        start, end = max(0, start - edge), min(len(samples), end + edge)
+    for speech_start, speech_end in zip(bounds[::2], bounds[1::2], strict=True):
+        start, end = max(0, speech_start - edge), min(len(samples), speech_end + edge)
         output = io.BytesIO()
         with wave.open(output, "wb") as piece:
             piece.setnchannels(1)
             piece.setsampwidth(2)
             piece.setframerate(rate)
             piece.writeframes(samples[start:end].tobytes())
-        pieces.append((end - start, output.getvalue()))
+        pieces.append((speech_end - speech_start, output.getvalue()))
     per_character = sorted(
-        length / len(text) for (length, _), text in zip(pieces, texts, strict=True)
+        spoken / max(len(text), MIN_SPOKEN_CHARS)
+        for (spoken, _), text in zip(pieces, texts, strict=True)
     )
     median = per_character[len(per_character) // 2]
     if any(not median / 3 <= value <= median * 3 for value in per_character):
