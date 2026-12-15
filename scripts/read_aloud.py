@@ -56,6 +56,7 @@ from gemini_speech import retry_delay as retry_delay
 from gemini_speech import set_rpm as set_rpm
 from gemini_speech import wait_to_retry as wait_to_retry
 from jsonio import DataError, fields, nonempty, read_json
+from language_packs import normalized_words
 from languages import SpeechLanguage
 from speech_engine import Heard, SpeechEngine, available_engines, get_engine
 
@@ -78,6 +79,74 @@ LANGUAGE: SpeechLanguage = languages.speech_for_app(default_app_id())
 _DEFAULT_ENGINE = GeminiEngine()
 SETTINGS = _DEFAULT_ENGINE.live_settings(LANGUAGE)
 BATCH_SETTINGS = _DEFAULT_ENGINE.batch_settings(LANGUAGE)
+
+
+def _require_gemini_engine(engine: SpeechEngine | None, command: str) -> GeminiEngine:
+    active_engine = engine or _DEFAULT_ENGINE
+    if not isinstance(active_engine, GeminiEngine):
+        raise DataError(
+            f"{command} supports only the 'gemini' speech engine (got {active_engine.name!r})"
+        )
+    return active_engine
+
+
+def _validate_batch_language(
+    state: dict[str, Any], active_language: SpeechLanguage, state_path: Path
+) -> None:
+    saved_lang = state.get("language")
+    if saved_lang is not None:
+        nonempty(saved_lang, f"{state_path} language")
+        if saved_lang != active_language.speech_code:
+            raise DataError(
+                f"{state_path}: saved batch language {saved_lang!r} does not match "
+                f"app language {active_language.speech_code!r}"
+            )
+
+
+def _load_review_entries(path: Path) -> dict[str, dict[str, Any]]:
+    data = read_json(path)
+    if not isinstance(data, dict):
+        raise DataError(f"{path}: expected an object of clip key to entry")
+    for clip_key, entry in data.items():
+        if not isinstance(clip_key, str) or not clip_key:
+            raise DataError(f"{path}: expected non-empty clip key")
+        if (
+            not isinstance(entry, dict)
+            or not isinstance(entry.get("text"), str)
+            or not entry["text"].strip()
+        ):
+            raise DataError(f"{path}: {clip_key}: entry must include non-empty text")
+    return data
+
+
+def _load_transcripts_map(path: Path) -> dict[str, str]:
+    data = read_json(path)
+    if not isinstance(data, dict) or any(
+        not isinstance(k, str) or not k or not isinstance(v, str) for k, v in data.items()
+    ):
+        raise DataError(f"{path}: expected an object of clip key to transcript string")
+    return data
+
+
+def _load_language_check_results(path: Path) -> dict[str, dict[str, Any]]:
+    data = read_json(path)
+    if not isinstance(data, dict):
+        raise DataError(f"{path}: expected an object of clip key to languageCheck record")
+    for clip_key, record in data.items():
+        if not isinstance(clip_key, str) or not clip_key or not isinstance(record, dict):
+            raise DataError(f"{path}: {clip_key!r}: language-check result must be an object")
+        fields(
+            record,
+            {"transcript", "language", "engine", "model", "date"},
+            set(),
+            f"{path} {clip_key}",
+        )
+        for field_name in ("transcript", "language"):
+            if not isinstance(record[field_name], str):
+                raise DataError(f"{path}: {clip_key} {field_name} must be a string")
+        for field_name in ("engine", "model", "date"):
+            nonempty(record[field_name], f"{path} {clip_key}.{field_name}")
+    return data
 
 
 def settings(
@@ -347,7 +416,7 @@ def _validate_language_check_record(
         raise DataError(f"{key}: unsupported languageCheck status {status!r}")
     if not isinstance(record.get("note"), str) or not record["note"].strip():
         raise DataError(f"{key}: {AMBIGUOUS_SHORT_WORD} requires a non-empty note")
-    words = re.findall(r"[\w']+", clip_text.replace("’", "'"))
+    words = normalized_words(clip_text)
     if len(words) > 2:
         raise DataError(f"{key}: {AMBIGUOUS_SHORT_WORD} applies only to 1-2 word clips")
     if not isinstance(clip_settings, dict) or clip_settings.get("language") != language.speech_code:
@@ -367,7 +436,7 @@ def must_send_alone(text: str, language: SpeechLanguage | None = None) -> bool:
     lang = language or LANGUAGE
     if has_inner_pause(text, lang):
         return True
-    words = re.findall(r"[\w']+", text.lower().replace("’", "'"))
+    words = normalized_words(text)
     return len(words) <= 2 and any(word in lang.risky_alone for word in words)
 
 
@@ -464,7 +533,7 @@ def generate(
     if output.exists():
         if not review_path.exists():
             raise DataError(f"{output}: choose a new review folder")
-        earlier = read_json(review_path)
+        earlier = _load_review_entries(review_path)
         review = {
             k: v
             for k, v in earlier.items()
@@ -564,7 +633,9 @@ def batch_submit(
     *,
     max_budget_usd: float | None = None,
     language: SpeechLanguage | None = None,
+    engine: SpeechEngine | None = None,
 ) -> None:
+    _require_gemini_engine(engine, "batch-submit")
     active_language = language or LANGUAGE
     validate_request(texts, output, active_language)
     if not texts:
@@ -619,12 +690,29 @@ def batch_submit(
 
 
 def batch_collect(
-    output: Path, job: str | None = None, *, language: SpeechLanguage | None = None
+    output: Path,
+    job: str | None = None,
+    *,
+    language: SpeechLanguage | None = None,
+    engine: SpeechEngine | None = None,
 ) -> None:
+    _require_gemini_engine(engine, "batch-collect")
     active_language = language or LANGUAGE
     state_path = output / "batch.json"
     state = read_json(state_path)
     fields(state, {"display", "model", "texts", "aliases"}, {"job", "language"}, "batch state")
+    if (
+        not isinstance(state["display"], str)
+        or not isinstance(state["model"], str)
+        or not isinstance(state["texts"], dict)
+        or any(not isinstance(k, str) or not isinstance(v, str) for k, v in state["texts"].items())
+        or not isinstance(state["aliases"], dict)
+        or any(
+            not isinstance(k, str) or not isinstance(v, str) for k, v in state["aliases"].items()
+        )
+    ):
+        raise DataError(f"{state_path}: invalid batch state types")
+    _validate_batch_language(state, active_language, state_path)
     if in_app_audio(output):
         raise DataError("Write the review clips outside the app's audio assets")
     name = state.get("job") or job
@@ -644,7 +732,7 @@ def batch_collect(
         raise DataError(f"{name}: {status['error'].get('message', 'batch failed')}")
 
     review_path = output / "review.json"
-    review = read_json(review_path) if review_path.exists() else {}
+    review = _load_review_entries(review_path) if review_path.exists() else {}
     remaining: dict[str, list[str]] = {}
     for clip, source in state["aliases"].items():
         if clip not in review or not (output / f"{clip}.mp3").is_file():
@@ -687,8 +775,10 @@ def plan(
     characters: int,
     *,
     language: SpeechLanguage | None = None,
+    engine: SpeechEngine | None = None,
 ) -> None:
     """Print how many requests a generate run needs, remaining budgets, and estimated Paid USD."""
+    _require_gemini_engine(engine, "plan")
     active_language = language or LANGUAGE
     chain = chain_for(model)
     groups = batches(list(texts.values()), characters, active_language)
@@ -755,9 +845,9 @@ def transcribe(
     """Transcribe each reviewed clip in `language` and flag any whose words or pace differ."""
     active_language = language or LANGUAGE
     active_engine = engine or _DEFAULT_ENGINE
-    expected = read_json(review / "review.json")
+    expected = _load_review_entries(review / "review.json")
     path = review / "transcripts.json"
-    heard: dict[str, str] = read_json(path) if path.exists() else {}
+    heard: dict[str, str] = _load_transcripts_map(path) if path.exists() else {}
     todo = [key for key in expected if key not in heard]
 
     budget: BudgetTracker | None = None
@@ -809,11 +899,13 @@ def transcribe_batch_submit(
     *,
     max_budget_usd: float | None = None,
     language: SpeechLanguage | None = None,
+    engine: SpeechEngine | None = None,
 ) -> None:
     """Queue one Paid Batch API job (50% off Standard) to transcribe pending clips in `review`."""
+    _require_gemini_engine(engine, "transcribe-batch-submit")
     active_language = language or LANGUAGE
     active_model = transcribe_chain_for(model)[0]
-    expected = read_json(review / "review.json")
+    expected = _load_review_entries(review / "review.json")
     state_path = review / "transcribe-batch.json"
     if state_path.exists():
         saved = read_json(state_path)
@@ -822,7 +914,9 @@ def transcribe_batch_submit(
             " use transcribe-batch-collect"
         )
     transcripts_path = review / "transcripts.json"
-    heard: dict[str, str] = read_json(transcripts_path) if transcripts_path.exists() else {}
+    heard: dict[str, str] = (
+        _load_transcripts_map(transcripts_path) if transcripts_path.exists() else {}
+    )
     todo = [key for key in expected if key not in heard]
     if not todo:
         print("All clips in this review folder are already transcribed.")
@@ -834,9 +928,10 @@ def transcribe_batch_submit(
     est = estimate_stt_usd(total_seconds, len(todo), active_model, tier="paid", mode="batch")
     budget = BudgetTracker(max_budget_usd)
     budget.reserve(est, tier="paid", description=f"STT batch {active_model}")
+    group_size = 1 if active_model == TRANSCRIBE_DEDICATED_MODEL else TRANSCRIBE_GROUP
     groups = {
-        f"group-{index}": todo[start : start + TRANSCRIBE_GROUP]
-        for index, start in enumerate(range(0, len(todo), TRANSCRIBE_GROUP))
+        f"group-{index}": todo[start : start + group_size]
+        for index, start in enumerate(range(0, len(todo), group_size))
     }
     api = api_key("paid")
     display = f"appforkids-transcribe-{uuid.uuid4().hex[:12]}"
@@ -879,9 +974,14 @@ def transcribe_batch_submit(
 
 
 def transcribe_batch_collect(
-    review: Path, job: str | None = None, *, language: SpeechLanguage | None = None
+    review: Path,
+    job: str | None = None,
+    *,
+    language: SpeechLanguage | None = None,
+    engine: SpeechEngine | None = None,
 ) -> list[str]:
     """Check a queued transcription Batch job; once done, save transcripts.json and flag diffs."""
+    _require_gemini_engine(engine, "transcribe-batch-collect")
     active_language = language or LANGUAGE
     state_path = review / "transcribe-batch.json"
     state = read_json(state_path)
@@ -890,8 +990,16 @@ def transcribe_batch_collect(
         not isinstance(state["display"], str)
         or not isinstance(state["model"], str)
         or not isinstance(state["groups"], dict)
+        or any(
+            not isinstance(gk, str)
+            or not gk
+            or not isinstance(gv, list)
+            or not all(isinstance(item, str) and item for item in gv)
+            for gk, gv in state["groups"].items()
+        )
     ):
         raise DataError(f"{state_path}: invalid transcription batch state types")
+    _validate_batch_language(state, active_language, state_path)
     name = state.get("job") or job
     if not name or (job and job != name):
         raise DataError(f"Find the job named {state['display']} and pass its name with --job")
@@ -908,9 +1016,11 @@ def transcribe_batch_collect(
     if status.get("error"):
         raise DataError(f"{name}: {status['error'].get('message', 'batch failed')}")
 
-    expected = read_json(review / "review.json")
+    expected = _load_review_entries(review / "review.json")
     transcripts_path = review / "transcripts.json"
-    heard: dict[str, str] = read_json(transcripts_path) if transcripts_path.exists() else {}
+    heard: dict[str, str] = (
+        _load_transcripts_map(transcripts_path) if transcripts_path.exists() else {}
+    )
     groups: dict[str, list[str]] = state["groups"]
     missing = [key for key in groups if any(clip not in heard for clip in groups[key])]
     for row in gemini_batch.results(api, status):
@@ -919,8 +1029,15 @@ def transcribe_batch_collect(
             continue
         clip_keys = groups[row_key]
         try:
-            texts = gemini_speech.parse_transcript_response(row["response"], len(clip_keys))
-        except (KeyError, IndexError, TypeError, ValueError) as error:
+            if state["model"] == TRANSCRIBE_DEDICATED_MODEL:
+                if len(clip_keys) != 1:
+                    raise DataError(
+                        f"{row_key}: {TRANSCRIBE_DEDICATED_MODEL} expects 1 clip per row"
+                    )
+                texts = [gemini_speech.parse_transcribe_v1_response(row["response"]).text]
+            else:
+                texts = gemini_speech.parse_transcript_response(row["response"], len(clip_keys))
+        except (KeyError, IndexError, TypeError, ValueError, DataError) as error:
             print(f"{row_key}: {error}", file=sys.stderr)
             continue
         heard.update(zip(clip_keys, texts, strict=True))
@@ -946,11 +1063,20 @@ def _load_clip_targets(target: Path) -> tuple[dict[str, dict[str, Any]], bool]:
     manifest_path = target / "manifest.json"
     if manifest_path.exists():
         manifest = read_json(manifest_path)
-        clips = manifest.get("clips")
-        if not isinstance(clips, dict):
+        if not isinstance(manifest, dict) or not isinstance(manifest.get("clips"), dict):
             raise DataError(f"{manifest_path}: expected clips object")
+        clips = manifest["clips"]
+        for clip_key, entry in clips.items():
+            if (
+                not isinstance(clip_key, str)
+                or not clip_key
+                or not isinstance(entry, dict)
+                or not isinstance(entry.get("text"), str)
+                or not entry["text"].strip()
+            ):
+                raise DataError(f"{manifest_path}: {clip_key!r}: clip must include non-empty text")
         return clips, True
-    return read_json(target / "review.json"), False
+    return _load_review_entries(target / "review.json"), False
 
 
 def _resolve_state_dir(target: Path, state_dir: Path | None) -> Path:
@@ -987,16 +1113,23 @@ def _stamp_manifest_language_checks(
     language: SpeechLanguage,
 ) -> int:
     manifest = read_json(manifest_path)
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("clips"), dict):
+        raise DataError(f"{manifest_path}: expected clips object")
     clips = manifest["clips"]
     updated = 0
     for clip_key, entry in clips.items():
+        if not isinstance(entry, dict) or not isinstance(entry.get("text"), str):
+            raise DataError(f"{manifest_path}: {clip_key!r}: clip must include text")
+        approval = entry.get("approval")
+        if not isinstance(approval, dict):
+            raise DataError(f"{manifest_path}: {clip_key!r}: clip missing approval object")
         record = results.get(clip_key)
         if not isinstance(record, dict):
             continue
         heard = Heard(text=record["transcript"], language=record["language"])
         if evaluate_language_check(entry["text"], heard, language) is not None:
             continue
-        entry["approval"]["languageCheck"] = {
+        approval["languageCheck"] = {
             "engine": record["engine"],
             "model": record["model"],
             "heard": record["language"],
@@ -1025,7 +1158,9 @@ def language_check(
     work_dir = _resolve_state_dir(target, state_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
     results_path = work_dir / "language-check.json"
-    results: dict[str, dict[str, Any]] = read_json(results_path) if results_path.exists() else {}
+    results: dict[str, dict[str, Any]] = (
+        _load_language_check_results(results_path) if results_path.exists() else {}
+    )
     todo = [key for key in expected if key not in results]
 
     budget: BudgetTracker | None = None
@@ -1095,8 +1230,10 @@ def language_check_batch_submit(
     max_budget_usd: float | None = None,
     state_dir: Path | None = None,
     language: SpeechLanguage | None = None,
+    engine: SpeechEngine | None = None,
 ) -> None:
     """Queue a Paid Batch job (1 clip/row) to run unhinted spoken-language checks."""
+    _require_gemini_engine(engine, "language-check-batch-submit")
     active_language = language or LANGUAGE
     expected, _ = _load_clip_targets(target)
     work_dir = _resolve_state_dir(target, state_dir)
@@ -1109,7 +1246,9 @@ def language_check_batch_submit(
             "use language-check-batch-collect"
         )
     results_path = work_dir / "language-check.json"
-    results: dict[str, dict[str, Any]] = read_json(results_path) if results_path.exists() else {}
+    results: dict[str, dict[str, Any]] = (
+        _load_language_check_results(results_path) if results_path.exists() else {}
+    )
     todo = [key for key in expected if key not in results]
     if not todo:
         print("All clips are already language-checked.")
@@ -1165,14 +1304,24 @@ def language_check_batch_collect(
     state_dir: Path | None = None,
     language: SpeechLanguage | None = None,
     record_manifest: Path | None = None,
+    engine: SpeechEngine | None = None,
 ) -> list[str]:
     """Collect a queued spoken-language Batch job, save language-check.json, and flag mismatches."""
+    _require_gemini_engine(engine, "language-check-batch-collect")
     active_language = language or LANGUAGE
     expected, _ = _load_clip_targets(target)
     work_dir = _resolve_state_dir(target, state_dir)
     state_path = work_dir / "language-check-batch.json"
     state = read_json(state_path)
     fields(state, {"display", "model", "keys"}, {"job", "language"}, "language-check batch state")
+    if (
+        not isinstance(state["display"], str)
+        or not isinstance(state["model"], str)
+        or not isinstance(state["keys"], list)
+        or not all(isinstance(k, str) and k for k in state["keys"])
+    ):
+        raise DataError(f"{state_path}: invalid language-check batch state types")
+    _validate_batch_language(state, active_language, state_path)
     name = state.get("job") or job
     if not name or (job and job != name):
         raise DataError(f"Find the job named {state['display']} and pass its name with --job")
@@ -1190,7 +1339,9 @@ def language_check_batch_collect(
         raise DataError(f"{name}: {status['error'].get('message', 'batch failed')}")
 
     results_path = work_dir / "language-check.json"
-    results: dict[str, dict[str, Any]] = read_json(results_path) if results_path.exists() else {}
+    results: dict[str, dict[str, Any]] = (
+        _load_language_check_results(results_path) if results_path.exists() else {}
+    )
     pending = set(state["keys"]) - set(results)
     today = datetime.date.today().isoformat()
     for row in gemini_batch.results(api, status):
@@ -1388,7 +1539,7 @@ def main() -> int:
             return 0
         active_engine = get_engine(args.engine)
         if args.command == "batch-collect":
-            batch_collect(args.output, args.job, language=active_language)
+            batch_collect(args.output, args.job, language=active_language, engine=active_engine)
         elif args.command == "batch-submit":
             batch_submit(
                 read_texts(args.texts),
@@ -1396,6 +1547,7 @@ def main() -> int:
                 args.model,
                 max_budget_usd=args.max_budget_usd,
                 language=active_language,
+                engine=active_engine,
             )
         elif args.command == "transcribe-batch-submit":
             transcribe_batch_submit(
@@ -1403,9 +1555,12 @@ def main() -> int:
                 args.model,
                 max_budget_usd=args.max_budget_usd,
                 language=active_language,
+                engine=active_engine,
             )
         elif args.command == "transcribe-batch-collect":
-            flagged = transcribe_batch_collect(args.review, args.job, language=active_language)
+            flagged = transcribe_batch_collect(
+                args.review, args.job, language=active_language, engine=active_engine
+            )
             if flagged:
                 print(f"Regenerate or review: {', '.join(flagged)}", file=sys.stderr)
                 return 1
@@ -1446,6 +1601,7 @@ def main() -> int:
                 max_budget_usd=args.max_budget_usd,
                 state_dir=args.state_dir,
                 language=active_language,
+                engine=active_engine,
             )
         elif args.command == "language-check-batch-collect":
             flagged = language_check_batch_collect(
@@ -1454,6 +1610,7 @@ def main() -> int:
                 state_dir=args.state_dir,
                 language=active_language,
                 record_manifest=args.record_manifest,
+                engine=active_engine,
             )
             if flagged:
                 print(f"Flagged by language check: {', '.join(flagged)}", file=sys.stderr)
@@ -1461,7 +1618,13 @@ def main() -> int:
         else:
             texts = read_texts(args.texts)
             if args.command == "plan":
-                plan(texts, args.model, args.batch_characters, language=active_language)
+                plan(
+                    texts,
+                    args.model,
+                    args.batch_characters,
+                    language=active_language,
+                    engine=active_engine,
+                )
             else:
                 if args.rpm is not None:
                     set_rpm(args.rpm)

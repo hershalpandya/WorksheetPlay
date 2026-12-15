@@ -413,19 +413,13 @@ def _synthesize_with_failover(
         tracker: BudgetTracker | None,
         extra_std: float,
     ) -> bytes:
-        if tracker is not None and extra_std > 0:
-            return synthesize(
-                text,
-                key,
-                model,
-                language=language,
-                tier=tier,
-                service_tier=effective_service,
-                budget=tracker,
-                extra_standard_usd=extra_std,
-            )
+        extra: dict[str, Any] = (
+            {"budget": tracker, "extra_standard_usd": extra_std}
+            if tracker is not None and extra_std > 0
+            else {}
+        )
         return synthesize(
-            text, key, model, language=language, tier=tier, service_tier=effective_service
+            text, key, model, language=language, tier=tier, service_tier=effective_service, **extra
         )
 
     return _run_on_ladder(
@@ -790,18 +784,15 @@ class GeminiEngine:
         active_keys = keys if keys is not None else live_keys(chain)
         active_budget = budget if budget is not None else BudgetTracker(max_budget_usd)
         svc = cast(ServiceTier, service_tier)
-        if not allow_split:
-            return synthesize_group(
-                group,
-                active_keys,
-                chain,
-                language=language,
-                service_tier=svc,
-                budget=active_budget,
-                allow_split=False,
-            )
+        extra: dict[str, Any] = {} if allow_split else {"allow_split": False}
         return synthesize_group(
-            group, active_keys, chain, language=language, service_tier=svc, budget=active_budget
+            group,
+            active_keys,
+            chain,
+            language=language,
+            service_tier=svc,
+            budget=active_budget,
+            **extra,
         )
 
     def transcribe_group(
@@ -842,17 +833,11 @@ class GeminiEngine:
             tracker: BudgetTracker | None,
             extra_std: float,
         ) -> list[Heard]:
-            if tracker is not None and extra_std > 0:
-                return transcribe_group(
-                    clips,
-                    language,
-                    picked_model,
-                    key,
-                    tier=tier,
-                    service_tier=effective_service,
-                    budget=tracker,
-                    extra_standard_usd=extra_std,
-                )
+            extra: dict[str, Any] = (
+                {"budget": tracker, "extra_standard_usd": extra_std}
+                if tracker is not None and extra_std > 0
+                else {}
+            )
             return transcribe_group(
                 clips,
                 language,
@@ -860,6 +845,7 @@ class GeminiEngine:
                 key,
                 tier=tier,
                 service_tier=effective_service,
+                **extra,
             )
 
         heard, _ = _run_on_ladder(

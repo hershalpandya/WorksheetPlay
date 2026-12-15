@@ -52,6 +52,12 @@ depends on.
 - **Language check** — the unhinted, verbatim 1-clip spoken-language check
   (`read_aloud.py language-check`) that verifies each clip's spoken pronunciation matches the app's
   `primary_language` and avoids cross-language look-alikes before bundling (`approval.languageCheck`).
+- **Carrier phrase** — a short natural phrase (`SpeechLanguage.carrier_prefix`) prepended in
+  `generate --carrier` to anchor stubborn lone words in the target language before slicing out only
+  the trailing target clip without falling back to an un-anchored call.
+- **Ambiguous short word** — a guarded `approval.languageCheck.status = "ambiguous-short-word"`
+  exception limited to `<= 2` word clips recorded with `settings.language == speech_code` whose
+  hinted transcription passes after `--carrier` and whose unhinted language tag remains ambiguous.
 - **Speech language** — what read-aloud knows about one language: its engine `speech_code`, style
   line, voice-instruction guard, transcription rules, homophones, look-alikes, and `risky_alone`
   words. Part of its language pack.

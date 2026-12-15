@@ -16,9 +16,12 @@ Belgian French (`speech_code="fr-FR"`) for Petits Pas, Flemish Dutch (`speech_co
 Kleine Stapjes, and Indian English (`speech_code="en-IN"`) for Little Steps. Both of those hold
 clips for the planet and fraction games; their app buttons have none yet.
 `scripts/languages.py` picks it from the app's locale.
-Every TTS and STT call sends `speech_code` as an API parameter (`speechConfig.languageCode` on
-Batch, `speech_config[].language` on live Interactions; see [Speech engines](speech-engines.md) and
-[ADR 0012](adr/0012-speech-language-is-a-parameter.md)), never left to prompt text.
+Every TTS call and `gemini-transcribe-1` STT call sends `speech_code` as an API parameter
+(`speechConfig.languageCode` on Batch, `speech_config[].language` on live Interactions,
+`audioTranscriptionConfig.languageCodes` on `gemini-transcribe-1`; see
+[Speech engines](speech-engines.md) and [ADR 0012](adr/0012-speech-language-is-a-parameter.md)),
+never left to TTS prompt text (`gemini-3.5-flash-lite` transcription falls back to
+`transcribe_prompt`, and unhinted `language-check` omits all language hints).
 A clip's approved settings carry its `engine`, `language` and style line, so a clip recorded for
 one app does not pass another app's check. The app
 itself never calls Gemini: it plays the approved MP3s bundled in the APK, offline. The maintainer

@@ -1365,6 +1365,15 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
             with self.assertRaisesRegex(ReleaseError, "unsupported voice settings"):
                 read_aloud.check(audio, fr, require_language_check=True)
 
+            missing_lang_with_engine = {
+                key: value for key, value in read_aloud.SETTINGS.items() if key != "language"
+            }
+            manifest["clips"]["welcome"]["settings"] = missing_lang_with_engine
+            approval["settings"] = missing_lang_with_engine
+            (audio / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ReleaseError, "unsupported voice settings"):
+                read_aloud.check(audio, fr, require_language_check=True)
+
     def test_carrier_phrase_anchoring_keeps_second_piece_and_never_falls_back_alone(self) -> None:
         fr = languages.speech_for_app("petits-pas")
         engine = FakeSpeechEngine()
@@ -1484,3 +1493,180 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
             (audio / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
             with self.assertRaisesRegex(ReleaseError, "requires settings.language"):
                 read_aloud.check(audio, nl, require_language_check=True)
+
+    def test_transcribe_batch_supports_transcribe_v1_one_clip_per_row(self) -> None:
+        fr = languages.speech_for_app("petits-pas")
+        with tempfile.TemporaryDirectory() as directory:
+            review = Path(directory)
+            for clip_key in ("salut", "merci"):
+                (review / f"{clip_key}.mp3").write_bytes(MP3_FRAME * 2)
+            (review / "review.json").write_text(
+                json.dumps({"salut": {"text": "Bonjour."}, "merci": {"text": "Merci."}}),
+                encoding="utf-8",
+            )
+            uploaded: list[dict[str, Any]] = []
+
+            def fake_upload(_key: str, _display: str, rows: Any) -> str:
+                uploaded.extend(rows)
+                return "files/src"
+
+            responses = [
+                {
+                    "key": "group-0",
+                    "response": {
+                        "candidates": [
+                            {
+                                "content": {
+                                    "parts": [
+                                        {
+                                            "audioTranscription": {
+                                                "text": "Bonjour.",
+                                                "languageCode": "fr-FR",
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                },
+                {
+                    "key": "group-1",
+                    "response": {
+                        "candidates": [
+                            {
+                                "content": {
+                                    "parts": [
+                                        {
+                                            "audioTranscription": {
+                                                "text": "Merci.",
+                                                "languageCode": "fr-FR",
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                },
+            ]
+            with (
+                patch.object(read_aloud, "api_key", return_value="paid-key"),
+                patch.object(gemini_batch, "upload", side_effect=fake_upload),
+                patch.object(gemini_batch, "submit", return_value="batches/tv1"),
+                patch.object(
+                    gemini_batch,
+                    "status",
+                    return_value={
+                        "done": True,
+                        "metadata": {
+                            "state": "BATCH_STATE_SUCCEEDED",
+                            "displayName": "",
+                        },
+                    },
+                ) as status_mock,
+                patch.object(gemini_batch, "results", return_value=responses),
+                patch("sys.stdout", new_callable=io.StringIO),
+            ):
+                read_aloud.transcribe_batch_submit(
+                    review,
+                    gemini_speech.TRANSCRIBE_DEDICATED_MODEL,
+                    max_budget_usd=0.05,
+                    language=fr,
+                )
+                self.assertEqual(2, len(uploaded))
+                self.assertEqual(
+                    ["fr-FR"],
+                    uploaded[0]["request"]["generationConfig"]["audioTranscriptionConfig"][
+                        "languageCodes"
+                    ],
+                )
+                state = read_json(review / "transcribe-batch.json")
+                status_mock.return_value["metadata"]["displayName"] = state["display"]
+                flagged = read_aloud.transcribe_batch_collect(review, language=fr)
+            self.assertEqual([], flagged)
+            self.assertEqual(
+                {"salut": "Bonjour.", "merci": "Merci."}, read_json(review / "transcripts.json")
+            )
+
+    def test_batch_collect_commands_reject_mismatched_app_language_and_bad_keys(self) -> None:
+        fr = languages.speech_for_app("petits-pas")
+        nl = languages.speech_for_app("kleine-stapjes")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "batch.json").write_text(
+                json.dumps(
+                    {
+                        "display": "d",
+                        "model": read_aloud.DEFAULT_MODEL,
+                        "language": fr.speech_code,
+                        "texts": {"a": "Un"},
+                        "aliases": {"a": "a"},
+                        "job": "batches/1",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ReleaseError, "saved batch language 'fr-FR'.*'nl-NL'"):
+                read_aloud.batch_collect(root, language=nl)
+
+            (root / "review.json").write_text(json.dumps({"a": {"text": "Un"}}), encoding="utf-8")
+            (root / "transcribe-batch.json").write_text(
+                json.dumps(
+                    {
+                        "display": "d",
+                        "model": read_aloud.TRANSCRIBE_MODEL,
+                        "language": fr.speech_code,
+                        "groups": {"group-0": ["a"]},
+                        "job": "batches/2",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ReleaseError, "saved batch language 'fr-FR'.*'nl-NL'"):
+                read_aloud.transcribe_batch_collect(root, language=nl)
+
+            (root / "language-check-batch.json").write_text(
+                json.dumps(
+                    {
+                        "display": "d",
+                        "model": gemini_speech.LANGUAGE_CHECK_MODEL,
+                        "language": fr.speech_code,
+                        "keys": "not-a-list",
+                        "job": "batches/3",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ReleaseError, "invalid language-check batch state types"):
+                read_aloud.language_check_batch_collect(root, language=fr)
+
+            (root / "language-check-batch.json").write_text(
+                json.dumps(
+                    {
+                        "display": "d",
+                        "model": gemini_speech.LANGUAGE_CHECK_MODEL,
+                        "language": fr.speech_code,
+                        "keys": ["a"],
+                        "job": "batches/3",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ReleaseError, "saved batch language 'fr-FR'.*'nl-NL'"):
+                read_aloud.language_check_batch_collect(root, language=nl)
+
+            fake_engine = FakeSpeechEngine()
+            with self.assertRaisesRegex(ReleaseError, "supports only the 'gemini'"):
+                read_aloud.plan(
+                    {"a": "Un"}, read_aloud.DEFAULT_MODEL, 600, language=fr, engine=fake_engine
+                )
+            with self.assertRaisesRegex(ReleaseError, "supports only the 'gemini'"):
+                read_aloud.batch_submit(
+                    {"a": "Un"},
+                    root / "out",
+                    read_aloud.DEFAULT_MODEL,
+                    max_budget_usd=0.05,
+                    language=fr,
+                    engine=fake_engine,
+                )

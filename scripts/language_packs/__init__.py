@@ -12,8 +12,12 @@ from dataclasses import dataclass, field
 from typing import Any
 
 
-def _normalized_words(text: str) -> list[str]:
+def normalized_words(text: str) -> list[str]:
+    """Lowercase word tokens with typographic apostrophes normalized."""
     return re.findall(r"[\w']+", text.lower().replace("’", "'"))
+
+
+_normalized_words = normalized_words
 
 
 @dataclass(frozen=True)

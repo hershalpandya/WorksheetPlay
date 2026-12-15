@@ -52,6 +52,7 @@ class SpeechEngine(Protocol):
         max_budget_usd: float | None = None,
         service_tier: str = "flex",
         rpm_override: float | None = None,
+        allow_split: bool = True,
     ) -> list[tuple[bytes, str]]:
         """Synthesize one group of texts in `language`; return `(wav_bytes, used_model)` per text."""
         ...

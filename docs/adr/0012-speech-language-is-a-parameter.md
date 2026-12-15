@@ -17,9 +17,10 @@ the French-prompted transcript check accepted English-pronounced clips (« elles
 1. **Speech language is a structured parameter, never prompt text.** Every `SpeechLanguage` in
    `scripts/language_packs/` declares an engine-supported BCP-47 `speech_code` (`fr-FR`, `nl-NL`,
    `en-IN`), verified against provider docs and live probes and recorded in
-   [Speech engines and language parameters](../speech-engines.md). Every TTS and STT call passes
-   this parameter via the provider API; agents never rely on prompt phrasing to keep speech in the
-   target language.
+   [Speech engines and language parameters](../speech-engines.md). Every TTS call and
+   `gemini-transcribe-1` STT call passes this parameter via the provider API (`gemini-3.5-flash-lite`
+   hinted transcription falls back to `transcribe_prompt`, and unhinted `language-check` omits
+   language hints); agents never rely on prompt phrasing to keep synthesized speech in the target language.
 2. **Spoken-language check gates every bundled clip.** Before a clip can be bundled, it must pass an
    unhinted, verbatim spoken-language check (`read_aloud.py language-check`, 1 clip per request)
    confirming the detected primary language matches `SpeechLanguage.primary_language` and the
