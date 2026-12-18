@@ -18,7 +18,7 @@ buildscript {
 plugins {
     id 'com.android.application' version '9.5.3'
     id 'jacoco'
-    id 'io.github.takahirom.roborazzi' version '1.81.0'
+    id 'io.github.takahirom.roborazzi' version '1.82.0'
 }
 
 def jacocoVersion = '0.8.16'
