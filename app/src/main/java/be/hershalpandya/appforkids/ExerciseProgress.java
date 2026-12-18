@@ -13,9 +13,15 @@ final class ExerciseProgress {
   final int questionIndex;
   final GameRound.Feedback questionFeedback;
   final List<Integer> attempts;
-  final List<Integer> matchedPairs;
-  final int selectedPair;
-  final String matchingFeedback;
+
+  /** A board's done tiles (matched pairs or sorted items), in the order they were done. */
+  final List<Integer> boardDone;
+
+  /** A board's chosen tile, or -1. */
+  final int boardSelected;
+
+  /** A board's last message: the hint for the chosen tile, or the one for the tile done last. */
+  final String boardFeedback;
 
   /** Seconds played so far; 0 when saved by a build that did not time play. */
   final int seconds;
@@ -32,9 +38,9 @@ final class ExerciseProgress {
       int questionIndex,
       GameRound.Feedback questionFeedback,
       List<Integer> attempts,
-      List<Integer> matchedPairs,
-      int selectedPair,
-      String matchingFeedback,
+      List<Integer> boardDone,
+      int boardSelected,
+      String boardFeedback,
       List<Integer> order,
       List<Integer> variants,
       int seconds) {
@@ -43,9 +49,9 @@ final class ExerciseProgress {
     this.questionIndex = questionIndex;
     this.questionFeedback = questionFeedback;
     this.attempts = List.copyOf(attempts);
-    this.matchedPairs = List.copyOf(matchedPairs);
-    this.selectedPair = selectedPair;
-    this.matchingFeedback = matchingFeedback;
+    this.boardDone = List.copyOf(boardDone);
+    this.boardSelected = boardSelected;
+    this.boardFeedback = boardFeedback;
     this.order = List.copyOf(order);
     this.variants = List.copyOf(variants);
     this.seconds = seconds;
@@ -58,9 +64,9 @@ final class ExerciseProgress {
         questionIndex,
         questionFeedback,
         attempts,
-        matchedPairs,
-        selectedPair,
-        matchingFeedback,
+        boardDone,
+        boardSelected,
+        boardFeedback,
         order,
         variants,
         Math.max(0, played));
@@ -128,9 +134,8 @@ final class ExerciseProgress {
   }
 
   /**
-   * A sorting round's place. It keeps the board fields matching uses: the sorted items in {@code
-   * matchedPairs}, the chosen item in {@code selectedPair} and the hint in {@code
-   * matchingFeedback}.
+   * A sorting round's place. It uses the same board fields as matching: the sorted items in {@code
+   * boardDone}, the chosen item in {@code boardSelected} and the hint in {@code boardFeedback}.
    */
   static ExerciseProgress sorting(
       int revision,
@@ -165,9 +170,11 @@ final class ExerciseProgress {
     value.put("questionIndex", questionIndex);
     value.put("questionFeedback", questionFeedback.name());
     value.put("attempts", array(attempts));
-    value.put("matchedPairs", array(matchedPairs));
-    value.put("selectedPair", selectedPair);
-    if (matchingFeedback != null) value.put("matchingFeedback", matchingFeedback);
+    // The board keys keep their historical names (matching's) so children's saved places still
+    // load.
+    value.put("matchedPairs", array(boardDone));
+    value.put("selectedPair", boardSelected);
+    if (boardFeedback != null) value.put("matchingFeedback", boardFeedback);
     if (!order.isEmpty()) value.put("order", array(order));
     if (!variants.isEmpty()) value.put("variants", array(variants));
     if (seconds > 0) value.put("seconds", seconds);

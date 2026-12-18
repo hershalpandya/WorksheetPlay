@@ -105,6 +105,12 @@ Track CI on the merge candidate. Diagnose failures, retry transient failures, an
 affected by fixes. Record which acceptance items passed, which still need evidence, and which I
 explicitly waived.
 
+Before the issue closes, whether by a merge with `Closes #n` or by hand, comment on it with the
+session's usage: read the plan limits with the app's usage tool (under Claude Code,
+`mcp__ccd_session_mgmt__get_usage`) and post the 5-hour limit's percent used (the usage card's
+current session), with the weekly limit and this session's context window beside it. Where the
+tool reports no plan limits, post what it does report and why.
+
 Honor any merge hold. Otherwise, when the required reviews, checks, and acceptance items are
 satisfied or explicitly waived, merge the PR if one is needed. Verify the issue is closed. If the
 merge didn't close it automatically, close it. Report the PR, merge result, the agent

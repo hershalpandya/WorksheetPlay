@@ -1477,9 +1477,6 @@ public final class MainActivity extends Activity {
     private final Button[] leftTiles = new Button[game.pairs.size()];
     private final Button[] rightTiles = new Button[game.pairs.size()];
 
-    /** Whether the last pairing was right; null before any, or after the screen is rebuilt. */
-    private Boolean lastMatchCorrect;
-
     MatchingBoard(LinearLayout content) {
       // The words on one side; what the child chose, feedback and the way out on the other.
       Panes panes = panes(content, 2, 3);
@@ -1566,7 +1563,6 @@ public final class MainActivity extends Activity {
       if (!matchingRound.match(index)) return;
       saveProgress();
       boolean correct = matchingRound.isMatched(index);
-      lastMatchCorrect = correct;
       refresh();
       if (hadKeyboardFocus && correct) {
         moveKeyboardFocus();
@@ -1616,8 +1612,10 @@ public final class MainActivity extends Activity {
       feedback.setText(message);
       setSymbol(feedback, matchingRound.feedbackPresentation().symbol());
       feedbackCard.setVisibility(message == null ? View.GONE : View.VISIBLE);
-      if (lastMatchCorrect != null) {
-        feedbackCard.setBackground(feedbackBackground(lastMatchCorrect));
+      if (message != null) {
+        // A retry hint keeps the word chosen; a right pair clears it. A rebuilt screen reads it so.
+        boolean correct = selected == MatchingRound.NO_SELECTION;
+        feedbackCard.setBackground(feedbackBackground(correct));
       }
       finish.setVisibility(complete ? View.VISIBLE : View.GONE);
       speakers.refresh();
