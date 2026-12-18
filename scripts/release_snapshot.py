@@ -14,7 +14,14 @@ from pathlib import Path
 from typing import Any
 
 from app_registry import AppProfile
-from game_format import CLASSIFICATION_STRINGS, AppVocabulary, classification_labels, validate_game
+from app_strings import AppStrings
+from game_format import (
+    CLASSIFICATION_STRINGS,
+    AppVocabulary,
+    classification_labels,
+    completion_message,
+    validate_game,
+)
 from jsonio import DataError, encoded, read_json
 
 ART = Path(__file__).resolve().parents[1] / "app/src/main/assets/art"
@@ -47,11 +54,7 @@ def fingerprint(payload: dict[str, Any]) -> str:
 def capture(game: dict[str, Any], vocabulary: AppVocabulary) -> dict[str, Any]:
     """Produce canonical, self-contained bytes for a validated game and its assets."""
     game = validate_game(json.loads(encoded(game)), "preview snapshot", vocabulary)
-    if "completionMessage" not in game:
-        key = {"matching": "completion_pairs", "sorting": "completion_sorting"}.get(
-            game["type"], "completion_questions"
-        )
-        game["completionMessage"] = vocabulary.strings({key})[key]
+    game["completionMessage"] = completion_message(game, AppStrings.load(vocabulary.app))
     game_id = game["id"]
     clips = {f"game-{game_id}-{part}" for part in ("title", "instructions")}
     # Story clips are optional: a line without one is captured as missing and gets no 🔊.

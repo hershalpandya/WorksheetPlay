@@ -119,6 +119,32 @@ class WorksheetDraftTest(unittest.TestCase):
         self.run_cli("check-preview", second)
         self.run_cli("check-preview", first)
 
+    def test_a_draft_without_a_completion_message_shows_the_app_default(self) -> None:
+        del self.game["completionMessage"]
+        self.write_game()
+        first = self.create()
+        key = (first.parent / "answer-key.md").read_text()
+        self.assertIn("- Completion: Bravo, tu as répondu à toutes les questions.", key)
+        self.run_cli("check-preview", first)
+
+    def test_a_failed_create_leaves_no_folder_and_can_be_retried(self) -> None:
+        # The folder and its intake are written before the revision, which fails here.
+        missing = self.base / "missing-review.md"
+        self.run_cli(
+            "create",
+            "--root",
+            self.root,
+            "--intake",
+            self.intake,
+            "--game",
+            self.game_file,
+            "--review",
+            missing,
+            ok=False,
+        )
+        self.assertEqual(list(self.root.rglob("intake.json")), [])
+        self.create()
+
     def test_revisions_saved_with_the_json_only_answer_key_still_check_and_revise(self) -> None:
         first = self.create()
         revision = first.parent

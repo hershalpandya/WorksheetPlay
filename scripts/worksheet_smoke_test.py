@@ -20,6 +20,7 @@ from android_screen import (
 )
 from app_registry import default_app_id, registry
 from app_strings import AppStrings
+from game_format import completion_message
 from preview_review import prepare
 from smoke_test import (
     ART_PROFILE_ASSETS,
@@ -248,7 +249,7 @@ def play_sorting_worksheet(fixture: Path) -> None:
         see(UI.text("sort_progress", sorted_count, count))
     touch(UI.text("finish"))
     see(UI.text("game_over"))
-    see(game["completionMessage"])
+    see(completion_message(game, UI))
     airplane_mode_is_on()
 
 

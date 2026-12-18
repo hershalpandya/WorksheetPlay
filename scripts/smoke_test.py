@@ -25,6 +25,7 @@ from android_screen import (
 )
 from app_registry import default_app_id, registry
 from app_strings import AppStrings
+from game_format import completion_message
 
 # The app under test; its controls are found by the app's own strings and its starters by its
 # flavor's smoke-test.json, or by its own walk in DETAILED_WALKS below.
@@ -721,7 +722,7 @@ def play_choices(game: dict[str, Any]) -> None:
         described(UI.quantity("points_won", won, won, score, maximum))
         tap(UI.text("next" if number < count else "finish"))
     visible(UI.text("game_over"))
-    visible(game["completionMessage"])
+    visible(completion_message(game, UI))
 
 
 def play_pairs(game: dict[str, Any]) -> None:
@@ -748,7 +749,7 @@ def play_pairs(game: dict[str, Any]) -> None:
         described(UI.quantity("points_won", won, won, score, maximum))
     tap(UI.text("finish"))
     visible(UI.text("game_over"))
-    visible(game["completionMessage"])
+    visible(completion_message(game, UI))
 
 
 def open_child_chooser() -> None:
