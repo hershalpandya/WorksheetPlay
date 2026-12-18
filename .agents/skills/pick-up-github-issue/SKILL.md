@@ -1,6 +1,6 @@
 ---
 name: pick-up-github-issue
-description: Pick up a GitHub issue, ask for decisions before Go, then work autonomously through implementation, review, testing, merge, and closure.
+description: Pick up a GitHub issue, ask for decisions and a Haiku/Sonnet delegation plan before Go, then orchestrate subagents autonomously through implementation, review, testing, merge, and closure.
 ---
 
 # Pick up a GitHub issue
@@ -14,8 +14,13 @@ Ask only for decisions or actions that need me. Give a recommended default where
 clickable choices when supported. Ask one question at a time when the answer changes what you ask
 next.
 
-Keep this phase read-only. If there are no questions, say so and wait for **Go**. A lone **Go**
-accepts the defaults you stated. An explicit instruction to start counts as Go.
+Draft the **delegation plan** (see [Orchestration](#orchestration)): the tasks the issue breaks
+into, each with its model and whether it runs in parallel. Show it with your questions, as a short
+table.
+
+Keep this phase read-only. If there are no questions, say so, show the plan and wait for **Go**. A
+lone **Go** accepts the defaults and the delegation plan you stated. An explicit instruction to
+start counts as Go.
 
 ## After Go
 
@@ -40,6 +45,33 @@ fix and review again.
 Before any Gemini call, follow `$gemini-calls`. For a `$create-game` run, Go authorizes Gemini
 calls within that skill's spending cap. For other issues, ask me in chat with the model, call
 count and estimated cost and wait for my yes. Keep going on independent work while you wait.
+
+### Orchestration
+
+You are the **orchestrator**: you plan, delegate, integrate and own the result. Subagents do the
+work, on the cheapest model that can do each task well. Pass the model explicitly on each Agent
+call.
+
+| Model      | Give it                                                               | Examples                                                                                                                                                                                 |
+| ---------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Haiku**  | Mechanical, read-only or fully specified work with a checkable result | Find files and call sites, read logs or CI output, run the deterministic checks and report failures, apply a rename or a written-out edit, set labels, check that an issue closed        |
+| **Sonnet** | Bounded work that needs judgment within a clear brief                 | Implement a slice with its tests, write a failing test, fix a diagnosed bug, the `$code-review` Spec and Standards reviewers, approval reviews, emulator runs, language reviews, PR body |
+| **You**    | Work whose cost of error is high or that needs the whole picture      | Design choices, unclear diagnosis, splitting the work, merging results, final verification, the merge                                                                                    |
+
+When unsure between two tiers, pick the cheaper one and escalate on failure.
+
+**Delegate.** Give each subagent a self-contained brief: the goal, the files it may touch, what
+done looks like, and what to report back. Run independent tasks in parallel. Two writers never
+touch the same files at once; tasks that share files run one after the other.
+
+**Escalate.** When a subagent's result is wrong, incomplete or unsure, retry once on the next tier
+up (Haiku → Sonnet → you) with what went wrong. Record escalations in the PR.
+
+**Assimilate.** Read every result and diff yourself before building on it. Combine the pieces into
+one coherent change, resolve conflicts between them, and run the checks on the whole. The result is
+one finished piece of work, as if one developer wrote it.
+
+Update the delegation plan when the work turns out different, and note the change in the PR.
 
 ### Required skills
 
@@ -73,6 +105,6 @@ explicitly waived.
 Honor any merge hold. Otherwise, when the required reviews, checks, and acceptance items are
 satisfied or explicitly waived, merge the PR if one is needed. Verify the issue is closed. If the
 merge didn't close it automatically, close it. Report the PR, merge result, the agent
-approvals you recorded, and any outstanding work. If something only I can do blocks the issue,
-such as typing the signing password, ask for that specific action and keep going on independent
-work.
+approvals you recorded, which model did which task, and any outstanding work. If something only I
+can do blocks the issue, such as typing the signing password, ask for that specific action and keep
+going on independent work.
