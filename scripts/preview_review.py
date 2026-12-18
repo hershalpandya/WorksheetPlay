@@ -12,7 +12,8 @@ from typing import Any
 from zipfile import ZipFile
 
 from app_registry import app_of, default_app_id, registry
-from game_format import AppVocabulary
+from app_strings import AppStrings
+from game_format import AppVocabulary, completion_message
 from jsonio import DataError, encoded, fields, nonempty, read_json
 from release_snapshot import capture, opened, verify_preview_apk
 from worksheet_drafts import DraftError, check_preview, checked_draft, drafting_app, private
@@ -80,7 +81,8 @@ def asset_inputs(game: Any) -> dict[str, str]:
             for item in value.values():
                 visit(item)
 
-    visit(game)
+    # A completion clip records the message the app shows, its default when the game has none.
+    visit({**game, "completionMessage": completion_message(game, AppStrings.load(app))})
     if "app" in game:
         payload = capture(game, AppVocabulary.for_app(game["app"]))["snapshot"]
         for name, value in payload["assets"].items():

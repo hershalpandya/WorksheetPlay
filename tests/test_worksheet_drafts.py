@@ -5,11 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
-from unittest import mock
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
-import worksheet_drafts  # noqa: E402
 from game_format import GameError  # noqa: E402
 from worksheet_drafts import DraftError, answer_key, checked_draft, digest, json_bytes  # noqa: E402
 
@@ -130,11 +128,20 @@ class WorksheetDraftTest(unittest.TestCase):
         self.run_cli("check-preview", first)
 
     def test_a_failed_create_leaves_no_folder_and_can_be_retried(self) -> None:
-        with (
-            mock.patch.object(worksheet_drafts, "save_revision", side_effect=KeyError("boom")),
-            self.assertRaises(KeyError),
-        ):
-            worksheet_drafts.initialize(self.root, self.intake, self.game_file, self.review)
+        # The folder and its intake are written before the revision, which fails here.
+        missing = self.base / "missing-review.md"
+        self.run_cli(
+            "create",
+            "--root",
+            self.root,
+            "--intake",
+            self.intake,
+            "--game",
+            self.game_file,
+            "--review",
+            missing,
+            ok=False,
+        )
         self.assertEqual(list(self.root.rglob("intake.json")), [])
         self.create()
 
