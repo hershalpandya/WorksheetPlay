@@ -1,6 +1,5 @@
 package be.hershalpandya.appforkids;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -9,36 +8,33 @@ import java.util.List;
  * points by its tries (ADR 0007).
  */
 final class SortingRound implements Round {
-  static final int NO_SELECTION = -1;
+  static final int NO_SELECTION = BoardRound.NO_SELECTION;
 
-  private final int revision;
   private final List<GameDefinition.Item> items;
+  private final BoardRound board;
 
-  /** Which set of items this round sorts: 0 is the game's items, then its item variations. */
-  private final int variant;
-
-  /** Sorted items, in the order they were sorted. */
-  private final ArrayList<Integer> sorted;
-
-  private final int[] attempts;
-  private int selected;
-  private String feedback;
-
-  private SortingRound(
-      int revision,
-      List<GameDefinition.Item> items,
-      int variant,
-      ArrayList<Integer> sorted,
-      int[] attempts,
-      int selected,
-      String feedback) {
-    this.revision = revision;
+  private SortingRound(List<GameDefinition.Item> items, BoardRound board) {
     this.items = items;
-    this.variant = variant;
-    this.sorted = sorted;
-    this.attempts = attempts;
-    this.selected = selected;
-    this.feedback = feedback;
+    this.board = board;
+  }
+
+  private static BoardRound.Hints hints(List<GameDefinition.Item> items) {
+    return new BoardRound.Hints() {
+      @Override
+      public String retry(int tile) {
+        return items.get(tile).retryFeedback;
+      }
+
+      @Override
+      public String correct(int tile) {
+        return items.get(tile).correctFeedback;
+      }
+
+      @Override
+      public GamePresentation presentation(int tile, String role) {
+        return items.get(tile).presentation(role);
+      }
+    };
   }
 
   /** A round on one set of the game's items, chosen at random, with nothing sorted. */
@@ -47,13 +43,7 @@ final class SortingRound implements Round {
     int variant = forms == 1 ? 0 : GameRound.shuffler.nextInt(forms);
     List<GameDefinition.Item> items = game.itemForms.get(variant);
     return new SortingRound(
-        game.revision,
-        items,
-        variant,
-        new ArrayList<>(),
-        new int[items.size()],
-        NO_SELECTION,
-        null);
+        items, BoardRound.start(game.revision, variant, items.size(), hints(items)));
   }
 
   /** The round {@code progress} saved for {@code game}, or null when it does not fit the game. */
@@ -61,46 +51,22 @@ final class SortingRound implements Round {
     if (progress == null || progress.type != GameDefinition.Type.SORTING) return null;
     int variant = progress.variants.isEmpty() ? 0 : progress.variants.get(0);
     List<GameDefinition.Item> items = game.itemsFor(variant);
-    int selected = progress.selectedPair;
-    if (items.isEmpty()
-        || progress.attempts.size() != items.size()
-        || selected < NO_SELECTION
-        || selected >= items.size()) {
-      return null;
-    }
-    int[] attempts = new int[items.size()];
-    for (int i = 0; i < attempts.length; i++) attempts[i] = progress.attempts.get(i);
-    ArrayList<Integer> sorted = new ArrayList<>();
-    for (Integer index : progress.matchedPairs) {
-      if (index == null
-          || index < 0
-          || index >= items.size()
-          || index == selected
-          || sorted.contains(index)
-          || attempts[index] == 0) {
-        return null;
-      }
-      sorted.add(index);
-    }
-    String feedback = progress.matchingFeedback;
-    if (feedback != null) {
-      String expected =
-          selected != NO_SELECTION
-              ? items.get(selected).retryFeedback
-              : sorted.isEmpty() ? null : items.get(sorted.get(sorted.size() - 1)).correctFeedback;
-      if (!feedback.equals(expected)) return null;
-      if (selected != NO_SELECTION && attempts[selected] == 0) return null;
-    }
-    return new SortingRound(
-        progress.revision, items, variant, sorted, attempts, selected, feedback);
+    BoardRound board =
+        BoardRound.restore(
+            progress.revision,
+            variant,
+            items.size(),
+            hints(items),
+            progress.boardDone,
+            progress.attempts,
+            progress.boardSelected,
+            progress.boardFeedback);
+    return board == null ? null : new SortingRound(items, board);
   }
 
   @Override
   public ExerciseProgress progress() {
-    ArrayList<Integer> counts = new ArrayList<>();
-    for (int attempt : attempts) counts.add(attempt);
-    return ExerciseProgress.sorting(
-        revision, new ArrayList<>(sorted), counts, selected, feedback, variant);
+    return board.progress(GameDefinition.Type.SORTING);
   }
 
   List<GameDefinition.Item> items() {
@@ -108,39 +74,33 @@ final class SortingRound implements Round {
   }
 
   int variant() {
-    return variant;
+    return board.variant();
   }
 
   int selected() {
-    return selected;
+    return board.selected();
   }
 
   boolean isSorted(int item) {
-    return sorted.contains(item);
+    return board.isDone(item);
   }
 
   /** The item sorted last, or {@link #NO_SELECTION} before any. */
   int lastSorted() {
-    return sorted.isEmpty() ? NO_SELECTION : sorted.get(sorted.size() - 1);
+    return board.lastDone();
   }
 
   String feedbackMessage() {
-    return feedback;
+    return board.feedbackMessage();
   }
 
   GamePresentation feedbackPresentation() {
-    if (feedback == null) return GamePresentation.NONE;
-    if (selected != NO_SELECTION) return items.get(selected).presentation("retryFeedback");
-    if (sorted.isEmpty()) return GamePresentation.NONE;
-    return items.get(lastSorted()).presentation("correctFeedback");
+    return board.feedbackPresentation();
   }
 
   /** Chooses an item still waiting, which clears the last hint. */
   void select(int item) {
-    if (!isSorted(item)) {
-      selected = item;
-      feedback = null;
-    }
+    board.select(item);
   }
 
   /**
@@ -148,17 +108,9 @@ final class SortingRound implements Round {
    * hint when not. False when no item is chosen, so nothing happened.
    */
   boolean sort(int basket) {
+    int selected = board.selected();
     if (selected == NO_SELECTION) return false;
-    GameDefinition.Item item = items.get(selected);
-    attempts[selected]++;
-    if (item.basket == basket) {
-      sorted.add(selected);
-      selected = NO_SELECTION;
-      feedback = item.correctFeedback;
-    } else {
-      feedback = item.retryFeedback;
-    }
-    return true;
+    return board.attempt(items.get(selected).basket == basket);
   }
 
   /**
@@ -166,33 +118,26 @@ final class SortingRound implements Round {
    * won, or only the score while no item is chosen.
    */
   PointsLine pointsLine() {
-    int maximum = GameRound.maximum(items.size());
-    if (selected != NO_SELECTION) return PointsLine.atStake(attempts[selected], score(), maximum);
-    if (feedback != null && !sorted.isEmpty()) {
-      return PointsLine.won(attempts[lastSorted()], score(), maximum);
-    }
-    return PointsLine.scoreOnly(score(), maximum);
+    return board.pointsLine();
   }
 
   @Override
   public int score() {
-    int score = 0;
-    for (int index : sorted) score += GameRound.points(attempts[index]);
-    return score;
+    return board.score();
   }
 
   @Override
   public int answeredCount() {
-    return sorted.size();
+    return board.answeredCount();
   }
 
   @Override
   public int itemCount() {
-    return items.size();
+    return board.itemCount();
   }
 
   @Override
   public boolean isComplete() {
-    return sorted.size() == items.size();
+    return board.isComplete();
   }
 }
