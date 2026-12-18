@@ -40,6 +40,13 @@ MECHANIC_FIELDS = {
 
 CLASSIFICATION_STRINGS = {"subject_topics", "topic_separator", "subject_separator", "unclassified"}
 
+# The app string a game without `completionMessage` shows, as GameDefinition.java chooses it.
+COMPLETION_STRINGS = {
+    "tap-to-choose": "completion_questions",
+    "matching": "completion_pairs",
+    "sorting": "completion_sorting",
+}
+
 # A question or a matching game has at most four other forms, so five in all.
 MAX_VARIATIONS = 4
 
@@ -89,6 +96,13 @@ class AppVocabulary:
                 f"{self.app.folder / 'res/values/strings.xml'}: missing classification strings"
             )
         return {name: shown.strings[name] for name in names}
+
+
+def completion_message(game: dict[str, Any], strings: AppStrings) -> str:
+    """The message the game's completion screen shows: its own, or its app's default."""
+    if "completionMessage" in game:
+        return cast(str, game["completionMessage"])
+    return strings.text(COMPLETION_STRINGS[game["type"]])
 
 
 def classification_labels(game: dict[str, Any], source: object, vocabulary: AppVocabulary) -> str:

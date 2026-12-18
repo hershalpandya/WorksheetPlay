@@ -5,9 +5,11 @@ import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
+import worksheet_drafts  # noqa: E402
 from game_format import GameError  # noqa: E402
 from worksheet_drafts import DraftError, answer_key, checked_draft, digest, json_bytes  # noqa: E402
 
@@ -118,6 +120,23 @@ class WorksheetDraftTest(unittest.TestCase):
         self.assertIn("## Full definition", key)
         self.run_cli("check-preview", second)
         self.run_cli("check-preview", first)
+
+    def test_a_draft_without_a_completion_message_shows_the_app_default(self) -> None:
+        del self.game["completionMessage"]
+        self.write_game()
+        first = self.create()
+        key = (first.parent / "answer-key.md").read_text()
+        self.assertIn("- Completion: Bravo, tu as répondu à toutes les questions.", key)
+        self.run_cli("check-preview", first)
+
+    def test_a_failed_create_leaves_no_folder_and_can_be_retried(self) -> None:
+        with (
+            mock.patch.object(worksheet_drafts, "save_revision", side_effect=KeyError("boom")),
+            self.assertRaises(KeyError),
+        ):
+            worksheet_drafts.initialize(self.root, self.intake, self.game_file, self.review)
+        self.assertEqual(list(self.root.rglob("intake.json")), [])
+        self.create()
 
     def test_revisions_saved_with_the_json_only_answer_key_still_check_and_revise(self) -> None:
         first = self.create()

@@ -19,8 +19,9 @@ from pathlib import Path
 from typing import Any
 
 import languages
-from app_registry import AppProfile, registry
-from game_format import AppVocabulary, validate_game
+from app_registry import AppProfile, app_of, registry
+from app_strings import AppStrings
+from game_format import AppVocabulary, completion_message, validate_game
 from jsonio import DataError, read_json
 from worksheet_intake import resolve_intake
 
@@ -131,7 +132,7 @@ def readable_key(game: dict[str, Any]) -> str:
         *([f"- Story intro: {story['intro']}"] if story else []),
         f"- Instructions: {game['instructions']}",
         f"- Worked example: {game['workedExample']}",
-        f"- Completion: {game['completionMessage']}",
+        f"- Completion: {completion_message(game, AppStrings.load(registry().app(app_of(game))))}",
         *([f"- Story ending: {story['ending']}"] if story else []),
     ]
     for number, question in enumerate(game.get("questions", []), 1):
@@ -315,8 +316,9 @@ def initialize(root: Path, intake_path: Path, game_path: Path, review_path: Path
     try:
         (folder / "intake.json").write_bytes(json_bytes(resolved))
         return save_revision(folder, game_path, review_path, first=True)
-    except DraftError, DataError, OSError, ValueError:
-        # Do not leave an incomplete folder that could be mistaken for a draft.
+    except Exception:
+        # Whatever failed, do not leave an incomplete folder that could be mistaken for a draft
+        # and that would block the retry.
         shutil.rmtree(folder)
         raise
 
