@@ -115,8 +115,7 @@ final class BoardRound {
 
   /** The place to save for a board of {@code type}, in the fields both boards save in. */
   ExerciseProgress progress(GameDefinition.Type type) {
-    ArrayList<Integer> counts = new ArrayList<>();
-    for (int attempt : attempts) counts.add(attempt);
+    ArrayList<Integer> counts = attemptCounts();
     ArrayList<Integer> doneNow = doneItems();
     return type == GameDefinition.Type.SORTING
         ? ExerciseProgress.sorting(revision, doneNow, counts, selected, feedback, variant)

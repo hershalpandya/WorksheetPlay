@@ -37,6 +37,10 @@ depends on.
 - **Round** — one play of one game, whatever its mechanic: questions (`GameRound`), pairs
   (`MatchingRound`) or items to sort (`SortingRound`). A round scores itself and turns into the _saved place_ (`ExerciseProgress`)
   a child resumes from, after a rotation or from the catalogue.
+- **Board round** — what a matching round and a sorting round share (`BoardRound`): _tiles_ (a
+  pair's left word, or an item to sort) chosen one at a time and tried until done, each scored by
+  its tries. Its saved fields keep matching's JSON names (`matchedPairs`, `selectedPair`,
+  `matchingFeedback`) so older saved places still load.
 - **Story** — a game's optional `intro` and `ending` lines told by the clay snail, before and after
   play. It frames the task, has no name for the snail and promises no reward. Same in every app.
 - **Catalogue** — the games bundled in an app, listed in `assets/games/catalogue.json`.

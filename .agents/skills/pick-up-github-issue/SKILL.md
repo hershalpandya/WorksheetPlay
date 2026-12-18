@@ -106,9 +106,10 @@ affected by fixes. Record which acceptance items passed, which still need eviden
 explicitly waived.
 
 Before the issue closes, whether by a merge with `Closes #n` or by hand, comment on it with the
-session's usage: read the plan limits with the app's usage tool (`get_usage`) and post the 5-hour
-limit's percent used (the usage card's current session), with the weekly limit and this session's
-context window beside it. Where the tool reports no plan limits, post what it does report and why.
+session's usage: read the plan limits with the app's usage tool (under Claude Code,
+`mcp__ccd_session_mgmt__get_usage`) and post the 5-hour limit's percent used (the usage card's
+current session), with the weekly limit and this session's context window beside it. Where the
+tool reports no plan limits, post what it does report and why.
 
 Honor any merge hold. Otherwise, when the required reviews, checks, and acceptance items are
 satisfied or explicitly waived, merge the PR if one is needed. Verify the issue is closed. If the
