@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -33,8 +34,14 @@ class PublishError(Exception):
     pass
 
 
-def gh(*arguments: str, check: bool = True) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(["gh", *arguments], check=check, capture_output=True, text=True)
+# The part of subprocess.run that this script uses; tests pass a recording fake.
+Runner = Callable[..., subprocess.CompletedProcess[str]]
+
+
+def gh(
+    *arguments: str, check: bool = True, run: Runner = subprocess.run
+) -> subprocess.CompletedProcess[str]:
+    return run(["gh", *arguments], check=check, capture_output=True, text=True)
 
 
 def family_certificate() -> str:
@@ -73,12 +80,14 @@ def version_name_for_ref(ref: str, sha: str) -> str:
     raise PublishError(f"{ref}: publish only from main or a vMAJOR.MINOR.PATCH tag")
 
 
-def build(output: Path, version_code: int, ref: str, sha: str) -> None:
+def build(
+    output: Path, version_code: int, ref: str, sha: str, run: Runner = subprocess.run
+) -> None:
     version_name = version_name_for_ref(ref, sha)
     sdk_tools = Path(os.environ["ANDROID_HOME"]) / "build-tools/36.0.0"
     for app in built_apps():
         apk = output / f"{app.id}.apk"
-        subprocess.run(
+        run(
             [
                 sys.executable,
                 REPO / "scripts/release.py",
@@ -373,13 +382,14 @@ def publish(directory: Path, ref: str, sha: str, version_code: int) -> None:
     )
 
 
-def move_tag(tag: str, sha: str) -> None:
-    if gh("api", f"repos/{{owner}}/{{repo}}/git/ref/tags/{tag}", check=False).returncode == 0:
+def move_tag(tag: str, sha: str, run: Runner = subprocess.run) -> None:
+    lookup = gh("api", f"repos/{{owner}}/{{repo}}/git/ref/tags/{tag}", check=False, run=run)
+    if lookup.returncode == 0:
         reference = f"repos/{{owner}}/{{repo}}/git/refs/tags/{tag}"
-        gh("api", "-X", "PATCH", reference, "-f", f"sha={sha}", "-F", "force=true")
+        gh("api", "-X", "PATCH", reference, "-f", f"sha={sha}", "-F", "force=true", run=run)
     else:
         reference = "repos/{owner}/{repo}/git/refs"
-        gh("api", reference, "-f", f"ref=refs/tags/{tag}", "-f", f"sha={sha}")
+        gh("api", reference, "-f", f"ref=refs/tags/{tag}", "-f", f"sha={sha}", run=run)
 
 
 def upsert_release(
@@ -390,6 +400,7 @@ def upsert_release(
     *,
     existing: bool,
     flags: list[str],
+    run: Runner = subprocess.run,
 ) -> None:
     """Create the release of an existing tag, or upload APKs and update release metadata."""
     notes_file: Path | None = None
@@ -406,10 +417,10 @@ def upsert_release(
             described.extend(["--notes-file", str(notes_file)])
         described.extend(flags)
         if existing:
-            gh("release", "upload", tag, *files, "--clobber")
-            gh("release", "edit", tag, "--draft=false", *described)
+            gh("release", "upload", tag, *files, "--clobber", run=run)
+            gh("release", "edit", tag, "--draft=false", *described, run=run)
         else:
-            gh("release", "create", tag, *files, "--verify-tag", *described)
+            gh("release", "create", tag, *files, "--verify-tag", *described, run=run)
     finally:
         if notes_file is not None:
             notes_file.unlink(missing_ok=True)

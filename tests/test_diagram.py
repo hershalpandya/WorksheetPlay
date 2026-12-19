@@ -337,5 +337,14 @@ class ApprovalTest(unittest.TestCase):
                 game_art.check(art, root / "app/src/main")
 
 
+class CommittedProgramsTest(unittest.TestCase):
+    """The build's checkArt task runs only for a flavor not packaged from approvals, and the
+    release staging checks pictures alone, so this is what catches a stray program."""
+
+    def test_every_bundled_picture_and_program_is_approved(self) -> None:
+        with contextlib.redirect_stdout(io.StringIO()):
+            game_art.check(game_art.ART, game_art.programs_root(game_art.ART))
+
+
 if __name__ == "__main__":
     unittest.main()

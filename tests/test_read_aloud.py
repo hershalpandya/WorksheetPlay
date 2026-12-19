@@ -41,6 +41,11 @@ MP3_FRAME = bytes.fromhex("fff364c4") + bytes(140)
 SETTINGS = read_aloud.SETTINGS
 
 
+def heard_record(audio: bytes, text: str) -> dict[str, str]:
+    """A transcripts.json entry for a clip whose bytes are `audio`."""
+    return {"text": text, "sha256": hashlib.sha256(audio).hexdigest()}
+
+
 class ReadAloudApprovalTest(unittest.TestCase):
     def setUp(self) -> None:
         directory = tempfile.TemporaryDirectory()
@@ -571,7 +576,14 @@ class TranscribeTest(unittest.TestCase):
         (review / "styled.mp3").write_bytes(MP3_FRAME * 400)
         expected = {"short": {"text": "Oui !"}, "styled": {"text": "Oui !"}}
         (review / "review.json").write_text(json.dumps(expected))
-        (review / "transcripts.json").write_text(json.dumps({"short": "Oui", "styled": "Oui"}))
+        (review / "transcripts.json").write_text(
+            json.dumps(
+                {
+                    "short": heard_record(MP3_FRAME * 40, "Oui"),
+                    "styled": heard_record(MP3_FRAME * 400, "Oui"),
+                }
+            )
+        )
         with patch.dict(os.environ, {}, clear=False):
             os.environ.pop("GEMINI_MAX_BUDGET_USD", None)
             self.assertEqual(read_aloud.transcribe(review), ["styled"])
@@ -584,7 +596,11 @@ class TranscribeTest(unittest.TestCase):
         for key in expected:
             (review / f"{key}.mp3").write_bytes(MP3_FRAME)
         (review / "review.json").write_text(json.dumps(expected))
-        (review / "transcripts.json").write_text(json.dumps({"c0": "mot 0", "c1": "mot 1"}))
+        (review / "transcripts.json").write_text(
+            json.dumps(
+                {"c0": heard_record(MP3_FRAME, "mot 0"), "c1": heard_record(MP3_FRAME, "mot 1")}
+            )
+        )
         groups = []
 
         def heard(
@@ -612,6 +628,52 @@ class TranscribeTest(unittest.TestCase):
         self.assertEqual([len(group) for group in groups], [8])
         self.assertEqual(flagged, ["c9"])
         self.assertEqual(len(read_json(review / "transcripts.json")), 10)
+
+    def _stub_transcribe(self, review: Path, texts: dict[str, str]) -> list[list[str]]:
+        calls: list[list[str]] = []
+
+        def heard(clips: list[Path], *_args: object, **_kwargs: object) -> list[Heard]:
+            keys = [clip.stem for clip in clips]
+            calls.append(keys)
+            return [Heard(text=texts[key]) for key in keys]
+
+        with (
+            patch.object(gemini_speech, "transcribe_group", side_effect=heard),
+            patch.object(read_aloud, "live_keys", return_value=[("paid", "key")]),
+            patch.object(gemini_speech, "remaining_today", return_value=50),
+        ):
+            read_aloud.transcribe(review, max_budget_usd=1.0)
+        return calls
+
+    def test_a_regenerated_clip_is_transcribed_again(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        review = Path(directory.name)
+        (review / "one.mp3").write_bytes(MP3_FRAME)
+        (review / "two.mp3").write_bytes(MP3_FRAME)
+        (review / "review.json").write_text(
+            json.dumps({"one": {"text": "a"}, "two": {"text": "b"}})
+        )
+        texts = {"one": "a", "two": "b"}
+        self.assertEqual([["one", "two"]], self._stub_transcribe(review, texts))
+        self.assertEqual([], self._stub_transcribe(review, texts))
+        (review / "two.mp3").write_bytes(MP3_FRAME * 2)
+        self.assertEqual([["two"]], self._stub_transcribe(review, texts))
+        saved = read_json(review / "transcripts.json")
+        self.assertEqual(heard_record(MP3_FRAME * 2, "b"), saved["two"])
+        self.assertEqual(heard_record(MP3_FRAME, "a"), saved["one"])
+
+    def test_old_format_transcripts_without_a_hash_are_transcribed_again(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        review = Path(directory.name)
+        (review / "one.mp3").write_bytes(MP3_FRAME)
+        (review / "review.json").write_text(json.dumps({"one": {"text": "a"}}))
+        (review / "transcripts.json").write_text(json.dumps({"one": "a"}))
+        self.assertEqual([["one"]], self._stub_transcribe(review, {"one": "a"}))
+        self.assertEqual(
+            heard_record(MP3_FRAME, "a"), read_json(review / "transcripts.json")["one"]
+        )
 
     def test_default_transcribe_model_is_flash_lite(self) -> None:
         self.assertEqual("gemini-3.5-flash-lite", read_aloud.TRANSCRIBE_MODEL)
@@ -715,7 +777,13 @@ class TranscribeTest(unittest.TestCase):
         ):
             flagged = read_aloud.transcribe_batch_collect(review)
         self.assertEqual(["two"], flagged)
-        self.assertEqual({"one": "Oui !", "two": "Faux !"}, read_json(review / "transcripts.json"))
+        self.assertEqual(
+            {
+                "one": heard_record(MP3_FRAME * 2, "Oui !"),
+                "two": heard_record(MP3_FRAME * 2, "Faux !"),
+            },
+            read_json(review / "transcripts.json"),
+        )
 
 
 class FreeToPaidTtsFailoverTest(unittest.TestCase):
@@ -1585,9 +1653,12 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
                 status_mock.return_value["metadata"]["displayName"] = state["display"]
                 flagged = read_aloud.transcribe_batch_collect(review, language=fr)
             self.assertEqual([], flagged)
+            saved = read_json(review / "transcripts.json")
             self.assertEqual(
-                {"salut": "Bonjour.", "merci": "Merci."}, read_json(review / "transcripts.json")
+                {"salut": "Bonjour.", "merci": "Merci."},
+                {key: record["text"] for key, record in saved.items()},
             )
+            self.assertTrue(all(len(record["sha256"]) == 64 for record in saved.values()))
 
     def test_batch_collect_commands_reject_mismatched_app_language_and_bad_keys(self) -> None:
         fr = languages.speech_for_app("petits-pas")

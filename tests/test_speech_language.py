@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import subprocess
@@ -16,6 +17,12 @@ from languages import speech_for_app as for_app  # noqa: E402
 from release import ReleaseError  # noqa: E402
 
 MP3_FRAME = bytes.fromhex("fff364c4") + bytes(140)
+
+
+def heard_records(heard: dict[str, str]) -> dict[str, dict[str, str]]:
+    """transcripts.json entries for clips whose bytes are MP3_FRAME * 40."""
+    digest = hashlib.sha256(MP3_FRAME * 40).hexdigest()
+    return {key: {"text": text, "sha256": digest} for key, text in heard.items()}
 
 
 class SpeechLanguageTest(unittest.TestCase):
@@ -149,7 +156,9 @@ class SpeechLanguageTest(unittest.TestCase):
                 for key in expected:
                     (review / f"{key}.mp3").write_bytes(MP3_FRAME * 40)
                 (review / "review.json").write_text(json.dumps(expected), encoding="utf-8")
-                (review / "transcripts.json").write_text(json.dumps(heard), encoding="utf-8")
+                (review / "transcripts.json").write_text(
+                    json.dumps(heard_records(heard)), encoding="utf-8"
+                )
                 self.assertEqual(read_aloud.transcribe(review), ["noise"])
         finally:
             read_aloud.use_language(FRENCH)
@@ -165,7 +174,7 @@ class SpeechLanguageTest(unittest.TestCase):
                 encoding="utf-8",
             )
             (review / "transcripts.json").write_text(
-                json.dumps({"clean": text, "noisy": text + " [PROBLEM: music]"}),
+                json.dumps(heard_records({"clean": text, "noisy": text + " [PROBLEM: music]"})),
                 encoding="utf-8",
             )
             try:

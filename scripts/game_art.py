@@ -11,6 +11,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import sys
 import time
@@ -379,6 +380,27 @@ def _validate_output_path(path: str, root: Path | None = None) -> None:
             raise ArtError(f"{path!r}: path escapes {root}")
 
 
+GAME_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+def _validate_game_id(game: str) -> None:
+    """Reject anything but a lowercase-hyphenated game ID, so it cannot reshape a path."""
+    if not GAME_ID.fullmatch(game):
+        raise ArtError(f"{game!r}: expected a game ID such as compter-les-etoiles")
+
+
+def _safe_join(root: Path, relative: str) -> Path:
+    """`root / relative`, refusing absolute, `..` and symlink-escaping paths."""
+    candidate = Path(relative)
+    if not relative or candidate.is_absolute() or ".." in candidate.parts:
+        raise ArtError(f"{relative!r}: expected a safe relative path")
+    resolved_root = root.resolve()
+    joined = root / candidate
+    if not joined.resolve().is_relative_to(resolved_root):
+        raise ArtError(f"{relative!r}: path escapes {root}")
+    return joined
+
+
 def save_for_review(
     review: Path, path: str, picture: bytes, prompt: str, model: str | None = None
 ) -> None:
@@ -394,7 +416,7 @@ def save_for_review(
             raise ArtError(f"{log}: expected a JSON object")
         entries = loaded
     entries[path] = {"prompt": prompt, "model": model or MODEL}
-    log.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n")
+    log.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{target}\n  {prompt}")
 
 
@@ -501,6 +523,7 @@ def card(
     *,
     max_budget_usd: float | None = None,
 ) -> None:
+    _validate_game_id(game)
     _generate_items(
         {f"games/{game}.webp": card_item(picture)}, review, key, max_budget_usd=max_budget_usd
     )
@@ -587,7 +610,7 @@ def batch_submit(
         raise
     state["job"] = gemini_batch.submit(key, active, display, source)
     tmp = state_path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(state_path)
     print(f"{state['job']} queued. Use batch-collect {review} to check or collect it.")
 
@@ -612,7 +635,7 @@ def batch_collect(review: Path, key: str, job: str | None = None) -> None:
     if "job" not in state:
         state["job"] = name
         tmp = state_path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+        tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         tmp.replace(state_path)
     print(f"{name}: {status.get('metadata', {}).get('state', 'unknown')}", flush=True)
     if not status.get("done"):
@@ -667,7 +690,7 @@ def digest(path: Path) -> str:
 def read_manifest(path: Path = MANIFEST) -> dict[str, Any]:
     if not path.exists():
         return {}
-    entries: dict[str, Any] = json.loads(path.read_text())
+    entries: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
     return entries
 
 
@@ -678,21 +701,30 @@ def approve(review: Path, paths: list[str]) -> None:
     for path in paths or sorted(log):
         if path not in log:
             raise ArtError(f"{path} was not drawn in {review}")
+        _validate_output_path(path, review)
+        source = _safe_join(review, path)
+        target = _safe_join(ART, path)
         program = log[path].get("program")
-        if program is not None and digest(review / program) != log[path].get("programSha256"):
-            raise ArtError(f"{path}: its program changed after it was drawn")
-        target = ART / path
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(review / path, target)
+        committed: Path | None = None
+        program_source: Path | None = None
         if program is not None:
+            if not isinstance(program, str):
+                raise ArtError(f"{path}: expected a program path")
+            program_source = _safe_join(review, program)
+            committed = _safe_join(programs_root(ART), program)
+            if digest(program_source) != log[path].get("programSha256"):
+                raise ArtError(f"{path}: its program changed after it was drawn")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+        if committed is not None and program_source is not None:
             # A code-drawn picture is committed with the program that draws it.
-            committed = programs_root(ART) / program
             committed.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(review / program, committed)
+            shutil.copyfile(program_source, committed)
         manifest[path] = {**log[path], "sha256": digest(target)}
         print(f"Approved {path}")
     MANIFEST.write_text(
-        json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, indent=2) + "\n"
+        json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
     )
 
 
@@ -795,9 +827,9 @@ def main() -> int:
     bcol.add_argument("--job", help="batches/… name, if batch-submit lost the response")
     commands.add_parser("check", help="check the bundled pictures against the manifest")
     arguments = parser.parse_args()
-    if getattr(arguments, "rpm", None) is not None:
-        set_rpm(arguments.rpm)
     try:
+        if getattr(arguments, "rpm", None) is not None:
+            set_rpm(arguments.rpm)
         if arguments.command == "look":
             generate(
                 arguments.look,
