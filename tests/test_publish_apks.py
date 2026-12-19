@@ -12,6 +12,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import publish_apks
+from app_registry import REPO
 from release import ApkInfo
 
 SHA = "0123456789abcdef0123456789abcdef01234567"
@@ -178,9 +179,7 @@ class BuildAndPublishTest(unittest.TestCase):
         family = publish_apks.family_certificate()
         calls: list[list[str | Path]] = []
 
-        def fake_run(
-            cmd: list[str | Path], check: bool = False
-        ) -> subprocess.CompletedProcess[str]:
+        def fake_run(cmd: list[str | Path], **_: object) -> subprocess.CompletedProcess[str]:
             calls.append(cmd)
             return subprocess.CompletedProcess(cmd, 0)
 
@@ -188,7 +187,6 @@ class BuildAndPublishTest(unittest.TestCase):
             tempfile.TemporaryDirectory() as directory,
             patch.dict("os.environ", {"ANDROID_HOME": "/sdk"}),
             patch.object(publish_apks, "built_apps", return_value=[built_app]),
-            patch.object(subprocess, "run", side_effect=fake_run),
             patch.object(
                 publish_apks,
                 "inspect_apk_details",
@@ -196,7 +194,7 @@ class BuildAndPublishTest(unittest.TestCase):
             ),
         ):
             self.assertFalse(unbuilt_app.folder.is_dir())
-            publish_apks.build(Path(directory), 610, "refs/tags/v1.0.0", SHA)
+            publish_apks.build(Path(directory), 610, "refs/tags/v1.0.0", SHA, run=fake_run)
 
         self.assertEqual(1, len(calls))
         cmd = [str(part) for part in calls[0]]
@@ -207,7 +205,9 @@ class BuildAndPublishTest(unittest.TestCase):
         recorded_calls: list[tuple[str, ...]] = []
         recorded_notes: list[str] = []
 
-        def fake_gh(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+        def fake_gh(
+            *args: str, check: bool = True, run: object = None
+        ) -> subprocess.CompletedProcess[str]:
             recorded_calls.append(args)
             if args[:2] == ("api", "repos/{owner}/{repo}/commits/main"):
                 return _gh_result(f"{SHA}\n")
@@ -251,7 +251,9 @@ class BuildAndPublishTest(unittest.TestCase):
         recorded_calls: list[tuple[str, ...]] = []
         recorded_notes: list[str] = []
 
-        def fake_gh(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+        def fake_gh(
+            *args: str, check: bool = True, run: object = None
+        ) -> subprocess.CompletedProcess[str]:
             recorded_calls.append(args)
             if args[1:2] == (f"repos/{{owner}}/{{repo}}/compare/main...{SHA}",):
                 return _gh_result("identical\n")
@@ -291,7 +293,9 @@ class BuildAndPublishTest(unittest.TestCase):
     def test_publish_preserves_custom_notes_on_existing_tagged_release(self) -> None:
         recorded_calls: list[tuple[str, ...]] = []
 
-        def fake_gh(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+        def fake_gh(
+            *args: str, check: bool = True, run: object = None
+        ) -> subprocess.CompletedProcess[str]:
             recorded_calls.append(args)
             if args[1:2] == (f"repos/{{owner}}/{{repo}}/compare/main...{SHA}",):
                 return _gh_result("identical\n")
@@ -321,7 +325,9 @@ class BuildAndPublishTest(unittest.TestCase):
     def test_publish_populates_empty_existing_draft_on_tagged_release(self) -> None:
         recorded_calls: list[tuple[str, ...]] = []
 
-        def fake_gh(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+        def fake_gh(
+            *args: str, check: bool = True, run: object = None
+        ) -> subprocess.CompletedProcess[str]:
             recorded_calls.append(args)
             if args[1:2] == (f"repos/{{owner}}/{{repo}}/compare/main...{SHA}",):
                 return _gh_result("identical\n")
@@ -348,6 +354,182 @@ class BuildAndPublishTest(unittest.TestCase):
         edit_call = next(c for c in recorded_calls if c[:2] == ("release", "edit"))
         self.assertIn("--notes-file", edit_call)
         self.assertIn("--latest", edit_call)
+
+
+class Recorder:
+    """A fake subprocess runner that records commands and answers by prefix."""
+
+    def __init__(self, failing: tuple[str, ...] = ()) -> None:
+        self.commands: list[list[str]] = []
+        self.failing = failing
+
+    def __call__(
+        self, command: list[object], /, **options: object
+    ) -> subprocess.CompletedProcess[str]:
+        words = [str(part) for part in command]
+        self.commands.append(words)
+        failed = bool(self.failing) and tuple(words[1 : 1 + len(self.failing)]) == self.failing
+        if failed and options.get("check"):
+            raise subprocess.CalledProcessError(1, words, stderr="boom")
+        return subprocess.CompletedProcess(words, 1 if failed else 0, stdout="", stderr="")
+
+
+class CommandRunnerTest(unittest.TestCase):
+    def test_gh_runs_the_gh_cli_capturing_text(self) -> None:
+        seen: list[tuple[list[object], dict[str, object]]] = []
+
+        def run(command: list[object], /, **options: object) -> subprocess.CompletedProcess[str]:
+            seen.append((command, options))
+            return subprocess.CompletedProcess([], 0, stdout="x")
+
+        publish_apks.gh("api", "x", check=False, run=run)
+        self.assertEqual(
+            [(["gh", "api", "x"], {"check": False, "capture_output": True, "text": True})], seen
+        )
+
+    def test_move_tag_patches_an_existing_tag_by_force(self) -> None:
+        run = Recorder()
+        publish_apks.move_tag("latest", SHA, run=run)
+        self.assertEqual(
+            [
+                ["gh", "api", "repos/{owner}/{repo}/git/ref/tags/latest"],
+                [
+                    "gh",
+                    "api",
+                    "-X",
+                    "PATCH",
+                    "repos/{owner}/{repo}/git/refs/tags/latest",
+                    "-f",
+                    f"sha={SHA}",
+                    "-F",
+                    "force=true",
+                ],
+            ],
+            run.commands,
+        )
+
+    def test_move_tag_creates_a_missing_tag(self) -> None:
+        run = Recorder(failing=("api", "repos/{owner}/{repo}/git/ref/tags/latest"))
+        publish_apks.move_tag("latest", SHA, run=run)
+        self.assertEqual(
+            [
+                "gh",
+                "api",
+                "repos/{owner}/{repo}/git/refs",
+                "-f",
+                "ref=refs/tags/latest",
+                "-f",
+                f"sha={SHA}",
+            ],
+            run.commands[1],
+        )
+
+    def test_move_tag_surfaces_a_failed_update(self) -> None:
+        run = Recorder(failing=("api", "-X"))
+        with self.assertRaises(subprocess.CalledProcessError):
+            publish_apks.move_tag("latest", SHA, run=run)
+
+    def test_upsert_release_creates_a_new_release_and_removes_its_notes_file(self) -> None:
+        run = Recorder()
+        publish_apks.upsert_release(
+            "v1.0.0", ["a.apk"], "Title", "notes", existing=False, flags=["--latest"], run=run
+        )
+        command = run.commands[0]
+        self.assertEqual(
+            ["gh", "release", "create", "v1.0.0", "a.apk", "--verify-tag"], command[:6]
+        )
+        self.assertEqual("Title", command[command.index("--title") + 1])
+        self.assertEqual("--latest", command[-1])
+        self.assertFalse(Path(command[command.index("--notes-file") + 1]).exists())
+
+    def test_upsert_release_uploads_then_edits_an_existing_release(self) -> None:
+        run = Recorder()
+        publish_apks.upsert_release(
+            "v1.0.0", ["a.apk"], None, None, existing=True, flags=["--prerelease=false"], run=run
+        )
+        self.assertEqual(
+            [
+                ["gh", "release", "upload", "v1.0.0", "a.apk", "--clobber"],
+                ["gh", "release", "edit", "v1.0.0", "--draft=false", "--prerelease=false"],
+            ],
+            run.commands,
+        )
+
+    def test_upsert_release_removes_notes_file_when_gh_fails(self) -> None:
+        run = Recorder(failing=("release", "create"))
+        with self.assertRaises(subprocess.CalledProcessError):
+            publish_apks.upsert_release(
+                "v1.0.0", ["a.apk"], None, "n", existing=False, flags=[], run=run
+            )
+        notes = Path(run.commands[0][run.commands[0].index("--notes-file") + 1])
+        self.assertFalse(notes.exists())
+
+    def test_build_refuses_a_bad_ref_before_running_anything(self) -> None:
+        run = Recorder()
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            self.assertRaisesRegex(publish_apks.PublishError, "publish only from main"),
+        ):
+            publish_apks.build(Path(directory), 1, "refs/heads/feature", SHA, run=run)
+        self.assertEqual([], run.commands)
+
+    def test_build_rejects_an_apk_with_the_wrong_signature_or_version(self) -> None:
+        app = SimpleNamespace(id="petits-pas", folder=Path(__file__).parent)
+        family = publish_apks.family_certificate()
+        cases = (("0" * 64, "1.0.0", "family key"), (family, "9.9.9", "expected versionName"))
+        for certificate, version, message in cases:
+            with (
+                self.subTest(message=message),
+                tempfile.TemporaryDirectory() as directory,
+                patch.dict("os.environ", {"ANDROID_HOME": "/sdk"}),
+                patch.object(publish_apks, "built_apps", return_value=[app]),
+                patch.object(
+                    publish_apks,
+                    "inspect_apk_details",
+                    return_value=ApkInfo("id", 1, version, [certificate]),
+                ),
+                self.assertRaisesRegex(publish_apks.PublishError, message),
+            ):
+                publish_apks.build(Path(directory), 1, "refs/tags/v1.0.0", SHA, run=Recorder())
+
+    def test_build_stops_when_the_release_script_fails(self) -> None:
+        app = SimpleNamespace(id="petits-pas", folder=Path(__file__).parent)
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch.dict("os.environ", {"ANDROID_HOME": "/sdk"}),
+            patch.object(publish_apks, "built_apps", return_value=[app]),
+            self.assertRaises(subprocess.CalledProcessError),
+        ):
+            publish_apks.build(
+                Path(directory),
+                1,
+                "refs/tags/v1.0.0",
+                SHA,
+                run=Recorder(failing=(str(REPO / "scripts/release.py"),)),
+            )
+
+    def test_publish_refuses_a_moved_main_without_touching_the_release(self) -> None:
+        calls: list[tuple[str, ...]] = []
+
+        def fake_gh(
+            *args: str, check: bool = True, run: object = None
+        ) -> subprocess.CompletedProcess[str]:
+            calls.append(args)
+            return _gh_result("f" * 40 + "\n")
+
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "a.apk").write_bytes(b"apk")
+            with patch.object(publish_apks, "gh", side_effect=fake_gh):
+                publish_apks.publish(Path(directory), "refs/heads/main", SHA, 1)
+        self.assertEqual([("api", "repos/{owner}/{repo}/commits/main", "--jq", ".sha")], calls)
+
+    def test_publish_refuses_a_bad_ref_before_calling_gh(self) -> None:
+        with (
+            patch.object(publish_apks, "gh") as gh,
+            self.assertRaises(publish_apks.PublishError),
+        ):
+            publish_apks.publish(Path("."), "refs/heads/feature", SHA, 1)
+        gh.assert_not_called()
 
 
 if __name__ == "__main__":

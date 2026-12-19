@@ -283,5 +283,82 @@ class GameArtCostAndTransparencyTest(unittest.TestCase):
         sleep.assert_not_called()
 
 
+class ApproveAndCardValidationTest(unittest.TestCase):
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        self.review = root / "review"
+        self.review.mkdir()
+        self.art = root / "app/src/main/assets/art"
+        self.art.mkdir(parents=True)
+        self.manifest = self.art / "manifest.json"
+
+    def write_log(self, entries: dict[str, object]) -> None:
+        (self.review / "review.json").write_text(json.dumps(entries), encoding="utf-8")
+
+    def approve(self, paths: list[str]) -> None:
+        with (
+            patch.object(game_art, "ART", self.art),
+            patch.object(game_art, "MANIFEST", self.manifest),
+        ):
+            game_art.approve(self.review, paths)
+
+    def test_approve_copies_a_safe_picture_and_records_it(self) -> None:
+        (self.review / "games").mkdir()
+        (self.review / "games/mon-jeu.webp").write_bytes(b"picture")
+        self.write_log({"games/mon-jeu.webp": {"prompt": "p", "model": "m"}})
+        self.approve([])
+        self.assertEqual(b"picture", (self.art / "games/mon-jeu.webp").read_bytes())
+        self.assertIn("games/mon-jeu.webp", json.loads(self.manifest.read_text(encoding="utf-8")))
+
+    def test_approve_rejects_traversal_and_absolute_picture_paths(self) -> None:
+        for bad in ("../escape.webp", "games/../../escape.webp", "/tmp/escape.webp"):
+            with self.subTest(bad=bad):
+                self.write_log({bad: {"prompt": "p", "model": "m"}})
+                with self.assertRaises(game_art.ArtError):
+                    self.approve([bad])
+        self.assertFalse((self.art.parent / "escape.webp").exists())
+
+    def test_approve_rejects_traversal_and_absolute_program_paths(self) -> None:
+        (self.review / "games").mkdir()
+        (self.review / "games/mon-jeu.webp").write_bytes(b"picture")
+        for bad in ("../evil.py", "/tmp/evil.py", "a/../../evil.py"):
+            with self.subTest(bad=bad):
+                self.write_log({"games/mon-jeu.webp": {"program": bad, "programSha256": "x"}})
+                with self.assertRaises(game_art.ArtError):
+                    self.approve([])
+        self.assertFalse((self.art.parent.parent / "evil.py").exists())
+
+    def test_approve_rejects_a_symlink_that_escapes_the_art_root(self) -> None:
+        outside = self.art.parent / "outside"
+        outside.mkdir()
+        (self.art / "games").symlink_to(outside)
+        (self.review / "games").mkdir()
+        (self.review / "games/mon-jeu.webp").write_bytes(b"picture")
+        self.write_log({"games/mon-jeu.webp": {"prompt": "p", "model": "m"}})
+        with self.assertRaises(game_art.ArtError):
+            self.approve([])
+        self.assertEqual([], list(outside.iterdir()))
+
+    def test_card_rejects_unsafe_game_ids(self) -> None:
+        for bad in ("../x", "a/b", "", "UPPER", "a b", "-x", "x.webp", "x/../y"):
+            with self.subTest(bad=bad), patch.object(game_art, "_generate_items") as generate:
+                with self.assertRaises(game_art.ArtError):
+                    game_art.card(bad, "a star", self.review, "key")
+                generate.assert_not_called()
+
+    def test_card_accepts_a_real_game_id(self) -> None:
+        with patch.object(game_art, "_generate_items") as generate:
+            game_art.card("compter-les-etoiles", "a star", self.review, "key")
+        self.assertEqual(["games/compter-les-etoiles.webp"], list(generate.call_args.args[0]))
+
+    def test_main_reports_a_bad_rpm_instead_of_a_traceback(self) -> None:
+        argv = ["game_art.py", "look", "argile", "--out", str(self.review), "--rpm", "0"]
+        with patch.object(sys, "argv", argv), patch("sys.stderr", new_callable=io.StringIO) as err:
+            self.assertEqual(1, game_art.main())
+        self.assertIn("--rpm", err.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -9,6 +9,7 @@ import re
 import sys
 import uuid
 import wave
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -119,13 +120,44 @@ def _load_review_entries(path: Path) -> dict[str, dict[str, Any]]:
     return data
 
 
-def _load_transcripts_map(path: Path) -> dict[str, str]:
+def _load_transcripts_map(path: Path) -> dict[str, dict[str, str]]:
+    """Read clip key -> {"text", "sha256"}; a bare string (old format) has no hash, so is stale."""
     data = read_json(path)
-    if not isinstance(data, dict) or any(
-        not isinstance(k, str) or not k or not isinstance(v, str) for k, v in data.items()
-    ):
-        raise DataError(f"{path}: expected an object of clip key to transcript string")
-    return data
+    if not isinstance(data, dict):
+        raise DataError(f"{path}: expected an object of clip key to transcript")
+    records: dict[str, dict[str, str]] = {}
+    for key, value in data.items():
+        if isinstance(value, str):
+            value = {"text": value}
+        if (
+            not isinstance(key, str)
+            or not key
+            or not isinstance(value, dict)
+            or not isinstance(value.get("text"), str)
+            or not isinstance(value.get("sha256", ""), str)
+        ):
+            raise DataError(f"{path}: expected an object of clip key to transcript")
+        records[key] = value
+    return records
+
+
+def _clip_digest(review: Path, clip_key: str) -> str:
+    clip = review / f"{clip_key}.mp3"
+    return audio_digest(clip.read_bytes(), clip)
+
+
+def _fresh_transcripts(
+    review: Path, records: dict[str, dict[str, str]], keys: Iterable[str]
+) -> dict[str, str]:
+    """Transcripts whose recorded hash still matches the clip on disk."""
+    return {
+        key: records[key]["text"]
+        for key in keys
+        # A missing clip has no fresh transcript; transcribing it then reports the missing file.
+        if key in records
+        and (review / f"{key}.mp3").exists()
+        and records[key].get("sha256") == _clip_digest(review, key)
+    }
 
 
 def _load_language_check_results(path: Path) -> dict[str, dict[str, Any]]:
@@ -491,7 +523,7 @@ def encode_mp3(encoder: Any, audio: bytes) -> bytes:
 def save_review(path: Path, review: dict[str, Any]) -> None:
     """Write workflow state whole or not at all."""
     temporary = path.with_suffix(".tmp")
-    temporary.write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n")
+    temporary.write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temporary.replace(path)
 
 
@@ -847,7 +879,8 @@ def transcribe(
     active_engine = engine or _DEFAULT_ENGINE
     expected = _load_review_entries(review / "review.json")
     path = review / "transcripts.json"
-    heard: dict[str, str] = _load_transcripts_map(path) if path.exists() else {}
+    records = _load_transcripts_map(path) if path.exists() else {}
+    heard = _fresh_transcripts(review, records, expected)
     todo = [key for key in expected if key not in heard]
 
     budget: BudgetTracker | None = None
@@ -862,6 +895,7 @@ def transcribe(
     for start in range(0, len(todo), group_size):
         group = todo[start : start + group_size]
         clips = [review / f"{clip_key}.mp3" for clip_key in group]
+        digests = [_clip_digest(review, clip_key) for clip_key in group]
         if isinstance(active_engine, GeminiEngine):
             results = active_engine.transcribe_group(
                 clips,
@@ -880,8 +914,10 @@ def transcribe(
                 max_budget_usd=max_budget_usd,
                 service_tier=service_tier,
             )
-        heard.update(zip(group, (item.text for item in results), strict=True))
-        save_review(path, heard)
+        for clip_key, digest, item in zip(group, digests, results, strict=True):
+            heard[clip_key] = item.text
+            records[clip_key] = {"text": item.text, "sha256": digest}
+        save_review(path, records)
         print(f"{len(heard)}/{len(expected)} transcribed", flush=True)
     if budget is not None and (budget.free_requests or budget.paid_requests):
         print(
@@ -914,9 +950,8 @@ def transcribe_batch_submit(
             " use transcribe-batch-collect"
         )
     transcripts_path = review / "transcripts.json"
-    heard: dict[str, str] = (
-        _load_transcripts_map(transcripts_path) if transcripts_path.exists() else {}
-    )
+    records = _load_transcripts_map(transcripts_path) if transcripts_path.exists() else {}
+    heard = _fresh_transcripts(review, records, expected)
     todo = [key for key in expected if key not in heard]
     if not todo:
         print("All clips in this review folder are already transcribed.")
@@ -940,6 +975,7 @@ def transcribe_batch_submit(
         "model": active_model,
         "language": active_language.speech_code,
         "groups": groups,
+        "digests": {key: _clip_digest(review, key) for key in todo},
     }
     print(
         f"Submitting {len(groups)} transcription batch row(s) for {len(todo)} clip(s) as "
@@ -985,7 +1021,12 @@ def transcribe_batch_collect(
     active_language = language or LANGUAGE
     state_path = review / "transcribe-batch.json"
     state = read_json(state_path)
-    fields(state, {"display", "model", "groups"}, {"job", "language"}, "transcribe batch state")
+    fields(
+        state,
+        {"display", "model", "groups"},
+        {"job", "language", "digests"},
+        "transcribe batch state",
+    )
     if (
         not isinstance(state["display"], str)
         or not isinstance(state["model"], str)
@@ -1018,9 +1059,13 @@ def transcribe_batch_collect(
 
     expected = _load_review_entries(review / "review.json")
     transcripts_path = review / "transcripts.json"
-    heard: dict[str, str] = (
-        _load_transcripts_map(transcripts_path) if transcripts_path.exists() else {}
-    )
+    records = _load_transcripts_map(transcripts_path) if transcripts_path.exists() else {}
+    heard = _fresh_transcripts(review, records, expected)
+    submitted = state.get("digests", {})
+    if not isinstance(submitted, dict) or any(
+        not isinstance(k, str) or not isinstance(v, str) for k, v in submitted.items()
+    ):
+        raise DataError(f"{state_path}: expected digests to map clip keys to hashes")
     groups: dict[str, list[str]] = state["groups"]
     missing = [key for key in groups if any(clip not in heard for clip in groups[key])]
     for row in gemini_batch.results(api, status):
@@ -1040,8 +1085,13 @@ def transcribe_batch_collect(
         except (KeyError, IndexError, TypeError, ValueError, DataError) as error:
             print(f"{row_key}: {error}", file=sys.stderr)
             continue
-        heard.update(zip(clip_keys, texts, strict=True))
-        save_review(transcripts_path, heard)
+        for clip_key, text in zip(clip_keys, texts, strict=True):
+            heard[clip_key] = text
+            records[clip_key] = {
+                "text": text,
+                "sha256": submitted.get(clip_key) or _clip_digest(review, clip_key),
+            }
+        save_review(transcripts_path, records)
         if row_key in missing:
             missing.remove(row_key)
     if missing:

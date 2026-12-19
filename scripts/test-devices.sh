@@ -52,12 +52,19 @@ mute_media() {
 }
 
 running_emulator() {
-    if [[ "${ANDROID_SERIAL:-}" == emulator-* ]] &&
-       adb devices | grep -q "^$ANDROID_SERIAL[[:space:]]device"; then
-        echo "$ANDROID_SERIAL"
-        return
+    local listing
+    listing=$(adb devices)
+    if [[ -n "${ANDROID_SERIAL:-}" ]]; then
+        # An explicit serial is never swapped for another emulator: match it exactly and online.
+        if [[ "$ANDROID_SERIAL" == emulator-* ]] &&
+           awk -v s="$ANDROID_SERIAL" '$1 == s && $2 == "device" { found = 1 } END { exit !found }' <<< "$listing"; then
+            echo "$ANDROID_SERIAL"
+            return 0
+        fi
+        echo "ANDROID_SERIAL=$ANDROID_SERIAL is not an online emulator (see adb devices). Not falling back to another device." >&2
+        return 1
     fi
-    adb devices | awk '/^emulator-[0-9]+[[:space:]]+device$/ { print $1; exit }'
+    awk '/^emulator-[0-9]+[[:space:]]+device$/ { print $1; exit }' <<< "$listing"
 }
 
 wait_for_boot() {
@@ -136,8 +143,8 @@ tablet_serial() {
 }
 
 report_tablet() {
-    local serial power window
-    serial=$(tablet_serial)
+    local serial power window release volume
+    serial=$(tablet_serial || true)
     if [[ -z "$serial" ]]; then
         if adb devices -l | grep -q "model:$tablet_model"; then
             echo "Tablet: attached but not authorized or offline. Tell the parent; carry on with the emulator."
@@ -146,20 +153,28 @@ report_tablet() {
         fi
         return 0
     fi
-    power=$(device_shell "$serial" dumpsys power)
-    window=$(device_shell "$serial" dumpsys window)
-    echo "Tablet: attached as $serial (Android $(device_shell "$serial" getprop ro.build.version.release))."
-    if grep -q 'mWakefulness=Awake' <<< "$power"; then
+    # Every query here may fail (the tablet drops off adb, goes to sleep mid-check). A failed
+    # query reads as unknown; under set -e it must never end the report early.
+    power=$(device_shell "$serial" dumpsys power || true)
+    window=$(device_shell "$serial" dumpsys window || true)
+    release=$(device_shell "$serial" getprop ro.build.version.release || true)
+    volume=$(media_volume "$serial" || true)
+    echo "Tablet: attached as $serial (Android ${release:-unknown})."
+    if [[ -z "$power" ]]; then
+        echo "Tablet: power state unknown; dumpsys power did not answer."
+    elif grep -q 'mWakefulness=Awake' <<< "$power"; then
         echo "Tablet: awake."
     else
         echo "Tablet: asleep ($(grep -o 'mLastSleepReason=[a-z_]*' <<< "$power" || true)). If the cover is closed, ask for it to be opened."
     fi
-    if grep -q 'isKeyguardShowing=true' <<< "$window"; then
+    if [[ -z "$window" ]]; then
+        echo "Tablet: lock state unknown; dumpsys window did not answer."
+    elif grep -q 'isKeyguardShowing=true' <<< "$window"; then
         echo "Tablet: locked. Ask the parent to unlock it; carry on with the emulator meanwhile."
     else
         echo "Tablet: unlocked."
     fi
-    echo "Tablet: media volume $(media_volume "$serial")."
+    echo "Tablet: media volume ${volume:-unknown}."
 }
 
 mute_tablet() {

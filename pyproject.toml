@@ -38,26 +38,36 @@ files = ["scripts", "tests"]
 module = ["drawsvg"]
 ignore_missing_imports = true
 
-# These tools author or package release content. The other scripts drive APK tests.
+# All of scripts/ is measured except the drivers that need adb and a device or emulator.
+# Each one only runs against an installed APK, so unit tests cannot exercise it:
+#   smoke_test, worksheet_smoke_test, release_smoke_test: tap through an installed APK
+#   review_regression, read_aloud_suite, automatic_audio_suite: installed-app regression suites
+#   installed_suites: runs those suites in shuffled order on an emulator
+#   app_coverage: pulls JaCoCo data off the device
 [tool.coverage.run]
-include = [
-    "scripts/release.py",
-    "scripts/release_snapshot.py",
-    "scripts/read_aloud.py",
-    "scripts/speech_engine.py",
-    "scripts/gemini_speech.py",
-    "scripts/check_typography.py",
+source = ["scripts"]
+omit = [
+    "scripts/smoke_test.py",
+    "scripts/worksheet_smoke_test.py",
+    "scripts/release_smoke_test.py",
+    "scripts/review_regression.py",
+    "scripts/read_aloud_suite.py",
+    "scripts/automatic_audio_suite.py",
+    "scripts/installed_suites.py",
+    "scripts/app_coverage.py",
 ]
 patch = ["subprocess"]
 
 [tool.coverage.report]
-include = [
-    "scripts/release.py",
-    "scripts/release_snapshot.py",
-    "scripts/read_aloud.py",
-    "scripts/speech_engine.py",
-    "scripts/gemini_speech.py",
-    "scripts/check_typography.py",
+omit = [
+    "scripts/smoke_test.py",
+    "scripts/worksheet_smoke_test.py",
+    "scripts/release_smoke_test.py",
+    "scripts/review_regression.py",
+    "scripts/read_aloud_suite.py",
+    "scripts/automatic_audio_suite.py",
+    "scripts/installed_suites.py",
+    "scripts/app_coverage.py",
 ]
 fail_under = 70
 precision = 2
