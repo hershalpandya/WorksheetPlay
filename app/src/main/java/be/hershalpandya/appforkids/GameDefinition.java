@@ -234,6 +234,11 @@ final class GameDefinition {
     if ((schemaVersion != 1 && schemaVersion != 2) || revision < 1) {
       throw new JSONException("Unsupported definition for " + id);
     }
+    // Games written before apps had identity carry no "app" and belong to Petits Pas, as in
+    // scripts/app_registry.py app_of().
+    if (!AppProfile.ID.equals(data.optString("app", "petits-pas"))) {
+      throw new JSONException("Game " + id + " belongs to another app");
+    }
     String presentationId = schemaVersion == 2 ? id : null;
     Map<String, GamePresentation> gamePresentation =
         GamePresentation.load(data, presentationId, List.of("completionMessage", "workedExample"));
@@ -261,7 +266,11 @@ final class GameDefinition {
       throw new JSONException("questionOrder requires schemaVersion 2");
     }
     shuffled = order.equals("shuffled");
-    switch (data.getString("type")) {
+    String gameType = data.getString("type");
+    if (shuffled && !gameType.equals("tap-to-choose")) {
+      throw new JSONException("questionOrder shuffled applies only to tap-to-choose in " + id);
+    }
+    switch (gameType) {
       case "tap-to-choose":
         type = Type.TAP_TO_CHOOSE;
         completionMessage =
@@ -582,17 +591,12 @@ final class GameDefinition {
     return load(input, context.getAssets()::open, context.getResources(), null);
   }
 
-  private static GameDefinition load(
+  static GameDefinition load(
       InputStream input, AssetOpener assets, Resources texts, Map<Integer, JSONObject> vocabularies)
       throws IOException, JSONException {
     JSONObject data = readJson(input);
     Object rawVersion = data.getInt("schemaVersion") == 2 ? data.get("vocabularyVersion") : 1;
-    if (!Integer.valueOf(1).equals(rawVersion)
-        && !Integer.valueOf(2).equals(rawVersion)
-        && !Integer.valueOf(3).equals(rawVersion)
-        && !Integer.valueOf(4).equals(rawVersion)
-        && !Integer.valueOf(5).equals(rawVersion)
-        && !Integer.valueOf(6).equals(rawVersion)) {
+    if (!(rawVersion instanceof Integer) || !AppProfile.VOCABULARY_VERSIONS.contains(rawVersion)) {
       throw new JSONException("Unsupported vocabularyVersion");
     }
     int version = (Integer) rawVersion;

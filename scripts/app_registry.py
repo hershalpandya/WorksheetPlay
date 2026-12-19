@@ -166,6 +166,10 @@ class Registry:
     def find_apps(self, text: str) -> list[AppProfile]:
         return [app for app in self.apps if app.is_named(text)]
 
+    def built_apps(self) -> list[AppProfile]:
+        """Apps whose flavor source folder exists: the only ones app/build.gradle builds."""
+        return [app for app in self.apps if app.folder.is_dir()]
+
     def drafting_apps(self) -> list[AppProfile]:
         return [app for app in self.apps if app.draft_grades]
 
@@ -283,12 +287,31 @@ def default_app_id() -> str:
     return os.environ.get("APPFORKIDS_APP", PETITS_PAS)
 
 
+def vocabulary_versions(app: AppProfile) -> tuple[int, ...]:
+    """The classification vocabulary versions the app has approved, in ascending order."""
+    path = app.folder / "vocabulary-digests.json"
+    raw = strict_json(path.read_text(encoding="utf-8"), str(path))
+    if not isinstance(raw, dict) or not raw:
+        raise ValueError(f"{path}: expected vocabulary versions and approved digests")
+    try:
+        versions = sorted({int(version) for version in raw})
+    except ValueError as error:
+        raise ValueError(f"{path}: invalid vocabulary version") from error
+    if any(version < 1 for version in versions):
+        raise ValueError(f"{path}: invalid vocabulary version")
+    for version in versions:
+        if not (app.assets / f"classification-v{version}.json").is_file():
+            raise ValueError(f"{app.assets}: missing classification-v{version}.json")
+    return tuple(versions)
+
+
 def java_profile(app: AppProfile) -> str:
     # JSON string quoting is valid for Java string literals for these Unicode values.
     def quoted(value: str) -> str:
         return json.dumps(value, ensure_ascii=True)
 
     grades = ", ".join(quoted(grade) for grade in app.grades)
+    versions = ", ".join(str(version) for version in vocabulary_versions(app))
     return f"""package be.hershalpandya.appforkids;
 
 import java.util.Arrays;
@@ -304,6 +327,10 @@ final class AppProfile {{
 
   /** The school system's grades, in catalogue order. */
   static final List<String> GRADES = Collections.unmodifiableList(Arrays.asList({grades}));
+
+  /** The classification vocabulary versions this app has approved, in ascending order. */
+  static final List<Integer> VOCABULARY_VERSIONS =
+      Collections.unmodifiableList(Arrays.asList({versions}));
 
   private AppProfile() {{}}
 }}
