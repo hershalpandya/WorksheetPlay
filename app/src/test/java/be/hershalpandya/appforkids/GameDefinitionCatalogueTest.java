@@ -110,6 +110,54 @@ public final class GameDefinitionCatalogueTest {
     assertThrows(JSONException.class, () -> GameDefinition.load(invalid, context));
   }
 
+  @Test
+  public void rejectsGameOfAnotherApp() throws Exception {
+    JSONObject game = validGameJson("other-app", 1).put("app", AppProfile.ID + "-other");
+    assertRejected(game);
+    load(validGameJson("own-app", 1).put("app", AppProfile.ID));
+  }
+
+  @Test
+  public void rejectsUnapprovedVocabularyVersion() throws Exception {
+    int unapproved =
+        AppProfile.VOCABULARY_VERSIONS.get(AppProfile.VOCABULARY_VERSIONS.size() - 1) + 1;
+    writeVocabulary(unapproved);
+    assertRejected(validGameJson("unapproved", unapproved));
+    assertRejected(validGameJson("zero", 0));
+  }
+
+  @Test
+  public void rejectsShuffledQuestionOrderOnMatchingAndSorting() throws Exception {
+    load(validGameJson("shuffled-choice", 1).put("questionOrder", "shuffled"));
+    JSONObject matching =
+        validGameJson("shuffled-matching", 1)
+            .put("type", "matching")
+            .put("questions", new JSONArray())
+            .put(
+                "pairs",
+                new JSONArray()
+                    .put(new JSONObject().put("left", "a").put("right", "b"))
+                    .put(new JSONObject().put("left", "c").put("right", "d")))
+            .put("questionOrder", "shuffled");
+    assertRejected(matching);
+    JSONObject sorting =
+        validGameJson("shuffled-sorting", 1)
+            .put("type", "sorting")
+            .put("questions", new JSONArray())
+            .put("questionOrder", "shuffled");
+    assertRejected(sorting);
+  }
+
+  private void assertRejected(JSONObject game) {
+    assertThrows(JSONException.class, () -> load(game));
+  }
+
+  private GameDefinition load(JSONObject game) throws Exception {
+    ByteArrayInputStream input =
+        new ByteArrayInputStream(game.toString().getBytes(StandardCharsets.UTF_8));
+    return GameDefinition.load(input, countingOpener(), context.getResources(), null);
+  }
+
   private GameDefinition.AssetOpener countingOpener() {
     return path -> {
       openCounts.merge(path, 1, Integer::sum);
@@ -142,6 +190,7 @@ public final class GameDefinitionCatalogueTest {
             .put("topics", new JSONArray().put("counting"));
     return new JSONObject()
         .put("schemaVersion", 2)
+        .put("app", AppProfile.ID)
         .put("id", id)
         .put("revision", 1)
         .put("year", AppProfile.GRADES.get(0))

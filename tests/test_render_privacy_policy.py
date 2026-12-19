@@ -25,6 +25,14 @@ class RenderPrivacyPolicyTest(unittest.TestCase):
             '<a href="mailto:privacy%2Bapps@example.org">privacy+apps@example.org</a>',
         )
 
+    def test_android_format_and_escape_characters_in_app_names_stop_publication(self) -> None:
+        for name in ("100% Fun", "Back\\slash"):
+            config = json.dumps(
+                {"publisher": "P", "email": "p@example.org", "app_names": {"little-steps": name}}
+            )
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "valid publisher"):
+                render("__APP_LITTLE_STEPS__", config)
+
     def test_missing_values_stop_publication(self) -> None:
         with self.assertRaisesRegex(ValueError, "valid publisher"):
             render("__PRIVACY_PUBLISHER__", "")

@@ -13,8 +13,10 @@ from android_screen import (  # noqa: E402
 )
 from app_registry import registry  # noqa: E402
 from smoke_test import (  # noqa: E402
+    APP,
     PETITS_PAS_STARTERS,
     UI,
+    classification_label,
     forms_on_screen,
     pair_sets,
     pair_sets_on_screen,
@@ -55,6 +57,25 @@ def question_labels(form: dict[str, Any]) -> set[str]:
 
 def pair_labels(pairs: list[dict[str, Any]]) -> set[str]:
     return {spaced(pair[side]) for pair in pairs for side in ("left", "right")} | CHROME
+
+
+@unittest.skipUnless(APP.id == "petits-pas", "needs Petits Pas's classification vocabularies")
+class ClassificationLabelTest(unittest.TestCase):
+    def test_label_comes_from_the_games_own_vocabulary_version(self) -> None:
+        self.assertEqual("Mathématiques", classification_label({}, "mathematics"))
+        self.assertEqual(
+            "Compter", classification_label({"schemaVersion": 1}, "mathematics", "counting")
+        )
+        self.assertEqual(
+            "Fractions", classification_label({"vocabularyVersion": 2}, "mathematics", "fractions")
+        )
+        self.assertEqual(
+            "Syllabes", classification_label({"vocabularyVersion": 3}, "french", "syllables")
+        )
+        with self.assertRaises(KeyError):
+            classification_label({}, "mathematics", "fractions")
+        with self.assertRaises(KeyError):
+            classification_label({"vocabularyVersion": 2}, "science")
 
 
 class SmokeFormsTest(unittest.TestCase):

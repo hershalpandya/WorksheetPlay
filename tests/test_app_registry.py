@@ -24,6 +24,19 @@ class AppRegistryTest(unittest.TestCase):
                 source,
             )
 
+    def test_generated_profile_lists_each_apps_vocabulary_versions(self) -> None:
+        for app in registry().apps:
+            with self.subTest(app=app.id), tempfile.TemporaryDirectory() as directory:
+                output = Path(directory) / "AppProfile.java"
+                generate(app.id, output)
+                digests = json.loads((app.folder / "vocabulary-digests.json").read_text("utf-8"))
+                expected = ", ".join(str(v) for v in sorted(int(key) for key in digests))
+                self.assertIn(
+                    "VOCABULARY_VERSIONS =\n      Collections.unmodifiableList(Arrays.asList("
+                    f"{expected}));",
+                    output.read_text(encoding="utf-8"),
+                )
+
     def test_registry_answers_app_and_route_questions(self) -> None:
         apps = registry()
         self.assertEqual(apps.app("petits-pas").grades, ("P1", "P2", "P3", "P4", "P5", "P6"))
@@ -85,6 +98,12 @@ class AppRegistryTest(unittest.TestCase):
                 self.assertTrue((app.assets / "games/catalogue.json").is_file())
                 preview = APP_SOURCES / f"{app.flavor}Debug"
                 self.assertEqual(names(preview), {"app_name"}, "preview needs its own name")
+
+    def test_built_apps_are_those_with_a_flavor_source_folder(self) -> None:
+        self.assertEqual(
+            [app.id for app in load_registry().apps if app.folder.is_dir()],
+            [app.id for app in load_registry().built_apps()],
+        )
 
     def test_flavor_and_folder_follow_the_app_id(self) -> None:
         app = registry().app("kleine-stapjes")

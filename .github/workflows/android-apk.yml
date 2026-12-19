@@ -34,9 +34,10 @@ jobs:
         with:
           fetch-depth: 2
       - id: classify
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          # On pull_request events the checkout is the merge commit, so its first parent is the
+          # base branch tip, which the shallow clone always holds even after main moves on.
+          BASE_SHA=$(git rev-parse HEAD^1)
           if bash scripts/prose-only.sh "$BASE_SHA" HEAD; then
             echo "prose_only=true" >> "$GITHUB_OUTPUT"
           fi

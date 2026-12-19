@@ -432,11 +432,12 @@ def show_only(game: dict[str, Any]) -> None:
     subject = classification["subject"]
     choose_filter(UI.text("year_filter", UI.text("all_years_short")), game["year"])
     choose_filter(
-        UI.text("subject_filter", UI.text("all_subjects_short")), classification_label(subject)
+        UI.text("subject_filter", UI.text("all_subjects_short")),
+        classification_label(game, subject),
     )
     choose_filter(
         UI.text("topic_filter", UI.text("all_topics_short")),
-        classification_label(subject, classification["topics"][0]),
+        classification_label(game, subject, classification["topics"][0]),
     )
 
 
@@ -623,10 +624,10 @@ def bundled_game(game_id: str) -> dict[str, Any]:
     return game
 
 
-def classification_label(subject: str, topic: str | None = None) -> str:
-    # Later vocabularies only add labels, so the newest one names every subject and topic.
-    newest = max(APP.assets.glob("classification-v*.json"), key=lambda path: int(path.stem[16:]))
-    vocabulary = json.loads(newest.read_text())
+def classification_label(game: dict[str, Any], subject: str, topic: str | None = None) -> str:
+    """The label a game's own classification vocabulary gives a subject or one of its topics."""
+    version = game.get("vocabularyVersion", 1)
+    vocabulary = json.loads((APP.assets / f"classification-v{version}.json").read_text())
     entry = vocabulary["subjects"][subject]
     return str(entry["label"] if topic is None else entry["topics"][topic])
 
@@ -806,11 +807,11 @@ def play_two_starters(choices_id: str, pairs_id: str, empty_year: str) -> None:
     choose_filter(all_years, choices["year"])
     choose_filter(
         UI.text("subject_filter", UI.text("all_subjects_short")),
-        classification_label(chosen["subject"]),
+        classification_label(choices, chosen["subject"]),
     )
     choose_filter(
         UI.text("topic_filter", UI.text("all_topics_short")),
-        classification_label(chosen["subject"], chosen["topics"][0]),
+        classification_label(choices, chosen["subject"], chosen["topics"][0]),
     )
     visible(choices["objective"], absent=(pairs["title"],))
     tap(choices["title"])
@@ -832,7 +833,7 @@ def play_two_starters(choices_id: str, pairs_id: str, empty_year: str) -> None:
     tap(UI.text("clear_filters"))
     choose_filter(
         UI.text("topic_filter", UI.text("all_topics_short")),
-        classification_label(matched["subject"], matched["topics"][0]),
+        classification_label(pairs, matched["subject"], matched["topics"][0]),
     )
     visible(pairs["objective"], absent=(choices["title"],))
     tap(pairs["title"])

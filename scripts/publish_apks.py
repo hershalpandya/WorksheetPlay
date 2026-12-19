@@ -55,7 +55,7 @@ def require_family_signature(apk: Path, certificates: list[str]) -> None:
 
 def built_apps() -> list[AppProfile]:
     """Return registered apps that have a flavor source directory to build."""
-    return [app for app in load_registry().apps if app.folder.is_dir()]
+    return load_registry().built_apps()
 
 
 def parse_semver(tag: str) -> tuple[int, int, int] | None:
