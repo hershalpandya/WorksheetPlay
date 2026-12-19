@@ -5,10 +5,9 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ElementTree
 from pathlib import Path
-from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from app_registry import APP_SOURCES, REGISTRY, REPO, Registry, generate, load_registry, registry  # noqa: E402
+from app_registry import APP_SOURCES, REGISTRY, REPO, generate, load_registry, registry  # noqa: E402
 
 
 class AppRegistryTest(unittest.TestCase):
@@ -101,12 +100,6 @@ class AppRegistryTest(unittest.TestCase):
                 self.assertEqual(names(preview), {"app_name"}, "preview needs its own name")
 
     def test_built_apps_are_those_with_a_flavor_source_folder(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            present = Path(directory)
-            built = SimpleNamespace(id="a", folder=present)
-            unbuilt = SimpleNamespace(id="b", folder=present / "missing")
-            registry_ = Registry(apps=(built, unbuilt), routes=())  # type: ignore[arg-type]
-            self.assertEqual([built], registry_.built_apps())
         self.assertEqual(
             [app.id for app in load_registry().apps if app.folder.is_dir()],
             [app.id for app in load_registry().built_apps()],

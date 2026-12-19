@@ -266,11 +266,7 @@ final class GameDefinition {
       throw new JSONException("questionOrder requires schemaVersion 2");
     }
     shuffled = order.equals("shuffled");
-    String gameType = data.getString("type");
-    if (shuffled && !gameType.equals("tap-to-choose")) {
-      throw new JSONException("questionOrder shuffled applies only to tap-to-choose in " + id);
-    }
-    switch (gameType) {
+    switch (data.getString("type")) {
       case "tap-to-choose":
         type = Type.TAP_TO_CHOOSE;
         completionMessage =
@@ -307,6 +303,9 @@ final class GameDefinition {
         break;
       default:
         throw new JSONException("Unsupported game type for " + id);
+    }
+    if (shuffled && type != Type.TAP_TO_CHOOSE) {
+      throw new JSONException("questionOrder shuffled applies only to tap-to-choose in " + id);
     }
   }
 

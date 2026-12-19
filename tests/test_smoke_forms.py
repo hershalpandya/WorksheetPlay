@@ -2,12 +2,9 @@
 
 import json
 import sys
-import tempfile
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
 from typing import Any
-from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -16,6 +13,7 @@ from android_screen import (  # noqa: E402
 )
 from app_registry import registry  # noqa: E402
 from smoke_test import (  # noqa: E402
+    APP,
     PETITS_PAS_STARTERS,
     UI,
     classification_label,
@@ -61,26 +59,23 @@ def pair_labels(pairs: list[dict[str, Any]]) -> set[str]:
     return {spaced(pair[side]) for pair in pairs for side in ("left", "right")} | CHROME
 
 
+@unittest.skipUnless(APP.id == "petits-pas", "needs Petits Pas's classification vocabularies")
 class ClassificationLabelTest(unittest.TestCase):
     def test_label_comes_from_the_games_own_vocabulary_version(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            assets = Path(directory)
-            for version, label in ((1, "Old"), (2, "New")):
-                vocabulary = {
-                    "subjects": {"s": {"label": label, "topics": {"t": f"{label} topic"}}}
-                }
-                (assets / f"classification-v{version}.json").write_text(json.dumps(vocabulary))
-            (assets / "classification-v3.json").write_text(
-                json.dumps({"subjects": {"only3": {"label": "Three", "topics": {}}}})
-            )
-            with patch("smoke_test.APP", SimpleNamespace(assets=assets)):
-                self.assertEqual("Old", classification_label({}, "s"))
-                self.assertEqual("Old topic", classification_label({"schemaVersion": 1}, "s", "t"))
-                self.assertEqual("New", classification_label({"vocabularyVersion": 2}, "s"))
-                self.assertEqual(
-                    "New topic", classification_label({"vocabularyVersion": 2}, "s", "t")
-                )
-                self.assertEqual("Three", classification_label({"vocabularyVersion": 3}, "only3"))
+        self.assertEqual("Mathématiques", classification_label({}, "mathematics"))
+        self.assertEqual(
+            "Compter", classification_label({"schemaVersion": 1}, "mathematics", "counting")
+        )
+        self.assertEqual(
+            "Fractions", classification_label({"vocabularyVersion": 2}, "mathematics", "fractions")
+        )
+        self.assertEqual(
+            "Syllabes", classification_label({"vocabularyVersion": 3}, "french", "syllables")
+        )
+        with self.assertRaises(KeyError):
+            classification_label({}, "mathematics", "fractions")
+        with self.assertRaises(KeyError):
+            classification_label({"vocabularyVersion": 2}, "science")
 
 
 class SmokeFormsTest(unittest.TestCase):

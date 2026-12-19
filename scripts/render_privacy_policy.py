@@ -24,6 +24,8 @@ def render(template: str, config: str) -> str:
             "__APP_" + app_id.upper().replace("-", "_") + "__": html.escape(label.strip())
             for app_id, label in app_names.items()
         }
+        if any(c in label for label in app_names.values() for c in "%\\"):
+            raise ValueError("App names cannot contain % or \\.")
     except AttributeError, KeyError, TypeError, ValueError:
         raise ValueError("Provide valid publisher, email and app_names fields.") from None
 

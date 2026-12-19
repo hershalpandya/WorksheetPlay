@@ -246,9 +246,10 @@ android {
                 applicationId staged.app.applicationId
                 def label = publisherAppNames[staged.app.id]
                 if (publisherAppNames.containsKey(staged.app.id)) {
-                    if (!(label instanceof String) || label.isBlank() || label.chars().anyMatch { it < 32 }) {
+                    if (!(label instanceof String) || label.isBlank() || label.chars().anyMatch { it < 32 } || label.contains('%') || label.contains('\\')) {
                         throw new GradleException("Invalid publisher app name for ${staged.app.id}.")
                     }
+                    // AGP's resValue XML-escapes &, < and > itself, so the label is not escaped here.
                     resValue 'string', 'publisher_app_name', groovy.json.JsonOutput.toJson(label.trim())
                 }
             }

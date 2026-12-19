@@ -114,7 +114,7 @@ public final class GameDefinitionCatalogueTest {
   public void rejectsGameOfAnotherApp() throws Exception {
     JSONObject game = validGameJson("other-app", 1).put("app", AppProfile.ID + "-other");
     assertRejected(game);
-    assertLoads(validGameJson("own-app", 1).put("app", AppProfile.ID));
+    load(validGameJson("own-app", 1).put("app", AppProfile.ID));
   }
 
   @Test
@@ -128,7 +128,7 @@ public final class GameDefinitionCatalogueTest {
 
   @Test
   public void rejectsShuffledQuestionOrderOnMatchingAndSorting() throws Exception {
-    assertLoads(validGameJson("shuffled-choice", 1).put("questionOrder", "shuffled"));
+    load(validGameJson("shuffled-choice", 1).put("questionOrder", "shuffled"));
     JSONObject matching =
         validGameJson("shuffled-matching", 1)
             .put("type", "matching")
@@ -150,10 +150,6 @@ public final class GameDefinitionCatalogueTest {
 
   private void assertRejected(JSONObject game) {
     assertThrows(JSONException.class, () -> load(game));
-  }
-
-  private void assertLoads(JSONObject game) throws Exception {
-    load(game);
   }
 
   private GameDefinition load(JSONObject game) throws Exception {
@@ -194,6 +190,7 @@ public final class GameDefinitionCatalogueTest {
             .put("topics", new JSONArray().put("counting"));
     return new JSONObject()
         .put("schemaVersion", 2)
+        .put("app", AppProfile.ID)
         .put("id", id)
         .put("revision", 1)
         .put("year", AppProfile.GRADES.get(0))
