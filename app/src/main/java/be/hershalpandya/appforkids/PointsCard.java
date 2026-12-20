@@ -1,5 +1,6 @@
 package be.hershalpandya.appforkids;
 
+import android.content.Context;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
@@ -15,7 +16,7 @@ import android.widget.TextView;
  * are hard to follow at six (#92).
  */
 final class PointsCard {
-  private final MainActivity activity;
+  private final Context context;
   private final Views views;
   private final GameScreens gameScreens;
   private final Look.Palette c = Look.COLORS;
@@ -24,15 +25,15 @@ final class PointsCard {
   private final ImageView[] tokens = new ImageView[2];
   private final TextView score;
 
-  PointsCard(MainActivity activity, Views views, GameScreens gameScreens, LinearLayout parent) {
-    this.activity = activity;
+  PointsCard(Context context, Views views, GameScreens gameScreens, LinearLayout parent) {
+    this.context = context;
     this.views = views;
     this.gameScreens = gameScreens;
     card = views.card(parent, c.surface());
     card.setPadding(views.dp(18), views.dp(10), views.dp(18), views.dp(10));
     // It appears with feedback, so TalkBack announces the new points (#238).
     card.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-    LinearLayout row = new LinearLayout(activity);
+    LinearLayout row = new LinearLayout(context);
     row.setOrientation(LinearLayout.HORIZONTAL);
     row.setGravity(Gravity.CENTER_VERTICAL);
     card.addView(row, new LinearLayout.LayoutParams(-1, -2));
@@ -50,8 +51,8 @@ final class PointsCard {
       tokens[i].setPadding(views.dp(6), views.dp(6), views.dp(6), views.dp(6));
       ((LinearLayout.LayoutParams) tokens[i].getLayoutParams()).setMarginEnd(views.dp(6));
     }
-    row.addView(new View(activity), new LinearLayout.LayoutParams(0, 0, 1));
-    View divider = new View(activity);
+    row.addView(new View(context), new LinearLayout.LayoutParams(0, 0, 1));
+    View divider = new View(context);
     divider.setBackgroundColor(c.edge());
     LinearLayout.LayoutParams dividerParams =
         new LinearLayout.LayoutParams(views.dp(2), views.dp(40));
@@ -67,7 +68,7 @@ final class PointsCard {
   }
 
   private ImageView token(LinearLayout row, int size) {
-    ImageView token = new ImageView(activity);
+    ImageView token = new ImageView(context);
     token.setImageResource(R.drawable.symbol_point);
     row.addView(token, new LinearLayout.LayoutParams(views.dp(size), views.dp(size)));
     return token;
@@ -88,9 +89,9 @@ final class PointsCard {
     won.setTextColor(line.points() > 0 ? c.goodInk() : c.ink());
     won.setText(
         line.points() > 0
-            ? activity.getString(R.string.points_gain, line.points())
-            : activity.getString(R.string.points_none));
-    score.setText(activity.getString(R.string.points_score, line.score(), line.maximum()));
+            ? context.getString(R.string.points_gain, line.points())
+            : context.getString(R.string.points_none));
+    score.setText(context.getString(R.string.points_score, line.score(), line.maximum()));
     card.setContentDescription(gameScreens.pointsText(line, atStakePlural));
   }
 }

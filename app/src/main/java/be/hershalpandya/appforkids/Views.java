@@ -397,6 +397,20 @@ final class Views {
     parent.addView(child, params);
   }
 
+  /** « En cours : points/maximum · answered/total éléments ». */
+  String progressLabel(Round resumed) {
+    int items = resumed.itemCount();
+    return activity
+        .getResources()
+        .getQuantityString(
+            R.plurals.in_progress,
+            items,
+            resumed.score(),
+            GameRound.maximum(items),
+            resumed.answeredCount(),
+            items);
+  }
+
   int dp(int value) {
     return Math.round(value * activity.getResources().getDisplayMetrics().density);
   }

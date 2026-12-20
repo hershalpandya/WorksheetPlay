@@ -1,5 +1,6 @@
 package be.hershalpandya.appforkids;
 
+import android.content.Context;
 import android.content.res.Configuration;
 import android.view.Gravity;
 import android.view.View;
@@ -16,7 +17,8 @@ import java.util.List;
  * wrong basket keeps the card chosen and shows its hint.
  */
 final class SortingBoard {
-  private final MainActivity activity;
+  private final Context context;
+  private final ScreenHost host;
   private final Views views;
   private final GameScreens gameScreens;
   private final Look.Palette c = Look.COLORS;
@@ -35,33 +37,39 @@ final class SortingBoard {
   private final Button[] basketTiles;
   private final LinearLayout[] basketContents;
 
-  SortingBoard(MainActivity activity, Views views, GameScreens gameScreens, LinearLayout content) {
-    this.activity = activity;
+  SortingBoard(
+      Context context,
+      ScreenHost host,
+      Views views,
+      GameScreens gameScreens,
+      LinearLayout content) {
+    this.context = context;
+    this.host = host;
     this.views = views;
     this.gameScreens = gameScreens;
-    sorting = (SortingRound) activity.round;
-    baskets = activity.game.baskets;
+    sorting = (SortingRound) host.round();
+    baskets = host.game().baskets;
     // The cards and baskets on one side; the chosen card, feedback and the way out on the other.
     Views.Panes panes = views.panes(content, 2, 3);
     LinearLayout status = panes.start;
-    views.heading(status, activity.game.title, 22);
+    views.heading(status, host.game().title, 22);
     progress = views.body(status, "");
-    views.body(panes.end, activity.getString(R.string.sort_steps));
+    views.body(panes.end, context.getString(R.string.sort_steps));
     selection = views.body(panes.end, "");
 
-    points = new PointsCard(activity, views, gameScreens, status);
-    views.heading(panes.end, activity.getString(R.string.items_to_sort), 20);
+    points = new PointsCard(context, views, gameScreens, status);
+    views.heading(panes.end, context.getString(R.string.items_to_sort), 20);
     List<GameDefinition.Item> items = sorting.items();
     itemTiles = new Button[items.size()];
     int perRow = views.wideScreen() ? 3 : 2;
     LinearLayout row = null;
     List<Button> words = new ArrayList<>();
-    LinearLayout waiting = new LinearLayout(activity);
+    LinearLayout waiting = new LinearLayout(context);
     waiting.setOrientation(LinearLayout.VERTICAL);
     views.boundedScroll(
         panes.end,
         waiting,
-        activity.getResources().getConfiguration().screenWidthDp <= 1000 ? 110 : 180);
+        context.getResources().getConfiguration().screenWidthDp <= 1000 ? 110 : 180);
     for (int i = 0; i < items.size(); i++) {
       if (i % perRow == 0) row = tileRow(waiting);
       int index = i;
@@ -74,25 +82,24 @@ final class SortingBoard {
     // Fill the last row, so every card keeps the same width. A plain View at WRAP_CONTENT takes
     // all the height on offer on a device and pushed the baskets off the board, so it has none.
     for (int i = items.size(); i % perRow != 0; i++) {
-      View gap = new View(activity);
+      View gap = new View(context);
       cell(row, gap, i % perRow < perRow - 1);
       gap.getLayoutParams().height = 0;
     }
 
     // In portrait the panes have no card behind them: one keeps the heading's contrast there.
     LinearLayout basketArea =
-        activity.getResources().getConfiguration().orientation
-                == Configuration.ORIENTATION_LANDSCAPE
+        context.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE
             ? panes.end
             : views.card(panes.end, c.surface());
-    views.heading(basketArea, activity.getString(R.string.baskets), 20);
+    views.heading(basketArea, context.getString(R.string.baskets), 20);
     LinearLayout basketRow = tileRow(basketArea);
     basketTiles = new Button[baskets.size()];
     basketContents = new LinearLayout[baskets.size()];
     for (int b = 0; b < baskets.size(); b++) {
       int index = b;
       GameDefinition.Basket basket = baskets.get(b);
-      LinearLayout column = new LinearLayout(activity);
+      LinearLayout column = new LinearLayout(context);
       column.setOrientation(LinearLayout.VERTICAL);
       cell(basketRow, column, b < baskets.size() - 1);
       if (basket.picture != null) views.picture(column, basket.picture, 90);
@@ -100,7 +107,7 @@ final class SortingBoard {
       views.add(column, basketTiles[b], 0);
       gameScreens.presentTile(basketTiles[b], basket.label, basket.presentation());
       words.add(basketTiles[b]);
-      basketContents[b] = new LinearLayout(activity);
+      basketContents[b] = new LinearLayout(context);
       basketContents[b].setOrientation(LinearLayout.VERTICAL);
       basketContents[b].setBackground(views.rounded(c.task(), Look.RADIUS));
       basketContents[b].setPadding(views.dp(6), views.dp(6), views.dp(6), views.dp(6));
@@ -116,27 +123,28 @@ final class SortingBoard {
     retryCard = holder(status);
     retryFeedback = views.body(gameScreens.feedbackCard(retryCard, false), "");
     for (TextView feedback : List.of(goodFeedback, retryFeedback)) {
-      activity.speakers.add(
-          feedback,
-          () -> {
-            String clip = sorting.feedbackPresentation().clip();
-            return clip == null
-                ? null
-                : new ReadAloudPlayer.Clip(clip, feedback.getText().toString());
-          });
+      host.speakers()
+          .add(
+              feedback,
+              () -> {
+                String clip = sorting.feedbackPresentation().clip();
+                return clip == null
+                    ? null
+                    : new ReadAloudPlayer.Clip(clip, feedback.getText().toString());
+              });
     }
     finish =
         views.withSymbol(
-            views.makeButton(activity.getString(R.string.finish), 26, true, activity::finishRound),
+            views.makeButton(context.getString(R.string.finish), 26, true, host::finishRound),
             R.drawable.symbol_finish);
     views.add(status, finish, 12);
-    activity.speakers.add(finish, "finish");
+    host.speakers().add(finish, "finish");
     gameScreens.catalogueButton(status);
     refresh();
   }
 
   private LinearLayout tileRow(LinearLayout parent) {
-    LinearLayout row = new LinearLayout(activity);
+    LinearLayout row = new LinearLayout(context);
     row.setOrientation(LinearLayout.HORIZONTAL);
     row.setBaselineAligned(false);
     views.add(parent, row, 8);
@@ -150,7 +158,7 @@ final class SortingBoard {
   }
 
   private LinearLayout holder(LinearLayout parent) {
-    LinearLayout holder = new LinearLayout(activity);
+    LinearLayout holder = new LinearLayout(context);
     holder.setOrientation(LinearLayout.VERTICAL);
     views.add(parent, holder, 0);
     return holder;
@@ -158,7 +166,7 @@ final class SortingBoard {
 
   private void select(int index) {
     sorting.select(index);
-    activity.saveProgress();
+    host.saveProgress();
     refresh();
     selection.announceForAccessibility(selection.getText());
   }
@@ -167,7 +175,7 @@ final class SortingBoard {
     boolean hadKeyboardFocus = basketTiles[basket].hasFocus();
     int item = sorting.selected();
     if (!sorting.sort(basket)) return;
-    activity.saveProgress();
+    host.saveProgress();
     boolean correct = sorting.isSorted(item);
     refresh();
     // The card shows and hides in place, so the cheer starts here, after the child's sort.
@@ -175,12 +183,12 @@ final class SortingBoard {
     if (hadKeyboardFocus && correct) moveKeyboardFocus();
     String message = sorting.feedbackMessage();
     selection.announceForAccessibility(correct ? sortedLabel(item) + ". " + message : message);
-    activity.readAnswer(correct, item, message, sorting.feedbackPresentation());
+    host.readAnswer(correct, item, message, sorting.feedbackPresentation());
   }
 
   private String sortedLabel(int item) {
     GameDefinition.Item sorted = sorting.items().get(item);
-    return activity.getString(R.string.sorted_item, sorted.text, baskets.get(sorted.basket).label);
+    return context.getString(R.string.sorted_item, sorted.text, baskets.get(sorted.basket).label);
   }
 
   private void moveKeyboardFocus() {
@@ -198,13 +206,13 @@ final class SortingBoard {
     boolean complete = sorting.isComplete();
     List<GameDefinition.Item> items = sorting.items();
     progress.setText(
-        activity.getString(R.string.sort_progress, sorting.answeredCount(), sorting.itemCount()));
+        context.getString(R.string.sort_progress, sorting.answeredCount(), sorting.itemCount()));
     points.show(sorting.pointsLine(), R.plurals.item_points);
     points.card.setVisibility(sorting.feedbackMessage() == null ? View.GONE : View.VISIBLE);
     selection.setText(
         selected == SortingRound.NO_SELECTION
-            ? activity.getString(R.string.pick_item)
-            : activity.getString(R.string.chosen_item, items.get(selected).text));
+            ? context.getString(R.string.pick_item)
+            : context.getString(R.string.chosen_item, items.get(selected).text));
     selection.setVisibility(complete ? View.GONE : View.VISIBLE);
     for (int i = 0; i < itemTiles.length; i++) {
       Button tile = itemTiles[i];
@@ -246,6 +254,6 @@ final class SortingBoard {
     goodCard.setVisibility(cheer ? View.VISIBLE : View.GONE);
     retryCard.setVisibility(hint ? View.VISIBLE : View.GONE);
     finish.setVisibility(complete ? View.VISIBLE : View.GONE);
-    activity.speakers.refresh();
+    host.speakers().refresh();
   }
 }
