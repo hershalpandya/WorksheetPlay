@@ -34,8 +34,8 @@ within the $2 Gemini cap for this game run.
 
 | Mode               | Work                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| New game or series | Read each supplied JPG, PNG or PDF and record page and item references. With no worksheet, research the topic online at the target year in the app's curriculum. Set aside unreadable items and record the reason.                                                                                                                                                                                                                                |
-| Improve            | Trace the parent or child feedback back to the original worksheet material. Find similar exercises online for that year and use them to check the revision. Keep the app and game ID and increment the revision.                                                                                                                                                                                                                                  |
+| New game or series | Read each supplied JPG, PNG or PDF and record page and item references in the source review. With no worksheet, research the topic online at the target year in the app's curriculum. Set aside unreadable items and record the reason.                                                                                                                                                                                                           |
+| Improve            | Trace the parent or child feedback back to the original worksheet material. Find similar exercises online for that year and use them to check the revision. Rewrite any form that still matches a page item. Keep the app and game ID and increment the revision.                                                                                                                                                                                 |
 | Port               | Start independent drafts for Kleine Stapjes or Little Steps from Petits Pas. Adapt meaning, terminology and level to the local curriculum. Reuse the same pictures and omit material that has no equivalent in the target language. Verify that every retained activity still tests the intended skill.                                                                                                                                           |
 | Move between years | Map existing IDs to destination years and part numbers. Update year, titles, series order and catalogue placement as needed. Keep every game and its ID, and increment each changed revision. Resolve intake for the destination grade. The private revise command uses the grade saved in the original intake. For a moved private draft, save the new revision under a separate private root with the new intake and keep the original history. |
 
@@ -54,6 +54,18 @@ questions. Record the resolved intake, exercises and sources in the private sour
 curriculum source and year-level guidance under **Grade guidance**. Keep raw worksheets, identifying
 details, working drafts and review evidence in the private workspace. Publish only original or
 releasable game content and references that contain no private information.
+
+**Rewrite from photos.** This applies in every mode. A worksheet in any form (photo, scan, PDF,
+screenshot or an attachment to feedback) is a prompt, never a source of text. Take from it only
+the skill, the year level and the kinds of task; its page and item references stay in the private
+source review. Write everything the game shows or says new: instructions, questions, sentences,
+word lists, numbers, answers and distractors, stories, and the descriptions and prompts for
+pictures and recordings. A form **matches** a page item when it keeps that item's wording,
+sentence pattern, numbers, word list or context. Give each covered page item a different context,
+different numbers or words and your own wording, and record per game, in the source review, each
+covered page item with one line on how the new form differs. Ports and moves carry the source
+game's text, so rewrite any form there that matches a page item. See
+[content provenance](../../../docs/content-provenance.md) for why.
 
 Read the [game mechanics](../../../docs/game-mechanics.md), [classification contract](../../../docs/classification-contract.md)
 and [visual direction](../../../docs/proposed-visual-direction.md). Author schema 2 definitions
@@ -85,12 +97,17 @@ for verb practice and the [feedback wording rules](../../../docs/feedback-wordin
 ## 3. Review the content and media plan
 
 Dispatch independent fresh-context agents on cheaper models in parallel. Give them the draft, its
-sources, target year and proposed pictures and recordings.
+sources, target year and proposed pictures and recordings. Keep worksheet pages and page items in
+the private workspace when you pass them on.
 
 - **Language and grade fit.** Apply the target app's language review skill to every form, tile,
   choice, hint and piece of feedback. Review reading load and progression against year guidance.
 - **Subject and answers.** Check every answer, distractor, explanation and variation against cited
   sources. Add a phonetics and reading pedagogy reviewer when the game teaches syllables or sounds.
+- **Rewritten, not copied.** For any game whose source or history includes a worksheet, give this
+  reviewer the page items it covers and the source review's per-item lines. Apply the **matches**
+  test from _Rewrite from photos_ to every form, choice, tile, story line and picture or recording
+  prompt, and REJECT any that matches.
 - **Picture plan.** Check the proposed card and question pictures for teaching fit, age
   appropriateness, accessibility and accidental answer clues.
 

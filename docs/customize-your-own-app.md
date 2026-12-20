@@ -225,9 +225,10 @@ Before sharing outside the rehearsal, choose an application ID unique to your
 app in `config/apps.json` and use it from the first shared release onward.
 Build a signed APK with that ID and test an install and update with it.
 
-Send the release APK with the [MIT license](../LICENSE),
+Send the release APK with the [GPL-3.0-or-later license](../LICENSE),
 [Apache license](licenses/Apache-2.0.txt) and
-[third-party notices](third-party-notices.md). Keep the in-app OpenMoji credit
+[third-party notices](third-party-notices.md), and offer the source code under the
+GPL too. Keep the in-app OpenMoji credit
 and include the [symbol credits and change notes](symbols.md). Recipients can
 open the APK with **Files** on Android. If Android asks, they can allow installs
 from Files for this installation, then turn that permission off. For cable

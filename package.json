@@ -1,6 +1,7 @@
 {
   "name": "appforkids-quality",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "scripts": {
     "prepare": "husky",
     "typecheck": "uv run --locked python -m mypy",

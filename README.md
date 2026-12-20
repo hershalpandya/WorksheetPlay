@@ -10,11 +10,17 @@ symbols, scoring and parent screens) and builds one app per entry in the
 [app registry](config/apps.json). Each app brings its own language, school grades, text, games and
 read-aloud clips.
 
-WorksheetPlay is free to use, modify and share under the [MIT License](LICENSE), with
-[separate terms for some bundled assets](docs/third-party-notices.md). Use it as-is and
-at your own risk. You are responsible for the builds you make and distribute. Support
-is optional. The license's warranty disclaimer and limits on maintainer liability
-apply to the extent permitted by law.
+WorksheetPlay is free to use, modify and share under the
+[GNU General Public License v3.0 or later](LICENSE), with
+[separate terms for some bundled assets](docs/third-party-notices.md). Versions released
+before the switch from the MIT License stay available under MIT. Use it as-is and at your
+own risk. You are responsible for the builds you make and distribute. Support is optional.
+The license's warranty disclaimer and limits on maintainer liability apply to the extent
+permitted by law.
+
+Copyright © 2026 Hershal Pandya. This program is free software: you can redistribute it and/or
+modify it under the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later version.
 
 ## Start here
 
