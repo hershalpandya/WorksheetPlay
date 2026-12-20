@@ -21,7 +21,7 @@ Layout changes are checked first on the computer, by JVM screenshot tests, and o
 - Alongside each image, `AccessibilityChecks` ([#210](https://github.com/hershalpandya/WorksheetPlay/issues/210)) fails with a sentence when an enabled control has no name a screen reader can announce, when a touch target is under 48 dp, when words fall below WCAG AA contrast (4.5:1, or 3:1 for large text) against the pixels actually drawn behind them, or when an enabled 🔊 falls below 3:1. The app's name beside the snail is a logotype, which WCAG exempts.
 - Android 14 and later scale large text less than the font scale: at 200%, a 34sp heading grows about 1.3 times on SDK 35 but the full 2 times on the family tablet's Android 12. So `Android12GameLayoutTest` also runs the P1 and P3 games on SDK 31 at the tablet size with 100%, 130% and 200% text, and at `tablet-largest`. It records no goldens. It fails on the layout and accessibility faults above and when an answer, tile or main button needs scrolling to reach (a scroll is allowed at `tablet-largest`) ([#36](https://github.com/hershalpandya/AppForKids/issues/36)). The SDK 31 jar is a second download of about 200 MB.
 
-These are real-code tests. Nothing in the app is mocked or faked: the bars, screen size and text size are Robolectric's device configuration.
+These are real-code tests. Nothing in the app is mocked or faked: the bars, screen size and text size are Robolectric's device configuration. The separate tests of single screen classes, which are not screenshot tests, replace only `MainActivity` ([ADR 0013](0013-screen-tests-behind-a-fake-host.md)).
 
 ## Determinism
 
