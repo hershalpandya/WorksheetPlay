@@ -15,13 +15,11 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
-import android.text.InputType;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -127,12 +125,10 @@ public final class MainActivity extends Activity {
   /** Replaced by tests to simulate a preferences write failure. */
   static Function<MainActivity, LocalData> localDataFactory = LocalData::open;
 
-  private ParentQuestion parentQuestion;
-
   /** The registered back callback on Android 13 and later; null while Back leaves the app. */
   private Object backCallback;
 
-  private AlertDialog activeDialog;
+  private Dialogs dialogs;
   private boolean paused;
   private boolean pendingSaveFailureDialog;
 
@@ -152,6 +148,7 @@ public final class MainActivity extends Activity {
     readAloud = new ReadAloudPlayer(this);
     pictures = new Pictures(getAssets());
     views = new Views(this, c, pictures);
+    dialogs = new Dialogs(this, views);
     speakers =
         new ReadAloudSpeakers(
             readAloud,
@@ -475,9 +472,9 @@ public final class MainActivity extends Activity {
               20,
               false,
               () ->
-                  parentCheck(
+                  dialogs.parentCheck(
                       () ->
-                          showDialog(
+                          dialogs.showDialog(
                               new AlertDialog.Builder(this)
                                   .setTitle(getString(R.string.erase_all_profiles_title))
                                   .setMessage(getString(R.string.erase_all_profiles_message))
@@ -512,7 +509,7 @@ public final class MainActivity extends Activity {
                 getString(R.string.add_child),
                 24,
                 false,
-                () -> parentCheck(this::addChild)),
+                () -> dialogs.parentCheck(this::addChild)),
             "add-child");
         speakers.add(parentsButton(content), "parents-area");
         break;
@@ -717,7 +714,10 @@ public final class MainActivity extends Activity {
   private Button parentsButton(LinearLayout content) {
     Button parents =
         views.makeButton(
-            getString(R.string.parents_area), 18, false, () -> parentCheck(this::openParents));
+            getString(R.string.parents_area),
+            18,
+            false,
+            () -> dialogs.parentCheck(this::openParents));
     LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
     params.topMargin = views.dp(56);
     params.gravity = Gravity.END;
@@ -738,125 +738,12 @@ public final class MainActivity extends Activity {
     try {
       startActivity(new Intent(Intent.ACTION_VIEW, policy));
     } catch (ActivityNotFoundException exception) {
-      showDialog(
+      dialogs.showDialog(
           new AlertDialog.Builder(this)
               .setTitle(R.string.privacy_policy)
               .setMessage(policy.toString())
               .setPositiveButton(R.string.ok, null));
     }
-  }
-
-  private LinearLayout dialogInput(EditText input, TextView error) {
-    LinearLayout content = new LinearLayout(this);
-    content.setOrientation(LinearLayout.VERTICAL);
-    content.setPadding(views.dp(24), 0, views.dp(24), 0);
-    // A 48 dp touch target, like every other control (#210).
-    input.setMinHeight(views.dp(48));
-    content.addView(input, new LinearLayout.LayoutParams(-1, -2));
-    error.setVisibility(View.GONE);
-    input.addTextChangedListener(
-        new android.text.TextWatcher() {
-          @Override
-          public void beforeTextChanged(CharSequence text, int start, int count, int after) {}
-
-          @Override
-          public void onTextChanged(CharSequence text, int start, int before, int count) {
-            error.setVisibility(View.GONE);
-          }
-
-          @Override
-          public void afterTextChanged(android.text.Editable text) {}
-        });
-    content.addView(error, new LinearLayout.LayoutParams(-1, -2));
-    return content;
-  }
-
-  private void showDialogError(TextView error, String message) {
-    error.setText(message);
-    error.setVisibility(View.VISIBLE);
-    error.announceForAccessibility(message);
-  }
-
-  private void showDialog(AlertDialog.Builder builder) {
-    showDialog(builder.create());
-  }
-
-  private void showMessageDialog(int messageRes) {
-    showDialog(
-        new AlertDialog.Builder(this).setMessage(messageRes).setPositiveButton(R.string.ok, null));
-  }
-
-  private void showDialog(AlertDialog dialog) {
-    if (isFinishing() || isDestroyed()) return;
-    dismissActiveDialog();
-    activeDialog = dialog;
-    dialog.setOnDismissListener(
-        ignored -> {
-          if (activeDialog == dialog) activeDialog = null;
-        });
-    dialog.show();
-  }
-
-  private void dismissActiveDialog() {
-    if (activeDialog != null) {
-      activeDialog.dismiss();
-      activeDialog = null;
-    }
-  }
-
-  /**
-   * Opens a one-field dialog ready to type: field focused and keyboard up, near the top of the
-   * screen so a docked or floating keyboard lower down cannot cover the field.
-   */
-  private void showForInput(AlertDialog dialog, EditText input) {
-    if (isFinishing() || isDestroyed()) return;
-    android.view.Window window = dialog.getWindow();
-    if (window != null) {
-      window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
-      window.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-      WindowManager.LayoutParams position = window.getAttributes();
-      position.y = views.dp(24);
-      window.setAttributes(position);
-    }
-    input.requestFocus();
-    showDialog(dialog);
-  }
-
-  private void parentCheck(Runnable passed) {
-    ParentQuestion question = ParentQuestion.next(parentQuestions, parentQuestion);
-    parentQuestion = question;
-    EditText answer = new EditText(this);
-    answer.setInputType(InputType.TYPE_CLASS_NUMBER);
-    TextView error = views.text("", 18, c.ink());
-    AlertDialog dialog =
-        new AlertDialog.Builder(this)
-            .setTitle(R.string.parent_check_title)
-            .setMessage(question.text(getString(R.string.parent_question)))
-            .setView(dialogInput(answer, error))
-            .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton(R.string.check, null)
-            .create();
-    answer.setId(View.generateViewId());
-    dialog.setOnShowListener(
-        ignored -> {
-          // The question names the field, so TalkBack reads it rather than « Champ de texte ».
-          TextView asked = dialog.findViewById(android.R.id.message);
-          if (asked != null) asked.setLabelFor(answer.getId());
-          dialog
-              .getButton(AlertDialog.BUTTON_POSITIVE)
-              .setOnClickListener(
-                  v -> {
-                    if (!answer.getText().toString().equals(String.valueOf(question.answer()))) {
-                      // Clear first: editing the field hides the error message.
-                      answer.setText("");
-                      showDialogError(error, getString(R.string.try_again));
-                      return;
-                    }
-                    dialog.dismiss();
-                    passed.run();
-                  });
-        });
-    showForInput(dialog, answer);
   }
 
   private void addChild() {
@@ -868,7 +755,7 @@ public final class MainActivity extends Activity {
         new AlertDialog.Builder(this)
             .setTitle(R.string.add_child)
             .setMessage(R.string.add_child_message)
-            .setView(dialogInput(name, error))
+            .setView(dialogs.dialogInput(name, error))
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.add, null)
             .create();
@@ -880,25 +767,25 @@ public final class MainActivity extends Activity {
                     v -> {
                       LocalData.AddResult result = localData.addChild(name.getText().toString());
                       if (result == LocalData.AddResult.INVALID) {
-                        showDialogError(error, getString(R.string.child_name_invalid));
+                        dialogs.showDialogError(error, getString(R.string.child_name_invalid));
                         return;
                       }
                       if (result == LocalData.AddResult.DUPLICATE) {
-                        showDialogError(error, getString(R.string.child_name_duplicate));
+                        dialogs.showDialogError(error, getString(R.string.child_name_duplicate));
                         return;
                       }
                       if (result == LocalData.AddResult.FAILED) {
-                        showDialogError(error, getString(R.string.save_failed));
+                        dialogs.showDialogError(error, getString(R.string.save_failed));
                         return;
                       }
                       dialog.dismiss();
                       render();
                     }));
-    showForInput(dialog, name);
+    dialogs.showForInput(dialog, name);
   }
 
   private void confirmDeletion(LocalData.Child child) {
-    showDialog(
+    dialogs.showDialog(
         new AlertDialog.Builder(this)
             .setTitle(getString(R.string.delete_child_title, child.name))
             .setMessage(R.string.delete_child_message)
@@ -908,11 +795,11 @@ public final class MainActivity extends Activity {
                 (dialog, which) -> {
                   LocalData.DeleteResult result = localData.deleteChild(child);
                   if (result == LocalData.DeleteResult.UNREADABLE) {
-                    showMessageDialog(R.string.results_progress_unreadable);
+                    dialogs.showMessageDialog(R.string.results_progress_unreadable);
                     return;
                   }
                   if (result == LocalData.DeleteResult.FAILED) {
-                    showMessageDialog(R.string.delete_failed);
+                    dialogs.showMessageDialog(R.string.delete_failed);
                     return;
                   }
                   render();
@@ -925,7 +812,7 @@ public final class MainActivity extends Activity {
         getString(R.string.repair_damaged_data),
         20,
         false,
-        () -> parentCheck(this::confirmResultsRecovery));
+        () -> dialogs.parentCheck(this::confirmResultsRecovery));
   }
 
   private void confirmResultsRecovery() {
@@ -934,7 +821,7 @@ public final class MainActivity extends Activity {
         recovery.unreadable || recovery.progressUnreadable
             ? getString(R.string.repair_loses_unreadable)
             : getString(R.string.repair_keeps_readable);
-    showDialog(
+    dialogs.showDialog(
         new AlertDialog.Builder(this)
             .setTitle(R.string.repair_title)
             .setMessage(message)
@@ -945,7 +832,7 @@ public final class MainActivity extends Activity {
                   if (localData.recoverResults(recovery)) {
                     render();
                   } else {
-                    showMessageDialog(R.string.repair_failed);
+                    dialogs.showMessageDialog(R.string.repair_failed);
                   }
                 }));
   }
@@ -1086,7 +973,7 @@ public final class MainActivity extends Activity {
   }
 
   private void showSaveFailureDialog() {
-    showMessageDialog(R.string.progress_save_failed);
+    dialogs.showMessageDialog(R.string.progress_save_failed);
   }
 
   private void finishRound() {
@@ -1104,11 +991,11 @@ public final class MainActivity extends Activity {
       show(Screen.COMPLETE);
       return;
     }
-    showMessageDialog(R.string.result_save_failed);
+    dialogs.showMessageDialog(R.string.result_save_failed);
   }
 
   private void confirmReset(LocalData.Child child) {
-    showDialog(
+    dialogs.showDialog(
         new AlertDialog.Builder(this)
             .setTitle(getString(R.string.reset_child_title, of(child.name)))
             .setMessage(R.string.reset_child_message)
@@ -1120,7 +1007,7 @@ public final class MainActivity extends Activity {
                     render();
                     return;
                   }
-                  showMessageDialog(R.string.reset_failed);
+                  dialogs.showMessageDialog(R.string.reset_failed);
                 }));
   }
 
@@ -1978,7 +1865,7 @@ public final class MainActivity extends Activity {
 
   @Override
   protected void onDestroy() {
-    dismissActiveDialog();
+    dialogs.dismissActiveDialog();
     speakers.clear();
     super.onDestroy();
   }
