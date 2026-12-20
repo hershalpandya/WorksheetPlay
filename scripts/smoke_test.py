@@ -500,9 +500,10 @@ def play_starter() -> None:
     visible(UI.text("year_filter", "P1"))
     visible(UI.text("subject_filter", "Mathématiques"))
     visible(UI.text("topic_filter", "Compter"))
+    # The year choices offer only years that keep a game, so P3 (no counting game) is not there.
     tap(UI.text("year_filter", "P1"))
-    tap("P3")
-    visible(UI.text("no_games_for_filter"))
+    visible(UI.text("back_to_filters"), absent=("P3",))
+    tap(UI.text("back_to_filters"))
     tap(UI.text("clear_filters"))
     show_only(synonyms)
     visible(synonyms["title"], absent=(stars["title"],))
@@ -827,9 +828,10 @@ def play_two_starters(choices_id: str, pairs_id: str, empty_year: str) -> None:
     visible(choices_best)
 
     tap(UI.text("filters"), scroll_up_first=True)
+    # The year choices offer only years that keep a game, never the empty one.
     tap(UI.text("year_filter", choices["year"]))
-    tap(empty_year)
-    visible(UI.text("no_games_for_filter"))
+    visible(UI.text("back_to_filters"), absent=(empty_year,))
+    tap(UI.text("back_to_filters"))
     tap(UI.text("clear_filters"))
     choose_filter(
         UI.text("topic_filter", UI.text("all_topics_short")),

@@ -1,6 +1,7 @@
 package be.hershalpandya.appforkids;
 
 import androidx.core.util.Function;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -25,34 +26,77 @@ final class CatalogueFilter {
     }
   }
 
+  /** A topic within its subject: the same topic id can sit under more than one subject. */
+  record TopicKey(String subject, String topic) {}
+
+  /**
+   * One choice a facet offers, with its label. A year or subject is its {@code id}; a topic is its
+   * {@code topic} key, and its {@code id} is the topic id alone.
+   */
+  record Option(String id, TopicKey topic, String label) {
+    /** A year or subject choice by its id alone, as the filter keeps it. */
+    static Option of(String id) {
+      return new Option(id, null, null);
+    }
+
+    /** What makes the option one choice: its topic key, or else its id. */
+    Object key() {
+      return topic != null ? topic : id;
+    }
+  }
+
   static final CatalogueFilter ALL = new CatalogueFilter(null, null, null);
 
   private final String year;
   private final String subject;
-  // A topic is chosen within its subject: "subject\ntopic", as options(TOPIC, …) gives it.
-  private final String topic;
+  private final TopicKey topic;
 
-  private CatalogueFilter(String year, String subject, String topic) {
+  private CatalogueFilter(String year, String subject, TopicKey topic) {
     this.year = year;
     this.subject = subject;
     this.topic = topic;
   }
 
   /** The filter with one facet set to a choice from {@link #options}, or to all when null. */
-  CatalogueFilter with(Facet facet, String choice) {
+  CatalogueFilter with(Facet facet, Option choice) {
     return switch (facet) {
-      case YEAR -> new CatalogueFilter(choice, subject, topic);
-      case SUBJECT -> new CatalogueFilter(year, choice, topic);
-      case TOPIC -> new CatalogueFilter(year, subject, choice);
+      case YEAR -> new CatalogueFilter(choice == null ? null : choice.id(), subject, topic);
+      case SUBJECT -> new CatalogueFilter(year, choice == null ? null : choice.id(), topic);
+      case TOPIC -> new CatalogueFilter(year, subject, choice == null ? null : choice.topic());
     };
   }
 
-  /** The choice made for a facet, or null for all. */
-  String chosen(Facet facet) {
+  /** Whether a facet has a choice made, rather than all. */
+  boolean isSet(Facet facet) {
     return switch (facet) {
-      case YEAR -> year;
-      case SUBJECT -> subject;
-      case TOPIC -> topic;
+      case YEAR -> year != null;
+      case SUBJECT -> subject != null;
+      case TOPIC -> topic != null;
+    };
+  }
+
+  /** The label of the choice made for a facet among the games' options, or null for all. */
+  String chosenLabel(Facet facet, List<GameDefinition> games, List<String> grades) {
+    for (Option option : options(facet, games, grades)) {
+      if (isChosen(facet, option)) return option.label();
+    }
+    return null;
+  }
+
+  private boolean isChosen(Facet facet, Option option) {
+    return switch (facet) {
+      case YEAR -> year != null && year.equals(option.id());
+      case SUBJECT -> subject != null && subject.equals(option.id());
+      case TOPIC -> topic != null && topic.equals(option.topic());
+    };
+  }
+
+  /** The choice made for a facet, without its label; null for all. */
+  Option chosen(Facet facet) {
+    return switch (facet) {
+      case YEAR -> year == null ? null : new Option(year, null, null);
+      case SUBJECT -> subject == null ? null : new Option(subject, null, null);
+      case TOPIC -> topic == null ? null : new Option(topic.topic(), topic, null);
     };
   }
 
@@ -67,31 +111,65 @@ final class CatalogueFilter {
     for (GameDefinition.Classification classification : game.classifications) {
       if (classification.subject.equals(subject)) subjectMatch = true;
       for (String item : classification.topics) {
-        if ((classification.subject + "\n" + item).equals(topic)) topicMatch = true;
+        if (topic != null
+            && topic.subject().equals(classification.subject)
+            && topic.topic().equals(item)) {
+          topicMatch = true;
+        }
       }
     }
     return subjectMatch && topicMatch;
   }
 
-  /** A facet's choices, in order, with the label each shows: the app's grades, or the games'. */
-  static Map<String, String> options(Facet facet, List<GameDefinition> games, List<String> grades) {
-    Map<String, String> options = new LinkedHashMap<>();
+  /**
+   * A facet's choices, in order, with the label each shows: the app's grades, or the games'. A
+   * choice shows only when some game passes this filter with that facet set to it and the other
+   * facets as they are, so no choice leads to an empty catalogue; the choice already made stays.
+   */
+  List<Option> options(Facet facet, List<GameDefinition> games, List<String> grades) {
+    // By id or topic key, so a choice shows once even when games label it differently.
+    Map<Object, Option> candidates = new LinkedHashMap<>();
     if (facet == Facet.YEAR) {
-      for (String grade : grades) options.put(grade, grade);
-      return options;
-    }
-    for (GameDefinition game : games) {
-      for (GameDefinition.Classification item : game.classifications) {
-        if (facet == Facet.SUBJECT) {
-          options.put(item.subject, item.subjectLabel);
-        } else {
-          for (int i = 0; i < item.topics.size(); i++) {
-            options.put(item.subject + "\n" + item.topics.get(i), item.topicLabels.get(i));
+      for (String grade : grades) {
+        Option option = new Option(grade, null, grade);
+        addCandidate(candidates, option);
+      }
+    } else {
+      for (GameDefinition game : games) {
+        for (GameDefinition.Classification item : game.classifications) {
+          if (facet == Facet.SUBJECT) {
+            Option option = new Option(item.subject, null, item.subjectLabel);
+            addCandidate(candidates, option);
+          } else {
+            for (int i = 0; i < item.topics.size(); i++) {
+              String id = item.topics.get(i);
+              Option option =
+                  new Option(id, new TopicKey(item.subject, id), item.topicLabels.get(i));
+              addCandidate(candidates, option);
+            }
           }
         }
       }
     }
+    List<Option> options = new ArrayList<>();
+    for (Option option : candidates.values()) {
+      if (isChosen(facet, option) || anyGameAccepted(with(facet, option), games)) {
+        options.add(option);
+      }
+    }
     return options;
+  }
+
+  /** Keeps the first option for its id or topic key (Map.putIfAbsent needs API 24). */
+  private static void addCandidate(Map<Object, Option> candidates, Option option) {
+    if (!candidates.containsKey(option.key())) candidates.put(option.key(), option);
+  }
+
+  private static boolean anyGameAccepted(CatalogueFilter filter, List<GameDefinition> games) {
+    for (GameDefinition game : games) {
+      if (filter.accepts(game)) return true;
+    }
+    return false;
   }
 
   /**
@@ -99,11 +177,13 @@ final class CatalogueFilter {
    * {@code year-all} for all; {@code Leerjaar 1} gives {@code year-leerjaar-1}. A worksheet's new
    * value gets a key with no approved clip, and so no 🔊, until it is recorded.
    */
-  static String clip(Facet facet, String choice) {
+  static String clip(Facet facet, Option choice) {
     // Clip keys are [a-z0-9] words joined by "-": "Leerjaar 1" becomes leerjaar-1.
-    String part =
-        choice == null ? "all" : choice.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-");
-    return facet.key + "-" + part;
+    String name =
+        choice == null
+            ? "all"
+            : choice.topic() == null ? choice.id() : choice.topic().subject() + "-" + choice.id();
+    return facet.key + "-" + name.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-");
   }
 
   /** The clip key of the button that opens a facet's choices, naming the current choice. */
@@ -113,12 +193,11 @@ final class CatalogueFilter {
 
   /** The choices to keep in saved instance state, by key; null for all. */
   Map<String, String> saved() {
-    String[] parts = topic == null ? null : topic.split("\n", 2);
     Map<String, String> state = new LinkedHashMap<>();
     state.put("year", year);
     state.put("subject", subject);
-    state.put("topicSubject", parts == null ? null : parts[0]);
-    state.put("topic", parts == null ? null : parts[1]);
+    state.put("topicSubject", topic == null ? null : topic.subject());
+    state.put("topic", topic == null ? null : topic.topic());
     return state;
   }
 
@@ -131,6 +210,6 @@ final class CatalogueFilter {
     return new CatalogueFilter(
         state.apply("year"),
         state.apply("subject"),
-        topicSubject == null || topic == null ? null : topicSubject + "\n" + topic);
+        topicSubject == null || topic == null ? null : new TopicKey(topicSubject, topic));
   }
 }

@@ -13,6 +13,7 @@ import android.os.Looper;
 import java.time.Duration;
 import java.util.List;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -28,6 +29,8 @@ import org.robolectric.annotation.GraphicsMode;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = 35)
 public final class ReadAloudSpeakersTest {
+  @Rule public final TestHooks hooks = new TestHooks();
+
   private final AppScreens app = new AppScreens(Device.TABLET_100);
 
   @Before
@@ -188,20 +191,14 @@ public final class ReadAloudSpeakersTest {
         app.speakers());
     app.tapStartingWith("Année");
     assertEquals(
-        List.of(
-            "Année", "Toutes les années", "P1", "P2", "P3", "P4", "P5", "P6", "Retour aux filtres"),
-        app.speakers());
+        List.of("Année", "Toutes les années", "P1", "P3", "Retour aux filtres"), app.speakers());
     app.tap("P1").tapStartingWith("Filtres").speakerBeside("Année\u00A0: P1");
     app.tapStartingWith("Année")
         .tap("P3")
         .tapStartingWith("Filtres")
         .speakerBeside("Année\u00A0: P3");
-    for (String grade : List.of("P2", "P4", "P5", "P6")) {
-      app.tapStartingWith("Année")
-          .tap(grade)
-          .tapStartingWith("Filtres")
-          .speakerBeside("Année\u00A0: " + grade);
-    }
+    // Choices narrow each other, so the year is cleared to offer both subjects again.
+    app.tapStartingWith("Année").tap("Toutes les années").tapStartingWith("Filtres");
     app.tapStartingWith("Matière");
     assertEquals(
         List.of(
@@ -214,6 +211,8 @@ public final class ReadAloudSpeakersTest {
         .tap("Français")
         .tapStartingWith("Filtres")
         .speakerBeside("Matière\u00A0: Français");
+    // Likewise the subject is cleared to offer both topics.
+    app.tapStartingWith("Matière").tap("Toutes les matières").tapStartingWith("Filtres");
     app.tapStartingWith("Sujet");
     assertEquals(
         List.of("Sujet", "Tous les sujets", "Compter", "Mots de même sens", "Retour aux filtres"),

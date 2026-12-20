@@ -201,11 +201,11 @@ final class MatchingBoard {
       tile.setSelected(selected);
       // A shape as well as the colour shows the chosen word. Its accessible name stays the word,
       // and the selected state carries the choice.
-      tile.setText(selected ? "● " + label : label);
+      tile.setText(selected ? context.getString(R.string.selected_tile, label) : label);
       tile.setContentDescription(selected ? label : null);
     }
     if (matched && tile.getContentDescription() == null) {
-      tile.setText("✓ " + label);
+      tile.setText(context.getString(R.string.matched_tile, label));
       tile.setContentDescription(context.getString(R.string.matched_word, label));
     }
   }

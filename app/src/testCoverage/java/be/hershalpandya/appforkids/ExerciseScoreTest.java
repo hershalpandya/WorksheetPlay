@@ -4,6 +4,7 @@ import static be.hershalpandya.appforkids.AppScreens.P1_GAME;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -15,6 +16,8 @@ import org.robolectric.annotation.GraphicsMode;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = 35)
 public final class ExerciseScoreTest {
+  @Rule public final TestHooks hooks = new TestHooks();
+
   @Test
   public void parentSeesThePartialScoreEarnedOnTheSecondTry() {
     AppScreens app = new AppScreens(Device.TABLET_100);

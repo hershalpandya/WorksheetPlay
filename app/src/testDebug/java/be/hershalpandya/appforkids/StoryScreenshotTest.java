@@ -14,6 +14,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.ParameterizedRobolectricTestRunner;
@@ -30,6 +31,8 @@ import org.robolectric.annotation.GraphicsMode;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = 35)
 public final class StoryScreenshotTest {
+  @Rule public final TestHooks hooks = new TestHooks();
+
   static final String INTRO =
       "L’escargot a mélangé ses mots : aide-le à retrouver ceux qui ont le même sens.";
   static final String ENDING = "Tous les mots ont retrouvé leur ami. L’escargot est content.";

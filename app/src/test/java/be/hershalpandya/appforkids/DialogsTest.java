@@ -13,8 +13,8 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.TextView;
 import java.util.Random;
-import org.junit.After;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -29,9 +29,10 @@ import org.robolectric.shadows.ShadowDialog;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35)
 public final class DialogsTest {
+  @Rule public final TestHooks hooks = new TestHooks();
+
   private static final long SEED = 52;
 
-  private final Random savedQuestions = Dialogs.parentQuestions;
   private ScreenRig rig;
 
   @Before
@@ -39,11 +40,6 @@ public final class DialogsTest {
     ShadowDialog.reset();
     Dialogs.parentQuestions = new Random(SEED);
     rig = new ScreenRig();
-  }
-
-  @After
-  public void restoreQuestions() {
-    Dialogs.parentQuestions = savedQuestions;
   }
 
   @Test

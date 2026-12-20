@@ -82,8 +82,9 @@ def pythonCommand = System.getProperty('os.name').startsWith('Windows') ? 'pytho
 // Keep shipped apps on the checked path even if a starter approvals file goes missing.
 def shippedApps = ['petits-pas', 'kleine-stapjes', 'little-steps']
 // The JVM unit and screenshot tests drive the French Petits Pas screens and compare them with one
-// set of goldens, so they run only for these apps. Another app is checked by the Python tests
-// (every string translated) and its own lint until it has tests and goldens of its own.
+// set of goldens, so they run only for these apps. Every other shipped app runs just
+// ShippedAppSmokeTest (its generated profile, app name and bundled catalogue), wired into
+// verifyRoborazzi*; its strings are also checked by the Python tests and its own lint.
 def jvmTestedApps = ['petits-pas']
 
 // The looks' and games' pictures, drawn with scripts/game_art.py and approved by the parent.
@@ -365,12 +366,28 @@ androidComponents {
     }
 }
 
-// Whole-project commands run every JVM-tested app's variant; lint runs every built app's.
+// Other shipped apps run only the flavor-agnostic smoke test, never the French screen tests.
+def smokeOnlyFlavors = appStaging.findAll { flavor, staged ->
+    staged.app.id in shippedApps && !(staged.app.id in jvmTestedApps)
+}.keySet()
+smokeOnlyFlavors.each { flavor ->
+    ['Debug', 'Coverage'].each { buildType ->
+        tasks.matching { it.name == "test${flavor.capitalize()}${buildType}UnitTest" }.configureEach {
+            filter.includeTestsMatching '*ShippedAppSmokeTest'
+        }
+    }
+}
+
+// Whole-project commands run every JVM-tested app's variant (and the smoke test of the other
+// shipped apps); lint runs every built app's.
 ['Debug', 'Coverage'].each { buildType ->
     ['verifyRoborazzi', 'recordRoborazzi'].each { action ->
         tasks.register("${action}${buildType}") {
             dependsOn appStaging.findAll { flavor, staged -> staged.app.id in jvmTestedApps }
                 .keySet().collect { "${action}${it.capitalize()}${buildType}" }
+            if (action == 'verifyRoborazzi') {
+                dependsOn smokeOnlyFlavors.collect { "test${it.capitalize()}${buildType}UnitTest" }
+            }
         }
     }
 }

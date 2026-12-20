@@ -17,6 +17,7 @@ import java.util.Set;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -27,6 +28,8 @@ import org.robolectric.annotation.Config;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35)
 public final class SortingRoundTest {
+  @Rule public final TestHooks hooks = new TestHooks();
+
   private GameDefinition numbers;
   private GameDefinition syllables;
 

@@ -27,7 +27,8 @@ final class Cheer {
 
   /**
    * Off only in the JVM screen tests: Robolectric plays an animation by moving its clock, which
-   * would change the play time and read-aloud rings their screenshots record.
+   * would change the play time and read-aloud rings their screenshots record. A test hook, restored
+   * by {@code TestHooks}.
    */
   static boolean enabled = true;
 

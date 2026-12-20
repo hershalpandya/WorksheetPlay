@@ -9,6 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import org.json.JSONObject;
 import org.junit.After;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -19,6 +20,8 @@ import org.robolectric.annotation.Config;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35)
 public final class StorySortingTest {
+  @Rule public final TestHooks hooks = new TestHooks();
+
   private static final String INTRO = "L’escargot range ses nombres dans deux paniers.";
   private static final String ENDING = "Tous les nombres sont dans leur panier.";
 

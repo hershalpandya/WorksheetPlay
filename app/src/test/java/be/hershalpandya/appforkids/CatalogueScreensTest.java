@@ -6,8 +6,10 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import be.hershalpandya.appforkids.CatalogueFilter.Facet;
+import be.hershalpandya.appforkids.CatalogueFilter.Option;
 import java.util.ArrayList;
 import java.util.List;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -21,6 +23,8 @@ import org.robolectric.annotation.Config;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35)
 public final class CatalogueScreensTest {
+
+  @Rule public final TestHooks hooks = new TestHooks();
 
   private static CatalogueScreens screens(ScreenRig rig) {
     ProfileScreens profile = new ProfileScreens(rig.activity, rig.host, rig.views, rig.dialogs);
@@ -53,7 +57,7 @@ public final class CatalogueScreensTest {
     catalogue.renderFilters(rig.content);
     rig.tap(stars.year);
 
-    assertEquals(stars.year, catalogue.filter().chosen(Facet.YEAR));
+    assertEquals(stars.year, catalogue.filter().chosen(Facet.YEAR).id());
     assertEquals(Screen.CATALOGUE, rig.host.screen);
     rig.page();
     catalogue.renderCatalogue(rig.content);
@@ -87,15 +91,27 @@ public final class CatalogueScreensTest {
     catalogue.renderFilters(rig.content);
     rig.tap(label);
 
-    assertEquals(subject, catalogue.filter().chosen(Facet.SUBJECT));
+    assertEquals(subject, catalogue.filter().chosen(Facet.SUBJECT).id());
     rig.page();
     catalogue.renderCatalogue(rig.content);
     assertTrue(rig.hasText(AppScreens.P1_GAME));
     assertFalse(rig.hasText(AppScreens.P3_GAME));
 
-    // A year with no game among the chosen subject's games shows the empty list and its way out.
+    // A year with no game among the chosen subject's games shows the empty list and its way out;
+    // the filter's own choices never lead there, so the filter is restored in that state.
+    String emptyYear = null;
+    for (String grade : AppProfile.GRADES) {
+      CatalogueFilter candidate =
+          CatalogueFilter.ALL
+              .with(Facet.SUBJECT, Option.of(subject))
+              .with(Facet.YEAR, Option.of(grade));
+      if (rig.host.games().stream().noneMatch(candidate::accepts)) emptyYear = grade;
+    }
+    assertNotNull("Some grade has no game in the subject", emptyYear);
     catalogue.restoreFilter(
-        CatalogueFilter.ALL.with(Facet.SUBJECT, subject).with(Facet.YEAR, words.year));
+        CatalogueFilter.ALL
+            .with(Facet.SUBJECT, Option.of(subject))
+            .with(Facet.YEAR, Option.of(emptyYear)));
     rig.page();
     catalogue.renderCatalogue(rig.content);
     assertTrue(rig.hasText(rig.activity.getString(R.string.no_games_for_filter)));
@@ -109,7 +125,7 @@ public final class CatalogueScreensTest {
     ScreenRig rig = new ScreenRig();
     CatalogueScreens catalogue = screens(rig);
     GameDefinition words = rig.game(AppScreens.P3_GAME);
-    CatalogueFilter chosen = CatalogueFilter.ALL.with(Facet.YEAR, words.year);
+    CatalogueFilter chosen = CatalogueFilter.ALL.with(Facet.YEAR, Option.of(words.year));
 
     catalogue.restoreFilter(chosen);
     catalogue.renderCatalogue(rig.content);

@@ -23,7 +23,7 @@ record GamePresentation(int symbol, String clip) {
     if (!owner.has("presentation")) return Collections.emptyMap();
     if (gameId == null) throw new JSONException("Presentation requires schemaVersion 2");
     JSONObject presentation = owner.getJSONObject("presentation");
-    String clipPattern = Pattern.quote("game-" + gameId + "-") + "[a-z0-9]+(?:-[a-z0-9]+)*";
+    Pattern clipPattern = ClipKeys.gameClipPattern(gameId);
     Map<String, GamePresentation> result = new HashMap<>();
     for (Iterator<String> keys = presentation.keys(); keys.hasNext(); ) {
       String role = keys.next();
@@ -33,7 +33,7 @@ record GamePresentation(int symbol, String clip) {
       String clip = entry.has("clip") ? entry.getString("clip") : null;
       if (entry.length() != (symbol == 0 ? 0 : 1) + (clip == null ? 0 : 1)
           || (symbol == 0 && clip == null)
-          || (clip != null && !clip.matches(clipPattern))) {
+          || (clip != null && !clipPattern.matcher(clip).matches())) {
         throw new JSONException("Invalid presentation for " + role);
       }
       result.put(role, new GamePresentation(symbol, clip));

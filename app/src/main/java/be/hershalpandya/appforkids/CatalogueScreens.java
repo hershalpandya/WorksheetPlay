@@ -8,6 +8,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import androidx.core.util.Function;
 import be.hershalpandya.appforkids.CatalogueFilter.Facet;
+import be.hershalpandya.appforkids.CatalogueFilter.Option;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -54,11 +55,8 @@ final class CatalogueScreens {
     // The active filters show in the button itself (#238), so the first games stay on screen.
     List<String> active = new ArrayList<>();
     for (Facet facet : Facet.values()) {
-      String chosen = filter.chosen(facet);
-      if (chosen != null) {
-        String label = CatalogueFilter.options(facet, host.games(), AppProfile.GRADES).get(chosen);
-        if (label != null) active.add(label);
-      }
+      String label = filter.chosenLabel(facet, host.games(), AppProfile.GRADES);
+      if (label != null) active.add(label);
     }
     host.speakers()
         .add(
@@ -101,7 +99,7 @@ final class CatalogueScreens {
                   true,
                   gamePicture(entry),
                   () -> host.openGame(entry)),
-              entry.clip("title"));
+              ClipKeys.title(entry.id));
       tags(card.details(), entry);
       views.body(card.details(), entry.objective);
       showResult(card.details(), entry, resumable.get(entry.id));
@@ -132,7 +130,8 @@ final class CatalogueScreens {
               views.body(card, context.getString(R.string.results_unreadable)),
               "results-unreadable");
     else if (status == LocalData.ResultStatus.CURRENT) {
-      host.speakers().add(views.body(card, context.getString(R.string.game_done)), "game-done");
+      host.speakers()
+          .add(views.body(card, context.getString(R.string.game_done)), ClipKeys.GAME_DONE);
       LocalData.Result result =
           host.localData().result(host.selectedChild(), entry.id, entry.revision);
       if (result != null && result.scored)
@@ -140,19 +139,19 @@ final class CatalogueScreens {
             .addSequence(
                 views.body(
                     card, context.getString(R.string.best_score, result.score, result.maximum)),
-                outOf("best-score", result.score, result.maximum));
+                outOf(ClipKeys.BEST_SCORE, result.score, result.maximum));
     } else if (status == LocalData.ResultStatus.PREVIOUS)
       host.speakers()
           .add(
               views.body(card, context.getString(R.string.previous_version_done)),
-              "game-previous-done");
+              ClipKeys.GAME_PREVIOUS_DONE);
 
     // Only the count is read aloud: points are hard to follow at six (#92).
     if (resumed != null)
       host.speakers()
           .addSequence(
               views.body(card, views.progressLabel(resumed)),
-              outOf("in-progress", resumed.answeredCount(), resumed.itemCount()));
+              outOf(ClipKeys.IN_PROGRESS, resumed.answeredCount(), resumed.itemCount()));
   }
 
   /** « <label> · <part> · sur · <whole> », from the approved number clips. */
@@ -160,7 +159,7 @@ final class CatalogueScreens {
     return List.of(
         host.readAloud().approved(label),
         host.readAloud().approved("number-" + part),
-        host.readAloud().approved("out-of"),
+        host.readAloud().approved(ClipKeys.OUT_OF),
         host.readAloud().approved("number-" + whole));
   }
 
@@ -211,7 +210,7 @@ final class CatalogueScreens {
             Facet.YEAR,
             new FilterChoice(
                 context.getString(R.string.all_years), "all-years", R.drawable.symbol_year),
-            value -> R.drawable.symbol_year);
+            option -> R.drawable.symbol_year);
         break;
       case FILTER_SUBJECT:
         host.speakers()
@@ -223,7 +222,7 @@ final class CatalogueScreens {
                 context.getString(R.string.all_subjects),
                 "all-subjects",
                 R.drawable.symbol_subject),
-            Symbols::forSubject);
+            option -> Symbols.forSubject(option.id()));
         break;
       case FILTER_TOPIC:
         host.speakers().add(views.heading(content, context.getString(R.string.topic), 38), "topic");
@@ -232,7 +231,7 @@ final class CatalogueScreens {
             Facet.TOPIC,
             new FilterChoice(
                 context.getString(R.string.all_topics), "all-topics", R.drawable.symbol_topic),
-            value -> R.drawable.symbol_topic);
+            option -> R.drawable.symbol_topic);
         break;
       default:
         throw new IllegalStateException("Expected a filter screen");
@@ -242,11 +241,8 @@ final class CatalogueScreens {
   /** The button that opens a facet's choices, naming the current choice. */
   private void filterButton(
       LinearLayout content, Facet facet, int format, int all, int symbol, Screen choices) {
-    String chosen = filter.chosen(facet);
-    String label =
-        chosen == null
-            ? context.getString(all)
-            : CatalogueFilter.options(facet, host.games(), AppProfile.GRADES).get(chosen);
+    String chosen = filter.chosenLabel(facet, host.games(), AppProfile.GRADES);
+    String label = chosen == null ? context.getString(all) : chosen;
     host.speakers()
         .add(
             views.button(
@@ -263,16 +259,13 @@ final class CatalogueScreens {
   private record FilterChoice(String label, String clip, int symbol) {}
 
   private void filterChoices(
-      LinearLayout content, Facet facet, FilterChoice all, Function<String, Integer> symbol) {
+      LinearLayout content, Facet facet, FilterChoice all, Function<Option, Integer> symbol) {
     choiceButton(content, all, () -> filter = filter.with(facet, null));
-    Map<String, String> options = CatalogueFilter.options(facet, host.games(), AppProfile.GRADES);
-    for (Map.Entry<String, String> option : options.entrySet()) {
+    for (Option option : filter.options(facet, host.games(), AppProfile.GRADES)) {
       FilterChoice choice =
           new FilterChoice(
-              option.getValue(),
-              CatalogueFilter.clip(facet, option.getKey()),
-              symbol.apply(option.getKey()));
-      choiceButton(content, choice, () -> filter = filter.with(facet, option.getKey()));
+              option.label(), CatalogueFilter.clip(facet, option), symbol.apply(option));
+      choiceButton(content, choice, () -> filter = filter.with(facet, option));
     }
     host.speakers()
         .add(

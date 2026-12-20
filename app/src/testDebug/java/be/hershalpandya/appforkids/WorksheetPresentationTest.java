@@ -12,6 +12,7 @@ import java.nio.file.Path;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.After;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -24,9 +25,10 @@ import org.robolectric.shadows.ShadowMediaPlayer;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35)
 public final class WorksheetPresentationTest {
+  @Rule public final TestHooks hooks = new TestHooks();
+
   @After
-  public void resetTestHooks() {
-    GameRound.shuffler = new java.util.Random();
+  public void resetStaticState() {
     ShadowMediaPlayer.resetStaticState();
   }
 
