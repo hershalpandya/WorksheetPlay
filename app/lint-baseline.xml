@@ -92,12 +92,12 @@
     <issue
         id="SetTextI18n"
         message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
-        errorLine1="                tile.setText(&quot;✓ &quot; + label);"
-        errorLine2="                             ~~~~~~~~~~~~">
+        errorLine1="      tile.setText(&quot;✓ &quot; + label);"
+        errorLine2="                   ~~~~~~~~~~~~">
         <location
-            file="src/main/java/be/hershalpandya/appforkids/MainActivity.java"
-            line="689"
-            column="30"/>
+            file="src/main/java/be/hershalpandya/appforkids/MatchingBoard.java"
+            line="199"
+            column="20"/>
     </issue>
 
 </issues>

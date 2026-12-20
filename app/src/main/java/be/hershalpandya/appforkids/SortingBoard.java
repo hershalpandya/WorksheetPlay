@@ -1,0 +1,251 @@
+package be.hershalpandya.appforkids;
+
+import android.content.res.Configuration;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * A sorting board (#223): the cards waiting to be sorted, then two or three baskets. The child taps
+ * a card, then its basket. A sorted card leaves the cards to sort and shows under its basket; a
+ * wrong basket keeps the card chosen and shows its hint.
+ */
+final class SortingBoard {
+  private final MainActivity activity;
+  private final Views views;
+  private final GameScreens gameScreens;
+  private final Look.Palette c = Look.COLORS;
+  private final SortingRound sorting;
+  private final List<GameDefinition.Basket> baskets;
+  private final TextView progress;
+  private final PointsCard points;
+  private final TextView selection;
+  private final LinearLayout goodCard;
+  private final TextView goodFeedback;
+  private final ImageView goodGuide;
+  private final LinearLayout retryCard;
+  private final TextView retryFeedback;
+  private final Button finish;
+  private final Button[] itemTiles;
+  private final Button[] basketTiles;
+  private final LinearLayout[] basketContents;
+
+  SortingBoard(MainActivity activity, Views views, GameScreens gameScreens, LinearLayout content) {
+    this.activity = activity;
+    this.views = views;
+    this.gameScreens = gameScreens;
+    sorting = (SortingRound) activity.round;
+    baskets = activity.game.baskets;
+    // The cards and baskets on one side; the chosen card, feedback and the way out on the other.
+    Views.Panes panes = views.panes(content, 2, 3);
+    LinearLayout status = panes.start;
+    views.heading(status, activity.game.title, 22);
+    progress = views.body(status, "");
+    views.body(panes.end, activity.getString(R.string.sort_steps));
+    selection = views.body(panes.end, "");
+
+    points = new PointsCard(activity, views, gameScreens, status);
+    views.heading(panes.end, activity.getString(R.string.items_to_sort), 20);
+    List<GameDefinition.Item> items = sorting.items();
+    itemTiles = new Button[items.size()];
+    int perRow = views.wideScreen() ? 3 : 2;
+    LinearLayout row = null;
+    List<Button> words = new ArrayList<>();
+    LinearLayout waiting = new LinearLayout(activity);
+    waiting.setOrientation(LinearLayout.VERTICAL);
+    views.boundedScroll(
+        panes.end,
+        waiting,
+        activity.getResources().getConfiguration().screenWidthDp <= 1000 ? 110 : 180);
+    for (int i = 0; i < items.size(); i++) {
+      if (i % perRow == 0) row = tileRow(waiting);
+      int index = i;
+      GameDefinition.Item item = items.get(i);
+      itemTiles[i] = views.makeButton(item.text, 28, false, () -> select(index));
+      cell(row, itemTiles[i], i % perRow < perRow - 1);
+      gameScreens.presentTile(itemTiles[i], item.text, item.presentation("text"));
+      words.add(itemTiles[i]);
+    }
+    // Fill the last row, so every card keeps the same width. A plain View at WRAP_CONTENT takes
+    // all the height on offer on a device and pushed the baskets off the board, so it has none.
+    for (int i = items.size(); i % perRow != 0; i++) {
+      View gap = new View(activity);
+      cell(row, gap, i % perRow < perRow - 1);
+      gap.getLayoutParams().height = 0;
+    }
+
+    // In portrait the panes have no card behind them: one keeps the heading's contrast there.
+    LinearLayout basketArea =
+        activity.getResources().getConfiguration().orientation
+                == Configuration.ORIENTATION_LANDSCAPE
+            ? panes.end
+            : views.card(panes.end, c.surface());
+    views.heading(basketArea, activity.getString(R.string.baskets), 20);
+    LinearLayout basketRow = tileRow(basketArea);
+    basketTiles = new Button[baskets.size()];
+    basketContents = new LinearLayout[baskets.size()];
+    for (int b = 0; b < baskets.size(); b++) {
+      int index = b;
+      GameDefinition.Basket basket = baskets.get(b);
+      LinearLayout column = new LinearLayout(activity);
+      column.setOrientation(LinearLayout.VERTICAL);
+      cell(basketRow, column, b < baskets.size() - 1);
+      if (basket.picture != null) views.picture(column, basket.picture, 90);
+      basketTiles[b] = views.makeButton(basket.label, 26, false, () -> sort(index));
+      views.add(column, basketTiles[b], 0);
+      gameScreens.presentTile(basketTiles[b], basket.label, basket.presentation());
+      words.add(basketTiles[b]);
+      basketContents[b] = new LinearLayout(activity);
+      basketContents[b].setOrientation(LinearLayout.VERTICAL);
+      basketContents[b].setBackground(views.rounded(c.task(), Look.RADIUS));
+      basketContents[b].setPadding(views.dp(6), views.dp(6), views.dp(6), views.dp(6));
+      views.boundedScroll(column, basketContents[b], 100);
+    }
+    gameScreens.keepWordsWhole(panes.end, words);
+
+    // Green with the cheering guide for a sorted card, yellow with the waiting guide for a hint.
+    goodCard = holder(status);
+    GameScreens.FeedbackCard good = gameScreens.feedbackCardWithGuide(goodCard, true);
+    goodFeedback = views.body(good.words(), "");
+    goodGuide = good.guide();
+    retryCard = holder(status);
+    retryFeedback = views.body(gameScreens.feedbackCard(retryCard, false), "");
+    for (TextView feedback : List.of(goodFeedback, retryFeedback)) {
+      activity.speakers.add(
+          feedback,
+          () -> {
+            String clip = sorting.feedbackPresentation().clip();
+            return clip == null
+                ? null
+                : new ReadAloudPlayer.Clip(clip, feedback.getText().toString());
+          });
+    }
+    finish =
+        views.withSymbol(
+            views.makeButton(activity.getString(R.string.finish), 26, true, activity::finishRound),
+            R.drawable.symbol_finish);
+    views.add(status, finish, 12);
+    activity.speakers.add(finish, "finish");
+    gameScreens.catalogueButton(status);
+    refresh();
+  }
+
+  private LinearLayout tileRow(LinearLayout parent) {
+    LinearLayout row = new LinearLayout(activity);
+    row.setOrientation(LinearLayout.HORIZONTAL);
+    row.setBaselineAligned(false);
+    views.add(parent, row, 8);
+    return row;
+  }
+
+  private void cell(LinearLayout row, View view, boolean gapAfter) {
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
+    if (gapAfter) params.setMarginEnd(views.dp(8));
+    row.addView(view, params);
+  }
+
+  private LinearLayout holder(LinearLayout parent) {
+    LinearLayout holder = new LinearLayout(activity);
+    holder.setOrientation(LinearLayout.VERTICAL);
+    views.add(parent, holder, 0);
+    return holder;
+  }
+
+  private void select(int index) {
+    sorting.select(index);
+    activity.saveProgress();
+    refresh();
+    selection.announceForAccessibility(selection.getText());
+  }
+
+  private void sort(int basket) {
+    boolean hadKeyboardFocus = basketTiles[basket].hasFocus();
+    int item = sorting.selected();
+    if (!sorting.sort(basket)) return;
+    activity.saveProgress();
+    boolean correct = sorting.isSorted(item);
+    refresh();
+    // The card shows and hides in place, so the cheer starts here, after the child's sort.
+    if (correct) Cheer.play(goodGuide, true);
+    if (hadKeyboardFocus && correct) moveKeyboardFocus();
+    String message = sorting.feedbackMessage();
+    selection.announceForAccessibility(correct ? sortedLabel(item) + ". " + message : message);
+    activity.readAnswer(correct, item, message, sorting.feedbackPresentation());
+  }
+
+  private String sortedLabel(int item) {
+    GameDefinition.Item sorted = sorting.items().get(item);
+    return activity.getString(R.string.sorted_item, sorted.text, baskets.get(sorted.basket).label);
+  }
+
+  private void moveKeyboardFocus() {
+    if (sorting.isComplete()) {
+      finish.requestFocus();
+      return;
+    }
+    for (Button tile : itemTiles) {
+      if (tile.getVisibility() == View.VISIBLE && tile.requestFocus()) return;
+    }
+  }
+
+  private void refresh() {
+    int selected = sorting.selected();
+    boolean complete = sorting.isComplete();
+    List<GameDefinition.Item> items = sorting.items();
+    progress.setText(
+        activity.getString(R.string.sort_progress, sorting.answeredCount(), sorting.itemCount()));
+    points.show(sorting.pointsLine(), R.plurals.item_points);
+    points.card.setVisibility(sorting.feedbackMessage() == null ? View.GONE : View.VISIBLE);
+    selection.setText(
+        selected == SortingRound.NO_SELECTION
+            ? activity.getString(R.string.pick_item)
+            : activity.getString(R.string.chosen_item, items.get(selected).text));
+    selection.setVisibility(complete ? View.GONE : View.VISIBLE);
+    for (int i = 0; i < itemTiles.length; i++) {
+      Button tile = itemTiles[i];
+      // A sorted card keeps its place in the grid, so the other cards do not move.
+      tile.setVisibility(sorting.isSorted(i) ? View.INVISIBLE : View.VISIBLE);
+      views.styleTile(tile, i == selected ? Views.Tile.CHOSEN : Views.Tile.LEFT);
+      if (tile.isSelected() != (i == selected)) {
+        tile.setSelected(i == selected);
+        // A shape as well as the colour shows the chosen card; its name stays the card's text.
+        tile.setText(i == selected ? "● " + items.get(i).text : items.get(i).text);
+        tile.setContentDescription(i == selected ? items.get(i).text : null);
+      }
+    }
+    for (int b = 0; b < basketTiles.length; b++) {
+      boolean available = selected != SortingRound.NO_SELECTION;
+      basketTiles[b].setEnabled(available);
+      basketTiles[b].setFocusable(available);
+      basketTiles[b].setBackgroundResource(R.drawable.sorting_basket);
+      basketContents[b].removeAllViews();
+    }
+    for (int i = 0; i < items.size(); i++) {
+      if (!sorting.isSorted(i)) continue;
+      GameDefinition.Item item = items.get(i);
+      TextView chip = views.text("✓ " + item.text, 22, c.goodInk());
+      chip.setBackground(views.raised(c.goodSoft(), c.goodDepth(), Look.RADIUS, 2, 2));
+      chip.setPadding(views.dp(12), views.dp(6), views.dp(12), views.dp(6));
+      chip.setGravity(Gravity.CENTER);
+      chip.setContentDescription(sortedLabel(i));
+      views.add(basketContents[item.basket], chip, 6);
+    }
+    String message = sorting.feedbackMessage();
+    boolean hint = message != null && selected != SortingRound.NO_SELECTION;
+    boolean cheer = message != null && !hint;
+    goodFeedback.setText(cheer ? message : null);
+    retryFeedback.setText(hint ? message : null);
+    int symbol = sorting.feedbackPresentation().symbol();
+    views.setSymbol(goodFeedback, cheer ? symbol : 0);
+    views.setSymbol(retryFeedback, hint ? symbol : 0);
+    goodCard.setVisibility(cheer ? View.VISIBLE : View.GONE);
+    retryCard.setVisibility(hint ? View.VISIBLE : View.GONE);
+    finish.setVisibility(complete ? View.VISIBLE : View.GONE);
+    activity.speakers.refresh();
+  }
+}
