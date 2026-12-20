@@ -32,7 +32,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
-import be.hershalpandya.appforkids.CatalogueFilter.Facet;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -100,14 +99,14 @@ public final class MainActivity extends Activity {
   List<GameDefinition> games;
   private GameDefinition.Archives archives;
   private String previewMessage;
-  private Screen screen = Screen.CATALOGUE;
-  private CatalogueFilter filter = CatalogueFilter.ALL;
+  Screen screen = Screen.CATALOGUE;
+  CatalogueFilter filter = CatalogueFilter.ALL;
   private GameDefinition game;
   private Round round;
   private final PlayTimer timer = new PlayTimer();
   private ScrollView scroll;
   LocalData localData;
-  private ReadAloudPlayer readAloud;
+  ReadAloudPlayer readAloud;
   ReadAloudSpeakers speakers;
   LocalData.Child selectedChild;
 
@@ -128,6 +127,7 @@ public final class MainActivity extends Activity {
 
   private Dialogs dialogs;
   private ProfileScreens profileScreens;
+  private CatalogueScreens catalogueScreens;
   private boolean paused;
   private boolean pendingSaveFailureDialog;
 
@@ -149,6 +149,7 @@ public final class MainActivity extends Activity {
     views = new Views(this, c, pictures);
     dialogs = new Dialogs(this, views);
     profileScreens = new ProfileScreens(this, views, dialogs);
+    catalogueScreens = new CatalogueScreens(this, views, profileScreens);
     speakers =
         new ReadAloudSpeakers(
             readAloud,
@@ -470,75 +471,13 @@ public final class MainActivity extends Activity {
       case HOME:
 
       case CATALOGUE:
-        speakers.add(views.heading(content, getString(R.string.games), 38), "games");
-        if (selectedChild != null) {
-          if (!localData.resultsReadable() || !localData.progressReadable())
-            profileScreens.recoveryButton(content);
-        }
-        // The active filters show in the button itself (#238), so the first games stay on screen.
-        List<String> active = new ArrayList<>();
-        for (Facet facet : Facet.values()) {
-          String chosen = filter.chosen(facet);
-          if (chosen != null) {
-            String label = CatalogueFilter.options(facet, games, AppProfile.GRADES).get(chosen);
-            if (label != null) active.add(label);
-          }
-        }
-        speakers.add(
-            views.button(
-                content,
-                active.isEmpty()
-                    ? getString(R.string.filters)
-                    : getString(R.string.active_filters, String.join(" · ", active)),
-                20,
-                false,
-                R.drawable.symbol_filters,
-                () -> show(Screen.FILTERS)),
-            "filters");
-        Map<String, ExerciseProgress> places =
-            selectedChild == null ? Map.of() : localData.progressFor(selectedChild);
-        Map<String, Round> resumable = new HashMap<>();
-        List<GameDefinition> ordered = new ArrayList<>();
-        List<GameDefinition> otherGames = new ArrayList<>();
-        for (GameDefinition entry : games) {
-          if (!filter.accepts(entry)) continue;
-          Round saved = resumeRound(entry, places.get(entry.id));
-          if (saved == null) {
-            otherGames.add(entry);
-          } else {
-            resumable.put(entry.id, saved);
-            ordered.add(entry);
-          }
-        }
-        ordered.addAll(otherGames);
-        for (GameDefinition entry : ordered) {
-          GameCard card = gameCard(content, entry);
-          speakers.add(
-              views.button(
-                  card.top(), entry.title, 26, true, gamePicture(entry), () -> openGame(entry)),
-              gameClip(entry, "title"));
-          tags(card.details(), entry);
-          views.body(card.details(), entry.objective);
-          showResult(card.details(), entry, resumable.get(entry.id));
-        }
-        if (ordered.isEmpty()) {
-          speakers.add(views.body(content, getString(R.string.no_games_for_filter)), "no-games");
-          speakers.add(
-              views.button(
-                  content,
-                  getString(R.string.clear_filters),
-                  20,
-                  false,
-                  R.drawable.symbol_clear_filters,
-                  this::clearFilters),
-              "clear-filters");
-        }
+        catalogueScreens.renderCatalogue(content);
         break;
       case FILTERS:
       case FILTER_YEAR:
       case FILTER_SUBJECT:
       case FILTER_TOPIC:
-        renderFilters(content);
+        catalogueScreens.renderFilters(content);
         break;
       case INSTRUCTIONS:
         Views.Panes instructions = views.panes(content, 3, 2);
@@ -641,29 +580,6 @@ public final class MainActivity extends Activity {
     }
   }
 
-  private void showResult(LinearLayout card, GameDefinition entry, Round resumed) {
-    if (selectedChild == null) return; // Worksheet preview has no profile or progress.
-    LocalData.ResultStatus status = localData.resultStatus(selectedChild, entry.id, entry.revision);
-    if (status == LocalData.ResultStatus.UNREADABLE)
-      speakers.add(views.body(card, getString(R.string.results_unreadable)), "results-unreadable");
-    else if (status == LocalData.ResultStatus.CURRENT) {
-      speakers.add(views.body(card, getString(R.string.game_done)), "game-done");
-      LocalData.Result result = localData.result(selectedChild, entry.id, entry.revision);
-      if (result != null && result.scored)
-        speakers.addSequence(
-            views.body(card, getString(R.string.best_score, result.score, result.maximum)),
-            outOf("best-score", result.score, result.maximum));
-    } else if (status == LocalData.ResultStatus.PREVIOUS)
-      speakers.add(
-          views.body(card, getString(R.string.previous_version_done)), "game-previous-done");
-
-    // Only the count is read aloud: points are hard to follow at six (#92).
-    if (resumed != null)
-      speakers.addSequence(
-          views.body(card, progressLabel(resumed)),
-          outOf("in-progress", resumed.answeredCount(), resumed.itemCount()));
-  }
-
   static String timeSuffix(LocalData.Result result) {
     return timeSuffix(result.seconds);
   }
@@ -671,15 +587,6 @@ public final class MainActivity extends Activity {
   /** « · 2 min 05 s », or nothing for a game that was not timed. */
   static String timeSuffix(int seconds) {
     return seconds > 0 ? " · " + PlayTimer.format(seconds) : "";
-  }
-
-  /** « <label> · <part> · sur · <whole> », from the approved number clips. */
-  private List<ReadAloudPlayer.Clip> outOf(String label, int part, int whole) {
-    return List.of(
-        readAloud.approved(label),
-        readAloud.approved("number-" + part),
-        readAloud.approved("out-of"),
-        readAloud.approved("number-" + whole));
   }
 
   /** « En cours : points/maximum · answered/total éléments ». */
@@ -695,7 +602,7 @@ public final class MainActivity extends Activity {
             items);
   }
 
-  private void openGame(GameDefinition entry) {
+  void openGame(GameDefinition entry) {
     game = entry;
     round = null;
     if (selectedChild != null) {
@@ -757,133 +664,6 @@ public final class MainActivity extends Activity {
 
   String of(String name) {
     return language().of(name);
-  }
-
-  private void renderFilters(LinearLayout content) {
-    switch (screen) {
-      case FILTERS:
-        speakers.add(views.heading(content, getString(R.string.filters), 38), "filters");
-        filterButton(
-            content,
-            Facet.YEAR,
-            R.string.year_filter,
-            R.string.all_years_short,
-            R.drawable.symbol_year,
-            Screen.FILTER_YEAR);
-        filterButton(
-            content,
-            Facet.SUBJECT,
-            R.string.subject_filter,
-            R.string.all_subjects_short,
-            R.drawable.symbol_subject,
-            Screen.FILTER_SUBJECT);
-        filterButton(
-            content,
-            Facet.TOPIC,
-            R.string.topic_filter,
-            R.string.all_topics_short,
-            R.drawable.symbol_topic,
-            Screen.FILTER_TOPIC);
-        if (filter.active()) {
-          speakers.add(
-              views.button(
-                  content,
-                  getString(R.string.clear_filters),
-                  20,
-                  false,
-                  R.drawable.symbol_clear_filters,
-                  this::clearFilters),
-              "clear-filters");
-        }
-        catalogueButton(content);
-        break;
-      case FILTER_YEAR:
-        speakers.add(views.heading(content, getString(R.string.year), 38), "year");
-        filterChoices(
-            content,
-            Facet.YEAR,
-            new FilterChoice(getString(R.string.all_years), "all-years", R.drawable.symbol_year),
-            value -> R.drawable.symbol_year);
-        break;
-      case FILTER_SUBJECT:
-        speakers.add(views.heading(content, getString(R.string.subject), 38), "subject");
-        filterChoices(
-            content,
-            Facet.SUBJECT,
-            new FilterChoice(
-                getString(R.string.all_subjects), "all-subjects", R.drawable.symbol_subject),
-            Symbols::forSubject);
-        break;
-      case FILTER_TOPIC:
-        speakers.add(views.heading(content, getString(R.string.topic), 38), "topic");
-        filterChoices(
-            content,
-            Facet.TOPIC,
-            new FilterChoice(getString(R.string.all_topics), "all-topics", R.drawable.symbol_topic),
-            value -> R.drawable.symbol_topic);
-        break;
-      default:
-        throw new IllegalStateException("Expected a filter screen");
-    }
-  }
-
-  /** The button that opens a facet's choices, naming the current choice. */
-  private void filterButton(
-      LinearLayout content, Facet facet, int format, int all, int symbol, Screen choices) {
-    String chosen = filter.chosen(facet);
-    String label =
-        chosen == null
-            ? getString(all)
-            : CatalogueFilter.options(facet, games, AppProfile.GRADES).get(chosen);
-    speakers.add(
-        views.button(content, getString(format, label), 22, false, symbol, () -> show(choices)),
-        filter.buttonClip(facet));
-  }
-
-  /** One button on a filter choice screen: its words, its clip and its symbol. */
-  private record FilterChoice(String label, String clip, int symbol) {}
-
-  private void filterChoices(
-      LinearLayout content, Facet facet, FilterChoice all, Function<String, Integer> symbol) {
-    choiceButton(content, all, () -> filter = filter.with(facet, null));
-    Map<String, String> options = CatalogueFilter.options(facet, games, AppProfile.GRADES);
-    for (Map.Entry<String, String> option : options.entrySet()) {
-      FilterChoice choice =
-          new FilterChoice(
-              option.getValue(),
-              CatalogueFilter.clip(facet, option.getKey()),
-              symbol.apply(option.getKey()));
-      choiceButton(content, choice, () -> filter = filter.with(facet, option.getKey()));
-    }
-    speakers.add(
-        views.button(
-            content,
-            getString(R.string.back_to_filters),
-            20,
-            false,
-            R.drawable.symbol_back,
-            () -> show(Screen.FILTERS)),
-        "back-to-filters");
-  }
-
-  private void choiceButton(LinearLayout content, FilterChoice choice, Runnable select) {
-    speakers.add(
-        views.button(
-            content,
-            choice.label(),
-            22,
-            false,
-            choice.symbol(),
-            () -> {
-              select.run();
-              show(Screen.CATALOGUE);
-            }),
-        choice.clip());
-  }
-
-  private void clearFilters() {
-    filter = CatalogueFilter.ALL;
-    show(Screen.CATALOGUE);
   }
 
   private void startRound() {
@@ -1559,7 +1339,7 @@ public final class MainActivity extends Activity {
   }
 
   /** The way out of a game, set well apart from the answers above it (R5). */
-  private void catalogueButton(LinearLayout content) {
+  void catalogueButton(LinearLayout content) {
     int size =
         getResources().getConfiguration().screenWidthDp <= 1000
                 && getResources().getConfiguration().fontScale >= 1.5f
@@ -1570,15 +1350,6 @@ public final class MainActivity extends Activity {
             getString(R.string.back_to_catalogue), size, false, () -> show(Screen.CATALOGUE));
     views.add(content, views.withSymbol(back, R.drawable.symbol_back), 40);
     speakers.add(back, "back-to-catalogue");
-  }
-
-  /**
-   * The picture on a game card (R9): its first subject's symbol, or a puzzle piece for a new
-   * subject or an unclassified worksheet draft.
-   */
-  private static int gamePicture(GameDefinition entry) {
-    if (entry.classifications.isEmpty()) return R.drawable.symbol_game;
-    return Symbols.forSubject(entry.classifications.get(0).subject);
   }
 
   /** How wide a page may grow: a readable column, or the full tablet width for a game. */
@@ -1629,7 +1400,7 @@ public final class MainActivity extends Activity {
   }
 
   /** A game's own clip key, such as {@code game-compter-les-etoiles-title}. */
-  private static String gameClip(GameDefinition entry, String part) {
+  static String gameClip(GameDefinition entry, String part) {
     return "game-" + entry.id + "-" + part;
   }
 
@@ -1835,77 +1606,5 @@ public final class MainActivity extends Activity {
     }
     speakers.add(views.body(words, line), gameClip(game, ending ? "story-ending" : "story-intro"));
     return guide;
-  }
-
-  /** Where a game card's title button goes, and where its labels and result go. */
-  private record GameCard(LinearLayout top, LinearLayout details) {}
-
-  /**
-   * A game card with its picture on its subject's colour. On a wide screen the picture stands
-   * beside everything; on a phone the title comes first, with the picture beside the details.
-   */
-  private GameCard gameCard(LinearLayout parent, GameDefinition entry) {
-    LinearLayout card = views.card(parent, c.surface());
-    boolean wide = views.wideScreen();
-    LinearLayout title = card;
-    LinearLayout row = card;
-    if (wide) {
-      card.setOrientation(LinearLayout.HORIZONTAL);
-    } else {
-      title = new LinearLayout(this);
-      title.setOrientation(LinearLayout.VERTICAL);
-      card.addView(title, new LinearLayout.LayoutParams(-1, -2));
-      row = new LinearLayout(this);
-      row.setOrientation(LinearLayout.HORIZONTAL);
-      card.addView(row, new LinearLayout.LayoutParams(-1, -2));
-    }
-    row.setBaselineAligned(false);
-    FrameLayout art = new FrameLayout(this);
-    art.setBackground(views.rounded(subjectColour(entry), Look.RADIUS));
-    int side = wide ? 176 : 96;
-    LinearLayout.LayoutParams artParams =
-        new LinearLayout.LayoutParams(views.dp(side), views.dp(side));
-    artParams.topMargin = views.dp(wide ? 6 : 12);
-    artParams.setMarginEnd(views.dp(wide ? 18 : 14));
-    row.addView(art, artParams);
-    ImageView picture = views.picture(Look.gamePicture(entry.id));
-    if (picture == null) {
-      picture = new ImageView(this);
-      picture.setImageResource(gamePicture(entry));
-      picture.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    }
-    int inset = views.dp(side / 24);
-    FrameLayout.LayoutParams pictureParams = new FrameLayout.LayoutParams(-1, -1);
-    pictureParams.setMargins(inset, inset, inset, inset);
-    art.addView(picture, pictureParams);
-    // The title is the single screen-reader target; the picture shares its tap action.
-    art.setOnClickListener(view -> openGame(entry));
-    art.setContentDescription(entry.title);
-    art.setFocusable(false);
-    art.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    LinearLayout info = new LinearLayout(this);
-    info.setOrientation(LinearLayout.VERTICAL);
-    row.addView(info, new LinearLayout.LayoutParams(0, -2, 1));
-    return new GameCard(wide ? info : title, info);
-  }
-
-  private int subjectColour(GameDefinition entry) {
-    return c.subject(entry.classifications.isEmpty() ? "" : entry.classifications.get(0).subject);
-  }
-
-  /** A game's year and subject as labels: the same words as before, on the subject's colour. */
-  private void tags(LinearLayout parent, GameDefinition entry) {
-    // Side by side on a wide screen; stacked on a phone, so a long subject never splits a word.
-    boolean wide = views.wideScreen();
-    LinearLayout row = new LinearLayout(this);
-    row.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-    row.setGravity(wide ? Gravity.CENTER_VERTICAL : Gravity.START);
-    views.add(parent, row, 10);
-    row.addView(views.tag(entry.year, c.ink()), new LinearLayout.LayoutParams(-2, -2));
-    if (entry.classificationLabel == null || entry.classificationLabel.isEmpty()) return;
-    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
-    if (wide) params.setMarginStart(views.dp(10));
-    else params.topMargin = views.dp(6);
-    row.addView(views.tag(entry.classificationLabel, subjectColour(entry)), params);
   }
 }
