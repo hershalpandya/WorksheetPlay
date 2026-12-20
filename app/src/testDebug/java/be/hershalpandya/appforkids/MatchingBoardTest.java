@@ -16,6 +16,7 @@ import java.nio.file.Path;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.After;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -26,6 +27,8 @@ import org.robolectric.annotation.Config;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35)
 public final class MatchingBoardTest {
+  @Rule public final TestHooks hooks = new TestHooks();
+
   private static final String ID = "les-mots-de-meme-sens";
 
   @Test

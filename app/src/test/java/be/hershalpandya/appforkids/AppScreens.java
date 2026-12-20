@@ -17,8 +17,10 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import com.github.takahirom.roborazzi.RoborazziKt;
 import com.github.takahirom.roborazzi.RoborazziOptions;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.function.Predicate;
 import java.util.regex.Matcher;
@@ -78,6 +80,20 @@ final class AppScreens {
   AppScreens rotate() {
     controller.recreate();
     activity = controller.get();
+    idle();
+    return this;
+  }
+
+  /**
+   * Restores a saved catalogue filter, as an activity restored after the catalogue changed would
+   * hold. The filter screens never offer a choice without games, so this is the way to a filter
+   * that matches none.
+   */
+  AppScreens restoreFilter(Map<String, String> saved) throws ReflectiveOperationException {
+    Field field = MainActivity.class.getDeclaredField("catalogueScreens");
+    field.setAccessible(true);
+    ((CatalogueScreens) field.get(activity)).restoreFilter(CatalogueFilter.restore(saved::get));
+    activity.render();
     idle();
     return this;
   }

@@ -13,7 +13,7 @@ import java.util.Random;
 
 /** The dialog lifecycle and the parent check that guards the parents' area. */
 final class Dialogs {
-  /** Replaced by screenshot tests so the parent check asks a known question. */
+  /** A test hook: tests replace it so the parent check asks a known question, and restore it. */
   static Random parentQuestions = new Random();
 
   private final Activity activity;

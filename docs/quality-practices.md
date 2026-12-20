@@ -28,7 +28,7 @@ Research for Android Gradle plugin 9.5.3, Gradle 9.9.2, JaCoCo 0.8.16 and Java 1
 
 ## Screenshot tests
 
-JVM screenshot tests check every screen's layout before an emulator or the tablet sees it. See [ADR 0003](adr/0003-jvm-screenshot-tests.md) for the tool, what it covers and what only a device can show. The golden images are in `app/src/test/screenshots/`, named `<state>-<device>.png`. For example, `catalogue-end-tablet-200.png` is the end of the catalogue at the tablet size with 200% text. `tablet-largest` is the tablet at its largest display size with 200% text.
+JVM screenshot tests check every screen's layout before an emulator or the tablet sees it. See [ADR 0003](adr/0003-jvm-screenshot-tests.md) for the tool, what it covers and what only a device can show. Kleine Stapjes and Little Steps run only `ShippedAppSmokeTest` (generated profile, app name, bundled catalogue) through `verifyRoborazziDebug` and `verifyRoborazziCoverage`. The golden images are in `app/src/test/screenshots/`, named `<state>-<device>.png`. For example, `catalogue-end-tablet-200.png` is the end of the catalogue at the tablet size with 200% text. `tablet-largest` is the tablet at its largest display size with 200% text.
 
 ```bash
 # Compare every screen with its golden image (CI runs this).

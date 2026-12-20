@@ -260,7 +260,7 @@ final class ProfileScreens {
                     entry.title,
                     result.score,
                     result.maximum,
-                    PlayTimer.suffix(result.seconds)));
+                    PlayTimer.suffix(context, result.seconds)));
           } else if (result != null) {
             summaries.add(context.getString(R.string.summary_unscored, entry.title));
           }
@@ -281,7 +281,7 @@ final class ProfileScreens {
                 R.string.summary_in_progress,
                 entry.title,
                 views.progressLabel(resumed),
-                PlayTimer.suffix(saved.seconds)));
+                PlayTimer.suffix(context, saved.seconds)));
       }
     }
     if (summaries.isEmpty()) {

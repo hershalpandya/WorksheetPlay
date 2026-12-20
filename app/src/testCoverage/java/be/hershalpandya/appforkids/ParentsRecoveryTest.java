@@ -9,6 +9,7 @@ import android.content.SharedPreferences;
 import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -23,6 +24,8 @@ import org.robolectric.annotation.GraphicsMode;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = 35)
 public final class ParentsRecoveryTest {
+  @Rule public final TestHooks hooks = new TestHooks();
+
   @Test
   public void mainActivityMigratesLegacyPreferencesOnLaunch() throws Exception {
     Context context = RuntimeEnvironment.getApplication();

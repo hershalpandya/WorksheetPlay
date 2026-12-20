@@ -9,8 +9,8 @@ import android.app.Dialog;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
-import org.junit.After;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -25,7 +25,8 @@ import org.robolectric.shadows.ShadowDialog;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35)
 public final class ProfileScreensTest {
-  private final Random savedQuestions = Dialogs.parentQuestions;
+  @Rule public final TestHooks hooks = new TestHooks();
+
   private ScreenRig rig;
   private ProfileScreens screens;
 
@@ -35,11 +36,6 @@ public final class ProfileScreensTest {
     Dialogs.parentQuestions = new Random(52);
     rig = new ScreenRig();
     screens = new ProfileScreens(rig.activity, rig.host, rig.views, rig.dialogs);
-  }
-
-  @After
-  public void restoreQuestions() {
-    Dialogs.parentQuestions = savedQuestions;
   }
 
   @Test

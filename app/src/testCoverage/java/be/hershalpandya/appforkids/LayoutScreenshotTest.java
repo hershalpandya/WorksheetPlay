@@ -4,10 +4,13 @@ import static be.hershalpandya.appforkids.AppScreens.P1_GAME;
 import static be.hershalpandya.appforkids.AppScreens.P3_GAME;
 import static be.hershalpandya.appforkids.AppScreens.P3_TILES;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.ParameterizedRobolectricTestRunner;
@@ -23,6 +26,7 @@ import org.robolectric.annotation.GraphicsMode;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = 35)
 public final class LayoutScreenshotTest {
+  @Rule public final TestHooks hooks = new TestHooks();
 
   @Parameters(name = "{0}")
   public static List<Object[]> devices() {
@@ -146,12 +150,16 @@ public final class LayoutScreenshotTest {
   }
 
   @Test
-  public void everyGradeCanBeFilteredIncludingEmptyOnes() {
-    AppScreens catalogue = openCatalogue();
+  public void onlyGradesWithGamesAreOffered() {
+    AppScreens catalogue = openCatalogue().tapStartingWith("Filtres").tapStartingWith("Année");
     for (String grade : AppProfile.GRADES) {
-      catalogue.tapStartingWith("Filtres").tapStartingWith("Année").tap(grade);
       boolean hasGames = grade.equals("P1") || grade.equals("P3");
-      assertEquals(!hasGames, catalogue.hasText("Aucun jeu pour ce choix."));
+      assertEquals(grade, hasGames, catalogue.hasText(grade));
+    }
+    for (String grade : List.of("P1", "P3")) {
+      catalogue.tap(grade);
+      assertFalse(grade, catalogue.hasText("Aucun jeu pour ce choix."));
+      catalogue.tapStartingWith("Filtres").tapStartingWith("Année");
     }
   }
 
@@ -176,15 +184,10 @@ public final class LayoutScreenshotTest {
   }
 
   @Test
-  public void catalogueWithNoMatchingGame() {
-    AppScreens catalogue =
-        openCatalogue()
-            .tapStartingWith("Filtres")
-            .tapStartingWith("Année")
-            .tap("P1")
-            .tapStartingWith("Filtres")
-            .tapStartingWith("Matière")
-            .tap("Français");
+  public void catalogueWithNoMatchingGame() throws Exception {
+    // The filter screens never lead to an empty catalogue, so the filter is restored as an
+    // activity restored after the catalogue changed would hold it.
+    AppScreens catalogue = openCatalogue().restoreFilter(Map.of("year", "P1", "subject", "french"));
     catalogue.fullyVisible("Effacer les filtres").capture("catalogue-empty");
     catalogue.tap("Effacer les filtres").fullyVisible(P1_GAME);
   }

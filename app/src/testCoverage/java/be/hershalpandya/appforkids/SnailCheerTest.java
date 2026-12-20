@@ -11,6 +11,7 @@ import android.animation.ValueAnimator;
 import java.util.Random;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -27,7 +28,7 @@ import org.robolectric.util.ReflectionHelpers.ClassParameter;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = 35)
 public final class SnailCheerTest {
-  private Random shuffler;
+  @Rule public final TestHooks hooks = new TestHooks();
 
   /**
    * Every question in its first wording, so the right answers are 4, 6 and 8. The stub takes a
@@ -35,7 +36,6 @@ public final class SnailCheerTest {
    */
   @Before
   public void firstWordings() {
-    shuffler = GameRound.shuffler;
     GameRound.shuffler =
         new Random(0) {
           @Override
@@ -48,7 +48,6 @@ public final class SnailCheerTest {
   @After
   public void restore() {
     animatorDurationScale(1f);
-    GameRound.shuffler = shuffler;
   }
 
   /** What « Animator duration scale » in developer options sets; 0 turns animations off. */

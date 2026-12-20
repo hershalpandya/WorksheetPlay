@@ -222,7 +222,10 @@ final class SortingBoard {
       if (tile.isSelected() != (i == selected)) {
         tile.setSelected(i == selected);
         // A shape as well as the colour shows the chosen card; its name stays the card's text.
-        tile.setText(i == selected ? "● " + items.get(i).text : items.get(i).text);
+        tile.setText(
+            i == selected
+                ? context.getString(R.string.selected_tile, items.get(i).text)
+                : items.get(i).text);
         tile.setContentDescription(i == selected ? items.get(i).text : null);
       }
     }
@@ -236,7 +239,8 @@ final class SortingBoard {
     for (int i = 0; i < items.size(); i++) {
       if (!sorting.isSorted(i)) continue;
       GameDefinition.Item item = items.get(i);
-      TextView chip = views.text("✓ " + item.text, 22, c.goodInk());
+      TextView chip =
+          views.text(context.getString(R.string.matched_tile, item.text), 22, c.goodInk());
       chip.setBackground(views.raised(c.goodSoft(), c.goodDepth(), Look.RADIUS, 2, 2));
       chip.setPadding(views.dp(12), views.dp(6), views.dp(12), views.dp(6));
       chip.setGravity(Gravity.CENTER);

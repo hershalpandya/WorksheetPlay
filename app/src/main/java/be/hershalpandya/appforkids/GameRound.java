@@ -11,7 +11,10 @@ final class GameRound implements Round {
     CORRECT
   }
 
-  /** Shuffles a game's questions when it asks for it; tests replace it for a fixed order. */
+  /**
+   * Shuffles a game's questions when it asks for it. A test hook: tests replace it for a fixed
+   * order and restore it through {@code TestHooks}.
+   */
   static Random shuffler = new Random();
 
   private final GameDefinition game;

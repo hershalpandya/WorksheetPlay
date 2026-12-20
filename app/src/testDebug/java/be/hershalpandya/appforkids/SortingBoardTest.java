@@ -15,6 +15,7 @@ import java.nio.file.Path;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.After;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -25,6 +26,8 @@ import org.robolectric.annotation.Config;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35)
 public final class SortingBoardTest {
+  @Rule public final TestHooks hooks = new TestHooks();
+
   private static final String TITLE = "Les nombres à ranger";
   private static final String SMALL = "moins de 5";
   private static final String LARGE = "5 ou plus";

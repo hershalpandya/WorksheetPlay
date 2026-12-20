@@ -6,6 +6,7 @@ import static be.hershalpandya.appforkids.AppScreens.P3_TILES;
 
 import java.util.List;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.ParameterizedRobolectricTestRunner;
@@ -26,6 +27,7 @@ import org.robolectric.annotation.GraphicsMode;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = 31)
 public final class Android12GameLayoutTest {
+  @Rule public final TestHooks hooks = new TestHooks();
 
   @Parameters(name = "{0}")
   public static List<Object[]> devices() {

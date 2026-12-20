@@ -14,6 +14,7 @@ import android.widget.TextView;
 import java.lang.reflect.Proxy;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.After;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -26,6 +27,8 @@ import org.robolectric.shadows.ShadowDialog;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = 35)
 public final class PlayLoopLifecycleTest {
+  @Rule public final TestHooks hooks = new TestHooks();
+
   @After
   public void resetTestHooks() {
     MainActivity.localDataFactory = LocalData::open;

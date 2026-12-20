@@ -29,15 +29,17 @@ final class GameScreens {
   void renderInstructions(LinearLayout content) {
     Views.Panes instructions = views.panes(content, 3, 2);
     host.speakers()
-        .add(views.heading(instructions.start, host.game().title, 38), host.game().clip("title"));
+        .add(
+            views.heading(instructions.start, host.game().title, 38),
+            ClipKeys.title(host.game().id));
     if (host.game().story != null) storyLine(instructions.start, host.game().story.intro(), false);
     LinearLayout example = views.card(instructions.start, c.task());
     host.speakers()
-        .add(views.body(example, host.game().instructions), host.game().clip("instructions"));
+        .add(views.body(example, host.game().instructions), ClipKeys.instructions(host.game().id));
     TextView workedExample = views.heading(example, host.game().workedExample, 28);
     present(workedExample, host.game().workedExamplePresentation);
     if (host.game().workedExamplePresentation.clip() == null) {
-      host.speakers().add(workedExample, host.game().clip("worked-example"));
+      host.speakers().add(workedExample, ClipKeys.workedExample(host.game().id));
     }
     if (host.game().picture != null) views.picture(example, host.game().picture, 220);
     if (host.game().story == null) mascot(instructions.start, false, 150);
@@ -451,8 +453,7 @@ final class GameScreens {
       words.setOrientation(LinearLayout.VERTICAL);
       row.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
     }
-    host.speakers()
-        .add(views.body(words, line), host.game().clip(ending ? "story-ending" : "story-intro"));
+    host.speakers().add(views.body(words, line), ClipKeys.story(host.game().id, ending));
     return guide;
   }
 }

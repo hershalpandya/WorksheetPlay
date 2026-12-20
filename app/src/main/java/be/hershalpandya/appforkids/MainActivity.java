@@ -357,7 +357,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     // Only a finished round reaches the end screen through show(), so its snail cheers once.
     render(next == Screen.COMPLETE);
     if (next == Screen.INSTRUCTIONS) {
-      playAutomatically(game.clip("instructions"), game.instructions);
+      playAutomatically(ClipKeys.instructions(game.id), game.instructions);
     }
   }
 
@@ -379,7 +379,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     if (gameScreens.hasApprovedClip(presentation, feedback)) {
       playAutomatically(presentation.clip(), feedback);
     } else {
-      playAutomatically(game.clip("retry-" + (itemIndex + 1)), feedback);
+      playAutomatically(ClipKeys.retry(game.id, itemIndex + 1), feedback);
     }
   }
 

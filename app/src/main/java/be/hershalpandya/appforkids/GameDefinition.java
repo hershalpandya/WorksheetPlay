@@ -393,11 +393,6 @@ final class GameDefinition {
     return Collections.unmodifiableList(items);
   }
 
-  /** A game's own clip key, such as {@code game-compter-les-etoiles-title}. */
-  String clip(String part) {
-    return "game-" + id + "-" + part;
-  }
-
   /** The items of one form; empty when that form does not exist. */
   List<Item> itemsFor(int variant) {
     return variant >= 0 && variant < itemForms.size() ? itemForms.get(variant) : List.of();

@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.ParameterizedRobolectricTestRunner;
@@ -18,6 +19,8 @@ import org.robolectric.annotation.GraphicsMode;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = 35)
 public final class PreviewScreenshotTest {
+  @Rule public final TestHooks hooks = new TestHooks();
+
   @Parameters(name = "{0}")
   public static List<Object[]> devices() {
     return Arrays.stream(Device.values())
