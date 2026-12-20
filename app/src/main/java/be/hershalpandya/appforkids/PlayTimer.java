@@ -37,6 +37,11 @@ final class PlayTimer {
   }
 
   /** « 45 s », « 2 min 05 s » or « 1 h 03 min ». */
+  /** « · 2 min 05 s », or nothing for a game that was not timed. */
+  static String suffix(int seconds) {
+    return seconds > 0 ? " · " + format(seconds) : "";
+  }
+
   static String format(int seconds) {
     if (seconds < 60) return seconds + " s";
     if (seconds < 3600) return seconds / 60 + " min " + twoDigits(seconds % 60) + " s";

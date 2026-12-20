@@ -1,6 +1,7 @@
 package be.hershalpandya.appforkids;
 
 import android.app.AlertDialog;
+import android.content.Context;
 import android.view.Gravity;
 import android.widget.Button;
 import android.widget.EditText;
@@ -13,51 +14,53 @@ import java.util.Map;
 
 /** The profile chooser and the parents' area behind the parent check. */
 final class ProfileScreens {
-  private final MainActivity activity;
+  private final Context context;
+  private final ScreenHost host;
   private final Views views;
   private final Dialogs dialogs;
   private final Look.Palette c = Look.COLORS;
 
-  ProfileScreens(MainActivity activity, Views views, Dialogs dialogs) {
-    this.activity = activity;
+  ProfileScreens(Context context, ScreenHost host, Views views, Dialogs dialogs) {
+    this.context = context;
+    this.host = host;
     this.views = views;
     this.dialogs = dialogs;
   }
 
   void renderChooser(LinearLayout content) {
-    activity.speakers.add(
-        views.heading(content, activity.getString(R.string.who_plays), 42), "who-plays");
-    views.body(content, activity.getString(R.string.profiles_on_device));
-    if (activity.localData.profilesDamaged()) {
-      views.body(content, activity.getString(R.string.profiles_unreadable));
+    host.speakers()
+        .add(views.heading(content, context.getString(R.string.who_plays), 42), "who-plays");
+    views.body(content, context.getString(R.string.profiles_on_device));
+    if (host.localData().profilesDamaged()) {
+      views.body(content, context.getString(R.string.profiles_unreadable));
       views.button(
           content,
-          activity.getString(R.string.erase_damaged_profiles),
+          context.getString(R.string.erase_damaged_profiles),
           20,
           false,
           () ->
               dialogs.parentCheck(
                   () ->
                       dialogs.showDialog(
-                          new AlertDialog.Builder(activity)
-                              .setTitle(activity.getString(R.string.erase_all_profiles_title))
-                              .setMessage(activity.getString(R.string.erase_all_profiles_message))
+                          new AlertDialog.Builder(context)
+                              .setTitle(context.getString(R.string.erase_all_profiles_title))
+                              .setMessage(context.getString(R.string.erase_all_profiles_message))
                               .setNegativeButton(R.string.cancel, null)
                               .setPositiveButton(
                                   R.string.erase,
                                   (d, w) -> {
-                                    if (activity.localData.eraseDamagedProfiles())
-                                      activity.render();
+                                    if (host.localData().eraseDamagedProfiles()) host.render();
                                   }))));
       return;
     }
-    if (!activity.localData.resultsReadable() || !activity.localData.progressReadable())
+    if (!host.localData().resultsReadable() || !host.localData().progressReadable())
       recoveryButton(content);
-    if (activity.localData.children().isEmpty())
-      activity.speakers.add(
-          views.body(content, activity.getString(R.string.ask_parent_to_add_child)),
-          "ask-parent-to-add-child");
-    for (LocalData.Child child : activity.localData.children()) {
+    if (host.localData().children().isEmpty())
+      host.speakers()
+          .add(
+              views.body(content, context.getString(R.string.ask_parent_to_add_child)),
+              "ask-parent-to-add-child");
+    for (LocalData.Child child : host.localData().children()) {
       views.button(
           content,
           child.name,
@@ -65,67 +68,60 @@ final class ProfileScreens {
           true,
           R.drawable.symbol_child,
           () -> {
-            activity.selectedChild = child;
-            activity.show(MainActivity.Screen.CATALOGUE);
+            host.chooseChild(child);
+            host.show(Screen.CATALOGUE);
           });
     }
-    activity.speakers.add(
-        views.button(
-            content,
-            activity.getString(R.string.add_child),
-            24,
-            false,
-            () -> dialogs.parentCheck(this::addChild)),
-        "add-child");
-    activity.speakers.add(parentsButton(content), "parents-area");
+    host.speakers()
+        .add(
+            views.button(
+                content,
+                context.getString(R.string.add_child),
+                24,
+                false,
+                () -> dialogs.parentCheck(this::addChild)),
+            "add-child");
+    host.speakers().add(parentsButton(content), "parents-area");
   }
 
   void renderParents(LinearLayout content) {
-    views.heading(content, activity.getString(R.string.parents_area), 38);
+    views.heading(content, context.getString(R.string.parents_area), 38);
     if (!BuildConfig.PRIVACY_POLICY_URL.isEmpty())
       views.button(
-          content,
-          activity.getString(R.string.privacy_policy),
-          20,
-          false,
-          activity::openPrivacyPolicy);
-    Switch automaticAudio = new Switch(activity);
+          content, context.getString(R.string.privacy_policy), 20, false, host::openPrivacyPolicy);
+    Switch automaticAudio = new Switch(context);
     automaticAudio.setText(R.string.automatic_audio);
     automaticAudio.setTextSize(20);
     automaticAudio.setMinHeight(views.dp(48));
     automaticAudio.setSwitchPadding(views.dp(12));
-    automaticAudio.setChecked(activity.localData.automaticAudioEnabled());
+    automaticAudio.setChecked(host.localData().automaticAudioEnabled());
     automaticAudio.setOnCheckedChangeListener(
-        (button, enabled) -> activity.localData.setAutomaticAudioEnabled(enabled));
+        (button, enabled) -> host.localData().setAutomaticAudioEnabled(enabled));
     views.add(content, automaticAudio, 12);
-    if (!activity.localData.resultsReadable() || !activity.localData.progressReadable())
+    if (!host.localData().resultsReadable() || !host.localData().progressReadable())
       recoveryButton(content);
-    if (activity.localData.children().isEmpty())
-      views.body(content, activity.getString(R.string.no_child_profiles));
-    for (LocalData.Child child : activity.localData.children()) {
+    if (host.localData().children().isEmpty())
+      views.body(content, context.getString(R.string.no_child_profiles));
+    for (LocalData.Child child : host.localData().children()) {
       LinearLayout card = views.card(content, c.surface());
       views.heading(card, child.name, 28);
       addProgressSummary(card, child);
       views.button(
           card,
-          activity.getString(R.string.delete_child, child.name),
+          context.getString(R.string.delete_child, child.name),
           20,
           false,
           () -> confirmDeletion(child));
       views.button(
           card,
-          activity.getString(R.string.reset_child, activity.of(child.name)),
+          context.getString(R.string.reset_child, host.language().of(child.name)),
           20,
           false,
           () -> confirmReset(child));
     }
-    views.body(content, activity.getString(R.string.symbols_credit));
+    views.body(content, context.getString(R.string.symbols_credit));
     views.button(
-        content,
-        activity.getString(R.string.back),
-        20,
-        false,
-        () -> activity.show(MainActivity.Screen.CHOOSER));
+        content, context.getString(R.string.back), 20, false, () -> host.show(Screen.CHOOSER));
   }
 
   /**
@@ -135,7 +131,7 @@ final class ProfileScreens {
   private Button parentsButton(LinearLayout content) {
     Button parents =
         views.makeButton(
-            activity.getString(R.string.parents_area),
+            context.getString(R.string.parents_area),
             18,
             false,
             () -> dialogs.parentCheck(this::openParents));
@@ -147,16 +143,16 @@ final class ProfileScreens {
   }
 
   private void openParents() {
-    activity.show(MainActivity.Screen.PARENTS);
+    host.show(Screen.PARENTS);
   }
 
   private void addChild() {
-    EditText name = new EditText(activity);
+    EditText name = new EditText(context);
     name.setSingleLine(true);
     name.setHint(R.string.child_name_hint);
     TextView error = views.text("", 18, c.ink());
     AlertDialog dialog =
-        new AlertDialog.Builder(activity)
+        new AlertDialog.Builder(context)
             .setTitle(R.string.add_child)
             .setMessage(R.string.add_child_message)
             .setView(dialogs.dialogInput(name, error))
@@ -170,37 +166,37 @@ final class ProfileScreens {
                 .setOnClickListener(
                     v -> {
                       LocalData.AddResult result =
-                          activity.localData.addChild(name.getText().toString());
+                          host.localData().addChild(name.getText().toString());
                       if (result == LocalData.AddResult.INVALID) {
                         dialogs.showDialogError(
-                            error, activity.getString(R.string.child_name_invalid));
+                            error, context.getString(R.string.child_name_invalid));
                         return;
                       }
                       if (result == LocalData.AddResult.DUPLICATE) {
                         dialogs.showDialogError(
-                            error, activity.getString(R.string.child_name_duplicate));
+                            error, context.getString(R.string.child_name_duplicate));
                         return;
                       }
                       if (result == LocalData.AddResult.FAILED) {
-                        dialogs.showDialogError(error, activity.getString(R.string.save_failed));
+                        dialogs.showDialogError(error, context.getString(R.string.save_failed));
                         return;
                       }
                       dialog.dismiss();
-                      activity.render();
+                      host.render();
                     }));
     dialogs.showForInput(dialog, name);
   }
 
   private void confirmDeletion(LocalData.Child child) {
     dialogs.showDialog(
-        new AlertDialog.Builder(activity)
-            .setTitle(activity.getString(R.string.delete_child_title, child.name))
+        new AlertDialog.Builder(context)
+            .setTitle(context.getString(R.string.delete_child_title, child.name))
             .setMessage(R.string.delete_child_message)
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(
                 R.string.delete,
                 (dialog, which) -> {
-                  LocalData.DeleteResult result = activity.localData.deleteChild(child);
+                  LocalData.DeleteResult result = host.localData().deleteChild(child);
                   if (result == LocalData.DeleteResult.UNREADABLE) {
                     dialogs.showMessageDialog(R.string.results_progress_unreadable);
                     return;
@@ -209,35 +205,35 @@ final class ProfileScreens {
                     dialogs.showMessageDialog(R.string.delete_failed);
                     return;
                   }
-                  activity.render();
+                  host.render();
                 }));
   }
 
   void recoveryButton(LinearLayout content) {
     views.button(
         content,
-        activity.getString(R.string.repair_damaged_data),
+        context.getString(R.string.repair_damaged_data),
         20,
         false,
         () -> dialogs.parentCheck(this::confirmResultsRecovery));
   }
 
   private void confirmResultsRecovery() {
-    LocalData.Recovery recovery = activity.localData.prepareRecovery();
+    LocalData.Recovery recovery = host.localData().prepareRecovery();
     String message =
         recovery.unreadable || recovery.progressUnreadable
-            ? activity.getString(R.string.repair_loses_unreadable)
-            : activity.getString(R.string.repair_keeps_readable);
+            ? context.getString(R.string.repair_loses_unreadable)
+            : context.getString(R.string.repair_keeps_readable);
     dialogs.showDialog(
-        new AlertDialog.Builder(activity)
+        new AlertDialog.Builder(context)
             .setTitle(R.string.repair_title)
             .setMessage(message)
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(
                 R.string.repair,
                 (dialog, which) -> {
-                  if (activity.localData.recoverResults(recovery)) {
-                    activity.render();
+                  if (host.localData().recoverResults(recovery)) {
+                    host.render();
                   } else {
                     dialogs.showMessageDialog(R.string.repair_failed);
                   }
@@ -245,68 +241,68 @@ final class ProfileScreens {
   }
 
   private void addProgressSummary(LinearLayout card, LocalData.Child child) {
-    boolean resultsReadable = activity.localData.resultsReadable();
+    boolean resultsReadable = host.localData().resultsReadable();
     if (!resultsReadable) {
-      views.body(card, activity.getString(R.string.results_unreadable));
+      views.body(card, context.getString(R.string.results_unreadable));
     }
     List<String> summaries = new ArrayList<>();
-    Map<String, ExerciseProgress> places = activity.localData.progressFor(child);
-    for (GameDefinition entry : activity.games) {
+    Map<String, ExerciseProgress> places = host.localData().progressFor(child);
+    for (GameDefinition entry : host.games()) {
       if (resultsReadable) {
         LocalData.ResultStatus status =
-            activity.localData.resultStatus(child, entry.id, entry.revision);
+            host.localData().resultStatus(child, entry.id, entry.revision);
         if (status == LocalData.ResultStatus.CURRENT) {
-          LocalData.Result result = activity.localData.result(child, entry.id, entry.revision);
+          LocalData.Result result = host.localData().result(child, entry.id, entry.revision);
           if (result != null && result.scored) {
             summaries.add(
-                activity.getString(
+                context.getString(
                     R.string.summary_best_score,
                     entry.title,
                     result.score,
                     result.maximum,
-                    MainActivity.timeSuffix(result)));
+                    PlayTimer.suffix(result.seconds)));
           } else if (result != null) {
-            summaries.add(activity.getString(R.string.summary_unscored, entry.title));
+            summaries.add(context.getString(R.string.summary_unscored, entry.title));
           }
         } else if (status == LocalData.ResultStatus.PREVIOUS) {
           summaries.add(
-              activity.getString(
+              context.getString(
                   R.string.summary_in_progress,
                   entry.title,
-                  activity.getString(R.string.previous_version_done),
+                  context.getString(R.string.previous_version_done),
                   ""));
         }
       }
       ExerciseProgress saved = places.get(entry.id);
-      Round resumed = activity.resumeRound(entry, saved);
+      Round resumed = host.resumeRound(entry, saved);
       if (resumed != null) {
         summaries.add(
-            activity.getString(
+            context.getString(
                 R.string.summary_in_progress,
                 entry.title,
-                activity.progressLabel(resumed),
-                MainActivity.timeSuffix(saved.seconds)));
+                views.progressLabel(resumed),
+                PlayTimer.suffix(saved.seconds)));
       }
     }
     if (summaries.isEmpty()) {
-      if (resultsReadable) views.body(card, activity.getString(R.string.no_games_started));
+      if (resultsReadable) views.body(card, context.getString(R.string.no_games_started));
     } else {
-      views.heading(card, activity.getString(R.string.results_and_progress), 22);
+      views.heading(card, context.getString(R.string.results_and_progress), 22);
       for (String summary : summaries) views.body(card, summary);
     }
   }
 
   private void confirmReset(LocalData.Child child) {
     dialogs.showDialog(
-        new AlertDialog.Builder(activity)
-            .setTitle(activity.getString(R.string.reset_child_title, activity.of(child.name)))
+        new AlertDialog.Builder(context)
+            .setTitle(context.getString(R.string.reset_child_title, host.language().of(child.name)))
             .setMessage(R.string.reset_child_message)
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(
                 R.string.reset,
                 (dialog, which) -> {
-                  if (activity.localData.resetResults(child)) {
-                    activity.render();
+                  if (host.localData().resetResults(child)) {
+                    host.render();
                     return;
                   }
                   dialogs.showMessageDialog(R.string.reset_failed);

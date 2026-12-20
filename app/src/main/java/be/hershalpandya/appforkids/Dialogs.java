@@ -1,5 +1,6 @@
 package be.hershalpandya.appforkids;
 
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.text.InputType;
 import android.view.Gravity;
@@ -8,17 +9,21 @@ import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.util.Random;
 
 /** The dialog lifecycle and the parent check that guards the parents' area. */
 final class Dialogs {
-  private final MainActivity activity;
+  /** Replaced by screenshot tests so the parent check asks a known question. */
+  static Random parentQuestions = new Random();
+
+  private final Activity activity;
   private final Views views;
   private final Look.Palette c = Look.COLORS;
 
   private ParentQuestion parentQuestion;
   private AlertDialog activeDialog;
 
-  Dialogs(MainActivity activity, Views views) {
+  Dialogs(Activity activity, Views views) {
     this.activity = activity;
     this.views = views;
   }
@@ -102,7 +107,7 @@ final class Dialogs {
   }
 
   void parentCheck(Runnable passed) {
-    ParentQuestion question = ParentQuestion.next(MainActivity.parentQuestions, parentQuestion);
+    ParentQuestion question = ParentQuestion.next(parentQuestions, parentQuestion);
     parentQuestion = question;
     EditText answer = new EditText(activity);
     answer.setInputType(InputType.TYPE_CLASS_NUMBER);

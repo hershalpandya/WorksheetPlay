@@ -34,11 +34,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Random;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-public final class MainActivity extends Activity {
+public final class MainActivity extends Activity implements ScreenHost {
 
   /**
    * From the third school year (P3, Leerjaar 3, Class 3) a game's 🔊 buttons wait a moment, so the
@@ -53,65 +52,24 @@ public final class MainActivity extends Activity {
 
   private Views views;
 
-  enum Screen {
-    CHOOSER,
-    PARENTS,
-    HOME,
-    CATALOGUE,
-    FILTERS,
-    FILTER_YEAR,
-    FILTER_SUBJECT,
-    FILTER_TOPIC,
-    INSTRUCTIONS,
-    ROUND,
-    COMPLETE;
-
-    /** A screen of one game, from its instructions to its end. */
-    boolean isGame() {
-      return this == INSTRUCTIONS || this == ROUND || this == COMPLETE;
-    }
-
-    /** Where Back goes from here; null leaves the app. The chooser also lets go of the child. */
-    Screen back() {
-      switch (this) {
-        case CHOOSER:
-          return null;
-        case PARENTS:
-        case HOME:
-        case CATALOGUE:
-          return CHOOSER;
-        case FILTER_YEAR:
-        case FILTER_SUBJECT:
-        case FILTER_TOPIC:
-          return FILTERS;
-        default:
-          return CATALOGUE;
-      }
-    }
-  }
-
-  List<GameDefinition> games;
+  private List<GameDefinition> games;
   private GameDefinition.Archives archives;
   private String previewMessage;
-  Screen screen = Screen.CATALOGUE;
-  CatalogueFilter filter = CatalogueFilter.ALL;
-  GameDefinition game;
-  Round round;
+  private Screen screen = Screen.CATALOGUE;
+  private GameDefinition game;
+  private Round round;
   private final PlayTimer timer = new PlayTimer();
-  ScrollView scroll;
-  LocalData localData;
-  ReadAloudPlayer readAloud;
-  ReadAloudSpeakers speakers;
-  LocalData.Child selectedChild;
+  private ScrollView scroll;
+  private LocalData localData;
+  private ReadAloudPlayer readAloud;
+  private ReadAloudSpeakers speakers;
+  private LocalData.Child selectedChild;
 
   /**
    * True only while a screen is drawn right after the child's own answer or finish, so the snail
    * cheers then and stays still when the same screen is rebuilt, as after a rotation (#221).
    */
-  boolean cheerEarned;
-
-  /** Replaced by screenshot tests so the parent check asks a known question. */
-  static Random parentQuestions = new Random();
+  private boolean cheerEarned;
 
   /** Replaced by tests to simulate a preferences write failure. */
   static Function<MainActivity, LocalData> localDataFactory = LocalData::open;
@@ -143,9 +101,9 @@ public final class MainActivity extends Activity {
     pictures = new Pictures(getAssets());
     views = new Views(this, c, pictures);
     dialogs = new Dialogs(this, views);
-    profileScreens = new ProfileScreens(this, views, dialogs);
-    gameScreens = new GameScreens(this, views, pictures);
-    catalogueScreens = new CatalogueScreens(this, views, profileScreens, gameScreens);
+    profileScreens = new ProfileScreens(this, this, views, dialogs);
+    gameScreens = new GameScreens(this, this, views, pictures);
+    catalogueScreens = new CatalogueScreens(this, this, views, profileScreens, gameScreens);
     speakers =
         new ReadAloudSpeakers(
             readAloud,
@@ -215,7 +173,8 @@ public final class MainActivity extends Activity {
     return archives.get(current.id, saved.revision);
   }
 
-  Round resumeRound(GameDefinition current, ExerciseProgress saved) {
+  @Override
+  public Round resumeRound(GameDefinition current, ExerciseProgress saved) {
     GameDefinition definition = roundDefinition(current, saved);
     return definition == null ? null : Round.resume(definition, saved);
   }
@@ -228,7 +187,7 @@ public final class MainActivity extends Activity {
 
   private void restoreScreen(Bundle state) {
     screen = Screen.valueOf(state.getString("screen", Screen.CATALOGUE.name()));
-    filter = CatalogueFilter.restore(state::getString);
+    catalogueScreens.restoreFilter(CatalogueFilter.restore(state::getString));
     if (!screen.isGame()) return;
 
     game = currentGame(state.getString("game"));
@@ -263,7 +222,7 @@ public final class MainActivity extends Activity {
     super.onSaveInstanceState(state);
     state.putString("screen", screen.name());
     if (selectedChild != null) state.putString("childId", selectedChild.id);
-    for (Map.Entry<String, String> choice : filter.saved().entrySet()) {
+    for (Map.Entry<String, String> choice : catalogueScreens.filter().saved().entrySet()) {
       state.putString(choice.getKey(), choice.getValue());
     }
     if (game != null) state.putString("game", game.id);
@@ -385,7 +344,8 @@ public final class MainActivity extends Activity {
         && GameDefinition.gradeIndex(game.year) >= FIRST_READ_FIRST_GRADE;
   }
 
-  void show(Screen next) {
+  @Override
+  public void show(Screen next) {
     // Leaving a game for the catalogue keeps the seconds played since the last answer.
     boolean leavingRound =
         screen == Screen.ROUND && next != Screen.ROUND && timer.running() && round != null;
@@ -397,7 +357,7 @@ public final class MainActivity extends Activity {
     // Only a finished round reaches the end screen through show(), so its snail cheers once.
     render(next == Screen.COMPLETE);
     if (next == Screen.INSTRUCTIONS) {
-      playAutomatically(gameClip(game, "instructions"), game.instructions);
+      playAutomatically(game.clip("instructions"), game.instructions);
     }
   }
 
@@ -412,16 +372,19 @@ public final class MainActivity extends Activity {
    * stays quiet (the parent, 29 November 2026): its words are on screen and its \uD83D\uDD0A still
    * reads them.
    */
-  void readAnswer(boolean correct, int itemIndex, String feedback, GamePresentation presentation) {
+  @Override
+  public void readAnswer(
+      boolean correct, int itemIndex, String feedback, GamePresentation presentation) {
     if (correct) return;
     if (gameScreens.hasApprovedClip(presentation, feedback)) {
       playAutomatically(presentation.clip(), feedback);
     } else {
-      playAutomatically(gameClip(game, "retry-" + (itemIndex + 1)), feedback);
+      playAutomatically(game.clip("retry-" + (itemIndex + 1)), feedback);
     }
   }
 
-  void render() {
+  @Override
+  public void render() {
     render(false);
   }
 
@@ -429,7 +392,8 @@ public final class MainActivity extends Activity {
    * Draws the current screen. {@code fresh} is true when the child's own answer or finish led here,
    * so the feedback is announced and the snail cheers; a rebuild of the same screen passes false.
    */
-  void render(boolean fresh) {
+  @Override
+  public void render(boolean fresh) {
     cheerEarned = fresh;
     try {
       renderScreen(fresh);
@@ -494,7 +458,8 @@ public final class MainActivity extends Activity {
     show(Screen.CHOOSER);
   }
 
-  void openPrivacyPolicy() {
+  @Override
+  public void openPrivacyPolicy() {
     Uri policy =
         Uri.parse(BuildConfig.PRIVACY_POLICY_URL)
             .buildUpon()
@@ -511,29 +476,8 @@ public final class MainActivity extends Activity {
     }
   }
 
-  static String timeSuffix(LocalData.Result result) {
-    return timeSuffix(result.seconds);
-  }
-
-  /** « · 2 min 05 s », or nothing for a game that was not timed. */
-  static String timeSuffix(int seconds) {
-    return seconds > 0 ? " · " + PlayTimer.format(seconds) : "";
-  }
-
-  /** « En cours : points/maximum · answered/total éléments ». */
-  String progressLabel(Round resumed) {
-    int items = resumed.itemCount();
-    return getResources()
-        .getQuantityString(
-            R.plurals.in_progress,
-            items,
-            resumed.score(),
-            GameRound.maximum(items),
-            resumed.answeredCount(),
-            items);
-  }
-
-  void openGame(GameDefinition entry) {
+  @Override
+  public void openGame(GameDefinition entry) {
     game = entry;
     round = null;
     if (selectedChild != null) {
@@ -550,7 +494,8 @@ public final class MainActivity extends Activity {
     show(Screen.INSTRUCTIONS);
   }
 
-  void saveProgress() {
+  @Override
+  public void saveProgress() {
     if (selectedChild == null) return;
     ExerciseProgress saved = round.progress();
     saved = saved.withSeconds(timer.seconds(SystemClock.elapsedRealtime()));
@@ -567,7 +512,8 @@ public final class MainActivity extends Activity {
     dialogs.showMessageDialog(R.string.progress_save_failed);
   }
 
-  void finishRound() {
+  @Override
+  public void finishRound() {
     if (screen != Screen.ROUND) return;
     if (selectedChild == null) {
       show(Screen.COMPLETE);
@@ -588,21 +534,75 @@ public final class MainActivity extends Activity {
   private LanguageText language;
 
   /** The app language's rules for names and worksheet rows, read once from its strings. */
-  LanguageText language() {
+  @Override
+  public LanguageText language() {
     if (language == null) language = new LanguageText(getResources());
     return language;
   }
 
-  String of(String name) {
-    return language().of(name);
-  }
-
-  void startRound() {
+  @Override
+  public void startRound() {
     game = currentGame(game.id);
     timer.reset(0);
     round = Round.start(game);
     saveProgress();
     show(Screen.ROUND);
+  }
+
+  @Override
+  public List<GameDefinition> games() {
+    return games;
+  }
+
+  @Override
+  public LocalData localData() {
+    return localData;
+  }
+
+  @Override
+  public ReadAloudPlayer readAloud() {
+    return readAloud;
+  }
+
+  @Override
+  public ReadAloudSpeakers speakers() {
+    return speakers;
+  }
+
+  @Override
+  public LocalData.Child selectedChild() {
+    return selectedChild;
+  }
+
+  @Override
+  public Screen screen() {
+    return screen;
+  }
+
+  @Override
+  public GameDefinition game() {
+    return game;
+  }
+
+  @Override
+  public Round round() {
+    return round;
+  }
+
+  @Override
+  public boolean cheerEarned() {
+    return cheerEarned;
+  }
+
+  @Override
+  public void chooseChild(LocalData.Child child) {
+    selectedChild = child;
+    show(Screen.CATALOGUE);
+  }
+
+  @Override
+  public void announce(String message) {
+    scroll.announceForAccessibility(message);
   }
 
   /** How wide a page may grow: a readable column, or the full tablet width for a game. */
@@ -650,11 +650,6 @@ public final class MainActivity extends Activity {
   public boolean dispatchTouchEvent(MotionEvent event) {
     if (event.getActionMasked() == MotionEvent.ACTION_DOWN) readAloud.stop();
     return super.dispatchTouchEvent(event);
-  }
-
-  /** A game's own clip key, such as {@code game-compter-les-etoiles-title}. */
-  static String gameClip(GameDefinition entry, String part) {
-    return "game-" + entry.id + "-" + part;
   }
 
   private LinearLayout page(Width allowed) {

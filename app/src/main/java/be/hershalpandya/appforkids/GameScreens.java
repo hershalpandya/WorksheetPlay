@@ -1,5 +1,6 @@
 package be.hershalpandya.appforkids;
 
+import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -12,52 +13,52 @@ import java.util.List;
 
 /** A game's instructions, its rounds and its end, with the pieces they share. */
 final class GameScreens {
-  private final MainActivity activity;
+  private final Context context;
+  private final ScreenHost host;
   private final Views views;
   private final Pictures pictures;
   private final Look.Palette c = Look.COLORS;
 
-  GameScreens(MainActivity activity, Views views, Pictures pictures) {
-    this.activity = activity;
+  GameScreens(Context context, ScreenHost host, Views views, Pictures pictures) {
+    this.context = context;
+    this.host = host;
     this.views = views;
     this.pictures = pictures;
   }
 
   void renderInstructions(LinearLayout content) {
     Views.Panes instructions = views.panes(content, 3, 2);
-    activity.speakers.add(
-        views.heading(instructions.start, activity.game.title, 38),
-        MainActivity.gameClip(activity.game, "title"));
-    if (activity.game.story != null)
-      storyLine(instructions.start, activity.game.story.intro(), false);
+    host.speakers()
+        .add(views.heading(instructions.start, host.game().title, 38), host.game().clip("title"));
+    if (host.game().story != null) storyLine(instructions.start, host.game().story.intro(), false);
     LinearLayout example = views.card(instructions.start, c.task());
-    activity.speakers.add(
-        views.body(example, activity.game.instructions),
-        MainActivity.gameClip(activity.game, "instructions"));
-    TextView workedExample = views.heading(example, activity.game.workedExample, 28);
-    present(workedExample, activity.game.workedExamplePresentation);
-    if (activity.game.workedExamplePresentation.clip() == null) {
-      activity.speakers.add(workedExample, MainActivity.gameClip(activity.game, "worked-example"));
+    host.speakers()
+        .add(views.body(example, host.game().instructions), host.game().clip("instructions"));
+    TextView workedExample = views.heading(example, host.game().workedExample, 28);
+    present(workedExample, host.game().workedExamplePresentation);
+    if (host.game().workedExamplePresentation.clip() == null) {
+      host.speakers().add(workedExample, host.game().clip("worked-example"));
     }
-    if (activity.game.picture != null) views.picture(example, activity.game.picture, 220);
-    if (activity.game.story == null) mascot(instructions.start, false, 150);
-    activity.speakers.add(
-        views.button(
-            instructions.end,
-            activity.getString(R.string.play),
-            26,
-            true,
-            R.drawable.symbol_play,
-            activity::startRound),
-        "play");
+    if (host.game().picture != null) views.picture(example, host.game().picture, 220);
+    if (host.game().story == null) mascot(instructions.start, false, 150);
+    host.speakers()
+        .add(
+            views.button(
+                instructions.end,
+                context.getString(R.string.play),
+                26,
+                true,
+                R.drawable.symbol_play,
+                host::startRound),
+            "play");
     catalogueButton(instructions.end);
   }
 
   void renderRoundScreen(LinearLayout content, boolean fresh) {
-    if (activity.game.type == GameDefinition.Type.MATCHING) {
-      new MatchingBoard(activity, views, this, content);
-    } else if (activity.game.type == GameDefinition.Type.SORTING) {
-      new SortingBoard(activity, views, this, content);
+    if (host.game().type == GameDefinition.Type.MATCHING) {
+      new MatchingBoard(context, host, views, this, content);
+    } else if (host.game().type == GameDefinition.Type.SORTING) {
+      new SortingBoard(context, host, views, this, content);
     } else {
       renderRound(content, fresh);
     }
@@ -66,51 +67,53 @@ final class GameScreens {
   void renderComplete(LinearLayout content) {
     Views.Panes complete = views.panes(content, 1, 1);
     int actionSize =
-        activity.getResources().getConfiguration().screenWidthDp <= 1000
-                && activity.getResources().getConfiguration().fontScale >= 1.5f
+        context.getResources().getConfiguration().screenWidthDp <= 1000
+                && context.getResources().getConfiguration().fontScale >= 1.5f
             ? 16
             : 26;
-    activity.speakers.add(
-        views.heading(
-            complete.start, activity.getString(R.string.game_over), actionSize == 16 ? 26 : 42),
-        "game-over");
+    host.speakers()
+        .add(
+            views.heading(
+                complete.start, context.getString(R.string.game_over), actionSize == 16 ? 26 : 42),
+            "game-over");
     present(
-        views.body(complete.start, activity.game.completionMessage),
-        activity.game.completionPresentation);
+        views.body(complete.start, host.game().completionMessage),
+        host.game().completionPresentation);
     views.body(
         complete.start,
-        activity.getString(
+        context.getString(
             R.string.round_score,
-            activity.round.score(),
-            GameRound.maximum(activity.round.itemCount())));
+            host.round().score(),
+            GameRound.maximum(host.round().itemCount())));
     // The story's ending, told by the snail, takes the place of the standalone snail.
     ImageView cheering =
-        activity.game.story != null
-            ? storyLine(complete.start, activity.game.story.ending(), true)
+        host.game().story != null
+            ? storyLine(complete.start, host.game().story.ending(), true)
             : mascot(complete.start, true, 230);
-    Cheer.play(cheering, activity.cheerEarned);
-    activity.speakers.add(
-        views.button(
-            complete.end,
-            activity.getString(R.string.replay),
-            actionSize,
-            true,
-            R.drawable.symbol_replay,
-            activity::startRound),
-        "replay");
+    Cheer.play(cheering, host.cheerEarned());
+    host.speakers()
+        .add(
+            views.button(
+                complete.end,
+                context.getString(R.string.replay),
+                actionSize,
+                true,
+                R.drawable.symbol_replay,
+                host::startRound),
+            "replay");
     Button catalogue =
         views.button(
             complete.end,
-            activity.getString(R.string.back_to_catalogue),
+            context.getString(R.string.back_to_catalogue),
             actionSize,
             true,
             R.drawable.symbol_back,
-            () -> activity.show(MainActivity.Screen.CATALOGUE));
-    activity.speakers.add(catalogue, "back-to-catalogue");
+            () -> host.show(Screen.CATALOGUE));
+    host.speakers().add(catalogue, "back-to-catalogue");
   }
 
   private void renderRound(LinearLayout content, boolean announceFeedback) {
-    GameRound round = (GameRound) activity.round;
+    GameRound round = (GameRound) host.round();
     GameDefinition.Question question = round.question();
     // The objects to count on one side, the answers on the other, and the way out under the
     // objects, away from the answers.
@@ -119,18 +122,18 @@ final class GameScreens {
     LinearLayout answers = panes.end;
     views.body(
         task,
-        activity.getString(
+        context.getString(
             R.string.question_progress, round.questionIndex() + 1, round.questionCount()));
     present(views.heading(task, question.prompt, 34), question.presentation("prompt"));
     renderQuestionVisuals(task, question);
 
     if (round.feedbackMessage() != null) {
-      new PointsCard(activity, views, this, answers)
+      new PointsCard(context, views, this, answers)
           .show(round.pointsLine(), R.plurals.question_points);
     }
 
     if (!round.isAnswered()) {
-      LinearLayout choices = new LinearLayout(activity);
+      LinearLayout choices = new LinearLayout(context);
       boolean stacked = false;
       for (int i = 0; i < question.choices.size(); i++) {
         GamePresentation presentation = question.choicePresentation(i);
@@ -152,13 +155,12 @@ final class GameScreens {
                 40,
                 false,
                 () -> {
-                  if (activity.screen != MainActivity.Screen.ROUND
-                      || activity.round != round
-                      || round.isAnswered()) return;
+                  if (host.screen() != Screen.ROUND || host.round() != round || round.isAnswered())
+                    return;
                   round.answer(choice);
-                  activity.saveProgress();
-                  activity.render(true);
-                  activity.readAnswer(
+                  host.saveProgress();
+                  host.render(true);
+                  host.readAnswer(
                       round.isAnswered(),
                       round.sourceIndex(),
                       round.feedbackMessage(),
@@ -183,23 +185,24 @@ final class GameScreens {
         announceFeedback);
     if (round.isAnswered()) {
       boolean last = round.isLastQuestion();
-      activity.speakers.add(
-          views.button(
-              answers,
-              activity.getString(last ? R.string.finish : R.string.next),
-              26,
-              true,
-              last ? R.drawable.symbol_finish : R.drawable.symbol_next,
-              () -> {
-                if (activity.screen != MainActivity.Screen.ROUND
-                    || activity.round != round
-                    || !round.isAnswered()) return;
-                if (round.advanceToNextQuestion()) {
-                  activity.saveProgress();
-                  activity.show(MainActivity.Screen.ROUND);
-                } else activity.finishRound();
-              }),
-          last ? "finish" : "next");
+      host.speakers()
+          .add(
+              views.button(
+                  answers,
+                  context.getString(last ? R.string.finish : R.string.next),
+                  26,
+                  true,
+                  last ? R.drawable.symbol_finish : R.drawable.symbol_next,
+                  () -> {
+                    if (host.screen() != Screen.ROUND
+                        || host.round() != round
+                        || !round.isAnswered()) return;
+                    if (round.advanceToNextQuestion()) {
+                      host.saveProgress();
+                      host.show(Screen.ROUND);
+                    } else host.finishRound();
+                  }),
+              last ? "finish" : "next");
     }
     catalogueButton(task);
   }
@@ -211,17 +214,17 @@ final class GameScreens {
   String pointsText(PointsLine line, int atStakePlural) {
     switch (line.kind()) {
       case AT_STAKE:
-        return activity
+        return context
             .getResources()
             .getQuantityString(
                 atStakePlural, line.points(), line.points(), line.score(), line.maximum());
       case WON:
-        return activity
+        return context
             .getResources()
             .getQuantityString(
                 R.plurals.points_won, line.points(), line.points(), line.score(), line.maximum());
       default:
-        return activity.getString(R.string.score_so_far, line.score(), line.maximum());
+        return context.getString(R.string.score_so_far, line.score(), line.maximum());
     }
   }
 
@@ -234,10 +237,10 @@ final class GameScreens {
     board.addOnLayoutChangeListener(
         (view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
           float size =
-              tiles.get(0).getTextSize() / activity.getResources().getDisplayMetrics().density;
+              tiles.get(0).getTextSize() / context.getResources().getDisplayMetrics().density;
           boolean split = false;
           for (Button tile : tiles) split |= Views.splitsWord(tile);
-          if (split && size > 16 * activity.getResources().getConfiguration().fontScale) {
+          if (split && size > 16 * context.getResources().getConfiguration().fontScale) {
             // After this layout pass: changing the size asks for another one.
             board.post(
                 () -> {
@@ -253,24 +256,25 @@ final class GameScreens {
 
   boolean hasApprovedClip(GamePresentation presentation, String text) {
     return presentation.clip() != null
-        && activity.readAloud.canPlay(List.of(new ReadAloudPlayer.Clip(presentation.clip(), text)));
+        && host.readAloud().canPlay(List.of(new ReadAloudPlayer.Clip(presentation.clip(), text)));
   }
 
   void present(TextView text, GamePresentation presentation) {
     if (presentation.symbol() != 0) views.setSymbol(text, presentation.symbol());
-    if (presentation.clip() != null) activity.speakers.add(text, presentation.clip());
+    if (presentation.clip() != null) host.speakers().add(text, presentation.clip());
   }
 
   void presentTile(Button tile, String label, GamePresentation presentation) {
     if (presentation.symbol() != 0) views.setSymbol(tile, presentation.symbol());
     if (presentation.clip() != null) {
       ReadAloudPlayer.Clip clip = new ReadAloudPlayer.Clip(presentation.clip(), label);
-      activity.speakers.add(
-          tile,
-          () -> clip,
-          (text, play) ->
-              views.placeSpeaker(
-                  text, play, activity.getResources().getConfiguration().screenWidthDp < 900));
+      host.speakers()
+          .add(
+              tile,
+              () -> clip,
+              (text, play) ->
+                  views.placeSpeaker(
+                      text, play, context.getResources().getConfiguration().screenWidthDp < 900));
     }
   }
 
@@ -283,7 +287,7 @@ final class GameScreens {
     if (message != null) {
       present(views.body(feedbackCard(content, correct), message), presentation);
       if (announceFeedback) {
-        activity.scroll.announceForAccessibility(message);
+        host.announce(message);
       }
     }
   }
@@ -291,18 +295,18 @@ final class GameScreens {
   /** The way out of a game, set well apart from the answers above it (R5). */
   void catalogueButton(LinearLayout content) {
     int size =
-        activity.getResources().getConfiguration().screenWidthDp <= 1000
-                && activity.getResources().getConfiguration().fontScale >= 1.5f
+        context.getResources().getConfiguration().screenWidthDp <= 1000
+                && context.getResources().getConfiguration().fontScale >= 1.5f
             ? 16
             : 20;
     Button back =
         views.makeButton(
-            activity.getString(R.string.back_to_catalogue),
+            context.getString(R.string.back_to_catalogue),
             size,
             false,
-            () -> activity.show(MainActivity.Screen.CATALOGUE));
+            () -> host.show(Screen.CATALOGUE));
     views.add(content, views.withSymbol(back, R.drawable.symbol_back), 40);
-    activity.speakers.add(back, "back-to-catalogue");
+    host.speakers().add(back, "back-to-catalogue");
   }
 
   /**
@@ -311,7 +315,7 @@ final class GameScreens {
    */
   LinearLayout feedbackCard(LinearLayout parent, boolean correct) {
     FeedbackCard card = feedbackCardWithGuide(parent, correct);
-    if (correct) Cheer.play(card.guide(), activity.cheerEarned);
+    if (correct) Cheer.play(card.guide(), host.cheerEarned());
     return card.words();
   }
 
@@ -322,7 +326,7 @@ final class GameScreens {
     LinearLayout card = views.card(parent, c.surface());
     card.setBackground(feedbackBackground(correct));
     if (!views.wideScreen()) return new FeedbackCard(card, null);
-    LinearLayout row = new LinearLayout(activity);
+    LinearLayout row = new LinearLayout(context);
     row.setOrientation(LinearLayout.HORIZONTAL);
     row.setGravity(Gravity.CENTER_VERTICAL);
     row.setBaselineAligned(false);
@@ -337,7 +341,7 @@ final class GameScreens {
       params.setMarginEnd(views.dp(12));
       row.addView(guide, params);
     }
-    LinearLayout words = new LinearLayout(activity);
+    LinearLayout words = new LinearLayout(context);
     words.setOrientation(LinearLayout.VERTICAL);
     row.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
     return new FeedbackCard(words, guide);
@@ -353,7 +357,7 @@ final class GameScreens {
     LinearLayout visual = null;
     for (String row : question.visualRows) {
       // Text cues belong with the prompt. Consecutive rows of counting symbols share a card.
-      if (activity.language().isVerbCue(row)) {
+      if (host.language().isVerbCue(row)) {
         views.body(task, row);
         visual = null;
       } else {
@@ -364,19 +368,19 @@ final class GameScreens {
     if (question.picture == null && question.cakeDiagrams.isEmpty()) return;
     if (visual == null) visual = views.card(task, c.task());
     if (question.picture != null) {
-      boolean largeText = activity.getResources().getConfiguration().fontScale >= 1.3f;
+      boolean largeText = context.getResources().getConfiguration().fontScale >= 1.3f;
       views.picture(visual, question.picture, largeText ? 170 : 230);
     }
     if (!question.cakeDiagrams.isEmpty()) {
-      LinearLayout cakes = new LinearLayout(activity);
+      LinearLayout cakes = new LinearLayout(context);
       cakes.setGravity(Gravity.CENTER);
       // Large like the counting stars; smaller with enlarged words so the answers stay beside them.
-      boolean largeText = activity.getResources().getConfiguration().fontScale >= 1.3f;
+      boolean largeText = context.getResources().getConfiguration().fontScale >= 1.3f;
       int height =
           question.cakeDiagrams.size() == 1 ? (largeText ? 170 : 230) : (largeText ? 120 : 160);
       for (CakeDiagram cake : question.cakeDiagrams) {
         cakes.addView(
-            new CakeDiagramView(activity, cake),
+            new CakeDiagramView(context, cake),
             new LinearLayout.LayoutParams(0, views.dp(height), 1));
       }
       visual.addView(cakes);
@@ -397,9 +401,8 @@ final class GameScreens {
     }
     int count = objects.length();
     // Smaller when the words are enlarged, so the task still fits beside its answers.
-    int size = activity.getResources().getConfiguration().fontScale >= 1.3f || count > 5 ? 56 : 76;
-    StarFrame stars =
-        new StarFrame(activity, star, count, views.dp(size), views.dp(6), views.dp(4));
+    int size = context.getResources().getConfiguration().fontScale >= 1.3f || count > 5 ? 56 : 76;
+    StarFrame stars = new StarFrame(context, star, count, views.dp(size), views.dp(6), views.dp(4));
     stars.setContentDescription(row);
     stars.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
     return stars;
@@ -430,7 +433,7 @@ final class GameScreens {
     LinearLayout words = card;
     ImageView guide = views.wideScreen() ? views.picture(Look.mascot(ending)) : null;
     if (guide != null) {
-      LinearLayout row = new LinearLayout(activity);
+      LinearLayout row = new LinearLayout(context);
       row.setOrientation(LinearLayout.HORIZONTAL);
       row.setGravity(Gravity.CENTER_VERTICAL);
       row.setBaselineAligned(false);
@@ -444,13 +447,12 @@ final class GameScreens {
           new LinearLayout.LayoutParams(views.dp(size), views.dp(size));
       params.setMarginEnd(views.dp(16));
       row.addView(guide, params);
-      words = new LinearLayout(activity);
+      words = new LinearLayout(context);
       words.setOrientation(LinearLayout.VERTICAL);
       row.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
     }
-    activity.speakers.add(
-        views.body(words, line),
-        MainActivity.gameClip(activity.game, ending ? "story-ending" : "story-intro"));
+    host.speakers()
+        .add(views.body(words, line), host.game().clip(ending ? "story-ending" : "story-intro"));
     return guide;
   }
 }

@@ -64,7 +64,7 @@ final class AppScreens {
     RuntimeEnvironment.setFontScale(device.fontScale);
     SystemBars.simulate(Device.STATUS_BAR_DP, Device.NAVIGATION_BAR_DP);
     // A fixed seed keeps the parent check's question, and so its screenshot, the same each run.
-    MainActivity.parentQuestions = new Random(52);
+    Dialogs.parentQuestions = new Random(52);
     // Still screens: Robolectric plays the snail's cheer by moving the clock, which would change
     // the play time and read-aloud rings the screenshots record. SnailCheerTest turns it on.
     Cheer.enabled = false;
