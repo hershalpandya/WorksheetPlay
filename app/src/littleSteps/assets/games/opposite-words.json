@@ -14,20 +14,20 @@
     {
       "left": "hot",
       "right": "cold",
-      "correctFeedback": "Yes! You matched hot with cold. A cup of tea is hot. Ice cream is cold.",
-      "retryFeedback": "A cup of tea is hot. Which word tells how ice cream feels?"
+      "correctFeedback": "Yes! You matched hot with cold. Steam rises from Grandma's tea, but my lassi has ice in it.",
+      "retryFeedback": "Steam rises from Grandma's tea. Which word tells how a glass of lassi with ice feels?"
     },
     {
       "left": "open",
       "right": "close",
-      "correctFeedback": "Yes! You matched open with close. Open the tap. Then close the tap.",
-      "retryFeedback": "You open a tap to fill a bucket. Which word tells what you do when it is full?"
+      "correctFeedback": "Yes! You matched open with close. Ma opens the window in the morning and closes it at night.",
+      "retryFeedback": "Ma opens the window in the morning. Which word tells what she does at night?"
     },
     {
       "left": "big",
       "right": "small",
-      "correctFeedback": "Yes! You matched big with small. An elephant is big. An ant is small.",
-      "retryFeedback": "An elephant is big. Which word tells how an ant is?"
+      "correctFeedback": "Yes! You matched big with small. Dada's umbrella keeps the whole family dry. Mine fits only me.",
+      "retryFeedback": "Dada's umbrella keeps the whole family dry. Mine fits only me. Which word tells about mine?"
     }
   ],
   "vocabularyVersion": 1,

@@ -10,7 +10,9 @@ are used only to finish a child's saved place; they do not appear in the catalog
 explicitly referenced audio and art available in future releases, and record their shipped SHA-256
 hashes in `media-sha256.json`. Release staging checks both source and packaged media against those
 hashes. Removing an archived definition
-can discard a child's saved place, including when a family skips intermediate updates.
+can discard a child's saved place, including when a family skips intermediate updates. The one exception: when a game is
+rewritten because its text matches a third-party source, its archived revisions are removed and the
+replaced revision is not archived ([content provenance](../content-provenance.md#open-items)).
 
 ## Branches and commits
 
