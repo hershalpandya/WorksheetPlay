@@ -14,8 +14,8 @@
     {
       "left": "hot",
       "right": "cold",
-      "correctFeedback": "Yes! You matched hot with cold. Steam rises from Grandma's tea, but my lassi has ice in it.",
-      "retryFeedback": "Steam rises from Grandma's tea. Which word tells how a glass of lassi with ice feels?"
+      "correctFeedback": "Yes! You matched hot with cold. Grandma’s tea is steaming, but my lassi has ice in it.",
+      "retryFeedback": "Grandma’s tea is steaming. Which word tells how a glass of lassi with ice feels?"
     },
     {
       "left": "open",
@@ -26,8 +26,8 @@
     {
       "left": "big",
       "right": "small",
-      "correctFeedback": "Yes! You matched big with small. Dada's umbrella keeps the whole family dry. Mine fits only me.",
-      "retryFeedback": "Dada's umbrella keeps the whole family dry. Mine fits only me. Which word tells about mine?"
+      "correctFeedback": "Yes! You matched big with small. Dada’s big umbrella covers all of us, and my small one covers only me.",
+      "retryFeedback": "My umbrella is tiny. It covers only me. Which word tells about my umbrella?"
     }
   ],
   "vocabularyVersion": 1,
