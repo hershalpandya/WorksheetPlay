@@ -17,12 +17,15 @@ final class CatalogueScreens {
   private final MainActivity activity;
   private final Views views;
   private final ProfileScreens profileScreens;
+  private final GameScreens gameScreens;
   private final Look.Palette c = Look.COLORS;
 
-  CatalogueScreens(MainActivity activity, Views views, ProfileScreens profileScreens) {
+  CatalogueScreens(
+      MainActivity activity, Views views, ProfileScreens profileScreens, GameScreens gameScreens) {
     this.activity = activity;
     this.views = views;
     this.profileScreens = profileScreens;
+    this.gameScreens = gameScreens;
   }
 
   void renderCatalogue(LinearLayout content) {
@@ -173,7 +176,7 @@ final class CatalogueScreens {
                   this::clearFilters),
               "clear-filters");
         }
-        activity.catalogueButton(content);
+        gameScreens.catalogueButton(content);
         break;
       case FILTER_YEAR:
         activity.speakers.add(

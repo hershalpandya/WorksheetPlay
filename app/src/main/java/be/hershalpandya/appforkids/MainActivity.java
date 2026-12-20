@@ -9,18 +9,13 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.util.Log;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
-import android.view.View;
-import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -35,7 +30,6 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -101,10 +95,10 @@ public final class MainActivity extends Activity {
   private String previewMessage;
   Screen screen = Screen.CATALOGUE;
   CatalogueFilter filter = CatalogueFilter.ALL;
-  private GameDefinition game;
-  private Round round;
+  GameDefinition game;
+  Round round;
   private final PlayTimer timer = new PlayTimer();
-  private ScrollView scroll;
+  ScrollView scroll;
   LocalData localData;
   ReadAloudPlayer readAloud;
   ReadAloudSpeakers speakers;
@@ -114,7 +108,7 @@ public final class MainActivity extends Activity {
    * True only while a screen is drawn right after the child's own answer or finish, so the snail
    * cheers then and stays still when the same screen is rebuilt, as after a rotation (#221).
    */
-  private boolean cheerEarned;
+  boolean cheerEarned;
 
   /** Replaced by screenshot tests so the parent check asks a known question. */
   static Random parentQuestions = new Random();
@@ -128,6 +122,7 @@ public final class MainActivity extends Activity {
   private Dialogs dialogs;
   private ProfileScreens profileScreens;
   private CatalogueScreens catalogueScreens;
+  private GameScreens gameScreens;
   private boolean paused;
   private boolean pendingSaveFailureDialog;
 
@@ -149,7 +144,8 @@ public final class MainActivity extends Activity {
     views = new Views(this, c, pictures);
     dialogs = new Dialogs(this, views);
     profileScreens = new ProfileScreens(this, views, dialogs);
-    catalogueScreens = new CatalogueScreens(this, views, profileScreens);
+    gameScreens = new GameScreens(this, views, pictures);
+    catalogueScreens = new CatalogueScreens(this, views, profileScreens, gameScreens);
     speakers =
         new ReadAloudSpeakers(
             readAloud,
@@ -416,10 +412,9 @@ public final class MainActivity extends Activity {
    * stays quiet (the parent, 29 November 2026): its words are on screen and its \uD83D\uDD0A still
    * reads them.
    */
-  private void readAnswer(
-      boolean correct, int itemIndex, String feedback, GamePresentation presentation) {
+  void readAnswer(boolean correct, int itemIndex, String feedback, GamePresentation presentation) {
     if (correct) return;
-    if (hasApprovedClip(presentation, feedback)) {
+    if (gameScreens.hasApprovedClip(presentation, feedback)) {
       playAutomatically(presentation.clip(), feedback);
     } else {
       playAutomatically(gameClip(game, "retry-" + (itemIndex + 1)), feedback);
@@ -434,7 +429,7 @@ public final class MainActivity extends Activity {
    * Draws the current screen. {@code fresh} is true when the child's own answer or finish led here,
    * so the feedback is announced and the snail cheers; a rebuild of the same screen passes false.
    */
-  private void render(boolean fresh) {
+  void render(boolean fresh) {
     cheerEarned = fresh;
     try {
       renderScreen(fresh);
@@ -480,77 +475,13 @@ public final class MainActivity extends Activity {
         catalogueScreens.renderFilters(content);
         break;
       case INSTRUCTIONS:
-        Views.Panes instructions = views.panes(content, 3, 2);
-        speakers.add(views.heading(instructions.start, game.title, 38), gameClip(game, "title"));
-        if (game.story != null) storyLine(instructions.start, game.story.intro(), false);
-        LinearLayout example = views.card(instructions.start, c.task());
-        speakers.add(views.body(example, game.instructions), gameClip(game, "instructions"));
-        TextView workedExample = views.heading(example, game.workedExample, 28);
-        present(workedExample, game.workedExamplePresentation);
-        if (game.workedExamplePresentation.clip() == null) {
-          speakers.add(workedExample, gameClip(game, "worked-example"));
-        }
-        if (game.picture != null) views.picture(example, game.picture, 220);
-        if (game.story == null) mascot(instructions.start, false, 150);
-        speakers.add(
-            views.button(
-                instructions.end,
-                getString(R.string.play),
-                26,
-                true,
-                R.drawable.symbol_play,
-                this::startRound),
-            "play");
-        catalogueButton(instructions.end);
+        gameScreens.renderInstructions(content);
         break;
       case ROUND:
-        if (game.type == GameDefinition.Type.MATCHING) {
-          new MatchingBoard(content);
-        } else if (game.type == GameDefinition.Type.SORTING) {
-          new SortingBoard(content);
-        } else {
-          renderRound(content, fresh);
-        }
+        gameScreens.renderRoundScreen(content, fresh);
         break;
       case COMPLETE:
-        Views.Panes complete = views.panes(content, 1, 1);
-        int actionSize =
-            getResources().getConfiguration().screenWidthDp <= 1000
-                    && getResources().getConfiguration().fontScale >= 1.5f
-                ? 16
-                : 26;
-        speakers.add(
-            views.heading(
-                complete.start, getString(R.string.game_over), actionSize == 16 ? 26 : 42),
-            "game-over");
-        present(views.body(complete.start, game.completionMessage), game.completionPresentation);
-        views.body(
-            complete.start,
-            getString(R.string.round_score, round.score(), GameRound.maximum(round.itemCount())));
-        // The story's ending, told by the snail, takes the place of the standalone snail.
-        ImageView cheering =
-            game.story != null
-                ? storyLine(complete.start, game.story.ending(), true)
-                : mascot(complete.start, true, 230);
-        Cheer.play(cheering, cheerEarned);
-        speakers.add(
-            views.button(
-                complete.end,
-                getString(R.string.replay),
-                actionSize,
-                true,
-                R.drawable.symbol_replay,
-                this::startRound),
-            "replay");
-        Button catalogue =
-            views.button(
-                complete.end,
-                getString(R.string.back_to_catalogue),
-                actionSize,
-                true,
-                R.drawable.symbol_back,
-                () -> show(Screen.CATALOGUE));
-        speakers.add(catalogue, "back-to-catalogue");
+        gameScreens.renderComplete(content);
         break;
     }
     speakers.refresh();
@@ -619,7 +550,7 @@ public final class MainActivity extends Activity {
     show(Screen.INSTRUCTIONS);
   }
 
-  private void saveProgress() {
+  void saveProgress() {
     if (selectedChild == null) return;
     ExerciseProgress saved = round.progress();
     saved = saved.withSeconds(timer.seconds(SystemClock.elapsedRealtime()));
@@ -636,7 +567,7 @@ public final class MainActivity extends Activity {
     dialogs.showMessageDialog(R.string.progress_save_failed);
   }
 
-  private void finishRound() {
+  void finishRound() {
     if (screen != Screen.ROUND) return;
     if (selectedChild == null) {
       show(Screen.COMPLETE);
@@ -657,7 +588,7 @@ public final class MainActivity extends Activity {
   private LanguageText language;
 
   /** The app language's rules for names and worksheet rows, read once from its strings. */
-  private LanguageText language() {
+  LanguageText language() {
     if (language == null) language = new LanguageText(getResources());
     return language;
   }
@@ -666,690 +597,12 @@ public final class MainActivity extends Activity {
     return language().of(name);
   }
 
-  private void startRound() {
+  void startRound() {
     game = currentGame(game.id);
     timer.reset(0);
     round = Round.start(game);
     saveProgress();
     show(Screen.ROUND);
-  }
-
-  private void renderRound(LinearLayout content, boolean announceFeedback) {
-    GameRound round = (GameRound) this.round;
-    GameDefinition.Question question = round.question();
-    // The objects to count on one side, the answers on the other, and the way out under the
-    // objects, away from the answers.
-    Views.Panes panes = views.panes(content, 1, 1);
-    LinearLayout task = panes.start;
-    LinearLayout answers = panes.end;
-    views.body(
-        task,
-        getString(R.string.question_progress, round.questionIndex() + 1, round.questionCount()));
-    present(views.heading(task, question.prompt, 34), question.presentation("prompt"));
-    renderQuestionVisuals(task, question);
-
-    if (round.feedbackMessage() != null) {
-      new PointsCard(answers).show(round.pointsLine(), R.plurals.question_points);
-    }
-
-    if (!round.isAnswered()) {
-      LinearLayout choices = new LinearLayout(this);
-      boolean stacked = false;
-      for (int i = 0; i < question.choices.size(); i++) {
-        GamePresentation presentation = question.choicePresentation(i);
-        // Words longer than a short number would break mid-word in a row of three (#96).
-        if (question.choices.get(i).length() > 4
-            || presentation.symbol() != 0
-            || hasApprovedClip(presentation, question.choices.get(i))) {
-          stacked = true;
-          break;
-        }
-      }
-      choices.setOrientation(stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
-      views.add(answers, choices, 14);
-      for (int i = 0; i < question.choices.size(); i++) {
-        String choice = question.choices.get(i);
-        Button button =
-            views.makeButton(
-                choice,
-                40,
-                false,
-                () -> {
-                  if (screen != Screen.ROUND || this.round != round || round.isAnswered()) return;
-                  round.answer(choice);
-                  saveProgress();
-                  render(true);
-                  readAnswer(
-                      round.isAnswered(),
-                      round.sourceIndex(),
-                      round.feedbackMessage(),
-                      question.presentation(feedbackRole(round.isAnswered())));
-                });
-        if (stacked) {
-          views.add(choices, button, i == 0 ? 0 : 24);
-        } else {
-          LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
-          if (i > 0) params.setMarginStart(views.dp(24));
-          choices.addView(button, params);
-        }
-        present(button, question.choicePresentation(i));
-      }
-    }
-
-    renderFeedback(
-        answers,
-        round.feedbackMessage(),
-        round.isAnswered(),
-        question.presentation(feedbackRole(round.isAnswered())),
-        announceFeedback);
-    if (round.isAnswered()) {
-      boolean last = round.isLastQuestion();
-      speakers.add(
-          views.button(
-              answers,
-              getString(last ? R.string.finish : R.string.next),
-              26,
-              true,
-              last ? R.drawable.symbol_finish : R.drawable.symbol_next,
-              () -> {
-                if (screen != Screen.ROUND || this.round != round || !round.isAnswered()) return;
-                if (round.advanceToNextQuestion()) {
-                  saveProgress();
-                  show(Screen.ROUND);
-                } else finishRound();
-              }),
-          last ? "finish" : "next");
-    }
-    catalogueButton(task);
-  }
-
-  /**
-   * The points card (#125), in its own box apart from the question: two blossoms for what the
-   * question or pair is still worth, faded once a try has cost one, « +2 » once it is won, and the
-   * score so far. Only numbers show; the words are its accessible description. It has no 🔊: points
-   * are hard to follow at six (#92).
-   */
-  private final class PointsCard {
-    private final LinearLayout card;
-    private final TextView won;
-    private final ImageView[] tokens = new ImageView[2];
-    private final TextView score;
-
-    PointsCard(LinearLayout parent) {
-      card = views.card(parent, c.surface());
-      card.setPadding(views.dp(18), views.dp(10), views.dp(18), views.dp(10));
-      // It appears with feedback, so TalkBack announces the new points (#238).
-      card.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-      LinearLayout row = new LinearLayout(MainActivity.this);
-      row.setOrientation(LinearLayout.HORIZONTAL);
-      row.setGravity(Gravity.CENTER_VERTICAL);
-      card.addView(row, new LinearLayout.LayoutParams(-1, -2));
-      won = bold(views.text("", 26, c.goodInk()));
-      LinearLayout.LayoutParams wonParams = new LinearLayout.LayoutParams(-2, -2);
-      wonParams.setMarginEnd(views.dp(8));
-      row.addView(won, wonParams);
-      for (int i = 0; i < tokens.length; i++) {
-        tokens[i] = token(row, 56);
-        // A ring keeps a faded blossom readable as a slot: one fewer, not nothing.
-        GradientDrawable slot = new GradientDrawable();
-        slot.setShape(GradientDrawable.OVAL);
-        slot.setStroke(views.dp(2), (c.ink() & 0x00FFFFFF) | 0x40000000);
-        tokens[i].setBackground(slot);
-        tokens[i].setPadding(views.dp(6), views.dp(6), views.dp(6), views.dp(6));
-        ((LinearLayout.LayoutParams) tokens[i].getLayoutParams()).setMarginEnd(views.dp(6));
-      }
-      row.addView(new View(MainActivity.this), new LinearLayout.LayoutParams(0, 0, 1));
-      View divider = new View(MainActivity.this);
-      divider.setBackgroundColor(c.edge());
-      LinearLayout.LayoutParams dividerParams =
-          new LinearLayout.LayoutParams(views.dp(2), views.dp(40));
-      dividerParams.setMarginEnd(views.dp(14));
-      row.addView(divider, dividerParams);
-      token(row, 44);
-      score = bold(views.text("", 26, c.ink()));
-      LinearLayout.LayoutParams scoreParams = new LinearLayout.LayoutParams(-2, -2);
-      scoreParams.setMarginStart(views.dp(6));
-      row.addView(score, scoreParams);
-      for (int i = 0; i < row.getChildCount(); i++)
-        row.getChildAt(i).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    }
-
-    private ImageView token(LinearLayout row, int size) {
-      ImageView token = new ImageView(MainActivity.this);
-      token.setImageResource(R.drawable.symbol_point);
-      row.addView(token, new LinearLayout.LayoutParams(views.dp(size), views.dp(size)));
-      return token;
-    }
-
-    private TextView bold(TextView view) {
-      view.setTypeface(Typeface.DEFAULT_BOLD);
-      return view;
-    }
-
-    void show(PointsLine line, int atStakePlural) {
-      // With no word chosen, the blossoms show what the next pair is worth.
-      int whole = line.kind() == PointsLine.Kind.SCORE ? 2 : line.points();
-      for (int i = 0; i < tokens.length; i++) tokens[i].setAlpha(i < whole ? 1f : 0.5f);
-      boolean answered = line.kind() == PointsLine.Kind.WON;
-      won.setVisibility(answered ? View.VISIBLE : View.GONE);
-      // A win in green; a zero is plain, since nothing was won.
-      won.setTextColor(line.points() > 0 ? c.goodInk() : c.ink());
-      won.setText(
-          line.points() > 0
-              ? getString(R.string.points_gain, line.points())
-              : getString(R.string.points_none));
-      score.setText(getString(R.string.points_score, line.score(), line.maximum()));
-      card.setContentDescription(pointsText(line, atStakePlural));
-    }
-  }
-
-  /**
-   * The points card's words (#125), with {@code atStakePlural} naming the question's or pair's
-   * value.
-   */
-  private String pointsText(PointsLine line, int atStakePlural) {
-    switch (line.kind()) {
-      case AT_STAKE:
-        return getResources()
-            .getQuantityString(
-                atStakePlural, line.points(), line.points(), line.score(), line.maximum());
-      case WON:
-        return getResources()
-            .getQuantityString(
-                R.plurals.points_won, line.points(), line.points(), line.score(), line.maximum());
-      default:
-        return getString(R.string.score_so_far, line.score(), line.maximum());
-    }
-  }
-
-  private final class MatchingBoard {
-    private final MatchingRound matchingRound = (MatchingRound) round;
-    private final TextView progress;
-    private final PointsCard points;
-    private final TextView selection;
-    private final LinearLayout feedbackCard;
-    private final TextView feedback;
-    private final Button finish;
-    private final Button[] leftTiles = new Button[game.pairs.size()];
-    private final Button[] rightTiles = new Button[game.pairs.size()];
-
-    MatchingBoard(LinearLayout content) {
-      // The words on one side; what the child chose, feedback and the way out on the other.
-      Views.Panes panes = views.panes(content, 2, 3);
-      LinearLayout status = panes.start;
-      views.heading(status, game.title, 22);
-      progress = views.body(status, "");
-      selection = views.body(panes.end, "");
-      // Read when it shows « Touche un mot à gauche. »; a chosen word has no clip.
-      speakers.add(selection, "pick-left-word");
-
-      // Above the words, apart from the instructions: the left column would push « Terminer » off
-      // the first screen at 200% text.
-      points = new PointsCard(panes.end);
-      LinearLayout board = new LinearLayout(MainActivity.this);
-      board.setOrientation(LinearLayout.HORIZONTAL);
-      // The French instructions refer to the physical left and right columns.
-      board.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-      // At the tablet sizes all three rows fit without scrolling, including at 200% text. At the
-      // tablet's maximum zoom (#238) the board scrolls, keeping the chosen word above it in view.
-      if (getResources().getConfiguration().screenWidthDp < 1000) {
-        views.boundedScroll(panes.end, board, 240);
-      } else {
-        views.add(panes.end, board, 6);
-      }
-      LinearLayout left = column(board, getString(R.string.left_column), 8);
-      LinearLayout right = column(board, getString(R.string.right_column), 0);
-      for (int i = 0; i < leftTiles.length; i++) {
-        int leftIndex = i;
-        GameDefinition.Pair leftPair = matchingRound.pairs().get(leftIndex);
-        leftTiles[leftIndex] = views.makeButton(leftPair.left, 28, false, () -> select(leftIndex));
-        views.add(left, leftTiles[leftIndex], 8);
-        presentTile(leftTiles[leftIndex], leftPair.left, leftPair.presentation("left"));
-
-        // Offset the answers so the halves of a pair start on different rows.
-        int rightIndex = (i + 1) % rightTiles.length;
-        GameDefinition.Pair rightPair = matchingRound.pairs().get(rightIndex);
-        rightTiles[rightIndex] =
-            views.makeButton(rightPair.right, 28, false, () -> match(rightIndex));
-        views.add(right, rightTiles[rightIndex], 8);
-        presentTile(rightTiles[rightIndex], rightPair.right, rightPair.presentation("right"));
-      }
-      List<Button> tiles = new ArrayList<>(List.of(leftTiles));
-      tiles.addAll(List.of(rightTiles));
-      keepWordsWhole(board, tiles);
-      feedbackCard = views.card(status, c.surface());
-      feedback = views.body(feedbackCard, "");
-      speakers.add(
-          feedback,
-          () -> {
-            String clip = matchingRound.feedbackPresentation().clip();
-            return clip == null
-                ? null
-                : new ReadAloudPlayer.Clip(clip, feedback.getText().toString());
-          });
-      finish =
-          views.withSymbol(
-              views.makeButton(
-                  getString(R.string.finish), 26, true, MainActivity.this::finishRound),
-              R.drawable.symbol_finish);
-      views.add(status, finish, 12);
-      speakers.add(finish, "finish");
-      catalogueButton(status);
-      refresh();
-    }
-
-    private LinearLayout column(LinearLayout board, String label, int endMargin) {
-      LinearLayout column = new LinearLayout(MainActivity.this);
-      column.setOrientation(LinearLayout.VERTICAL);
-      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
-      params.setMarginEnd(views.dp(endMargin));
-      board.addView(column, params);
-      views.heading(column, label, 20);
-      return column;
-    }
-
-    private void select(int index) {
-      matchingRound.select(index);
-      saveProgress();
-      refresh();
-      selection.announceForAccessibility(selection.getText());
-    }
-
-    private void match(int index) {
-      boolean hadKeyboardFocus = rightTiles[index].hasFocus();
-      int selected = matchingRound.selected();
-      if (!matchingRound.match(index)) return;
-      saveProgress();
-      boolean correct = matchingRound.isMatched(index);
-      refresh();
-      if (hadKeyboardFocus && correct) {
-        moveKeyboardFocus();
-      }
-      feedback.announceForAccessibility(feedback.getText());
-      readAnswer(
-          correct, selected, matchingRound.feedbackMessage(), matchingRound.feedbackPresentation());
-    }
-
-    private void moveKeyboardFocus() {
-      if (matchingRound.isComplete()) {
-        finish.requestFocus();
-        return;
-      }
-      for (Button tile : leftTiles) {
-        if (tile.isEnabled() && tile.requestFocus()) {
-          return;
-        }
-      }
-    }
-
-    private void refresh() {
-      int selected = matchingRound.selected();
-      boolean complete = matchingRound.isComplete();
-      progress.setText(
-          getString(R.string.pair_progress, matchingRound.matchedCount(), leftTiles.length));
-      points.show(matchingRound.pointsLine(), R.plurals.pair_points);
-      points.card.setVisibility(matchingRound.feedbackMessage() == null ? View.GONE : View.VISIBLE);
-      selection.setText(
-          selected == MatchingRound.NO_SELECTION
-              ? getString(R.string.pick_left_word)
-              : getString(R.string.chosen_word, matchingRound.pairs().get(selected).left));
-      selection.setVisibility(complete ? View.GONE : View.VISIBLE);
-      for (int i = 0; i < leftTiles.length; i++) {
-        boolean matched = matchingRound.isMatched(i);
-        refreshTile(
-            leftTiles[i], matchingRound.pairs().get(i).left, matched, i == selected, true, false);
-        refreshTile(
-            rightTiles[i],
-            matchingRound.pairs().get(i).right,
-            matched,
-            false,
-            selected != MatchingRound.NO_SELECTION,
-            true);
-      }
-      String message = matchingRound.feedbackMessage();
-      feedback.setText(message);
-      views.setSymbol(feedback, matchingRound.feedbackPresentation().symbol());
-      feedbackCard.setVisibility(message == null ? View.GONE : View.VISIBLE);
-      if (message != null) {
-        // A retry hint keeps the word chosen; a right pair clears it. A rebuilt screen reads it so.
-        boolean correct = selected == MatchingRound.NO_SELECTION;
-        feedbackCard.setBackground(feedbackBackground(correct));
-      }
-      finish.setVisibility(complete ? View.VISIBLE : View.GONE);
-      speakers.refresh();
-    }
-
-    private void refreshTile(
-        Button tile,
-        String label,
-        boolean matched,
-        boolean selected,
-        boolean available,
-        boolean right) {
-      tile.setEnabled(available && !matched);
-      tile.setFocusable(available && !matched);
-      views.styleTile(
-          tile,
-          matched
-              ? Views.Tile.MATCHED
-              : selected ? Views.Tile.CHOSEN : right ? Views.Tile.RIGHT : Views.Tile.LEFT);
-      if (tile.isSelected() != selected) {
-        tile.setSelected(selected);
-        // A shape as well as the colour shows the chosen word. Its accessible name stays the word,
-        // and the selected state carries the choice.
-        tile.setText(selected ? "● " + label : label);
-        tile.setContentDescription(selected ? label : null);
-      }
-      if (matched && tile.getContentDescription() == null) {
-        tile.setText("✓ " + label);
-        tile.setContentDescription(getString(R.string.matched_word, label));
-      }
-    }
-  }
-
-  /**
-   * Shrinks every tile together, a step at a time, while a word would break across two lines («
-   * commence-r » on a phone). It checks after every layout of the board, so the « ● » on a chosen
-   * word is fitted too. The text stays at least 16sp.
-   */
-  private void keepWordsWhole(LinearLayout board, List<Button> tiles) {
-    board.addOnLayoutChangeListener(
-        (view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-          float size = tiles.get(0).getTextSize() / getResources().getDisplayMetrics().density;
-          boolean split = false;
-          for (Button tile : tiles) split |= Views.splitsWord(tile);
-          if (split && size > 16 * getResources().getConfiguration().fontScale) {
-            // After this layout pass: changing the size asks for another one.
-            board.post(
-                () -> {
-                  for (Button tile : tiles) tile.setTextSize(TypedValue.COMPLEX_UNIT_DIP, size - 2);
-                });
-          }
-        });
-  }
-
-  /**
-   * A sorting board (#223): the cards waiting to be sorted, then two or three baskets. The child
-   * taps a card, then its basket. A sorted card leaves the cards to sort and shows under its
-   * basket; a wrong basket keeps the card chosen and shows its hint.
-   */
-  private final class SortingBoard {
-    private final SortingRound sorting = (SortingRound) round;
-    private final List<GameDefinition.Basket> baskets = game.baskets;
-    private final TextView progress;
-    private final PointsCard points;
-    private final TextView selection;
-    private final LinearLayout goodCard;
-    private final TextView goodFeedback;
-    private final ImageView goodGuide;
-    private final LinearLayout retryCard;
-    private final TextView retryFeedback;
-    private final Button finish;
-    private final Button[] itemTiles;
-    private final Button[] basketTiles;
-    private final LinearLayout[] basketContents;
-
-    SortingBoard(LinearLayout content) {
-      // The cards and baskets on one side; the chosen card, feedback and the way out on the other.
-      Views.Panes panes = views.panes(content, 2, 3);
-      LinearLayout status = panes.start;
-      views.heading(status, game.title, 22);
-      progress = views.body(status, "");
-      views.body(panes.end, getString(R.string.sort_steps));
-      selection = views.body(panes.end, "");
-
-      points = new PointsCard(status);
-      views.heading(panes.end, getString(R.string.items_to_sort), 20);
-      List<GameDefinition.Item> items = sorting.items();
-      itemTiles = new Button[items.size()];
-      int perRow = views.wideScreen() ? 3 : 2;
-      LinearLayout row = null;
-      List<Button> words = new ArrayList<>();
-      LinearLayout waiting = new LinearLayout(MainActivity.this);
-      waiting.setOrientation(LinearLayout.VERTICAL);
-      views.boundedScroll(
-          panes.end, waiting, getResources().getConfiguration().screenWidthDp <= 1000 ? 110 : 180);
-      for (int i = 0; i < items.size(); i++) {
-        if (i % perRow == 0) row = tileRow(waiting);
-        int index = i;
-        GameDefinition.Item item = items.get(i);
-        itemTiles[i] = views.makeButton(item.text, 28, false, () -> select(index));
-        cell(row, itemTiles[i], i % perRow < perRow - 1);
-        presentTile(itemTiles[i], item.text, item.presentation("text"));
-        words.add(itemTiles[i]);
-      }
-      // Fill the last row, so every card keeps the same width. A plain View at WRAP_CONTENT takes
-      // all the height on offer on a device and pushed the baskets off the board, so it has none.
-      for (int i = items.size(); i % perRow != 0; i++) {
-        View gap = new View(MainActivity.this);
-        cell(row, gap, i % perRow < perRow - 1);
-        gap.getLayoutParams().height = 0;
-      }
-
-      // In portrait the panes have no card behind them: one keeps the heading's contrast there.
-      LinearLayout basketArea =
-          getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE
-              ? panes.end
-              : views.card(panes.end, c.surface());
-      views.heading(basketArea, getString(R.string.baskets), 20);
-      LinearLayout basketRow = tileRow(basketArea);
-      basketTiles = new Button[baskets.size()];
-      basketContents = new LinearLayout[baskets.size()];
-      for (int b = 0; b < baskets.size(); b++) {
-        int index = b;
-        GameDefinition.Basket basket = baskets.get(b);
-        LinearLayout column = new LinearLayout(MainActivity.this);
-        column.setOrientation(LinearLayout.VERTICAL);
-        cell(basketRow, column, b < baskets.size() - 1);
-        if (basket.picture != null) views.picture(column, basket.picture, 90);
-        basketTiles[b] = views.makeButton(basket.label, 26, false, () -> sort(index));
-        views.add(column, basketTiles[b], 0);
-        presentTile(basketTiles[b], basket.label, basket.presentation());
-        words.add(basketTiles[b]);
-        basketContents[b] = new LinearLayout(MainActivity.this);
-        basketContents[b].setOrientation(LinearLayout.VERTICAL);
-        basketContents[b].setBackground(views.rounded(c.task(), Look.RADIUS));
-        basketContents[b].setPadding(views.dp(6), views.dp(6), views.dp(6), views.dp(6));
-        views.boundedScroll(column, basketContents[b], 100);
-      }
-      keepWordsWhole(panes.end, words);
-
-      // Green with the cheering guide for a sorted card, yellow with the waiting guide for a hint.
-      goodCard = holder(status);
-      FeedbackCard good = feedbackCardWithGuide(goodCard, true);
-      goodFeedback = views.body(good.words(), "");
-      goodGuide = good.guide();
-      retryCard = holder(status);
-      retryFeedback = views.body(feedbackCard(retryCard, false), "");
-      for (TextView feedback : List.of(goodFeedback, retryFeedback)) {
-        speakers.add(
-            feedback,
-            () -> {
-              String clip = sorting.feedbackPresentation().clip();
-              return clip == null
-                  ? null
-                  : new ReadAloudPlayer.Clip(clip, feedback.getText().toString());
-            });
-      }
-      finish =
-          views.withSymbol(
-              views.makeButton(
-                  getString(R.string.finish), 26, true, MainActivity.this::finishRound),
-              R.drawable.symbol_finish);
-      views.add(status, finish, 12);
-      speakers.add(finish, "finish");
-      catalogueButton(status);
-      refresh();
-    }
-
-    private LinearLayout tileRow(LinearLayout parent) {
-      LinearLayout row = new LinearLayout(MainActivity.this);
-      row.setOrientation(LinearLayout.HORIZONTAL);
-      row.setBaselineAligned(false);
-      views.add(parent, row, 8);
-      return row;
-    }
-
-    private void cell(LinearLayout row, View view, boolean gapAfter) {
-      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
-      if (gapAfter) params.setMarginEnd(views.dp(8));
-      row.addView(view, params);
-    }
-
-    private LinearLayout holder(LinearLayout parent) {
-      LinearLayout holder = new LinearLayout(MainActivity.this);
-      holder.setOrientation(LinearLayout.VERTICAL);
-      views.add(parent, holder, 0);
-      return holder;
-    }
-
-    private void select(int index) {
-      sorting.select(index);
-      saveProgress();
-      refresh();
-      selection.announceForAccessibility(selection.getText());
-    }
-
-    private void sort(int basket) {
-      boolean hadKeyboardFocus = basketTiles[basket].hasFocus();
-      int item = sorting.selected();
-      if (!sorting.sort(basket)) return;
-      saveProgress();
-      boolean correct = sorting.isSorted(item);
-      refresh();
-      // The card shows and hides in place, so the cheer starts here, after the child's sort.
-      if (correct) Cheer.play(goodGuide, true);
-      if (hadKeyboardFocus && correct) moveKeyboardFocus();
-      String message = sorting.feedbackMessage();
-      selection.announceForAccessibility(correct ? sortedLabel(item) + ". " + message : message);
-      readAnswer(correct, item, message, sorting.feedbackPresentation());
-    }
-
-    private String sortedLabel(int item) {
-      GameDefinition.Item sorted = sorting.items().get(item);
-      return getString(R.string.sorted_item, sorted.text, baskets.get(sorted.basket).label);
-    }
-
-    private void moveKeyboardFocus() {
-      if (sorting.isComplete()) {
-        finish.requestFocus();
-        return;
-      }
-      for (Button tile : itemTiles) {
-        if (tile.getVisibility() == View.VISIBLE && tile.requestFocus()) return;
-      }
-    }
-
-    private void refresh() {
-      int selected = sorting.selected();
-      boolean complete = sorting.isComplete();
-      List<GameDefinition.Item> items = sorting.items();
-      progress.setText(
-          getString(R.string.sort_progress, sorting.answeredCount(), sorting.itemCount()));
-      points.show(sorting.pointsLine(), R.plurals.item_points);
-      points.card.setVisibility(sorting.feedbackMessage() == null ? View.GONE : View.VISIBLE);
-      selection.setText(
-          selected == SortingRound.NO_SELECTION
-              ? getString(R.string.pick_item)
-              : getString(R.string.chosen_item, items.get(selected).text));
-      selection.setVisibility(complete ? View.GONE : View.VISIBLE);
-      for (int i = 0; i < itemTiles.length; i++) {
-        Button tile = itemTiles[i];
-        // A sorted card keeps its place in the grid, so the other cards do not move.
-        tile.setVisibility(sorting.isSorted(i) ? View.INVISIBLE : View.VISIBLE);
-        views.styleTile(tile, i == selected ? Views.Tile.CHOSEN : Views.Tile.LEFT);
-        if (tile.isSelected() != (i == selected)) {
-          tile.setSelected(i == selected);
-          // A shape as well as the colour shows the chosen card; its name stays the card's text.
-          tile.setText(i == selected ? "● " + items.get(i).text : items.get(i).text);
-          tile.setContentDescription(i == selected ? items.get(i).text : null);
-        }
-      }
-      for (int b = 0; b < basketTiles.length; b++) {
-        boolean available = selected != SortingRound.NO_SELECTION;
-        basketTiles[b].setEnabled(available);
-        basketTiles[b].setFocusable(available);
-        basketTiles[b].setBackgroundResource(R.drawable.sorting_basket);
-        basketContents[b].removeAllViews();
-      }
-      for (int i = 0; i < items.size(); i++) {
-        if (!sorting.isSorted(i)) continue;
-        GameDefinition.Item item = items.get(i);
-        TextView chip = views.text("✓ " + item.text, 22, c.goodInk());
-        chip.setBackground(views.raised(c.goodSoft(), c.goodDepth(), Look.RADIUS, 2, 2));
-        chip.setPadding(views.dp(12), views.dp(6), views.dp(12), views.dp(6));
-        chip.setGravity(Gravity.CENTER);
-        chip.setContentDescription(sortedLabel(i));
-        views.add(basketContents[item.basket], chip, 6);
-      }
-      String message = sorting.feedbackMessage();
-      boolean hint = message != null && selected != SortingRound.NO_SELECTION;
-      boolean cheer = message != null && !hint;
-      goodFeedback.setText(cheer ? message : null);
-      retryFeedback.setText(hint ? message : null);
-      int symbol = sorting.feedbackPresentation().symbol();
-      views.setSymbol(goodFeedback, cheer ? symbol : 0);
-      views.setSymbol(retryFeedback, hint ? symbol : 0);
-      goodCard.setVisibility(cheer ? View.VISIBLE : View.GONE);
-      retryCard.setVisibility(hint ? View.VISIBLE : View.GONE);
-      finish.setVisibility(complete ? View.VISIBLE : View.GONE);
-      speakers.refresh();
-    }
-  }
-
-  private static String feedbackRole(boolean correct) {
-    return correct ? "correctFeedback" : "retryFeedback";
-  }
-
-  private boolean hasApprovedClip(GamePresentation presentation, String text) {
-    return presentation.clip() != null
-        && readAloud.canPlay(List.of(new ReadAloudPlayer.Clip(presentation.clip(), text)));
-  }
-
-  private void present(TextView text, GamePresentation presentation) {
-    if (presentation.symbol() != 0) views.setSymbol(text, presentation.symbol());
-    if (presentation.clip() != null) speakers.add(text, presentation.clip());
-  }
-
-  private void presentTile(Button tile, String label, GamePresentation presentation) {
-    if (presentation.symbol() != 0) views.setSymbol(tile, presentation.symbol());
-    if (presentation.clip() != null) {
-      ReadAloudPlayer.Clip clip = new ReadAloudPlayer.Clip(presentation.clip(), label);
-      speakers.add(
-          tile,
-          () -> clip,
-          (text, play) ->
-              views.placeSpeaker(
-                  text, play, getResources().getConfiguration().screenWidthDp < 900));
-    }
-  }
-
-  private void renderFeedback(
-      LinearLayout content,
-      String message,
-      boolean correct,
-      GamePresentation presentation,
-      boolean announceFeedback) {
-    if (message != null) {
-      present(views.body(feedbackCard(content, correct), message), presentation);
-      if (announceFeedback) {
-        scroll.announceForAccessibility(message);
-      }
-    }
-  }
-
-  /** The way out of a game, set well apart from the answers above it (R5). */
-  void catalogueButton(LinearLayout content) {
-    int size =
-        getResources().getConfiguration().screenWidthDp <= 1000
-                && getResources().getConfiguration().fontScale >= 1.5f
-            ? 16
-            : 20;
-    Button back =
-        views.makeButton(
-            getString(R.string.back_to_catalogue), size, false, () -> show(Screen.CATALOGUE));
-    views.add(content, views.withSymbol(back, R.drawable.symbol_back), 40);
-    speakers.add(back, "back-to-catalogue");
   }
 
   /** How wide a page may grow: a readable column, or the full tablet width for a game. */
@@ -1462,149 +715,4 @@ public final class MainActivity extends Activity {
    * accessibility checks skip it.
    */
   static final String LOGOTYPE = "logotype";
-
-  /**
-   * A feedback card: green with the guide cheering for a right answer, warm yellow with the guide
-   * waiting for a retry. The words and symbol say which, so colour is never the only cue.
-   */
-  private LinearLayout feedbackCard(LinearLayout parent, boolean correct) {
-    FeedbackCard card = feedbackCardWithGuide(parent, correct);
-    if (correct) Cheer.play(card.guide(), cheerEarned);
-    return card.words();
-  }
-
-  /** Where a feedback card's words go, and its guide, or null on a narrow screen. */
-  private record FeedbackCard(LinearLayout words, ImageView guide) {}
-
-  private FeedbackCard feedbackCardWithGuide(LinearLayout parent, boolean correct) {
-    LinearLayout card = views.card(parent, c.surface());
-    card.setBackground(feedbackBackground(correct));
-    if (!views.wideScreen()) return new FeedbackCard(card, null);
-    LinearLayout row = new LinearLayout(this);
-    row.setOrientation(LinearLayout.HORIZONTAL);
-    row.setGravity(Gravity.CENTER_VERTICAL);
-    row.setBaselineAligned(false);
-    card.addView(row, new LinearLayout.LayoutParams(-1, -2));
-    // The cheering snail's hop rises into the card's padding rather than being cut off.
-    card.setClipToPadding(false);
-    card.setClipChildren(false);
-    row.setClipChildren(false);
-    ImageView guide = views.picture(Look.mascot(correct));
-    if (guide != null) {
-      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(views.dp(76), views.dp(76));
-      params.setMarginEnd(views.dp(12));
-      row.addView(guide, params);
-    }
-    LinearLayout words = new LinearLayout(this);
-    words.setOrientation(LinearLayout.VERTICAL);
-    row.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
-    return new FeedbackCard(words, guide);
-  }
-
-  private Drawable feedbackBackground(boolean correct) {
-    return correct
-        ? views.raised(c.goodSoft(), c.goodDepth(), Look.RADIUS + 4, 4, 3)
-        : views.raised(Look.ATTENTION, Look.ATTENTION_EDGE, Look.RADIUS + 4, 4, 3);
-  }
-
-  private void renderQuestionVisuals(LinearLayout task, GameDefinition.Question question) {
-    LinearLayout visual = null;
-    for (String row : question.visualRows) {
-      // Text cues belong with the prompt. Consecutive rows of counting symbols share a card.
-      if (language().isVerbCue(row)) {
-        views.body(task, row);
-        visual = null;
-      } else {
-        if (visual == null) visual = views.card(task, c.task());
-        visual.addView(countingRow(row));
-      }
-    }
-    if (question.picture == null && question.cakeDiagrams.isEmpty()) return;
-    if (visual == null) visual = views.card(task, c.task());
-    if (question.picture != null) {
-      boolean largeText = getResources().getConfiguration().fontScale >= 1.3f;
-      views.picture(visual, question.picture, largeText ? 170 : 230);
-    }
-    if (!question.cakeDiagrams.isEmpty()) {
-      LinearLayout cakes = new LinearLayout(this);
-      cakes.setGravity(Gravity.CENTER);
-      // Large like the counting stars; smaller with enlarged words so the answers stay beside them.
-      boolean largeText = getResources().getConfiguration().fontScale >= 1.3f;
-      int height =
-          question.cakeDiagrams.size() == 1 ? (largeText ? 170 : 230) : (largeText ? 120 : 160);
-      for (CakeDiagram cake : question.cakeDiagrams) {
-        cakes.addView(
-            new CakeDiagramView(this, cake), new LinearLayout.LayoutParams(0, views.dp(height), 1));
-      }
-      visual.addView(cakes);
-    }
-  }
-
-  /**
-   * One row of things to count. A row of ★ shows the look's star pictures, big enough to point at;
-   * its words stay the accessible name. Any other row keeps its own characters, large.
-   */
-  private View countingRow(String row) {
-    android.graphics.Bitmap star = pictures.get(Look.star());
-    String objects = row.replace(" ", "");
-    if (star == null || objects.isEmpty() || !objects.replace("★", "").isEmpty()) {
-      TextView symbols = views.text(row, 38, c.ink());
-      symbols.setGravity(Gravity.CENTER);
-      return symbols;
-    }
-    int count = objects.length();
-    // Smaller when the words are enlarged, so the task still fits beside its answers.
-    int size = getResources().getConfiguration().fontScale >= 1.3f || count > 5 ? 56 : 76;
-    StarFrame stars = new StarFrame(this, star, count, views.dp(size), views.dp(6), views.dp(4));
-    stars.setContentDescription(row);
-    stars.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
-    return stars;
-  }
-
-  /**
-   * The guide, on a wide screen only, where it sits beside the task and never in it (C4). Returns
-   * it, or null when none is shown.
-   */
-  private ImageView mascot(LinearLayout parent, boolean cheering, int height) {
-    if (!views.wideScreen()) return null;
-    ImageView guide = views.picture(Look.mascot(cheering));
-    if (guide == null) return null;
-    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, views.dp(height));
-    params.topMargin = views.dp(16);
-    parent.addView(guide, params);
-    return guide;
-  }
-
-  /**
-   * A story line told by the guide: on a wide screen the snail stands beside it, waiting before
-   * play and cheering after it; on a phone the words stand alone (C4). The line gets a 🔊 only when
-   * its own clip, such as {@code game-<id>-story-intro}, is approved. Returns the snail, or null
-   * when none is shown.
-   */
-  private ImageView storyLine(LinearLayout parent, String line, boolean ending) {
-    LinearLayout card = views.card(parent, c.surface());
-    LinearLayout words = card;
-    ImageView guide = views.wideScreen() ? views.picture(Look.mascot(ending)) : null;
-    if (guide != null) {
-      LinearLayout row = new LinearLayout(this);
-      row.setOrientation(LinearLayout.HORIZONTAL);
-      row.setGravity(Gravity.CENTER_VERTICAL);
-      row.setBaselineAligned(false);
-      card.addView(row, new LinearLayout.LayoutParams(-1, -2));
-      // The cheering snail's hop rises into the card's padding rather than being cut off.
-      card.setClipToPadding(false);
-      card.setClipChildren(false);
-      row.setClipChildren(false);
-      int size = ending ? 150 : 110;
-      LinearLayout.LayoutParams params =
-          new LinearLayout.LayoutParams(views.dp(size), views.dp(size));
-      params.setMarginEnd(views.dp(16));
-      row.addView(guide, params);
-      words = new LinearLayout(this);
-      words.setOrientation(LinearLayout.VERTICAL);
-      row.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
-    }
-    speakers.add(views.body(words, line), gameClip(game, ending ? "story-ending" : "story-intro"));
-    return guide;
-  }
 }
