@@ -11,7 +11,7 @@ The play loop's controls show an [OpenMoji](https://openmoji.org) symbol beside 
 
 ## Symbols in use
 
-All symbols come from OpenMoji **17.0.0**, colour set (`color/svg/<code>.svg` in [hfg-gmuend/openmoji](https://github.com/hfg-gmuend/openmoji/tree/17.0.0/color/svg)), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The credit line is in Espace parents.
+All symbols come from OpenMoji **17.0.0**, colour set (`color/svg/<code>.svg` in [hfg-gmuend/openmoji](https://github.com/hfg-gmuend/openmoji/tree/17.0.0/color/svg)), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The credit line in Espace parents names the licence and links it. The recoloured drawables are adaptations, so they stay under CC BY-SA 4.0 even though the app's code is GPL-3.0-or-later; CC BY-SA 4.0 material may be combined into a GPLv3 work, but not the other way round.
 
 | Drawable               | Meaning                                 | OpenMoji               | Recolouring                                                                                |
 | ---------------------- | --------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------ |

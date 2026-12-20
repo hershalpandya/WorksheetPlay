@@ -18,6 +18,10 @@ own risk. You are responsible for the builds you make and distribute. Support is
 The license's warranty disclaimer and limits on maintainer liability apply to the extent
 permitted by law.
 
+Copyright © 2026 Hershal Pandya. This program is free software: you can redistribute it and/or
+modify it under the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later version.
+
 ## Start here
 
 Open `docs/setup-wizard.html` in your browser from a downloaded or cloned copy.
