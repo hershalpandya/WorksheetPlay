@@ -1,0 +1,126 @@
+package be.hershalpandya.appforkids;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import android.app.Dialog;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowDialog;
+
+/**
+ * Checks {@link ProfileScreens} on its own, without {@code MainActivity}: the chooser lists the
+ * children and opens the catalogue for the one tapped, the parents' area shows each child's result
+ * and saved place, and its back button returns to the chooser (#283).
+ */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 35)
+public final class ProfileScreensTest {
+  private final Random savedQuestions = Dialogs.parentQuestions;
+  private ScreenRig rig;
+  private ProfileScreens screens;
+
+  @Before
+  public void openRig() throws Exception {
+    ShadowDialog.reset();
+    Dialogs.parentQuestions = new Random(52);
+    rig = new ScreenRig();
+    screens = new ProfileScreens(rig.activity, rig.host, rig.views, rig.dialogs);
+  }
+
+  @After
+  public void restoreQuestions() {
+    Dialogs.parentQuestions = savedQuestions;
+  }
+
+  @Test
+  public void chooserListsTheChildrenAndTappingANameOpensTheCatalogue() {
+    assertEquals(LocalData.AddResult.ADDED, rig.host.localData.addChild("Léa"));
+    assertEquals(LocalData.AddResult.ADDED, rig.host.localData.addChild("Noé"));
+    LocalData.Child lea = child("Léa");
+
+    screens.renderChooser(rig.content);
+
+    assertTrue(rig.visibleTexts().toString(), rig.hasText("Léa"));
+    assertTrue(rig.hasText("Noé"));
+    rig.tap("Léa");
+    assertSame(lea, rig.host.selectedChild);
+    assertEquals(Screen.CATALOGUE, rig.host.shown.get(rig.host.shown.size() - 1));
+  }
+
+  @Test
+  public void chooserWithNoChildAsksForAParent() {
+    screens.renderChooser(rig.content);
+
+    assertTrue(rig.hasText(rig.activity.getString(R.string.ask_parent_to_add_child)));
+    assertTrue(rig.hasText(rig.activity.getString(R.string.add_child)));
+  }
+
+  @Test
+  public void parentsAreaShowsEachChildsBestScoreAndSavedPlace() {
+    rig.host.localData.addChild("Léa");
+    LocalData.Child lea = child("Léa");
+    GameDefinition finished = rig.game(AppScreens.P1_GAME);
+    GameDefinition started = finished;
+    assertTrue(
+        rig.host.localData.finishRound(
+            lea, finished.id, finished.revision, finished.questions.size(), 4, 8));
+    assertTrue(
+        rig.host.localData.saveProgress(
+            lea,
+            started.id,
+            ExerciseProgress.questions(
+                started.revision,
+                0,
+                GameRound.Feedback.NONE,
+                Collections.nCopies(started.questions.size(), 0))));
+
+    screens.renderParents(rig.content);
+
+    List<String> texts = rig.visibleTexts();
+    assertTrue(texts.toString(), rig.hasText("Léa"));
+    assertTrue(
+        texts.toString(),
+        texts.stream().anyMatch(t -> t.startsWith(finished.title + " — Meilleur score")));
+    assertTrue(
+        texts.toString(),
+        texts.stream().anyMatch(t -> t.startsWith(started.title + " — En cours")));
+    assertFalse(rig.hasText(rig.activity.getString(R.string.no_games_started)));
+  }
+
+  @Test
+  public void parentsAreaBackButtonShowsTheChooser() {
+    screens.renderParents(rig.content);
+
+    rig.tap(rig.activity.getString(R.string.back));
+
+    assertEquals(List.of(Screen.CHOOSER), rig.host.shown);
+  }
+
+  @Test
+  public void parentsButtonOnTheChooserAsksTheParentCheckFirst() {
+    screens.renderChooser(rig.content);
+
+    rig.tap(rig.activity.getString(R.string.parents_area));
+
+    Dialog check = ShadowDialog.getLatestDialog();
+    assertTrue("The parent check opens", check != null && check.isShowing());
+    assertTrue(rig.host.shown.isEmpty());
+  }
+
+  private LocalData.Child child(String name) {
+    for (LocalData.Child child : rig.host.localData.children()) {
+      if (child.name.equals(name)) return child;
+    }
+    throw new AssertionError("No child " + name);
+  }
+}
