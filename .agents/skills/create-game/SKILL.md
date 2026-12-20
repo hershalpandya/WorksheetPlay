@@ -178,6 +178,8 @@ Add approved definitions to the target flavor's catalogue and record their appro
 `python3 scripts/release.py package-catalogue --app "$app_id" --with-media "$output"`. Keep the prior private
 revisions and approval snapshots.
 
+Before the previews and again before the PR, run the [pre-publication checklist](../../../docs/pre-publication-checklist.md) (plus its [maths](../../../docs/pre-publication-checklist-maths.md) or [French](../../../docs/pre-publication-checklist-french.md) list) on every game, and fix every REJECT.
+
 Before opening the PR, confirm every game has three forms per question, a card picture and approved
 read-aloud including choices; all review blockers are fixed and every review has approved; and both muted emulator
 passes are complete. Run code-review, use the pr skill, apply the `enhancement` label to the PR
