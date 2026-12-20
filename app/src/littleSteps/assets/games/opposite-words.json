@@ -2,7 +2,7 @@
   "app": "little-steps",
   "schemaVersion": 2,
   "id": "opposite-words",
-  "revision": 2,
+  "revision": 3,
   "year": "Class 1",
   "type": "matching",
   "title": "Opposite Words",
@@ -14,20 +14,20 @@
     {
       "left": "hot",
       "right": "cold",
-      "correctFeedback": "Yes! You matched hot with cold. Summer is hot. Winter is cold.",
-      "retryFeedback": "Summer is hot. Which word tells how winter feels?"
+      "correctFeedback": "Yes! You matched hot with cold. A cup of tea is hot. Ice cream is cold.",
+      "retryFeedback": "A cup of tea is hot. Which word tells how ice cream feels?"
     },
     {
       "left": "open",
       "right": "close",
-      "correctFeedback": "Yes! You matched open with close. Open your bag. Then close it.",
-      "retryFeedback": "You open your bag. Which word tells what you do next?"
+      "correctFeedback": "Yes! You matched open with close. Open the tap. Then close the tap.",
+      "retryFeedback": "You open a tap to fill a bucket. Which word tells what you do when it is full?"
     },
     {
       "left": "big",
       "right": "small",
-      "correctFeedback": "Yes! You matched big with small. The cat is big. The rat is small.",
-      "retryFeedback": "The cat is big. Which word tells how the rat is?"
+      "correctFeedback": "Yes! You matched big with small. An elephant is big. An ant is small.",
+      "retryFeedback": "An elephant is big. Which word tells how an ant is?"
     }
   ],
   "vocabularyVersion": 1,
