@@ -11,7 +11,7 @@ screenshots. [Game mechanics](game-mechanics.md) defines the fields.
 ## Correct mathematics
 
 - [ ] **M1** Did you recompute every answer yourself, for every form of every question? Write the
-      calculation next to each: do not trust `answer`.
+      calculation next to each and compare it with `answer`.
 - [ ] **M2** Is every expression in a prompt, choice, feedback and worked example true when written
       out? Check `=` signs and every number inside `correctFeedback` and `retryFeedback`
       (« Oui, 3 assiettes de 4 : 3 × 4 » needs 3 plates of 4).
@@ -67,46 +67,42 @@ or digit. The words below are what a child of each app says.
 
 ## A question that makes sense read aloud
 
-- [ ] **M15** Does the spoken prompt leave out the answer? Say the written prompt the way M11 does
-      and look for any choice in it. « Comment lit-on 3 × 5 ? » with « 3 fois 5 » is a **no**, since
-      the audio says « trois fois cinq ». « Quel mot complète « un … » pour lire 1/8 ? » is a **no**
-      for the same reason: the audio says « un huitième ».
-- [ ] **M16** Does the prompt avoid giving the answer in another form? « 5 + 5 + 5 = 15. Quelle
-      multiplication fait 15 ? » gives « 3 fois 5 » away by counting the fives. Cover the choices:
-      if copying or counting from the prompt finds the answer without doing the maths, **no**.
-- [ ] **M17** Does the spoken prompt hold everything needed to answer (every number, the operation,
+- [ ] **M15** Does the spoken prompt leave out the answer, once each symbol is said the way M11
+      says? Apply [A38 and A39](pre-publication-checklist.md#5-a-question-that-makes-sense-read-aloud)
+      to every form, with the spoken notation of the table above.
+- [ ] **M16** Does the spoken prompt hold everything needed to answer (every number, the operation,
       the unit)? A prompt that only says « Combien ? » over a picture is a **no** unless the picture
       description gives the numbers without the answer.
-- [ ] **M18** For a question about reading or writing a symbol, is the thing the child must do
+- [ ] **M17** For a question about reading or writing a symbol, is the thing the child must do
       different from what the audio does? Prefer « Quel signe veut dire « fois » ? » (choices `+`,
       `×`, `−`) over reading `3 × 5` aloud and asking how to read it.
-- [ ] **M19** Does the question stay a maths question when the child cannot see the picture and
+- [ ] **M18** Does the question stay a maths question when the child cannot see the picture and
       listens only, or is the picture the only way to answer? A needed picture must have a
       `description` that states the quantities without the answer.
 
 ## Pictures and diagrams
 
-- [ ] **M20** Does the picture show exactly the numbers of the prompt? Open the file named by
+- [ ] **M19** Does the picture show exactly the numbers of the prompt? Open the file named by
       `picture.art` (`assets/art/<folder>/<name>.webp`) and count objects, plates, parts and rows.
-- [ ] **M21** For `cakeDiagrams`: is `parts` 2, 4 or 8, `highlighted` between 0 and `parts`, the
+- [ ] **M20** For `cakeDiagrams`: is `parts` 2, 4 or 8, `highlighted` between 0 and `parts`, the
       `description` right for those numbers, and `shape` as the prompt says?
-- [ ] **M22** For diagrams that the child measures, counts or reads off a scale: does
+- [ ] **M21** For diagrams that the child measures, counts or reads off a scale: does
       `python3 scripts/diagram.py verify --bundled` exit 0 and the [diagram review
       brief](../.agents/skills/create-game/diagram-review.md) pass?
-- [ ] **M23** Is the picture the same in every form that uses the same numbers, and different when
+- [ ] **M22** Is the picture the same in every form that uses the same numbers, and different when
       the numbers differ?
 
 ## Matching and sorting in maths
 
-- [ ] **M24** For matching: is each pair true (an addition with its multiplication, a picture with
+- [ ] **M23** For matching: is each pair true (an addition with its multiplication, a picture with
       its fraction), and is no left tile equal in value to two right tiles (3 × 2 and 2 × 3)?
-- [ ] **M25** For sorting: is each item's basket a matter of calculation or definition (« moins de 5 »
+- [ ] **M24** For sorting: is each item's basket a matter of calculation or definition (« moins de 5 »
       and « 5 ou plus », odd and even), with no item on the edge (the 5 in « moins de 5 »)?
 
 ## Layout of maths text
 
-- [ ] **M26** At 1333×800 dp landscape and at font scale 2.0, do expressions (`12 × 12 = 144`), long
+- [ ] **M25** At 1333×800 dp landscape and at font scale 2.0, do expressions (`12 × 12 = 144`), long
       additions (`2 + 2 + 2 + 2 + 2 + 2`) and fractions fit on one line or wrap at an operator, with
       no clipped digit? Check the longest expression of each form in the screenshot.
-- [ ] **M27** Is the `×` the sign `×` (U+00D7) and not the letter `x`, and the minus `−` or `-`
+- [ ] **M26** Is the `×` the sign `×` (U+00D7) and not the letter `x`, and the minus `−` or `-`
       consistent in the whole game?

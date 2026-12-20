@@ -9,9 +9,49 @@ spelling or vocabulary.
 
 ## How to run it
 
-Answer every item **yes** or **no**. One **no** is a REJECT: write the item number, the field or
-screen, and what is wrong. Never answer from memory: open the evidence named in the item. Done
-when every item has an answer and every REJECT is fixed and rechecked.
+### Who runs it
+
+A Claude Haiku agent (high effort) or a Gemini Helium or Hydrogen tier agent runs this list. It
+gets the Game file, the Audio manifest, the private Review folder with `transcripts.json`, and a
+running muted emulator. Before it starts:
+
+- Run `uv sync` once: `diagram.py` needs the locked Python environment.
+- Start the emulator with `ANDROID_SERIAL=$(scripts/test-devices.sh emulator)`.
+
+Work in this order: sections 1 to 5 (text, audio, language, answers, spoken question) first, then
+sections 6 to 8 (navigation, scoring, layout) on the emulator, only once every text item is
+**yes**.
+
+Answer every item **yes** or **no** and quote the evidence for each answer: the field value, the
+transcript line, the dump line or the script output. Report one row per item:
+
+| Item | yes/no | Evidence quote | If no: field or screen, and what is wrong |
+| ---- | ------ | -------------- | ----------------------------------------- |
+
+One **no** is a REJECT. Open the evidence the item names rather than answer from memory. Done when
+every item has an answer and every REJECT is fixed and rechecked.
+
+### The app's labels
+
+Each app words its controls itself. Read every « label » below as the app's own, from
+`app/src/$flavor/res/values/strings.xml`:
+
+| String name         | Petits Pas                    | Kleine Stapjes              | Little Steps                 |
+| ------------------- | ----------------------------- | --------------------------- | ---------------------------- |
+| `play`              | Jouer                         | Spelen                      | Play                         |
+| `next`              | Suivant                       | Volgende                    | Next                         |
+| `finish`            | Terminer                      | Klaar                       | Finish                       |
+| `replay`            | Rejouer                       | Opnieuw spelen              | Play again                   |
+| `back_to_catalogue` | Retour au catalogue           | Terug naar de spelletjes    | Back to the catalogue        |
+| `listen_to`         | Écouter : …                   | Luisteren: …                | Listen to …                  |
+| `game_done`         | ★ Jeu terminé                 | ★ Spel gedaan               | ★ Game complete              |
+| `best_score`        | Meilleur score : x/y          | Beste score: x/y            | Best score: x/y              |
+| `in_progress`       | En cours : x/y · a/b éléments | Bezig: x/y · a/b opdrachten | In progress: x/y · a/b items |
+| `round_score`       | Tes points : x/y              | Je punten: x/y              | Your points: x/y             |
+| `score_so_far`      | Score : x/y                   | Score: x/y                  | Score: x/y                   |
+| review back control | Question précédente           | Vorige vraag                | Previous question            |
+| review forward      | Question suivante             | Volgende vraag              | Next question                |
+| review return       | Retour à la question          | Terug naar de vraag         | Back to the question         |
 
 Set these first (`$app` is the app ID, such as `petits-pas`; `$id` the game ID):
 
@@ -26,7 +66,7 @@ Set these first (`$app` is the app ID, such as `petits-pas`; `$id` the game ID):
 | **Screen** | the muted emulator: `scripts/test-devices.sh emulator`, then `adb shell uiautomator dump`, `screencap` |
 
 A transcript is the evidence for what the clip _says_. The manifest and the Game file are the
-evidence for what the screen _shows_. Compare the two; do not trust either alone.
+evidence for what the screen _shows_. Compare the two.
 
 ## 1. The game file
 
@@ -90,7 +130,7 @@ Every key below is in `presentation` (`prompt`, `choice-1`…, `correctFeedback`
       Lone short words need an extra look.
 - [ ] **A22** On the emulator, offline (airplane mode on), muted, does tapping each 🔊 log
       `Naming <key>` for the right key (`adb logcat -d | grep "Naming "`)?
-- [ ] **A23** Does every text with a clip show a 🔊 whose name is « Écouter : » plus that text in
+- [ ] **A23** Does every text with a clip show a 🔊 whose name is the app's `listen_to` plus that text in
       the `uiautomator dump`, and does a text without a clip show none? For P3 and later games, is
       the 🔊 disabled for the first 15 seconds and enabled after?
 
@@ -110,9 +150,8 @@ Every key below is in `presentation` (`prompt`, `choice-1`…, `correctFeedback`
       instruction and hint against the guidance table.
 - [ ] **A28** Does every prompt contain an explicit question or instruction to the child, and is each
       unfamiliar word taught earlier or glossed in the same prompt?
-- [ ] **A29** Is every `retryFeedback`, `correctFeedback`, `completionMessage` and story line within
-      the [feedback wording rules](feedback-wording.md)? A retry hint gives a strategy and not the
-      answer; a correct message names what the child did; none praises ability.
+- [ ] **A29** Does every `retryFeedback`, `correctFeedback`, `completionMessage` and story line
+      pass each rule of [feedback wording](feedback-wording.md)? Quote the rule for any **no**.
 - [ ] **A30** Does the text follow the worksheet-rewrite rule: no form keeps a page item's wording,
       numbers, word list or context ([content provenance](content-provenance.md))? Read the source
       review's per-item lines.
@@ -137,21 +176,22 @@ Every key below is in `presentation` (`prompt`, `choice-1`…, `correctFeedback`
 A child may only listen. Take the transcript of the prompt clip (and the text of the picture
 `description`, which TalkBack reads), and the transcripts of the choice clips.
 
-- [ ] **A38** Does the spoken prompt leave out the answer? Search the transcript for the answer's
-      words and for the spoken form of the answer's notation. « Comment lit-on 3 × 5 ? » with the
-      choice « 3 fois 5 » is a **no**: the audio says « trois fois cinq ». « Quel mot complète
-      « un … » pour lire 1/8 ? » with « huitième » is a **no**: the audio says « un huitième ».
-- [ ] **A39** Does the prompt avoid stating what the child must find, as with
-      « 5 + 5 + 5 = 15. Quelle multiplication fait 15 ? » (the prompt shows the answer's
-      repeated addition, and 3 × 5, 5 × 3 and 15 × 1 all « font 15 »)? Cover the choices and ask:
-      can the child pick the answer by copying a number or word from the prompt, without the skill in
-      `objective`? If yes, **no**.
+- [ ] **A38** Does the spoken prompt leave out the answer? Read the transcript of the prompt clip
+      and each choice's spoken form (`×` « fois », `1/8` « un huitième »). Does any choice's
+      words appear in the prompt's words? « Comment lit-on 3 × 5 ? » with the choice « 3 fois 5 »
+      is a **no**: the audio says « trois fois cinq ». « Quel mot complète « un … » pour lire
+      1/8 ? » with « huitième » is a **no**: the audio says « un huitième ».
+- [ ] **A39** Cover the choices and read only the prompt transcript. Would a child who only hears
+      it know which choice is right, without the skill in `objective`? If yes, **no**. «
+      5 + 5 + 5 = 15. Quelle multiplication fait 15 ? » is a **no**: counting the fives gives
+      3 × 5, and 5 × 3 and 15 × 1 also « font 15 ». Then read the prompt as written, the
+      way the child hears it, and confirm one choice only fits.
 - [ ] **A40** Does the prompt make sense by sound alone: no « regarde la flèche » for a picture the
       question does not need, no reliance on a symbol the voice cannot say, no blank that hides the
       question?
 - [ ] **A41** Do the choices, read aloud one by one, differ in a way the child can hear or see on
       screen? Same-sounding choices are fine only when the task is written spelling (see the
-      [French list](pre-publication-checklist-french.md)); the prompt must then not depend on sound.
+      [French list](pre-publication-checklist-french.md#a-question-that-makes-sense-read-aloud)); the prompt must then not depend on sound.
 - [ ] **A42** Does each `retryFeedback` and `correctFeedback` transcript avoid reading the answer
       before the child has answered (a hint after a wrong try may point; it may not state)?
 - [ ] **A43** Does the picture `description` and each `cakeDiagrams` description say what is drawn
@@ -165,26 +205,29 @@ Run on the emulator with a synthetic child, in `scripts/test-devices.sh locked -
 `uiautomator dump`; look for the app's labels in `app/src/$flavor/res/values/strings.xml`.
 
 - [ ] **A45** Does the card open the instructions screen, with the title, instructions, worked
-      example, story intro, **Jouer** and **Retour au catalogue**?
-- [ ] **A46** Does **Jouer** open the first question, and does each answer show feedback and then
-      **Suivant** (or **Terminer** on the last)?
-- [ ] **A47** Review back button: from question 2 on, does the back button open the earlier
-      question, with the child's own choices marked, every choice disabled (`enabled="false"` or
-      `clickable="false"` in the dump) and the score unchanged after tapping them? Is the way
-      forward back to the current question clear?
-- [ ] **A48** In review, can the child go back step by step to question 1, and is there no back
-      button on question 1?
-- [ ] **A49** After **Retour au catalogue** in the middle of a round, does the card show
-      « En cours : x/y · a/b éléments », and does opening the game resume the same question, with
+      example, story intro, the app's Play and Back-to-catalogue buttons?
+- [ ] **A46** Does Play open the first question, and does each answer show feedback and then Next
+      (or Finish on the last)?
+- [ ] **A47** Review back control (question games only; matching and sorting boards keep done
+      pairs and items visible): from question 2 on, does « Question précédente » (nl « Vorige
+      vraag », en « Previous question ») open the earlier question, with the child's own choice
+      marked, every choice disabled (`enabled="false"` or `clickable="false"` in the dump), and
+      the score unchanged after tapping them? Do « Question suivante » and « Retour à la
+      question » lead back to the current question?
+- [ ] **A48** In review, can the child go back step by step to question 1, and is there no
+      previous-question control on question 1?
+- [ ] **A49** After Back to the catalogue in the middle of a round, does the card show
+      the app's `in_progress` line, and does opening the game resume the same question, with
       the same forms, the same answers and the same score?
 - [ ] **A50** After rotating the emulator and after `adb shell am force-stop`, then reopening, is
       the saved place the same (question, forms, score, feedback)?
-- [ ] **A51** Does the game count as finished on the last answer, so the card shows « ★ Jeu terminé »
-      and « Meilleur score : x/y » after returning to the catalogue, even before **Terminer** is
-      tapped ([#285](https://github.com/hershalpandya/WorksheetPlay/issues/285))?
-- [ ] **A52** Does the completion screen show « Tes points : x/y », the completion message and the
-      story ending, with **Rejouer** and **Retour au catalogue**?
-- [ ] **A53** Does **Rejouer** start with nothing answered and score 0, and does a lower score on a
+- [ ] **A51** Does the game count as finished on its last answer, so the card shows `game_done` and
+      `best_score` after returning to the catalogue, even before Finish is tapped
+      ([ADR 0013](adr/0013-play-session-owns-saving.md),
+      [#285](https://github.com/hershalpandya/WorksheetPlay/issues/285))?
+- [ ] **A52** Does the completion screen show `round_score`, the completion message and the
+      story ending, with Play again and Back to the catalogue?
+- [ ] **A53** Does Play again start with nothing answered and score 0, and does a lower score on a
       replay keep the earlier best ([ADR 0007](adr/0007-score-first-tries-keep-the-best.md))?
 - [ ] **A54** Do the cards of the catalogue keep their order from `catalogue.json` before, during and
       after the round?
@@ -197,11 +240,11 @@ Run on the emulator with a synthetic child, in `scripts/test-devices.sh locked -
       twice the number of questions in the Key.
 - [ ] **A57** Play question 1 right first time, question 2 right second time, question 3 wrong twice.
       Does the score read 2, then 3, then 3, and does the end score equal the Key's expectation?
-- [ ] **A58** On every screen of the round (each question before and after an answer, review of an
-      earlier question, the completion screen), does the dump contain a score text such as
-      « Score : x/y » or « Tes points : x/y »?
-- [ ] **A59** Does each question screen show what it is still worth (« Cette question : n point(s) »;
-      « Cette paire » or « Cette carte » for matching and sorting) and each right answer « +n »?
+- [ ] **A58** On every screen of the round (each question before the first try, after a wrong try
+      and after the right answer, review of an earlier question, the completion screen), does the
+      dump contain the app's `score_so_far` or `round_score` text?
+- [ ] **A59** Does each question screen show what it is still worth (the app's `question_points` line;
+      `pair_points` or `item_points` for matching and sorting) and each right answer « +n »?
 - [ ] **A60** Does the score line stay on screen, not cut off or hidden by the feedback, at 1333×800
       dp and at font scale 2.0?
 
@@ -218,7 +261,7 @@ of each form. Repeat at `adb shell settings put system font_scale 2.0`, then put
       `text` value, or a button shorter than its text in the screenshot)?
 - [ ] **A63** Are the prompt, choices and feedback readable at normal size: choices at least 18 sp
       and tap targets at least 48 dp (72 px) high in the dump?
-- [ ] **A64** At font scale 2.0, is all text still visible and the choices and **Suivant** still
+- [ ] **A64** At font scale 2.0, is all text still visible and the choices and Next still
       reachable (scroll counts, a hidden control does not)?
 - [ ] **A65** Does the longest feedback fit without covering the choices or the score?
 - [ ] **A66** Does each question that needs a picture show it, with its `picture.art` in the approved

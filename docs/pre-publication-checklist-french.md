@@ -38,10 +38,9 @@ Evidence: the Game file (`app/src/petitsPas/assets/games/$id.json`), the Key, th
       midday meal, _déjeuner_ the morning meal, _souper_ the evening meal)?
 - [ ] **F10** Does every child-facing string address the child as « tu », and none as « vous » or with
       an infinitive instruction?
-- [ ] **F11** Is each `retryFeedback`, `correctFeedback`, `completionMessage` and story line within
-      the [feedback wording rules](feedback-wording.md): a strategy in a retry hint, « tu as » plus
-      a participle in a correct message, nothing about the child's ability, nothing that promises a
-      prize?
+- [ ] **F11** Does every `retryFeedback`, `correctFeedback`, `completionMessage` and story line pass
+      [A29](pre-publication-checklist.md#3-language)? Add the French rule: « tu as » plus a
+      participle in a correct message.
 
 ## Level
 
@@ -96,14 +95,11 @@ The transcript (`transcripts.json[key].text`) is what the child hears; the manif
 
 ## A question that makes sense read aloud
 
-- [ ] **F28** Does the spoken prompt leave out the answer? Search the prompt transcript for each
-      correct word. A context sentence that holds the synonym asked for, a prompt that says the
-      plural it asks for, and a hint that names the missing ending are each a **no**. Notation
-      counts: « 1/8 » is spoken « un huitième ».
+- [ ] **F28** Apply [A38 and A39](pre-publication-checklist.md#5-a-question-that-makes-sense-read-aloud)
+      with French cases: a context sentence that holds the synonym asked for, a prompt that says
+      the plural it asks for, and a hint that names the missing ending are each a **no**.
 - [ ] **F29** For a blank sentence, does the prompt still read as a question when the blank is a
-      pause, with the sentence and the question said in the right order? « Quel mot complète
-      « un … » pour lire 1/8 ? » fails twice: the audio gives « un huitième », and the blank cannot
-      be heard.
+      pause, with the sentence and the question in the right order?
 - [ ] **F30** Does the question test reading or writing, not hearing? Same-sounding choices (_elle_
       and _elles_, _a_ and _à_) are written-French spelling practice, not an error; the prompt then
       must not say « Quel mot entends-tu ? » and the choice clips may sound alike.
