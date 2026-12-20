@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: 'Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo''s documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to "review since X".'
 ---
 
 Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
@@ -40,7 +40,7 @@ On top of whatever the repo documents, the Standards axis always carries the **s
 - **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
 - **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Like any standard here, skip anything tooling already enforces.
 
-Each smell reads *what it is* → *how to fix*; match it against the diff:
+Each smell reads _what it is_ → _how to fix_; match it against the diff:
 
 - **Mysterious Name**: a function, variable, or type whose name doesn't reveal what it does or holds. → rename it; if no honest name comes, the design's murky.
 - **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change. → extract the shared shape, call it from both.
@@ -55,6 +55,11 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
+The Standards axis also carries two external reference guides, vendored as text under `references/` (not live links). Pass both to the Standards sub-agent with the same two bind rules as the smell baseline: the repo's documented standards override them, and their findings are judgement calls, never hard violations.
+
+- **Test audit** ([references/test-audit.md](references/test-audit.md)): from OpenClaw, `.agents/skills/test-audit/SKILL.md` at commit `b009dc9`, MIT. Apply it to every test file in the diff. It flags low-value tests: assertions that copy the subject, mocks or fixtures that supply the result, implementation coupling, duplicate proof and test-only seams. Report these as judgement calls with file and line. Do not delete or edit tests.
+- **Security audit** ([references/security-audit.md](references/security-audit.md)): from Cloudflare, `skills/security-audit/SKILL.md` at commit `ff8913c`, MIT. Apply only its guidance-mode and diff-review rules to the diff. Report possible security issues as labelled findings with file and line. Do not run its full-audit workflow, its validator or advise scripts, or target code, and do not write any audit report or output-directory files.
+
 ### 4. Spawn both sub-agents in parallel
 
 Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
@@ -63,7 +68,8 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 
 - The full diff command and commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The two external reference files from step 3, `references/test-audit.md` and `references/security-audit.md`, by path. The sub-agent must read them, apply the test-audit rules to test files in the diff, apply the security-audit guidance to the diff, and never write audit report files.
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells, test-audit findings and security-audit findings are always judgement calls, and a documented repo standard overrides them. Label each security-audit finding as a possible security issue with file and line. Skip anything tooling enforces. Under 400 words."
 
 **Spec sub-agent prompt** should include:
 
@@ -87,3 +93,12 @@ A change can pass one axis and fail the other:
 - Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
 
 Reporting them separately stops one axis from masking the other.
+
+## Sources and versions
+
+The Standards axis's external guidance is vendored from:
+
+- OpenClaw `test-audit`: `openclaw/openclaw` at `b009dc967389f6af7eb0e98d21bd8c7a2d1b65f6`, MIT.
+- Cloudflare `security-audit`: `cloudflare/security-audit-skill` at `ff8913ca900023b4b50b7d0db54fb9c321d7d29f`, MIT.
+
+Each reference file names its source and licence at the top. To update one, re-vendor it at a new commit and change the SHA here.
