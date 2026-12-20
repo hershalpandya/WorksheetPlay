@@ -130,7 +130,8 @@ final class CatalogueScreens {
               views.body(card, context.getString(R.string.results_unreadable)),
               "results-unreadable");
     else if (status == LocalData.ResultStatus.CURRENT) {
-      host.speakers().add(views.body(card, context.getString(R.string.game_done)), "game-done");
+      host.speakers()
+          .add(views.body(card, context.getString(R.string.game_done)), ClipKeys.GAME_DONE);
       LocalData.Result result =
           host.localData().result(host.selectedChild(), entry.id, entry.revision);
       if (result != null && result.scored)
@@ -143,7 +144,7 @@ final class CatalogueScreens {
       host.speakers()
           .add(
               views.body(card, context.getString(R.string.previous_version_done)),
-              "game-previous-done");
+              ClipKeys.GAME_PREVIOUS_DONE);
 
     // Only the count is read aloud: points are hard to follow at six (#92).
     if (resumed != null)

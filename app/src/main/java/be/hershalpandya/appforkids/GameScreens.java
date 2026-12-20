@@ -77,7 +77,7 @@ final class GameScreens {
         .add(
             views.heading(
                 complete.start, context.getString(R.string.game_over), actionSize == 16 ? 26 : 42),
-            "game-over");
+            ClipKeys.GAME_OVER);
     present(
         views.body(complete.start, host.game().completionMessage),
         host.game().completionPresentation);

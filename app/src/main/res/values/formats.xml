@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Patterns the code joins with its own text. Not for translators: the child never reads them. -->
-<resources>
-    <string name="play_time_seconds" translatable="false">%1$d s</string>
-    <string name="play_time_minutes" translatable="false">%1$d min %2$s s</string>
-    <string name="play_time_hours" translatable="false">%1$d h %2$s min</string>
-    <string name="selected_tile" translatable="false">● %1$s</string>
-    <string name="matched_tile" translatable="false">✓ %1$s</string>
-</resources>

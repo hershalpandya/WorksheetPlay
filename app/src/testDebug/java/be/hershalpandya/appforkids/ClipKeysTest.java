@@ -24,6 +24,9 @@ public class ClipKeysTest {
   public void sharedKeysKeepTheirNames() {
     assertEquals("out-of", ClipKeys.OUT_OF);
     assertEquals("best-score", ClipKeys.BEST_SCORE);
+    assertEquals("game-done", ClipKeys.GAME_DONE);
+    assertEquals("game-previous-done", ClipKeys.GAME_PREVIOUS_DONE);
+    assertEquals("game-over", ClipKeys.GAME_OVER);
     assertEquals("in-progress", ClipKeys.IN_PROGRESS);
   }
 

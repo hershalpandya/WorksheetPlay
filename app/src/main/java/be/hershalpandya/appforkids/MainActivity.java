@@ -185,6 +185,15 @@ public final class MainActivity extends Activity implements ScreenHost {
     return Boolean.TRUE;
   }
 
+  /**
+   * Restores a catalogue filter and redraws. Tests use it to reach a filter only a restored state
+   * can hold, such as one that matches no game.
+   */
+  void restoreCatalogueFilter(CatalogueFilter filter) {
+    catalogueScreens.restoreFilter(filter);
+    render();
+  }
+
   private void restoreScreen(Bundle state) {
     screen = Screen.valueOf(state.getString("screen", Screen.CATALOGUE.name()));
     catalogueScreens.restoreFilter(CatalogueFilter.restore(state::getString));

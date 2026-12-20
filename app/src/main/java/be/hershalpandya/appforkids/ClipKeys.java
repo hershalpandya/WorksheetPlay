@@ -11,6 +11,9 @@ final class ClipKeys {
 
   static final String BEST_SCORE = "best-score";
   static final String IN_PROGRESS = "in-progress";
+  static final String GAME_DONE = "game-done";
+  static final String GAME_PREVIOUS_DONE = "game-previous-done";
+  static final String GAME_OVER = "game-over";
 
   private ClipKeys() {}
 

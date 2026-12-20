@@ -8,8 +8,10 @@ import org.junit.rules.ExternalResource;
  * fixed seed or switched-off cheer cannot leak into the next.
  *
  * <p>The hooks are {@link GameRound#shuffler}, {@link Dialogs#parentQuestions} and {@link
- * Cheer#enabled}. Every test class that changes them, directly or through {@link AppScreens} or
- * {@link ScreenRig}, declares {@code @Rule public final TestHooks hooks = new TestHooks();}.
+ * Cheer#enabled}. Besides saving and restoring them, the rule installs a shuffler that always draws
+ * 0, so tests that do not seed their own get every question in its first wording. Every test class
+ * that changes them, directly or through {@link AppScreens} or {@link ScreenRig}, declares
+ * {@code @Rule public final TestHooks hooks = new TestHooks();}.
  */
 final class TestHooks extends ExternalResource {
   private Random shuffler;
@@ -23,13 +25,19 @@ final class TestHooks extends ExternalResource {
     cheerEnabled = Cheer.enabled;
     // A test that does not seed its own shuffler gets every question in its first wording, so a
     // run never depends on the draws an earlier test left behind.
-    GameRound.shuffler =
-        new Random(0) {
-          @Override
-          public int nextInt(int bound) {
-            return 0;
-          }
-        };
+    GameRound.shuffler = new FirstWordingShuffler();
+  }
+
+  /** Always draws 0, so every question shows its first wording. */
+  private static final class FirstWordingShuffler extends Random {
+    FirstWordingShuffler() {
+      super(0);
+    }
+
+    @Override
+    public int nextInt(int bound) {
+      return 0;
+    }
   }
 
   @Override

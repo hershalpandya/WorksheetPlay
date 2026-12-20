@@ -154,4 +154,11 @@
     <string name="completion_sorting">You sorted every card!</string>
     <string name="verb_cue">Verb</string>
     <string name="listen_to">Listen to %1$s</string>
+
+    <!-- Play time and the marks on a chosen or matched card: the same in every app -->
+    <string name="play_time_seconds">%1$d s</string>
+    <string name="play_time_minutes">%1$d min %2$s s</string>
+    <string name="play_time_hours">%1$d h %2$s min</string>
+    <string name="selected_tile">● %1$s</string>
+    <string name="matched_tile">✓ %1$s</string>
 </resources>

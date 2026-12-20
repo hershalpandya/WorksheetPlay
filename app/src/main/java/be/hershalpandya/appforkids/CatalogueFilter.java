@@ -38,6 +38,11 @@ final class CatalogueFilter {
     static Option of(String id) {
       return new Option(id, null, null);
     }
+
+    /** What makes the option one choice: its topic key, or else its id. */
+    Object key() {
+      return topic != null ? topic : id;
+    }
   }
 
   static final CatalogueFilter ALL = new CatalogueFilter(null, null, null);
@@ -157,8 +162,7 @@ final class CatalogueFilter {
 
   /** Keeps the first option for its id or topic key (Map.putIfAbsent needs API 24). */
   private static void addCandidate(Map<Object, Option> candidates, Option option) {
-    Object key = option.topic() == null ? option.id() : option.topic();
-    if (!candidates.containsKey(key)) candidates.put(key, option);
+    if (!candidates.containsKey(option.key())) candidates.put(option.key(), option);
   }
 
   private static boolean anyGameAccepted(CatalogueFilter filter, List<GameDefinition> games) {
