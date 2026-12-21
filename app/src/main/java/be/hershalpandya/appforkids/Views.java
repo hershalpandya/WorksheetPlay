@@ -22,6 +22,9 @@ import android.widget.TextView;
 
 /** The shared view toolkit: text, buttons, cards, panes and read-aloud marks in the app's look. */
 final class Views {
+  /** From this text size, words need more room, so pictures shrink and rows stack. */
+  static final float LARGE_TEXT = 1.3f;
+
   private final Activity activity;
   private final Look.Palette c;
   private final Pictures pictures;

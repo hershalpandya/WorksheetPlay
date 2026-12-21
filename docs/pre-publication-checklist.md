@@ -268,7 +268,9 @@ of each form. Repeat at `adb shell settings put system font_scale 2.0`, then put
       art manifest and its `description` filled in? Run `python3 scripts/game_art.py check`; for
       drawn diagrams run `python3 scripts/diagram.py verify --bundled`.
 - [ ] **A67** Does the picture match the text: the count of objects, the numbers and the labels it
-      shows are the ones the prompt and the answer use? Open the picture and count.
+      shows are the ones the prompt and the answer use? Open the picture and count. Check each
+      variation, not only the first form: a named person is the right boy, girl, man or woman, and
+      the number of people is right (#285).
 - [ ] **A68** Is the card picture clear, free of text, and fitting the topic, in the catalogue at
       tablet size?
 - [ ] **A69** Does the instructions screen, the worked example and the completion screen fit with no

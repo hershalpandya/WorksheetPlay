@@ -111,7 +111,10 @@ final class SortingBoard {
       basketContents[b].setOrientation(LinearLayout.VERTICAL);
       basketContents[b].setBackground(views.rounded(c.task(), Look.RADIUS));
       basketContents[b].setPadding(views.dp(6), views.dp(6), views.dp(6), views.dp(6));
-      views.boundedScroll(column, basketContents[b], 100);
+      // Room for two one-line cards: their padding and margins, then their text, which grows with
+      // the text size. More cards scroll (#285).
+      int cards = Math.round(68 + 60 * context.getResources().getConfiguration().fontScale);
+      views.boundedScroll(column, basketContents[b], cards);
     }
     gameScreens.keepWordsWhole(panes.end, words);
 

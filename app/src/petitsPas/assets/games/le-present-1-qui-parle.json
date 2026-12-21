@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "le-present-1-qui-parle",
-  "revision": 2,
+  "revision": 3,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Le présent 1 : qui parle ?",
@@ -673,8 +673,8 @@
       "correctFeedback": "Oui ! Quand on parle de soi, on dit je : moi, je danse.",
       "retryFeedback": "Léa parle de soi. Quel pronom dis-tu quand tu parles de toi ?",
       "picture": {
-        "art": "games/cj-moi",
-        "description": "Un enfant se montre du doigt."
+        "art": "games/cj-moi-fille",
+        "description": "Une fille se montre du doigt."
       },
       "presentation": {
         "prompt": {
@@ -706,7 +706,7 @@
           "retryFeedback": "Sami parle de soi. Quel pronom dis-tu quand tu parles de toi ?",
           "picture": {
             "art": "games/cj-moi",
-            "description": "Un enfant se montre du doigt."
+            "description": "Un garçon se montre du doigt."
           },
           "presentation": {
             "prompt": {
@@ -737,8 +737,8 @@
           "correctFeedback": "Oui ! Quand on parle de soi, on dit je : moi, je saute.",
           "retryFeedback": "Emma parle de soi. Quel pronom dis-tu quand tu parles de toi ?",
           "picture": {
-            "art": "games/cj-moi",
-            "description": "Un enfant se montre du doigt."
+            "art": "games/cj-moi-fille",
+            "description": "Une fille se montre du doigt."
           },
           "presentation": {
             "prompt": {
@@ -770,7 +770,7 @@
           "retryFeedback": "Hugo parle de soi. Quel pronom dis-tu quand tu parles de toi ?",
           "picture": {
             "art": "games/cj-moi",
-            "description": "Un enfant se montre du doigt."
+            "description": "Un garçon se montre du doigt."
           },
           "presentation": {
             "prompt": {
@@ -802,7 +802,7 @@
           "retryFeedback": "Tom parle de soi. Quel pronom dis-tu quand tu parles de toi ?",
           "picture": {
             "art": "games/cj-moi",
-            "description": "Un enfant se montre du doigt."
+            "description": "Un garçon se montre du doigt."
           },
           "presentation": {
             "prompt": {
@@ -835,8 +835,8 @@
       "correctFeedback": "Oui ! Quand on parle de soi, on dit je : moi, je lis.",
       "retryFeedback": "La personne parle d’elle-même. Quel pronom utilises-tu quand tu parles de toi ?",
       "picture": {
-        "art": "games/cj-moi",
-        "description": "Un enfant se montre du doigt."
+        "art": "games/cj-moi-fille",
+        "description": "Une fille se montre du doigt."
       },
       "presentation": {
         "choice-1": {
@@ -868,7 +868,7 @@
           "retryFeedback": "La personne parle d’elle-même. Quel pronom utilises-tu quand tu parles de toi ?",
           "picture": {
             "art": "games/cj-moi",
-            "description": "Un enfant se montre du doigt."
+            "description": "Un garçon se montre du doigt."
           },
           "presentation": {
             "choice-1": {
@@ -899,8 +899,8 @@
           "correctFeedback": "Oui ! Quand on parle de soi, on dit je : moi, je marche.",
           "retryFeedback": "La personne parle d’elle-même. Quel pronom utilises-tu quand tu parles de toi ?",
           "picture": {
-            "art": "games/cj-moi",
-            "description": "Un enfant se montre du doigt."
+            "art": "games/cj-moi-fille",
+            "description": "Une fille se montre du doigt."
           },
           "presentation": {
             "choice-1": {
@@ -932,7 +932,7 @@
           "retryFeedback": "La personne parle d’elle-même. Quel pronom utilises-tu quand tu parles de toi ?",
           "picture": {
             "art": "games/cj-moi",
-            "description": "Un enfant se montre du doigt."
+            "description": "Un garçon se montre du doigt."
           },
           "presentation": {
             "choice-1": {
@@ -963,8 +963,8 @@
           "correctFeedback": "Oui ! Quand on parle de soi, on dit je : moi, je chante.",
           "retryFeedback": "La personne parle d’elle-même. Quel pronom utilises-tu quand tu parles de toi ?",
           "picture": {
-            "art": "games/cj-moi",
-            "description": "Un enfant se montre du doigt."
+            "art": "games/cj-moi-fille",
+            "description": "Une fille se montre du doigt."
           },
           "presentation": {
             "choice-1": {
@@ -998,7 +998,7 @@
       "retryFeedback": "Tom parle à une seule personne. Quel pronom dit-on à une personne qu’on connaît bien ?",
       "picture": {
         "art": "games/cj-toi",
-        "description": "Un enfant montre son ami du doigt."
+        "description": "Un garçon montre une fille du doigt."
       },
       "presentation": {
         "prompt": {
@@ -1029,8 +1029,8 @@
           "correctFeedback": "Oui ! On parle à une seule personne, alors on dit tu : toi, tu joues.",
           "retryFeedback": "Maman parle à une seule personne. Quel pronom dit-on à une personne qu’on connaît bien ?",
           "picture": {
-            "art": "games/cj-toi",
-            "description": "Un enfant montre son ami du doigt."
+            "art": "games/cj-toi-maman-garcon",
+            "description": "Une maman montre un garçon du doigt."
           },
           "presentation": {
             "prompt": {
@@ -1061,8 +1061,8 @@
           "correctFeedback": "Oui ! On parle à une seule personne, alors on dit tu : toi, tu dessines.",
           "retryFeedback": "Sara parle à une seule personne. Quel pronom dit-on à une personne qu’on connaît bien ?",
           "picture": {
-            "art": "games/cj-toi",
-            "description": "Un enfant montre son ami du doigt."
+            "art": "games/cj-toi-filles",
+            "description": "Une fille montre une autre fille du doigt."
           },
           "presentation": {
             "choice-1": {
@@ -1093,8 +1093,8 @@
           "correctFeedback": "Oui ! On parle à une seule personne, alors on dit tu : toi, tu sautes.",
           "retryFeedback": "Papa parle à une seule personne. Quel pronom dit-on à une personne qu’on connaît bien ?",
           "picture": {
-            "art": "games/cj-toi",
-            "description": "Un enfant montre son ami du doigt."
+            "art": "games/cj-toi-papa-fille",
+            "description": "Un papa montre une fille du doigt."
           },
           "presentation": {
             "prompt": {
@@ -1125,8 +1125,8 @@
           "correctFeedback": "Oui ! On parle à une seule personne, alors on dit tu : toi, tu danses.",
           "retryFeedback": "Léa parle à une seule personne. Quel pronom dit-on à une personne qu’on connaît bien ?",
           "picture": {
-            "art": "games/cj-toi",
-            "description": "Un enfant montre son ami du doigt."
+            "art": "games/cj-toi-fille-garcon",
+            "description": "Une fille montre un garçon du doigt."
           },
           "presentation": {
             "choice-1": {
@@ -1159,8 +1159,8 @@
       "correctFeedback": "Oui ! On parle à une personne qu’on connaît bien, alors on peut dire tu : toi, tu lis.",
       "retryFeedback": "La personne parle à quelqu’un qu’elle connaît bien. Quel pronom peut-elle utiliser ?",
       "picture": {
-        "art": "games/cj-toi",
-        "description": "Un enfant montre son ami du doigt."
+        "art": "games/cj-toi-fille-garcon",
+        "description": "Une fille montre un garçon du doigt."
       },
       "presentation": {
         "choice-1": {
@@ -1192,7 +1192,7 @@
           "retryFeedback": "La personne parle à quelqu’un qu’elle connaît bien. Quel pronom peut-elle utiliser ?",
           "picture": {
             "art": "games/cj-toi",
-            "description": "Un enfant montre son ami du doigt."
+            "description": "Un garçon montre une fille du doigt."
           },
           "presentation": {
             "choice-1": {
@@ -1223,8 +1223,8 @@
           "correctFeedback": "Oui ! On parle à une personne qu’on connaît bien, alors on peut dire tu : toi, tu marches.",
           "retryFeedback": "La personne parle à quelqu’un qu’elle connaît bien. Quel pronom peut-elle utiliser ?",
           "picture": {
-            "art": "games/cj-toi",
-            "description": "Un enfant montre son ami du doigt."
+            "art": "games/cj-toi-fille-garcon",
+            "description": "Une fille montre un garçon du doigt."
           },
           "presentation": {
             "choice-1": {
@@ -1256,7 +1256,7 @@
           "retryFeedback": "La personne parle à quelqu’un qu’elle connaît bien. Quel pronom peut-elle utiliser ?",
           "picture": {
             "art": "games/cj-toi",
-            "description": "Un enfant montre son ami du doigt."
+            "description": "Un garçon montre une fille du doigt."
           },
           "presentation": {
             "choice-1": {
@@ -1287,8 +1287,8 @@
           "correctFeedback": "Oui ! On parle à une personne qu’on connaît bien, alors on peut dire tu : toi, tu chantes.",
           "retryFeedback": "La personne parle à quelqu’un qu’elle connaît bien. Quel pronom peut-elle utiliser ?",
           "picture": {
-            "art": "games/cj-toi",
-            "description": "Un enfant montre son ami du doigt."
+            "art": "games/cj-toi-fille-garcon",
+            "description": "Une fille montre un garçon du doigt."
           },
           "presentation": {
             "choice-1": {
@@ -1322,7 +1322,7 @@
       "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
       "picture": {
         "art": "games/cj-nous",
-        "description": "Deux amis, bras dessus bras dessous."
+        "description": "Une fille et un garçon, bras dessus bras dessous."
       },
       "presentation": {
         "prompt": {
@@ -1353,8 +1353,8 @@
           "correctFeedback": "Oui ! Dans « Papa et moi », il y a « moi » dans le groupe : nous.",
           "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
           "picture": {
-            "art": "games/cj-nous",
-            "description": "Deux amis, bras dessus bras dessous."
+            "art": "games/cj-papa-fils-cuisine",
+            "description": "Un papa et son fils font la cuisine."
           },
           "presentation": {
             "prompt": {
@@ -1386,7 +1386,7 @@
           "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
           "picture": {
             "art": "games/cj-nous",
-            "description": "Deux amis, bras dessus bras dessous."
+            "description": "Une fille et un garçon, bras dessus bras dessous."
           },
           "presentation": {
             "prompt": {
@@ -1418,7 +1418,7 @@
           "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
           "picture": {
             "art": "games/cj-nous",
-            "description": "Deux amis, bras dessus bras dessous."
+            "description": "Une fille et un garçon, bras dessus bras dessous."
           },
           "presentation": {
             "prompt": {
@@ -1450,7 +1450,7 @@
           "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
           "picture": {
             "art": "games/cj-nous",
-            "description": "Deux amis, bras dessus bras dessous."
+            "description": "Une fille et un garçon, bras dessus bras dessous."
           },
           "presentation": {
             "prompt": {
@@ -1483,8 +1483,8 @@
       "correctFeedback": "Oui ! On dit : nous jouons au foot.",
       "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
       "picture": {
-        "art": "games/cj-nous",
-        "description": "Deux amis, bras dessus bras dessous."
+        "art": "games/cj-garcons-parc",
+        "description": "Trois garçons courent dans le parc."
       },
       "presentation": {
         "prompt": {
@@ -1515,8 +1515,8 @@
           "correctFeedback": "Oui ! On dit : nous chantons ensemble.",
           "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
           "picture": {
-            "art": "games/cj-nous",
-            "description": "Deux amis, bras dessus bras dessous."
+            "art": "games/cj-filles-chantent",
+            "description": "Deux filles chantent."
           },
           "presentation": {
             "prompt": {
@@ -1547,8 +1547,8 @@
           "correctFeedback": "Oui ! On dit : nous allons au marché.",
           "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
           "picture": {
-            "art": "games/cj-nous",
-            "description": "Deux amis, bras dessus bras dessous."
+            "art": "games/cj-marche",
+            "description": "Un marché avec deux marchands."
           },
           "presentation": {
             "prompt": {
@@ -1579,8 +1579,8 @@
           "correctFeedback": "Oui ! On dit : nous dessinons un arbre.",
           "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
           "picture": {
-            "art": "games/cj-nous",
-            "description": "Deux amis, bras dessus bras dessous."
+            "art": "games/cj-dessin",
+            "description": "Un dessin et des crayons."
           },
           "presentation": {
             "prompt": {
@@ -1611,8 +1611,8 @@
           "correctFeedback": "Oui ! On dit : nous regardons un film.",
           "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
           "picture": {
-            "art": "games/cj-nous",
-            "description": "Deux amis, bras dessus bras dessous."
+            "art": "games/cj-tele",
+            "description": "Une télévision."
           },
           "presentation": {
             "prompt": {
@@ -1646,7 +1646,7 @@
       "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
       "picture": {
         "art": "games/cj-vous",
-        "description": "Un enfant montre deux autres enfants."
+        "description": "Un enfant montre une fille et un garçon."
       },
       "presentation": {
         "prompt": {
@@ -1678,7 +1678,7 @@
           "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
           "picture": {
             "art": "games/cj-vous",
-            "description": "Un enfant montre deux autres enfants."
+            "description": "Un enfant montre une fille et un garçon."
           },
           "presentation": {
             "prompt": {
@@ -1710,7 +1710,7 @@
           "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
           "picture": {
             "art": "games/cj-vous",
-            "description": "Un enfant montre deux autres enfants."
+            "description": "Un enfant montre une fille et un garçon."
           },
           "presentation": {
             "prompt": {
@@ -1741,8 +1741,8 @@
           "correctFeedback": "Oui ! Dans « toi et tes amis », il y a « toi » dans le groupe : vous.",
           "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
           "picture": {
-            "art": "games/cj-vous",
-            "description": "Un enfant montre deux autres enfants."
+            "art": "games/cj-vous-amis",
+            "description": "Un enfant montre un groupe de quatre enfants."
           },
           "presentation": {
             "prompt": {
@@ -1774,7 +1774,7 @@
           "retryFeedback": "Cherche d’abord « moi » : s’il est dans le groupe, c’est le pronom de « moi et les autres ». Sinon, cherche « toi ».",
           "picture": {
             "art": "games/cj-vous",
-            "description": "Un enfant montre deux autres enfants."
+            "description": "Un enfant montre une fille et un garçon."
           },
           "presentation": {
             "prompt": {
@@ -1808,7 +1808,7 @@
       "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
       "picture": {
         "art": "games/cj-classe",
-        "description": "Une adulte parle à un groupe d’enfants."
+        "description": "Une maîtresse parle à des élèves."
       },
       "presentation": {
         "prompt": {
@@ -1839,8 +1839,8 @@
           "correctFeedback": "Oui ! On dit : vous rangez vos jouets.",
           "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
           "picture": {
-            "art": "games/cj-classe",
-            "description": "Une adulte parle à un groupe d’enfants."
+            "art": "games/cj-papa-enfants",
+            "description": "Un papa parle à trois enfants, près de leurs jouets."
           },
           "presentation": {
             "prompt": {
@@ -1871,8 +1871,8 @@
           "correctFeedback": "Oui ! On dit : vous lisez la page.",
           "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
           "picture": {
-            "art": "games/cj-classe",
-            "description": "Une adulte parle à un groupe d’enfants."
+            "art": "games/cj-maitre-classe",
+            "description": "Un maître parle à des élèves qui tiennent chacun un livre."
           },
           "presentation": {
             "prompt": {
@@ -1903,8 +1903,8 @@
           "correctFeedback": "Oui ! On dit : vous mangez une pomme.",
           "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
           "picture": {
-            "art": "games/cj-classe",
-            "description": "Une adulte parle à un groupe d’enfants."
+            "art": "games/cj-maman-deux-enfants",
+            "description": "Une maman parle à un garçon et une fille qui tiennent chacun une pomme."
           },
           "presentation": {
             "prompt": {
@@ -1935,8 +1935,8 @@
           "correctFeedback": "Oui ! On dit : vous courez vite.",
           "retryFeedback": "La personne qui parle est-elle dans le groupe ? Alors c’est nous. Parle-t-elle à plusieurs autres personnes ? Alors c’est vous.",
           "picture": {
-            "art": "games/cj-classe",
-            "description": "Une adulte parle à un groupe d’enfants."
+            "art": "games/cj-entraineur-equipe",
+            "description": "Un entraîneur parle à une équipe d’enfants."
           },
           "presentation": {
             "prompt": {

@@ -604,6 +604,11 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "811c683ef3c4f72be4e0ef58390d1e2a5404323b04fc5fc2ab760ef61bdbfc19"
   },
+  "games/cj-entraineur-equipe.webp": {
+    "prompt": "A picture for a children's learning game card: a sports coach, a grown man with a cap and a whistle around his neck, talking to a team of four children in matching sports shirts and shorts. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "90db4d03a16fe55ce54c6a033cec3e0ea2c83e62409a9260379bb8c260f6e2d9"
+  },
   "games/cj-faim.webp": {
     "prompt": "A picture for a children's learning game card: an empty plate with a fork and spoon. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
@@ -749,6 +754,11 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "51a7b5d4638726a818b78f9f7fa91dbb03b2a3af6d77ae0dc7fcf08b3889c454"
   },
+  "games/cj-maitre-classe.webp": {
+    "prompt": "A picture for a children's learning game card: a male teacher, a grown man with glasses and a cardigan, talking to a group of four seated children who each hold an open blank book. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "a7bd2f79a60b4c7a1e9543bd90614ee5d7459f45e7e511b11a69ecaa8efd8af7"
+  },
   "games/cj-maitre-porte.webp": {
     "prompt": "A picture for a children's learning game card: a man teacher opening a classroom door. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
@@ -758,6 +768,11 @@
     "prompt": "A picture for a children's learning game card: a woman teacher pointing at a blank blackboard. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
     "sha256": "1bf78eef1f24bd5f9b0955ffaee46885d9ab0f87a9f95b6e931b3ec7146abbf3"
+  },
+  "games/cj-maman-deux-enfants.webp": {
+    "prompt": "A picture for a children's learning game card: a mother, a grown woman, talking to one boy and one girl who each hold a red apple; exactly one adult and two children. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "e55c7869c925654aaefb1047a67f1a6d9761ac51282d675557e6ba37c3495f3c"
   },
   "games/cj-maman-fille-lisent.webp": {
     "prompt": "A picture for a children's learning game card: a mother and her daughter reading a story together. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
@@ -794,6 +809,11 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "cd45841892f0d14d989cba80466dbed8a7742dba5bb65251fb85dece540e0f71"
   },
+  "games/cj-moi-fille.webp": {
+    "prompt": "A picture for a children's learning game card: a girl with a ponytail and a dress pointing at her own chest with a proud smile, alone. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "51a6080b59546f30fb149d114de840e86f267b492666524da6525e84b5b12194"
+  },
   "games/cj-moi.webp": {
     "prompt": "A picture for a children's learning game card: a child pointing at their own chest with a proud smile. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
@@ -808,6 +828,11 @@
     "prompt": "A picture for a children's learning game card: little birds on a branch. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
     "sha256": "ac5be49c022afa5636009de03101ebeabc03cd363d9b9d7eaba2cb2ffd580032"
+  },
+  "games/cj-papa-enfants.webp": {
+    "prompt": "A picture for a children's learning game card: a father, a grown man with a beard, kneeling and talking to three children, with a few toy blocks and a ball on the floor between them. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "a190a974e7e5c68211a77c62b9684d2ea7cb864b01eaa8650a20b974989fd91f"
   },
   "games/cj-papa-fils-cuisine.webp": {
     "prompt": "A picture for a children's learning game card: a father and his son cooking together. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
@@ -884,6 +909,26 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "aeeca96daf2d4a9dd034a12ced0944c00d5294b98f24ceec667c0299c533b54f"
   },
+  "games/cj-toi-fille-garcon.webp": {
+    "prompt": "A picture for a children's learning game card: a girl with a ponytail and a dress pointing at one boy with short hair in front of her; exactly two children. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "ca605c5438b79aa50c0fea4a9e9f6777640f4a390e739989a81ec197eb978b75"
+  },
+  "games/cj-toi-filles.webp": {
+    "prompt": "A picture for a children's learning game card: a girl with a ponytail and a dress pointing at another girl with long curly hair and a skirt in front of her; exactly two girls. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "f4caf49858757e62651b0fb3d6a7a11537b04d4ccbbab60e68f1a099f60fc582"
+  },
+  "games/cj-toi-maman-garcon.webp": {
+    "prompt": "A picture for a children's learning game card: a mother, a grown woman much taller than the child, pointing kindly at one little boy with short hair in front of her; exactly one adult and one child. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "79d3d1a45430100e0620f8724d1448665fef6038a3ac12f2f110d782b36e3be0"
+  },
+  "games/cj-toi-papa-fille.webp": {
+    "prompt": "A picture for a children's learning game card: a father, a grown man with a beard much taller than the child, pointing kindly at one little girl with a ponytail and a dress in front of him; exactly one adult and one child. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "3ff20f70e2e24634c3640b1d379ab299c229e4baeb1b00081da3973d9f978675"
+  },
   "games/cj-toi.webp": {
     "prompt": "A picture for a children's learning game card: a child pointing at one friend in front of them. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
@@ -918,6 +963,11 @@
     "prompt": "A picture for a children's learning game card: a small car. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
     "sha256": "55b1b4b7aea767cb7c3007eb3ae00126d55db7cfb7253aacf4fb8b8aa1bdfaa1"
+  },
+  "games/cj-vous-amis.webp": {
+    "prompt": "A picture for a children's learning game card: a child standing on the left pointing at a group of four other children standing together in front of them; exactly five children. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "270f49f44d632d8c113301a363e6bb33dbaf383ba002e04be400239d444b26b0"
   },
   "games/cj-vous.webp": {
     "prompt": "A picture for a children's learning game card: a child pointing at two other children in front of them. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
