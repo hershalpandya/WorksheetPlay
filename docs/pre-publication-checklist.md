@@ -223,7 +223,7 @@ Run on the emulator with a synthetic child, in `scripts/test-devices.sh locked -
       the saved place the same (question, forms, score, feedback)?
 - [ ] **A51** Does the game count as finished on its last answer, so the card shows `game_done` and
       `best_score` after returning to the catalogue, even before Finish is tapped
-      ([ADR 0013](adr/0013-play-session-owns-saving.md),
+      ([ADR 0014](adr/0014-play-session-owns-saving.md),
       [#285](https://github.com/hershalpandya/WorksheetPlay/issues/285))?
 - [ ] **A52** Does the completion screen show `round_score`, the completion message and the
       story ending, with Play again and Back to the catalogue?
