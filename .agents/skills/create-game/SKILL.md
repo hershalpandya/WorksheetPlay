@@ -25,10 +25,35 @@ Explain unsupported routes using the intake result and settle scope before promi
 Ask one round of clickable questions for unresolved choices, with recommended defaults. Include
 source pages, existing game identities, destination grades or ambiguous curriculum choices when
 they affect the run. Use a single bundled question if the interface limits the number of questions.
-State the agreed scope and wait for Go or an explicit instruction to start. A Go already given for
-this game scope through the pick-up-github-issue skill counts. After Go, own the work through
-merge and resolve ordinary choices through research and reviews. Go authorizes the media plan
-within the $2 Gemini cap for this game run.
+Draft the **delegation plan** (see [Orchestration](#orchestration)) and show it with your questions,
+as a short table: the tasks this run breaks into, each with its tier and whether it runs in parallel.
+State the agreed scope and wait for Go or an explicit instruction to start. Go accepts the defaults
+and the delegation plan you stated. A Go already given for this game scope through the
+pick-up-github-issue skill counts, and that run's delegation plan covers this one. After Go, own the
+work through merge and resolve ordinary choices through research and reviews. Go authorizes the
+media plan within the $2 Gemini cap for this game run.
+
+## Orchestration
+
+You are the **orchestrator** for steps 2–5. Before dispatching the first subagent, read
+[Orchestration in pick-up-github-issue](../pick-up-github-issue/SKILL.md#orchestration) and follow
+it: the models and effort for each tier, and how to delegate, escalate and assimilate. In a game run
+the tiers take:
+
+| Tier             | Game tasks                                                                                                                                                           |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Low**          | Inventory the displayed text and clip keys, find reusable art and clips, run the deterministic checks, read logs and CI output                                       |
+| **Medium**       | Gather sources, draft one game from a settled brief, every review in steps 3–5, generate pictures and recordings, play a game on the emulator against its answer key |
+| **Orchestrator** | Scope, the teaching sequence and split across parts, settling unsupported claims and review findings, the shared files, recording approvals, the merge               |
+
+- **Parallel by game.** Drafts and content reviews of separate games run in parallel. The files games
+  share (catalogue, audio and art manifests, `starter-approvals.json`) have one writer: you.
+- **One at a time.** Emulator tasks take turns on the device lock. Tasks that call Gemini run one
+  after another, each briefed with the budget left under the run's cap and reporting what it spent.
+- **Independent reviews.** Each reviewer is a fresh subagent that did not write or make what it
+  reviews.
+- **Private material.** Brief subagents with private workspace paths, and have them write drafts and
+  evidence there.
 
 ## 2. Research and draft for the selected mode
 
@@ -48,8 +73,8 @@ target app's level guidance and curriculum.
 | Kleine Stapjes | [Flemish level guidance](../../../docs/flemish-level-guidance.md) and Flemish minimumdoelen and leerplannen                       |
 | Little Steps   | [Indian English level guidance](../../../docs/indian-english-level-guidance.md) and CBSE and NCERT frameworks and class materials |
 
-For online research, use primary sources where available and record each claim with its URL. A
-cheaper-model research agent can gather sources. Resolve unsupported claims before drafting
+For online research, use primary sources where available and record each claim with its URL. Have
+a medium-tier subagent gather the sources. Resolve unsupported claims before drafting
 questions. Record the resolved intake, exercises and sources in the private source review, with the
 curriculum source and year-level guidance under **Grade guidance**. Keep raw worksheets, identifying
 details, working drafts and review evidence in the private workspace. Publish only original or
@@ -96,7 +121,7 @@ for verb practice and the [feedback wording rules](../../../docs/feedback-wordin
 
 ## 3. Review the content and media plan
 
-Dispatch independent fresh-context agents on cheaper models in parallel. Give them the draft, its
+Dispatch independent fresh-context medium-tier agents in parallel. Give them the draft, its
 sources, target year and proposed pictures and recordings. Keep worksheet pages and page items in
 the private workspace when you pass them on.
 
@@ -147,7 +172,7 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    child measures, counts or reads off a scale. For other pictures, prefer existing assets or
    [OpenMoji](../../../docs/symbols.md) rasterized to WebP with its source and license in the art review record,
    then use `scripts/game_art.py` where needed.
-   Have a cheaper-model picture reviewer inspect the actual files with their questions and answers.
+   Have a medium-tier picture reviewer inspect the actual files with their questions and answers.
    Apply the [diagram review brief](diagram-review.md) where applicable. Record the approval and
    bundle reviewed WebPs with the [art manifest workflow](../../../docs/game-art.md#draw-and-approve-pictures).
 2. **Before audio.** Save and play each game with its approved pictures bundled. Leave new clip
@@ -194,4 +219,5 @@ family APK. Leave `v*` tags and tablet installation outside the run; see `docs/r
 In the same PR, report Gemini spend and list what the parent had to correct, including when nothing
 needed correction. Propose corresponding create-game skill edits in that PR so the next run
 handles those corrections by default. Merge when the reviews and CI are green and confirm the
-merge. Report the PR, the games and revisions, and the evidence for each completion item.
+merge. Report the PR, the games and revisions, which tier and model did which task, and the evidence
+for each completion item.
