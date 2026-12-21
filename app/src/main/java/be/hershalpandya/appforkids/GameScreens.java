@@ -61,6 +61,8 @@ final class GameScreens {
       new MatchingBoard(context, host, views, this, content);
     } else if (host.game().type == GameDefinition.Type.SORTING) {
       new SortingBoard(context, host, views, this, content);
+    } else if (host.reviewPosition() >= 0) {
+      renderReview(content, (GameRound) host.round(), host.reviewPosition());
     } else {
       renderRound(content, fresh);
     }
@@ -129,26 +131,13 @@ final class GameScreens {
     present(views.heading(task, question.prompt, 34), question.presentation("prompt"));
     renderQuestionVisuals(task, question);
 
-    if (round.feedbackMessage() != null) {
-      new PointsCard(context, views, this, answers)
-          .show(round.pointsLine(), R.plurals.question_points);
-    }
+    // Before a try it shows what the question is worth, after one what it is worth or won.
+    new PointsCard(context, views, this, answers)
+        .show(round.pointsLine(), R.plurals.question_points);
 
     if (!round.isAnswered()) {
-      LinearLayout choices = new LinearLayout(context);
-      boolean stacked = false;
-      for (int i = 0; i < question.choices.size(); i++) {
-        GamePresentation presentation = question.choicePresentation(i);
-        // Words longer than a short number would break mid-word in a row of three (#96).
-        if (question.choices.get(i).length() > 4
-            || presentation.symbol() != 0
-            || hasApprovedClip(presentation, question.choices.get(i))) {
-          stacked = true;
-          break;
-        }
-      }
-      choices.setOrientation(stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
-      views.add(answers, choices, 14);
+      boolean stacked = stackedChoices(question);
+      LinearLayout choices = choiceList(answers, stacked);
       for (int i = 0; i < question.choices.size(); i++) {
         String choice = question.choices.get(i);
         Button button =
@@ -159,8 +148,9 @@ final class GameScreens {
                 () -> {
                   if (host.screen() != Screen.ROUND || host.round() != round || round.isAnswered())
                     return;
-                  round.answer(choice);
-                  host.saveProgress();
+                  // A wrong choice tried before costs nothing: the child may have tapped twice.
+                  if (!round.answer(choice)) return;
+                  host.recordMove();
                   host.render(true);
                   host.readAnswer(
                       round.isAnswered(),
@@ -168,13 +158,9 @@ final class GameScreens {
                       round.feedbackMessage(),
                       question.presentation(feedbackRole(round.isAnswered())));
                 });
-        if (stacked) {
-          views.add(choices, button, i == 0 ? 0 : 24);
-        } else {
-          LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
-          if (i > 0) params.setMarginStart(views.dp(24));
-          choices.addView(button, params);
-        }
+        // A wrong choice already tried stays on screen, disabled, so the child sees it was tried.
+        if (round.isTried(i)) button.setEnabled(false);
+        addChoice(choices, stacked, i, button);
         present(button, question.choicePresentation(i));
       }
     }
@@ -200,12 +186,126 @@ final class GameScreens {
                         || host.round() != round
                         || !round.isAnswered()) return;
                     if (round.advanceToNextQuestion()) {
-                      host.saveProgress();
+                      host.recordMove();
                       host.show(Screen.ROUND);
-                    } else host.finishRound();
+                    } else host.showEnd();
                   }),
               last ? "finish" : "next");
     }
+    if (round.questionIndex() > 0) previousButton(task, round.questionIndex() - 1);
+    catalogueButton(task);
+  }
+
+  /** Words longer than a short number would break mid-word in a row of three (#96). */
+  private boolean stackedChoices(GameDefinition.Question question) {
+    for (int i = 0; i < question.choices.size(); i++) {
+      GamePresentation presentation = question.choicePresentation(i);
+      if (question.choices.get(i).length() > 4
+          || presentation.symbol() != 0
+          || hasApprovedClip(presentation, question.choices.get(i))) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private LinearLayout choiceList(LinearLayout answers, boolean stacked) {
+    LinearLayout choices = new LinearLayout(context);
+    choices.setOrientation(stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+    views.add(answers, choices, 14);
+    return choices;
+  }
+
+  private void addChoice(LinearLayout choices, boolean stacked, int index, Button button) {
+    if (stacked) {
+      views.add(choices, button, index == 0 ? 0 : 24);
+    } else {
+      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
+      if (index > 0) params.setMarginStart(views.dp(24));
+      choices.addView(button, params);
+    }
+  }
+
+  /** « Question précédente »: opens an earlier question to look at, away from the answers. */
+  private void previousButton(LinearLayout task, int position) {
+    Button previous =
+        views.makeButton(
+            context.getString(R.string.previous_question),
+            navigationSize(),
+            false,
+            () -> {
+              if (host.screen() == Screen.ROUND) host.review(position);
+            });
+    views.add(task, views.withSymbol(previous, R.drawable.symbol_back), 28);
+    host.speakers().add(previous, "previous-question");
+  }
+
+  private int navigationSize() {
+    return context.getResources().getConfiguration().screenWidthDp <= 1000
+            && context.getResources().getConfiguration().fontScale >= 1.5f
+        ? 16
+        : 20;
+  }
+
+  /**
+   * An earlier question, to look at and nothing more: its prompt, its choices disabled with the
+   * right answer marked in words and a tick, and the points it won. No tap here counts as a try or
+   * saves anything. Matching and sorting boards need no such screen: their done pairs and items
+   * stay on the board.
+   */
+  private void renderReview(LinearLayout content, GameRound round, int position) {
+    GameDefinition.Question question = round.question(position);
+    Views.Panes panes = views.panes(content, 1, 1);
+    LinearLayout task = panes.start;
+    LinearLayout answers = panes.end;
+    views.body(
+        task, context.getString(R.string.question_progress, position + 1, round.questionCount()));
+    present(views.heading(task, question.prompt, 34), question.presentation("prompt"));
+    renderQuestionVisuals(task, question);
+
+    new PointsCard(context, views, this, answers)
+        .show(
+            PointsLine.won(
+                round.attempts(position), round.score(), GameRound.maximum(round.questionCount())),
+            R.plurals.question_points);
+    boolean stacked = stackedChoices(question);
+    LinearLayout choices = choiceList(answers, stacked);
+    for (int i = 0; i < question.choices.size(); i++) {
+      String choice = question.choices.get(i);
+      boolean right = choice.equals(question.answer);
+      GamePresentation presentation = question.choicePresentation(i);
+      // Words with their own clip keep their text, so their 🔊 still reads them.
+      boolean marked = right && presentation.clip() == null;
+      Button button =
+          views.makeButton(
+              marked ? context.getString(R.string.matched_tile, choice) : choice,
+              40,
+              false,
+              () -> {});
+      button.setEnabled(false);
+      if (right) views.styleTile(button, Views.Tile.MATCHED);
+      if (marked) button.setContentDescription(context.getString(R.string.right_answer, choice));
+      addChoice(choices, stacked, i, button);
+      present(button, presentation);
+    }
+    views.body(
+        feedbackCard(answers, true), context.getString(R.string.right_answer, question.answer));
+
+    boolean backToQuestion = position + 1 == round.questionIndex();
+    Button next =
+        views.button(
+            answers,
+            context.getString(backToQuestion ? R.string.back_to_question : R.string.next_question),
+            26,
+            true,
+            R.drawable.symbol_next,
+            () -> {
+              if (host.screen() != Screen.ROUND) return;
+              if (backToQuestion) host.endReview();
+              else host.review(position + 1);
+            });
+    host.speakers().add(next, backToQuestion ? "back-to-question" : "next-question");
+    if (position > 0) previousButton(task, position - 1);
     catalogueButton(task);
   }
 

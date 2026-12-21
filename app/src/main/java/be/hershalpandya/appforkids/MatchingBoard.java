@@ -94,7 +94,7 @@ final class MatchingBoard {
             });
     finish =
         views.withSymbol(
-            views.makeButton(context.getString(R.string.finish), 26, true, host::finishRound),
+            views.makeButton(context.getString(R.string.finish), 26, true, host::showEnd),
             R.drawable.symbol_finish);
     views.add(status, finish, 12);
     host.speakers().add(finish, "finish");
@@ -114,7 +114,7 @@ final class MatchingBoard {
 
   private void select(int index) {
     matchingRound.select(index);
-    host.saveProgress();
+    host.recordMove();
     refresh();
     selection.announceForAccessibility(selection.getText());
   }
@@ -122,8 +122,9 @@ final class MatchingBoard {
   private void match(int index) {
     boolean hadKeyboardFocus = rightTiles[index].hasFocus();
     int selected = matchingRound.selected();
+    // A wrong word tried before costs nothing again, so a double tap changes nothing.
     if (!matchingRound.match(index)) return;
-    host.saveProgress();
+    host.recordMove();
     boolean correct = matchingRound.isMatched(index);
     refresh();
     if (hadKeyboardFocus && correct) {
@@ -152,7 +153,6 @@ final class MatchingBoard {
     progress.setText(
         context.getString(R.string.pair_progress, matchingRound.matchedCount(), leftTiles.length));
     points.show(matchingRound.pointsLine(), R.plurals.pair_points);
-    points.card.setVisibility(matchingRound.feedbackMessage() == null ? View.GONE : View.VISIBLE);
     selection.setText(
         selected == MatchingRound.NO_SELECTION
             ? context.getString(R.string.pick_left_word)
@@ -167,7 +167,7 @@ final class MatchingBoard {
           matchingRound.pairs().get(i).right,
           matched,
           false,
-          selected != MatchingRound.NO_SELECTION,
+          selected != MatchingRound.NO_SELECTION && !matchingRound.isTried(i),
           true);
     }
     String message = matchingRound.feedbackMessage();

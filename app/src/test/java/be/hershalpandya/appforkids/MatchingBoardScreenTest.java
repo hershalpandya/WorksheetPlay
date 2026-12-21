@@ -2,6 +2,9 @@ package be.hershalpandya.appforkids;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import java.io.InputStream;
@@ -84,5 +87,49 @@ public final class MatchingBoardScreenTest {
 
     rig.tap(finish);
     assertEquals(1, rig.host.finishes);
+  }
+
+  @Test
+  public void theSameWrongWordTwiceCountsOneTryAndIsDisabled() throws Exception {
+    List<GameDefinition.Pair> pairs = round.pairs();
+    rig.tap(pairs.get(0).left);
+    rig.tap(pairs.get(1).right);
+
+    assertThrows(AssertionError.class, () -> rig.tap(pairs.get(1).right));
+
+    assertEquals(1, (int) round.attemptCounts().get(0));
+    assertTrue(round.isTried(1));
+    // Saved, restored, and cleared again when another word is chosen.
+    ExerciseProgress saved = ExerciseProgress.fromJson(round.progress().toJson());
+    assertEquals(List.of(1), saved.tried);
+    MatchingRound restored = (MatchingRound) Round.resume(rig.host.game, saved);
+    assertNotNull(restored);
+    assertTrue(restored.isTried(1));
+    assertFalse(restored.match(1));
+    rig.tap(pairs.get(2).left);
+    assertFalse(round.isTried(1));
+    rig.tap(pairs.get(1).right);
+    assertEquals(1, (int) round.attemptCounts().get(2));
+  }
+
+  @Test
+  public void triedWordsThatDoNotFitAreRejected() {
+    List<GameDefinition.Pair> pairs = round.pairs();
+    round.select(0);
+    round.match(1);
+    ExerciseProgress place = round.progress();
+
+    assertNull(Round.resume(rig.host.game, place.withTried(List.of(0))));
+    assertNull(Round.resume(rig.host.game, place.withTried(List.of(pairs.size()))));
+    assertNull(Round.resume(rig.host.game, place.withTried(List.of(1, 1))));
+  }
+
+  @Test
+  public void theBoardShowsThePointsBeforeAnyTry() {
+    assertTrue(
+        rig.activity.getString(R.string.points_score, 0, GameRound.maximum(round.itemCount())),
+        rig.hasText(
+            rig.activity.getString(
+                R.string.points_score, 0, GameRound.maximum(round.itemCount()))));
   }
 }

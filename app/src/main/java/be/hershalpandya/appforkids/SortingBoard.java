@@ -135,7 +135,7 @@ final class SortingBoard {
     }
     finish =
         views.withSymbol(
-            views.makeButton(context.getString(R.string.finish), 26, true, host::finishRound),
+            views.makeButton(context.getString(R.string.finish), 26, true, host::showEnd),
             R.drawable.symbol_finish);
     views.add(status, finish, 12);
     host.speakers().add(finish, "finish");
@@ -166,7 +166,7 @@ final class SortingBoard {
 
   private void select(int index) {
     sorting.select(index);
-    host.saveProgress();
+    host.recordMove();
     refresh();
     selection.announceForAccessibility(selection.getText());
   }
@@ -174,8 +174,9 @@ final class SortingBoard {
   private void sort(int basket) {
     boolean hadKeyboardFocus = basketTiles[basket].hasFocus();
     int item = sorting.selected();
+    // A wrong basket tried before costs nothing again, so a double tap changes nothing.
     if (!sorting.sort(basket)) return;
-    host.saveProgress();
+    host.recordMove();
     boolean correct = sorting.isSorted(item);
     refresh();
     // The card shows and hides in place, so the cheer starts here, after the child's sort.
@@ -208,7 +209,6 @@ final class SortingBoard {
     progress.setText(
         context.getString(R.string.sort_progress, sorting.answeredCount(), sorting.itemCount()));
     points.show(sorting.pointsLine(), R.plurals.item_points);
-    points.card.setVisibility(sorting.feedbackMessage() == null ? View.GONE : View.VISIBLE);
     selection.setText(
         selected == SortingRound.NO_SELECTION
             ? context.getString(R.string.pick_item)
@@ -230,7 +230,7 @@ final class SortingBoard {
       }
     }
     for (int b = 0; b < basketTiles.length; b++) {
-      boolean available = selected != SortingRound.NO_SELECTION;
+      boolean available = selected != SortingRound.NO_SELECTION && !sorting.isTried(b);
       basketTiles[b].setEnabled(available);
       basketTiles[b].setFocusable(available);
       basketTiles[b].setBackgroundResource(R.drawable.sorting_basket);

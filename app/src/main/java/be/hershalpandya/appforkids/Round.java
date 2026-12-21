@@ -47,6 +47,12 @@ interface Round {
   /** Whether every question is answered, every pair matched or every item sorted. */
   boolean isComplete();
 
+  /**
+   * What the points card shows now: what the question, chosen pair or chosen item is still worth,
+   * what it just won, or only the score (ADR 0007).
+   */
+  PointsLine pointsLine();
+
   /** The saved place this round resumes from, without its play time. */
   ExerciseProgress progress();
 }
