@@ -106,7 +106,8 @@ public final class PlayLoopLifecycleTest {
                     activity.getSharedPreferences(LocalData.PREFERENCES_NAME, Context.MODE_PRIVATE),
                     failCommit));
     AppScreens app = new AppScreens(Device.TABLET_100);
-    return app.launch().addChild("Zoe").tap("Zoe").tap(P1_GAME).tap("Jouer");
+    // A round is saved from the child's first move on, so answer once before the writes fail.
+    return app.launch().addChild("Zoe").tap("Zoe").tap(P1_GAME).tap("Jouer").tap("4");
   }
 
   private static SharedPreferences failingCommitPreferences(

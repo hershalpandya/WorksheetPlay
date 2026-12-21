@@ -56,9 +56,7 @@ public final class MainActivity extends Activity implements ScreenHost {
   private GameDefinition.Archives archives;
   private String previewMessage;
   private Screen screen = Screen.CATALOGUE;
-  private GameDefinition game;
-  private Round round;
-  private final PlayTimer timer = new PlayTimer();
+  private PlaySession session;
   private ScrollView scroll;
   private LocalData localData;
   private ReadAloudPlayer readAloud;
@@ -112,6 +110,7 @@ public final class MainActivity extends Activity implements ScreenHost {
             views::placeSpeaker,
             views.dp(4));
     localData = localDataFactory.apply(this);
+    session = new PlaySession(localData, SystemClock::elapsedRealtime);
     configureSystemBars();
     try {
       games = GameDefinition.loadCatalogue(this);
@@ -145,16 +144,9 @@ public final class MainActivity extends Activity implements ScreenHost {
         }
       }
     }
-    resumeTimer();
+    session.setChild(selectedChild);
     startSpeakerScreen();
     render();
-  }
-
-  /** After a rotation the round comes back from its saved place, so the time does too. */
-  private void resumeTimer() {
-    ExerciseProgress saved =
-        selectedChild != null && game != null ? localData.progress(selectedChild, game.id) : null;
-    timer.reset(saved != null && saved.revision == game.revision ? saved.seconds : 0);
   }
 
   private Map<String, Integer> currentRevisions() {
@@ -199,21 +191,26 @@ public final class MainActivity extends Activity implements ScreenHost {
     catalogueScreens.restoreFilter(CatalogueFilter.restore(state::getString));
     if (!screen.isGame()) return;
 
-    game = currentGame(state.getString("game"));
-    if (game == null) {
+    GameDefinition current = currentGame(state.getString("game"));
+    if (current == null) {
       screen = Screen.CATALOGUE;
       return;
     }
+    session.open(current);
     if (screen == Screen.INSTRUCTIONS) return;
 
     // The round comes back from the same saved place a child resumes from the catalogue.
     ExerciseProgress saved = savedRound(state.getString("round"));
-    GameDefinition definition = roundDefinition(game, saved);
-    round = definition == null ? null : Round.resume(definition, saved);
-    if (round == null || (screen == Screen.COMPLETE && !round.isComplete())) {
+    GameDefinition definition = roundDefinition(current, saved);
+    Round restored = definition == null ? null : Round.resume(definition, saved);
+    if (restored == null || (screen == Screen.COMPLETE && !restored.isComplete())) {
       screen = Screen.INSTRUCTIONS;
     } else {
-      game = definition;
+      // Its time comes from the child's saved place, as after leaving and coming back.
+      ExerciseProgress stored =
+          selectedChild == null ? null : localData.progress(selectedChild, current.id);
+      int seconds = stored != null && stored.revision == definition.revision ? stored.seconds : 0;
+      session.attach(definition, restored, seconds, stored != null);
     }
   }
 
@@ -234,10 +231,10 @@ public final class MainActivity extends Activity implements ScreenHost {
     for (Map.Entry<String, String> choice : catalogueScreens.filter().saved().entrySet()) {
       state.putString(choice.getKey(), choice.getValue());
     }
-    if (game != null) state.putString("game", game.id);
-    if (round != null) {
+    if (session.game() != null) state.putString("game", session.game().id);
+    if (session.round() != null) {
       try {
-        state.putString("round", round.progress().toJson().toString());
+        state.putString("round", session.round().progress().toJson().toString());
       } catch (JSONException error) {
         Log.e("AppForKids", "Could not keep the round's place", error);
       }
@@ -349,24 +346,25 @@ public final class MainActivity extends Activity implements ScreenHost {
    */
   private boolean readFirst() {
     return screen.isGame()
-        && game != null
-        && GameDefinition.gradeIndex(game.year) >= FIRST_READ_FIRST_GRADE;
+        && session.game() != null
+        && GameDefinition.gradeIndex(session.game().year) >= FIRST_READ_FIRST_GRADE;
   }
 
   @Override
   public void show(Screen next) {
     // Leaving a game for the catalogue keeps the seconds played since the last answer.
-    boolean leavingRound =
-        screen == Screen.ROUND && next != Screen.ROUND && timer.running() && round != null;
+    boolean leavingRound = screen == Screen.ROUND && next != Screen.ROUND;
+    PlaySession.Save left = leavingRound ? session.leave() : PlaySession.Save.OK;
     screen = next;
-    if (next == Screen.ROUND) timer.start(SystemClock.elapsedRealtime());
-    else timer.stop(SystemClock.elapsedRealtime());
-    if (leavingRound) saveProgress();
+    session.endReview();
+    if (next == Screen.ROUND) session.startTimer();
+    else session.stopTimer();
+    reportSave(left);
     startSpeakerScreen();
     // Only a finished round reaches the end screen through show(), so its snail cheers once.
     render(next == Screen.COMPLETE);
     if (next == Screen.INSTRUCTIONS) {
-      playAutomatically(ClipKeys.instructions(game.id), game.instructions);
+      playAutomatically(ClipKeys.instructions(session.game().id), session.game().instructions);
     }
   }
 
@@ -388,7 +386,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     if (gameScreens.hasApprovedClip(presentation, feedback)) {
       playAutomatically(presentation.clip(), feedback);
     } else {
-      playAutomatically(ClipKeys.retry(game.id, itemIndex + 1), feedback);
+      playAutomatically(ClipKeys.retry(session.game().id, itemIndex + 1), feedback);
     }
   }
 
@@ -462,8 +460,8 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   private void changeChild() {
     selectedChild = null;
-    game = null;
-    round = null;
+    session.setChild(null);
+    session.close();
     show(Screen.CHOOSER);
   }
 
@@ -487,15 +485,13 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   @Override
   public void openGame(GameDefinition entry) {
-    game = entry;
-    round = null;
+    session.open(entry);
     if (selectedChild != null) {
-      ExerciseProgress saved = localData.progress(selectedChild, game.id);
+      ExerciseProgress saved = localData.progress(selectedChild, entry.id);
       GameDefinition definition = roundDefinition(entry, saved);
-      round = definition == null ? null : Round.resume(definition, saved);
-      if (round != null) {
-        game = definition;
-        timer.reset(saved.seconds);
+      Round resumed = definition == null ? null : Round.resume(definition, saved);
+      if (resumed != null) {
+        session.attach(definition, resumed, saved.seconds, true);
         show(Screen.ROUND);
         return;
       }
@@ -503,17 +499,16 @@ public final class MainActivity extends Activity implements ScreenHost {
     show(Screen.INSTRUCTIONS);
   }
 
-  @Override
-  public void saveProgress() {
-    if (selectedChild == null) return;
-    ExerciseProgress saved = round.progress();
-    saved = saved.withSeconds(timer.seconds(SystemClock.elapsedRealtime()));
-    if (!localData.saveProgress(selectedChild, game.id, saved)) {
-      if (paused) {
-        pendingSaveFailureDialog = true;
-      } else {
-        showSaveFailureDialog();
-      }
+  /** Tells the child when a write failed; while the app is paused, when it comes back. */
+  private void reportSave(PlaySession.Save save) {
+    if (save == PlaySession.Save.OK) return;
+    if (paused) {
+      pendingSaveFailureDialog = true;
+    } else {
+      dialogs.showMessageDialog(
+          save == PlaySession.Save.RESULT_FAILED
+              ? R.string.result_save_failed
+              : R.string.progress_save_failed);
     }
   }
 
@@ -522,22 +517,36 @@ public final class MainActivity extends Activity implements ScreenHost {
   }
 
   @Override
-  public void finishRound() {
+  public void recordMove() {
+    reportSave(session.recordMove());
+  }
+
+  @Override
+  public void showEnd() {
     if (screen != Screen.ROUND) return;
-    if (selectedChild == null) {
+    PlaySession.Save saved = session.finish();
+    if (saved == PlaySession.Save.OK) {
       show(Screen.COMPLETE);
-      return;
+    } else {
+      reportSave(saved);
     }
-    int count = round.itemCount();
-    int score = round.score();
-    timer.stop(SystemClock.elapsedRealtime());
-    int seconds = timer.seconds(SystemClock.elapsedRealtime());
-    if (localData.finishRound(
-        selectedChild, game.id, game.revision, count, score, GameRound.maximum(count), seconds)) {
-      show(Screen.COMPLETE);
-      return;
-    }
-    dialogs.showMessageDialog(R.string.result_save_failed);
+  }
+
+  @Override
+  public int reviewPosition() {
+    return session.reviewPosition();
+  }
+
+  @Override
+  public void review(int position) {
+    session.review(position);
+    render();
+  }
+
+  @Override
+  public void endReview() {
+    session.endReview();
+    render();
   }
 
   private LanguageText language;
@@ -551,10 +560,7 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   @Override
   public void startRound() {
-    game = currentGame(game.id);
-    timer.reset(0);
-    round = Round.start(game);
-    saveProgress();
+    session.start(currentGame(session.game().id));
     show(Screen.ROUND);
   }
 
@@ -590,12 +596,12 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   @Override
   public GameDefinition game() {
-    return game;
+    return session.game();
   }
 
   @Override
   public Round round() {
-    return round;
+    return session.round();
   }
 
   @Override
@@ -606,6 +612,7 @@ public final class MainActivity extends Activity implements ScreenHost {
   @Override
   public void chooseChild(LocalData.Child child) {
     selectedChild = child;
+    session.setChild(child);
     show(Screen.CATALOGUE);
   }
 
@@ -625,10 +632,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     paused = true;
     readAloud.stop();
     speakers.pause();
-    if (screen == Screen.ROUND && timer.running() && round != null) {
-      timer.stop(SystemClock.elapsedRealtime());
-      saveProgress();
-    }
+    if (screen == Screen.ROUND && session.round() != null) reportSave(session.leave());
     super.onPause();
   }
 
@@ -644,7 +648,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     super.onResume();
     paused = false;
     speakers.resume();
-    if (screen == Screen.ROUND) timer.start(SystemClock.elapsedRealtime());
+    if (screen == Screen.ROUND) session.startTimer();
     if (pendingSaveFailureDialog) {
       pendingSaveFailureDialog = false;
       showSaveFailureDialog();

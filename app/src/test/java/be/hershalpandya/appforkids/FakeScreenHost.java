@@ -35,8 +35,14 @@ final class FakeScreenHost implements ScreenHost {
   /** Every {@link #readAnswer} call's {@code correct} flag, in order. */
   final List<Boolean> answersRead = new ArrayList<>();
 
+  /** How many moves were recorded, and how many times the end screen was asked for. */
   int saves;
+
   int finishes;
+
+  /** The position of the earlier question under review, or -1. */
+  int reviewPosition = -1;
+
   int roundsStarted;
   int privacyPolicyOpened;
 
@@ -127,13 +133,28 @@ final class FakeScreenHost implements ScreenHost {
   }
 
   @Override
-  public void saveProgress() {
+  public void recordMove() {
     saves++;
   }
 
   @Override
-  public void finishRound() {
+  public void showEnd() {
     finishes++;
+  }
+
+  @Override
+  public int reviewPosition() {
+    return reviewPosition;
+  }
+
+  @Override
+  public void review(int position) {
+    reviewPosition = position;
+  }
+
+  @Override
+  public void endReview() {
+    reviewPosition = -1;
   }
 
   @Override

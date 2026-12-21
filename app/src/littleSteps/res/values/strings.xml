@@ -110,6 +110,11 @@
     <string name="finish">Finish</string>
     <string name="replay">Play again</string>
     <string name="back_to_catalogue">Back to the catalogue</string>
+    <string name="previous_question">Previous question</string>
+    <string name="next_question">Next question</string>
+    <string name="back_to_question">Back to the question</string>
+    <!-- Marks the right answer on a question looked at again. -->
+    <string name="right_answer">Right answer: %1$s</string>
     <string name="game_over">Game complete!</string>
     <string name="question_progress">Question %1$d of %2$d</string>
     <string name="pair_progress">Pairs matched: %1$d of %2$d</string>

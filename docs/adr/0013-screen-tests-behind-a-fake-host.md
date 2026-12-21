@@ -17,10 +17,11 @@ is faked.
 1. The screen classes (`ProfileScreens`, `CatalogueScreens`, `GameScreens`, `Dialogs`,
    `MatchingBoard`, `SortingBoard` and `PointsCard`) take an Android `Context` and a
    `ScreenHost`, never `MainActivity`. `MainActivity` implements `ScreenHost`: it keeps the app's
-   state, navigation, the play timer and the `BuildConfig.PREVIEW` start-up and Back rules.
+   state, navigation and the `BuildConfig.PREVIEW` start-up and Back rules. The round, its play
+   time and its saving belong to `PlaySession` ([ADR 0014](0014-play-session-owns-saving.md)).
 2. The JVM tests of a single screen class may replace `MainActivity` with `FakeScreenHost`, and
    only that. It holds the state a test sets and records the moves a screen asks for (show a
-   screen, save progress, finish a round). Everything else in those tests is real: `LocalData` on
+   screen, record a move, show the end, review an earlier question). Everything else in those tests is real: `LocalData` on
    Robolectric's preferences, the bundled catalogue, `Views`, `Pictures`, `Dialogs` and the
    read-aloud speakers, built by `ScreenRig` around a plain `Activity`.
 3. Nothing else changes. The screenshot tests of ADR 0003, the installed-app suites and the
@@ -30,7 +31,7 @@ is faked.
 
 - A screen's behaviour, such as a right answer saving progress or a filter narrowing the
   catalogue, is checked in milliseconds without reaching it through the parent check and taps.
-- What the activity does with a screen's request (the timer, saving to preferences, rotation)
+- What the activity does with a screen's request (navigation, the save-failure messages, rotation)
   is not covered by these tests. The whole-app tests in `AppScreens` and on the emulator keep
   covering it.
 - `FakeScreenHost.resumeRound` resumes from the current revision only; archived revisions stay

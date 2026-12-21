@@ -519,7 +519,9 @@ def play_starter() -> None:
     tap(UI.text("filters"), scroll_up_first=True)
     tap(UI.text("clear_filters"))
     choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1")
+    # « Rejouer » without an answer saved no place, so the game starts from its instructions (#285).
     tap(stars["title"])
+    tap(UI.text("play"))
     visible(UI.text("question_progress", 1, 3))
     first = shown_question(stars)
     tap(first["answer"])
@@ -543,6 +545,7 @@ def play_starter() -> None:
     tap(UI.text("clear_filters"))
     show_only(synonyms)
     tap(synonyms["title"])
+    tap(UI.text("play"))
     visible(UI.text("pair_progress", 0, 3))
     restart_app()
     visible(UI.text("who_plays"))
@@ -708,10 +711,14 @@ def play_choices(game: dict[str, Any]) -> None:
     """Answer each question from the bundled answers, the first one wrong once."""
     count = len(game["questions"])
     maximum, score = 2 * count, 0
+    reviewed: dict[str, Any] = {}
     for number in range(1, count + 1):
         visible(UI.text("question_progress", number, count))
-        # The points card shows only with feedback (#238).
         question = shown_question(game)
+        # The score shows from the start of each question (#285).
+        described(UI.quantity("question_points", 2, 2, score, maximum))
+        if number == 2:
+            look_back(reviewed, number, count)
         won = 2
         if number == 1:
             tap(next(choice for choice in question["choices"] if choice != question["answer"]))
@@ -722,9 +729,20 @@ def play_choices(game: dict[str, Any]) -> None:
         visible(question["correctFeedback"])
         score += won
         described(UI.quantity("points_won", won, won, score, maximum))
+        reviewed = question
         tap(UI.text("next" if number < count else "finish"))
     visible(UI.text("game_over"))
     visible(completion_message(game, UI))
+
+
+def look_back(earlier: dict[str, Any], number: int, count: int) -> None:
+    """Look at the question before this one, view only, and come back to the one in play."""
+    tap(UI.text("previous_question"))
+    visible(UI.text("question_progress", number - 1, count))
+    visible(earlier["prompt"])
+    visible(UI.text("right_answer", earlier["answer"]))
+    tap(UI.text("back_to_question"))
+    visible(UI.text("question_progress", number, count))
 
 
 def play_pairs(game: dict[str, Any]) -> None:
@@ -732,7 +750,7 @@ def play_pairs(game: dict[str, Any]) -> None:
     pairs = shown_pairs(game)
     maximum, score = 2 * len(pairs), 0
     visible(UI.text("pair_progress", 0, len(pairs)))
-    # The points card shows only with feedback (#238).
+    described(UI.text("score_so_far", 0, maximum))
     tap(pairs[0]["left"])
     visible(UI.text("chosen_word", pairs[0]["left"]))
     tap(pairs[1]["right"])

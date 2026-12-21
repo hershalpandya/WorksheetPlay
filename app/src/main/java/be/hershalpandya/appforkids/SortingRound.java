@@ -21,6 +21,11 @@ final class SortingRound implements Round {
   private static BoardRound.Hints hints(List<GameDefinition.Item> items) {
     return new BoardRound.Hints() {
       @Override
+      public int target(int tile) {
+        return items.get(tile).basket;
+      }
+
+      @Override
       public String retry(int tile) {
         return items.get(tile).retryFeedback;
       }
@@ -43,7 +48,8 @@ final class SortingRound implements Round {
     int variant = forms == 1 ? 0 : GameRound.shuffler.nextInt(forms);
     List<GameDefinition.Item> items = game.itemForms.get(variant);
     return new SortingRound(
-        items, BoardRound.start(game.revision, variant, items.size(), hints(items)));
+        items,
+        BoardRound.start(game.revision, variant, items.size(), game.baskets.size(), hints(items)));
   }
 
   /** The round {@code progress} saved for {@code game}, or null when it does not fit the game. */
@@ -56,11 +62,13 @@ final class SortingRound implements Round {
             progress.revision,
             variant,
             items.size(),
+            game.baskets.size(),
             hints(items),
             progress.boardDone,
             progress.attempts,
             progress.boardSelected,
-            progress.boardFeedback);
+            progress.boardFeedback,
+            progress.tried);
     return board == null ? null : new SortingRound(items, board);
   }
 
@@ -98,6 +106,11 @@ final class SortingRound implements Round {
     return board.feedbackPresentation();
   }
 
+  /** Whether the chosen item was already tried, wrongly, in this basket. */
+  boolean isTried(int basket) {
+    return board.isTried(basket);
+  }
+
   /** Chooses an item still waiting, which clears the last hint. */
   void select(int item) {
     board.select(item);
@@ -110,14 +123,15 @@ final class SortingRound implements Round {
   boolean sort(int basket) {
     int selected = board.selected();
     if (selected == NO_SELECTION) return false;
-    return board.attempt(items.get(selected).basket == basket);
+    return board.attempt(basket);
   }
 
   /**
    * The points line on the board: the chosen item and its value, the item just sorted and what it
    * won, or only the score while no item is chosen.
    */
-  PointsLine pointsLine() {
+  @Override
+  public PointsLine pointsLine() {
     return board.pointsLine();
   }
 

@@ -54,9 +54,25 @@ interface ScreenHost {
 
   void startRound();
 
-  void saveProgress();
+  /**
+   * Records the child's move, an answer, a match or a sort: the saved place, or the result when the
+   * move completed the round. Every screen calls it after the move, before drawing the outcome.
+   */
+  void recordMove();
 
-  void finishRound();
+  /** Shows the end screen of a complete round, after retrying its result if that was not stored. */
+  void showEnd();
+
+  /**
+   * The position of the earlier question being reviewed, or -1 while the question in play shows.
+   */
+  int reviewPosition();
+
+  /** Shows the earlier question at {@code position}, view-only: nothing is tried or saved. */
+  void review(int position);
+
+  /** Goes back from a reviewed question to the question in play. */
+  void endReview();
 
   /** Reads a retry hint aloud by itself; a right answer stays quiet. */
   void readAnswer(boolean correct, int itemIndex, String feedback, GamePresentation presentation);

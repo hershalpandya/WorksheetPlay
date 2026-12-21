@@ -37,6 +37,11 @@ depends on.
 - **Round** — one play of one game, whatever its mechanic: questions (`GameRound`), pairs
   (`MatchingRound`) or items to sort (`SortingRound`). A round scores itself and turns into the _saved place_ (`ExerciseProgress`)
   a child resumes from, after a rotation or from the catalogue.
+- **Play session** — one child's play of one game (`PlaySession`): the _round_, its play time and
+  the question being reviewed. The only writer of saved places and results; a game finishes on its
+  last answer ([ADR 0014](docs/adr/0014-play-session-owns-saving.md)).
+- **Review** — looking back at an earlier question of the round in play, view-only: its right
+  answer is marked and nothing can be changed.
 - **Board round** — what a matching round and a sorting round share (`BoardRound`): _tiles_ (a
   pair's left word, or an item to sort) chosen one at a time and tried until done, each scored by
   its tries. Its saved fields keep matching's JSON names (`matchedPairs`, `selectedPair`,

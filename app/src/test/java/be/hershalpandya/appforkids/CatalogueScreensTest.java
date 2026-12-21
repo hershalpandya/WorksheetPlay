@@ -165,4 +165,24 @@ public final class CatalogueScreensTest {
     for (String text : rig.visibleTexts()) if (text.equals(line)) shown++;
     assertEquals(1, shown);
   }
+
+  @Test
+  public void aSavedPlaceOnALaterGameKeepsTheCardsInCatalogueOrder() throws Exception {
+    ScreenRig rig = new ScreenRig();
+    CatalogueScreens catalogue = screens(rig);
+    assertEquals(LocalData.AddResult.ADDED, rig.host.localData.addChild("Léa"));
+    rig.host.selectedChild = rig.host.localData.children().get(0);
+    GameDefinition first = rig.host.games.get(0);
+    GameDefinition last = rig.host.games.get(rig.host.games.size() - 1);
+    Round place = Round.start(last);
+    assertTrue(rig.host.localData.saveProgress(rig.host.selectedChild, last.id, place.progress()));
+
+    catalogue.renderCatalogue(rig.content);
+
+    List<String> texts = rig.visibleTexts();
+    assertTrue(texts.indexOf(first.title) >= 0);
+    assertTrue(texts.indexOf(first.title) < texts.indexOf(last.title));
+    // The card with a saved place still shows its « En cours » line.
+    assertTrue(texts.toString(), texts.contains(rig.views.progressLabel(place)));
+  }
 }

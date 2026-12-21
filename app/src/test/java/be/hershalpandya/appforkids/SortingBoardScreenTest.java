@@ -2,6 +2,9 @@ package be.hershalpandya.appforkids;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import java.io.InputStream;
@@ -90,5 +93,48 @@ public final class SortingBoardScreenTest {
 
     rig.tap(finish);
     assertEquals(1, rig.host.finishes);
+  }
+
+  @Test
+  public void theSameWrongBasketTwiceCountsOneTryAndIsDisabled() throws Exception {
+    GameDefinition.Item item = round.items().get(0);
+    int wrongBasket = (item.basket + 1) % game.baskets.size();
+    String wrong = game.baskets.get(wrongBasket).label;
+    rig.tap(item.text);
+    rig.tap(wrong);
+
+    assertThrows(AssertionError.class, () -> rig.tap(wrong));
+
+    assertEquals(1, (int) round.progress().attempts.get(0));
+    assertTrue(round.isTried(wrongBasket));
+    ExerciseProgress saved = ExerciseProgress.fromJson(round.progress().toJson());
+    assertEquals(List.of(wrongBasket), saved.tried);
+    SortingRound restored = (SortingRound) Round.resume(game, saved);
+    assertNotNull(restored);
+    assertFalse(restored.sort(wrongBasket));
+    // The right basket still counts, and clears what was tried.
+    rig.tap(game.baskets.get(item.basket).label);
+    assertTrue(round.isSorted(0));
+    assertFalse(round.isTried(wrongBasket));
+    assertEquals(2, (int) round.progress().attempts.get(0));
+  }
+
+  @Test
+  public void triedBasketsThatDoNotFitAreRejected() {
+    GameDefinition.Item item = round.items().get(0);
+    round.select(0);
+    round.sort((item.basket + 1) % game.baskets.size());
+    ExerciseProgress place = round.progress();
+
+    assertNull(Round.resume(game, place.withTried(List.of(item.basket))));
+    assertNull(Round.resume(game, place.withTried(List.of(game.baskets.size()))));
+  }
+
+  @Test
+  public void theBoardShowsThePointsBeforeAnyTry() {
+    assertTrue(
+        rig.hasText(
+            rig.activity.getString(
+                R.string.points_score, 0, GameRound.maximum(round.itemCount()))));
   }
 }

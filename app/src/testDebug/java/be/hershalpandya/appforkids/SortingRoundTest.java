@@ -82,14 +82,15 @@ public final class SortingRoundTest {
 
     round.select(2);
     round.sort(1);
-    round.sort(1);
+    // The same wrong basket again costs nothing: with two baskets the second try is the last.
+    assertFalse(round.sort(1));
     round.sort(0);
 
     round.select(3);
     round.sort(1);
 
     assertTrue(round.isComplete());
-    assertEquals(2 + 1 + 0 + 2, round.score());
+    assertEquals(2 + 1 + 1 + 2, round.score());
     assertFalse("a sorted item cannot be chosen again", round.sort(0));
   }
 

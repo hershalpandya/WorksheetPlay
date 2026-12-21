@@ -32,6 +32,13 @@ final class ExerciseProgress {
   /** The form asked for each question; empty means every question as written. */
   final List<Integer> variants;
 
+  /**
+   * The wrong answers already tried on the item in play, which cost nothing again: choice indices
+   * on a question, or the targets (right-hand words, baskets) tried by the board's chosen tile.
+   * Empty when none, and in places saved before this field existed.
+   */
+  final List<Integer> tried;
+
   private ExerciseProgress(
       int revision,
       GameDefinition.Type type,
@@ -43,6 +50,7 @@ final class ExerciseProgress {
       String boardFeedback,
       List<Integer> order,
       List<Integer> variants,
+      List<Integer> tried,
       int seconds) {
     this.revision = revision;
     this.type = type;
@@ -54,6 +62,7 @@ final class ExerciseProgress {
     this.boardFeedback = boardFeedback;
     this.order = List.copyOf(order);
     this.variants = List.copyOf(variants);
+    this.tried = List.copyOf(tried);
     this.seconds = seconds;
   }
 
@@ -69,7 +78,25 @@ final class ExerciseProgress {
         boardFeedback,
         order,
         variants,
+        tried,
         Math.max(0, played));
+  }
+
+  /** This place with the wrong answers already tried on the item in play. */
+  ExerciseProgress withTried(List<Integer> wrongAnswers) {
+    return new ExerciseProgress(
+        revision,
+        type,
+        questionIndex,
+        questionFeedback,
+        attempts,
+        boardDone,
+        boardSelected,
+        boardFeedback,
+        order,
+        variants,
+        wrongAnswers,
+        seconds);
   }
 
   static ExerciseProgress questions(
@@ -104,6 +131,7 @@ final class ExerciseProgress {
         null,
         order,
         variants,
+        List.of(),
         0);
   }
 
@@ -130,6 +158,7 @@ final class ExerciseProgress {
         feedback,
         List.of(),
         variant == 0 ? List.of() : List.of(variant),
+        List.of(),
         0);
   }
 
@@ -155,6 +184,7 @@ final class ExerciseProgress {
         feedback,
         List.of(),
         variant == 0 ? List.of() : List.of(variant),
+        List.of(),
         0);
   }
 
@@ -177,6 +207,7 @@ final class ExerciseProgress {
     if (boardFeedback != null) value.put("matchingFeedback", boardFeedback);
     if (!order.isEmpty()) value.put("order", array(order));
     if (!variants.isEmpty()) value.put("variants", array(variants));
+    if (!tried.isEmpty()) value.put("tried", array(tried));
     if (seconds > 0) value.put("seconds", seconds);
     return value;
   }
@@ -209,6 +240,11 @@ final class ExerciseProgress {
         if (variant < 0 || variant > GameDefinition.MAX_VARIATIONS)
           throw new JSONException("Invalid question variants");
       }
+    }
+    List<Integer> tried = value.has("tried") ? readArray(value.getJSONArray("tried")) : List.of();
+    for (int target : tried) {
+      if (target < 0 || tried.indexOf(target) != tried.lastIndexOf(target))
+        throw new JSONException("Invalid tried answers");
     }
     if (revision < 1 || attempts.isEmpty()) throw new JSONException("Invalid exercise progress");
     for (int count : attempts) {
@@ -249,6 +285,7 @@ final class ExerciseProgress {
         matchingFeedback,
         order,
         variants,
+        tried,
         seconds);
   }
 

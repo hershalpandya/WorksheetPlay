@@ -75,19 +75,15 @@ final class CatalogueScreens {
             ? Map.of()
             : host.localData().progressFor(host.selectedChild());
     Map<String, Round> resumable = new HashMap<>();
+    // Cards keep the catalogue's order, so they do not move between visits; a game with a saved
+    // place keeps its « En cours » line where it is.
     List<GameDefinition> ordered = new ArrayList<>();
-    List<GameDefinition> otherGames = new ArrayList<>();
     for (GameDefinition entry : host.games()) {
       if (!filter.accepts(entry)) continue;
       Round saved = host.resumeRound(entry, places.get(entry.id));
-      if (saved == null) {
-        otherGames.add(entry);
-      } else {
-        resumable.put(entry.id, saved);
-        ordered.add(entry);
-      }
+      if (saved != null) resumable.put(entry.id, saved);
+      ordered.add(entry);
     }
-    ordered.addAll(otherGames);
     for (GameDefinition entry : ordered) {
       GameCard card = gameCard(content, entry);
       host.speakers()

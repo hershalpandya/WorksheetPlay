@@ -22,6 +22,9 @@ final class GameRound implements Round {
   private Feedback feedback;
   private final int[] attempts;
 
+  /** The choices already tried, wrongly, on the question in play: they cost nothing again. */
+  private final ArrayList<Integer> tried;
+
   /** Which of the game's questions comes at each step of this round. */
   private final int[] order;
 
@@ -29,7 +32,14 @@ final class GameRound implements Round {
   private final int[] variants;
 
   GameRound(GameDefinition game) {
-    this(game, 0, Feedback.NONE, new int[game.questions.size()], newOrder(game), newVariants(game));
+    this(
+        game,
+        0,
+        Feedback.NONE,
+        new int[game.questions.size()],
+        newOrder(game),
+        newVariants(game),
+        new ArrayList<>());
   }
 
   private GameRound(
@@ -38,7 +48,9 @@ final class GameRound implements Round {
       Feedback feedback,
       int[] attempts,
       int[] order,
-      int[] variants) {
+      int[] variants,
+      ArrayList<Integer> tried) {
+    this.tried = tried;
     this.variants = variants;
     this.game = game;
     this.questionIndex = questionIndex;
@@ -108,12 +120,39 @@ final class GameRound implements Round {
         if (variants[i] < 0 || variants[i] > game.questions.get(i).variations.size()) return null;
       }
     }
-    return new GameRound(game, progress.questionIndex, feedback, attempts, order, variants);
+    GameRound round =
+        new GameRound(
+            game, progress.questionIndex, feedback, attempts, order, variants, new ArrayList<>());
+    int choices = round.question().choices.size();
+    int right = round.question().choices.indexOf(round.question().answer);
+    if (progress.tried.size() > attempts[progress.questionIndex]) return null;
+    for (int choice : progress.tried) {
+      if (choice < 0 || choice >= choices || choice == right || round.tried.contains(choice)) {
+        return null;
+      }
+      round.tried.add(choice);
+    }
+    return round;
   }
 
   GameDefinition.Question question() {
-    int slot = sourceIndex();
+    return question(questionIndex);
+  }
+
+  /** The question asked at {@code position} of this round, in the form this round chose. */
+  GameDefinition.Question question(int position) {
+    int slot = order[position];
     return game.questions.get(slot).forms().get(variants[slot]);
+  }
+
+  /** The points line for reviewing the question at {@code position}: what it won. */
+  PointsLine reviewedPointsLine(int position) {
+    return PointsLine.won(attempts[position], score(), maximum(questionCount()));
+  }
+
+  /** Whether choice {@code index} of the question in play was already tried, wrongly. */
+  boolean isTried(int index) {
+    return tried.contains(index);
   }
 
   /** The form chosen for each question, saved so a resumed round asks the same ones. */
@@ -156,7 +195,8 @@ final class GameRound implements Round {
   @Override
   public ExerciseProgress progress() {
     return ExerciseProgress.questions(
-        game.revision, questionIndex, feedback, attemptCounts(), order(), variants());
+            game.revision, questionIndex, feedback, attemptCounts(), order(), variants())
+        .withTried(tried);
   }
 
   Feedback feedback() {
@@ -183,7 +223,8 @@ final class GameRound implements Round {
   }
 
   /** The points line under « Question n sur m »: this question's value, or what it just won. */
-  PointsLine pointsLine() {
+  @Override
+  public PointsLine pointsLine() {
     int attemptsSoFar = attempts[questionIndex];
     int maximum = maximum(questionCount());
     return isAnswered()
@@ -201,10 +242,23 @@ final class GameRound implements Round {
     return attempts == 1 ? 2 : 1;
   }
 
-  void answer(String choice) {
-    if (isAnswered()) return;
+  /**
+   * Counts a try. False, with nothing counted, when the question is already answered or the choice
+   * is a wrong one already tried: a repeated tap on it costs nothing.
+   */
+  boolean answer(String choice) {
+    if (isAnswered()) return false;
+    boolean right = question().answer.equals(choice);
+    int index = question().choices.indexOf(choice);
+    if (!right && tried.contains(index)) return false;
     attempts[questionIndex]++;
-    feedback = question().answer.equals(choice) ? Feedback.CORRECT : Feedback.RETRY;
+    if (right) {
+      feedback = Feedback.CORRECT;
+    } else {
+      feedback = Feedback.RETRY;
+      if (index >= 0) tried.add(index);
+    }
+    return true;
   }
 
   String feedbackMessage() {
@@ -235,6 +289,7 @@ final class GameRound implements Round {
     }
     questionIndex++;
     feedback = Feedback.NONE;
+    tried.clear();
     return true;
   }
 }

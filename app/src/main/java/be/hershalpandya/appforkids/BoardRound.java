@@ -19,6 +19,9 @@ final class BoardRound {
    * than java.util.function, which needs API 24 (the app supports 23).
    */
   interface Hints {
+    /** The target that is the right answer for {@code tile}: a right-hand word or a basket. */
+    int target(int tile);
+
     /** The hint for {@code tile} after a wrong answer. */
     String retry(int tile);
 
@@ -34,6 +37,10 @@ final class BoardRound {
   private final int revision;
   private final int variant;
   private final int size;
+
+  /** How many targets a tile can be tried on: right-hand words or baskets. */
+  private final int targets;
+
   private final Hints hints;
 
   /** The tiles done, in the order they were done. */
@@ -43,18 +50,25 @@ final class BoardRound {
   private int selected;
   private String feedback;
 
+  /** The wrong targets the chosen tile was already tried on: they cost nothing again. */
+  private final ArrayList<Integer> tried;
+
   private BoardRound(
       int revision,
       int variant,
       int size,
+      int targets,
       Hints hints,
       ArrayList<Integer> done,
       int[] attempts,
       int selected,
-      String feedback) {
+      String feedback,
+      ArrayList<Integer> tried) {
     this.revision = revision;
     this.variant = variant;
     this.size = size;
+    this.targets = targets;
+    this.tried = tried;
     this.hints = hints;
     this.done = done;
     this.attempts = attempts;
@@ -62,10 +76,19 @@ final class BoardRound {
     this.feedback = feedback;
   }
 
-  /** A board of {@code size} tiles with nothing done or chosen. */
-  static BoardRound start(int revision, int variant, int size, Hints hints) {
+  /** A board of {@code size} tiles and {@code targets} targets with nothing done or chosen. */
+  static BoardRound start(int revision, int variant, int size, int targets, Hints hints) {
     return new BoardRound(
-        revision, variant, size, hints, new ArrayList<>(), new int[size], NO_SELECTION, null);
+        revision,
+        variant,
+        size,
+        targets,
+        hints,
+        new ArrayList<>(),
+        new int[size],
+        NO_SELECTION,
+        null,
+        new ArrayList<>());
   }
 
   /**
@@ -77,11 +100,13 @@ final class BoardRound {
       int revision,
       int variant,
       int size,
+      int targets,
       Hints hints,
       List<Integer> savedDone,
       List<Integer> savedAttempts,
       int selected,
-      String feedback) {
+      String feedback,
+      List<Integer> savedTried) {
     if (size == 0 || savedAttempts.size() != size || selected < NO_SELECTION || selected >= size) {
       return null;
     }
@@ -110,16 +135,44 @@ final class BoardRound {
       if (!feedback.equals(expected)) return null;
       if (selected != NO_SELECTION && attempts[selected] == 0) return null;
     }
-    return new BoardRound(revision, variant, size, hints, restored, attempts, selected, feedback);
+    ArrayList<Integer> triedTargets = new ArrayList<>();
+    if (!savedTried.isEmpty()) {
+      // Only the chosen tile has tried targets, and never more than it has tries, nor the right
+      // one.
+      if (selected == NO_SELECTION || savedTried.size() > attempts[selected]) return null;
+      for (Integer target : savedTried) {
+        if (target == null
+            || target < 0
+            || target >= targets
+            || target == hints.target(selected)
+            || triedTargets.contains(target)) {
+          return null;
+        }
+        triedTargets.add(target);
+      }
+    }
+    return new BoardRound(
+        revision,
+        variant,
+        size,
+        targets,
+        hints,
+        restored,
+        attempts,
+        selected,
+        feedback,
+        triedTargets);
   }
 
   /** The place to save for a board of {@code type}, in the fields both boards save in. */
   ExerciseProgress progress(GameDefinition.Type type) {
     ArrayList<Integer> counts = attemptCounts();
     ArrayList<Integer> doneNow = doneItems();
-    return type == GameDefinition.Type.SORTING
-        ? ExerciseProgress.sorting(revision, doneNow, counts, selected, feedback, variant)
-        : ExerciseProgress.matching(revision, doneNow, counts, selected, feedback, variant);
+    ExerciseProgress place =
+        type == GameDefinition.Type.SORTING
+            ? ExerciseProgress.sorting(revision, doneNow, counts, selected, feedback, variant)
+            : ExerciseProgress.matching(revision, doneNow, counts, selected, feedback, variant);
+    return place.withTried(tried);
   }
 
   int variant() {
@@ -149,27 +202,38 @@ final class BoardRound {
     return done.isEmpty() ? NO_SELECTION : done.get(done.size() - 1);
   }
 
+  /** Whether the chosen tile was already tried, wrongly, on {@code target}. */
+  boolean isTried(int target) {
+    return tried.contains(target);
+  }
+
   /** Chooses a tile still waiting, which clears the last message. */
   void select(int tile) {
     if (!isDone(tile)) {
+      if (tile != selected) tried.clear();
       selected = tile;
       feedback = null;
     }
   }
 
   /**
-   * Counts a try on the chosen tile: done and no longer chosen when {@code right}, still chosen
-   * with its hint when not. False when no tile is chosen, so nothing happened.
+   * Counts a try of the chosen tile on {@code target}: done and no longer chosen when it is the
+   * right one, still chosen with its hint when not. False, with nothing counted, when no tile is
+   * chosen or the chosen tile was already tried on this wrong target.
    */
-  boolean attempt(boolean right) {
+  boolean attempt(int target) {
     if (selected == NO_SELECTION) return false;
     int tile = selected;
+    boolean right = target == hints.target(tile);
+    if (!right && tried.contains(target)) return false;
     attempts[tile]++;
     if (right) {
+      tried.clear();
       done.add(tile);
       selected = NO_SELECTION;
       feedback = hints.correct(tile);
     } else {
+      tried.add(target);
       feedback = hints.retry(tile);
     }
     return true;

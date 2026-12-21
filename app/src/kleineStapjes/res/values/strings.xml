@@ -121,6 +121,11 @@
     <string name="finish">Klaar</string>
     <string name="replay">Opnieuw spelen</string>
     <string name="back_to_catalogue">Terug naar de spelletjes</string>
+    <string name="previous_question">Vorige vraag</string>
+    <string name="next_question">Volgende vraag</string>
+    <string name="back_to_question">Terug naar de vraag</string>
+    <!-- Marks the right answer on a question looked at again. -->
+    <string name="right_answer">Juist antwoord: %1$s</string>
     <string name="game_over">Spel gedaan!</string>
     <!-- “van” is “of” between two numbers, not a counted noun: no plural needed. -->
     <string name="question_progress" tools:ignore="PluralsCandidate">Vraag %1$d van %2$d</string>

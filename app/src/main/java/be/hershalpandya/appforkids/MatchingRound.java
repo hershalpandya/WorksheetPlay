@@ -16,7 +16,7 @@ final class MatchingRound implements Round {
     int variant = forms == 1 ? 0 : GameRound.shuffler.nextInt(forms);
     List<GameDefinition.Pair> pairs = game.pairForms.get(variant);
     return new MatchingRound(
-        pairs, BoardRound.start(game.revision, variant, pairs.size(), hints(pairs)));
+        pairs, BoardRound.start(game.revision, variant, pairs.size(), pairs.size(), hints(pairs)));
   }
 
   private MatchingRound(List<GameDefinition.Pair> pairs, BoardRound board) {
@@ -26,6 +26,11 @@ final class MatchingRound implements Round {
 
   private static BoardRound.Hints hints(List<GameDefinition.Pair> pairs) {
     return new BoardRound.Hints() {
+      @Override
+      public int target(int tile) {
+        return tile;
+      }
+
       @Override
       public String retry(int tile) {
         return pairs.get(tile).retryFeedback;
@@ -53,11 +58,13 @@ final class MatchingRound implements Round {
             progress.revision,
             variant,
             pairs.size(),
+            pairs.size(),
             hints(pairs),
             progress.boardDone,
             progress.attempts,
             progress.boardSelected,
-            progress.boardFeedback);
+            progress.boardFeedback,
+            progress.tried);
     return board == null ? null : new MatchingRound(pairs, board);
   }
 
@@ -87,7 +94,8 @@ final class MatchingRound implements Round {
    * The points line on the board: the chosen word's pair and its value, the pair just matched and
    * what it won, or only the score while no word is chosen.
    */
-  PointsLine pointsLine() {
+  @Override
+  public PointsLine pointsLine() {
     return board.pointsLine();
   }
 
@@ -113,6 +121,11 @@ final class MatchingRound implements Round {
     return board.itemCount();
   }
 
+  /** Whether the chosen word was already tried, wrongly, with this right-hand word. */
+  boolean isTried(int pair) {
+    return board.isTried(pair);
+  }
+
   boolean isMatched(int pair) {
     return board.isDone(pair);
   }
@@ -136,6 +149,6 @@ final class MatchingRound implements Round {
 
   boolean match(int pair) {
     if (board.selected() == NO_SELECTION || isMatched(pair)) return false;
-    return board.attempt(board.selected() == pair);
+    return board.attempt(pair);
   }
 }
