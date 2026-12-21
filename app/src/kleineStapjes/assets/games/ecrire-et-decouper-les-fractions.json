@@ -14,20 +14,20 @@
       "answer": "5",
       "choices": ["5", "8", "3"],
       "correctFeedback": "Je hebt de 5 gevonden. Dat is de teller.",
-      "prompt": "Welk getal in 5/8 zegt hoeveel delen je neemt?",
+      "prompt": "Kijk naar de geschreven breuk. Welk getal zegt hoeveel delen je neemt?",
       "retryFeedback": "Kijk naar het getal vóór de breukstreep.",
-      "visualRows": [],
+      "visualRows": ["5/8"],
       "variations": [
         {
-          "prompt": "Welk getal in 3/4 zegt hoeveel delen je neemt?",
-          "visualRows": [],
+          "prompt": "Bekijk de geschreven breuk. Welk getal zegt hoeveel delen je neemt?",
+          "visualRows": ["3/4"],
           "choices": ["4", "3", "1"],
           "answer": "3",
           "correctFeedback": "Je hebt de 3 gevonden. Dat is de teller.",
           "retryFeedback": "Kijk naar het getal vóór de breukstreep.",
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-1"
+              "clip": "game-ecrire-et-decouper-les-fractions-prompt-2"
             },
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
@@ -38,15 +38,15 @@
           }
         },
         {
-          "prompt": "Welk getal in 2/8 zegt hoeveel delen genomen zijn?",
-          "visualRows": [],
+          "prompt": "Kijk naar de geschreven breuk. Welk getal zegt hoeveel delen genomen zijn?",
+          "visualRows": ["2/8"],
           "choices": ["2", "8", "6"],
           "answer": "2",
           "correctFeedback": "Je hebt de 2 gevonden. Dat is de teller.",
           "retryFeedback": "Kijk naar het getal vóór de breukstreep.",
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-6"
+              "clip": "game-ecrire-et-decouper-les-fractions-prompt-3"
             },
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
@@ -62,7 +62,7 @@
           "clip": "game-ecrire-et-decouper-les-fractions-q1-correct"
         },
         "prompt": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q1-prompt"
+          "clip": "game-ecrire-et-decouper-les-fractions-prompt-1"
         },
         "retryFeedback": {
           "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
@@ -262,20 +262,20 @@
       "answer": "8",
       "choices": ["8", "7", "1"],
       "correctFeedback": "Je hebt de 8 gevonden. Die staat na de breukstreep.",
-      "prompt": "Welk getal in 7/8 is de noemer?",
+      "prompt": "Kijk naar de geschreven breuk. Welk getal is de noemer?",
       "retryFeedback": "Zoek het getal dat alle gelijke delen telt.",
-      "visualRows": [],
+      "visualRows": ["7/8"],
       "variations": [
         {
-          "prompt": "Welk getal in 3/4 is de noemer?",
-          "visualRows": [],
+          "prompt": "Bekijk de geschreven breuk. Welk getal is de noemer?",
+          "visualRows": ["3/4"],
           "choices": ["3", "4", "1"],
           "answer": "4",
           "correctFeedback": "Je hebt de 4 gevonden. Die staat na de breukstreep.",
           "retryFeedback": "Zoek het getal dat alle gelijke delen telt.",
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-41"
+              "clip": "game-ecrire-et-decouper-les-fractions-prompt-5"
             },
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
@@ -286,8 +286,8 @@
           }
         },
         {
-          "prompt": "Welk getal in 1/2 is de noemer?",
-          "visualRows": [],
+          "prompt": "Kijk naar de geschreven breuk. Welk getal is de noemer van deze breuk?",
+          "visualRows": ["1/2"],
           "choices": ["2", "1", "3"],
           "answer": "2",
           "correctFeedback": "Je hebt de 2 gevonden. Die staat na de breukstreep.",
@@ -297,7 +297,7 @@
               "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
             },
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-145"
+              "clip": "game-ecrire-et-decouper-les-fractions-prompt-6"
             },
             "correctFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-146"
@@ -310,7 +310,7 @@
           "clip": "game-ecrire-et-decouper-les-fractions-q5-correct"
         },
         "prompt": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q5-prompt"
+          "clip": "game-ecrire-et-decouper-les-fractions-prompt-4"
         },
         "retryFeedback": {
           "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
@@ -1245,7 +1245,7 @@
       }
     }
   ],
-  "revision": 2,
+  "revision": 3,
   "schemaVersion": 2,
   "title": "Breuken schrijven en verdelen",
   "type": "tap-to-choose",

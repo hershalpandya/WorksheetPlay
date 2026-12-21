@@ -3,13 +3,14 @@
 
 import argparse
 import datetime
+import functools
 import io
 import json
 import re
 import sys
 import uuid
 import wave
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -56,10 +57,18 @@ from gemini_speech import pick_target as pick_target
 from gemini_speech import retry_delay as retry_delay
 from gemini_speech import set_rpm as set_rpm
 from gemini_speech import wait_to_retry as wait_to_retry
+from heard_clips import FILE_NAME, LANGUAGE_CHECK, TRANSCRIBE, HeardClips
 from jsonio import DataError, fields, nonempty, read_json
-from language_packs import normalized_words
+from language_packs import (
+    DIGIT,
+    SPOKEN_WORDS_CHECK,
+    language_code,
+    needs_number_check,
+    normalized_words,
+    unheard_sentence,
+)
 from languages import SpeechLanguage
-from speech_engine import Heard, SpeechEngine, available_engines, get_engine
+from speech_engine import Heard, NoVerdict, SpeechEngine, available_engines, get_engine
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -67,6 +76,11 @@ REPO = Path(__file__).resolve().parents[1]
 def audio_dir(app_id: str | None = None) -> Path:
     """An app's approved clips: app/src/<flavor>/assets/audio."""
     return registry().app(app_id or default_app_id()).assets / "audio"
+
+
+def heard_clips(app_id: str) -> HeardClips:
+    """An app's saved speech-to-text answers: app/src/<flavor>/heard-clips.json."""
+    return HeardClips(registry().app(app_id).folder / FILE_NAME)
 
 
 def in_app_audio(path: Path) -> bool:
@@ -146,18 +160,25 @@ def _clip_digest(review: Path, clip_key: str) -> str:
     return audio_digest(clip.read_bytes(), clip)
 
 
-def _fresh_transcripts(
-    review: Path, records: dict[str, dict[str, str]], keys: Iterable[str]
-) -> dict[str, str]:
-    """Transcripts whose recorded hash still matches the clip on disk."""
-    return {
-        key: records[key]["text"]
-        for key in keys
-        # A missing clip has no fresh transcript; transcribing it then reports the missing file.
-        if key in records
-        and (review / f"{key}.mp3").exists()
-        and records[key].get("sha256") == _clip_digest(review, key)
-    }
+def _saved_hearings(
+    folder: Path, keys: Iterable[str], *sources: Mapping[str, dict[str, Any]]
+) -> dict[str, dict[str, Any]]:
+    """For each clip, the first source's record that heard exactly the recording in `folder`."""
+    saved: dict[str, dict[str, Any]] = {}
+    for key in keys:
+        # A missing clip has no saved hearing; hearing it then reports the missing file.
+        if not any(key in source for source in sources) or not (folder / f"{key}.mp3").exists():
+            continue
+        digest = _clip_digest(folder, key)
+        for source in sources:
+            if key in source and source[key].get("sha256") == digest:
+                saved[key] = source[key]
+                break
+    return saved
+
+
+def _now() -> str:
+    return datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds")
 
 
 def _load_language_check_results(path: Path) -> dict[str, dict[str, Any]]:
@@ -170,9 +191,21 @@ def _load_language_check_results(path: Path) -> dict[str, dict[str, Any]]:
         fields(
             record,
             {"transcript", "language", "engine", "model", "date"},
-            set(),
+            {"check", "numbers", "sha256"},
             f"{path} {clip_key}",
         )
+        if "check" in record and record["check"] != SPOKEN_WORDS_CHECK:
+            raise DataError(f"{path}: {clip_key} check must be {SPOKEN_WORDS_CHECK!r}")
+        if "numbers" in record and not (
+            isinstance(record["numbers"], list)
+            and all(
+                isinstance(item, dict)
+                and isinstance(item.get("spoken"), str)
+                and isinstance(item.get("language"), str)
+                for item in record["numbers"]
+            )
+        ):
+            raise DataError(f"{path}: {clip_key} numbers must be a list of {{spoken, language}}")
         for field_name in ("transcript", "language"):
             if not isinstance(record[field_name], str):
                 raise DataError(f"{path}: {clip_key} {field_name} must be a string")
@@ -400,6 +433,9 @@ def check(
                 " another clip's words. Listen to it, then regenerate it."
             )
 
+    if require_language_check and in_app_audio(audio_dir):
+        _check_saved_hearings(audio_dir, clips)
+
     for key, text in required.items():
         nonempty(text, key)
         if key not in clips or clips[key]["text"] != text:
@@ -408,6 +444,22 @@ def check(
     unexpected = {path.name for path in audio_dir.iterdir()} - expected
     if unexpected:
         raise DataError(f"Unapproved files in {audio_dir}: {', '.join(sorted(unexpected))}")
+
+
+def _check_saved_hearings(audio_dir: Path, clips: dict[str, dict[str, Any]]) -> None:
+    """Each bundled recording needs its speech-to-text answer saved, so it is never paid for again."""
+    store = HeardClips(audio_dir.parents[1] / FILE_NAME)
+    saved = store.load(LANGUAGE_CHECK)
+    missing = [
+        key
+        for key, clip in clips.items()
+        if saved.get(key, {}).get("sha256") != clip["approval"]["sha256"]
+    ]
+    if missing:
+        raise DataError(
+            f"{store.path}: no saved hearing of {', '.join(sorted(missing)[:10])}"
+            f" ({len(missing)} clips); run language-check on them and commit the file"
+        )
 
 
 AMBIGUOUS_SHORT_WORD = "ambiguous-short-word"
@@ -425,7 +477,7 @@ def _validate_language_check_record(
     fields(
         record,
         {"engine", "model", "heard", "date"},
-        {"status", "note"},
+        {"status", "note", "check"},
         f"{key} languageCheck",
     )
     for field_name in ("engine", "model", "heard", "date"):
@@ -436,12 +488,20 @@ def _validate_language_check_record(
         raise DataError(f"{key}: expected languageCheck date in YYYY-MM-DD form") from error
     if date.isoformat() != record["date"]:
         raise DataError(f"{key}: expected languageCheck date in YYYY-MM-DD form")
+    if "check" in record and record["check"] != SPOKEN_WORDS_CHECK:
+        raise DataError(f"{key}: languageCheck.check must be {SPOKEN_WORDS_CHECK!r}")
     status = record.get("status")
     if status is None:
         detected = str(record["heard"]).split("-")[0].casefold()
         if detected != language.primary_language:
             raise DataError(
                 f"{key}: languageCheck heard {record['heard']!r}, expected {language.primary_language!r}"
+            )
+        if needs_number_check(clip_text) and record.get("check") != SPOKEN_WORDS_CHECK:
+            raise DataError(
+                f"{key}: text has a digit or maths symbol, so its languageCheck must come from the "
+                f"spoken-words check (check: {SPOKEN_WORDS_CHECK!r}); run language-check "
+                "--needs-number-check"
             )
         return
     if status != AMBIGUOUS_SHORT_WORD:
@@ -458,9 +518,19 @@ def _validate_language_check_record(
 
 
 def has_inner_pause(text: str, language: SpeechLanguage | None = None) -> bool:
-    """A « … » blank, or a worked example (« Exemple : … »), has a pause the batch cut mistakes for a gap."""
+    """Whether a text has a pause of its own that the batch cut can mistake for the gap to the next.
+
+    True for a « … » blank, a worked example (« Exemple : … ») and a text of several sentences. The
+    cut takes the longest pauses, so a pause between two sentences gave a clip half its text and
+    shifted the clips after it (#285).
+    """
     lang = language or LANGUAGE
-    return "…" in text or "..." in text or text.startswith(lang.worked_example)
+    return (
+        "…" in text
+        or "..." in text
+        or text.startswith(lang.worked_example)
+        or re.search(r"[.?!]\s+\S", text) is not None
+    )
 
 
 def must_send_alone(text: str, language: SpeechLanguage | None = None) -> bool:
@@ -672,6 +742,7 @@ def batch_submit(
     validate_request(texts, output, active_language)
     if not texts:
         raise DataError("Provide at least one clip to generate")
+    mp3_encoder()  # batch-collect needs it: say so before paying for the job.
     output.mkdir(parents=True, exist_ok=True)
     state_path = output / "batch.json"
     if state_path.exists():
@@ -865,6 +936,14 @@ def _flag_transcripts(
     return flagged
 
 
+def _saved_transcripts(
+    review: Path, keys: Iterable[str], heard_store: HeardClips | None
+) -> dict[str, dict[str, Any]]:
+    path = review / "transcripts.json"
+    local = _load_transcripts_map(path) if path.exists() else {}
+    return _saved_hearings(review, keys, heard_store.load(TRANSCRIBE) if heard_store else {}, local)
+
+
 def transcribe(
     review: Path,
     model: str = TRANSCRIBE_MODEL,
@@ -873,27 +952,43 @@ def transcribe(
     max_budget_usd: float | None = None,
     language: SpeechLanguage | None = None,
     engine: SpeechEngine | None = None,
+    heard_store: HeardClips | None = None,
 ) -> list[str]:
-    """Transcribe each reviewed clip in `language` and flag any whose words or pace differ."""
+    """Transcribe each reviewed clip in `language` and flag any whose words or pace differ.
+
+    A request with several clips can shift its rows, giving good clips their neighbours' words, so
+    a clip that differs is heard once more alone before it is flagged (#285).
+    """
     active_language = language or LANGUAGE
     active_engine = engine or _DEFAULT_ENGINE
+    is_gemini = isinstance(active_engine, GeminiEngine)
+    active_model = transcribe_chain_for(model)[0] if is_gemini else model
     expected = _load_review_entries(review / "review.json")
     path = review / "transcripts.json"
-    records = _load_transcripts_map(path) if path.exists() else {}
-    heard = _fresh_transcripts(review, records, expected)
+    records = _saved_transcripts(review, expected, heard_store)
+    heard = {key: record["text"] for key, record in records.items()}
     todo = [key for key in expected if key not in heard]
 
     budget: BudgetTracker | None = None
     credentials: list[tuple[Tier, str]] | None = None
     exhausted: set[tuple[Tier, str]] = set()
-    if todo and isinstance(active_engine, GeminiEngine):
+
+    def differs(clip_key: str) -> bool:
+        text = expected[clip_key]["text"]
+        return (
+            active_language.comparable(heard[clip_key]) != active_language.comparable(text)
+            and active_language.homophone_match(text, heard[clip_key]) is None
+        )
+
+    saved_shared = [key for key in heard if differs(key) and records[key].get("alone") != "yes"]
+    if (todo or saved_shared) and isinstance(active_engine, GeminiEngine):
         budget = BudgetTracker(max_budget_usd)
         chain = transcribe_chain_for(model)
         credentials = live_keys(chain)
 
     group_size = 1 if model == TRANSCRIBE_DEDICATED_MODEL else TRANSCRIBE_GROUP
-    for start in range(0, len(todo), group_size):
-        group = todo[start : start + group_size]
+
+    def hear(group: list[str]) -> None:
         clips = [review / f"{clip_key}.mp3" for clip_key in group]
         digests = [_clip_digest(review, clip_key) for clip_key in group]
         if isinstance(active_engine, GeminiEngine):
@@ -916,9 +1011,26 @@ def transcribe(
             )
         for clip_key, digest, item in zip(group, digests, results, strict=True):
             heard[clip_key] = item.text
-            records[clip_key] = {"text": item.text, "sha256": digest}
+            records[clip_key] = {
+                "text": item.text,
+                "sha256": digest,
+                "model": active_model,
+                "date": _now(),
+            }
+            if len(group) == 1:
+                records[clip_key]["alone"] = "yes"
         save_review(path, records)
+        if heard_store is not None:
+            heard_store.save(TRANSCRIBE, {clip_key: records[clip_key] for clip_key in group})
         print(f"{len(heard)}/{len(expected)} transcribed", flush=True)
+
+    for start in range(0, len(todo), group_size):
+        hear(todo[start : start + group_size])
+    shared = [key for key in expected if differs(key) and records[key].get("alone") != "yes"]
+    if shared:
+        print(f"Hearing {len(shared)} differing clip(s) again, one by one", flush=True)
+    for clip_key in shared:
+        hear([clip_key])
     if budget is not None and (budget.free_requests or budget.paid_requests):
         print(
             f"Estimated STT spend: ${budget.spent_usd:.4f} "
@@ -936,6 +1048,7 @@ def transcribe_batch_submit(
     max_budget_usd: float | None = None,
     language: SpeechLanguage | None = None,
     engine: SpeechEngine | None = None,
+    heard_store: HeardClips | None = None,
 ) -> None:
     """Queue one Paid Batch API job (50% off Standard) to transcribe pending clips in `review`."""
     _require_gemini_engine(engine, "transcribe-batch-submit")
@@ -949,10 +1062,8 @@ def transcribe_batch_submit(
             f"{review}: existing transcription batch {saved.get('job') or saved['display']};"
             " use transcribe-batch-collect"
         )
-    transcripts_path = review / "transcripts.json"
-    records = _load_transcripts_map(transcripts_path) if transcripts_path.exists() else {}
-    heard = _fresh_transcripts(review, records, expected)
-    todo = [key for key in expected if key not in heard]
+    records = _saved_transcripts(review, expected, heard_store)
+    todo = [key for key in expected if key not in records]
     if not todo:
         print("All clips in this review folder are already transcribed.")
         return
@@ -1015,6 +1126,7 @@ def transcribe_batch_collect(
     *,
     language: SpeechLanguage | None = None,
     engine: SpeechEngine | None = None,
+    heard_store: HeardClips | None = None,
 ) -> list[str]:
     """Check a queued transcription Batch job; once done, save transcripts.json and flag diffs."""
     _require_gemini_engine(engine, "transcribe-batch-collect")
@@ -1059,8 +1171,8 @@ def transcribe_batch_collect(
 
     expected = _load_review_entries(review / "review.json")
     transcripts_path = review / "transcripts.json"
-    records = _load_transcripts_map(transcripts_path) if transcripts_path.exists() else {}
-    heard = _fresh_transcripts(review, records, expected)
+    records = _saved_transcripts(review, expected, heard_store)
+    heard = {key: record["text"] for key, record in records.items()}
     submitted = state.get("digests", {})
     if not isinstance(submitted, dict) or any(
         not isinstance(k, str) or not isinstance(v, str) for k, v in submitted.items()
@@ -1085,14 +1197,24 @@ def transcribe_batch_collect(
         except (KeyError, IndexError, TypeError, ValueError, DataError) as error:
             print(f"{row_key}: {error}", file=sys.stderr)
             continue
-        for clip_key, text in zip(clip_keys, texts, strict=True):
-            heard[clip_key] = text
-            records[clip_key] = {
+        answers = {
+            clip_key: {
                 "text": text,
                 "sha256": submitted.get(clip_key) or _clip_digest(review, clip_key),
+                "model": state["model"],
+                "date": _now(),
             }
+            for clip_key, text in zip(clip_keys, texts, strict=True)
+            if clip_key not in heard
+        }
+        # An answer about a recording that changed since it was sent says nothing about the clip.
+        current = _saved_hearings(review, answers, answers)
+        records |= current
+        heard |= {key: record["text"] for key, record in current.items()}
         save_review(transcripts_path, records)
-        if row_key in missing:
+        if heard_store is not None:
+            heard_store.save(TRANSCRIBE, current)
+        if row_key in missing and all(clip in heard for clip in clip_keys):
             missing.remove(row_key)
     if missing:
         raise DataError(f"No usable Batch transcript for: {', '.join(missing)}")
@@ -1102,11 +1224,93 @@ def transcribe_batch_collect(
 def evaluate_language_check(
     expected_text: str, heard: Heard, language: SpeechLanguage
 ) -> str | None:
-    """Return a failure reason when an unhinted check hears the wrong language or a look-alike."""
-    detected = (heard.language or "").split("-")[0].casefold()
+    """Return a failure reason when an unhinted check hears the wrong language or a look-alike.
+
+    A clip with a digit or maths symbol also needs the spoken-words check, where every spoken
+    number or symbol reports its own language (an English « five plus five » inside French words
+    still tags the whole clip « fr »). Every sentence of the text must be heard: a clip can speak
+    the right language and still say its neighbour's words.
+    """
+    detected = language_code(heard.language)
     if detected != language.primary_language:
         return f"heard as {detected or 'unknown'} instead of {language.primary_language}"
-    return language.lookalike_finding(expected_text, heard.text)
+    spoken_words: list[str] = []
+    if needs_number_check(expected_text):
+        if heard.numbers is None:
+            return "numbers and symbols not checked (need a spoken-words-v2 check)"
+        same_words = language.comparable(heard.text) == language.comparable(expected_text)
+        if not heard.numbers and DIGIT.search(expected_text) and not same_words:
+            return "no spoken number reported for a clip with digits"
+        for spoken, number_language in heard.numbers:
+            if language_code(number_language) != language.primary_language:
+                return (
+                    f"number or symbol {spoken!r} spoken as {number_language or 'unknown'} "
+                    f"instead of {language.primary_language}"
+                )
+            spoken_words.append(spoken)
+    unheard = unheard_sentence(expected_text, heard.text)
+    if unheard is not None:
+        return f"does not say {unheard!r}"
+    changed = language.changed_number(expected_text, heard.text)
+    if changed is not None:
+        return f"says {changed[1]} instead of {changed[0]}"
+    return language.lookalike_finding(expected_text, " ".join([heard.text, *spoken_words]))
+
+
+def _heard_from_record(record: dict[str, Any]) -> Heard:
+    numbers: tuple[tuple[str, str], ...] | None = None
+    if record.get("check") == SPOKEN_WORDS_CHECK and isinstance(record.get("numbers"), list):
+        numbers = tuple((item["spoken"], item["language"]) for item in record["numbers"])
+    return Heard(text=record["transcript"], language=record["language"], numbers=numbers)
+
+
+def _result_record(heard: Heard, engine: str, model: str, sha256: str) -> dict[str, Any]:
+    record: dict[str, Any] = {
+        "transcript": heard.text,
+        "language": heard.language or "",
+        "engine": engine,
+        "model": model,
+        "date": _now(),
+        "sha256": sha256,
+    }
+    if heard.numbers is not None:
+        record["check"] = SPOKEN_WORDS_CHECK
+        record["numbers"] = [{"spoken": word, "language": lang} for word, lang in heard.numbers]
+    return record
+
+
+def _saved_checks(
+    target: Path, keys: Iterable[str], results_path: Path, heard_store: HeardClips | None
+) -> dict[str, dict[str, Any]]:
+    local = _load_language_check_results(results_path) if results_path.exists() else {}
+    stored = heard_store.load(LANGUAGE_CHECK) if heard_store else {}
+    return _saved_hearings(target, {*keys, *local}, stored, local)
+
+
+def _result_is_current(record: dict[str, Any] | None, text: str) -> bool:
+    """A saved result serves a clip unless its text needs the spoken-words check it lacks."""
+    if record is None:
+        return False
+    return not needs_number_check(text) or record.get("check") == SPOKEN_WORDS_CHECK
+
+
+def _clip_lacks_number_check(entry: dict[str, Any], language: SpeechLanguage) -> bool:
+    """Whether a clip's text has digits or symbols and its approval has no spoken-words check."""
+    if not needs_number_check(entry["text"]):
+        return False
+    approval = entry.get("approval")
+    record = approval.get("languageCheck") if isinstance(approval, dict) else None
+    if isinstance(record, dict):
+        if record.get("check") == SPOKEN_WORDS_CHECK:
+            return False
+        settings = entry.get("settings")
+        if (
+            record.get("status") == AMBIGUOUS_SHORT_WORD
+            and isinstance(settings, dict)
+            and settings.get("language") == language.speech_code
+        ):
+            return False
+    return True
 
 
 def _load_clip_targets(target: Path) -> tuple[dict[str, dict[str, Any]], bool]:
@@ -1142,15 +1346,18 @@ def _flag_language_checks(
     language: SpeechLanguage,
 ) -> list[str]:
     flagged: list[str] = []
+    expected = {key: entry for key, entry in expected.items() if key in results}
     for clip_key, entry in expected.items():
-        record = results[clip_key]
-        heard = Heard(text=record["transcript"], language=record["language"])
+        heard = _heard_from_record(results[clip_key])
         reason = evaluate_language_check(entry["text"], heard, language)
         if reason is not None:
             flagged.append(clip_key)
+            numbers = ""
+            if heard.numbers:
+                numbers = "; numbers: " + ", ".join(f"{w!r} [{lang}]" for w, lang in heard.numbers)
             print(
                 f"🌐 {clip_key}: {entry['text']!r} heard as {heard.language or 'unknown'}: "
-                f"{heard.text!r} ({reason})",
+                f"{heard.text!r}{numbers} ({reason})",
                 flush=True,
             )
     print(f"{len(expected) - len(flagged)} of {len(expected)} clips passed spoken-language check")
@@ -1176,18 +1383,160 @@ def _stamp_manifest_language_checks(
         record = results.get(clip_key)
         if not isinstance(record, dict):
             continue
-        heard = Heard(text=record["transcript"], language=record["language"])
+        heard = _heard_from_record(record)
         if evaluate_language_check(entry["text"], heard, language) is not None:
             continue
         approval["languageCheck"] = {
             "engine": record["engine"],
             "model": record["model"],
             "heard": record["language"],
-            "date": record["date"],
+            "date": record["date"][:10],
         }
+        if heard.numbers is not None:
+            approval["languageCheck"]["check"] = SPOKEN_WORDS_CHECK
         updated += 1
     save_review(manifest_path, manifest)
     return updated
+
+
+def _hear_clips(
+    target: Path,
+    keys: list[str],
+    results: dict[str, dict[str, Any]],
+    results_path: Path,
+    model: str,
+    *,
+    service_tier: ServiceTier,
+    max_budget_usd: float | None,
+    engine: SpeechEngine,
+    budget: BudgetTracker | None = None,
+    heard_store: HeardClips | None = None,
+) -> list[str]:
+    """Hear each clip live, saving every result as it comes; returns the clips without a verdict.
+
+    Pass one `budget` to every hearing of a run, so together they stay within its limit.
+    """
+    if not keys:
+        return []
+    credentials: list[tuple[Tier, str]] | None = None
+    exhausted: set[tuple[Tier, str]] = set()
+    active_model = engine.default_language_check_model if model == "auto" else model
+    if isinstance(engine, GeminiEngine):
+        budget = budget or BudgetTracker(max_budget_usd)
+        chain = (
+            gemini_speech.LANGUAGE_CHECK_CHAIN
+            if model in ("auto", LANGUAGE_CHECK_MODEL)
+            else (model,)
+        )
+        credentials = live_keys(chain)
+
+    unheard: list[str] = []
+    for done, clip_key in enumerate(keys, start=1):
+        clip_path = target / f"{clip_key}.mp3"
+        digest = _clip_digest(target, clip_key)
+        try:
+            if isinstance(engine, GeminiEngine):
+                heard_list = engine.transcribe_group(
+                    [clip_path],
+                    None,
+                    model,
+                    service_tier=service_tier,
+                    budget=budget,
+                    keys=credentials,
+                    exhausted=exhausted,
+                )
+            else:
+                heard_list = engine.transcribe_group(
+                    [clip_path],
+                    None,
+                    model,
+                    max_budget_usd=max_budget_usd,
+                    service_tier=service_tier,
+                )
+        except NoVerdict as error:
+            print(f"? {clip_key}: {error}", file=sys.stderr, flush=True)
+            unheard.append(clip_key)
+        else:
+            results[clip_key] = _result_record(heard_list[0], engine.name, active_model, digest)
+            save_review(results_path, results)
+            if heard_store is not None:
+                heard_store.save(LANGUAGE_CHECK, {clip_key: results[clip_key]})
+        if done % 25 == 0 or done == len(keys):
+            print(f"{done}/{len(keys)} language-checked", flush=True)
+    if budget is not None and (budget.free_requests or budget.paid_requests):
+        print(
+            f"Estimated language-check spend: ${budget.spent_usd:.4f} "
+            f"(free calls: {budget.free_requests}, paid calls: {budget.paid_requests})",
+            file=sys.stderr,
+            flush=True,
+        )
+    return unheard
+
+
+def _finish_language_check(
+    target: Path,
+    expected: dict[str, dict[str, Any]],
+    results: dict[str, dict[str, Any]],
+    results_path: Path,
+    unheard: list[str],
+    *,
+    language: SpeechLanguage,
+    engine: SpeechEngine,
+    second_model: str | None,
+    service_tier: ServiceTier,
+    max_budget_usd: float | None,
+    record_manifest: Path | None,
+    budget: BudgetTracker | None = None,
+    heard_store: HeardClips | None = None,
+) -> list[str]:
+    """Hear failing clips again with `second_model`, stamp the passes and flag the rest.
+
+    A cheap model fails some good clips, so with a second model only its verdict counts for them.
+    Clips no model could hear are named and returned with the flagged ones: they have not passed.
+    """
+    if second_model is not None:
+        again = [
+            key
+            for key, entry in expected.items()
+            if key in unheard
+            or (
+                key in results
+                and results[key]["model"] != second_model
+                and evaluate_language_check(
+                    entry["text"], _heard_from_record(results[key]), language
+                )
+            )
+        ]
+        if again:
+            print(f"Hearing {len(again)} clip(s) again with {second_model}", flush=True)
+        try:
+            _hear_clips(
+                target,
+                again,
+                results,
+                results_path,
+                second_model,
+                service_tier=service_tier,
+                max_budget_usd=max_budget_usd,
+                engine=engine,
+                budget=budget,
+                heard_store=heard_store,
+            )
+        except (DataError, LimitError) as error:
+            # An outage or spent budget must not hide the verdicts that are already in.
+            print(f"Second hearing stopped, run again to resume: {error}", file=sys.stderr)
+        unheard = [
+            key
+            for key in unheard
+            if not _result_is_current(results.get(key), expected[key]["text"])
+        ]
+    if record_manifest is not None:
+        stamped = _stamp_manifest_language_checks(record_manifest, results, language)
+        print(f"Stamped languageCheck on {stamped} passing clips in {record_manifest}", flush=True)
+    flagged = _flag_language_checks(expected, results, language)
+    if unheard:
+        print(f"No verdict, hear again or re-record: {', '.join(unheard)}", flush=True)
+    return flagged + [key for key in unheard if key not in flagged]
 
 
 def language_check(
@@ -1200,77 +1549,65 @@ def language_check(
     engine: SpeechEngine | None = None,
     state_dir: Path | None = None,
     record_manifest: Path | None = None,
+    needs_number_check_only: bool = False,
+    second_model: str | None = None,
+    heard_store: HeardClips | None = None,
 ) -> list[str]:
-    """Run an unhinted spoken-language check on each clip (1 clip/request) and flag mismatches."""
+    """Run an unhinted spoken-language check on each clip (1 clip/request) and flag mismatches.
+
+    `needs_number_check_only` limits the run to clips with digits or maths symbols whose manifest
+    approval lacks a spoken-words-v2 check. `second_model` hears the failing clips once more.
+    """
     active_language = language or LANGUAGE
     active_engine = engine or _DEFAULT_ENGINE
-    expected, is_manifest = _load_clip_targets(target)
+    expected, _ = _load_clip_targets(target)
+    if needs_number_check_only:
+        expected = {
+            k: e for k, e in expected.items() if _clip_lacks_number_check(e, active_language)
+        }
+        print(f"{len(expected)} clips with digits or symbols lack the spoken-words check")
     work_dir = _resolve_state_dir(target, state_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
     results_path = work_dir / "language-check.json"
-    results: dict[str, dict[str, Any]] = (
-        _load_language_check_results(results_path) if results_path.exists() else {}
-    )
-    todo = [key for key in expected if key not in results]
-
-    budget: BudgetTracker | None = None
-    credentials: list[tuple[Tier, str]] | None = None
-    exhausted: set[tuple[Tier, str]] = set()
-    active_model = active_engine.default_language_check_model if model == "auto" else model
-    if todo and isinstance(active_engine, GeminiEngine):
-        budget = BudgetTracker(max_budget_usd)
-        chain = (
-            gemini_speech.LANGUAGE_CHECK_CHAIN
-            if model in ("auto", LANGUAGE_CHECK_MODEL)
-            else (model,)
-        )
-        credentials = live_keys(chain)
-
-    today = datetime.date.today().isoformat()
-    for clip_key in todo:
-        clip_path = target / f"{clip_key}.mp3"
-        if isinstance(active_engine, GeminiEngine):
-            heard_list = active_engine.transcribe_group(
-                [clip_path],
-                None,
-                model,
-                service_tier=service_tier,
-                budget=budget,
-                keys=credentials,
-                exhausted=exhausted,
-            )
-        else:
-            heard_list = active_engine.transcribe_group(
-                [clip_path],
-                None,
-                model,
-                max_budget_usd=max_budget_usd,
-                service_tier=service_tier,
-            )
-        heard = heard_list[0]
-        results[clip_key] = {
-            "transcript": heard.text,
-            "language": heard.language or "",
-            "engine": active_engine.name,
-            "model": active_model,
-            "date": today,
-        }
-        save_review(results_path, results)
-        if len(results) % 25 == 0 or len(results) == len(expected):
-            print(f"{len(results)}/{len(expected)} language-checked", flush=True)
-    if budget is not None and (budget.free_requests or budget.paid_requests):
+    results = _saved_checks(target, expected, results_path, heard_store)
+    todo = [
+        key for key in expected if not _result_is_current(results.get(key), expected[key]["text"])
+    ]
+    if len(todo) > LIVE_CHECK_CLIPS and isinstance(active_engine, GeminiEngine):
         print(
-            f"Estimated language-check spend: ${budget.spent_usd:.4f} "
-            f"(free calls: {budget.free_requests}, paid calls: {budget.paid_requests})",
+            f"{len(todo)} clips one by one will wait on the rate limit; "
+            "language-check-batch-submit is faster",
             file=sys.stderr,
             flush=True,
         )
-    if record_manifest is not None:
-        stamped = _stamp_manifest_language_checks(record_manifest, results, active_language)
-        print(f"Stamped languageCheck on {stamped} passing clips in {record_manifest}", flush=True)
-    elif is_manifest and state_dir is None:
-        pass
-    return _flag_language_checks(expected, results, active_language)
+    budget = BudgetTracker(max_budget_usd) if isinstance(active_engine, GeminiEngine) else None
+    unheard = _hear_clips(
+        target,
+        todo,
+        results,
+        results_path,
+        model,
+        service_tier=service_tier,
+        max_budget_usd=max_budget_usd,
+        engine=active_engine,
+        budget=budget,
+        heard_store=heard_store,
+    )
+    return _finish_language_check(
+        target,
+        expected,
+        results,
+        results_path,
+        unheard,
+        language=active_language,
+        engine=active_engine,
+        second_model=second_model,
+        service_tier=service_tier,
+        max_budget_usd=max_budget_usd,
+        record_manifest=record_manifest,
+        budget=budget,
+        heard_store=heard_store,
+    )
 
 
 def language_check_batch_submit(
@@ -1281,11 +1618,17 @@ def language_check_batch_submit(
     state_dir: Path | None = None,
     language: SpeechLanguage | None = None,
     engine: SpeechEngine | None = None,
-) -> None:
-    """Queue a Paid Batch job (1 clip/row) to run unhinted spoken-language checks."""
+    needs_number_check_only: bool = False,
+    heard_store: HeardClips | None = None,
+) -> float:
+    """Queue a Paid Batch job (1 clip/row) of unhinted checks; returns its estimated USD cost."""
     _require_gemini_engine(engine, "language-check-batch-submit")
     active_language = language or LANGUAGE
     expected, _ = _load_clip_targets(target)
+    if needs_number_check_only:
+        expected = {
+            k: e for k, e in expected.items() if _clip_lacks_number_check(e, active_language)
+        }
     work_dir = _resolve_state_dir(target, state_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
     state_path = work_dir / "language-check-batch.json"
@@ -1296,13 +1639,13 @@ def language_check_batch_submit(
             "use language-check-batch-collect"
         )
     results_path = work_dir / "language-check.json"
-    results: dict[str, dict[str, Any]] = (
-        _load_language_check_results(results_path) if results_path.exists() else {}
-    )
-    todo = [key for key in expected if key not in results]
+    results = _saved_checks(target, expected, results_path, heard_store)
+    todo = [
+        key for key in expected if not _result_is_current(results.get(key), expected[key]["text"])
+    ]
     if not todo:
         print("All clips are already language-checked.")
-        return
+        return 0.0
     total_seconds = sum(
         mp3_seconds((target / f"{clip_key}.mp3").read_bytes(), target / f"{clip_key}.mp3")
         for clip_key in todo
@@ -1317,6 +1660,7 @@ def language_check_batch_submit(
         "model": model,
         "language": active_language.speech_code,
         "keys": todo,
+        "digests": {key: _clip_digest(target, key) for key in todo},
     }
     print(
         f"Submitting {len(todo)} language-check batch row(s) as {display} (est. ${est:.4f})",
@@ -1345,6 +1689,7 @@ def language_check_batch_submit(
     state["job"] = gemini_batch.submit(api, model, display, source)
     save_review(state_path, state)
     print(f"{state['job']} queued. Use language-check-batch-collect to check or collect it.")
+    return est
 
 
 def language_check_batch_collect(
@@ -1355,20 +1700,38 @@ def language_check_batch_collect(
     language: SpeechLanguage | None = None,
     record_manifest: Path | None = None,
     engine: SpeechEngine | None = None,
+    needs_number_check_only: bool = False,
+    second_model: str | None = None,
+    service_tier: ServiceTier = DEFAULT_PAID_SERVICE_TIER,
+    max_budget_usd: float | None = None,
+    heard_store: HeardClips | None = None,
 ) -> list[str]:
-    """Collect a queued spoken-language Batch job, save language-check.json, and flag mismatches."""
+    """Collect a queued spoken-language Batch job, save language-check.json, and flag mismatches.
+
+    Rows without a usable answer do not stop the others from being scored.
+    """
     _require_gemini_engine(engine, "language-check-batch-collect")
     active_language = language or LANGUAGE
     expected, _ = _load_clip_targets(target)
+    if needs_number_check_only:
+        expected = {
+            k: e for k, e in expected.items() if _clip_lacks_number_check(e, active_language)
+        }
     work_dir = _resolve_state_dir(target, state_dir)
     state_path = work_dir / "language-check-batch.json"
     state = read_json(state_path)
-    fields(state, {"display", "model", "keys"}, {"job", "language"}, "language-check batch state")
+    fields(
+        state,
+        {"display", "model", "keys"},
+        {"job", "language", "digests"},
+        "language-check batch state",
+    )
     if (
         not isinstance(state["display"], str)
         or not isinstance(state["model"], str)
         or not isinstance(state["keys"], list)
         or not all(isinstance(k, str) and k for k in state["keys"])
+        or not isinstance(state.get("digests", {}), dict)
     ):
         raise DataError(f"{state_path}: invalid language-check batch state types")
     _validate_batch_language(state, active_language, state_path)
@@ -1389,11 +1752,14 @@ def language_check_batch_collect(
         raise DataError(f"{name}: {status['error'].get('message', 'batch failed')}")
 
     results_path = work_dir / "language-check.json"
-    results: dict[str, dict[str, Any]] = (
-        _load_language_check_results(results_path) if results_path.exists() else {}
-    )
-    pending = set(state["keys"]) - set(results)
-    today = datetime.date.today().isoformat()
+    results = _saved_checks(target, expected, results_path, heard_store)
+    pending = {
+        key
+        for key in state["keys"]
+        if not _result_is_current(results.get(key), expected.get(key, {}).get("text", ""))
+    }
+    heard_now: dict[str, dict[str, Any]] = {}
+    submitted = state.get("digests", {})
     for row in gemini_batch.results(api, status):
         clip_key = row.get("key")
         if not isinstance(clip_key, str) or clip_key not in pending or "error" in row:
@@ -1403,25 +1769,91 @@ def language_check_batch_collect(
                 heard = gemini_speech.parse_transcribe_v1_response(row["response"])
             else:
                 heard = gemini_speech.parse_language_check_response(row["response"])
-        except (KeyError, IndexError, TypeError, ValueError) as error:
+        except (NoVerdict, KeyError, IndexError, TypeError, ValueError) as error:
             print(f"{clip_key}: {error}", file=sys.stderr)
             continue
-        results[clip_key] = {
-            "transcript": heard.text,
-            "language": heard.language or "",
-            "engine": "gemini",
-            "model": state["model"],
-            "date": today,
-        }
+        # The answer is about the recording that was sent, even if the clip changed since.
+        digest = submitted.get(clip_key) or _clip_digest(target, clip_key)
+        heard_now[clip_key] = _result_record(heard, "gemini", state["model"], digest)
         pending.remove(clip_key)
+    current = _saved_hearings(target, heard_now, heard_now)
+    if heard_store is not None:
+        heard_store.save(LANGUAGE_CHECK, current)
+    pending |= heard_now.keys() - current.keys()
+    results |= current
     save_review(results_path, results)
-    if pending:
-        raise DataError(f"No usable Batch language-check result for: {', '.join(sorted(pending))}")
-    if record_manifest is not None:
-        stamped = _stamp_manifest_language_checks(record_manifest, results, active_language)
-        print(f"Stamped languageCheck on {stamped} passing clips in {record_manifest}", flush=True)
-    return _flag_language_checks(expected, results, active_language)
+    return _finish_language_check(
+        target,
+        expected,
+        results,
+        results_path,
+        [key for key in expected if key in pending],
+        language=active_language,
+        engine=engine or _DEFAULT_ENGINE,
+        second_model=second_model,
+        service_tier=service_tier,
+        max_budget_usd=max_budget_usd,
+        record_manifest=record_manifest,
+        heard_store=heard_store,
+    )
 
+
+def audit(state_dir: Path, *, max_budget_usd: float | None, second_model: str) -> int:
+    """Check every bundled clip of every app, hearing only recordings with no saved answer.
+
+    The first run queues those, later runs with the same `state_dir` collect them. Returns 0 only
+    when every app is collected and all its clips passed.
+    """
+    app_ids = [app.id for app in registry().apps]
+    left = max_budget_usd
+    status = 0
+    for position, app_id in enumerate(app_ids):
+        language = languages.speech_for_app(app_id)
+        target, work_dir = audio_dir(app_id), state_dir / app_id
+        heard_store = heard_clips(app_id)
+        print(f"== {app_id}", flush=True)
+        queued = (work_dir / "language-check-batch.json").exists()
+        if not queued:
+            spent = language_check_batch_submit(
+                target,
+                max_budget_usd=left,
+                state_dir=work_dir,
+                language=language,
+                heard_store=heard_store,
+            )
+            left = None if left is None else max(0.0, left - spent)
+            if spent:
+                status = 1
+                continue
+        # Each app's second hearing gets an equal share, so all of them stay within the budget.
+        share = None if left is None else left / (len(app_ids) - position)
+        # With nothing queued every clip already has an answer, so the live check only scores them.
+        score = functools.partial(
+            language_check_batch_collect if queued else language_check, target
+        )
+        flagged = score(
+            state_dir=work_dir,
+            language=language,
+            second_model=second_model,
+            max_budget_usd=share,
+            heard_store=heard_store,
+        )
+        left = None if left is None or share is None else left - share
+        if flagged:
+            print(f"Re-record or review: {', '.join(flagged)}", file=sys.stderr)
+        still_running = queued and not (work_dir / "language-check.json").exists()
+        if flagged or still_running:
+            status = 1
+    return status
+
+
+# Above this many clips a live check mostly waits on the per-minute limit (#285).
+LIVE_CHECK_CLIPS = 25
+SECOND_MODEL = "gemini-3.8-flash"
+SECOND_MODEL_HELP = f"hear failing clips once more with this model (default: {SECOND_MODEL})"
+NEEDS_NUMBER_HELP = (
+    "only clips with digits or maths symbols whose manifest languageCheck is not spoken-words-v2"
+)
 
 RPM_HELP = (
     "requests per minute; default: 60%% of the stored limit for the model "
@@ -1512,6 +1944,7 @@ def main() -> int:
     lang_check.add_argument("--model", default="auto", help="audio model (default: 3.5-flash-lite)")
     lang_check.add_argument("--rpm", type=float, help=RPM_HELP)
     lang_check.add_argument("--state-dir", type=Path, help="folder for language-check.json")
+    lang_check.add_argument("--needs-number-check", action="store_true", help=NEEDS_NUMBER_HELP)
     lang_check.add_argument(
         "--record-manifest", type=Path, help="stamp languageCheck on passing clips in this manifest"
     )
@@ -1522,6 +1955,7 @@ def main() -> int:
         help="paid-tier service tier after Free tier is exhausted (default: flex, 50%% off)",
     )
     lang_check.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
+    lang_check.add_argument("--second-model", nargs="?", const=SECOND_MODEL, help=SECOND_MODEL_HELP)
 
     lang_sub = commands.add_parser(
         "language-check-batch-submit",
@@ -1530,6 +1964,7 @@ def main() -> int:
     lang_sub.add_argument("target", type=Path, help="review folder or app audio folder")
     lang_sub.add_argument("--model", default=LANGUAGE_CHECK_MODEL, help="a Gemini audio model")
     lang_sub.add_argument("--state-dir", type=Path, help="folder for language-check batch state")
+    lang_sub.add_argument("--needs-number-check", action="store_true", help=NEEDS_NUMBER_HELP)
     lang_sub.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
 
     lang_col = commands.add_parser(
@@ -1539,9 +1974,21 @@ def main() -> int:
     lang_col.add_argument("target", type=Path, help="review folder or app audio folder")
     lang_col.add_argument("--state-dir", type=Path, help="folder used in submit")
     lang_col.add_argument("--job", help="batches/… name, if submit lost the response")
+    lang_col.add_argument("--needs-number-check", action="store_true", help=NEEDS_NUMBER_HELP)
     lang_col.add_argument(
         "--record-manifest", type=Path, help="stamp languageCheck on passing clips in this manifest"
     )
+
+    lang_col.add_argument("--second-model", nargs="?", const=SECOND_MODEL, help=SECOND_MODEL_HELP)
+    lang_col.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
+
+    auditing = commands.add_parser(
+        "audit",
+        help="check every bundled clip, hearing only new recordings: run to queue, again to collect",
+    )
+    auditing.add_argument("state_dir", type=Path, help="a new folder for this audit")
+    auditing.add_argument("--second-model", default=SECOND_MODEL, help=SECOND_MODEL_HELP)
+    auditing.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
 
     submission = commands.add_parser(
         "batch-submit",
@@ -1582,12 +2029,17 @@ def main() -> int:
         )
     args = parser.parse_args()
     try:
+        if args.command == "audit":
+            return audit(
+                args.state_dir, max_budget_usd=args.max_budget_usd, second_model=args.second_model
+            )
         active_language = languages.speech_for_app(args.app)
         use_language(active_language)
         if args.command == "check":
             check(args.audio_dir or audio_dir(args.app), active_language)
             return 0
         active_engine = get_engine(args.engine)
+        heard_store = heard_clips(args.app)
         if args.command == "batch-collect":
             batch_collect(args.output, args.job, language=active_language, engine=active_engine)
         elif args.command == "batch-submit":
@@ -1606,10 +2058,15 @@ def main() -> int:
                 max_budget_usd=args.max_budget_usd,
                 language=active_language,
                 engine=active_engine,
+                heard_store=heard_store,
             )
         elif args.command == "transcribe-batch-collect":
             flagged = transcribe_batch_collect(
-                args.review, args.job, language=active_language, engine=active_engine
+                args.review,
+                args.job,
+                language=active_language,
+                engine=active_engine,
+                heard_store=heard_store,
             )
             if flagged:
                 print(f"Regenerate or review: {', '.join(flagged)}", file=sys.stderr)
@@ -1624,6 +2081,7 @@ def main() -> int:
                 max_budget_usd=args.max_budget_usd,
                 language=active_language,
                 engine=active_engine,
+                heard_store=heard_store,
             )
             if flagged:
                 print(f"Regenerate or review: {', '.join(flagged)}", file=sys.stderr)
@@ -1640,6 +2098,9 @@ def main() -> int:
                 engine=active_engine,
                 state_dir=args.state_dir,
                 record_manifest=args.record_manifest,
+                needs_number_check_only=args.needs_number_check,
+                second_model=args.second_model,
+                heard_store=heard_store,
             )
             if flagged:
                 print(f"Flagged by language check: {', '.join(flagged)}", file=sys.stderr)
@@ -1652,6 +2113,8 @@ def main() -> int:
                 state_dir=args.state_dir,
                 language=active_language,
                 engine=active_engine,
+                needs_number_check_only=args.needs_number_check,
+                heard_store=heard_store,
             )
         elif args.command == "language-check-batch-collect":
             flagged = language_check_batch_collect(
@@ -1661,6 +2124,10 @@ def main() -> int:
                 language=active_language,
                 record_manifest=args.record_manifest,
                 engine=active_engine,
+                needs_number_check_only=args.needs_number_check,
+                second_model=args.second_model,
+                max_budget_usd=args.max_budget_usd,
+                heard_store=heard_store,
             )
             if flagged:
                 print(f"Flagged by language check: {', '.join(flagged)}", file=sys.stderr)

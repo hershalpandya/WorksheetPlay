@@ -21,6 +21,7 @@ from typing import Any, Literal
 from urllib.error import HTTPError
 from zoneinfo import ZoneInfo
 
+from file_lock import lock_file
 from gemini_credentials import Tier
 
 # Per-minute rates follow https://aistudio.google.com/docs/rate-limits#current-rate-limits
@@ -429,15 +430,7 @@ def wait_for_slot(
     try:
         STATE_DIR.mkdir(parents=True, exist_ok=True)
         with _state_path("pace", model, tier).open("a+") as slot_file:
-            if sys.platform == "win32":
-                import msvcrt
-
-                slot_file.seek(0)
-                msvcrt.locking(slot_file.fileno(), msvcrt.LK_LOCK, 1)
-            else:
-                import fcntl
-
-                fcntl.flock(slot_file, fcntl.LOCK_EX)
+            lock_file(slot_file)
             slot_file.seek(0)
             with contextlib.suppress(ValueError, OverflowError):
                 delay = max(delay, float(slot_file.read() or 0) - time.time())

@@ -135,6 +135,7 @@ DUTCH = SpeechLanguage(
     lookalikes=DUTCH_LOOKALIKES,
     risky_alone=DUTCH_RISKY_ALONE,
     carrier_prefix="Goedendag allemaal.",
+    number_words=DUTCH_NUMBER_WORDS,
 )
 
 

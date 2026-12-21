@@ -20,9 +20,9 @@ MP3_FRAME = bytes.fromhex("fff364c4") + bytes(140)
 
 
 def heard_records(heard: dict[str, str]) -> dict[str, dict[str, str]]:
-    """transcripts.json entries for clips whose bytes are MP3_FRAME * 40."""
+    """transcripts.json entries, each heard alone, for clips whose bytes are MP3_FRAME * 40."""
     digest = hashlib.sha256(MP3_FRAME * 40).hexdigest()
-    return {key: {"text": text, "sha256": digest} for key, text in heard.items()}
+    return {key: {"text": text, "sha256": digest, "alone": "yes"} for key, text in heard.items()}
 
 
 class SpeechLanguageTest(unittest.TestCase):

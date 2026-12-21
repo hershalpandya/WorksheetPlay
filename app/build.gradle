@@ -97,6 +97,8 @@ def languagePackFiles = rootProject.fileTree('scripts/language_packs') {
 def readAloudScriptInputs = files(
     rootProject.file('scripts/read_aloud.py'),
     rootProject.file('scripts/audio_clip.py'),
+    rootProject.file('scripts/heard_clips.py'),
+    rootProject.file('scripts/file_lock.py'),
     rootProject.file('scripts/languages.py'),
     rootProject.file('scripts/app_registry.py'),
     rootProject.file('scripts/jsonio.py'),
@@ -104,6 +106,8 @@ def readAloudScriptInputs = files(
     rootProject.file('scripts/gemini_batch.py'),
     rootProject.file('scripts/gemini_credentials.py'),
     rootProject.file('scripts/gemini_limits.py'),
+    rootProject.file('scripts/gemini_speech.py'),
+    rootProject.file('scripts/speech_engine.py'),
     appRegistryFile,
     languagePackFiles,
 )
@@ -182,6 +186,7 @@ builtApps.each { app ->
         }
     def checkReadAloud = tasks.register("check${name}ReadAloud", Exec) {
         inputs.dir(audio)
+        inputs.file(file("src/${flavor}/heard-clips.json")).optional()
         inputs.files(readAloudScriptInputs)
         workingDir rootProject.projectDir
         commandLine pythonCommand, rootProject.file("scripts/read_aloud.py"), "check", "--app", app.id,

@@ -168,6 +168,7 @@ INDIAN_ENGLISH = SpeechLanguage(
     lookalikes=ENGLISH_LOOKALIKES,
     risky_alone=ENGLISH_RISKY_ALONE,
     carrier_prefix="Hello everyone.",
+    number_words=ENGLISH_SMALL_NUMBERS,
 )
 
 

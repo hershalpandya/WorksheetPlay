@@ -80,6 +80,15 @@ Follow this priority order on every job:
 - Keep live TTS batches at 600 characters (inner pauses like « … » or worked examples go alone),
   pack 8 clips per STT request, and never resubmit a pending Batch folder.
 - Always run both `transcribe` and `language-check` on every TTS batch before bundling.
+- Use Batch for more than about 25 clips: live checks wait on the per-minute limit.
+- Never call a clip bad on one hearing. Pass `--second-model` to `language-check` or
+  `language-check-batch-collect`, so `gemini-3.8-flash` hears the failures again.
+- Run the apps side by side: every process shares one locked pace file.
+- Never pay to hear a recording twice: every speech-to-text answer is saved per clip in
+  `app/src/<flavor>/heard-clips.json`, and the commands skip a recording found there. Commit that
+  file with the clips, and score its transcripts when a check changes.
+- `read_aloud.py audit <new folder>` checks every bundled clip before a release and hears only
+  recordings without a saved answer. Hearing all 5,961 cost about $0.31 on 21 December 2026.
 
 ## 4. Record
 

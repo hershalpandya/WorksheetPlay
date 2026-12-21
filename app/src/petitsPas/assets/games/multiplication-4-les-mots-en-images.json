@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-4-les-mots-en-images",
-  "revision": 5,
+  "revision": 6,
   "year": "P2",
   "type": "tap-to-choose",
   "title": "4. Les mots de la multiplication",
@@ -304,8 +304,8 @@
       }
     },
     {
-      "prompt": "Complète : 2 × 3 se lit « 2 … 3 ».",
-      "visualRows": [],
+      "prompt": "Regarde le calcul écrit. Quel mot lit-on à la place du signe ?",
+      "visualRows": ["2 × 3"],
       "choices": ["égal", "plus", "fois"],
       "answer": "fois",
       "correctFeedback": "Oui, le signe × se lit « fois ».",
@@ -316,8 +316,8 @@
       },
       "variations": [
         {
-          "prompt": "Complète : 4 × 2 se lit « 4 … 2 ».",
-          "visualRows": [],
+          "prompt": "Observe le calcul écrit. Quel mot se lit entre les deux nombres ?",
+          "visualRows": ["4 × 2"],
           "choices": ["plus", "moins", "fois"],
           "answer": "fois",
           "correctFeedback": "Oui, le signe × se lit « fois ».",
@@ -328,7 +328,7 @@
           },
           "presentation": {
             "prompt": {
-              "clip": "game-multiplication-4-les-mots-en-images-prompt-14"
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-32"
             },
             "correctFeedback": {
               "clip": "game-multiplication-4-les-mots-en-images-correct-10"
@@ -339,8 +339,8 @@
           }
         },
         {
-          "prompt": "Complète : 3 × 5 se lit « 3 … 5 ».",
-          "visualRows": [],
+          "prompt": "Regarde le calcul écrit. Comment lit-on le signe entre les deux nombres ?",
+          "visualRows": ["3 × 5"],
           "choices": ["moins", "égal", "fois"],
           "answer": "fois",
           "correctFeedback": "Oui, le signe × se lit « fois ».",
@@ -351,7 +351,7 @@
           },
           "presentation": {
             "prompt": {
-              "clip": "game-multiplication-4-les-mots-en-images-prompt-15"
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-33"
             },
             "correctFeedback": {
               "clip": "game-multiplication-4-les-mots-en-images-correct-10"
@@ -364,7 +364,7 @@
       ],
       "presentation": {
         "prompt": {
-          "clip": "game-multiplication-4-les-mots-en-images-prompt-13"
+          "clip": "game-multiplication-4-les-mots-en-images-prompt-31"
         },
         "correctFeedback": {
           "clip": "game-multiplication-4-les-mots-en-images-correct-10"

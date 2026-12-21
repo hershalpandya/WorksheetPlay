@@ -54,6 +54,7 @@ touch \
   app/src/kleineStapjes/res/values/strings.xml \
   app/src/kleineStapjes/assets/audio/clip.mp3 \
   app/src/littleSteps/assets/audio/clip.mp3 \
+  app/src/littleSteps/heard-clips.json \
   config/apps.json \
   docs/guide.md \
   pyproject.toml \
@@ -152,6 +153,12 @@ echo clip >> app/src/littleSteps/assets/audio/clip.mp3
 echo clip >> app/src/kleineStapjes/assets/audio/clip.mp3
 git add app/src/littleSteps/assets/audio/clip.mp3 app/src/kleineStapjes/assets/audio/clip.mp3
 assert_plan "audio-edits" $'uv run --locked python scripts/read_aloud.py check --app kleine-stapjes\nuv run --locked python scripts/read_aloud.py check --app little-steps'
+reset_index
+
+# Saved speech-to-text answers run the same check.
+echo heard >> app/src/littleSteps/heard-clips.json
+git add app/src/littleSteps/heard-clips.json
+assert_plan "saved-hearings" 'uv run --locked python scripts/read_aloud.py check --app little-steps'
 reset_index
 
 # Art edit runs game_art check; diagram edit runs game_art check and diagram verify.

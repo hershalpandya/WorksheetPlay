@@ -189,6 +189,7 @@ FRENCH = SpeechLanguage(
     lookalikes=FRENCH_LOOKALIKES,
     risky_alone=FRENCH_RISKY_ALONE,
     carrier_prefix="Bonjour, les amis.",
+    number_words={**FRENCH_NUMBER_WORDS, "dix sept": "17", "dix huit": "18", "dix neuf": "19"},
 )
 
 

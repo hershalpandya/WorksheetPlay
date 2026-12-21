@@ -27,6 +27,11 @@ def main() -> int:
         help="skip slow whole-corpus media and diagram re-audit tests",
     )
     args = parser.parse_args()
+    # No test may reach a real Gemini key: it would spend money here and fail in CI (#285).
+    for name in ("GEMINI_API_KEY", "GEMINI_FREE_API_KEY"):
+        os.environ.pop(name, None)
+    for name in ("GEMINI_KEYCHAIN_ITEM", "GEMINI_FREE_KEYCHAIN_ITEM"):
+        os.environ[name] = "no key in tests"
     if args.fast:
         os.environ["APPFORKIDS_FAST_TESTS"] = "1"
     tests_dir = Path(__file__).resolve().parents[1] / "tests"

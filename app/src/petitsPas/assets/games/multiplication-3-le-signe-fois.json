@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-3-le-signe-fois",
-  "revision": 3,
+  "revision": 4,
   "year": "P2",
   "type": "tap-to-choose",
   "title": "3. Le signe ×",
@@ -301,23 +301,23 @@
       }
     },
     {
-      "prompt": "Comment lit-on « 3 × 5 » ?",
-      "visualRows": [],
+      "prompt": "Regarde le calcul écrit. Comment le lit-on ?",
+      "visualRows": ["3 × 5"],
       "choices": ["3 plus 5", "3 moins 5", "3 fois 5"],
       "answer": "3 fois 5",
       "correctFeedback": "Oui, le signe × se lit « fois ». 3 × 5, c’est 3 fois 5.",
       "retryFeedback": "Le signe + se lit « plus ». Cherche le mot pour le signe ×.",
       "variations": [
         {
-          "prompt": "Comment lit-on « 2 × 4 » ?",
-          "visualRows": [],
+          "prompt": "Regarde le calcul écrit. Quelle lecture est la bonne ?",
+          "visualRows": ["2 × 4"],
           "choices": ["2 moins 4", "2 plus 4", "2 fois 4"],
           "answer": "2 fois 4",
           "correctFeedback": "Oui, le signe × se lit « fois ». 2 × 4, c’est 2 fois 4.",
           "retryFeedback": "Le signe + se lit « plus ». Cherche le mot pour le signe ×.",
           "presentation": {
             "prompt": {
-              "clip": "game-multiplication-3-le-signe-fois-prompt-12"
+              "clip": "game-multiplication-3-le-signe-fois-prompt-30"
             },
             "correctFeedback": {
               "clip": "game-multiplication-3-le-signe-fois-correct-14"
@@ -328,15 +328,15 @@
           }
         },
         {
-          "prompt": "Comment lit-on « 4 × 6 » ?",
-          "visualRows": [],
+          "prompt": "Observe le calcul écrit. Comment le dit-on avec des mots ?",
+          "visualRows": ["4 × 6"],
           "choices": ["4 moins 6", "4 plus 6", "4 fois 6"],
           "answer": "4 fois 6",
           "correctFeedback": "Oui, le signe × se lit « fois ». 4 × 6, c’est 4 fois 6.",
           "retryFeedback": "Le signe + se lit « plus ». Cherche le mot pour le signe ×.",
           "presentation": {
             "prompt": {
-              "clip": "game-multiplication-3-le-signe-fois-prompt-13"
+              "clip": "game-multiplication-3-le-signe-fois-prompt-31"
             },
             "correctFeedback": {
               "clip": "game-multiplication-3-le-signe-fois-correct-15"
@@ -349,7 +349,7 @@
       ],
       "presentation": {
         "prompt": {
-          "clip": "game-multiplication-3-le-signe-fois-prompt-11"
+          "clip": "game-multiplication-3-le-signe-fois-prompt-29"
         },
         "correctFeedback": {
           "clip": "game-multiplication-3-le-signe-fois-correct-13"
@@ -431,23 +431,23 @@
       }
     },
     {
-      "prompt": "2 + 2 + 2 + 2 = 8. Quelle multiplication fait 8 ?",
-      "visualRows": [],
+      "prompt": "Regarde l’addition écrite. Quelle multiplication va avec elle ?",
+      "visualRows": ["2 + 2 + 2 + 2 = 8"],
       "choices": ["4 × 2", "4 + 2", "2 × 2"],
       "answer": "4 × 2",
       "correctFeedback": "Oui, 4 fois 2, c’est 4 × 2 = 8.",
       "retryFeedback": "Compte combien de fois tu vois le nombre 2 dans l’addition.",
       "variations": [
         {
-          "prompt": "5 + 5 + 5 = 15. Quelle multiplication fait 15 ?",
-          "visualRows": [],
+          "prompt": "Observe l’addition écrite. Quelle multiplication lui correspond ?",
+          "visualRows": ["5 + 5 + 5 = 15"],
           "choices": ["3 × 5", "3 + 5", "5 × 5"],
           "answer": "3 × 5",
           "correctFeedback": "Oui, 3 fois 5, c’est 3 × 5 = 15.",
           "retryFeedback": "Compte combien de fois tu vois le nombre 5 dans l’addition.",
           "presentation": {
             "prompt": {
-              "clip": "game-multiplication-3-le-signe-fois-prompt-18"
+              "clip": "game-multiplication-3-le-signe-fois-prompt-33"
             },
             "correctFeedback": {
               "clip": "game-multiplication-3-le-signe-fois-correct-20"
@@ -458,15 +458,15 @@
           }
         },
         {
-          "prompt": "3 + 3 + 3 + 3 + 3 = 15. Quelle multiplication fait 15 ?",
-          "visualRows": [],
+          "prompt": "Lis l’addition écrite. Quelle multiplication dit la même chose ?",
+          "visualRows": ["3 + 3 + 3 + 3 + 3 = 15"],
           "choices": ["5 × 3", "5 + 3", "3 × 3"],
           "answer": "5 × 3",
           "correctFeedback": "Oui, 5 fois 3, c’est 5 × 3 = 15.",
           "retryFeedback": "Compte combien de fois tu vois le nombre 3 dans l’addition.",
           "presentation": {
             "prompt": {
-              "clip": "game-multiplication-3-le-signe-fois-prompt-19"
+              "clip": "game-multiplication-3-le-signe-fois-prompt-34"
             },
             "correctFeedback": {
               "clip": "game-multiplication-3-le-signe-fois-correct-21"
@@ -479,7 +479,7 @@
       ],
       "presentation": {
         "prompt": {
-          "clip": "game-multiplication-3-le-signe-fois-prompt-17"
+          "clip": "game-multiplication-3-le-signe-fois-prompt-32"
         },
         "correctFeedback": {
           "clip": "game-multiplication-3-le-signe-fois-correct-19"

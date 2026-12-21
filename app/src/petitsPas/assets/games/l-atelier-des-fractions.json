@@ -166,18 +166,18 @@
           "clip": "game-l-atelier-des-fractions-q3-correct"
         },
         "prompt": {
-          "clip": "game-l-atelier-des-fractions-q3-prompt"
+          "clip": "game-l-atelier-des-fractions-variation-audio-81"
         },
         "retryFeedback": {
           "clip": "game-l-atelier-des-fractions-q3-retry"
         }
       },
-      "prompt": "Sur la bande, deux petites cases font un quart. Quelle fraction en huitièmes montre la partie noire ?",
+      "prompt": "Sur la bande, chaque petite case vaut un huitième. Quelle fraction en huitièmes montre la partie noire ?",
       "retryFeedback": "Pour écrire la fraction en huitièmes, compte les petites cases noires.",
       "visualRows": ["■ ■ □ □ □ □ □ □"],
       "variations": [
         {
-          "prompt": "Sur la bande, quatre petites cases font un demi. Quelle fraction en huitièmes montre la partie noire ?",
+          "prompt": "Sur la bande, chaque petite case vaut un huitième. Quelle fraction en huitièmes montre la partie noire ?",
           "visualRows": ["■ ■ ■ ■ □ □ □ □"],
           "choices": ["8/8", "2/8", "4/8"],
           "answer": "4/8",
@@ -188,7 +188,7 @@
               "clip": "game-l-atelier-des-fractions-q3-retry"
             },
             "prompt": {
-              "clip": "game-l-atelier-des-fractions-variation-audio-79"
+              "clip": "game-l-atelier-des-fractions-variation-audio-81"
             },
             "correctFeedback": {
               "clip": "game-l-atelier-des-fractions-variation-audio-80"
@@ -217,22 +217,22 @@
       ]
     },
     {
-      "answer": "1/2",
-      "choices": ["1/4", "1/2", "1/8"],
-      "correctFeedback": "Tu as trouvé l’autre moitié de la tasse.",
+      "answer": "3/4",
+      "choices": ["1/4", "3/4", "1/2"],
+      "correctFeedback": "Tu as trouvé les trois quarts qui manquent pour remplir la tasse.",
       "presentation": {
         "correctFeedback": {
-          "clip": "game-l-atelier-des-fractions-q4-correct"
+          "clip": "game-l-atelier-des-fractions-correct-2"
         },
         "prompt": {
-          "clip": "game-l-atelier-des-fractions-q4-prompt"
+          "clip": "game-l-atelier-des-fractions-prompt-2"
         },
         "retryFeedback": {
-          "clip": "game-l-atelier-des-fractions-q4-retry"
+          "clip": "game-l-atelier-des-fractions-hint-1"
         }
       },
-      "prompt": "La tasse est à moitié pleine. Quelle fraction de la tasse faut-il encore verser ?",
-      "retryFeedback": "Imagine la tasse coupée en deux moitiés de même capacité.",
+      "prompt": "La tasse est remplie au quart. Quelle fraction de la tasse faut-il encore verser pour la remplir ?",
+      "retryFeedback": "Imagine la tasse coupée en quatre parts de même capacité. Compte celles qui restent vides.",
       "visualRows": [],
       "variations": [
         {
@@ -255,21 +255,21 @@
           }
         },
         {
-          "prompt": "Le pot est rempli de 4/8. Quelle fraction du pot faut-il encore verser pour le remplir ?",
+          "prompt": "Le pot est rempli de 5/8. Quelle fraction du pot faut-il encore verser pour le remplir ?",
           "visualRows": [],
-          "choices": ["4/8", "1/8", "8/8"],
-          "answer": "4/8",
-          "correctFeedback": "Tu as trouvé les 4 huitièmes qui manquent pour remplir le pot.",
+          "choices": ["3/8", "1/8", "5/8"],
+          "answer": "3/8",
+          "correctFeedback": "Tu as trouvé les 3 huitièmes qui manquent pour remplir le pot.",
           "retryFeedback": "Imagine le pot coupé en huit parts de même capacité. Compte celles qui restent vides.",
           "presentation": {
             "prompt": {
-              "clip": "game-l-atelier-des-fractions-variation-audio-30"
+              "clip": "game-l-atelier-des-fractions-prompt-1"
             },
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-variation-audio-85"
             },
             "correctFeedback": {
-              "clip": "game-l-atelier-des-fractions-variation-audio-86"
+              "clip": "game-l-atelier-des-fractions-correct-1"
             }
           }
         }
@@ -1238,7 +1238,7 @@
       ]
     }
   ],
-  "revision": 10,
+  "revision": 11,
   "schemaVersion": 2,
   "title": "L’atelier des fractions",
   "type": "tap-to-choose",
