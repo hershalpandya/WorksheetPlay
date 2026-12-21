@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "les-pronoms-en-images",
+  "revision": 1,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "Les pronoms en images",
+  "objective": "Trouve le pronom qui manque.",
+  "instructions": "Lis la phrase. Touche le pronom qui manque.",
+  "workedExample": "Exemple : moi, je lis.",
+  "completionMessage": "Bravo, tu as trouvé les pronoms !",
+  "questions": [
+    {
+      "prompt": "Sami dit : « Moi, … dessine. » Quel pronom manque ?",
+      "visualRows": [],
+      "choices": ["tu", "je", "elles"],
+      "answer": "je",
+      "correctFeedback": "Oui ! On parle de soi : moi, je dessine.",
+      "retryFeedback": "Sami parle de soi. Quel pronom dis-tu quand tu parles de toi ?",
+      "picture": {
+        "art": "games/cj-moi",
+        "description": "Un garçon se montre du doigt."
+      }
+    },
+    {
+      "prompt": "Hugo dit : « Moi, … chante. » Quel pronom manque ?",
+      "visualRows": [],
+      "choices": ["tu", "je", "elles"],
+      "answer": "je",
+      "correctFeedback": "Oui ! On parle de soi : moi, je chante.",
+      "retryFeedback": "Hugo parle de soi. Quel pronom dis-tu quand tu parles de toi ?",
+      "picture": {
+        "art": "games/cj-moi",
+        "description": "Un garçon se montre du doigt."
+      }
+    }
+  ],
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["conjugation"]
+    }
+  ],
+  "vocabularyVersion": 4
+}

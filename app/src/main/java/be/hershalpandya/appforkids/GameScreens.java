@@ -192,8 +192,7 @@ final class GameScreens {
                   }),
               last ? "finish" : "next");
     }
-    if (round.questionIndex() > 0) previousButton(task, round.questionIndex() - 1);
-    catalogueButton(task);
+    navigation(task, round.questionIndex() - 1);
   }
 
   /** Words longer than a short number would break mid-word in a row of three (#96). */
@@ -226,18 +225,46 @@ final class GameScreens {
     }
   }
 
-  /** « Question précédente »: opens an earlier question to look at, away from the answers. */
-  private void previousButton(LinearLayout task, int position) {
-    Button previous =
-        views.makeButton(
-            context.getString(R.string.previous_question),
-            navigationSize(),
-            false,
-            () -> {
-              if (host.screen() == Screen.ROUND) host.review(position);
-            });
-    views.add(task, views.withSymbol(previous, R.drawable.symbol_back), 28);
-    host.speakers().add(previous, "previous-question");
+  /**
+   * « Question précédente », when there is one at {@code previous}, and the way out, away from the
+   * answers. Beside each other at normal text on a tablet's width, so a picture above them does not
+   * push the way out off the screen (#285); enlarged words need the full width each.
+   */
+  private void navigation(LinearLayout task, int previous) {
+    if (previous < 0) {
+      catalogueButton(task);
+      return;
+    }
+    Button back =
+        views.withSymbol(
+            views.makeButton(
+                context.getString(R.string.previous_question),
+                navigationSize(),
+                false,
+                () -> {
+                  if (host.screen() == Screen.ROUND) host.review(previous);
+                }),
+            R.drawable.symbol_back);
+    // Below this width, half a pane is too narrow for the longest word beside its symbol and 🔊.
+    if (context.getResources().getConfiguration().screenWidthDp < 1100
+        || context.getResources().getConfiguration().fontScale >= Views.LARGE_TEXT) {
+      views.add(task, back, 28);
+      host.speakers().add(back, "previous-question");
+      catalogueButton(task);
+      return;
+    }
+    LinearLayout row = new LinearLayout(context);
+    row.setOrientation(LinearLayout.HORIZONTAL);
+    row.setGravity(Gravity.CENTER_VERTICAL);
+    row.setBaselineAligned(false);
+    views.add(task, row, 28);
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
+    params.setMarginEnd(views.dp(12));
+    row.addView(back, params);
+    Button catalogue = catalogue();
+    row.addView(catalogue, new LinearLayout.LayoutParams(0, -2, 1));
+    host.speakers().add(back, "previous-question");
+    host.speakers().add(catalogue, "back-to-catalogue");
   }
 
   private int navigationSize() {
@@ -302,8 +329,7 @@ final class GameScreens {
               else host.review(position + 1);
             });
     host.speakers().add(next, backToQuestion ? "back-to-question" : "next-question");
-    if (position > 0) previousButton(task, position - 1);
-    catalogueButton(task);
+    navigation(task, position - 1);
   }
 
   /**
@@ -393,19 +419,19 @@ final class GameScreens {
 
   /** The way out of a game, set well apart from the answers above it (R5). */
   void catalogueButton(LinearLayout content) {
-    int size =
-        context.getResources().getConfiguration().screenWidthDp <= 1000
-                && context.getResources().getConfiguration().fontScale >= 1.5f
-            ? 16
-            : 20;
-    Button back =
+    Button back = catalogue();
+    views.add(content, back, 40);
+    host.speakers().add(back, "back-to-catalogue");
+  }
+
+  private Button catalogue() {
+    return views.withSymbol(
         views.makeButton(
             context.getString(R.string.back_to_catalogue),
-            size,
+            navigationSize(),
             false,
-            () -> host.show(Screen.CATALOGUE));
-    views.add(content, views.withSymbol(back, R.drawable.symbol_back), 40);
-    host.speakers().add(back, "back-to-catalogue");
+            () -> host.show(Screen.CATALOGUE)),
+        R.drawable.symbol_back);
   }
 
   /**
@@ -467,14 +493,14 @@ final class GameScreens {
     if (question.picture == null && question.cakeDiagrams.isEmpty()) return;
     if (visual == null) visual = views.card(task, c.task());
     if (question.picture != null) {
-      boolean largeText = context.getResources().getConfiguration().fontScale >= 1.3f;
+      boolean largeText = context.getResources().getConfiguration().fontScale >= Views.LARGE_TEXT;
       views.picture(visual, question.picture, largeText ? 170 : 230);
     }
     if (!question.cakeDiagrams.isEmpty()) {
       LinearLayout cakes = new LinearLayout(context);
       cakes.setGravity(Gravity.CENTER);
       // Large like the counting stars; smaller with enlarged words so the answers stay beside them.
-      boolean largeText = context.getResources().getConfiguration().fontScale >= 1.3f;
+      boolean largeText = context.getResources().getConfiguration().fontScale >= Views.LARGE_TEXT;
       int height =
           question.cakeDiagrams.size() == 1 ? (largeText ? 170 : 230) : (largeText ? 120 : 160);
       for (CakeDiagram cake : question.cakeDiagrams) {
@@ -500,7 +526,10 @@ final class GameScreens {
     }
     int count = objects.length();
     // Smaller when the words are enlarged, so the task still fits beside its answers.
-    int size = context.getResources().getConfiguration().fontScale >= 1.3f || count > 5 ? 56 : 76;
+    int size =
+        context.getResources().getConfiguration().fontScale >= Views.LARGE_TEXT || count > 5
+            ? 56
+            : 76;
     StarFrame stars = new StarFrame(context, star, count, views.dp(size), views.dp(6), views.dp(4));
     stars.setContentDescription(row);
     stars.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);

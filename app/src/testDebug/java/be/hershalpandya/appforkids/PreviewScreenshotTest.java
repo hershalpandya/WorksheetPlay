@@ -67,6 +67,42 @@ public final class PreviewScreenshotTest {
     }
   }
 
+  /** Two cards sorted into one basket show whole, not cut off at the board's edge (#285). */
+  @Test
+  public void fullBasket() throws IOException {
+    Path draft =
+        RuntimeEnvironment.getApplication().getFilesDir().toPath().resolve("worksheet-draft.json");
+    Files.copy(Path.of("..", "tests", "fixtures", "les-nombres-a-ranger.json"), draft);
+    try {
+      AppScreens app = new AppScreens(device).launch().tap("Les nombres à ranger").tap("Jouer");
+      app.tap("7").tap("5 ou plus").tap("5").tap("5 ou plus");
+      if (device == Device.TABLET_100 || device == Device.TABLET_130) {
+        app.textOnFirstScreen("✓ 7").textOnFirstScreen("✓ 5");
+      }
+      app.capture("sorting-full-basket");
+    } finally {
+      Files.delete(draft);
+    }
+  }
+
+  /** A picture above the way back and the way out, which stay in sight at normal text (#285). */
+  @Test
+  public void pictureQuestion() throws IOException {
+    Path draft =
+        RuntimeEnvironment.getApplication().getFilesDir().toPath().resolve("worksheet-draft.json");
+    Files.copy(Path.of("..", "tests", "fixtures", "les-pronoms-en-images.json"), draft);
+    try {
+      AppScreens app = new AppScreens(device).launch().tap("Les pronoms en images").tap("Jouer");
+      app.tap("je").tap("Suivant");
+      if (device == Device.TABLET_100) {
+        app.onFirstScreen("tu", "je", "elles", "Question précédente", "Retour au catalogue");
+      }
+      app.capture("picture-question");
+    } finally {
+      Files.delete(draft);
+    }
+  }
+
   private void captureDraft(String fixture, String state) throws IOException {
     Path draft =
         RuntimeEnvironment.getApplication().getFilesDir().toPath().resolve("worksheet-draft.json");
