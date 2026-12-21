@@ -1339,16 +1339,19 @@ def _hear_clips(
     service_tier: ServiceTier,
     max_budget_usd: float | None,
     engine: SpeechEngine,
+    budget: BudgetTracker | None = None,
 ) -> list[str]:
-    """Hear each clip live, saving every result as it comes; returns the clips without a verdict."""
+    """Hear each clip live, saving every result as it comes; returns the clips without a verdict.
+
+    Pass one `budget` to every hearing of a run, so together they stay within its limit.
+    """
     if not keys:
         return []
-    budget: BudgetTracker | None = None
     credentials: list[tuple[Tier, str]] | None = None
     exhausted: set[tuple[Tier, str]] = set()
     active_model = engine.default_language_check_model if model == "auto" else model
     if isinstance(engine, GeminiEngine):
-        budget = BudgetTracker(max_budget_usd)
+        budget = budget or BudgetTracker(max_budget_usd)
         chain = (
             gemini_speech.LANGUAGE_CHECK_CHAIN
             if model in ("auto", LANGUAGE_CHECK_MODEL)
@@ -1410,6 +1413,7 @@ def _finish_language_check(
     service_tier: ServiceTier,
     max_budget_usd: float | None,
     record_manifest: Path | None,
+    budget: BudgetTracker | None = None,
 ) -> list[str]:
     """Hear failing clips again with `second_model`, stamp the passes and flag the rest.
 
@@ -1441,6 +1445,7 @@ def _finish_language_check(
                 service_tier=service_tier,
                 max_budget_usd=max_budget_usd,
                 engine=engine,
+                budget=budget,
             )
         except (DataError, LimitError) as error:
             # An outage or spent budget must not hide the verdicts that are already in.
@@ -1501,6 +1506,7 @@ def language_check(
             file=sys.stderr,
             flush=True,
         )
+    budget = BudgetTracker(max_budget_usd) if isinstance(active_engine, GeminiEngine) else None
     unheard = _hear_clips(
         target,
         todo,
@@ -1510,6 +1516,7 @@ def language_check(
         service_tier=service_tier,
         max_budget_usd=max_budget_usd,
         engine=active_engine,
+        budget=budget,
     )
     return _finish_language_check(
         target,
@@ -1523,6 +1530,7 @@ def language_check(
         service_tier=service_tier,
         max_budget_usd=max_budget_usd,
         record_manifest=record_manifest,
+        budget=budget,
     )
 
 
@@ -1718,7 +1726,8 @@ def audit(state_dir: Path, *, max_budget_usd: float | None, second_model: str) -
                 target, max_budget_usd=left, state_dir=work_dir, language=language
             )
             left = None if left is None else max(0.0, left - spent)
-            status = 1
+            if spent:  # Nothing is queued when every clip already has a result.
+                status = 1
             continue
         # Each app's second hearing gets an equal share, so all of them stay within the budget.
         share = None if left is None else left / (len(app_ids) - position)

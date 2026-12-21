@@ -1881,6 +1881,25 @@ class SecondHearingTest(unittest.TestCase):
         self.assertNotIn(("good", "strong"), engine.asked)
         self.assertIn("No verdict, hear again or re-record: silent", output.getvalue())
 
+    def test_both_hearings_share_one_budget(self) -> None:
+        self.write_review("bad")
+        trackers: list[BudgetTracker] = []
+
+        def hear(*_args: Any, budget: BudgetTracker, **_: Any) -> list[Heard]:
+            trackers.append(budget)
+            return [Heard(text="bone", language="en")]
+
+        with (
+            patch.object(gemini_speech.GeminiEngine, "transcribe_group", side_effect=hear),
+            patch.object(read_aloud, "live_keys", return_value=[("paid", "key")]),
+            patch("sys.stdout", new_callable=io.StringIO),
+        ):
+            read_aloud.language_check(
+                self.review, language=self.fr, max_budget_usd=1.0, second_model="gemini-3.8-flash"
+            )
+        self.assertEqual(2, len(trackers))
+        self.assertIs(trackers[0], trackers[1])
+
     def test_an_outage_in_the_second_hearing_keeps_the_verdicts(self) -> None:
         self.write_review("good", "refused")
         engine = SecondHearingEngine(

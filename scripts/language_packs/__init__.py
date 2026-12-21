@@ -144,6 +144,7 @@ class SpeechLanguage:
         """A number of the text that was heard as another one, as (expected, heard).
 
         Needs both a missing and an extra number, since transcripts drop or merge numbers too.
+        Numbers above 20 are not compared.
         """
         wanted, said = self._small_numbers(expected), self._small_numbers(heard)
         missing, extra = wanted - said, said - wanted
