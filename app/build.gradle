@@ -98,6 +98,7 @@ def readAloudScriptInputs = files(
     rootProject.file('scripts/read_aloud.py'),
     rootProject.file('scripts/audio_clip.py'),
     rootProject.file('scripts/heard_clips.py'),
+    rootProject.file('scripts/file_lock.py'),
     rootProject.file('scripts/languages.py'),
     rootProject.file('scripts/app_registry.py'),
     rootProject.file('scripts/jsonio.py'),
@@ -105,6 +106,8 @@ def readAloudScriptInputs = files(
     rootProject.file('scripts/gemini_batch.py'),
     rootProject.file('scripts/gemini_credentials.py'),
     rootProject.file('scripts/gemini_limits.py'),
+    rootProject.file('scripts/gemini_speech.py'),
+    rootProject.file('scripts/speech_engine.py'),
     appRegistryFile,
     languagePackFiles,
 )

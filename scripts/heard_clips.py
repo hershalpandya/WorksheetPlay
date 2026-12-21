@@ -5,14 +5,13 @@ latest answer, with the SHA-256 of the recording it heard and the time. An answe
 exact recording, so a re-recorded clip is heard again and an unchanged one never is (#285).
 """
 
-import fcntl
 import json
-import os
 from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
+from file_lock import lock_file
 from jsonio import DataError, read_json
 
 FILE_NAME = "heard-clips.json"
@@ -43,7 +42,7 @@ class HeardClips:
             data = self._read()
             data[kind].update(records)
             temporary = self.path.with_suffix(".tmp")
-            temporary.write_text(_one_line_per_clip(data), encoding="utf-8")
+            temporary.write_bytes(_one_line_per_clip(data).encode("utf-8"))
             temporary.replace(self.path)
 
     def _read(self) -> dict[str, dict[str, dict[str, Any]]]:
@@ -62,12 +61,9 @@ class HeardClips:
     @contextmanager
     def _locked(self) -> Iterator[None]:
         """Keep two runs for one app from dropping each other's answers."""
-        folder = os.open(self.path.parent, os.O_RDONLY)
-        try:
-            fcntl.flock(folder, fcntl.LOCK_EX)
+        with self.path.with_suffix(".lock").open("a+") as lock:
+            lock_file(lock)
             yield
-        finally:
-            os.close(folder)
 
 
 def _one_line_per_clip(data: dict[str, dict[str, dict[str, Any]]]) -> str:
