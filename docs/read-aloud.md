@@ -148,8 +148,17 @@ and review folder through generation, collection and transcription.
    verdict counts. The cheap model fails some good clips
    ([audit](read-aloud-audit.md)). « No verdict » means neither model could hear the clip.
 
-   Before a release, hear every bundled clip of every app. Run this once to queue the jobs and
-   again, with the same new folder, to collect them:
+   Every answer is saved in the app's `app/src/<flavor>/heard-clips.json`, one line per clip: the
+   SHA-256 of the recording, the transcript, the model and the time. `transcribe`,
+   `language-check`, their Batch commands and `audit` read it first, so Gemini hears a recording
+   once and a clip again only after it is re-recorded. Only the latest answer is kept. Commit the
+   file with the clips: `check` refuses a bundled recording without a saved answer. When the check
+   itself changes, judge the saved transcripts again instead of paying for new ones; to hear a clip
+   again anyway, delete its line.
+
+   Before a release, check every bundled clip of every app. When all of them have a saved answer,
+   this scores them at once. Otherwise it queues the new recordings; run it again with the same new
+   folder to collect them:
 
    ```sh
    uv run python scripts/read_aloud.py audit --max-budget-usd 0.60 "$new_folder"

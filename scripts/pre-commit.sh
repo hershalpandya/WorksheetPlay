@@ -117,7 +117,7 @@ while IFS= read -r -d '' path; do
   esac
 
   case "$path" in
-    app/src/*/assets/audio/*)
+    app/src/*/assets/audio/* | app/src/*/heard-clips.json)
       dir=$(src_dir_of "$path")
       if flavor=$(flavor_from_dir "$dir"); then
         app_id=$(app_id_from_flavor "$flavor")

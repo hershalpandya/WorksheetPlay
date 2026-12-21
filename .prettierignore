@@ -4,3 +4,6 @@ app/src/*/assets/classification-v*.json
 
 # Archived game revisions are kept exactly as shipped to finish saved rounds.
 app/src/*/assets/game-archives/
+
+# Written by read_aloud.py, one line per clip so a diff shows the clips heard.
+app/src/*/heard-clips.json

@@ -2,6 +2,7 @@
 
 import ast
 import base64
+import datetime
 import hashlib
 import io
 import json
@@ -32,6 +33,8 @@ from gemini_limits import (  # noqa: E402
     estimate_stt_usd,
     estimate_tts_usd,
 )
+from heard_clips import LANGUAGE_CHECK, TRANSCRIBE, HeardClips  # noqa: E402
+from jsonio import DataError  # noqa: E402
 from language_packs import SPOKEN_WORDS_CHECK, SpeechLanguage  # noqa: E402
 from release import ReleaseError, read_json  # noqa: E402
 from speech_engine import Heard, NoVerdict  # noqa: E402
@@ -39,6 +42,11 @@ from speech_engine import Heard, NoVerdict  # noqa: E402
 COMMAND = Path(__file__).resolve().parents[1] / "scripts/read_aloud.py"
 MP3_FRAME = bytes.fromhex("fff364c4") + bytes(140)
 SETTINGS = read_aloud.SETTINGS
+
+
+def undated(record: dict[str, str]) -> dict[str, str]:
+    """A saved transcript without the model and time it was heard with."""
+    return {key: value for key, value in record.items() if key not in ("model", "date")}
 
 
 def heard_record(audio: bytes, text: str) -> dict[str, str]:
@@ -665,8 +673,10 @@ class TranscribeTest(unittest.TestCase):
         (review / "two.mp3").write_bytes(MP3_FRAME * 2)
         self.assertEqual([["two"]], self._stub_transcribe(review, texts))
         saved = read_json(review / "transcripts.json")
-        self.assertEqual({**heard_record(MP3_FRAME * 2, "b"), "alone": "yes"}, saved["two"])
-        self.assertEqual(heard_record(MP3_FRAME, "a"), saved["one"])
+        self.assertEqual(
+            {**heard_record(MP3_FRAME * 2, "b"), "alone": "yes"}, undated(saved["two"])
+        )
+        self.assertEqual(heard_record(MP3_FRAME, "a"), undated(saved["one"]))
 
     def test_old_format_transcripts_without_a_hash_are_transcribed_again(self) -> None:
         directory = tempfile.TemporaryDirectory()
@@ -678,7 +688,7 @@ class TranscribeTest(unittest.TestCase):
         self.assertEqual([["one"]], self._stub_transcribe(review, {"one": "a"}))
         self.assertEqual(
             {**heard_record(MP3_FRAME, "a"), "alone": "yes"},
-            read_json(review / "transcripts.json")["one"],
+            undated(read_json(review / "transcripts.json")["one"]),
         )
 
     def test_a_pack_with_shifted_rows_is_heard_again_one_by_one(self) -> None:
@@ -819,7 +829,7 @@ class TranscribeTest(unittest.TestCase):
                 "one": heard_record(MP3_FRAME * 2, "Oui !"),
                 "two": heard_record(MP3_FRAME * 2, "Faux !"),
             },
-            read_json(review / "transcripts.json"),
+            {k: undated(r) for k, r in read_json(review / "transcripts.json").items()},
         )
 
 
@@ -1246,6 +1256,7 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
                             "engine": "fake",
                             "model": "fake-lang-stt",
                             "date": "2026-12-14",
+                            "sha256": hashlib.sha256(MP3_FRAME * 2).hexdigest(),
                         }
                     }
                 ),
@@ -2006,6 +2017,173 @@ class SecondHearingTest(unittest.TestCase):
         self.assertAlmostEqual(0.9, sum(shares))
 
 
+class SavedHearingsTest(unittest.TestCase):
+    """A recording that was heard once is not heard, or paid for, again (#285)."""
+
+    def setUp(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.folder = Path(directory.name)
+        self.fr = languages.speech_for_app("petits-pas")
+        self.store = HeardClips(self.folder / "heard-clips.json")
+        self.engine = FakeSpeechEngine()
+        self.clips = self.folder / "clips"
+        self.clips.mkdir()
+        (self.clips / "one.mp3").write_bytes(MP3_FRAME)
+        (self.clips / "review.json").write_text(json.dumps({"one": {"text": "Elles"}}))
+
+    def check(self, state: str) -> int:
+        """Run a check from a new state folder; returns how many clips the engine heard."""
+        before = len(self.engine.transcribe_calls)
+        with patch("sys.stdout", new_callable=io.StringIO):
+            read_aloud.language_check(
+                self.clips,
+                language=self.fr,
+                engine=self.engine,
+                state_dir=self.folder / state,
+                heard_store=self.store,
+            )
+        return len(self.engine.transcribe_calls) - before
+
+    def test_a_check_from_any_folder_hears_a_recording_once(self) -> None:
+        self.assertEqual(1, self.check("first"))
+        self.assertEqual(0, self.check("second"))
+        (self.clips / "one.mp3").write_bytes(MP3_FRAME * 2)
+        self.assertEqual(1, self.check("third"))
+        saved = self.store.load(LANGUAGE_CHECK)["one"]
+        self.assertEqual(hashlib.sha256(MP3_FRAME * 2).hexdigest(), saved["sha256"])
+        self.assertIsNotNone(datetime.datetime.fromisoformat(saved["date"]).tzinfo)
+
+    def test_transcribe_reuses_a_saved_hearing(self) -> None:
+        calls = []
+        for _ in range(2):
+            with patch("sys.stdout", new_callable=io.StringIO):
+                read_aloud.transcribe(
+                    self.clips, language=self.fr, engine=self.engine, heard_store=self.store
+                )
+            calls.append(len(self.engine.transcribe_calls))
+            (self.clips / "transcripts.json").unlink(missing_ok=True)
+        self.assertGreater(calls[0], 0)
+        self.assertEqual(calls[0], calls[1])
+
+    def test_a_batch_queues_only_recordings_without_a_saved_hearing(self) -> None:
+        self.check("first")
+        (self.clips / "two.mp3").write_bytes(MP3_FRAME * 3)
+        (self.clips / "review.json").write_text(
+            json.dumps({"one": {"text": "Elles"}, "two": {"text": "Bonjour"}})
+        )
+        state = self.folder / "batch"
+        with (
+            patch.object(read_aloud, "api_key", return_value="paid-key"),
+            patch.object(gemini_batch, "upload", return_value="file"),
+            patch.object(gemini_batch, "submit", return_value="batches/1"),
+            patch("sys.stdout", new_callable=io.StringIO),
+        ):
+            read_aloud.language_check_batch_submit(
+                self.clips,
+                max_budget_usd=1.0,
+                state_dir=state,
+                language=self.fr,
+                heard_store=self.store,
+            )
+        queued = read_json(state / "language-check-batch.json")
+        self.assertEqual(["two"], queued["keys"])
+
+        # The clip is recorded again before the answer comes: the answer is not about it.
+        (self.clips / "two.mp3").write_bytes(MP3_FRAME * 4)
+        answer = json.dumps({"transcript": "bonjour", "language": "fr", "numbers": []})
+        row = {
+            "key": "two",
+            "response": {"candidates": [{"content": {"parts": [{"text": answer}]}}]},
+        }
+        done = {"done": True, "metadata": {"displayName": queued["display"]}}
+        with (
+            patch.object(read_aloud, "api_key", return_value="paid-key"),
+            patch.object(gemini_batch, "status", return_value=done),
+            patch.object(gemini_batch, "results", return_value=[row]),
+            patch("sys.stdout", new_callable=io.StringIO),
+        ):
+            flagged = read_aloud.language_check_batch_collect(
+                self.clips, state_dir=state, language=self.fr, heard_store=self.store
+            )
+        self.assertEqual(["two"], flagged)
+        self.assertNotIn("two", self.store.load(LANGUAGE_CHECK))
+
+    def test_a_late_batch_transcript_never_replaces_the_current_one(self) -> None:
+        def digest(frames: int) -> str:
+            return hashlib.sha256(MP3_FRAME * frames).hexdigest()
+
+        (self.clips / "transcribe-batch.json").write_text(
+            json.dumps(
+                {
+                    "display": "job",
+                    "model": gemini_speech.TRANSCRIBE_DEDICATED_MODEL,
+                    "groups": {"0": ["one"]},
+                    "digests": {"one": digest(9)},
+                    "job": "batches/1",
+                    "language": self.fr.speech_code,
+                }
+            )
+        )
+        done = {"done": True, "metadata": {"displayName": "job"}}
+
+        def collect() -> list[str]:
+            with (
+                patch.object(read_aloud, "api_key", return_value="paid-key"),
+                patch.object(gemini_batch, "status", return_value=done),
+                patch.object(gemini_batch, "results", return_value=[{"key": "0", "response": {}}]),
+                patch.object(
+                    gemini_speech,
+                    "parse_transcribe_v1_response",
+                    return_value=Heard("Autre chose", "fr"),
+                ),
+                patch("sys.stdout", new_callable=io.StringIO),
+            ):
+                return read_aloud.transcribe_batch_collect(
+                    self.clips, language=self.fr, heard_store=self.store
+                )
+
+        with self.assertRaisesRegex(DataError, "No usable Batch transcript for: 0"):
+            collect()
+        self.assertEqual({}, self.store.load(TRANSCRIBE))
+
+        current = {"sha256": digest(1), "text": "Elles", "date": "2026-12-21T10:00:00+00:00"}
+        self.store.save(TRANSCRIBE, {"one": current})
+        self.assertEqual([], collect())
+        self.assertEqual({"one": current}, self.store.load(TRANSCRIBE))
+
+    def test_a_damaged_saved_hearing_is_named(self) -> None:
+        self.store.path.write_text(json.dumps({TRANSCRIBE: {"one": {"sha256": "x"}}}))
+        with self.assertRaisesRegex(DataError, "heard-clips.json: transcribe: each clip needs"):
+            self.store.load(TRANSCRIBE)
+
+    def test_audit_scores_saved_hearings_without_a_job(self) -> None:
+        with (
+            patch.object(read_aloud, "language_check_batch_submit", return_value=0.0),
+            patch.object(read_aloud, "language_check", side_effect=[["bad"], [], []]) as score,
+            patch("sys.stdout", new_callable=io.StringIO),
+            patch("sys.stderr", new_callable=io.StringIO) as errors,
+        ):
+            status = read_aloud.audit(self.folder, max_budget_usd=0.3, second_model="strong")
+        self.assertEqual(1, status)
+        self.assertIn("bad", errors.getvalue())
+        self.assertAlmostEqual(
+            0.3, sum(call.kwargs["max_budget_usd"] for call in score.call_args_list)
+        )
+
+    def test_check_refuses_a_bundled_clip_without_a_saved_hearing(self) -> None:
+        audio = self.folder / "app/assets/audio"
+        store = HeardClips(self.folder / "app/heard-clips.json")
+        audio.mkdir(parents=True)
+        clips = {"one": {"approval": {"sha256": "new"}}}
+        heard = {"transcript": "Elles", "language": "fr", "date": "2026-12-21T10:00:00+00:00"}
+        store.save(LANGUAGE_CHECK, {"one": {**heard, "sha256": "old"}})
+        with self.assertRaisesRegex(ReleaseError, "no saved hearing of one"):
+            read_aloud._check_saved_hearings(audio, clips)
+        store.save(LANGUAGE_CHECK, {"one": {**heard, "sha256": "new"}})
+        read_aloud._check_saved_hearings(audio, clips)
+
+
 class SpokenWordsCheckTest(unittest.TestCase):
     """Digits and maths symbols need the spoken-words check (#285)."""
 
@@ -2189,6 +2367,7 @@ class SpokenWordsCheckTest(unittest.TestCase):
                             "engine": "fake",
                             "model": "m",
                             "date": "2026-12-14",
+                            "sha256": hashlib.sha256(MP3_FRAME * 2).hexdigest(),
                         }
                     }
                 ),
