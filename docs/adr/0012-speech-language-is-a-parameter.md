@@ -49,3 +49,9 @@ the French-prompted transcript check accepted English-pronounced clips (« elles
   only receive `approval.languageCheck`; only clips failing the language check are re-recorded.
 - Gemini's `speech_code` (`fr-FR`, `nl-NL`, `en-IN`) and endpoint schemas are documented in
   [Speech engines and language parameters](../speech-engines.md) so future changes remain auditable.
+- Clips whose text has a digit or maths symbol (`[0-9×÷=+−/]`, `needs_number_check` in
+  `scripts/language_packs/`) also need the spoken-words check (`languageCheck.check =
+"spoken-words-v2"`): the unhinted transcript writes numbers and symbols as words and reports each
+  one's language, because an English « five plus five » inside French words still tags the whole
+  clip `fr` (#285). `read_aloud.py check` refuses such clips with an older record unless they use the
+  `ambiguous-short-word` exception; `language-check --needs-number-check` re-checks exactly those.

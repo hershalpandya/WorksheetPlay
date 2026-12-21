@@ -54,6 +54,9 @@ custom body or title.
 
 Agents never push `v*` release tags unless explicitly instructed. To cut a versioned release:
 
+When audio changed since the last release, first hear every clip with `read_aloud.py audit`
+([read-aloud](read-aloud.md)) and re-record what fails.
+
 1. Ensure `main` is up to date and the latest **Android APK smoke test** run on `main` is green:
    ```bash
    git fetch origin

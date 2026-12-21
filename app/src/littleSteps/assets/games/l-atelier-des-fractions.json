@@ -156,12 +156,12 @@
       "answer": "2/8",
       "choices": ["1/8", "2/8", "4/8"],
       "correctFeedback": "You counted 2 black boxes out of 8.",
-      "prompt": "On the strip, two small boxes make a quarter. What fraction in eighths shows the black part?",
+      "prompt": "On the strip, each small box is one eighth. What fraction in eighths shows the black part?",
       "retryFeedback": "To write the fraction in eighths, count the small black boxes.",
       "visualRows": ["■ ■ □ □ □ □ □ □"],
       "variations": [
         {
-          "prompt": "On the strip, four small boxes make a half. What fraction in eighths shows the black part?",
+          "prompt": "On the strip, each small box is one eighth. What fraction in eighths shows the black part?",
           "visualRows": ["■ ■ ■ ■ □ □ □ □"],
           "choices": ["8/8", "2/8", "4/8"],
           "answer": "4/8",
@@ -172,7 +172,7 @@
               "clip": "game-l-atelier-des-fractions-q3-retry"
             },
             "prompt": {
-              "clip": "game-l-atelier-des-fractions-variation-audio-79"
+              "clip": "game-l-atelier-des-fractions-variation-audio-81"
             },
             "correctFeedback": {
               "clip": "game-l-atelier-des-fractions-variation-audio-80"
@@ -204,7 +204,7 @@
           "clip": "game-l-atelier-des-fractions-q3-correct"
         },
         "prompt": {
-          "clip": "game-l-atelier-des-fractions-q3-prompt"
+          "clip": "game-l-atelier-des-fractions-variation-audio-81"
         },
         "retryFeedback": {
           "clip": "game-l-atelier-des-fractions-q3-retry"
@@ -212,11 +212,11 @@
       }
     },
     {
-      "answer": "1/2",
-      "choices": ["1/4", "1/2", "1/8"],
-      "correctFeedback": "You found the other half of the cup.",
-      "prompt": "The cup is half full. What fraction of the cup must still be poured to fill it?",
-      "retryFeedback": "Imagine the cup split into two halves that hold the same amount.",
+      "answer": "3/4",
+      "choices": ["1/4", "3/4", "1/2"],
+      "correctFeedback": "You found the missing three quarters to fill the cup.",
+      "prompt": "The cup is one quarter full. What fraction of the cup must still be poured to fill it?",
+      "retryFeedback": "Imagine the cup split into four equal amounts. Count the empty ones.",
       "visualRows": [],
       "variations": [
         {
@@ -239,34 +239,34 @@
           }
         },
         {
-          "prompt": "The jar is 4/8 full. What fraction of the jar must still be poured to fill it?",
+          "prompt": "The jar is 5/8 full. What fraction of the jar must still be poured to fill it?",
           "visualRows": [],
-          "choices": ["4/8", "1/8", "8/8"],
-          "answer": "4/8",
-          "correctFeedback": "You found the 4 missing eighths to fill the jar.",
+          "choices": ["3/8", "1/8", "5/8"],
+          "answer": "3/8",
+          "correctFeedback": "You found the 3 missing eighths to fill the jar.",
           "retryFeedback": "Imagine the jar split into eight equal amounts. Count the empty ones.",
           "presentation": {
             "prompt": {
-              "clip": "game-l-atelier-des-fractions-variation-audio-30"
+              "clip": "game-l-atelier-des-fractions-prompt-1"
             },
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-variation-audio-85"
             },
             "correctFeedback": {
-              "clip": "game-l-atelier-des-fractions-variation-audio-86"
+              "clip": "game-l-atelier-des-fractions-correct-1"
             }
           }
         }
       ],
       "presentation": {
         "correctFeedback": {
-          "clip": "game-l-atelier-des-fractions-q4-correct"
+          "clip": "game-l-atelier-des-fractions-correct-2"
         },
         "prompt": {
-          "clip": "game-l-atelier-des-fractions-q4-prompt"
+          "clip": "game-l-atelier-des-fractions-prompt-2"
         },
         "retryFeedback": {
-          "clip": "game-l-atelier-des-fractions-q4-retry"
+          "clip": "game-l-atelier-des-fractions-hint-1"
         }
       }
     },
@@ -1233,7 +1233,7 @@
       }
     }
   ],
-  "revision": 2,
+  "revision": 3,
   "schemaVersion": 2,
   "title": "The fraction workshop",
   "type": "tap-to-choose",

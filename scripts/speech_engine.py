@@ -14,12 +14,19 @@ from jsonio import DataError
 from language_packs import SpeechLanguage
 
 
+class NoVerdict(DataError):
+    """The engine answered without a transcript, so nothing is known about the clip."""
+
+
 @dataclass(frozen=True)
 class Heard:
     """One transcribed clip with an optional detected BCP-47 primary language subtag."""
 
     text: str
     language: str | None = None
+    # `(spoken words, primary language)` for each number or symbol heard; None when the engine
+    # cannot report them, so the clip cannot pass the spoken-words check.
+    numbers: tuple[tuple[str, str], ...] | None = None
 
 
 class SpeechEngine(Protocol):

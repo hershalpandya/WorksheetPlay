@@ -156,12 +156,12 @@
       "answer": "2/8",
       "choices": ["1/8", "2/8", "4/8"],
       "correctFeedback": "Je hebt 2 zwarte vakjes van de 8 geteld.",
-      "prompt": "Op de strook zijn twee kleine vakjes een vierde. Welke breuk in achtsten toont het zwarte deel?",
+      "prompt": "Op de strook is elk klein vakje een achtste. Welke breuk in achtsten toont het zwarte deel?",
       "retryFeedback": "Tel de kleine zwarte vakjes om de breuk in achtsten te schrijven.",
       "visualRows": ["■ ■ □ □ □ □ □ □"],
       "variations": [
         {
-          "prompt": "Op de strook zijn vier kleine vakjes een half. Welke breuk in achtsten toont het zwarte deel?",
+          "prompt": "Op de strook is elk klein vakje een achtste. Welke breuk in achtsten toont het zwarte deel?",
           "visualRows": ["■ ■ ■ ■ □ □ □ □"],
           "choices": ["8/8", "2/8", "4/8"],
           "answer": "4/8",
@@ -172,7 +172,7 @@
               "clip": "game-l-atelier-des-fractions-q3-retry"
             },
             "prompt": {
-              "clip": "game-l-atelier-des-fractions-variation-audio-79"
+              "clip": "game-l-atelier-des-fractions-variation-audio-81"
             },
             "correctFeedback": {
               "clip": "game-l-atelier-des-fractions-variation-audio-80"
@@ -204,7 +204,7 @@
           "clip": "game-l-atelier-des-fractions-q3-correct"
         },
         "prompt": {
-          "clip": "game-l-atelier-des-fractions-q3-prompt"
+          "clip": "game-l-atelier-des-fractions-variation-audio-81"
         },
         "retryFeedback": {
           "clip": "game-l-atelier-des-fractions-q3-retry"
@@ -212,11 +212,11 @@
       }
     },
     {
-      "answer": "1/2",
-      "choices": ["1/4", "1/2", "1/8"],
-      "correctFeedback": "Je hebt de andere helft van de tas gevonden.",
-      "prompt": "De tas is half vol. Welke breuk van de tas moet je nog bijgieten?",
-      "retryFeedback": "Stel je de tas voor in twee helften waar evenveel in kan.",
+      "answer": "3/4",
+      "choices": ["1/4", "3/4", "1/2"],
+      "correctFeedback": "Je hebt de drie vierden gevonden die ontbreken om de tas te vullen.",
+      "prompt": "De tas is voor een vierde gevuld. Welke breuk van de tas moet je nog bijgieten?",
+      "retryFeedback": "Stel je de tas voor in vier delen waar evenveel in kan. Tel de lege delen.",
       "visualRows": [],
       "variations": [
         {
@@ -239,34 +239,34 @@
           }
         },
         {
-          "prompt": "De pot is voor 4/8 gevuld. Welke breuk van de pot moet je nog bijgieten?",
+          "prompt": "De pot is voor 5/8 gevuld. Welke breuk van de pot moet je nog bijgieten?",
           "visualRows": [],
-          "choices": ["4/8", "1/8", "8/8"],
-          "answer": "4/8",
-          "correctFeedback": "Je hebt de 4 achtsten gevonden die ontbreken om de pot te vullen.",
+          "choices": ["3/8", "1/8", "5/8"],
+          "answer": "3/8",
+          "correctFeedback": "Je hebt de 3 achtsten gevonden die ontbreken om de pot te vullen.",
           "retryFeedback": "Stel je de pot voor in acht delen waar evenveel in kan. Tel de lege delen.",
           "presentation": {
             "prompt": {
-              "clip": "game-l-atelier-des-fractions-variation-audio-30"
+              "clip": "game-l-atelier-des-fractions-prompt-1"
             },
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-variation-audio-85"
             },
             "correctFeedback": {
-              "clip": "game-l-atelier-des-fractions-variation-audio-86"
+              "clip": "game-l-atelier-des-fractions-correct-1"
             }
           }
         }
       ],
       "presentation": {
         "correctFeedback": {
-          "clip": "game-l-atelier-des-fractions-q4-correct"
+          "clip": "game-l-atelier-des-fractions-correct-2"
         },
         "prompt": {
-          "clip": "game-l-atelier-des-fractions-q4-prompt"
+          "clip": "game-l-atelier-des-fractions-prompt-2"
         },
         "retryFeedback": {
-          "clip": "game-l-atelier-des-fractions-q4-retry"
+          "clip": "game-l-atelier-des-fractions-hint-1"
         }
       }
     },
@@ -1233,7 +1233,7 @@
       }
     }
   ],
-  "revision": 2,
+  "revision": 3,
   "schemaVersion": 2,
   "title": "De breukenwerkplaats",
   "type": "tap-to-choose",

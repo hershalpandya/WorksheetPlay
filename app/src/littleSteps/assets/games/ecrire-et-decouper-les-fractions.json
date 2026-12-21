@@ -14,20 +14,20 @@
       "answer": "5",
       "choices": ["5", "8", "3"],
       "correctFeedback": "You spotted the 5. It is the numerator.",
-      "prompt": "In 5/8, which number shows how many parts we take?",
+      "prompt": "Look at the written fraction. Which number shows how many parts we take?",
       "retryFeedback": "Look at the number written before the line.",
-      "visualRows": [],
+      "visualRows": ["5/8"],
       "variations": [
         {
-          "prompt": "In 3/4, which number shows how many parts we take?",
-          "visualRows": [],
+          "prompt": "Look closely at the written fraction. Which number shows how many parts we take?",
+          "visualRows": ["3/4"],
           "choices": ["4", "3", "1"],
           "answer": "3",
           "correctFeedback": "You spotted the 3. It is the numerator.",
           "retryFeedback": "Look at the number written before the line.",
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-1"
+              "clip": "game-ecrire-et-decouper-les-fractions-prompt-2"
             },
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
@@ -38,15 +38,15 @@
           }
         },
         {
-          "prompt": "In 2/8, which number tells how many parts are taken?",
-          "visualRows": [],
+          "prompt": "Look at the written fraction. Which number tells how many parts are taken?",
+          "visualRows": ["2/8"],
           "choices": ["2", "8", "6"],
           "answer": "2",
           "correctFeedback": "You spotted the 2. It is the numerator.",
           "retryFeedback": "Look at the number written before the line.",
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-6"
+              "clip": "game-ecrire-et-decouper-les-fractions-prompt-3"
             },
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
@@ -62,7 +62,7 @@
           "clip": "game-ecrire-et-decouper-les-fractions-q1-correct"
         },
         "prompt": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q1-prompt"
+          "clip": "game-ecrire-et-decouper-les-fractions-prompt-1"
         },
         "retryFeedback": {
           "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
@@ -254,20 +254,20 @@
       "answer": "8",
       "choices": ["8", "7", "1"],
       "correctFeedback": "You spotted the 8. It comes after the fraction line.",
-      "prompt": "In 7/8, which number is the denominator?",
+      "prompt": "Look at the written fraction. Which number is the denominator?",
       "retryFeedback": "Find the number that counts all the equal parts.",
-      "visualRows": [],
+      "visualRows": ["7/8"],
       "variations": [
         {
-          "prompt": "In 3/4, which number is the denominator?",
-          "visualRows": [],
+          "prompt": "Look closely at the written fraction. Which number is the denominator?",
+          "visualRows": ["3/4"],
           "choices": ["3", "4", "1"],
           "answer": "4",
           "correctFeedback": "You spotted the 4. It comes after the fraction line.",
           "retryFeedback": "Find the number that counts all the equal parts.",
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-41"
+              "clip": "game-ecrire-et-decouper-les-fractions-prompt-5"
             },
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
@@ -278,8 +278,8 @@
           }
         },
         {
-          "prompt": "In 1/2, which number is the denominator?",
-          "visualRows": [],
+          "prompt": "Look at the written fraction. Which number is its denominator?",
+          "visualRows": ["1/2"],
           "choices": ["2", "1", "3"],
           "answer": "2",
           "correctFeedback": "You spotted the 2. It comes after the fraction line.",
@@ -289,7 +289,7 @@
               "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
             },
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-145"
+              "clip": "game-ecrire-et-decouper-les-fractions-prompt-6"
             },
             "correctFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-146"
@@ -302,7 +302,7 @@
           "clip": "game-ecrire-et-decouper-les-fractions-q5-correct"
         },
         "prompt": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q5-prompt"
+          "clip": "game-ecrire-et-decouper-les-fractions-prompt-4"
         },
         "retryFeedback": {
           "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
@@ -1237,7 +1237,7 @@
       }
     }
   ],
-  "revision": 2,
+  "revision": 3,
   "schemaVersion": 2,
   "title": "Writing and cutting fractions",
   "type": "tap-to-choose",

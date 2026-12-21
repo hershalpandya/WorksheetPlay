@@ -6,7 +6,10 @@ read-aloud voices by regional locale and its plural rule. `languages.py` lists t
 tools ask; adding a language is one new pack plus one line there.
 """
 
+import difflib
 import re
+import unicodedata
+from collections import Counter
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
 from typing import Any
@@ -18,6 +21,60 @@ def normalized_words(text: str) -> list[str]:
 
 
 _normalized_words = normalized_words
+
+# Digits and maths symbols a voice may read in the wrong language even when every word around them
+# is right (#285: « 5 + 5 + 5 = 15. Quelle multiplication fait 15 ? » came out as English numbers).
+NUMBER_OR_SYMBOL = re.compile(r"[0-9×÷=+−/]")
+DIGIT = re.compile(r"[0-9]")
+# `languageCheck.check` of a record made with the spoken-words prompt (numbers and symbols as words).
+SPOKEN_WORDS_CHECK = "spoken-words-v2"
+
+
+_LANGUAGE_NAMES = {
+    "fr": "fr", "french": "fr", "français": "fr", "francais": "fr",
+    "nl": "nl", "dutch": "nl", "nederlands": "nl", "flemish": "nl", "vlaams": "nl",
+    "en": "en", "english": "en",
+}  # fmt: skip
+
+
+def language_code(raw: str | None) -> str:
+    """Primary BCP-47 subtag for a model's language answer, which may be a name (« Dutch »)."""
+    value = (raw or "").strip().casefold().replace("_", "-")
+    if not value:
+        return ""
+    primary = value.split("-")[0]
+    return _LANGUAGE_NAMES.get(value, _LANGUAGE_NAMES.get(primary, primary))
+
+
+def needs_number_check(text: str) -> bool:
+    """Whether a clip's text holds a digit or maths symbol, so it needs the spoken-words check."""
+    return NUMBER_OR_SYMBOL.search(text) is not None
+
+
+def _long_words(text: str) -> list[str]:
+    """Words of four letters or more without accents: numbers and short words vary by spelling."""
+    plain = unicodedata.normalize("NFKD", text.casefold().replace("œ", "oe"))
+    letters = "".join(char for char in plain if not unicodedata.combining(char))
+    return [word for word in re.findall(r"[a-z]+", letters) if len(word) >= 4]
+
+
+def unheard_sentence(expected_text: str, heard_text: str) -> str | None:
+    """The first sentence of a clip's text whose transcript lacks half its words or more, if any.
+
+    Catches a clip that says another clip's sentence or stops before its last one (#285: a live
+    batch cut at a pause inside a text shifted its neighbours by one). Close spellings count as
+    heard, and a sentence with fewer than two long words is too short to judge.
+    """
+    heard = _long_words(heard_text)
+
+    def was_heard(word: str) -> bool:
+        return any(difflib.SequenceMatcher(None, word, other).ratio() >= 0.7 for other in heard)
+
+    for sentence in re.split(r"(?<=[.?!])\s+", expected_text):
+        words = _long_words(sentence)
+        if len(words) >= 2 and sum(map(was_heard, words)) * 2 <= len(words):
+            return sentence
+    return None
 
 
 @dataclass(frozen=True)
@@ -48,6 +105,8 @@ class SpeechLanguage:
     risky_alone: frozenset[str]
     # Short natural phrase in the target language used to anchor stubborn lone words (--carrier).
     carrier_prefix: str
+    # Spoken small number -> digits, compounds written with a space (« dix sept »).
+    number_words: Mapping[str, str]
 
     @property
     def primary_language(self) -> str:
@@ -67,6 +126,28 @@ class SpeechLanguage:
             if not any(ew in group and hw in group for group in self.homophones):
                 return None
         return diffs[0]
+
+    def _small_numbers(self, text: str) -> Counter[int]:
+        """How often each number from 2 to 20 is said; 1 is also the article « un »."""
+        # « 7/8 » is read « sept huitièmes »: only its first number is a number word.
+        plain = re.sub(r"(\d+)\s*/\s*\d+", r"\1", text.casefold()).replace("-", " ")
+        longest_first = sorted(self.number_words, key=len, reverse=True)
+        plain = re.sub(
+            rf"\b(?:{'|'.join(map(re.escape, longest_first))})\b",
+            lambda match: self.number_words[match[0]],
+            plain,
+        )
+        numbers = (int(digits) for digits in re.findall(r"\b\d+\b", plain))
+        return Counter(number for number in numbers if 2 <= number <= 20)
+
+    def changed_number(self, expected: str, heard: str) -> tuple[int, int] | None:
+        """A number of the text that was heard as another one, as (expected, heard).
+
+        Needs both a missing and an extra number, since transcripts drop or merge numbers too.
+        """
+        wanted, said = self._small_numbers(expected), self._small_numbers(heard)
+        missing, extra = wanted - said, said - wanted
+        return (min(missing), min(extra)) if missing and extra else None
 
     def lookalike_finding(self, expected: str, heard: str) -> str | None:
         """Return a reason when `heard` contains a wrong-language look-alike for a word in `expected`."""

@@ -77,7 +77,7 @@ and review folder through generation, collection and transcription.
    ```
 
    Live generation combines up to 600 characters per call and cuts the pauses between texts.
-   Failed cuts split in halves; a text with a « … » blank, worked example, or short `risky_alone`
+   Failed cuts split in halves; a text with a « … » blank, several sentences, a worked example, or a short `risky_alone`
    word (such as a lone pronoun) is sent alone. When an isolated 1–2 word clip still drifts or fails
    `language-check`, pass `--carrier` (`read_aloud.py generate --carrier ...`) to anchor each word
    behind the pack's `carrier_prefix` (for example « Bonjour, les amis. ») in the same call and
@@ -130,8 +130,32 @@ and review folder through generation, collection and transcription.
 
    (Or `language-check-batch-submit` / `language-check-batch-collect` for bulk Paid runs.) It
    transcribes each clip 1 per request with **no language hint**, verbatim, returning
-   `{transcript, language}`, and flags any clip heard in another language (`🌐`) or matching a
-   cross-language look-alike in the language pack. Apply the app's language review skill
+   `{transcript, language, numbers}`, and flags any clip heard in another language (`🌐`), with a
+   number or symbol spoken in another language, with another number than the text's, without one of
+   its sentences, or matching a cross-language look-alike in the
+   language pack. The transcript writes numbers and symbols as spoken words and `numbers` lists
+   each with its language; passing records carry `check: "spoken-words-v2"`. A clip whose text has a
+   digit or maths symbol (`[0-9×÷=+−/]`) is refused by `check` without that stamp. To re-check
+   only those clips in an app's folder and stamp passes:
+
+   ```sh
+   uv run python scripts/read_aloud.py language-check --app "$app" --needs-number-check \
+     --state-dir "$state" --record-manifest "$audio/manifest.json" --max-budget-usd "$budget" "$audio"
+   ```
+
+   Add `--second-model` to either check (`language-check` or `language-check-batch-collect`, with a
+   budget): clips that fail, or get no answer, are heard once more by `gemini-3.8-flash`, whose
+   verdict counts. The cheap model fails some good clips
+   ([audit](read-aloud-audit.md)). « No verdict » means neither model could hear the clip.
+
+   Before a release, hear every bundled clip of every app. Run this once to queue the jobs and
+   again, with the same new folder, to collect them:
+
+   ```sh
+   uv run python scripts/read_aloud.py audit --max-budget-usd 0.60 "$new_folder"
+   ```
+
+   Failing keys print with the heard words; re-record exactly those. Apply the app's language review skill
    (_Read-aloud verification_ section) alongside `transcribe` and `language-check`.
 
 4. For each clip used by a screen, put its key and exact displayed text in `required` in the same
@@ -175,18 +199,19 @@ no 🔊. So does a text whose words change away from its clip, such as the P3 bo
 Child names stay on the device. A worksheet can opt in to symbols and approved clips for its game
 text through the [worksheet presentation fields](#worksheet-presentation).
 
-| Screen         | Keys                                                                                                                                               |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Chooser        | `who-plays`, `ask-parent-to-add-child` (no child yet), `add-child`, `parents-area`                                                                 |
-| Catalogue      | `games`, `no-games` (empty filter), `change-child`, `filters`, each game's title, `clear-filters`                                                  |
-| Filters        | `filters`, `filter-year-<value>`, `filter-subject-<value>`, `filter-topic-<value>` (`all` when none), `clear-filters`, `back-to-catalogue`         |
-| Filter choices | `year`, `subject` or `topic`; `all-years`, `all-subjects` or `all-topics`; `year-<value>`, `subject-<value>` or `topic-<value>`; `back-to-filters` |
-| Game card      | `game-done`, `game-previous-done` or `results-unreadable`, after the title; `best-score` and `in-progress` lines, read in parts (below)            |
-| Instructions   | the game's title, instructions and worked example, `play`, `back-to-catalogue`                                                                     |
-| Round (P1)     | `next` or `finish` once answered, `back-to-catalogue`                                                                                              |
-| Round (P3)     | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                                                                  |
-| Sorting round  | `finish` when done, `back-to-catalogue`; « Touche une carte, puis son panier. » has no clip yet                                                    |
-| End of game    | `game-over`, `replay`, `back-to-catalogue`                                                                                                         |
+| Screen           | Keys                                                                                                                                               |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chooser          | `who-plays`, `ask-parent-to-add-child` (no child yet), `add-child`, `parents-area`                                                                 |
+| Catalogue        | `games`, `no-games` (empty filter), `change-child`, `filters`, each game's title, `clear-filters`                                                  |
+| Filters          | `filters`, `filter-year-<value>`, `filter-subject-<value>`, `filter-topic-<value>` (`all` when none), `clear-filters`, `back-to-catalogue`         |
+| Filter choices   | `year`, `subject` or `topic`; `all-years`, `all-subjects` or `all-topics`; `year-<value>`, `subject-<value>` or `topic-<value>`; `back-to-filters` |
+| Game card        | `game-done`, `game-previous-done` or `results-unreadable`, after the title; `best-score` and `in-progress` lines, read in parts (below)            |
+| Instructions     | the game's title, instructions and worked example, `play`, `back-to-catalogue`                                                                     |
+| Round (P1)       | `previous-question` once a question is answered, `next` or `finish` once answered, `back-to-catalogue`                                             |
+| Earlier question | `next-question` or `back-to-question`, `previous-question` while there is an earlier one                                                           |
+| Round (P3)       | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                                                                  |
+| Sorting round    | `finish` when done, `back-to-catalogue`; « Touche une carte, puis son panier. » has no clip yet                                                    |
+| End of game      | `game-over`, `replay`, `back-to-catalogue`                                                                                                         |
 
 A score line is read in parts: « Meilleur score » or « En cours », the number, « sur », then the
 total, from `best-score`, `in-progress`, `number-0` to `number-40` and `out-of`. « En cours » reads

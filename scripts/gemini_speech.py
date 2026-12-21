@@ -33,8 +33,8 @@ from gemini_limits import (
     wait_for_slot,
 )
 from jsonio import DataError
-from language_packs import SpeechLanguage
-from speech_engine import Heard, register_engine
+from language_packs import SpeechLanguage, language_code
+from speech_engine import Heard, NoVerdict, register_engine
 
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/interactions"
 DEFAULT_MODEL = "gemini-3.8-flash-lite-tts"
@@ -56,9 +56,14 @@ LANGUAGE_CHECK_CHAIN = (LANGUAGE_CHECK_MODEL, "gemini-3.8-flash")
 
 LANGUAGE_CHECK_PROMPT = (
     "Listen carefully to the pronunciation and accent of this audio clip without assuming any "
-    "expected language. Transcribe verbatim what is actually spoken (in the language and spelling "
-    "it sounds like, e.g. English 'else' or 'east', French 'elles', Dutch 'want'), and return the "
-    "BCP-47 primary language code ('fr', 'nl', 'en', etc.) of the spoken pronunciation."
+    "expected language. Transcribe verbatim what is actually spoken, writing EVERY number, symbol "
+    "and letter as the words actually pronounced, never as digits or symbols (e.g. 'five plus "
+    "five equals ten' or 'cinq plus cinq égale dix', never '5 + 5 = 10'), in the language and "
+    "spelling it sounds like (e.g. English 'else' or 'east', French 'elles', Dutch 'want'). "
+    "Return the BCP-47 primary language code ('fr', 'nl', 'en', etc.) of the spoken "
+    "pronunciation as 'language'. Then list in 'numbers' each number or symbol you heard, in "
+    "order, giving the words as pronounced ('spoken') and the BCP-47 primary language code it was "
+    "pronounced in ('language'). Always give languages as lowercase BCP-47 primary codes such as 'fr', 'nl' or 'en', never as names; use an empty list when no number or symbol is spoken."
 )
 
 PAUSE = " <long pause> "
@@ -189,6 +194,7 @@ def _post_with_retry[T](
     """POST to Gemini with Flex 503->Standard budget upgrade, 429 classification, and retries."""
     active_service: ServiceTier = service_tier if tier == "paid" else "standard"
     extra_reserved = False
+    empty_answers = 0
     try:
         for attempt in range(RETRIES):
             pace_request(model, tier=tier)
@@ -232,6 +238,12 @@ def _post_with_retry[T](
                 if error.code not in transient_http_codes or attempt == RETRIES - 1:
                     raise on_http_error(error) from error
                 wait_to_retry(retry_delay(error), model, tier=tier)
+            except NoVerdict:
+                # A model that refuses a clip refuses it again; more tries only wait and cost.
+                empty_answers += 1
+                if empty_answers == 2 or attempt == RETRIES - 1:
+                    raise
+                print(f"{label}: empty answer, asking once more", file=sys.stderr, flush=True)
             except (URLError, TimeoutError, ValueError, KeyError, IndexError) as error:
                 if not retry_network_errors or attempt == RETRIES - 1:
                     raise on_network_error(error) from error
@@ -562,8 +574,19 @@ def language_check_request(
                 "properties": {
                     "transcript": {"type": "STRING"},
                     "language": {"type": "STRING"},
+                    "numbers": {
+                        "type": "ARRAY",
+                        "items": {
+                            "type": "OBJECT",
+                            "properties": {
+                                "spoken": {"type": "STRING"},
+                                "language": {"type": "STRING"},
+                            },
+                            "required": ["spoken", "language"],
+                        },
+                    },
                 },
-                "required": ["transcript", "language"],
+                "required": ["transcript", "language", "numbers"],
             },
         },
     }
@@ -649,17 +672,27 @@ def parse_transcript_response(result: dict[str, Any], count: int) -> list[str]:
 
 
 def parse_language_check_response(result: dict[str, Any]) -> Heard:
-    text = "".join(
-        part.get("text", "")
-        for part in result["candidates"][0]["content"]["parts"]
-        if not part.get("thought")
-    )
+    candidate: dict[str, Any] = next(iter(result.get("candidates") or []), {})
+    parts = candidate.get("content", {}).get("parts")
+    if not parts:
+        raise NoVerdict(f"no transcript ({candidate.get('finishReason', 'no candidates')})")
+    text = "".join(part.get("text", "") for part in parts if not part.get("thought"))
     parsed = json.loads(text)
     if not isinstance(parsed, dict) or "transcript" not in parsed or "language" not in parsed:
         raise ValueError("expected {transcript, language} JSON object")
     lang_raw = str(parsed["language"]).strip()
-    primary = lang_raw.split("-")[0].casefold() if lang_raw else None
-    return Heard(text=str(parsed["transcript"]).strip(), language=primary)
+    primary = language_code(lang_raw) or None
+    numbers: tuple[tuple[str, str], ...] | None = None
+    if isinstance(parsed.get("numbers"), list):
+        items = parsed["numbers"]
+        if not all(
+            isinstance(item, dict) and "spoken" in item and "language" in item for item in items
+        ):
+            raise ValueError("expected numbers as a list of {spoken, language} objects")
+        numbers = tuple(
+            (str(item["spoken"]).strip(), language_code(str(item["language"]))) for item in items
+        )
+    return Heard(text=str(parsed["transcript"]).strip(), language=primary, numbers=numbers)
 
 
 def parse_transcribe_v1_response(result: dict[str, Any]) -> Heard:
