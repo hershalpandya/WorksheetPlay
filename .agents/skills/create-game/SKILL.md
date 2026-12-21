@@ -31,7 +31,7 @@ State the agreed scope and wait for Go or an explicit instruction to start. Go a
 and the delegation plan you stated. A Go already given for this game scope through the
 pick-up-github-issue skill counts, and that run's delegation plan covers this one. After Go, own the
 work through merge and resolve ordinary choices through research and reviews. Go authorizes the
-media plan within the $2 Gemini cap for this game run.
+media plan within the 2 USD Gemini cap for this game run.
 
 ## Orchestration
 
@@ -111,8 +111,10 @@ for verb practice and the [feedback wording rules](../../../docs/feedback-wordin
   after it, tied to the task and written to the [story-line rules](../../../docs/feedback-wording.md#story-lines).
   Its lines go through the language review with the rest of the game; recordings for them are
   optional.
-- Give every question three forms with different wording. For tap-to-choose, write the base
-  question and two variations, with equivalent skill and difficulty. For matching, provide the
+- Give every question at least three forms with different wording. Tap-to-choose questions may have
+  five: when the topic has enough values (times, sums), recommend five forms from P2 up in the
+  kickoff questions. For tap-to-choose, write the base
+  question and two to four variations, with equivalent skill and difficulty. For matching, provide the
   base set and two equally sized `pairVariations` sets with different words. For sorting, provide
   two `itemVariations` sets with as many items, sorted into the same baskets. The engine picks
   forms at random for each new round, per question or per set. Shuffle question order only
@@ -163,7 +165,7 @@ Run the text and audio sections of the
 
 Before any Gemini call for pictures, generation or transcription, follow the gemini-calls skill
 and estimate the spend. Prefer free options and reuse approved assets. Cap total Gemini spend at
-**$2 per run**, including retries. Track cumulative spend and keep each call within the remaining cap.
+**2 USD per run**, including retries. Track cumulative spend and keep each call within the remaining cap.
 
 1. **Pictures.** Give every game a card picture at `games/<game-id>.webp`. Reuse suitable approved
    art, including the original picture for a port. For new clay art, use `scripts/game_art.py card`
@@ -178,7 +180,8 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
 2. **Before audio.** Save and play each game with its approved pictures bundled. Leave new clip
    references out of this revision. Check the title, card, year and classification in the catalogue. Open through the normal entry point and play each
    game against its answer key through the story intro, wrong answers, retries, correct feedback,
-   completion with the story ending, and replay. Check picture legibility and accessibility. For moves, check the old and new year
+   completion with the story ending, and replay. Check picture legibility and accessibility, and that
+   the hint after a wrong answer shows without scrolling: shorten choices that wrap to two lines. For moves, check the old and new year
    filters and confirm every moved ID is still present exactly once.
 3. **Record and review.** Inventory the exact displayed text and clip keys for every form,
    including all answer choices and matching tiles. Include instructions, worked examples and
@@ -192,7 +195,7 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    to bind the approved clips to their exact text, including choice keys in displayed order.
 4. **After audio.** Save the definition with the new clip references as a new revision. Rebuild and
    replay every game, still muted, against the new answer key. Use media state and logs to verify
-   offline playback of the approved clips for prompts, choices or tiles, and feedback. Cover all three forms in the answer and media reviews and exercise replay on the emulator.
+   offline playback of the approved clips for prompts, choices or tiles, and feedback. Cover all forms in the answer and media reviews and exercise replay on the emulator.
    Record both playthroughs and the exact fingerprint. Have a fresh reviewer approve the final
    fingerprint with the source review, answer key and media and emulator evidence. Record the
    reviewer and approve the frozen revision with
@@ -209,7 +212,7 @@ revisions and approval snapshots.
 Before opening the PR, run the [pre-publication checklist](../../../docs/pre-publication-checklist.md)
 (plus its [maths](../../../docs/pre-publication-checklist-maths.md) or
 [French](../../../docs/pre-publication-checklist-french.md) list) on every game and fix each REJECT.
-Confirm every game has three forms per question, a card picture and approved read-aloud including
+Confirm every game has at least three forms per question, a card picture and approved read-aloud including
 choices; all review blockers are fixed and every review has approved; and both muted emulator
 passes are complete. Run code-review, use the pr skill, apply the `enhancement` label to the PR
 so new games appear under **New features & games** in release notes, and follow testing through green CI on the

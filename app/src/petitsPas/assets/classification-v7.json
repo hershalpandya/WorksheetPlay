@@ -1,0 +1,27 @@
+{
+  "version": 7,
+  "subjects": {
+    "mathematics": {
+      "label": "Mathématiques",
+      "topics": {
+        "counting": "Compter",
+        "fractions": "Fractions",
+        "multiplication": "Multiplication",
+        "time": "Le temps et les durées"
+      }
+    },
+    "french": {
+      "label": "Français",
+      "topics": {
+        "synonyms": "Mots de même sens",
+        "syllables": "Syllabes",
+        "conjugation": "Conjugaison",
+        "figurative-meaning": "Sens propre et sens figuré"
+      }
+    },
+    "science": {
+      "label": "Éveil scientifique",
+      "topics": { "solar-system": "Le système solaire" }
+    }
+  }
+}

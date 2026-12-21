@@ -150,6 +150,151 @@ class MeasurementTest(unittest.TestCase):
         svg = clock_at(3, 30).replace('"minute": 30', '"minute": 35')
         self.assertIn("minute hand is 30.00° off", " ".join(problems(svg)))
 
+    def test_clock_variants_measure_clean(self) -> None:
+        full = tuple(range(1, 13))
+        for minute in (0, 30, 45):
+            with self.subTest(minute=minute):
+
+                def draw(p: Picture, m: int = minute) -> None:
+                    shapes.clock(p, 360, 360, 300, 3, m, full, minute_ticks=True, emphasis="hour")
+
+                svg = on(720, draw)
+                self.assertEqual(problems(svg), [])
+        only = on(720, lambda p: shapes.clock(p, 360, 360, 300, 3, 30, full, hands="hour"))
+        self.assertEqual(problems(only), [])
+        self.assertNotIn('data-hand="clock:minute"', only)
+
+    def test_the_default_clock_is_unchanged_by_the_options(self) -> None:
+        svg = clock_at(3, 30)
+        self.assertNotIn("data-face", svg)
+        self.assertNotIn("data-minute-tick", svg)
+        self.assertEqual([f["kind"] for f in facts_of(svg)], ["parts", "clock"])
+
+    def test_the_hour_hand_stands_halfway_between_numbers_at_half_past(self) -> None:
+        svg = on(720, lambda p: shapes.clock(p, 360, 360, 300, 3, 30, tuple(range(1, 13))))
+        self.assertEqual(problems(svg), [])
+        # On the 3 itself, as at 3:00, the hand is 15° out at half past.
+        on_the_three = edited(
+            svg, "data-hand", "clock:hour", lambda e: e.set("d", "M360,360 L496.5,360")
+        )
+        self.assertIn("hour hand is 15.00° off", " ".join(problems(on_the_three)))
+
+    def test_an_hour_hand_only_clock_is_checked_and_refuses_a_minute_hand(self) -> None:
+        only = on(720, lambda p: shapes.clock(p, 360, 360, 300, 4, 0, hands="hour"))
+        wrong = only.replace('"hour": 4', '"hour": 5')
+        self.assertIn("hour hand is 30.00° off", " ".join(problems(wrong)))
+        both = on(720, lambda p: shapes.clock(p, 360, 360, 300, 4, 0))
+        no_minute = both.replace('"group": "clock"', '"group": "clock", "hands": "hour"')
+        self.assertIn("minute hand is drawn", " ".join(problems(no_minute)))
+        with self.assertRaises(DiagramError):
+            shapes.clock(Picture(720), 360, 360, 300, 4, 0, hands="hour", emphasis="minute")
+
+    def test_sixty_minute_ticks_are_counted_and_evenly_turned(self) -> None:
+        svg = on(720, lambda p: shapes.clock(p, 360, 360, 300, 3, 0, minute_ticks=True))
+        self.assertEqual(problems(svg), [])
+        self.assertEqual(svg.count("data-minute-tick"), 60)
+        crooked = edited(
+            svg, "data-minute-tick", "clock", lambda e: e.set("d", "M360,100 L400,150")
+        )
+        self.assertTrue(problems(crooked))
+
+    def test_the_clay_look_measures_clean_for_every_option_and_hour(self) -> None:
+        full = tuple(range(1, 13))
+        for hour in range(1, 13):
+            for minute in (0, 5, 15, 30, 33, 45, 55):
+                with self.subTest(hour=hour, minute=minute):
+
+                    def draw(p: Picture, h: int = hour, m: int = minute) -> None:
+                        shapes.clay_clock(p, 360, 360, 300, h, m, full, minute_ticks=m % 2 == 1)
+
+                    svg = on(720, draw)
+                    self.assertEqual(problems(svg), [])
+        for shade in (15, 30):
+
+            def draw_shaded(p: Picture, s: int = shade) -> None:
+                shapes.clay_clock(p, 360, 360, 300, 2, s, shade=s)
+
+            shaded = on(720, draw_shaded)
+            self.assertEqual(problems(shaded), [])
+        only = on(720, lambda p: shapes.clay_clock(p, 360, 360, 300, 9, 0, hands="hour"))
+        self.assertEqual(problems(only), [])
+        wrong = on(720, lambda p: shapes.clay_clock(p, 360, 360, 300, 3, 30)).replace(
+            '"minute": 30}', '"minute": 35}'
+        )
+        self.assertIn("minute hand is 30.00° off", " ".join(problems(wrong)))
+        with self.assertRaises(DiagramError):
+            shapes.clock(Picture(720), 360, 360, 300, 3, 0, look="shiny")
+
+    def clocks(self) -> str:
+        return on(
+            shapes.clocks_width(3, 210), lambda p: shapes.clocks(p, [(3, 0), (3, 30), (6, 30)])
+        )
+
+    def test_side_by_side_clocks_each_have_their_own_fact_and_tag(self) -> None:
+        svg = self.clocks()
+        self.assertEqual(problems(svg, answer="2"), [])
+        kinds = [f["kind"] for f in facts_of(svg)]
+        self.assertEqual(kinds, ["clock", "clock", "clock", "tags"])
+        wide = on(shapes.clocks_width(2, 210), lambda p: shapes.clocks(p, [(1, 0), (2, 0)]))
+        self.assertEqual(problems(wide, answer="1"), [])
+        with self.assertRaises(DiagramError):
+            shapes.clocks(Picture(900), [(1, 0)])
+
+    def test_a_swapped_or_misplaced_tag_is_caught(self) -> None:
+        svg = self.clocks()
+        swapped = svg.replace('data-tag="clock-1"', 'data-tag="clock-X"').replace(
+            'data-tag="clock-2"', 'data-tag="clock-1"'
+        )
+        self.assertTrue(problems(swapped))
+        moved = edited(svg, "data-tag", "clock-3", lambda e: e.set("x", "200"))
+        self.assertIn("clock-3: the tag is", " ".join(problems(moved)))
+        reworded = edited(svg, "data-tag", "clock-2", lambda e: setattr(e, "text", "3"))
+        self.assertIn("the tag reads '3'", " ".join(problems(reworded)))
+
+    def test_a_clock_in_a_multi_clock_picture_is_still_measured(self) -> None:
+        svg = self.clocks().replace('"minute": 30}', '"minute": 40}', 1)
+        self.assertIn("clock-2: the minute hand", " ".join(problems(svg)))
+
+    def test_tags_and_full_dials_may_spell_the_answer_but_free_labels_never(self) -> None:
+        svg = self.clocks()
+        self.assertEqual(problems(svg, answer="12"), [])
+
+        def free_label(p: Picture) -> None:
+            p.label(360, 100, "2")
+            shapes.clock(p, 360, 360, 300, 3, 0)
+
+        free = on(720, free_label)
+        self.assertIn("gives the answer away", " ".join(problems(free, answer="2")))
+        sparse = on(720, lambda p: shapes.clock(p, 360, 360, 300, 3, 0))
+        self.assertIn("gives the answer away", " ".join(problems(sparse, answer="3")))
+
+    def digital(self, hour: int, minute: int) -> str:
+        return on(720, lambda p: shapes.digital_clock(p, 360, 360, hour, minute, width=640))
+
+    def test_a_digital_clock_reads_the_stated_time(self) -> None:
+        for hour, minute in ((15, 30), (8, 5), (0, 0), (23, 59)):
+            with self.subTest(hour=hour, minute=minute):
+                self.assertEqual(problems(self.digital(hour, minute)), [])
+        svg = self.digital(15, 30)
+        self.assertEqual(problems(svg, answer="15:30"), [])
+        self.assertEqual(problems(svg, answer="trois heures et demie"), [])
+        self.assertIn(">8:05<", self.digital(8, 5))
+        self.assertIn(">0:10<", self.digital(0, 10))
+        zero = self.digital(8, 5).replace(">8:05<", ">08:05<")
+        self.assertIn("display reads '08:05'", " ".join(problems(zero)))
+        with self.assertRaises(DiagramError):
+            shapes.digital_clock(Picture(720), 360, 360, 24, 0)
+
+    def test_a_digital_clock_showing_another_time_or_overflowing_is_caught(self) -> None:
+        wrong = self.digital(15, 30).replace("15:30</text>", "15:35</text>")
+        self.assertIn("display reads '15:35'", " ".join(problems(wrong)))
+        moved = edited(self.digital(15, 30), "data-reads", "digital", lambda e: e.set("x", "100"))
+        self.assertIn("does not fit", " ".join(problems(moved)))
+        huge = edited(
+            self.digital(15, 30), "data-reads", "digital", lambda e: e.set("font-size", "400")
+        )
+        self.assertIn("does not fit", " ".join(problems(huge)))
+
     def test_an_uneven_ruler_and_a_misplaced_label_are_caught(self) -> None:
         moved = edited(ruler(), "data-value", "1/4", lambda e: e.set("d", "M420,260 L420,300"))
         self.assertIn("not evenly spaced", " ".join(problems(moved)))

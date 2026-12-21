@@ -115,21 +115,23 @@ decoration with drawsvg. The tests draw and verify every example.
 Compose pictures from the helpers in `scripts/diagram_shapes.py`. Each helper records its own
 facts:
 
-| Helper                  | Draws                                                           | Facts it records                                |
-| ----------------------- | --------------------------------------------------------------- | ----------------------------------------------- |
-| `cakes(*specs)`         | 1 to 3 round (2–12 parts) or square (2, 4, 8 parts) cakes       | `parts` per cake: equal, and how many shaded    |
-| `angle(degrees)`        | two clay rods from one corner, 1° to 179°                       | `angle`                                         |
-| `solar_system(planets)` | the Sun and planets on their orbits                             | `orbits`: order from the Sun, true size order   |
-| `planet(body)`          | the Sun or one planet, by colour and surface                    | `body`                                          |
-| `clock(...)`            | a clock at hour:minute, with chosen numbers and a shaded sector | `clock` hands; `parts` for the shaded sector    |
-| `ruler(...)`            | a measuring stick with ticks, labels and coloured bands         | `scale`: evenly spaced ticks, labels under them |
-| `strip(...)`            | a strip of equal cells, the first ones dark                     | `parts`                                         |
-| `base_ten(...)`         | tens rods of ten cubes and loose ones                           | `count` of rods and cubes; `parts` for each rod |
-| `counters(...)`         | an array of counters                                            | `count`                                         |
-| `plates(...)`           | plates with the same number of chocolates on each               | `count` of plates and of chocolates per plate   |
-| `polygon(...)`          | a regular polygon                                               | `polygon`: sides, all equal                     |
-| `bar_chart(...)`        | clay bars on a baseline, with a labelled upright axis           | `bars`: heights in proportion, labels at height |
-| `table(...)`            | a grid of equal cells holding numbers or symbols                | `parts` for the cells; `table` for each cell    |
+| Helper                          | Draws                                                                                                                                                                                                                                                     | Facts it records                                              |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `cakes(*specs)`                 | 1 to 3 round (2–12 parts) or square (2, 4, 8 parts) cakes                                                                                                                                                                                                 | `parts` per cake: equal, and how many shaded                  |
+| `angle(degrees)`                | two clay rods from one corner, 1° to 179°                                                                                                                                                                                                                 | `angle`                                                       |
+| `solar_system(planets)`         | the Sun and planets on their orbits                                                                                                                                                                                                                       | `orbits`: order from the Sun, true size order                 |
+| `planet(body)`                  | the Sun or one planet, by colour and surface                                                                                                                                                                                                              | `body`                                                        |
+| `clay_clock(...)`, `clock(...)` | a clock at hour:minute (`clay_clock` is the hand-modelled clay look new pictures use; `clock` draws the first, flat look unless `look="clay"`): chosen numbers (all 12 allowed), a shaded sector, 60 minute ticks, an hour hand alone, an emphasised hand | `clock` hands; `minutes` ticks; `parts` for the shaded sector |
+| `clocks(...)`                   | 2 or 3 clocks side by side, clay clocks, each with a round clay tag 1, 2, 3 under it                                                                                                                                                                      | `clock` per clock; `tags`: each tag under its clock           |
+| `digital_clock(...)`            | a clay digital clock on two feet showing h:mm on 24 hours (3:00, 15:30, 0:10)                                                                                                                                                                             | `digital`: the display reads the stated time                  |
+| `ruler(...)`                    | a measuring stick with ticks, labels and coloured bands                                                                                                                                                                                                   | `scale`: evenly spaced ticks, labels under them               |
+| `strip(...)`                    | a strip of equal cells, the first ones dark                                                                                                                                                                                                               | `parts`                                                       |
+| `base_ten(...)`                 | tens rods of ten cubes and loose ones                                                                                                                                                                                                                     | `count` of rods and cubes; `parts` for each rod               |
+| `counters(...)`                 | an array of counters                                                                                                                                                                                                                                      | `count`                                                       |
+| `plates(...)`                   | plates with the same number of chocolates on each                                                                                                                                                                                                         | `count` of plates and of chocolates per plate                 |
+| `polygon(...)`                  | a regular polygon                                                                                                                                                                                                                                         | `polygon`: sides, all equal                                   |
+| `bar_chart(...)`                | clay bars on a baseline, with a labelled upright axis                                                                                                                                                                                                     | `bars`: heights in proportion, labels at height               |
+| `table(...)`                    | a grid of equal cells holding numbers or symbols                                                                                                                                                                                                          | `parts` for the cells; `table` for each cell                  |
 
 ### Facts
 
@@ -137,18 +139,21 @@ A program may draw anything else with drawsvg on `picture.drawing`, in the clay 
 `picture.clay(soften)`. Anything the question depends on must be a fact. Mark its elements with the
 `data-` attributes the measurer reads, and call `picture.fact(kind, ...)`:
 
-| Fact      | Marks                                                            | Measured                                                         |
-| --------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `parts`   | `data-part=group`, `data-shaded="1"` or `"0"`                    | each part's area in pixels: all equal; the shaded count          |
-| `count`   | `data-count=group`                                               | how many; none more than a third hidden by another               |
-| `angle`   | `data-ray="group:1"` and `"group:2"`, straight lines             | the angle between the rays                                       |
-| `clock`   | `data-dial=group` circle, `data-hand="group:hour"`, `…:minute`   | each hand's direction from the dial's centre; minute hand longer |
-| `scale`   | `data-tick=group` lines with `data-value`; labels with `data-at` | the ticks' values and even spacing; each label under its tick    |
-| `orbits`  | `data-sun`, `data-orbit`, `data-planet`                          | orbits centred on the Sun, planets on them, in order and size    |
-| `body`    | `data-sun` or `data-planet`                                      | that body, alone                                                 |
-| `polygon` | `data-polygon=group` path                                        | its corners, and equal sides when regular                        |
-| `bars`    | `data-bar=group` rects with `data-value`; axis labels `data-at`  | one baseline; heights and axis labels in proportion to values    |
-| `table`   | `data-part=group` cells and labels `data-in=group`, `data-cell`  | each cell reads its text, its label inside the cell              |
+| Fact      | Marks                                                            | Measured                                                                                                                                                      |
+| --------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `parts`   | `data-part=group`, `data-shaded="1"` or `"0"`                    | each part's area in pixels: all equal; the shaded count                                                                                                       |
+| `count`   | `data-count=group`                                               | how many; none more than a third hidden by another                                                                                                            |
+| `angle`   | `data-ray="group:1"` and `"group:2"`, straight lines             | the angle between the rays                                                                                                                                    |
+| `clock`   | `data-dial=group` circle, `data-hand="group:hour"`, `…:minute`   | each hand's direction from the dial's centre (the hour hand moves on with the minutes); minute hand longer; hour hand alone when the fact says `hands="hour"` |
+| `minutes` | `data-minute-tick=group` lines                                   | 60 ticks, one every 6° along radii from the dial's centre                                                                                                     |
+| `tags`    | `data-tag=clock-group` labels, `data-dial` circles               | each tag reads its number, centred under, and nearest to, its own clock                                                                                       |
+| `digital` | `data-reads=group` label in a `data-screen=group` rect           | the display reads h:mm of the stated time, centred inside its screen                                                                                          |
+| `scale`   | `data-tick=group` lines with `data-value`; labels with `data-at` | the ticks' values and even spacing; each label under its tick                                                                                                 |
+| `orbits`  | `data-sun`, `data-orbit`, `data-planet`                          | orbits centred on the Sun, planets on them, in order and size                                                                                                 |
+| `body`    | `data-sun` or `data-planet`                                      | that body, alone                                                                                                                                              |
+| `polygon` | `data-polygon=group` path                                        | its corners, and equal sides when regular                                                                                                                     |
+| `bars`    | `data-bar=group` rects with `data-value`; axis labels `data-at`  | one baseline; heights and axis labels in proportion to values                                                                                                 |
+| `table`   | `data-part=group` cells and labels `data-in=group`, `data-cell`  | each cell reads its text, its label inside the cell                                                                                                           |
 
 ### Labels
 
@@ -156,7 +161,11 @@ A program may draw anything else with drawsvg on `picture.drawing`, in the clay 
 Andika Bold, bundled in `scripts/fonts` under the [SIL Open Font License](../scripts/fonts/OFL.txt).
 Words stay in the prompt, where they are read aloud. A free label never spells the
 answer; a scale's or axis's labels (marked `data-at`) list every value on it, so reading them is the
-task and they may. Rendering never uses system fonts, so a
+task and they may. The same holds for a clock's tags (`data-tag`: they list every clock), a dial
+holding all 12 numbers (`data-face`) and a digital display (`data-reads`). So `ANSWER` for a
+"which clock?" picture is the tag's number (`"2"`, in `clocks-three-times.py`), and for a
+"read the digital clock" picture the words for the time (`"trois heures et demie"`); the digits
+`"15:30"` would pass too. A clock with only some numbers (the default 12, 3, 6, 9) stays checked. Rendering never uses system fonts, so a
 picture draws the same everywhere. `verify` checks every label for its characters, font and the
 answer.
 

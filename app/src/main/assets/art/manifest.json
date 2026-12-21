@@ -469,6 +469,2356 @@
     "year": "P1",
     "sha256": "a87305f683eb778f3666aa23980d134bee47c3726383b82a02140a550017ac9d"
   },
+  "diagrams/ecran-01-30.webp": {
+    "answer": "une heure et demie",
+    "asks": "A digital clock reading 1:30: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-01-30.py",
+    "programSha256": "d9e32b8832b434a518415fc74e2423e1de72304c4aafa86000cf6f551eeb2157",
+    "svgSha256": "fa0770f0e67c9b98a99ba33f92249635f1698fec94c800b63fa5b7f91a17a0a3",
+    "year": "P2",
+    "sha256": "af1795029e4a22271e4a6b10816e9db8de8d842163e5348b7267431d7348d8ce"
+  },
+  "diagrams/ecran-01-40.webp": {
+    "answer": "deux heures moins vingt",
+    "asks": "A digital clock reading 1:40: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-01-40.py",
+    "programSha256": "4eafdd131177820aed0b02b17f3552724fc2ab1df4367ad2e42dfc1b2d347b48",
+    "svgSha256": "acb8dec12a4d78376fda01b28b748c95e85c083c96ee751870400bd757e0f781",
+    "year": "P3",
+    "sha256": "7672e04b9a66e65af93e7ecb34678ecbe53639aee441bda5a5a6ed5e761db094"
+  },
+  "diagrams/ecran-01-45.webp": {
+    "answer": "deux heures moins le quart",
+    "asks": "A digital clock reading 1:45: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-01-45.py",
+    "programSha256": "78272c57ad42a73ff4ab512daebcb517129b9f60bdf06213bcb3316f3ccfd5de",
+    "svgSha256": "35e5b944fdcbac441378ba15d1176f80e822552f2b48953f96268564beca6dbe",
+    "year": "P2",
+    "sha256": "6a3ba95691431fb06751bb6ad5fe4d574c1c795c3a7bde5208f516d321540ddf"
+  },
+  "diagrams/ecran-02-00.webp": {
+    "answer": "2",
+    "asks": "A digital clock reading 2:00: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-02-00.py",
+    "programSha256": "f686f6eb27f9120ee056c08ead243c5ceb5bd1e11701398d8ddd49239bc7b869",
+    "svgSha256": "e71a28a5405758f45d9e9336f8e65ce6e13069ca6b6fc38d9b14853c086761d8",
+    "year": "P2",
+    "sha256": "c04bb088d28181aef97984920357615f89547ad07338ccc64d9eb0217060eef8"
+  },
+  "diagrams/ecran-02-15.webp": {
+    "answer": "deux heures et quart",
+    "asks": "A digital clock reading 2:15: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-02-15.py",
+    "programSha256": "e27b0bbdf6f61ea8d1eef5becd4ca0c1a98b10fdcac90d7a29505c030faa24b4",
+    "svgSha256": "3369f0bdf1aed410d08a0507bc9b5c675f7e46de9706427d0d507f40bc2891e3",
+    "year": "P2",
+    "sha256": "0722922fda9c439e8357267f151843051a92a5ac94a2fcc615f529f373d0de20"
+  },
+  "diagrams/ecran-02-55.webp": {
+    "answer": "deux heures cinquante-cinq",
+    "asks": "A digital clock reading 2:55: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-02-55.py",
+    "programSha256": "9fe84f6c568d62d5ccc91b3a472627c799992991d43b536117269bc251adb315",
+    "svgSha256": "c4d0b408300a6c2384b0affc8a18c954308e46ae23bf92025ea77aab214d89a3",
+    "year": "P3",
+    "sha256": "b1735a8dc2714f522111f0b2a46c41a729a73ecc72dcf10f05c3c5aadce10ebf"
+  },
+  "diagrams/ecran-03-10.webp": {
+    "answer": "10",
+    "asks": "A digital clock reading 3:10: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-03-10.py",
+    "programSha256": "7e73e370b2abd89f18bfbfd23e3bf2e950db6ac90a5c1ec46d25f37d05cf3a65",
+    "svgSha256": "9cf7a85ee1f79be3481e8447d98558625fc3127e62dec15f2f8c099dba22b3b9",
+    "year": "P2",
+    "sha256": "9560ad48fa5e823ebb17bd044b8b73539ccb990a9e7dccb445c886c98f52a890"
+  },
+  "diagrams/ecran-03-30.webp": {
+    "answer": "trois heures et demie",
+    "asks": "A digital clock reading 3:30: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-03-30.py",
+    "programSha256": "025b1b2c21dee0cc0224f61816d0f2585367b046041cfb9be38983cb767edea7",
+    "svgSha256": "059aec5bc75437953bf8b8adcfb320cf6fad22d2f31bb5b9de849df9091cf2d1",
+    "year": "P2",
+    "sha256": "a9b6b102469ab4a60887d881ae51b86ca5e31bc4c9c7d96db39bbeb08a471637"
+  },
+  "diagrams/ecran-03-35.webp": {
+    "answer": "trois heures trente-cinq",
+    "asks": "A digital clock reading 3:35: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-03-35.py",
+    "programSha256": "3ddeb51d12ad70823e78332993e6ba4b910da227e67e6f865e06970d179c37c7",
+    "svgSha256": "d4a4ae19aac9368b85b73a26fc6f3b1667537408d1045ec70ab119c311b2a396",
+    "year": "P3",
+    "sha256": "9b31eb7c4fb0a78caabe772e8f49ea6553f928c5e17abadfe974d39ec3314bf3"
+  },
+  "diagrams/ecran-03-50.webp": {
+    "answer": "Il est trois heures cinquante.",
+    "asks": "A digital clock reading 3:50: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-03-50.py",
+    "programSha256": "bcd9157bdfec8c7dd7a1dd8448ae604ebd0e0fcf14a299bef2469c5485877a74",
+    "svgSha256": "fab65652226c32fa1e1507477a9bd88d2dcaf1ebda545a5268f136f9c05bd370",
+    "year": "P2",
+    "sha256": "6c302d34aec1f763641f37e567c19e0a8ef347dc4d6bb0e0e206427e800c83db"
+  },
+  "diagrams/ecran-04-00.webp": {
+    "answer": "4",
+    "asks": "A digital clock reading 4:00: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-04-00.py",
+    "programSha256": "ca706cf246418878efb57654dd9b0293bab85302e8673d1fb16e32cb87a1f104",
+    "svgSha256": "65769e5af4cd884354f9a5da6894c1bd407ded78da7961808bd498f88f865012",
+    "year": "P2",
+    "sha256": "33681166702a607994c63987eab5773c23d45df6ddc64e864019f821fd0d2dc7"
+  },
+  "diagrams/ecran-04-25.webp": {
+    "answer": "Il est quatre heures vingt-cinq.",
+    "asks": "A digital clock reading 4:25: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-04-25.py",
+    "programSha256": "eaf17cc1f14122f835a983e27291db377b01d040172f966c60ce911d0cc438e1",
+    "svgSha256": "9496f566ad36d557453507bb874926cfac5ee023a4da71d0ebc5dd5c6013e847",
+    "year": "P2",
+    "sha256": "ba3fdaff7ccbfd27b0dce5953d7482f54a0ed2882db9b09e1e0d422c585d457c"
+  },
+  "diagrams/ecran-04-35.webp": {
+    "answer": "cinq heures moins vingt-cinq",
+    "asks": "A digital clock reading 4:35: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-04-35.py",
+    "programSha256": "16eeea2c74c5f42b50add8760be476f1f03332840dff3b8266c5b06f49db60c8",
+    "svgSha256": "875cd5b656fda251aa2d83648ec57e2001ca2fea217a9c4b597e9b530b9b696a",
+    "year": "P3",
+    "sha256": "6d97574f8b7a6cf88272eca948c93a0988ca38053d82e3180cdee1db7426459b"
+  },
+  "diagrams/ecran-04-45.webp": {
+    "answer": "cinq heures moins le quart",
+    "asks": "A digital clock reading 4:45: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-04-45.py",
+    "programSha256": "b17637c71d15b0f78f1a7622d481d0ebd9b804573b9f779fb72a55d74b1f9a19",
+    "svgSha256": "fb017aa73548485cbd5bca2d0fb7f70bd9e2500477b3011fc2e2c0163e319c00",
+    "year": "P2",
+    "sha256": "d31b920d84bd0f70c6e6f957cda3d89aa5fd05dfddac836d50d4e5f6911b3eec"
+  },
+  "diagrams/ecran-04-50.webp": {
+    "answer": "50",
+    "asks": "A digital clock reading 4:50: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-04-50.py",
+    "programSha256": "588ff13aeb0613b319deee4c6e5c3e6a378a70609c1cc9dcae0918a3e0f89ba7",
+    "svgSha256": "dd2d3b5510645dbe7335a435224d04af376217e11f799e4b0707014199b68e6f",
+    "year": "P2",
+    "sha256": "fe04c669c91ecfa8baf7653641a31d37c7c24e5daf5ffd1245cfc421ae439794"
+  },
+  "diagrams/ecran-05-00.webp": {
+    "answer": "5",
+    "asks": "A digital clock reading 5:00: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-05-00.py",
+    "programSha256": "9f4b4d3bfd27960889dc67756b1d408056d44520c155ec13e7abf9e16833cfa5",
+    "svgSha256": "0f2d758c7ff70c66564b9dcb7679e28d38ea8b7013be22f0d6632782b4eb4413",
+    "year": "P2",
+    "sha256": "6b3bda285c21f0dfd0bc41d41c01ecbc0b93287f42e97d32fbcba34d08f590f4"
+  },
+  "diagrams/ecran-05-20.webp": {
+    "answer": "Il est cinq heures vingt.",
+    "asks": "A digital clock reading 5:20: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-05-20.py",
+    "programSha256": "7c621a2b804f21c35f6e45580a6ff55b0f392fecad27e473df723fdebf167fa3",
+    "svgSha256": "77a80fa9658010fa870ec9792244ec6dd1349f6944170544fc6884e8967c2ccf",
+    "year": "P2",
+    "sha256": "93895ec3c124383510fd009ce94b1aa7169afaea95b159a084f9367d37f1044d"
+  },
+  "diagrams/ecran-05-30.webp": {
+    "answer": "cinq heures et demie",
+    "asks": "A digital clock reading 5:30: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-05-30.py",
+    "programSha256": "f6a22be78d0c3a7ae7eced5fce5d2b2862a86798c6bde52148168290274d67a0",
+    "svgSha256": "68a619f473fa027e06cb4e3fd7a4719b6b903fdf03ffbc5df1d2d58dfb47fd01",
+    "year": "P2",
+    "sha256": "c3e173bf305b921ee2f7d4cc7be47418b90c24b5857e7f156654614e1cf4f25c"
+  },
+  "diagrams/ecran-05-45.webp": {
+    "answer": "six heures moins le quart",
+    "asks": "A digital clock reading 5:45: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-05-45.py",
+    "programSha256": "94cc50d3baa128f0d14d3827c47b968d6b6eace1c8dd8b3f8ce7cfc3255a99cd",
+    "svgSha256": "d09e157fcb0bba78124a1b7e102c3c5a66f22e36bd13f424dee8c11efe792776",
+    "year": "P2",
+    "sha256": "6e2e5dae8e0989b522223d58cfac74eefc350d5211a6417177adca5513662c56"
+  },
+  "diagrams/ecran-05-52.webp": {
+    "answer": "Il est cinq heures cinquante-deux.",
+    "asks": "A digital clock reading 5:52: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-05-52.py",
+    "programSha256": "86bd85a1923fea3e6a36440c60d9e06245950a87ec6e0a60e27f00901b41d8a7",
+    "svgSha256": "289fea7617b84ee3f46d71e0f3dcdf5da833fda8ae5c0cc39f42080bcf6dad79",
+    "year": "P2",
+    "sha256": "554212e7665e190eb1e20fbd59033392312f2b16fde147071868a2e9b60493c9"
+  },
+  "diagrams/ecran-06-15.webp": {
+    "answer": "six heures et quart",
+    "asks": "A digital clock reading 6:15: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-06-15.py",
+    "programSha256": "7104efd0a1a643e90e88d11e1dd39a01a6c342e687e56aa302c4cb419ba3df71",
+    "svgSha256": "7cf10e43c04d0662c1ef70d6572e6e4ec66b4dfc5f00b4d087a87eeba2f4e0d4",
+    "year": "P2",
+    "sha256": "e1ed68839490d8ae695571ffdbef6e6df583611d36af5c485b8c613da744247b"
+  },
+  "diagrams/ecran-06-20.webp": {
+    "answer": "20",
+    "asks": "A digital clock reading 6:20: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-06-20.py",
+    "programSha256": "f6268b04ca480b627b53af18868ca8056521f7d5f539f7ce0ed5088e84ef6420",
+    "svgSha256": "4888dd4173bda47d67c955238aa55caaa28a7e4a8c039a85e091e48c8a0bf37f",
+    "year": "P2",
+    "sha256": "b208a9f2243707e85343440a5ae324a03fc1b0fb1d4d21871fddd13dca7033ec"
+  },
+  "diagrams/ecran-06-24.webp": {
+    "answer": "Il est six heures vingt-quatre.",
+    "asks": "A digital clock reading 6:24: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-06-24.py",
+    "programSha256": "ae0d9e26daebf306f73b769c23eed815048bba33e27dd3d55d0701ead9091c99",
+    "svgSha256": "f71865fe53bd4bea870e2c62f405efd2b9373e09095f182862b85756c7924e57",
+    "year": "P2",
+    "sha256": "766b92114f5171fe0b4207b930b14a215dc019db01a81cbb3c01e46cf5c6a055"
+  },
+  "diagrams/ecran-06-30.webp": {
+    "answer": "six heures et demie",
+    "asks": "A digital clock reading 6:30: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-06-30.py",
+    "programSha256": "d9d9ce5d054dbd884e47475670f11316bb612d70213633f53e5dd7e7a1cc336c",
+    "svgSha256": "bfedd7abcef0f2c02bafcdebdca4b5b937386a44c69df841a82bb5980bbcd022",
+    "year": "P2",
+    "sha256": "52c3449e82cf5f39c83c202796ae4af6ee59b8bcf1fb117268e76e4d06666f5c"
+  },
+  "diagrams/ecran-06-40.webp": {
+    "answer": "six heures quarante",
+    "asks": "A digital clock reading 6:40: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-06-40.py",
+    "programSha256": "471d525f8c516ac9ec55ed331139ca13069b5f368fc90170ed7c123316a33711",
+    "svgSha256": "f41e92b2902526359ebd71ff19b80b6380730b8aba335bda6722ed7903b33253",
+    "year": "P3",
+    "sha256": "e12860eab8629fdf2a214f63e934b9a76328d5edc1a6de320977accac36580e7"
+  },
+  "diagrams/ecran-06-55.webp": {
+    "answer": "sept heures moins cinq",
+    "asks": "A digital clock reading 6:55: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-06-55.py",
+    "programSha256": "42851068d24ae6b019da581245e01b733a92acf5f2184c37525b1e4bb7e0bcb8",
+    "svgSha256": "02cfedf1e3529fbfd8033289d96e627d2fea05f5e374d5e2210d5435b6b89d68",
+    "year": "P3",
+    "sha256": "6fb9eca1481b28bd711ebd2134c29920431a85cd2b716909b2584308d5595b6a"
+  },
+  "diagrams/ecran-07-00.webp": {
+    "answer": "Il est sept heures.",
+    "asks": "A digital clock reading 7:00: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-07-00.py",
+    "programSha256": "5104bfc2fc33842939fd8982a1d59d0cc608fcfafdc2256289360ed3e48bdc14",
+    "svgSha256": "6e51e0abef02b8844a28d26fda7be6c73e72e41c6d01054c79fd5161c09e4379",
+    "year": "P2",
+    "sha256": "b6cbe25ecf26314af75b393b9b4b4635437273c953077f731a3e7e5b4c2d79e9"
+  },
+  "diagrams/ecran-07-10.webp": {
+    "answer": "Il est sept heures dix.",
+    "asks": "A digital clock reading 7:10: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-07-10.py",
+    "programSha256": "25606929d0c61bb345adb7accda59c26ee2501625979081ba787f2574234a8f9",
+    "svgSha256": "5caa50796635e75be516c3094cb474966e9ed3fb69151338b68bf2a612e7874a",
+    "year": "P2",
+    "sha256": "6462ba177ade40669bd5e023dc32e921f90a56a33523ea8ba1b5d7d4ca1ba5e4"
+  },
+  "diagrams/ecran-07-15.webp": {
+    "answer": "sept heures et quart",
+    "asks": "A digital clock reading 7:15: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-07-15.py",
+    "programSha256": "f7803b7c26d609c2ab7a78fbe5c4018f71ac1e5874758fffb6bdf5c5edcedd93",
+    "svgSha256": "e4ac8cb36771993ec1c146b0545d31068a2417f3e1ef588842d9a9f44115e2ce",
+    "year": "P2",
+    "sha256": "0b86e654c60fb354f422ce505c3a67aaab7a7fdf34bd5124aa25e28a47083a41"
+  },
+  "diagrams/ecran-07-45.webp": {
+    "answer": "huit heures moins le quart",
+    "asks": "A digital clock reading 7:45: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-07-45.py",
+    "programSha256": "f27face1dc8ba80d4748369bd8a793ee3174ff61d6e842e5d23578c3628e710d",
+    "svgSha256": "69314223618b79daaec1194715136777edb4bb7d3d32df9abd11e596753da6d3",
+    "year": "P2",
+    "sha256": "92fdcbb5304f09e51a17beec62bee43961ebc844e47c5979e2075bc5a6269792"
+  },
+  "diagrams/ecran-07-50.webp": {
+    "answer": "huit heures moins dix",
+    "asks": "A digital clock reading 7:50: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-07-50.py",
+    "programSha256": "f601bd0d83865e15f090b8c30889f9f4084b4b1451c27662eb7a74abe2cb0305",
+    "svgSha256": "2feaeeb276be02ba76776f44815b3fd772a04056db8946fee0986a177208d033",
+    "year": "P3",
+    "sha256": "6028bac1fae81d3a42690c33317968d51f991fadb699370032514ac221ee7741"
+  },
+  "diagrams/ecran-09-00.webp": {
+    "answer": "9",
+    "asks": "A digital clock reading 9:00: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-09-00.py",
+    "programSha256": "231d9041a32ccd21c97ef4ac4e6d3e8115a3ed2e19a6977eabc11029cfc94b6b",
+    "svgSha256": "a845f1751edfc9bd7b125bca99ffadd6c86d9b834b32d7d9da89dc2b9f35bb03",
+    "year": "P2",
+    "sha256": "6c101e26c54869c8e6fae968b2213fc3ba338a2e9491d0f9f97d9a7281296890"
+  },
+  "diagrams/ecran-09-40.webp": {
+    "answer": "40",
+    "asks": "A digital clock reading 9:40: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-09-40.py",
+    "programSha256": "a559b9efa2ae2fe1c2c73bd95f9ccfe94a3f31df26beac32366bfab5957d26ce",
+    "svgSha256": "127f02258d660aba0e279452779275e49a2c3f12c9eaf780b7deaf26afa5a189",
+    "year": "P2",
+    "sha256": "eabe284dc031deb9f50ac3f23efd0256567095242d1f709ac856703ca6e014ee"
+  },
+  "diagrams/ecran-09-43.webp": {
+    "answer": "Il est neuf heures quarante-trois.",
+    "asks": "A digital clock reading 9:43: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-09-43.py",
+    "programSha256": "c1e9c30a25ce95040966f0b1169ead86c36ab2cc68e4b6dd0c03aaececba2f5c",
+    "svgSha256": "2afe3a30a33384867c04fc775b7b290e36b59fe45e78dbf9ae3731fe8fda10c2",
+    "year": "P2",
+    "sha256": "42914f889c0da84af4a5c3b88a8ae61f35fa6ea85bafae6974ff6f3445e44921"
+  },
+  "diagrams/ecran-09-45.webp": {
+    "answer": "dix heures moins le quart",
+    "asks": "A digital clock reading 9:45: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-09-45.py",
+    "programSha256": "87eafc07ae9e771eb66bb35671297d4fb6212745841d32f452083a2318b67c73",
+    "svgSha256": "6a7abbebd40ebb2f4800da498c1ddea3f6a9945c609a5e9c1d9593f52ec2127d",
+    "year": "P3",
+    "sha256": "51d9647a497865a88e022cf364e28d692be41abbeebe3ac48f3449909f622db0"
+  },
+  "diagrams/ecran-10-00.webp": {
+    "answer": "Il est dix heures.",
+    "asks": "A digital clock reading 10:00: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-10-00.py",
+    "programSha256": "75c09234768ac3dd17385abaef0e894d1e8bb3fef0f9bfecfb22764992253847",
+    "svgSha256": "812d3e4fb07b7021cc7317005039e820059a2865d5ca414db50d0aa0c81a9b2a",
+    "year": "P2",
+    "sha256": "e17dd7e2fc0354dd8b9fa559f9a58d032d2fd89537ec67f376124db15d5a2d63"
+  },
+  "diagrams/ecran-10-15.webp": {
+    "answer": "dix heures et quart",
+    "asks": "A digital clock reading 10:15: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-10-15.py",
+    "programSha256": "c0aeff2b5975063268bba5c7a36b33f25299fd873cafac21e7185dd84e05e252",
+    "svgSha256": "c5dcb20249a707eb2ecb68a142b11fa1a8f69e6f72ed45de80a2fa4c87b1b876",
+    "year": "P2",
+    "sha256": "6d627fd63f17781a317df6eff830b28c664c92a5ae23fed3000430234ad5505d"
+  },
+  "diagrams/ecran-10-20.webp": {
+    "answer": "20",
+    "asks": "A digital clock reading 10:20: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-10-20.py",
+    "programSha256": "82d934436cae674fd69ac362fb3d7018582df56bff50a4ece591a5de95bdab64",
+    "svgSha256": "45a42dcb9779897a7cd83678688b3efe95f97ab3f9b2b884261de682eef6c232",
+    "year": "P2",
+    "sha256": "ab8c6847a25b26e814d165d7e83595e88eb0805d66eb9e98f97fb8e87adc8555"
+  },
+  "diagrams/ecran-10-34.webp": {
+    "answer": "Il est dix heures trente-quatre.",
+    "asks": "A digital clock reading 10:34: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-10-34.py",
+    "programSha256": "d9b4887954ebffad560a1a5687f3336c9ddf9733b69c7d72161ad0b2065e2232",
+    "svgSha256": "1cda7c4c10ed0e7a8890004ab830209b76ea331278363a617e0e6c9757df12d7",
+    "year": "P2",
+    "sha256": "e1fc99c8fd5403e48d68e33131605f8463dac208b5372647bd1a8e43e0726023"
+  },
+  "diagrams/ecran-10-45.webp": {
+    "answer": "onze heures moins le quart",
+    "asks": "A digital clock reading 10:45: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-10-45.py",
+    "programSha256": "cb682a7b284513785eb48c6712cec81567b89f62f13dd6852bc4dfa65dc0c627",
+    "svgSha256": "86878de6eec8d04a18703c303986c6c59804a163febc0000e9212078fef2914e",
+    "year": "P2",
+    "sha256": "4df098c9788a95b2c5d3095ee6a9b6ccedaae78f93a31b3e8a84cda557e1d6f3"
+  },
+  "diagrams/ecran-10-50.webp": {
+    "answer": "dix heures cinquante",
+    "asks": "A digital clock reading 10:50: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-10-50.py",
+    "programSha256": "ba904f737e8958f664221c1b5c2e0ee002e9212fe68cfc0f0fdd7b16c149db59",
+    "svgSha256": "85aa5db64d597bb90fede746cc96e0c5e21f42d948210d165ae66186dd150595",
+    "year": "P3",
+    "sha256": "9f8513b05e76646644d771fbdfa5e5b52853e14a5c02aab12fc7f16da502b418"
+  },
+  "diagrams/ecran-11-00.webp": {
+    "answer": "11",
+    "asks": "A digital clock reading 11:00: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-11-00.py",
+    "programSha256": "a64746767625bab5ae79915c051275735d68db4270105e27b025e6da9f2f60f6",
+    "svgSha256": "b2681e305356f92f2c0878d21b155b94cd739908eaf58f6374779df2443e9415",
+    "year": "P2",
+    "sha256": "c4c46f197baf6d4504cd7de4c78bbe21b5aa0f5db63da0682a4b965e2b00e0d7"
+  },
+  "diagrams/ecran-11-15.webp": {
+    "answer": "onze heures et quart",
+    "asks": "A digital clock reading 11:15: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-11-15.py",
+    "programSha256": "0b86e8ff6e27100a96b16b7f6e9f470f4fc01b6fd03473bb3ec24d742c30c616",
+    "svgSha256": "5bdaee07124f659917feb4a4b0e35f307733dcfd396a8fb5858181d20aec7362",
+    "year": "P2",
+    "sha256": "5e3c8fe87512ca5035ce22df54682c9270615acfa950de1e68e52a428bdaa1c2"
+  },
+  "diagrams/ecran-11-20.webp": {
+    "answer": "Il est onze heures vingt.",
+    "asks": "A digital clock reading 11:20: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-11-20.py",
+    "programSha256": "72f26b6196236d6cd19fbb1e2c29f0fd7fccc84f6b4f7647742007c9db0823cc",
+    "svgSha256": "e7c657f6e979301971a279352ef6a7206eefbbdc91c5c408abed5fb83dceb6f5",
+    "year": "P2",
+    "sha256": "d68a3019a9738e74544705a57c60ef7b3cec2526ad9ce942dcbb271e7c114db0"
+  },
+  "diagrams/ecran-11-30.webp": {
+    "answer": "onze heures et demie",
+    "asks": "A digital clock reading 11:30: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-11-30.py",
+    "programSha256": "8fa2717ea9d5d8aa9e32c3abc45806568cc7761da22edff33b424b4fc2794e2e",
+    "svgSha256": "1db4921dba86cf2a70cf87dd377f2b19fbe6b41ece3f36e19766756bee4cb374",
+    "year": "P2",
+    "sha256": "ed4cc597dc57d21345f7c1485917d4cbed800c53a79963826d2a5bb4a8571868"
+  },
+  "diagrams/ecran-14-00.webp": {
+    "answer": "2 heures de l’après-midi",
+    "asks": "A digital clock reading 14:00: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-14-00.py",
+    "programSha256": "eea318f2649b0ebefa98050a54883857bdc0d171911463d7976b1d31ef3e20a4",
+    "svgSha256": "87f454474816d8b3262abfc77063e73084e80ee83084e90350d108ced982ed11",
+    "year": "P3",
+    "sha256": "cb98c886db906759dd14ef374ca0b0fe5bc40c451807ef3e2fb26f337e8b9f7f"
+  },
+  "diagrams/ecran-15-00.webp": {
+    "answer": "3 heures de l’après-midi",
+    "asks": "A digital clock reading 15:00: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-15-00.py",
+    "programSha256": "b96b627e4803ec7c14f703709f8a6ff480024235856c02104493ff47b9c07ada",
+    "svgSha256": "76a86ad1646c65316741f4c3b5987189e29e84567e261b9d1b9ff6b423a804fe",
+    "year": "P3",
+    "sha256": "3348be31747ed0268d1581efd9d97b98038aa6afa398eea92866ef3838725908"
+  },
+  "diagrams/ecran-18-00.webp": {
+    "answer": "6 heures du soir",
+    "asks": "A digital clock reading 18:00: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-18-00.py",
+    "programSha256": "272dbcd992751f4c30230864f3dd27d50e6462384c44f078f4fef5af22606b7d",
+    "svgSha256": "88bdb4dc74b5f203b406daf88899641d492bbb401595fdcce4b07c0d1d69d980",
+    "year": "P3",
+    "sha256": "f66d4b0523f938fe8fa60efa8fc377e1ea43cd6a6a1e4fc0a77dbee71994b2bf"
+  },
+  "diagrams/ecran-19-00.webp": {
+    "answer": "7 heures du soir",
+    "asks": "A digital clock reading 19:00: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-19-00.py",
+    "programSha256": "b3198480855da01ffbb5120226e45800a564762e3e335500c747acd6ef01d4da",
+    "svgSha256": "92b0db8027422683084724db750e7fa01706818fb94364017f2099b34c5906ee",
+    "year": "P3",
+    "sha256": "a79baa8083cb0cd3f255ee644857340be540d6be98ecc44209fe349b13631836"
+  },
+  "diagrams/ecran-20-00.webp": {
+    "answer": "8 heures du soir",
+    "asks": "A digital clock reading 20:00: the child reads the hour and the minutes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/ecran-20-00.py",
+    "programSha256": "c593b250d0bffc0f2b835b9647af5ac42a270fe7b08724636df1cdef75946b2f",
+    "svgSha256": "4632290ce42764e20489b680c4219b8abeb12576b3ca616d5130c197f80c44c7",
+    "year": "P3",
+    "sha256": "59543bbb64a6ebc70b129d59077570c7b894788aef5e6713fa98acaaafd65edb"
+  },
+  "diagrams/horloge-01-00.webp": {
+    "answer": "une heure",
+    "asks": "A clock with all 12 numbers and both hands, at 1:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-01-00.py",
+    "programSha256": "f441f08fb2fa222ac798698889870d522e76eec7f97749e2a51d247a90817c0e",
+    "svgSha256": "612b4851a0ac5cac733d7a709c12ea96ea39baa4ed3c052e0f2f2f1111e1080f",
+    "year": "P1",
+    "sha256": "3cb58eff065b12941f59ac3de46037494fb292b0043a13cf76c8b087b0c21fc8"
+  },
+  "diagrams/horloge-01-15.webp": {
+    "answer": "1:15",
+    "asks": "A clock with all 12 numbers and both hands, at 1:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-01-15.py",
+    "programSha256": "6b61ee77e326c251ff6ba8661766a669e041b070e61760983b8d787932e638b6",
+    "svgSha256": "180c526956343bd2cc0b19be544f5905a84a5685b3cd027052b39bfb1d0a202e",
+    "year": "P2",
+    "sha256": "fb4fe372de5e31bbbc06135ca9849ab3c808c78a00dc2fe5cf56a1e6d41c10fb"
+  },
+  "diagrams/horloge-01-20.webp": {
+    "answer": "une heure vingt",
+    "asks": "A clock with all 12 numbers and both hands, at 1:20.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-01-20.py",
+    "programSha256": "0536d5adb7e62439be63b7cc4786db6d63ca706512168ecdb78a7db7070cf26a",
+    "svgSha256": "b0a91514673f7e72f9915cdc2e77d98e33dd3b3240dc6eeb655912f0c588fd20",
+    "year": "P3",
+    "sha256": "bdd0657b43a4f3cfdcc99745b9b259e72f342c50fd1f49d76122fae656fdfcd8"
+  },
+  "diagrams/horloge-01-30.webp": {
+    "answer": "une heure et demie",
+    "asks": "A clock with all 12 numbers and both hands, at 1:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-01-30.py",
+    "programSha256": "deeead19762047a36426fa2fe41b25c8af24a1cdc0c0e2e708f2ef537b63bf4e",
+    "svgSha256": "8cd8652364b39adab3c23e4d0e23dfd83481b22a197b08c32e909924729111ec",
+    "year": "P2",
+    "sha256": "ba16fad213f72d2e6f658626458a403ce7b354824a4442169d0baf949d79aa73"
+  },
+  "diagrams/horloge-01-40.webp": {
+    "answer": "40 minutes",
+    "asks": "A clock with all 12 numbers and both hands, at 1:40.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-01-40.py",
+    "programSha256": "6a4b526bfe4866ccc5beb03bca7808103b0081b2dfd236e9b08961e268be9f2f",
+    "svgSha256": "fc1c710af0bc77e28d52849099f95571c52abc7915273175be34635281387077",
+    "year": "P3",
+    "sha256": "b9f885ea9d8304258a6c670e7bd040e02f9ab03d754126d91a0cf0ad29e6c066"
+  },
+  "diagrams/horloge-01-45.webp": {
+    "answer": "deux heures moins le quart",
+    "asks": "A clock with all 12 numbers and both hands, at 1:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-01-45.py",
+    "programSha256": "d67f020b922c71af467bf7446864a19950335b120db4b5da61351f48fe9bd518",
+    "svgSha256": "a8c052d5e180743104c2e817f9c42cdfd238c3f36d9047aaea8104f3f6023b7a",
+    "year": "P3",
+    "sha256": "1cb3d6e9590c6700217d5ff24aa3b7ec0710ef153c3e4b58384014530b605286"
+  },
+  "diagrams/horloge-01-55.webp": {
+    "answer": "Deux heures moins cinq.",
+    "asks": "A clock with all 12 numbers and both hands, at 1:55.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-01-55.py",
+    "programSha256": "e6c5a90de6545624d13f0424fd44f0edb74a4d6d55aa2594708b82d3b00ca0e2",
+    "svgSha256": "c010314fa430300cf77d1ca03fe4afebbdd84654169a868ccbae0843d7f7c5ee",
+    "year": "P3",
+    "sha256": "9be94caee061bf2e8f413a7c14dd9658370d9627bf730d490f890c37073c98e0"
+  },
+  "diagrams/horloge-02-00.webp": {
+    "answer": "3",
+    "asks": "A clock with all 12 numbers and both hands, at 2:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-02-00.py",
+    "programSha256": "bd52106c3533640f806a54e288a46646d3f53c82ab259b425ce8a4fc56f1d3a3",
+    "svgSha256": "b2cc0f302e3deb6f78ff0ea8c39c481c4394264280dba4073a25dbc3c180942c",
+    "year": "P1",
+    "sha256": "3ad15eaf60a9d0a20895b0c33a7091ea7993985f9281942bb00cb64f07e5b324"
+  },
+  "diagrams/horloge-02-15.webp": {
+    "answer": "deux heures et quart",
+    "asks": "A clock with all 12 numbers and both hands, at 2:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-02-15.py",
+    "programSha256": "5c89c75840a61b6424c66f9301522cf7ada098eb7ba0076d640c5b86970bf697",
+    "svgSha256": "8ac608bdd594fd94eebe02bf848a7ced77487b3507adb71b43508b3c0f835ed2",
+    "year": "P2",
+    "sha256": "34cc5c89a857d2671f52c35e62bb146073e8a054a6634bcfd15975af48aa2899"
+  },
+  "diagrams/horloge-02-20.webp": {
+    "answer": "2",
+    "asks": "A clock with all 12 numbers and both hands, at 2:20.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-02-20.py",
+    "programSha256": "cec1ee701521113cee4a705613586e77a5c1be2cf6cd4b118be3cfd55ff8c04c",
+    "svgSha256": "d7574efdf471b4dcef88ff305cfa8f3be0d9876bd236b3b686e18f24d16d50d2",
+    "year": "P3",
+    "sha256": "03349503126caf3402e64adf38632cf19420e3ec2821b11684acdf693203b75e"
+  },
+  "diagrams/horloge-02-30.webp": {
+    "answer": "deux heures et demie",
+    "asks": "A clock with all 12 numbers and both hands, at 2:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-02-30.py",
+    "programSha256": "e6377384953350a9e7225d247b2a5c137d4bde2a03976ef086316e4b2cd2dfde",
+    "svgSha256": "5be7278aae2e8bddb555fc48a44f39d1257015868c48db33c920f9e1dccccf50",
+    "year": "P2",
+    "sha256": "5d55cf3a81abfa805b8a5c665f8ff601e537923a623269a6f713d11c8cceb2c4"
+  },
+  "diagrams/horloge-02-35.webp": {
+    "answer": "35 minutes",
+    "asks": "A clock with all 12 numbers and both hands, at 2:35.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-02-35.py",
+    "programSha256": "9be74984c3f08da6d036413cf58dd173d9311f23af8440007fa01c05cd5e46d1",
+    "svgSha256": "7d0c94f6b6bd893a27cb65c08d3ef290c332e7daeb864df8a0b383abbd03e3bd",
+    "year": "P3",
+    "sha256": "bb15f76ed96f357752edacab6d3fdfac3ee81202c1d519158a76609cbb57de11"
+  },
+  "diagrams/horloge-02-40.webp": {
+    "answer": "trois heures moins vingt",
+    "asks": "A clock with all 12 numbers and both hands, at 2:40.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-02-40.py",
+    "programSha256": "5403f1a92b68d8dcc18f6e0e8d588a7582ff0a2e038e97e859d580f860908d4e",
+    "svgSha256": "c2cee915de59982db75c734f558c63155ff7db2bdf52a770549b92922b0e7b9d",
+    "year": "P3",
+    "sha256": "530e9632b9f6604a1d83fa01e23605676d0dbd87f44b6a5b012a3cad495fb008"
+  },
+  "diagrams/horloge-02-45.webp": {
+    "answer": "trois heures moins le quart",
+    "asks": "A clock with all 12 numbers and both hands, at 2:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-02-45.py",
+    "programSha256": "5970a66377abf2a881763e04349165a3d395834a31e9921651e8884302c15f4c",
+    "svgSha256": "3d7626ac1acb2c82a44d950b5672232605cbd3de00af20421488dfbf7f140f59",
+    "year": "P2",
+    "sha256": "f820d96ee288da4c47aead5c57ccd30321e541e3283ede12b5b0d40a92491f06"
+  },
+  "diagrams/horloge-03-00.webp": {
+    "answer": "le 12",
+    "asks": "A clock with all 12 numbers and both hands, at 3:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-03-00.py",
+    "programSha256": "c0d798d1a7ac076a2c18f68576fad49e077a410b73b43c2ed9e387f53651d0e1",
+    "svgSha256": "23bd605d708139a670727994b49284e1083fb89ab223e00475060c7efeba9cbb",
+    "year": "P1",
+    "sha256": "f7ae9d8a4de7c537ccd96367e8acc791bf3111ce2764f4ce447838cd92e4108c"
+  },
+  "diagrams/horloge-03-20.webp": {
+    "answer": "20 minutes",
+    "asks": "A clock with all 12 numbers and both hands, at 3:20.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-03-20.py",
+    "programSha256": "135142a75e35c7d41a8483a2c09e6b2dd8b95a1c698b282cc417da0d0032072c",
+    "svgSha256": "3acd8db082f889033daec544556e21097c939d3d68cf560489eea9b95e6c375e",
+    "year": "P3",
+    "sha256": "062388057affe2a68fe29a29390364c298616572e0d55e4a3527bee3fa91ea84"
+  },
+  "diagrams/horloge-03-30.webp": {
+    "answer": "trois heures et demie",
+    "asks": "A clock with all 12 numbers and both hands, at 3:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-03-30.py",
+    "programSha256": "0b079a630d073ab20297f03d0e5cd62226b6cb91e8b0003ff0eb191eecdcaeec",
+    "svgSha256": "5da935a6271d1151e62488c5f1e9513bb531b5553da72f166f06de81dd82e0f0",
+    "year": "P2",
+    "sha256": "ff629b67cc31982cd947e8626a339648bfe4e3a92651ff834c509f989b51a714"
+  },
+  "diagrams/horloge-03-35.webp": {
+    "answer": "25 minutes",
+    "asks": "A clock with all 12 numbers and both hands, at 3:35.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-03-35.py",
+    "programSha256": "9d4202ebfac9f89298e1b348d432d636b16981bdf5a0df96a45332770105364e",
+    "svgSha256": "2e276ccb6c9d5c4a6b2c2c6c26c897ccde9c1a9a20d9ed44e058dd06e2bb543c",
+    "year": "P3",
+    "sha256": "0a8666a2d862467d9e4ea1540f77e82c7da1a685c87df68306ee1afbf22b0755"
+  },
+  "diagrams/horloge-03-40.webp": {
+    "answer": "quatre heures moins vingt",
+    "asks": "A clock with all 12 numbers and both hands, at 3:40.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-03-40.py",
+    "programSha256": "ba0370aae6bbfb445051cb0cf8f4aa8a5e88eb316097c4319fa86a322dfba0f2",
+    "svgSha256": "3e882c5889b723fa5bf9afef34007e699b50f392e198649f9b283bfc659af444",
+    "year": "P3",
+    "sha256": "ba47a46ca9fe95986365855e816d9d9bc80e8b05cc1d8223ee3f67876975961b"
+  },
+  "diagrams/horloge-03-50.webp": {
+    "answer": "trois heures cinquante",
+    "asks": "A clock with all 12 numbers and both hands, at 3:50.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-03-50.py",
+    "programSha256": "3e680c181e576bc827988e7ce7569e1b1e82bef32b8bb4372c123129a13f438f",
+    "svgSha256": "aaa52d1499d0a8e294465600d204495a93fe3a880c27d06e2735242f1660ad08",
+    "year": "P3",
+    "sha256": "1c81d859387a1d21fd4cdcbd1f51bbf9a52cd9f83a2608c06a78c5bef4b45788"
+  },
+  "diagrams/horloge-03-55.webp": {
+    "answer": "Quatre heures moins cinq.",
+    "asks": "A clock with all 12 numbers and both hands, at 3:55.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-03-55.py",
+    "programSha256": "6ab1f9e5067d4ba48753d1e8c38f17a29422213598831691fdebb641df7723a0",
+    "svgSha256": "7e842142b570703aaa18a12f4c95b06952db9c135a02d7ec521e6b07718c4960",
+    "year": "P3",
+    "sha256": "5b4e2ab38f8b45478deffca1d10fec3db2c7a426d0318dbbb6170d0a29ad2171"
+  },
+  "diagrams/horloge-04-00.webp": {
+    "answer": "en bas",
+    "asks": "A clock with all 12 numbers and both hands, at 4:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-04-00.py",
+    "programSha256": "9748ab7e0910ef49e47866dd14fb68e0d8cd7a5b9dd06054cfd70708cf637c8c",
+    "svgSha256": "993b162b008dc074238d54e07e4a0d85360d27662a7e421f29a3b009957cc9ad",
+    "year": "P1",
+    "sha256": "03e7c3b83dae7e74cfb9f79cfed5ed325fcb3de31e6b2211d0838a6d03e8aa67"
+  },
+  "diagrams/horloge-04-10.webp": {
+    "answer": "quatre heures dix",
+    "asks": "A clock with all 12 numbers and both hands, at 4:10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-04-10.py",
+    "programSha256": "3f26a232daf28dbb9137f036234704fc6acb332e8e12289407ff9e5dabd58ad8",
+    "svgSha256": "bb9dafae55995fded5434e99e3c11f261cc51d65821f90eac272ce3ff058e407",
+    "year": "P3",
+    "sha256": "94d989e7305471be0f118f9639f4685c3074cd63e15dca25596b3db577d4b022"
+  },
+  "diagrams/horloge-04-15.webp": {
+    "answer": "4:15",
+    "asks": "A clock with all 12 numbers and both hands, at 4:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-04-15.py",
+    "programSha256": "f0b6d0796fbb347daf148052b506e89f915d11e0f2856f62c887cec41b356419",
+    "svgSha256": "b39ee6c026ab57fb01b41f17001cf4eda899ce8f8090c7445abff1978026e37c",
+    "year": "P2",
+    "sha256": "ea337ab351ce52fe45ae50e20b6c1add9349aab85b75a85d55208efef1178796"
+  },
+  "diagrams/horloge-04-30.webp": {
+    "answer": "4:30",
+    "asks": "A clock with all 12 numbers and both hands, at 4:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-04-30.py",
+    "programSha256": "723b37a0c8d9ec0fe636a7a705960841cbfb4bb1cf7972c17f3a5a72bb334b91",
+    "svgSha256": "d4699b4ddcef1e17fd9033e6f5c573ee89bafab7a727e2fdc1042e3f7b4b368c",
+    "year": "P2",
+    "sha256": "4537652c3dcf553645c8bb80b1928a7c62a69aa147cfb25b9aab95f243b9bb95"
+  },
+  "diagrams/horloge-04-35.webp": {
+    "answer": "quatre heures trente-cinq",
+    "asks": "A clock with all 12 numbers and both hands, at 4:35.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-04-35.py",
+    "programSha256": "1a6763e395b27c2749e059f30e7a249767cc971d3cca74675015753c3a53eec7",
+    "svgSha256": "229ba40ac121293d9aa5329e565e5dd3d8360ca31795e0a0b2b0e1089b873999",
+    "year": "P3",
+    "sha256": "d5be22dc4930a8becdfe7b9cf4689f64eaa3747aa767dda0dd98a5a0fda15063"
+  },
+  "diagrams/horloge-04-40.webp": {
+    "answer": "20 minutes",
+    "asks": "A clock with all 12 numbers and both hands, at 4:40.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-04-40.py",
+    "programSha256": "94780dd4700cd9086b9fe5fd29d5ea692007f94bd0b89e0e46491a098af60dd7",
+    "svgSha256": "1115f517272385f5e1f7bd6a1a55f2162b5d0a94c980732d4ba9c07cb824d7f2",
+    "year": "P3",
+    "sha256": "b039b85a982a1058414b16f89c52840daf0b7efef0bc51c05b6ca936daf4aab6"
+  },
+  "diagrams/horloge-04-45.webp": {
+    "answer": "cinq heures moins le quart",
+    "asks": "A clock with all 12 numbers and both hands, at 4:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-04-45.py",
+    "programSha256": "9842defa6a078259b8dd255250c310896d76ba3197e86e2794e9970420bb73fb",
+    "svgSha256": "2cca04321c18d5813aaa08859bec2f25cbd13a965c8027025e048896069c6459",
+    "year": "P3",
+    "sha256": "f3f1299d66d83b525d8a8454e1b724415a6e7a1fa1bda102a2f638fd39593e53"
+  },
+  "diagrams/horloge-05-00.webp": {
+    "answer": "à gauche",
+    "asks": "A clock with all 12 numbers and both hands, at 5:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-05-00.py",
+    "programSha256": "05825d524f5e14c8c7c9ae3211671e7bd66d7fe97fedaedb12f73311712ecb86",
+    "svgSha256": "9cbd3d1081713591d933f9fe50d11d07c411a531be2d5ede36fdda459e678854",
+    "year": "P1",
+    "sha256": "cdfaa57f42e83e956809d2eb52c3c6aba4633cc66ed50a7110e8a6c3ee292b73"
+  },
+  "diagrams/horloge-05-10.webp": {
+    "answer": "5",
+    "asks": "A clock with all 12 numbers and both hands, at 5:10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-05-10.py",
+    "programSha256": "6c6f6f7d0481a1ab981a1ff138c8de7de8146e2b3f2541b6b69026d3094c08ab",
+    "svgSha256": "5a319591b36bce408b5763915ff1eab96b7da20954e78a6480b0b4d888195f50",
+    "year": "P3",
+    "sha256": "e17a4470e2a8931465b2ba171e94313cdc2760aef133229633972117bda921bd"
+  },
+  "diagrams/horloge-05-15.webp": {
+    "answer": "cinq heures et quart",
+    "asks": "A clock with all 12 numbers and both hands, at 5:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-05-15.py",
+    "programSha256": "8f98773ee092d00e4cf3f8efac96bdb8e3ecb281fbb7ee768c8851127e2f2f90",
+    "svgSha256": "ea61c10dedf6f79c5bf59884434cbfbdc14e13bd26b1cd0a43a5965dc84a3e52",
+    "year": "P2",
+    "sha256": "40ba1e69c1f01905dd9441987a295cde05b57c55b2883ffbb80313096c936cf7"
+  },
+  "diagrams/horloge-05-30.webp": {
+    "answer": "cinq heures et demie",
+    "asks": "A clock with all 12 numbers and both hands, at 5:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-05-30.py",
+    "programSha256": "b9dc02c59381ebf9b5c02e0c33bcbcfbc8e0ab8dfeebdd3ee405dc907ba48860",
+    "svgSha256": "f85d057e26e302cc29f3f18a14c6c2a0e09746b7cf0b559ff9a404977e82304d",
+    "year": "P2",
+    "sha256": "c20cfd7afeccd33a35ea7a22d544ec8547014db82561638c0ea65df23821a666"
+  },
+  "diagrams/horloge-05-40.webp": {
+    "answer": "six heures moins vingt",
+    "asks": "A clock with all 12 numbers and both hands, at 5:40.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-05-40.py",
+    "programSha256": "05d6f079404358776f290f34ff7befacfc63a86ed7181f7f7a4c202dde2d86db",
+    "svgSha256": "7464997cdb80e428602c9cefd00363b4c95021fbbff93b7f3ac945927fcda193",
+    "year": "P3",
+    "sha256": "bf9b0b1daa1963bc370d6a5cfb56b5f1c09f900180aaf95cd8c6378f6cea6434"
+  },
+  "diagrams/horloge-05-45.webp": {
+    "answer": "six heures moins le quart",
+    "asks": "A clock with all 12 numbers and both hands, at 5:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-05-45.py",
+    "programSha256": "24a67088be5d8c78954d077dbea1365c94ee4f22ffb472158c32608b72182a14",
+    "svgSha256": "3dc858cc1a59ac8217349f1af0a231ddbcd7021cca631196b5b7e9c9cc48d98b",
+    "year": "P2",
+    "sha256": "3de96ba4dcb39e8f78f27bafc055fb9e8ea9d58f0b037178167a8a3ca4f3126e"
+  },
+  "diagrams/horloge-05-55.webp": {
+    "answer": "Six heures moins cinq.",
+    "asks": "A clock with all 12 numbers and both hands, at 5:55.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-05-55.py",
+    "programSha256": "101f2f749a0161af442482f7428ab09f67e54bdd342ba080f3a1e4e67dc47199",
+    "svgSha256": "41f4ef7ccf0feeed0e5127fcc918fbbe46c5d7d0e7467196f8cb6830d9f7b9dc",
+    "year": "P3",
+    "sha256": "550b6fdb4884aca371a4453364bc370021cfa6c080388aafcaf20b1cfd52bc4e"
+  },
+  "diagrams/horloge-06-00.webp": {
+    "answer": "La petite aiguille est sur le 6.",
+    "asks": "A clock with all 12 numbers and both hands, at 6:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-06-00.py",
+    "programSha256": "97f814dbbd232167913120b6b1ed4ba6140158e22bd34efa6d0a939c676e8f0a",
+    "svgSha256": "3bb1682c25d0be73ae8e0b6ffbdecccf31e5cd8b62ddd990a24c078eaa976754",
+    "year": "P1",
+    "sha256": "1da8fae471d7840b52b77ecec86a1e30c29a59fbc4af5b821fab8df9ba13cb44"
+  },
+  "diagrams/horloge-06-05.webp": {
+    "answer": "six heures cinq",
+    "asks": "A clock with all 12 numbers and both hands, at 6:05.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-06-05.py",
+    "programSha256": "60633dc71addc5cafbe43e15554b82a43124c4031cb59da17644a023b3e40628",
+    "svgSha256": "732f2e140ad8da77c3625a363e36c1ea8a3394124da2215a2c25845533a0b639",
+    "year": "P3",
+    "sha256": "4aff4e23a8860c462d76d2130250716745b25c42b1fe0ca08a9804c20e9c6220"
+  },
+  "diagrams/horloge-06-10.webp": {
+    "answer": "10 minutes",
+    "asks": "A clock with all 12 numbers and both hands, at 6:10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-06-10.py",
+    "programSha256": "fe4fd52618c320d37d6fe627f2bce4babb543eb0cf173c6e2d8e9321ae094354",
+    "svgSha256": "7dd49c005851b25de3425c485030fbcb6f31da46a96e08f925d81c54b743bf8e",
+    "year": "P3",
+    "sha256": "8ed053e47a77a81aee920956ff72577bdc7b6c35daa7fcc031f0d8eb599ec5f0"
+  },
+  "diagrams/horloge-06-15.webp": {
+    "answer": "6:15",
+    "asks": "A clock with all 12 numbers and both hands, at 6:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-06-15.py",
+    "programSha256": "99e55e0b749cdaf753ae206b46ab7f65eadc73caa77dcee3c53af26a84dc5f1e",
+    "svgSha256": "06630074570a0212315fda4d417a474979b58530b462ed6478babae1ba92928b",
+    "year": "P2",
+    "sha256": "0f024a0dc0d5b39d5f6393926ffdbf0b0775ccc5a8d864e7afd301785fc42271"
+  },
+  "diagrams/horloge-06-30.webp": {
+    "answer": "6:30",
+    "asks": "A clock with all 12 numbers and both hands, at 6:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-06-30.py",
+    "programSha256": "35736c46233a311ff7a7e8476fbeb738e03d827c7e8303e7a456c1c00fc4b981",
+    "svgSha256": "9ebb01b8ab225ef708c4a175e20470feafbfffe2d0a8d855e6402abcbe880be7",
+    "year": "P2",
+    "sha256": "12d47c92775dfbb94776b90efb58564380738d77f526e2671c9f64e700bc36d3"
+  },
+  "diagrams/horloge-06-35.webp": {
+    "answer": "sept heures moins vingt-cinq",
+    "asks": "A clock with all 12 numbers and both hands, at 6:35.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-06-35.py",
+    "programSha256": "381499258801017fe5b20ea126505fabdf9e6fdf2f13369575ddd7fd5f680499",
+    "svgSha256": "4f9c87ddd496d1096504b3fbd64c103acf0ad6a4462783340c0ed74501a4f118",
+    "year": "P3",
+    "sha256": "698cc7a2cecf7aa55f85c9665729ca081f67c607a9b542028373727cf80b9a19"
+  },
+  "diagrams/horloge-06-40.webp": {
+    "answer": "40 minutes",
+    "asks": "A clock with all 12 numbers and both hands, at 6:40.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-06-40.py",
+    "programSha256": "216033b06922fa4d7797d87a5e707b866c69ff2006cc943a289285330653d0dc",
+    "svgSha256": "0205b46ca0f759a829adcb0ba860c09c4d1beb36811bf5104feec60fefda25d9",
+    "year": "P3",
+    "sha256": "e906c62a91f2e2b0d2709415d630678460d9e25a08c17c17b2da95fa8d4de607"
+  },
+  "diagrams/horloge-06-45.webp": {
+    "answer": "sept heures moins le quart",
+    "asks": "A clock with all 12 numbers and both hands, at 6:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-06-45.py",
+    "programSha256": "cbf3650d9cd77e633ddf538ec1fde876953f9c81b3aab30faf2eb9a1b740abb3",
+    "svgSha256": "97132a6ac14ec47d2957e0b455a78147fb87fcc498ce7c1a0787127160900fd2",
+    "year": "P2",
+    "sha256": "9e8a04d2f41be423cbc4fff1f2af63d225f72c7cedc9671575c12f15f3d72dab"
+  },
+  "diagrams/horloge-06-55.webp": {
+    "answer": "5 minutes",
+    "asks": "A clock with all 12 numbers and both hands, at 6:55.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-06-55.py",
+    "programSha256": "a0165c23d54c7d091b355a0b0a77ebce1e44776c6bd24d4889a59f131fdf1f11",
+    "svgSha256": "c3109a939d983a926fd6fa3b1d2a511d269ba4e84116065d9a4ca91359251cd6",
+    "year": "P3",
+    "sha256": "37f7e21fdf8bcb651e2165c4497d319cc37e4f474ed6f2ee0204e128527e93c1"
+  },
+  "diagrams/horloge-07-00.webp": {
+    "answer": "à droite",
+    "asks": "A clock with all 12 numbers and both hands, at 7:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-07-00.py",
+    "programSha256": "3eb3dc9392dd04138516976379440a447ebfc62af75505f92a8f99a81dd8e94d",
+    "svgSha256": "3597fe514c8201218017de7151aed76bcaca5a0a6b8d0c50c0bbc082f8dd560e",
+    "year": "P1",
+    "sha256": "8859739757bc51f97ed7dd1abd6916461c0315b126e51d5b4138da135fb55467"
+  },
+  "diagrams/horloge-07-15.webp": {
+    "answer": "sept heures et quart",
+    "asks": "A clock with all 12 numbers and both hands, at 7:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-07-15.py",
+    "programSha256": "79d2853d504512ffc46434b355688fa479a36baa15da50044199e874135b662d",
+    "svgSha256": "41b55f6cc7c6ccccf5ee03a1966572cb3a590c14257231de8da9501736db4779",
+    "year": "P2",
+    "sha256": "57c9839e8ed40de34029933c2ed4c9592bab7950ac16bc489d1620cd6ba7be3b"
+  },
+  "diagrams/horloge-07-20.webp": {
+    "answer": "7:20",
+    "asks": "A clock with all 12 numbers and both hands, at 7:20.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-07-20.py",
+    "programSha256": "db1cf2548cf87e3686816bdeaddf285bf6f98f3ce00987bd319cf65d954d71b7",
+    "svgSha256": "399185a1cd24fe7893d61e6e2cc40033701e6868d5715eb62a1f4ff1662e54fb",
+    "year": "P3",
+    "sha256": "67d3b17335d2281ac2ef00938682f914b67d0418893adc6c9c48f214ffe92a26"
+  },
+  "diagrams/horloge-07-25.webp": {
+    "answer": "sept heures vingt-cinq",
+    "asks": "A clock with all 12 numbers and both hands, at 7:25.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-07-25.py",
+    "programSha256": "53a70ef1ba5e98f4858bff81ea40a26e2a78685dde8e198d115d97062a005d18",
+    "svgSha256": "35775533e1a7c0692836c72f002023c4950f6e80a15aabe029666f8d0247c1d9",
+    "year": "P3",
+    "sha256": "dc867d193a68601874db6752018d015ef23903bae5a95635cc68f3dfde14cd04"
+  },
+  "diagrams/horloge-07-30.webp": {
+    "answer": "sept heures et demie",
+    "asks": "A clock with all 12 numbers and both hands, at 7:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-07-30.py",
+    "programSha256": "8012aa4d104a498da042743564bf550c7385c5fbd06ad5966ee7ba5a127b17ea",
+    "svgSha256": "659bb026891a21f2803bdebd068b4745683f3c79cff60251250bf52244366d54",
+    "year": "P2",
+    "sha256": "cf56cfd896a5360640fe684882337db680d7700e95ef346bfdb925cac02926b6"
+  },
+  "diagrams/horloge-07-35.webp": {
+    "answer": "huit heures moins vingt-cinq",
+    "asks": "A clock with all 12 numbers and both hands, at 7:35.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-07-35.py",
+    "programSha256": "c44cf2fb1f852eb7e89bd28ea073ebf09272ddf226822895a91d40bc4ce074f4",
+    "svgSha256": "da929c43291f480d5ba1ed15c8dc32c69bd1dd1182674f2cca20e8b7cc2fea2d",
+    "year": "P3",
+    "sha256": "4ca64bc34fb5ee3f6042cdc612194ea69dcd44fdaea92127cc6a2d244e7a4c8f"
+  },
+  "diagrams/horloge-07-45.webp": {
+    "answer": "huit heures moins le quart",
+    "asks": "A clock with all 12 numbers and both hands, at 7:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-07-45.py",
+    "programSha256": "c9093770bf55941d177758477c28ea0d95db90cd63101077e00fb7282aae8b2e",
+    "svgSha256": "f936f44402494a3f0be7d80d884a8f91896d26f383effdf1874089819ac5060c",
+    "year": "P2",
+    "sha256": "008e658aeebb415f5a9c9277f8189ee88cad4d2dbed6f75830eb856778aee66e"
+  },
+  "diagrams/horloge-07-55.webp": {
+    "answer": "55 minutes",
+    "asks": "A clock with all 12 numbers and both hands, at 7:55.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-07-55.py",
+    "programSha256": "d71ea72946f2d7549a923852ec1643c08d59423d424c3ccb2d5fca94580c8955",
+    "svgSha256": "649e566cd11141f9bccf221ef58a2603f9dd364b3b76b58a12ce52539efb4be9",
+    "year": "P3",
+    "sha256": "f17488b8fc42623911ecb383090281dfcc671e9976532bac6855a8e866696adf"
+  },
+  "diagrams/horloge-08-00.webp": {
+    "answer": "l’aiguille sur le 8",
+    "asks": "A clock with all 12 numbers and both hands, at 8:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-08-00.py",
+    "programSha256": "f7387606652498eaa0b8c4f3209357370de206d9d58eebb467067904d58e062f",
+    "svgSha256": "e4f3309c18fe25a5791681c26da5d666a0cf46d09f7d4ed657585194dec8c67f",
+    "year": "P1",
+    "sha256": "35684854c2bcdbb04c56a54badae69d074470488ae1edc126804f0f41932360c"
+  },
+  "diagrams/horloge-08-15.webp": {
+    "answer": "huit heures et quart",
+    "asks": "A clock with all 12 numbers and both hands, at 8:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-08-15.py",
+    "programSha256": "5dccd696c505d2458fb32ae7436f27209a8674692d569be41c335027b822351b",
+    "svgSha256": "aa0f00ab546a90850d6b18eafea422b85a62223fb556f7e173ce501e52070b0f",
+    "year": "P2",
+    "sha256": "afe516e1c850f6c727c2bce15e66f110d2769ff56843f7d98d4e66061087b1a9"
+  },
+  "diagrams/horloge-08-25.webp": {
+    "answer": "8:25",
+    "asks": "A clock with all 12 numbers and both hands, at 8:25.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-08-25.py",
+    "programSha256": "8241ebd706b53454568f8a4443714053d7e1a25b4a26601032dca33b356c5ceb",
+    "svgSha256": "9d50a029249edc95f584cb25c9f3ce8cbcd839133e42dd287b5c35830152608c",
+    "year": "P3",
+    "sha256": "20547ec035b9c9a312022f83d5bc0dab3da9a30cf663743bd26a73a2f93f7045"
+  },
+  "diagrams/horloge-08-40.webp": {
+    "answer": "huit heures quarante",
+    "asks": "A clock with all 12 numbers and both hands, at 8:40.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-08-40.py",
+    "programSha256": "173a18dfe04fde7dd3a6b149e04693a26939c723553ada9ecde59549692fc649",
+    "svgSha256": "c7c6d1b418db19ab75a845ad0cd6e696b1a1db9f1fb8899debab525a255c2cc2",
+    "year": "P3",
+    "sha256": "90372778550dd80c945077d32ad00e398994864e7c5018d47a0dc7e353e28f21"
+  },
+  "diagrams/horloge-08-55.webp": {
+    "answer": "Neuf heures moins cinq.",
+    "asks": "A clock with all 12 numbers and both hands, at 8:55.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-08-55.py",
+    "programSha256": "5c131f8e99271ec9f44989115334053b21c1b1d853d70f7570c76c33504da4d6",
+    "svgSha256": "02c5c2ff22487dc30051730754d6e4f92467266849fac695755b56e7d449f4ba",
+    "year": "P3",
+    "sha256": "4f0874ebcd1cd9c2e375fd220ae902d510fb7dddb1f69e5b25e438fe418db833"
+  },
+  "diagrams/horloge-09-00.webp": {
+    "answer": "neuf heures",
+    "asks": "A clock with all 12 numbers and both hands, at 9:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-09-00.py",
+    "programSha256": "37fcb9b94542752c52f62260640473a38de74cc0f630382c0a5e659dcd6aca13",
+    "svgSha256": "3541d1511893fc588371cf202cb54426be11ccf1e0a03935b71ad22af7b84a33",
+    "year": "P1",
+    "sha256": "79d534a7bab6022414ed8f8e961ad0625d2abbe4ccfaf240177c6546b75c2fd5"
+  },
+  "diagrams/horloge-09-10.webp": {
+    "answer": "9:10",
+    "asks": "A clock with all 12 numbers and both hands, at 9:10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-09-10.py",
+    "programSha256": "0c79b9db647edef998378bb3d846fa717f5b8a42b45fd423ef56507bb116b203",
+    "svgSha256": "9a11c4689d072481f24e92b78da694f85ffa73d331a83743c57ee91c2a21ae8a",
+    "year": "P3",
+    "sha256": "c27888514509f09ea193b1ab049d54d62a9c11a0a3e94f571966fa158daa42fb"
+  },
+  "diagrams/horloge-09-20.webp": {
+    "answer": "9",
+    "asks": "A clock with all 12 numbers and both hands, at 9:20.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-09-20.py",
+    "programSha256": "e47f94a91404f5e3ffdd2eabc5c6fcb1cdd7d930e667b8700b42699a930e414c",
+    "svgSha256": "570db1336f6d67bb9e4e48c68ceee3fe17c9d7e8596d4b12239dceed60c3d91f",
+    "year": "P3",
+    "sha256": "3dd61f0c4cbac93ff0fde488b900c00016c819f2e03ee14a2e2c49536b7d42fe"
+  },
+  "diagrams/horloge-09-25.webp": {
+    "answer": "25 minutes",
+    "asks": "A clock with all 12 numbers and both hands, at 9:25.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-09-25.py",
+    "programSha256": "ce1eccad35dad3108af33134528eb20910aabe319a7030663e5ab8f06ae4e059",
+    "svgSha256": "8dd37bc1d8e89eb3763cea75a87de974341ef5a6f70f368cf3ddf673fdbe2bd3",
+    "year": "P3",
+    "sha256": "20e886d95e9d6b59e0c0da0ce287aaedf9af5eb2ab388ca6548cb6084bfad08c"
+  },
+  "diagrams/horloge-09-30.webp": {
+    "answer": "9:30",
+    "asks": "A clock with all 12 numbers and both hands, at 9:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-09-30.py",
+    "programSha256": "5f8d4add999a2d2d02135e847d8ad96eeb68595138b5b51c3131ef109cedf07f",
+    "svgSha256": "7358065e9b21e4a03647d6e64d94f3d0e629f9fd41aa5911cf8fd266fb623e73",
+    "year": "P2",
+    "sha256": "fde7319fe208b7e3f1cf131911f118ba97c57ba34b32116210d09e1282e84dee"
+  },
+  "diagrams/horloge-09-35.webp": {
+    "answer": "neuf heures trente-cinq",
+    "asks": "A clock with all 12 numbers and both hands, at 9:35.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-09-35.py",
+    "programSha256": "1101bcb9a37b3417615173c4379663ec0a327e79df3ff4ee530c91c4cd504f9e",
+    "svgSha256": "f020d80886dd04272fdecfee7fc7d767cf6dece72f317d60133b7bfe8304da7f",
+    "year": "P3",
+    "sha256": "8d5e5bd2b16ea5062f41dfa733843204e94a3fe56e14c9439a33a1a2e12e41fe"
+  },
+  "diagrams/horloge-09-55.webp": {
+    "answer": "Dix heures moins cinq.",
+    "asks": "A clock with all 12 numbers and both hands, at 9:55.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-09-55.py",
+    "programSha256": "b67f755c489dc0488b2f182dc1224b41f3e85c2685f09f9420e31b7639a10d6d",
+    "svgSha256": "ed196b5e8dde9a8b94f38b2637a7a291d5fb3263fe764082218ea1ebb509dd45",
+    "year": "P3",
+    "sha256": "42cad53b9b9c2d728469682b35286448d2e7b9b27e0a4793fbbb88cb3b885848"
+  },
+  "diagrams/horloge-10-00.webp": {
+    "answer": "l’aiguille sur le 10",
+    "asks": "A clock with all 12 numbers and both hands, at 10:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-10-00.py",
+    "programSha256": "680c659898dc7fa602ea8df0b173489a3fae5bf3ddcad904e83e4c85b4f7cb7f",
+    "svgSha256": "28a5d8620c13c50fd5023ce04da6bcfde74d383700eaee9e01afe954f96c79fd",
+    "year": "P1",
+    "sha256": "bf5ff8be82b98933a02f397f352a38731f6ffc09e22df03a6382989ab2ce2fb3"
+  },
+  "diagrams/horloge-10-15.webp": {
+    "answer": "Ce sont 15 minutes, pas 3.",
+    "asks": "A clock with all 12 numbers and both hands, at 10:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-10-15.py",
+    "programSha256": "07bbffd4ca86f175f3e4cf9573b5cbdb495ca85a1266b6cc05204573f247355b",
+    "svgSha256": "669b8080eec011c91aa37a165042a105e034ea883eed1dbf69110d1b2699af14",
+    "year": "P2",
+    "sha256": "48fe14af7357b5e6f2aa4ebc51cc2d7b409da60cd998f1d75042f70c0cea28b0"
+  },
+  "diagrams/horloge-10-45.webp": {
+    "answer": "onze heures moins le quart",
+    "asks": "A clock with all 12 numbers and both hands, at 10:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-10-45.py",
+    "programSha256": "28a73a3a91d6dd834d2951c34cc524ef46f7ca1da6c487634be7ba9c1d9419a6",
+    "svgSha256": "6e2c9fcd8eb153865c8f0fea3010dc4029a8a41628999fb794927ce9aa30f246",
+    "year": "P2",
+    "sha256": "bd3a3bfeaaa46ef110d018f5fe06b0cd84afbc3cbe4b64f376ba6199e242851f"
+  },
+  "diagrams/horloge-10-50.webp": {
+    "answer": "10 minutes",
+    "asks": "A clock with all 12 numbers and both hands, at 10:50.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-10-50.py",
+    "programSha256": "e8a5729e21d4b1195d2ef1a346971fc4b9ab53d6560d92c9442f08ad5febede1",
+    "svgSha256": "21f00057b6427212c30968ced25a3b45249ead2def203cd99216ee7e01e7f058",
+    "year": "P3",
+    "sha256": "7451d918574d8e36f7872a2da46fd92b60c10ff22247f3212bf7620890c1d9c7"
+  },
+  "diagrams/horloge-11-00.webp": {
+    "answer": "le 12",
+    "asks": "A clock with all 12 numbers and both hands, at 11:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-11-00.py",
+    "programSha256": "678bf6bf51213266bd104b96ed29f707bdd6dbef0b5614ff2fc25f0b4e73899a",
+    "svgSha256": "b5ebb18dfbf6a5afb8f0d46d5fb979280b1a92dcb319661989b98a18f4696a1d",
+    "year": "P1",
+    "sha256": "f01dddb72427915d1fd3fa63d733dbbd6f260f1f5c97bbee3ca437218804cc8e"
+  },
+  "diagrams/horloge-11-05.webp": {
+    "answer": "11:05",
+    "asks": "A clock with all 12 numbers and both hands, at 11:05.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-11-05.py",
+    "programSha256": "1a606e823240f7cd15f82954e0cd3e4b93b9d1fe44855d9000719ae71ef9c60b",
+    "svgSha256": "6d45f1fd01303d42234be5d69d656a210831087b6dd1736789243db4770b1717",
+    "year": "P3",
+    "sha256": "6e289e353278f8551343bbf074cd47e9454f5fd34650396b8f03c0299822194d"
+  },
+  "diagrams/horloge-11-15.webp": {
+    "answer": "onze heures et quart",
+    "asks": "A clock with all 12 numbers and both hands, at 11:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-11-15.py",
+    "programSha256": "b0f26fe05d20354336029cd335eaf2b4f280ed3aa0174a68ba602256bde5d290",
+    "svgSha256": "fc940ebcd6632addb2dba0299a9af5e41e50bcbee5771466e523a42f95cdb531",
+    "year": "P2",
+    "sha256": "00764f804981ede855543e1f209ef0793b8b729f4d1e8dc4fd3602e76ee4a502"
+  },
+  "diagrams/horloge-11-30.webp": {
+    "answer": "11:30",
+    "asks": "A clock with all 12 numbers and both hands, at 11:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-11-30.py",
+    "programSha256": "ae9ec6ce497e7df3fc42437ffcb468b16ba4eaa9dfe8d8fae623001f2506892b",
+    "svgSha256": "d54823e9a6264e958b33cd7c07797f4601735f7e668c666d7d246fc50c098a65",
+    "year": "P2",
+    "sha256": "0eab90be5c1174f5674e5f50d173f6f2469d0d64246d88819fa7ee145ad0d759"
+  },
+  "diagrams/horloge-11-50.webp": {
+    "answer": "50 minutes",
+    "asks": "A clock with all 12 numbers and both hands, at 11:50.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-11-50.py",
+    "programSha256": "0ff9aba54b06875eef764071dabd5e0bf1051fbca3e4f7a7abcf3fdd041e8c5e",
+    "svgSha256": "ad7f267ff2f66f2e70c05c2edc2833b76fab23f3e6bbe379090de161aae5a5b7",
+    "year": "P3",
+    "sha256": "38926f53966a00c4b93f830159cd0f58b9ddd89376ff22c08c5cfdd19b161b0d"
+  },
+  "diagrams/horloge-12-00.webp": {
+    "answer": "midi",
+    "asks": "A clock with all 12 numbers and both hands, at 12:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-12-00.py",
+    "programSha256": "24ba358b88cfdb0a06f8ffb54d1388ec517861564d467b820aa1c3e99292864c",
+    "svgSha256": "0f644195ff1770a6e7035f7431491a5cb7cd1a7552209384eafbaac6101aabdd",
+    "year": "P1",
+    "sha256": "9a78c5f08ac2669aa7dcf22eaf17e240a56c0715b31997472b7ef7b19549d5db"
+  },
+  "diagrams/horloge-12-15.webp": {
+    "answer": "15 minutes",
+    "asks": "A clock with all 12 numbers and both hands, at 12:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-12-15.py",
+    "programSha256": "fb7b93facd7b23f4595a28fea14658425eaa612d51df847aa32dbc6d407014bc",
+    "svgSha256": "ad7b1f29ffa3288788f22959ad950e8f7a1b5e4bc8fe80dec04f20d9380ca5f6",
+    "year": "P3",
+    "sha256": "c4671aa62fbf087753852d6994491ae82f068a66ba7af0f2241f3199fe6326dd"
+  },
+  "diagrams/horloge-12-30.webp": {
+    "answer": "midi et demi",
+    "asks": "A clock with all 12 numbers and both hands, at 12:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-12-30.py",
+    "programSha256": "0bf2e47c0af76eab7e6dacba6ddd16473a51f6a69dc1a675782d7a6fe6047293",
+    "svgSha256": "e67b3c03ff962daa508edb124739e88501aa966778dc929d0e464032af2a9082",
+    "year": "P2",
+    "sha256": "da619757bd9dad52ac5f825546b0b14fb0bf5db4dc0c577c8d41dc4faec9692a"
+  },
+  "diagrams/horloge-12-45.webp": {
+    "answer": "une heure moins le quart",
+    "asks": "A clock with all 12 numbers and both hands, at 12:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-12-45.py",
+    "programSha256": "b8b13614f796e20ad84498a81ea5f0bff096d384f1699060888b7206615c56b7",
+    "svgSha256": "7a82d9e051a2db8e6fbcde751b75a48777b63684fcf607a62ef520eee8d8aa65",
+    "year": "P2",
+    "sha256": "7ddb41b9247e9db5d2e201bb9a1246098c7a48cdf7b5da90e9f1db97f2fcbde7"
+  },
+  "diagrams/horloge-minutes-01-56.webp": {
+    "answer": "Il est une heure cinquante-six.",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 1:56.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-01-56.py",
+    "programSha256": "76d63aaef6a441572ec5bc914dcac2e35a4cf467da6559dbb68441e323a1c27b",
+    "svgSha256": "0638f2dbf816ef5779501c3752fdb9a48751ab51a68ecbfed4d71ded51332e05",
+    "year": "P3",
+    "sha256": "152ba74e6fb5d8f784c9dd5e2e1de3bdb3ff324b179ccee0bdb650bc6230da9a"
+  },
+  "diagrams/horloge-minutes-02-23.webp": {
+    "answer": "deux heures vingt-trois",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 2:23.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-02-23.py",
+    "programSha256": "b94cca865efe8980dbfef76e7577fc6401ec392a7af5864e98fc472fd77c0a5a",
+    "svgSha256": "f6ec103ed95b349e4b0c8392bbae74e37f7257eedd32f1cbed04795bd9a90795",
+    "year": "P3",
+    "sha256": "19fb27a419b60a4c4287f81b0c0830e3235aac1f113b7db80c2ee6eb9a86c42b"
+  },
+  "diagrams/horloge-minutes-02-28.webp": {
+    "answer": "deux heures vingt-huit",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 2:28.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-02-28.py",
+    "programSha256": "d9f12102e578efb682e77a9ec15d4d4df86ab0148643c13c09be33909b8e71ca",
+    "svgSha256": "fd5e5c8fd18daed6bde7fd81beb118b56f0b62077d9a0d07625a6f0cffcbc2cf",
+    "year": "P3",
+    "sha256": "c8b67207f630d2877e155c54fdfdf1d429aba2eff01f97805ecd89761c649e1c"
+  },
+  "diagrams/horloge-minutes-03-38.webp": {
+    "answer": "Il est trois heures trente-huit.",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 3:38.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-03-38.py",
+    "programSha256": "6f70b958d84a51d2c18f2272a77435d80271490b875f454ef21cf97c5a3d7133",
+    "svgSha256": "7ae322bab99ce5808d93d7f0545c7badc6f6e61927e82659899f540965ba1228",
+    "year": "P3",
+    "sha256": "e55553c0beb9226d0493b47d33d4aeb0c65efaa1330adc0c224bd50dad264c8c"
+  },
+  "diagrams/horloge-minutes-04-16.webp": {
+    "answer": "quatre heures seize",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 4:16.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-04-16.py",
+    "programSha256": "1e0eb94a284909e1d08e521fddadf6d4170e4c05054a15bfee3d48b6c82b01ab",
+    "svgSha256": "14d587c3cf2026e0943c67a76fb7866e19f1a1c507e15b8b63429995d86f9f86",
+    "year": "P3",
+    "sha256": "4ba1fd00dd26747a1461d472a24d53cac2ca883e4c9fd9ab4bfd13e2fe02f73f"
+  },
+  "diagrams/horloge-minutes-04-34.webp": {
+    "answer": "quatre heures trente-quatre",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 4:34.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-04-34.py",
+    "programSha256": "4be0c495e9020a327e9d5c73a3f9a3b3c42167d123f993717ffb03f6209bcb98",
+    "svgSha256": "a4553f398d5f2a57a54d5eee9ccf7b7ba6d17103428824c623f2932bf112c395",
+    "year": "P3",
+    "sha256": "9e126de9357d19e46d835bcaa0e10faf936b4d33ce4186e7ff156448914d9d11"
+  },
+  "diagrams/horloge-minutes-05-52.webp": {
+    "answer": "Il est cinq heures cinquante-deux.",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 5:52.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-05-52.py",
+    "programSha256": "c1ad518963738bf0d305ba58795bbc73887d67aaa19c635aad22fb994110dfb5",
+    "svgSha256": "abc37a79e8f5eb638898a638ecc6449bc5117fb48855ab0c498cf9f09d2723c2",
+    "year": "P3",
+    "sha256": "a34fdb02081afb11079710bf8a207601eada2699b32c66837b12cdae08429b66"
+  },
+  "diagrams/horloge-minutes-06-18.webp": {
+    "answer": "six heures dix-huit",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 6:18.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-06-18.py",
+    "programSha256": "108ac78587f5b8dd8f233366512809c99d53a85bac5b91f66972e0db75cd7e85",
+    "svgSha256": "2b8490a0c2fab97069618fed099ab4952121ece3228d72cd6577072bc85265aa",
+    "year": "P3",
+    "sha256": "0c2753904daae76763272cde5e1ab31e60b99327dca32a534753db8dc0116e3e"
+  },
+  "diagrams/horloge-minutes-06-26.webp": {
+    "answer": "six heures vingt-six",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 6:26.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-06-26.py",
+    "programSha256": "115bd3441a4a48e823faa7419b2da9d60e5ccc1eff2058374d27725b3acb3ee5",
+    "svgSha256": "e2df1cac1609bc3df45f681211924a0fa9b776496778045b09230d4dc671c44c",
+    "year": "P3",
+    "sha256": "ca77b16912ede401e69e18660125baa6d14872aecf539cdae12fc938e131b7a2"
+  },
+  "diagrams/horloge-minutes-07-19.webp": {
+    "answer": "sept heures dix-neuf",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 7:19.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-07-19.py",
+    "programSha256": "6fe30e7739fba5a45d7930de738271717681c6e9381e3d02fcff90fc9a862b27",
+    "svgSha256": "43026423377c6c77b218d040e955d6693a2f713457f5e7c60810858d69016b36",
+    "year": "P3",
+    "sha256": "2ff65b1d7fac1fc489084415c91757580ccf49db52ae77216693a55d892347a7"
+  },
+  "diagrams/horloge-minutes-07-27.webp": {
+    "answer": "sept heures vingt-sept",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 7:27.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-07-27.py",
+    "programSha256": "abf79db41229930a67b3e1e17001f99ea7c9a4bdd51ab5ed093395c00cf6faa5",
+    "svgSha256": "23e87a09750cf1a0c6c69872713502c8034958abc2d34f1a8677a4753411ef20",
+    "year": "P3",
+    "sha256": "fd1ba2f652e3c1e94e23e75c9c429be26e444988366b8749f283eb2dccb93e24"
+  },
+  "diagrams/horloge-minutes-08-47.webp": {
+    "answer": "Il est huit heures quarante-sept.",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 8:47.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-08-47.py",
+    "programSha256": "4845eac319d39f2bb3a36a3be93e2a08e833e99ff2ab0de75db540cce9b19d78",
+    "svgSha256": "c0d018a2810b4a22c5d2500275732b551b25a75a448f1cbcf137ca8a9b2b5b33",
+    "year": "P3",
+    "sha256": "98e3044dc73a051e36b06b68ce25dd5bafbefab0213e46ee50e63d3e40b7bbde"
+  },
+  "diagrams/horloge-minutes-09-13.webp": {
+    "answer": "neuf heures treize",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 9:13.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-09-13.py",
+    "programSha256": "f6ca840619ee6d9ce4b8f6aa097f12fba16746e7a66b687ffdd55ba2d5ffd224",
+    "svgSha256": "7d657bac597f2bd779a9e744dbdf72d269ec1aaf7a31cb490ed490c4e9fe6ac7",
+    "year": "P3",
+    "sha256": "9a8bc5bcba1addcab6e22570e7ec7c6cb5e2a642eb7227b275e931b6331d3815"
+  },
+  "diagrams/horloge-minutes-09-43.webp": {
+    "answer": "Il est neuf heures quarante-trois.",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 9:43.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-09-43.py",
+    "programSha256": "ed75c6c3ac8f818f0dca0f9dbe80e2f1eaf9925b87eb74a6130f626d3475413e",
+    "svgSha256": "b93b18cc5e8349f63c060ab6250319b6eb9a0cc51d71755cdaa36cd08593efc1",
+    "year": "P3",
+    "sha256": "e68b27f10675bd8c40757db3aca2e2923faccc0e738b3af5846cb147bd2b46d5"
+  },
+  "diagrams/horloge-minutes-10-32.webp": {
+    "answer": "dix heures trente-deux",
+    "asks": "A clock with all 12 numbers and both hands and 60 minute ticks, at 10:32.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-minutes-10-32.py",
+    "programSha256": "dcdec34c779c162c56a3572949dee2a7fb901e7d26da96fc3fcbf7043aa9c2d6",
+    "svgSha256": "7e14c7b76c14f2dbea88f8f5f1aba2f97f4883667de1f3f7155d8df8f1a530a1",
+    "year": "P3",
+    "sha256": "7fd46394f2a5ddf8e1154c41f0e7cb0c124ebfd02f4886eef6e9085ff6c7fb7b"
+  },
+  "diagrams/horloge-part-15-02-15.webp": {
+    "answer": "15 minutes",
+    "asks": "A clock with all 12 numbers and both hands and the first 15 minutes coloured, at 2:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-part-15-02-15.py",
+    "programSha256": "d77bad693f4e6ebc4001a99be2d55a07c98281dfc378626e7c71a19d0a5c4e9c",
+    "svgSha256": "8b39b21ac5854ed2c265037ad6e0ca9bd2f956122cad3b81fcd381ebcd70ea0d",
+    "year": "P2",
+    "sha256": "97c90d3c9b4e9d2e736dde0f758a7602a3d1a4614c22be62759a7f04b00aac19"
+  },
+  "diagrams/horloge-part-15-05-15.webp": {
+    "answer": "15 minutes",
+    "asks": "A clock with all 12 numbers and both hands and the first 15 minutes coloured, at 5:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-part-15-05-15.py",
+    "programSha256": "75e20aa9d942119872d9a54cc60236ba851b47ec3ff2492ee56581a4ca1f84b7",
+    "svgSha256": "33b8d6774bf6543b6f7f6a14f510c4bbd6c25dda6f492642dfff3ee9d0883866",
+    "year": "P2",
+    "sha256": "2eb796be93d6afd9e152f28462fad1b59ceef8682bf3b2ee4a935f6147c31a88"
+  },
+  "diagrams/horloge-part-15-06-15.webp": {
+    "answer": "15 minutes",
+    "asks": "A clock with all 12 numbers and both hands and the first 15 minutes coloured, at 6:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-part-15-06-15.py",
+    "programSha256": "1bebba039a506c07639eac32d732e1f54438fabbcd5f6f27483a0304a9e5433c",
+    "svgSha256": "66bdbd31e944d6d8da7a4f06306ba6ac9d0e857fcea0921c6d69526bd441708c",
+    "year": "P2",
+    "sha256": "bb90e06facd57a6a8423d4edca625fe857ece25d3de43abc11e7e327fd5b8c35"
+  },
+  "diagrams/horloge-part-15-08-15.webp": {
+    "answer": "15 minutes",
+    "asks": "A clock with all 12 numbers and both hands and the first 15 minutes coloured, at 8:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-part-15-08-15.py",
+    "programSha256": "bed95bd28d91170782d0a32860d22be068baa805329c12e4902204ecce55550e",
+    "svgSha256": "0a8eb6c66aa1064229d1a4772a0a501444e5d281c3d65b86a6eea27e4bd46460",
+    "year": "P2",
+    "sha256": "24b55fff606b0610427d3a3fd92865380ea98b33e242e967845a58eaed306b86"
+  },
+  "diagrams/horloge-part-15-11-15.webp": {
+    "answer": "15 minutes",
+    "asks": "A clock with all 12 numbers and both hands and the first 15 minutes coloured, at 11:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-part-15-11-15.py",
+    "programSha256": "440e3c2fe9d2b79a666ebb620d981e973327b310c09c27c8963881fdbe1ce2ff",
+    "svgSha256": "7e0dcf408eebc5627841a3b4804bfe414c8275b8d597b14e0472b5c95fc8018c",
+    "year": "P2",
+    "sha256": "6b1b48f3e7d9562081d827de19c5360cda97bcb7afdb9417ca2f009420b1ade5"
+  },
+  "diagrams/horloge-part-30-02-30.webp": {
+    "answer": "30 minutes",
+    "asks": "A clock with all 12 numbers and both hands and the first 30 minutes coloured, at 2:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-part-30-02-30.py",
+    "programSha256": "e74bd2c44eac1c484f1ba16f27841512ce0389d4b0ca7fd4ec0afc57dcad1cc6",
+    "svgSha256": "22b20a6823b23cecb96813775533e9da463f436150baf8d13a51fe5c91595be2",
+    "year": "P2",
+    "sha256": "3afc8b50492f015ab3d6c45bd5504eeb6ab807bbbe76e80652ce4033a22fc587"
+  },
+  "diagrams/horloge-part-30-03-30.webp": {
+    "answer": "30 minutes",
+    "asks": "A clock with all 12 numbers and both hands and the first 30 minutes coloured, at 3:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-part-30-03-30.py",
+    "programSha256": "b2210a1aeb2c60c9a487f7f5fbf8a2b4688cdd8236180725aea6a25610442d80",
+    "svgSha256": "da8a9af46b0e6ddc6783b0d47d8d629de84b450cfc1d4ffc139b1b9b00d2d5c5",
+    "year": "P2",
+    "sha256": "4be1e70e2fc405c256f4031e39af1507228a943325a1dd27952dc4c1a41c363a"
+  },
+  "diagrams/horloge-part-30-05-30.webp": {
+    "answer": "30 minutes",
+    "asks": "A clock with all 12 numbers and both hands and the first 30 minutes coloured, at 5:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-part-30-05-30.py",
+    "programSha256": "8f0f79a0374caa74db258c08b41f268918553c2373a40fb71b76e58987807183",
+    "svgSha256": "b50fae029f42cd315442637a64c42cdf1b67ea6966127f753dc215e2aa1dcf27",
+    "year": "P2",
+    "sha256": "7d32bb88603ecdf980bec6f35407da204b8430268267ea19ce40c618fd042ee3"
+  },
+  "diagrams/horloge-part-30-07-30.webp": {
+    "answer": "30 minutes",
+    "asks": "A clock with all 12 numbers and both hands and the first 30 minutes coloured, at 7:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-part-30-07-30.py",
+    "programSha256": "fbd2d0f88473902b5bcd29c32f1fc9496b6a2189b45a8a2d5aedca0d6a2a7689",
+    "svgSha256": "e44d55046535a6e79ede642bec0c93bd4676874a3fe7be39562fd8e5da42a2a6",
+    "year": "P2",
+    "sha256": "583e01d5fe168a7d62b8bde22368bdf75f7b5e8529ea6641cb951c2b6164169b"
+  },
+  "diagrams/horloge-part-30-10-30.webp": {
+    "answer": "30 minutes",
+    "asks": "A clock with all 12 numbers and both hands and the first 30 minutes coloured, at 10:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloge-part-30-10-30.py",
+    "programSha256": "8930340dba5a991231ccc26155c2f56ce4bb0626fbdad1558a6c9c15da39697e",
+    "svgSha256": "198b5546cb37c64897d9df0f759c994b7620d97a6f2f33508b2d0dbf888c49b2",
+    "year": "P2",
+    "sha256": "484c2642638e979de159195383b4cbcc9d9ae55cbf26a90ed4e012be3bb4d1b2"
+  },
+  "diagrams/horloges-02-00-04-00-08-00.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 2:00, 4:00, 8:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-02-00-04-00-08-00.py",
+    "programSha256": "366d844cf959934f450efa0c06fd789355e2de8eeab523332f88019099389aa8",
+    "svgSha256": "f92dfab6e5f9d507b3683fada9f92b948bd25d6b82b2f06268cad6d3a5dde5fa",
+    "year": "P1",
+    "sha256": "ff09f540f005e6860b482335c3e26bdc91631400af4dc1b508c7c7ff1d7d05cf"
+  },
+  "diagrams/horloges-02-00-04-00-10-00.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 2:00, 4:00, 10:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-02-00-04-00-10-00.py",
+    "programSha256": "18378c7ac109b0e1c1e325d548fa05eea634283cb2a0afb407f18fb9d4e64293",
+    "svgSha256": "09dd979e100149b2c523e5f7dc3424e9bda6e5223c0721a64ba3977f5c673a77",
+    "year": "P3",
+    "sha256": "91ff850b5b7166492171ee8402d25ff2d493f854d88b99399cf583cbe43430a9"
+  },
+  "diagrams/horloges-02-00-10-00-12-50.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 2:00, 10:00, 12:50.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-02-00-10-00-12-50.py",
+    "programSha256": "de4312b58c7b3682c4ce9249d1d76cb0eaae7443cdf9085f4614636ad875205f",
+    "svgSha256": "ca7c5fdb0e7b4d9e1fde0962dbdfda91ec3e38594101a85d76a39dfa784a8da7",
+    "year": "P2",
+    "sha256": "f49c30d8660ca1f08c6f97bda5eebece64e7c9a979616c7ff28be2a1992465be"
+  },
+  "diagrams/horloges-02-00-12-50-10-00.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 2:00, 12:50, 10:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-02-00-12-50-10-00.py",
+    "programSha256": "a3b192cb66f404800cf4d3725147dd533480dcc930eedd8782919a4f7bfba243",
+    "svgSha256": "b533a13313b02d7db5d8f1703d50da644c1877114fdbbd1e76634487d7e53f87",
+    "year": "P2",
+    "sha256": "349a61da68f705a07aa274ec7c290bb688987d5f219a0f85b803f2ccf39a10f6"
+  },
+  "diagrams/horloges-02-15-01-45-01-15.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 2:15, 1:45, 1:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-02-15-01-45-01-15.py",
+    "programSha256": "22ac1f1b065f007577e37a2f29cae902f2c7b8a34938e0bd411c4a1a45a733c2",
+    "svgSha256": "412e68d219cc94d223d4863def8169f6bddbfa585491c00b32285e07590a2781",
+    "year": "P2",
+    "sha256": "01eac9870ca2245a1abe3171eca5a0ad113abb95d6230b1f9170aac9248e8379"
+  },
+  "diagrams/horloges-02-20-03-40-02-40.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 2:20, 3:40, 2:40.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-02-20-03-40-02-40.py",
+    "programSha256": "e39e746a2a105cb186ebf6dc864883fbbdabceb7b61f229683f7f44d6e4555c9",
+    "svgSha256": "52c29c82c2abfcf0ded8239baf9be444aee7df1cda9df478c245d360118a9044",
+    "year": "P3",
+    "sha256": "27a9d424bb0d4ad7a503f89f040b24f8650d99803012b64fcb8cadaa088c6e6e"
+  },
+  "diagrams/horloges-02-30-01-30-02-00.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 2:30, 1:30, 2:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-02-30-01-30-02-00.py",
+    "programSha256": "33084a1a54fbd23528c2be8342cf0f05f56e9d31a52af9e62a9890f2e4c29844",
+    "svgSha256": "364b4c41d0b47f7c2393ef185671a16bb9102edb6a42450fcdee88ad3f6d5a4f",
+    "year": "P2",
+    "sha256": "252f6b2479768b142e811960136e9ddd84787c911ff5f752569572d9d65aa94a"
+  },
+  "diagrams/horloges-02-50-01-10-01-50.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 2:50, 1:10, 1:50.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-02-50-01-10-01-50.py",
+    "programSha256": "68b14cdacb91d4e8a16f82876d97f52e99d679f9fee97269d7e68252cff37ac8",
+    "svgSha256": "f75bb118bb2e3420e44f7c7e25bcb8585723f213a1f6b78255d84e94f74c1192",
+    "year": "P3",
+    "sha256": "df559abcc59c43c0f811513d1c9a9221270fde88a6d8b5dc8f5d197125b61690"
+  },
+  "diagrams/horloges-03-00-09-00-01-00.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 3:00, 9:00, 1:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-03-00-09-00-01-00.py",
+    "programSha256": "85f528d9b60686452e430135949eb30eb624c41125b1b87b9642e092649bba17",
+    "svgSha256": "1ed05ba0a72c1f317d77db11c091c2f204baa302fb6e0ee07ea8ffc71a59122b",
+    "year": "P3",
+    "sha256": "cb4e223d7d160e3e0efebf30c727b829b6bdeb96259fd41f361a84c55404acc8"
+  },
+  "diagrams/horloges-03-00-12-15-09-00.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 3:00, 12:15, 9:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-03-00-12-15-09-00.py",
+    "programSha256": "87c3f118020f1e90d122d7aba6c3dc55e5b5f8304d3068a3703b682366700d46",
+    "svgSha256": "b2d49dbd846d41d9cdfd97ffe9817ba2b4779ab12cb021b38dcef00324f16791",
+    "year": "P2",
+    "sha256": "12847c805fc17eb318fd205656cdcdcf0a0129ad10e322ea997589eb732b0727"
+  },
+  "diagrams/horloges-03-00-12-45-09-00.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 3:00, 12:45, 9:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-03-00-12-45-09-00.py",
+    "programSha256": "e7095b834b613c419df2f8091c76b6216df3c8d8507b71bfb31ec664119f4e4c",
+    "svgSha256": "934333fae5a459aaf72f3967224d3d918e707ac426c3ca5c99545ca4ca85fb32",
+    "year": "P1",
+    "sha256": "57990456ab4948b9f10471d64ae7d70d7fb6374ca898f687cc10e2c239b7785a"
+  },
+  "diagrams/horloges-03-10-03-50-04-50.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 3:10, 3:50, 4:50.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-03-10-03-50-04-50.py",
+    "programSha256": "4989914d4f36c5683c4387915e07f18741b34e6acfdee77c3dc62134c36c9f55",
+    "svgSha256": "9d67f4587fe2d59555ed591cf2505cf00c81a4fd52659b6416031d0938edff30",
+    "year": "P3",
+    "sha256": "29397739de0ef496b46f5894eb7f96b2a368798d7b72965dd55878a2d12cdfe3"
+  },
+  "diagrams/horloges-03-20-03-25-04-15.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 3:20, 3:25, 4:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-03-20-03-25-04-15.py",
+    "programSha256": "b67de772f42027c3bbaf531e8a9f8023976a2eaea03cdd50fbd40eb227c52911",
+    "svgSha256": "3b9b009d56518f6c6854da92efddc8681d4100bb604067a833c7d0c7fd33cfd8",
+    "year": "P3",
+    "sha256": "310e77b6f1b80927f84d923a0728572eaa0b4e9bf49cf0daa505b6ac6aaf4213"
+  },
+  "diagrams/horloges-03-30-04-45-02-45.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 3:30, 4:45, 2:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-03-30-04-45-02-45.py",
+    "programSha256": "9790d3b01878e3c46c76ceaf1137d41297b32c3583ec8570dde42c53f10400ed",
+    "svgSha256": "bbd766ccecd487735f18dd13c1dce65dc97f2eb133f80c10d33c15d500818f57",
+    "year": "P2",
+    "sha256": "638fc72c76c178b9c0c2dcb40745e20df0304d1aab057dee844290f17982be09"
+  },
+  "diagrams/horloges-04-00-04-30.webp": {
+    "answer": "30 minutes",
+    "asks": "2 clocks side by side, tagged in order: 4:00, 4:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-04-00-04-30.py",
+    "programSha256": "5c953f6de8639ca6c258409586569eca2b3988cac234f0ca9686b05c8094900b",
+    "svgSha256": "fd103ebb141d14ad7bd85a70d4f099160f65441ad16f33f41e74ed8894c54e0e",
+    "year": "P3",
+    "sha256": "b26db3521ee95ad7db8eb202bc9037794664ab1840664400e12c476ab52fd4c6"
+  },
+  "diagrams/horloges-04-00-08-00-02-00.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 4:00, 8:00, 2:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-04-00-08-00-02-00.py",
+    "programSha256": "870da4e56294dc1a7591cd89184a942779321f0e3f27414448d739e2c5ee0a67",
+    "svgSha256": "c8c1106176e50167fd4a264a3ae38e2a4628dbde8f5e253ff44da991d2cb4e35",
+    "year": "P1",
+    "sha256": "90280c88bd763cc104e6892270c6098fd91258c16e73043fca074fba92bf6ddc"
+  },
+  "diagrams/horloges-04-00-08-00-05-00.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 4:00, 8:00, 5:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-04-00-08-00-05-00.py",
+    "programSha256": "4eaa015b85c61b43e448da83bfc221de01796f06d460fcd9dd884538beabd887",
+    "svgSha256": "19d1f27a0e609ce1dd99ccd5cc6dd5cbb08a0361d09b80a0ff1bb19ce36e6428",
+    "year": "P1",
+    "sha256": "822ae1d62830bafdeeafccf38304e309f9974fbe7c7fb6acc45ab2a9d4bff242"
+  },
+  "diagrams/horloges-04-15-05-00-04-30.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 4:15, 5:00, 4:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-04-15-05-00-04-30.py",
+    "programSha256": "5487d73a099e55170a62d2b5ac2a957b6423cc77bf75b2a3131463a1b352d2db",
+    "svgSha256": "cf6926349ac6fd9d1aef84cd65017bfc5cd753664c5a1b3528702782db00379c",
+    "year": "P3",
+    "sha256": "2fb1b3b6f163613beb76056a02b865cb739bfcf229d384a7e8a08358c6c64463"
+  },
+  "diagrams/horloges-04-30-05-15-04-15.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 4:30, 5:15, 4:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-04-30-05-15-04-15.py",
+    "programSha256": "5fb6d4783acd61a4e641ae857f108b3159f4820ba4c6839c3f7e8837c877de73",
+    "svgSha256": "303c1c6aae87cf1e64bb29eb3c5a071517c5dc2f8220489cb16f9fcb06e0b5e4",
+    "year": "P2",
+    "sha256": "00223a90324f3f6a81a1a694462b41b0d69fdfc6bd6490cff84bb09e3b82d2b2"
+  },
+  "diagrams/horloges-04-50-04-10-05-50.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 4:50, 4:10, 5:50.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-04-50-04-10-05-50.py",
+    "programSha256": "bb9bc91bc9eadaf2fd734c85c888d70d990b1c941369c3d47d20864615a96968",
+    "svgSha256": "192a30d728f2a485cc1458a179aca20589384469a0693529b1caf9be45c347bc",
+    "year": "P3",
+    "sha256": "784a5b7b56ce6e96d82794722242564ed7f6e83fb013b41fa4c48d852f6b63e7"
+  },
+  "diagrams/horloges-04-50-04-25-05-50.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 4:50, 4:25, 5:50.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-04-50-04-25-05-50.py",
+    "programSha256": "fae0d056a7e192c6d8de90879d4edd194de7fd1fab7c0b60bb16d357f788e254",
+    "svgSha256": "2f1d3fb6efa9f8e7983dc5bab11e4f428771c0d0d90d804f740836458ec53d35",
+    "year": "P3",
+    "sha256": "b3bdfef63696b5a1510585adeb3df47fefaee034d2220be9eda3383802dee96d"
+  },
+  "diagrams/horloges-05-00-03-00-09-00.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 5:00, 3:00, 9:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-05-00-03-00-09-00.py",
+    "programSha256": "635668d7a583bbd2d0beea40da0198e1052418cd5fc39f88b0d483df23a302da",
+    "svgSha256": "d31601e5a4a488384c44dcb0e4cf7de5e6e42f5b3019be61dd8bf5693642b0f8",
+    "year": "P3",
+    "sha256": "ed3e1eaa3e94e428dfb39cfc5679f4485af97d5d632bac8c5bdf13639ee9cdf4"
+  },
+  "diagrams/horloges-05-00-04-00-12-20.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 5:00, 4:00, 12:20.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-05-00-04-00-12-20.py",
+    "programSha256": "47805b515b0d32ccf7cb7ef990c9e5045db744010f636dd1befe86020bff92f1",
+    "svgSha256": "47bb21742379dab335388f12214879b37480bc4927e005469d424478821bd38b",
+    "year": "P2",
+    "sha256": "559dd461e46acb59a6481459ddd154b5acf8f05c048f09cc0ccafa3113223deb"
+  },
+  "diagrams/horloges-05-00-04-30-05-30.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 5:00, 4:30, 5:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-05-00-04-30-05-30.py",
+    "programSha256": "07e079c6dc7cc50ebcc7316d7df6fd08d365a426cf74e24df52f67c9a24ccc9a",
+    "svgSha256": "bbe97e454ae2e95c771b2b2e6bfaa45a8d2afc6757dd1652165ef9afb4376fb5",
+    "year": "P2",
+    "sha256": "139752d15f48eb8ccee9950e998ef1fa5ec41b6ab6c32d748d2f648f4fdac278"
+  },
+  "diagrams/horloges-05-00-05-15.webp": {
+    "answer": "15 minutes",
+    "asks": "2 clocks side by side, tagged in order: 5:00, 5:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-05-00-05-15.py",
+    "programSha256": "e02af2a93772116dea8017012fb5353c3f284b20f8d2e26f3ba07b5532666738",
+    "svgSha256": "db12777373a9c703f319faf8ae80678b27558db755d22d45f30ab099c35e3171",
+    "year": "P3",
+    "sha256": "139523aad69b7a94493df2d5292c0784432d727866314f722693a18dc648c83a"
+  },
+  "diagrams/horloges-05-00-07-00-12-35.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 5:00, 7:00, 12:35.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-05-00-07-00-12-35.py",
+    "programSha256": "697e6268f921313d1326a5b7306ea85718c7e5588f62e509eac42e787223339f",
+    "svgSha256": "573bd8b962d78c13b7d0f6fe2ba25cb55fdd11a3adfa1a62c8fed73ee981c634",
+    "year": "P2",
+    "sha256": "2b6a75cb60c9b6d329f853deef2e982b78992789bb4af80c5733184edb9ecd46"
+  },
+  "diagrams/horloges-05-00-12-25-04-00.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 5:00, 12:25, 4:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-05-00-12-25-04-00.py",
+    "programSha256": "ca578422f69e225b2393b59b821b4be1e4f5e73aa33dd1a1a6c929442d122ba5",
+    "svgSha256": "5c7b66d32c49bb706971734dfc5860c687b90d0420a0849abec0aed10c497014",
+    "year": "P1",
+    "sha256": "bafbb7b6ec77b90400f3234e0131331bd32dba5bfc200cc3e1131760332d691e"
+  },
+  "diagrams/horloges-05-05-05-25-05-20.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 5:05, 5:25, 5:20.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-05-05-05-25-05-20.py",
+    "programSha256": "e8b0bb3adff30661d1013755fecdb8093619733f6440f498f834fe7cd54867be",
+    "svgSha256": "57ee2ee7739d829859021ef67162e1423500d10abf555e3843a7b5772429cbc6",
+    "year": "P3",
+    "sha256": "7f091fcd7dd7a7233f488a6b6d250ddc82ab0bbfe2ec30cb181f46613efae8c8"
+  },
+  "diagrams/horloges-05-15-05-30-06-00.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 5:15, 5:30, 6:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-05-15-05-30-06-00.py",
+    "programSha256": "375417df0f6161b288801a9bc4b14f6debc75a246d0769c05b471660c44900b3",
+    "svgSha256": "364f9f956dcbc3aaddd3193252e1b250f8de7524eac52a401be9ebc05ebfc28e",
+    "year": "P3",
+    "sha256": "2964c5b33dab0dc3b6ff935063319a5616da68d90175539afea3082f4b477722"
+  },
+  "diagrams/horloges-05-15-06-15-05-30.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 5:15, 6:15, 5:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-05-15-06-15-05-30.py",
+    "programSha256": "0e273c2c6b812faab03903d5ff86e55ebfb531146313c61aca0f0bbd86a553c6",
+    "svgSha256": "501f5825d350e63d17e285e8df2c70655f00d333bf353dc7d691aa94b993860f",
+    "year": "P2",
+    "sha256": "923b270086a177fa585e1d9fdaa27e2759a97a44be3a0b21b732481738ce0f4e"
+  },
+  "diagrams/horloges-05-30-09-15-02-00.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 5:30, 9:15, 2:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-05-30-09-15-02-00.py",
+    "programSha256": "91f9a6b384c4eb12599c17014dd2fb43f4c17393955a5b44d3c49446ccc00027",
+    "svgSha256": "a56592fbbd330cbfef5f7215ef571a03dc671e22797d81a56db6b5caad63a605",
+    "year": "P1",
+    "sha256": "1e09e5ca06d07fca1b804b632dbfc8a25dd55e7dde20aaee8f19068305a44eb5"
+  },
+  "diagrams/horloges-06-00-04-00-08-00.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 6:00, 4:00, 8:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-06-00-04-00-08-00.py",
+    "programSha256": "c379996d48624949c595d0175d4086e0ff7fdc27b28c77aa759a28b8959e167f",
+    "svgSha256": "55d6aee8f65f5c85f1ccfe43acf55b6950d6848cf84f6957a3317f7552df1565",
+    "year": "P3",
+    "sha256": "1bf4105ca16afaf22141e0f00d88e5288cf8076db7952a60173eac934c83e7eb"
+  },
+  "diagrams/horloges-06-00-06-15.webp": {
+    "answer": "15 minutes",
+    "asks": "2 clocks side by side, tagged in order: 6:00, 6:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-06-00-06-15.py",
+    "programSha256": "ddd38c36bbcc37568e9695e7cc78a0b87022331e8aee692f836f7522b82795c1",
+    "svgSha256": "b6c1c42d0138050adc06844808155608c4267435a14858e2bf8a0a9910a6b3af",
+    "year": "P3",
+    "sha256": "0ac46d58bee1c62091d8b2f8c1e677cbbcee31c105591f20bf6bc9700607f863"
+  },
+  "diagrams/horloges-06-10-07-50-06-50.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 6:10, 7:50, 6:50.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-06-10-07-50-06-50.py",
+    "programSha256": "27be72887841c4b2acb10e08502a9e1be0c2d29e5e3035e6a5ea88e0f644f51d",
+    "svgSha256": "a2ee3a0646e5c3a4745b862db25b6a1d3e3b6143bb53b495c15e4ca97fc489c8",
+    "year": "P3",
+    "sha256": "127853c7856b6bd5dcce20d9273a4371f9fe1484241755921441145628900fcf"
+  },
+  "diagrams/horloges-06-15-06-45-05-45.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 6:15, 6:45, 5:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-06-15-06-45-05-45.py",
+    "programSha256": "0c6fcec3e80fec3b9072af556d3e529df06fea3f35d6279085946c16d5b06888",
+    "svgSha256": "09c68799c902a1f432624442852a39ac9de47d322dd7bdb96634718d62e2b73d",
+    "year": "P2",
+    "sha256": "c164d0da552e52ea11511ce9f3e9b670504d14e35e479ffd57e5da1a13f7aedd"
+  },
+  "diagrams/horloges-06-25-01-30-06-05.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 6:25, 1:30, 6:05.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-06-25-01-30-06-05.py",
+    "programSha256": "39119e30bbcd2f329ac2a1a6ab9e39a15c2a2bc2b4c615c52e324b3f9cc481d8",
+    "svgSha256": "0c66dd03d952e98381316a101fcb0da412035ee2daececb4620b40c61d85f00e",
+    "year": "P3",
+    "sha256": "97daecf7068618923090a4a64ad1cd98cf4d1cd76493be616a11f3021646c01c"
+  },
+  "diagrams/horloges-06-30-06-15-07-15.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 6:30, 6:15, 7:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-06-30-06-15-07-15.py",
+    "programSha256": "57a464270721569363b424974556fbb81f4e1b137e1d3f9e6acae2fa82c47f90",
+    "svgSha256": "41ae2032f5ad96b04fb3c1c77e2e0830f8bf47da3e3164c7a949ad0432b9f8b3",
+    "year": "P2",
+    "sha256": "5ee677b93624eccb814fdefaa62b75fda71acb57269dd147820f33097ec6e504"
+  },
+  "diagrams/horloges-07-00-03-00-10-00.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 7:00, 3:00, 10:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-07-00-03-00-10-00.py",
+    "programSha256": "faf7640fc88e09580d36b07da213401d8a8f8ca59fd441df5efeabf0e00c0d22",
+    "svgSha256": "44cf71c666abc1c19993ba21ec70808d4f3c564d1cd1f5b4d00adcabf7f6db00",
+    "year": "P1",
+    "sha256": "36ad3b2c0c96a6223eff755479de7f2ceecfa28747a03f86c480b4c105eba313"
+  },
+  "diagrams/horloges-07-00-06-00-12-30.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 7:00, 6:00, 12:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-07-00-06-00-12-30.py",
+    "programSha256": "462e34368352e39ca5d78270a5dc05a6520e46b822ccf02e1c70559fa700c5b9",
+    "svgSha256": "20f10ea9961a75498aeb377d8d9eaa3d3721cc88df4c1665f3d103f01175660c",
+    "year": "P2",
+    "sha256": "c7595ebaa9aed447efd721616ddddf9bb8f2664bc712c6afa963341d18fe3ef9"
+  },
+  "diagrams/horloges-07-00-07-30-06-30.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 7:00, 7:30, 6:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-07-00-07-30-06-30.py",
+    "programSha256": "eb1c653822963fa91c7d90796dbe56c6a5419cb4af39ca55140e4d7fc659ab12",
+    "svgSha256": "4896ebfc4ffb4b1574f75d8ff02d040bf48afa261dd157ffeea2d6b8e047449b",
+    "year": "P2",
+    "sha256": "c9131b23d8552995bc75a270864f2153ecab1b941454205a776898ad7b7edb97"
+  },
+  "diagrams/horloges-07-00-07-45.webp": {
+    "answer": "45 minutes",
+    "asks": "2 clocks side by side, tagged in order: 7:00, 7:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-07-00-07-45.py",
+    "programSha256": "0c63bc399f05a63b3e6c9e9e10b7c485d3fba35fd730f4c2f14fe538e28de907",
+    "svgSha256": "3165cf1ebd6e6d1999672278ffff8b39816f41b21ccb3f1a7404941992f34040",
+    "year": "P3",
+    "sha256": "e2c086d1adc828d42937b6e2a1ef04bba6801a5e429621bd2e4e4d4144b82f1c"
+  },
+  "diagrams/horloges-07-00-09-00-05-00.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 7:00, 9:00, 5:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-07-00-09-00-05-00.py",
+    "programSha256": "dffee0586d15798f1eef53d0bd6dc5223b4b4bf7de23c900cfaf26fbcae75108",
+    "svgSha256": "8249939bc1b37552aca5198a8650c20ace553bb6609c4b5fa3d4dacecfc212d0",
+    "year": "P3",
+    "sha256": "fba048ccfe9633cb6cb46f6eb32aff5929eb457675d36e22699af8a627bfb34d"
+  },
+  "diagrams/horloges-07-15-06-45-07-45.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 7:15, 6:45, 7:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-07-15-06-45-07-45.py",
+    "programSha256": "a55d86aebe2abb302f7c3384b76dbe220decd9e70722efbb07464b8ed05e16b4",
+    "svgSha256": "5a06a6a914abebf4b06881a23c69cda4ba869d253ee9fb20bc8762c2a77cb76c",
+    "year": "P2",
+    "sha256": "6a4404374caccdd8a8ae7517ebbf33cff622ec84446433983a9c5defb4f74720"
+  },
+  "diagrams/horloges-07-55-07-05-08-55.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 7:55, 7:05, 8:55.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-07-55-07-05-08-55.py",
+    "programSha256": "feee5bd01047ef80449c6532c5f72f311d6da4cc8584a2e65e9325df9add54b0",
+    "svgSha256": "ac9b07995eb7bd3281d9ce17c61acfb8678c5d0819bcac202dad579c3d00fa5b",
+    "year": "P3",
+    "sha256": "5aeb8b3ee4711c5121c3e070eaded17acb632fc8bac30bd14e19dfdb8bb73dbc"
+  },
+  "diagrams/horloges-08-00-04-00-12-20.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 8:00, 4:00, 12:20.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-08-00-04-00-12-20.py",
+    "programSha256": "46cd596c702bc5c25f274d28f9a695f1370ce5899f4325fab79670136c7d7d0c",
+    "svgSha256": "18f0f2ed9c51d9c7332fe2ca621942a133aff548d9e307ebda13f04d2e1840c9",
+    "year": "P1",
+    "sha256": "1bfc9fdab73f62d37f293b9e1386ac75ce881d1585e5f08c46e417862ec4237b"
+  },
+  "diagrams/horloges-08-00-04-30-10-15.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 8:00, 4:30, 10:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-08-00-04-30-10-15.py",
+    "programSha256": "77dfa38d6aef53ac900a06957efe3320866e46d5f87c379bd9b5caaff2a2e43b",
+    "svgSha256": "7769e42b43a65a399ccc32f94927e6f6e581dfc1a1690bd8423fcb2160f34881",
+    "year": "P1",
+    "sha256": "63e2641ea7398c94f0aa411ac3e399e876a446026b750b08c760bdd1744f6493"
+  },
+  "diagrams/horloges-08-10-07-50-08-50.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 8:10, 7:50, 8:50.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-08-10-07-50-08-50.py",
+    "programSha256": "a9f854dfb0535293402374ef0a6cb93ffb346b1325e308d190d104439d7a4d39",
+    "svgSha256": "332cccde083808e96c905a2f86e8434d7308c3d4df232cb0fe0b872682ae7fd7",
+    "year": "P3",
+    "sha256": "fbdaf1d702bf0dc0574940610fe963f1b0b5dcd311da352f208dd24aa788b449"
+  },
+  "diagrams/horloges-08-30-08-15-09-00.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 8:30, 8:15, 9:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-08-30-08-15-09-00.py",
+    "programSha256": "b1be6d59a687e549b21cf7cd386aa31bd570e4e0c91c31624258b9027c2dc545",
+    "svgSha256": "a56fa28563a022ab79f2d316b3710a401e3deecec91adc75dde0ac885d4742c7",
+    "year": "P3",
+    "sha256": "55be6028b1b80de4aa0f61da4c3fe8efcad0214e3dec71f458e38c0a8b8b1481"
+  },
+  "diagrams/horloges-08-30-08-15-09-15.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 8:30, 8:15, 9:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-08-30-08-15-09-15.py",
+    "programSha256": "a2cfefe796aadddc3dcae1e91905143f7fdbf4fca53dd87374fa8b4c57e8f55f",
+    "svgSha256": "ad7c0b989ec327cdf9695a2cc3279b6087fc4858d387f9bd0bb71ac85835d4f4",
+    "year": "P2",
+    "sha256": "fdc444d50a414374640f4156e69294b134909c2be08f19bde5b5fc8284ac944a"
+  },
+  "diagrams/horloges-09-00-03-00-05-00.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 9:00, 3:00, 5:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-09-00-03-00-05-00.py",
+    "programSha256": "8d4af6764e12161167fb48eddf4ba3df036ac4b160e25d092c39a2e58ed91f3b",
+    "svgSha256": "0a3a54230ef816ab7177467788707d3268ab9ebe1b65cfa4705c8a4f45f27471",
+    "year": "P1",
+    "sha256": "6afed255095a138034607cd27ce04c1f71646982719bd469c1f584b7d4113ed1"
+  },
+  "diagrams/horloges-09-00-03-00-12-45.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 9:00, 3:00, 12:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-09-00-03-00-12-45.py",
+    "programSha256": "33872f65e0b2d45a0ecc6ac6a0916b2f389fc25482b03967dbc06ac95f412fe2",
+    "svgSha256": "19c7d0122b0b246278ef775fee9952f39bb562e3dbf209bfdfd105315b036dd1",
+    "year": "P2",
+    "sha256": "5a8086fa8559eaa7fae1b6b857559bd26b332616c036ec5334e64bea4cf29dd4"
+  },
+  "diagrams/horloges-09-00-09-30-10-30.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 9:00, 9:30, 10:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-09-00-09-30-10-30.py",
+    "programSha256": "b3225969d8044f7adecdad9e1059bc71842e000da2b47079ef8abae8074f9599",
+    "svgSha256": "a18b40ca46c7b0615193328e171d9275441672efafc6d4b2a62d7d9df5955d44",
+    "year": "P2",
+    "sha256": "242802b3c5e831dfcb277a5f37d2f91be8ffad1c93588d7e30401561d1caba31"
+  },
+  "diagrams/horloges-09-00-10-00-05-00.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 9:00, 10:00, 5:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-09-00-10-00-05-00.py",
+    "programSha256": "a043e7951b45bfd2be1dfb09a49f1a3cda6633dd6368ad1540f03df2ca3d5c0a",
+    "svgSha256": "4cc69c599fa69a2528f3f5df405db71375b167dedefa0b164999d7a47152c92e",
+    "year": "P1",
+    "sha256": "cc894e43e850d7477da290e276cf262384b2b032ca043b6e5b8e3412d45c0b3d"
+  },
+  "diagrams/horloges-09-05-09-35-10-35.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 9:05, 9:35, 10:35.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-09-05-09-35-10-35.py",
+    "programSha256": "addd6a5dc20aba23e6d6a2964e68d5063866181b3d21824acccdd8b8fc547521",
+    "svgSha256": "6f5d62dda8501897d8593f8fc5670fbda8703c6a1b0bc9f882e1d61467d25e86",
+    "year": "P3",
+    "sha256": "9ff7a64807996728fae384a7a7cb600ffd53176bb1fed0ef0eb5a0298d8a403a"
+  },
+  "diagrams/horloges-09-15-03-45-09-20.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 9:15, 3:45, 9:20.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-09-15-03-45-09-20.py",
+    "programSha256": "06997af263290833882ed35c3e0042646cdef0205a329980fd86e356e6651f03",
+    "svgSha256": "5f88b0b1c823c860bf4f9270d8dab8e737e3cb49231eaab9541910ea1d319ed4",
+    "year": "P3",
+    "sha256": "e106f4a57486fefc99f7fe50184bc27e8d8ff890414946caa3e1064162a6ee94"
+  },
+  "diagrams/horloges-09-15-09-30-10-00.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 9:15, 9:30, 10:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-09-15-09-30-10-00.py",
+    "programSha256": "33ae0b3993a9ea7a746cee7ff8b647a36f8d5a1aa1dac489af159859c19c15d2",
+    "svgSha256": "1965402b3d694fa4400638650ba86e1937aec30baf2581192e4199e074873f99",
+    "year": "P3",
+    "sha256": "25381efb869859b6540282e918855444ce995b836001bc0d85ccd2789e8e35ba"
+  },
+  "diagrams/horloges-10-00-08-00-04-00.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 10:00, 8:00, 4:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-10-00-08-00-04-00.py",
+    "programSha256": "6422f1177f58a21a2dc7ac4b3e420f377579a665befe459bb0f1f986b5d02c83",
+    "svgSha256": "88a811494b04f518a31094fad8372b732543620ddd17ca8775cf5a59f29b3ce4",
+    "year": "P1",
+    "sha256": "7e3fabb1dd3b81541dbb64fa5fe68463ec9ba942f16f5a6f4e226709dfa3fd5f"
+  },
+  "diagrams/horloges-10-00-11-00-07-00.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 10:00, 11:00, 7:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-10-00-11-00-07-00.py",
+    "programSha256": "636afbfd51577e16cf1b16de288994ed24b61abc715baf58fe897c9d65622f2b",
+    "svgSha256": "410b6bcc9b83335bc3a6f91347f94eed85f8afc59156987fee839f943c8ef9f5",
+    "year": "P1",
+    "sha256": "af1c455563d1df177f21e6517d73cba3c2dfd258647831337c7c61ac2248d027"
+  },
+  "diagrams/horloges-10-15-11-00-10-30.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 10:15, 11:00, 10:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-10-15-11-00-10-30.py",
+    "programSha256": "804b8276e0c424ee1607b3ef5988663c035bbf305afc365d31f979e8e9c96d59",
+    "svgSha256": "d6e03958f2fd3f198cd63d728235d375aa93ccb0a938ca1dda6bdddfa05f0084",
+    "year": "P3",
+    "sha256": "5ee361b6a91b41b7341ccd92e70d0484c0fbb23653bf56c17548bbb43044185d"
+  },
+  "diagrams/horloges-10-40-08-50-08-10.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 10:40, 8:50, 8:10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-10-40-08-50-08-10.py",
+    "programSha256": "9983791223f2cab251e7f95d4d22c7b2760836dbd778b51d882c49cfbe6e1a69",
+    "svgSha256": "c56224a7d00a8eb8288e58916e88b048bc6cdb753a5d825a4e861540264fc5fc",
+    "year": "P3",
+    "sha256": "0a593b87265ae200b527e47be9db64a2e5b9eaef98abf29c1a12148e7892eced"
+  },
+  "diagrams/horloges-11-00-07-00-05-00.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 11:00, 7:00, 5:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-11-00-07-00-05-00.py",
+    "programSha256": "41f9f06d28f032f3ea35ec35700a531ac5fe0c26f3daea81dd04fb0d040ae0fd",
+    "svgSha256": "8df90646ca0c5e5d0ee473a554806d43632d3b18576bc05a9a4b8f60be024600",
+    "year": "P1",
+    "sha256": "88c0f8ae80bfcf18204ac41982bf5198a694684a295ab410673f0a425c34e41e"
+  },
+  "diagrams/horloges-11-00-11-45.webp": {
+    "answer": "45 minutes",
+    "asks": "2 clocks side by side, tagged in order: 11:00, 11:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-11-00-11-45.py",
+    "programSha256": "ee10743994ea0a83a6e46fed65a79d1030e946d76535f4ba59c1a9d6a5832b85",
+    "svgSha256": "7e9973ec42a5dbfae23c211dd4970b27b8e798bf83142c59c623658e49c0e344",
+    "year": "P3",
+    "sha256": "f57695e564ecd043576abcd55fadcf5cc78d78db46d4049ae821d06c32ecd354"
+  },
+  "diagrams/horloges-11-00-12-00-01-00.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 11:00, 12:00, 1:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-11-00-12-00-01-00.py",
+    "programSha256": "a2292193b14ec346b92384b21e592badfdcdb144ffac18d6b838edffaab06ebc",
+    "svgSha256": "e046b9bf10009b901c4cd186cab33d9f8916fc2afbb1f8b9d6e9bbe82fcf4750",
+    "year": "P1",
+    "sha256": "3719be9476ee269f92b108b5f2fb9a8bc6afc059df98981133137541da416836"
+  },
+  "diagrams/horloges-11-00-12-30-11-30.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 11:00, 12:30, 11:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-11-00-12-30-11-30.py",
+    "programSha256": "d6d9406d6e42416a7c52c2a3b5225ac8a3bd17f5707d64718f3dc9c99d02accb",
+    "svgSha256": "8b9a88def81e379329dabc8128e8947be28290031bc3ec6187658a10a63dd781",
+    "year": "P2",
+    "sha256": "1abc75deb072174b655276abfdc693fdb0b1a3f7e248458c42119d21e283121e"
+  },
+  "diagrams/horloges-11-15-10-30-10-15.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 11:15, 10:30, 10:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-11-15-10-30-10-15.py",
+    "programSha256": "ba5fb7c9cef280f42d9832f10ff0f26b4cd9cb9bf74fb24fc0e1a174d83c448d",
+    "svgSha256": "a6d771128a26750b31ab0507a91f66559d350986c6a907f6a9a05be75583f0c5",
+    "year": "P2",
+    "sha256": "d0d17b76c1c0737c2d6042d536c127e3048a3ec4bb77ecf1ddc8c392c553c918"
+  },
+  "diagrams/horloges-11-30-09-00-04-15.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 11:30, 9:00, 4:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-11-30-09-00-04-15.py",
+    "programSha256": "e1bea07421db1a78a91c95c58bd06cca0394a62089b956d595d2f51942f5376b",
+    "svgSha256": "1a263db6b01120d0336bda4b4de6ca8b56bd10d304efcda52912302f9283054d",
+    "year": "P1",
+    "sha256": "fd3e024b7c509b628e9e7043828c1be65b03900c8f4732e2dce2f574b1c25004"
+  },
+  "diagrams/horloges-11-45-12-15-11-15.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 11:45, 12:15, 11:15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-11-45-12-15-11-15.py",
+    "programSha256": "f234141e972df92a7033479c24cb5223dda55586a7e878ea5f3b229907460186",
+    "svgSha256": "7338d565cb236936d01ed5a8ef94fc7fbf6522e86a103e84f4e97afd42a618f0",
+    "year": "P2",
+    "sha256": "ed720881ade7edbca257f8e66841266ce455f8ea21582d6e607537c564f920b6"
+  },
+  "diagrams/horloges-12-00-02-00-10-00.webp": {
+    "answer": "1",
+    "asks": "3 clocks side by side, tagged in order: 12:00, 2:00, 10:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-12-00-02-00-10-00.py",
+    "programSha256": "f6fe6ee4aeb375638c688c9b0e34e199ed74657c72f689fd7adfcc2298432548",
+    "svgSha256": "2b41b7a265d62b5ee2f7922fef58ba6fea4ca104d6d69a38747daacddf568819",
+    "year": "P1",
+    "sha256": "b928f7dc8e054374622b607e87d690818d42377f81382257e63f345f96ced37a"
+  },
+  "diagrams/horloges-12-25-05-00-07-00.webp": {
+    "answer": "2",
+    "asks": "3 clocks side by side, tagged in order: 12:25, 5:00, 7:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-12-25-05-00-07-00.py",
+    "programSha256": "335afa03a7ecb4c0a37ffbe8f82b0776c49496032329ea4b436781f410b274a6",
+    "svgSha256": "b18bfb06a30d6b5ea3d4457741ec21c3e6fd91f45c6e158c97cefd5b161ad84f",
+    "year": "P2",
+    "sha256": "8acc38cc3981e013f2ab7586c85f52a81b7435b9c12f2b0d4a69837ed5b10428"
+  },
+  "diagrams/horloges-12-30-07-00-06-00.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 12:30, 7:00, 6:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-12-30-07-00-06-00.py",
+    "programSha256": "8ff91cbde7fb4f36b344a408945c1c65acede729ec43d6a7283788f9fbcb88f7",
+    "svgSha256": "35b00382d154c571fc28533ba38222681e967edc3506cb72a5edca90c37e6649",
+    "year": "P2",
+    "sha256": "716e92e2908b14992a0657b9d3511fdf40421eaabe28b817754ff292c95a1f93"
+  },
+  "diagrams/horloges-12-45-03-00-09-00.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 12:45, 3:00, 9:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-12-45-03-00-09-00.py",
+    "programSha256": "9a290cb38d9296ec8d7544b08b5559c5f98f6670ab480ee6e550fc930ecefa7f",
+    "svgSha256": "6c7786d7699c0b3190ad45f5df749f0e2c8735fe771d2748953b768403ef5ea7",
+    "year": "P2",
+    "sha256": "8a3dc9d38e1afafea6eebe31ba49763c0096eee288780a39b725118f7a9aa8c4"
+  },
+  "diagrams/horloges-12-45-11-40-11-45.webp": {
+    "answer": "3",
+    "asks": "3 clocks side by side, tagged in order: 12:45, 11:40, 11:45.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/horloges-12-45-11-40-11-45.py",
+    "programSha256": "83a3e982083bbc32d3710016e45c297749cc4ed69e85aa7becd2650706dceff3",
+    "svgSha256": "0351bdb5569a28ff975c92db00e2b0c584d8c2c5f35dd249d4c4bc2e853e50b9",
+    "year": "P3",
+    "sha256": "e9ca8781d95b5c1d92fdd628ecc18326705b8126b96df2d470b3db362cf58c2d"
+  },
+  "diagrams/petite-aiguille-02-30.webp": {
+    "answer": "2",
+    "asks": "A clock with all 12 numbers and only the hour hand, at 2:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/petite-aiguille-02-30.py",
+    "programSha256": "54bfc936846e6e66aa4f885eb4106e1dbf49507778a242d490460193c655b9f4",
+    "svgSha256": "a1da303714c4465df8b937ca02455405b58b33fa4b62ed0b0fcc5d9bd4d64a12",
+    "year": "P2",
+    "sha256": "19e338b207547bb511ebd42632ced061644705795db582c8d652aed2b3c18101"
+  },
+  "diagrams/petite-aiguille-04-00.webp": {
+    "answer": "le 4",
+    "asks": "A clock with all 12 numbers and only the hour hand, at 4:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/petite-aiguille-04-00.py",
+    "programSha256": "efa07f83866d2b1bc9efbe4e3f1f7fed0c17fa1e2a75c717485664c6152d3546",
+    "svgSha256": "c3f62c6c79e9a75b4bece5d16f763bb8c1f4f77bd71ce4777bf86844404465ce",
+    "year": "P1",
+    "sha256": "105c9eb714e122f0be854efe3092a47c1a58b2ef7836e3e7d284c97e8fcb9dd8"
+  },
+  "diagrams/petite-aiguille-04-30.webp": {
+    "answer": "4",
+    "asks": "A clock with all 12 numbers and only the hour hand, at 4:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/petite-aiguille-04-30.py",
+    "programSha256": "6fafdf12f5e4a2f2946f1a9fef021a35dbcbf601740cb4aca136eb70695a8515",
+    "svgSha256": "693c11de2421d7a2d39a9f0397814f6f5d15b1a197e89b73b024048b7315e514",
+    "year": "P2",
+    "sha256": "7812462d9311e18cf69e928a915e0809d345dcdc68a28ca2bbba221b20e190ea"
+  },
+  "diagrams/petite-aiguille-05-00.webp": {
+    "answer": "cinq heures",
+    "asks": "A clock with all 12 numbers and only the hour hand, at 5:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/petite-aiguille-05-00.py",
+    "programSha256": "8b9981552d5dd82336389d685bc0b438d6a47df7318c64b24762f84c91788a09",
+    "svgSha256": "3b19ae78eee75ec74266b66c70d4a5686c01a2716604dee6130742232ece9d3f",
+    "year": "P1",
+    "sha256": "30d1caacddd09f6e76fe04e65c326c5cceed13951357819aec232b89c01c3d0b"
+  },
+  "diagrams/petite-aiguille-07-00.webp": {
+    "answer": "le 7",
+    "asks": "A clock with all 12 numbers and only the hour hand, at 7:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/petite-aiguille-07-00.py",
+    "programSha256": "dbd842fc073b56d4ba128fbe7938dbdee7b965a4892e9150d6e641a6f8574b1f",
+    "svgSha256": "310a14e9a6f768a9140c87c00c38147d7a46e89d9037f196948eedb76a253c60",
+    "year": "P1",
+    "sha256": "e4940161dfb1375a62368bca6b447c064e9cb34d3a2ca4bc7d58e2549e9fef1c"
+  },
+  "diagrams/petite-aiguille-08-30.webp": {
+    "answer": "8",
+    "asks": "A clock with all 12 numbers and only the hour hand, at 8:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/petite-aiguille-08-30.py",
+    "programSha256": "8f2e5b8d015c201fe9d5eeeea96f69e4dc21290860f278b472e731f8df7de6e3",
+    "svgSha256": "0cf4f03878495a05de455859edf5374bf244fb4e7a284fcbf94cc8147545b1d3",
+    "year": "P2",
+    "sha256": "12d13ed3ddec3ff8d0882a4e055805b9e411d873607022ff6a4007fce8077fec"
+  },
+  "diagrams/petite-aiguille-09-00.webp": {
+    "answer": "neuf heures",
+    "asks": "A clock with all 12 numbers and only the hour hand, at 9:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/petite-aiguille-09-00.py",
+    "programSha256": "e4804e556ef91017903a10509b77617d311c7d6abbb04d13dd87b5cf2981116d",
+    "svgSha256": "549c54792f703bbc052c62d1c902abfedbf6bdfc59ac98575c1746a84048f7e5",
+    "year": "P1",
+    "sha256": "22eb11266cbe1125492ca4a3d13722360f7a6687b030aed244465d795b4873c7"
+  },
+  "diagrams/petite-aiguille-09-30.webp": {
+    "answer": "9",
+    "asks": "A clock with all 12 numbers and only the hour hand, at 9:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/petite-aiguille-09-30.py",
+    "programSha256": "2ced78f974dec569c64c3d351e0b3aa7f78cc3733860b2f689c16efbb82b3189",
+    "svgSha256": "8b1db6132bb8a61246793ebbbf6ae96109e8a042d9af9daa03646932f3a78fb7",
+    "year": "P2",
+    "sha256": "86c38b0c76eb5d12b858aebfc683c74fc9158b9de914886b4d74653cbd5195fe"
+  },
+  "diagrams/petite-aiguille-10-00.webp": {
+    "answer": "le 10",
+    "asks": "A clock with all 12 numbers and only the hour hand, at 10:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/petite-aiguille-10-00.py",
+    "programSha256": "bef6ab6d66809800c84ebaf3fe2adb3abf571e7a7cfd57e656c04799dc812ff8",
+    "svgSha256": "42af7d1271bc2dfd6b60cd74d26c51cff1cb5d5b3bd0f46892f6122eca05d4ae",
+    "year": "P1",
+    "sha256": "06fdd797705ebc3984ec3d4a0ca295fc8f420a29b61e4733f6c77f1a1c3c1598"
+  },
+  "diagrams/petite-aiguille-11-00.webp": {
+    "answer": "onze heures",
+    "asks": "A clock with all 12 numbers and only the hour hand, at 11:00.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/petite-aiguille-11-00.py",
+    "programSha256": "82cb5c8cd8d8efae27c487d1596c46559a7877e05601d969efe7e3b6fe6e3994",
+    "svgSha256": "7fc402e51bdfa5b8b08384083569e3a6cd0978a10c05a254d485d31b51a1555e",
+    "year": "P1",
+    "sha256": "bb2b533d9c6a08473ea74072aca1322ebd0705f21cdbaf1889a79c208edcfbcb"
+  },
+  "diagrams/petite-aiguille-11-30.webp": {
+    "answer": "11",
+    "asks": "A clock with all 12 numbers and only the hour hand, at 11:30.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/petite-aiguille-11-30.py",
+    "programSha256": "8b1e5b25ad572006cc7ce0313a577a5ef8b39594fc94eae1e3ce1abf53262a73",
+    "svgSha256": "5cb7f448de9317031172f46730a09c283623423017a244ccb0d99d12b561a536",
+    "year": "P2",
+    "sha256": "4d92e64c6e547d77f589e8d848d105998374677677acc84721cc294d97bff1bd"
+  },
   "games/cj-arbre.webp": {
     "prompt": "A picture for a children's learning game card: a big tree. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
@@ -1008,6 +3358,46 @@
     "prompt": "A picture for a children's learning game card: child-safe scissors beside a square clay-coloured paper sheet divided into equal pieces. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
     "sha256": "21657ebd06c0f03966c6a79da50d5921ec40b46761a9c7d571c7d115495a8986"
+  },
+  "games/heure-1-les-deux-aiguilles.webp": {
+    "prompt": "A picture for a children's learning game card: a big round clock with a plain blank cream dial, twelve small plum clay pellets around its edge, one short thick purple hand and one long thin coral hand, a peach rim. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "bc9d918e56c5623d5a13f025a5aef1d44733f8a970ea33ea08edada1f9ba4916"
+  },
+  "games/heure-2-les-heures-justes.webp": {
+    "prompt": "A picture for a children's learning game card: a small school bell tower with a mint roof, a yellow bell on top and a round clock with a plain blank cream dial and two hands on its peach wall. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "209dad0cf6d9276d07d38e5d0d75a65305afa1af2e939a95e940630ffb659d84"
+  },
+  "games/heure-3-aiguilles-et-ecran.webp": {
+    "prompt": "A picture for a children's learning game card: a round peach alarm clock with two hands and a plain blank dial standing next to a small boxy lilac digital clock whose pale mint screen is completely empty. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "61eb7fa0e923616a13bf1e280785ee61f88847c758746cc630f0c0e2a13efe12"
+  },
+  "games/heure-4-et-demie.webp": {
+    "prompt": "A picture for a children's learning game card: a round clock with a plain blank cream dial without hands, its right half covered with a smooth layer of butter-yellow clay, a peach rim. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "9f381593a12d5fffd4e4e7b71698369fbbfea1bcae4cacb071e68f10e16f881e"
+  },
+  "games/heure-5-et-quart-moins-le-quart.webp": {
+    "prompt": "A picture for a children's learning game card: a round cake seen from above that looks like a clock, cut into four equal pieces with one piece in a different colour pulled slightly away, twelve small clay pellets around the edge. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "a686c6b4ee80eab9cca6623852241ab3a8ad84b8d21f26a8277c6225023c5313"
+  },
+  "games/heure-6-de-cinq-en-cinq.webp": {
+    "prompt": "A picture for a children's learning game card: a happy mint green snail with a coral shell crawling along the round rim of a big clock with a plain blank cream dial and small plum clay pellets. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "87a40389e0634b062e9ade215a4d3f3ea83a8946fb4354f7263885b19d59972a"
+  },
+  "games/heure-7-moins-vingt-moins-dix.webp": {
+    "prompt": "A picture for a children's learning game card: a yellow alarm clock with two little bells and running legs, hurrying to the right, with a plain blank cream dial and two hands. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "8449911e706670768998e295aee21e6720f8b27047039572b110ceb664b83444"
+  },
+  "games/heure-8-l-heure-dans-la-journee.webp": {
+    "prompt": "A picture for a children's learning game card: a round clock with a plain blank dial and two hands, half of it in front of a yellow sun and half in front of a lilac crescent moon with small stars. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "b4333df5420293ecef4e7a5b5d3d65a82d0a3c7ec6e72fa6de484a975d0ea913"
   },
   "games/l-atelier-des-fractions.webp": {
     "prompt": "A picture for a children's learning game card: a round clay birthday cake cut into eight equal slices with pink frosting, and a small rounded cake knife beside it. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",

@@ -7,7 +7,8 @@ elements its facts name, so `diagram_measure.py` can measure them.
 
 import hashlib
 import math
-from collections.abc import Iterator
+import random
+from collections.abc import Iterable, Iterator, Sequence
 from fractions import Fraction
 from typing import Any
 
@@ -742,17 +743,40 @@ def clock(
     r: float,
     hour: int,
     minute: int,
-    numbers: tuple[int, ...] = (12, 3, 6, 9),
+    numbers: Iterable[int] = (12, 3, 6, 9),
     shade: int | None = None,
     group: str = "clock",
+    minute_ticks: bool = False,
+    hands: str = "both",
+    emphasis: str | None = None,
+    look: str = "flat",
 ) -> None:
     """A clock face showing hour:minute, with the hour `numbers` written on it. With `shade`
     (minutes that divide the hour), the face is cut into equal sectors of that many minutes from
-    12, and the first is shaded. Records a `clock` fact, and a `parts` fact when shaded."""
+    12, and the first is shaded. With `minute_ticks`, all 60 minute ticks are drawn. With
+    `hands="hour"` only the hour hand is drawn (longer and thicker, for a first lesson); with
+    `emphasis` "hour" or "minute", that hand is drawn thicker and the other thinner. Records a
+    `clock` fact, and a `parts` fact when shaded. The face's numbers, when it holds all 12, are
+    marked `data-face`: reading them is the task, so they may spell the answer.
+
+    `look="flat"` is the first look, kept so bundled pictures redraw byte for byte; `look="clay"`
+    (also `clay_clock`) is the hand-modelled look new pictures use."""
     whole(hour, "hour", 1, 12)
     whole(minute, "minute", 0, 59)
+    numbers = tuple(numbers)
     if any(isinstance(n, bool) or n not in range(1, 13) for n in numbers):
         raise DiagramError("clock numbers run from 1 to 12")
+    if hands not in ("both", "hour"):
+        raise DiagramError('hands is "both" or "hour"')
+    if emphasis not in (None, "hour", "minute") or (emphasis == "minute" and hands == "hour"):
+        raise DiagramError('emphasis is "hour" or "minute", and "minute" needs both hands')
+    if look not in ("flat", "clay"):
+        raise DiagramError('look is "flat" or "clay"')
+    if look == "clay":
+        clay_face(
+            picture, cx, cy, r, hour, minute, numbers, shade, group, minute_ticks, hands, emphasis
+        )
+        return
     drawing, clay = picture.drawing, picture.clay
     drawing.append(shadow(cx + 0.06 * r, cy + 0.08 * r, r * 1.02, r * 1.02, 0.18))
     rim = dw.Group(filter=clay(r * 0.08, seed=3, grain=0.5))
@@ -784,6 +808,7 @@ def clock(
                 )
             )
         picture.fact("parts", group=f"{group}-dial", parts=sectors, shaded=1)
+    major = {"data_minute_tick": group} if minute_ticks else {}
     for step in range(12):
         (x0, y0), (x1, y1) = (
             towards(cx, cy, face_r * 0.97, step * 5),
@@ -798,18 +823,45 @@ def clock(
                 stroke=INK_SOFT,
                 stroke_width=r * (0.028 if step % 3 == 0 else 0.018),
                 stroke_linecap="round",
+                **major,
             )
         )
+    if minute_ticks:
+        for tick in range(60):
+            if tick % 5 == 0:
+                continue
+            (x0, y0), (x1, y1) = (
+                towards(cx, cy, face_r * 0.97, tick),
+                towards(cx, cy, face_r * 0.925, tick),
+            )
+            drawing.append(
+                dw.Line(
+                    x0,
+                    y0,
+                    x1,
+                    y1,
+                    stroke=INK_SOFT,
+                    stroke_width=r * 0.012,
+                    stroke_linecap="round",
+                    data_minute_tick=group,
+                )
+            )
+        picture.fact("minutes", group=group, ticks=60)
+    marks = {"data_face": group} if len(set(numbers)) == 12 else {}
     for value in numbers:
         x, y = towards(cx, cy, face_r * 0.74, value * 5)
-        picture.label(x, y, str(value), size=r * 0.2)
-    hands = dw.Group(filter=clay(r * 0.03, seed=4, grain=0.3))
-    for name, length, width, colour, position in (
-        ("hour", 0.4, 0.075, HOUR_HAND, (hour % 12) * 5 + minute / 12),
-        ("minute", 0.58, 0.05, MINUTE_HAND, minute),
-    ):
+        picture.label(x, y, str(value), size=r * 0.2, **marks)
+    hand_group = dw.Group(filter=clay(r * 0.03, seed=4, grain=0.3))
+    specs = [("hour", 0.4, 0.075, HOUR_HAND, (hour % 12) * 5 + minute / 12)]
+    if hands == "hour":
+        specs = [("hour", 0.52, 0.1, HOUR_HAND, (hour % 12) * 5 + minute / 12)]
+    else:
+        specs.append(("minute", 0.58, 0.05, MINUTE_HAND, minute))
+    for name, length, width, colour, position in specs:
+        if emphasis is not None:
+            width *= 1.4 if name == emphasis else 0.75
         x, y = towards(cx, cy, face_r * length, position)
-        hands.append(
+        hand_group.append(
             dw.Line(
                 cx,
                 cy,
@@ -821,10 +873,422 @@ def clock(
                 data_hand=f"{group}:{name}",
             )
         )
-    drawing.append(hands)
+    drawing.append(hand_group)
     drawing.append(bead(clay, cx, cy, r * 0.06, "#ffd86e"))
     drawing.append(dw.Circle(cx, cy, face_r, fill="none", stroke="none", data_dial=group))
-    picture.fact("clock", group=group, hour=hour, minute=minute)
+    extra = {"hands": "hour"} if hands == "hour" else {}
+    picture.fact("clock", group=group, hour=hour, minute=minute, **extra)
+
+
+# ---------------------------------------------------------------------------- clay clocks
+
+TAG = "#8fd6c4"
+CLOCK_GAP = 0.35  # between clocks, in radii
+CREAM = "#fff0d2"
+PEACH = "#f6b99f"
+PEACH_DARK = "#e39f84"
+LILAC = "#b9a6ee"
+BUTTER = "#f9d977"
+PLUM = "#6e5a86"
+PURPLE_HAND = "#8068b8"
+CORAL_HAND = "#f0775a"
+DENT = "#dcc196"
+MINT_SCREEN = "#d9f0df"
+BODY = "#f8c9b0"
+
+
+def wobbly(
+    cx: float,
+    cy: float,
+    rx: float,
+    ry: float,
+    seed: int,
+    amp: float,
+    power: float = 2.0,
+) -> str:
+    """A closed smooth outline round (cx, cy): an ellipse (power 2) or a rounder-cornered box
+    (higher power) whose edge a hand has made gently uneven, `amp` being the unevenness as a
+    share of the size. The same seed gives the same outline."""
+    rng = random.Random(seed)
+    phases = [rng.uniform(0, 2 * math.pi) for _ in range(3)]
+    count = 72
+    points = []
+    for index in range(count):
+        t = 2 * math.pi * index / count
+        bump = 1 + amp * (
+            0.5 * math.sin(2 * t + phases[0])
+            + 0.3 * math.sin(3 * t + phases[1])
+            + 0.2 * math.sin(5 * t + phases[2])
+        )
+        c, s = math.cos(t), math.sin(t)
+        points.append(
+            (
+                cx + rx * bump * math.copysign(abs(c) ** (2 / power), c),
+                cy + ry * bump * math.copysign(abs(s) ** (2 / power), s),
+            )
+        )
+    middles = [
+        ((x0 + x1) / 2, (y0 + y1) / 2)
+        for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1], strict=True)
+    ]
+    path = f"M{number(middles[-1][0])},{number(middles[-1][1])}"
+    for (x, y), (mx, my) in zip(points, middles, strict=True):
+        path += f" Q{number(x)},{number(y)} {number(mx)},{number(my)}"
+    return path + " Z"
+
+
+def dropped(picture: Picture, soften: float, dx: float, dy: float, opacity: float) -> str:
+    """A soft cast shadow filter that covers the whole picture, so it never clips."""
+    fid = "cast-" + "-".join(number(v).replace(".", "_") for v in (soften, dx, dy, opacity))
+    if fid not in picture.clay.made:
+        picture.clay.made.add(fid)
+        picture.drawing.append_def(
+            dw.Raw(
+                f'<filter id="{fid}" filterUnits="userSpaceOnUse" x="0" y="0"'
+                f' width="{number(picture.width)}" height="{number(picture.height)}">'
+                f'<feGaussianBlur in="SourceAlpha" stdDeviation="{number(soften)}"/>'
+                f'<feOffset dx="{number(dx)}" dy="{number(dy)}" result="cast"/>'
+                f'<feFlood flood-color="#4a3a5a" flood-opacity="{number(opacity)}"/>'
+                '<feComposite in2="cast" operator="in" result="shade"/>'
+                '<feMerge><feMergeNode in="shade"/><feMergeNode in="SourceGraphic"/></feMerge>'
+                "</filter>"
+            )
+        )
+    return f"url(#{fid})"
+
+
+def modelled(
+    picture: Picture,
+    cx: float,
+    cy: float,
+    r: float,
+    soften: float,
+    seed: int,
+    grain: float = 0.4,
+    cast: float = 0.0,
+    mottle: float = 0.05,
+) -> dw.Group:
+    """A group already in the picture whose children are modelled in matte clay, with a soft
+    cast shadow when `cast` is above 0. A transparent square the size of the clock goes in
+    first: the filter's region follows the group's box, and a hand that is a thin line would
+    otherwise have its ends clipped."""
+    inner = dw.Group(filter=picture.clay(soften, seed=seed, grain=grain, shine=0.06, mottle=mottle))
+    inner.append(dw.Rectangle(cx - 1.2 * r, cy - 1.2 * r, 2.4 * r, 2.4 * r, fill="none"))
+    if cast:
+        outer = dw.Group(filter=dropped(picture, r * 0.02, r * 0.02, r * 0.03, cast))
+        outer.append(inner)
+        picture.drawing.append(outer)
+    else:
+        picture.drawing.append(inner)
+    return inner
+
+
+def raised_label(
+    picture: Picture, group: dw.Group, x: float, y: float, text: str, size: float, **marks: str
+) -> None:
+    """A label put into a modelled group, so its digits look like rolled clay."""
+    drawing = picture.drawing
+    count = len(drawing.elements)
+    picture.label(x, y, text, size=size, **marks)
+    for element in drawing.elements[count:]:
+        group.append(element)
+    del drawing.elements[count:]
+
+
+def clay_face(
+    picture: Picture,
+    cx: float,
+    cy: float,
+    r: float,
+    hour: int,
+    minute: int,
+    numbers: tuple[int, ...],
+    shade: int | None,
+    group: str,
+    minute_ticks: bool,
+    hands: str,
+    emphasis: str | None,
+) -> None:
+    """The hand-modelled clock behind `clock(look="clay")`: a peach coil rim with two lilac
+    feet and two butter bells, a cream dial with a few thumb dents, pellet hour marks, raised
+    numbers and chunky clay hands. The marks, numbers and hands are exactly where the clock's
+    facts say; only the outlines and dents are uneven, and all of it is seeded."""
+    drawing = picture.drawing
+    face_r = r * 0.86
+    for spot, colour in ((180, LILAC), (0, BUTTER)):
+        for side in (-1, 1):
+            x, y = towards(cx, cy, r * 1.0, (spot + side * 35) / 6)
+            knob = modelled(picture, x, y, r * 0.1, r * 0.03, 11 + side + spot, grain=0.2, cast=0.2)
+            knob.append(dw.Circle(x, y, r * 0.1, fill=colour))
+    ring = modelled(picture, cx, cy, r, r * 0.07, 3, grain=0.6, cast=0.28)
+    ring.append(dw.Path(wobbly(cx, cy, r, r, 21, 0.012), fill=PEACH))
+    drawing.append(
+        dw.Circle(
+            cx,
+            cy,
+            r * 0.93,
+            fill="none",
+            stroke=PEACH_DARK,
+            stroke_width=r * 0.012,
+            stroke_opacity=0.55,
+        )
+    )
+    dial = modelled(picture, cx, cy, r, r * 0.04, 8, grain=0.35, mottle=0.04)
+    dial.append(dw.Path(wobbly(cx, cy, face_r, face_r, 5, 0.006), fill=CREAM))
+    for angle, reach, size in (
+        (75, 0.46, 0.07),
+        (165, 0.5, 0.06),
+        (255, 0.42, 0.075),
+        (320, 0.5, 0.06),
+    ):
+        x, y = towards(cx, cy, face_r * reach, angle / 6)
+        drawing.append(
+            dw.Ellipse(
+                x, y, r * size * 1.3, r * size, fill=DENT, fill_opacity=0.45, filter="url(#shadow)"
+            )
+        )
+    if shade is not None:
+        if isinstance(shade, bool) or not isinstance(shade, int) or shade < 1 or 60 % shade:
+            raise DiagramError("shade is a number of minutes that divides the hour")
+        sectors = 60 // shade
+        pad = modelled(picture, cx, cy, r, r * 0.02, 17, grain=0.5, cast=0.0)
+        lines = dw.Group()
+        for index in range(sectors):
+            (x0, y0), (x1, y1) = (
+                towards(cx, cy, face_r, index * shade),
+                towards(cx, cy, face_r, (index + 1) * shade),
+            )
+            big = 1 if shade > 30 else 0
+            outline = (
+                f"M{number(cx)},{number(cy)} L{number(x0)},{number(y0)}"
+                f" A{number(face_r)},{number(face_r)} 0 {big} 1 {number(x1)},{number(y1)} Z"
+            )
+            part = dw.Path(
+                outline,
+                fill=BUTTER if index == 0 else "none",
+                data_part=f"{group}-dial",
+                data_shaded="1" if index == 0 else "0",
+            )
+            (pad if index == 0 else lines).append(part)
+            lines.append(
+                dw.Line(cx, cy, x0, y0, stroke=DENT, stroke_width=r * 0.012, stroke_linecap="round")
+            )
+        drawing.append(lines)
+        picture.fact("parts", group=f"{group}-dial", parts=sectors, shaded=1)
+    marks_group = modelled(picture, cx, cy, r, r * 0.02, 13, grain=0.3, cast=0.2)
+    tick_mark = {"data_minute_tick": group} if minute_ticks else {}
+    for step in range(12):
+        big = step % 3 == 0
+        (x0, y0), (x1, y1) = (
+            towards(cx, cy, face_r * 0.905, step * 5),
+            towards(cx, cy, face_r * 0.925, step * 5),
+        )
+        marks_group.append(
+            dw.Line(
+                x0,
+                y0,
+                x1,
+                y1,
+                stroke=PLUM,
+                stroke_width=r * (0.1 if big else 0.07),
+                stroke_linecap="round",
+                **tick_mark,
+            )
+        )
+    if minute_ticks:
+        pressed = dw.Group()
+        for tick in range(60):
+            if tick % 5 == 0:
+                continue
+            (x0, y0), (x1, y1) = (
+                towards(cx, cy, face_r * 0.965, tick),
+                towards(cx, cy, face_r * 0.915, tick),
+            )
+            pressed.append(
+                dw.Line(
+                    x0 + r * 0.006,
+                    y0 + r * 0.008,
+                    x1 + r * 0.006,
+                    y1 + r * 0.008,
+                    stroke="#fff8e8",
+                    stroke_width=r * 0.016,
+                    stroke_linecap="round",
+                )
+            )
+        for tick in range(60):
+            if tick % 5 == 0:
+                continue
+            (x0, y0), (x1, y1) = (
+                towards(cx, cy, face_r * 0.965, tick),
+                towards(cx, cy, face_r * 0.915, tick),
+            )
+            pressed.append(
+                dw.Line(
+                    x0,
+                    y0,
+                    x1,
+                    y1,
+                    stroke="#a98d6a",
+                    stroke_width=r * 0.016,
+                    stroke_linecap="round",
+                    **tick_mark,
+                )
+            )
+        drawing.append(pressed)
+        picture.fact("minutes", group=group, ticks=60)
+    face_marks = {"data_face": group} if len(set(numbers)) == 12 else {}
+    digits = modelled(picture, cx, cy, r, r * 0.012, 19, grain=0.15, cast=0.3, mottle=0)
+    for value in numbers:
+        x, y = towards(cx, cy, face_r * 0.68, value * 5)
+        raised_label(picture, digits, x, y, str(value), r * 0.23, **face_marks)
+    specs = [("hour", 0.34, 0.12, PURPLE_HAND, (hour % 12) * 5 + minute / 12, 0)]
+    if hands == "hour":
+        specs = [("hour", 0.46, 0.125, PURPLE_HAND, (hour % 12) * 5 + minute / 12, 0)]
+    else:
+        specs.append(("minute", 0.5, 0.07, CORAL_HAND, minute, 1))
+    for name, length, width, colour, position, seed in specs:
+        if emphasis is not None:
+            width *= 1.35 if name == emphasis else 0.8
+        roll = modelled(picture, cx, cy, r, r * 0.03, 4 + seed, grain=0.3, cast=0.3)
+        x, y = towards(cx, cy, face_r * length, position)
+        roll.append(
+            dw.Line(
+                cx,
+                cy,
+                x,
+                y,
+                stroke=colour,
+                stroke_width=r * width,
+                stroke_linecap="round",
+                data_hand=f"{group}:{name}",
+            )
+        )
+    hub = modelled(picture, cx, cy, r, r * 0.03, 6, grain=0.2, cast=0.25)
+    hub.append(dw.Circle(cx, cy, r * 0.075, fill=BUTTER))
+    drawing.append(dw.Circle(cx, cy, face_r, fill="none", stroke="none", data_dial=group))
+    extra = {"hands": "hour"} if hands == "hour" else {}
+    picture.fact("clock", group=group, hour=hour, minute=minute, **extra)
+
+
+def clay_clock(
+    picture: Picture,
+    cx: float,
+    cy: float,
+    r: float,
+    hour: int,
+    minute: int,
+    numbers: Iterable[int] = (12, 3, 6, 9),
+    shade: int | None = None,
+    group: str = "clock",
+    minute_ticks: bool = False,
+    hands: str = "both",
+    emphasis: str | None = None,
+) -> None:
+    """`clock` in the hand-modelled clay look that new pictures use."""
+    clock(
+        picture,
+        cx,
+        cy,
+        r,
+        hour,
+        minute,
+        numbers,
+        shade,
+        group,
+        minute_ticks,
+        hands,
+        emphasis,
+        look="clay",
+    )
+
+
+def clocks_width(count: int, r: float = 210) -> float:
+    """The width of a picture holding `count` clocks of radius `r` side by side."""
+    return count * 2 * r + (count - 1) * CLOCK_GAP * r + 0.4 * r
+
+
+def clocks(
+    picture: Picture,
+    times: Sequence[tuple[int, int]],
+    r: float = 210,
+    cy: float = 250,
+    numbers: Iterable[int] = range(1, 13),
+    group: str = "clock",
+    **options: Any,
+) -> None:
+    """2 or 3 clay clocks side by side, centred in the picture, each at its (hour, minute) and
+    with a round mint clay tag 1, 2, 3 under it, so a child can answer "clock 2". Clock i is the
+    group `{group}-{i}` with its own `clock` fact (`options` go to `clock`), and a `tags` fact
+    records which tag belongs under which clock. The tags are marked `data-tag`: they list every
+    clock, as a scale's labels list its values, so they may spell the answer."""
+    if len(times) not in (2, 3):
+        raise DiagramError("draw 2 or 3 clocks")
+    numbers = tuple(numbers)
+    options.setdefault("look", "clay")
+    pitch = (2 + CLOCK_GAP) * r
+    left = picture.width / 2 - pitch * (len(times) - 1) / 2
+    for index, (hour, minute) in enumerate(times, start=1):
+        x = left + pitch * (index - 1)
+        clock(picture, x, cy, r, hour, minute, numbers, group=f"{group}-{index}", **options)
+        disc = modelled(
+            picture, x, cy + 1.4 * r, r * 0.3, r * 0.06, 30 + index, grain=0.3, cast=0.3
+        )
+        disc.append(
+            dw.Path(wobbly(x, cy + 1.4 * r, r * 0.25, r * 0.25, 40 + index, 0.015), fill=TAG)
+        )
+        digit = modelled(
+            picture, x, cy + 1.4 * r, r * 0.3, r * 0.012, 50, grain=0.1, cast=0.25, mottle=0
+        )
+        raised_label(
+            picture, digit, x, cy + 1.4 * r, str(index), r * 0.36, data_tag=f"{group}-{index}"
+        )
+    picture.fact(
+        "tags",
+        group=group,
+        clocks=[f"{group}-{index}" for index in range(1, len(times) + 1)],
+        tags=[str(index) for index in range(1, len(times) + 1)],
+    )
+
+
+def digital_clock(
+    picture: Picture,
+    cx: float,
+    cy: float,
+    hour: int,
+    minute: int,
+    width: float = 520,
+    group: str = "digital",
+) -> None:
+    """A clay digital clock on two little feet, whose pale mint screen shows h:mm on 24 hours,
+    the hour without a leading zero and the minutes with two digits (3:00, 7:20, 15:30, 0:10),
+    centred. Records a `digital` fact. The time is marked `data-reads`: reading the display is the
+    task, so it may spell the answer."""
+    whole(hour, "hour", 0, 23)
+    whole(minute, "minute", 0, 59)
+    height = width * 0.46
+    for side in (-1, 1):
+        foot = modelled(picture, cx, cy, width, height * 0.05, 60 + side, grain=0.2, cast=0.2)
+        foot.append(
+            dw.Circle(cx + side * width * 0.32, cy + height * 0.5, height * 0.1, fill=LILAC)
+        )
+    body = modelled(picture, cx, cy, width, height * 0.08, 61, grain=0.6, cast=0.3)
+    body.append(dw.Path(wobbly(cx, cy, width / 2, height / 2, 62, 0.012, power=5), fill=BODY))
+    inset_w, inset_h = width * 0.84, height * 0.68
+    screen = modelled(picture, cx, cy, width, height * 0.03, 63, grain=0.2, mottle=0.03)
+    screen.append(
+        dw.Rectangle(
+            cx - inset_w / 2,
+            cy - inset_h / 2,
+            inset_w,
+            inset_h,
+            rx=height * 0.1,
+            fill=MINT_SCREEN,
+            data_screen=group,
+        )
+    )
+    digits = modelled(picture, cx, cy, width, height * 0.012, 64, grain=0.1, cast=0.3, mottle=0)
+    raised_label(picture, digits, cx, cy, f"{hour}:{minute:02d}", inset_h * 0.72, data_reads=group)
+    picture.fact("digital", group=group, hour=hour, minute=minute)
 
 
 INK_SOFT = "#7a6a8a"
