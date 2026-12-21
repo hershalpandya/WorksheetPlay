@@ -98,11 +98,10 @@ public final class PlaySessionTest {
   }
 
   @Test
-  public void leavingOrPausingACompleteRoundWritesNoPlace() {
+  public void leavingACompleteRoundWritesNoPlace() {
     session.start(game);
     for (int i = 0; i < round().questionCount(); i++) answerRight();
 
-    assertEquals(PlaySession.Save.OK, session.pause());
     assertEquals(PlaySession.Save.OK, session.leave());
     assertEquals(PlaySession.Save.OK, session.finish());
 

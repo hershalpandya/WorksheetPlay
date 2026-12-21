@@ -39,7 +39,7 @@ depends on.
   a child resumes from, after a rotation or from the catalogue.
 - **Play session** — one child's play of one game (`PlaySession`): the _round_, its play time and
   the question being reviewed. The only writer of saved places and results; a game finishes on its
-  last answer ([ADR 0013](docs/adr/0013-play-session-owns-saving.md)).
+  last answer ([ADR 0014](docs/adr/0014-play-session-owns-saving.md)).
 - **Review** — looking back at an earlier question of the round in play, view-only: its right
   answer is marked and nothing can be changed.
 - **Board round** — what a matching round and a sorting round share (`BoardRound`): _tiles_ (a

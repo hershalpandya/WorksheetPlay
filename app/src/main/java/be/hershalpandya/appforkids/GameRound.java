@@ -145,14 +145,9 @@ final class GameRound implements Round {
     return game.questions.get(slot).forms().get(variants[slot]);
   }
 
-  /** How many tries the question at {@code position} took. */
-  int attempts(int position) {
-    return attempts[position];
-  }
-
-  /** The points the question at {@code position} won: 2, 1 or 0 (ADR 0007). */
-  int pointsWon(int position) {
-    return points(attempts[position]);
+  /** The points line for reviewing the question at {@code position}: what it won. */
+  PointsLine reviewedPointsLine(int position) {
+    return PointsLine.won(attempts[position], score(), maximum(questionCount()));
   }
 
   /** Whether choice {@code index} of the question in play was already tried, wrongly. */

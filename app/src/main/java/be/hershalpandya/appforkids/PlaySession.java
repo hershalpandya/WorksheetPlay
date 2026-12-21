@@ -162,15 +162,13 @@ final class PlaySession {
     return stored ? Save.OK : Save.RESULT_FAILED;
   }
 
-  /** The child leaves the round for another screen: the time stops and the place is kept. */
+  /**
+   * The child leaves the round for another screen, or the app leaves the foreground: the time stops
+   * and the place is kept.
+   */
   Save leave() {
     timer.stop(clock.millis());
     return keep();
-  }
-
-  /** The app leaves the screen: as {@link #leave()}. */
-  Save pause() {
-    return leave();
   }
 
   /**

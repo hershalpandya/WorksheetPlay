@@ -632,7 +632,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     paused = true;
     readAloud.stop();
     speakers.pause();
-    if (screen == Screen.ROUND && session.round() != null) reportSave(session.pause());
+    if (screen == Screen.ROUND && session.round() != null) reportSave(session.leave());
     super.onPause();
   }
 

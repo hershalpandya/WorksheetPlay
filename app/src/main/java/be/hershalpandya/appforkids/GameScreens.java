@@ -264,10 +264,7 @@ final class GameScreens {
     renderQuestionVisuals(task, question);
 
     new PointsCard(context, views, this, answers)
-        .show(
-            PointsLine.won(
-                round.attempts(position), round.score(), GameRound.maximum(round.questionCount())),
-            R.plurals.question_points);
+        .show(round.reviewedPointsLine(position), R.plurals.question_points);
     boolean stacked = stackedChoices(question);
     LinearLayout choices = choiceList(answers, stacked);
     for (int i = 0; i < question.choices.size(); i++) {

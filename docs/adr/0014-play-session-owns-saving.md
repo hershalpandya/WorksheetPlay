@@ -39,6 +39,9 @@ showed the points only after a try.
 
 - A child who leaves after the last answer keeps the result. The parent sees « Meilleur score » for
   every game that was answered to the end.
+- `PlaySession` has no Android views and takes a `Clock`, so its JVM tests set the time and use the
+  real `LocalData`. The clock is the only stand-in, beside
+  [ADR 0013](0013-screen-tests-behind-a-fake-host.md)'s fake host.
 - A new screen or mechanic reports moves to the session. It does not call `LocalData` to save a
   round.
 - With only two choices or two baskets, an item now scores at least 1, since its one wrong answer

@@ -18,7 +18,7 @@ child. Scores stay on the tablet with the profiles.
 
 During play, the child sees how many questions, pairs or cards are left to work through. Every
 round screen shows the available or awarded points and the score so far, before a try too
-([ADR 0013](0013-play-session-owns-saving.md)). A game counts as finished on its last answer. Two blossoms
+([ADR 0014](0014-play-session-owns-saving.md)). A game counts as finished on its last answer. Two blossoms
 (`symbol_point`) show what the question or chosen item is still worth after a wrong try. A right
 answer adds « +2 », « +1 » or « 0 ». TalkBack reads the full score description. The completion
 screen shows the round's total. The scoring controls use blossoms so they are distinct from the

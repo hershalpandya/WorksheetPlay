@@ -30,8 +30,12 @@ final class PointsCard {
     this.views = views;
     this.gameScreens = gameScreens;
     card = views.card(parent, c.surface());
-    card.setPadding(views.dp(18), views.dp(10), views.dp(18), views.dp(10));
-    // It appears with feedback, so TalkBack announces the new points (#238).
+    // It shows on every round screen, so on a short one, such as a zoomed tablet, it is lower to
+    // keep the last row of words on the first screen (#285).
+    boolean compact = context.getResources().getConfiguration().screenHeightDp < 700;
+    int edge = views.dp(compact ? 6 : 10);
+    card.setPadding(views.dp(18), edge, views.dp(18), edge);
+    // TalkBack announces the new points after each answer (#238).
     card.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
     LinearLayout row = new LinearLayout(context);
     row.setOrientation(LinearLayout.HORIZONTAL);
@@ -42,7 +46,7 @@ final class PointsCard {
     wonParams.setMarginEnd(views.dp(8));
     row.addView(won, wonParams);
     for (int i = 0; i < tokens.length; i++) {
-      tokens[i] = token(row, 56);
+      tokens[i] = token(row, compact ? 40 : 56);
       // A ring keeps a faded blossom readable as a slot: one fewer, not nothing.
       GradientDrawable slot = new GradientDrawable();
       slot.setShape(GradientDrawable.OVAL);
@@ -55,10 +59,10 @@ final class PointsCard {
     View divider = new View(context);
     divider.setBackgroundColor(c.edge());
     LinearLayout.LayoutParams dividerParams =
-        new LinearLayout.LayoutParams(views.dp(2), views.dp(40));
+        new LinearLayout.LayoutParams(views.dp(2), views.dp(compact ? 32 : 40));
     dividerParams.setMarginEnd(views.dp(14));
     row.addView(divider, dividerParams);
-    token(row, 44);
+    token(row, compact ? 36 : 44);
     score = bold(views.text("", 26, c.ink()));
     LinearLayout.LayoutParams scoreParams = new LinearLayout.LayoutParams(-2, -2);
     scoreParams.setMarginStart(views.dp(6));
