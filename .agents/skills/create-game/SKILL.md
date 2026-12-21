@@ -133,6 +133,9 @@ scripts/test-devices.sh locked -- bash scripts/preview-worksheet.sh \
 Use a new private snapshot path and matching review evidence for each build. For changed game
 JSON, save a new revision. For changed assets or JSON, prepare fresh evidence and rebuild.
 
+Run the text and audio sections of the
+[pre-publication checklist](../../../docs/pre-publication-checklist.md) before each preview build.
+
 Before any Gemini call for pictures, generation or transcription, follow the gemini-calls skill
 and estimate the spend. Prefer free options and reuse approved assets. Cap total Gemini spend at
 **$2 per run**, including retries. Track cumulative spend and keep each call within the remaining cap.
@@ -178,8 +181,11 @@ Add approved definitions to the target flavor's catalogue and record their appro
 `python3 scripts/release.py package-catalogue --app "$app_id" --with-media "$output"`. Keep the prior private
 revisions and approval snapshots.
 
-Before opening the PR, confirm every game has three forms per question, a card picture and approved
-read-aloud including choices; all review blockers are fixed and every review has approved; and both muted emulator
+Before opening the PR, run the [pre-publication checklist](../../../docs/pre-publication-checklist.md)
+(plus its [maths](../../../docs/pre-publication-checklist-maths.md) or
+[French](../../../docs/pre-publication-checklist-french.md) list) on every game and fix each REJECT.
+Confirm every game has three forms per question, a card picture and approved read-aloud including
+choices; all review blockers are fixed and every review has approved; and both muted emulator
 passes are complete. Run code-review, use the pr skill, apply the `enhancement` label to the PR
 so new games appear under **New features & games** in release notes, and follow testing through green CI on the
 merge candidate. Test on the family tablet only if the parent asks. Main CI builds the signed
