@@ -41,9 +41,29 @@ class HeardClips:
         with self._locked():
             data = self._read()
             data[kind].update(records)
-            temporary = self.path.with_suffix(".tmp")
-            temporary.write_bytes(_one_line_per_clip(data).encode("utf-8"))
-            temporary.replace(self.path)
+            self._write(data)
+
+    def _write(self, data: dict[str, dict[str, dict[str, Any]]]) -> None:
+        temporary = self.path.with_suffix(".tmp")
+        temporary.write_bytes(_one_line_per_clip(data).encode("utf-8"))
+        temporary.replace(self.path)
+
+    def prune(self, recordings: Mapping[str, str]) -> int:
+        """Keep only hearings of these clip key -> SHA-256 recordings; returns how many went."""
+        with self._locked():
+            data = self._read()
+            kept = {
+                kind: {
+                    key: record
+                    for key, record in records.items()
+                    if recordings.get(key) == record["sha256"]
+                }
+                for kind, records in data.items()
+            }
+            dropped = sum(len(data[kind]) - len(kept[kind]) for kind in KINDS)
+            if dropped:
+                self._write(kept)
+        return dropped
 
     def _read(self) -> dict[str, dict[str, dict[str, Any]]]:
         data = read_json(self.path) if self.path.exists() else {}

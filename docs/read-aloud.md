@@ -102,7 +102,11 @@ and review folder through generation, collection and transcription.
    that differ from the exact text with `≠` and exits 1 if any differ. Read each difference before
    regenerating: the transcript can flag homophones such as « ses » and « ces », or digits. For
    actual errors, regenerate alone or with `--model gemini-3.8-flash-tts`; Flash-Lite can garble a
-   lone short word such as « un ». It also flags with `⏱` a clip more than 6 s longer than its
+   lone short word such as « un ». A transcript that writes digits, such as « 6/8 », does not show
+   how the number was read: read the spoken words in the `language-check` transcript. A transcriber
+   can also fill the « … » blank of a well-known phrase by itself. When the two hearings disagree on
+   whether the missing word is spoken, record the clip again, and have a person listen if they still
+   disagree. It also flags with `⏱` a clip more than 6 s longer than its
    text needs: a transcript can leave out extra speech. In
    [#137](https://github.com/hershalpandya/AppForKids/issues/137), 29 clips spoke a style line put
    before their text (« Parle doucement… à un enfant de six ans ») and 7 held a sentence from
@@ -115,12 +119,6 @@ and review folder through generation, collection and transcription.
    In a [create-game run](../.agents/skills/create-game/SKILL.md), record the independent reviewer in
    `by` after they review the clip. For manual approvals, have the parent listen to the entire
    file and confirm the text, pronunciation and absence of noise or music.
-   Get the flavor with `python3 scripts/app_registry.py get "$app" flavor`.
-   In its `app/src/<flavor>/assets/audio/` folder, save the approved bytes as `<key>.mp3` and
-   add the entry under `clips` in `manifest.json`. Use a lowercase, hyphen-separated key. Set the
-   entry's `text` and `settings` from the tool's output, and add `approval` with the same `text`
-   and `settings`, the output's `sha256`, the approving reviewer in `by`, the approval `date` in
-   YYYY-MM-DD form, and the passed `languageCheck` record (`engine`, `model`, `heard`, `date`).
 3. **Run the spoken-language check (required before bundling).** A French-hinted transcriber will
    write « elles » even when the audio says English _else_. Run the unhinted 1-clip check:
 
@@ -167,7 +165,22 @@ and review folder through generation, collection and transcription.
    Failing keys print with the heard words; re-record exactly those. Apply the app's language review skill
    (_Read-aloud verification_ section) alongside `transcribe` and `language-check`.
 
-4. For each clip used by a screen, put its key and exact displayed text in `required` in the same
+4. **Bundle the approved clips.** Use lowercase, hyphen-separated keys. This copies the MP3s into
+   the app's `assets/audio/` folder, writes their entries and approvals in `manifest.json` and saves
+   the hearings of exactly those recordings:
+
+   ```sh
+   uv run python scripts/read_aloud.py bundle --app "$app" --by "$approver" "$review"
+   uv run python scripts/read_aloud.py prune-heard --app "$app"
+   ```
+
+   It writes nothing when a clip lacks `transcribe`, lacks or fails `language-check`, or changed
+   after it was recorded. Add `--only <key>` (repeatable) for part of a folder, such as a clip that
+   someone else approved. Every take that was heard leaves a line in `heard-clips.json`:
+   `prune-heard` drops those of recordings the app does not bundle. Run it once all approved clips
+   are bundled, before committing.
+
+5. For each clip used by a screen, put its key and exact displayed text in `required` in the same
    manifest. Pass the text's view and that same key to `ReadAloudSpeakers.add`, which puts a 🔊
    beside it only while it shows the approved text. Any text, settings or audio change requires a
    new listen and approval.

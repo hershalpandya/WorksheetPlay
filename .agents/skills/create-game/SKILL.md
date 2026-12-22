@@ -197,14 +197,17 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    [section 3](#3-review-the-content-and-media-plan). Done when the check passes on every draft and no text is waiting for a change.
 3. **Record and review.** Inventory the exact displayed text and clip keys for every form,
    including all answer choices and matching tiles. Include instructions, worked examples and
-   feedback where supported. Reuse approved clips when app language and text match exactly.
+   feedback where supported. Reuse the game's own approved clips when the text matches
+   exactly. A game can bind only clips named `game-<id>-…`, so record a line it shares with another
+   game under its own key.
    Follow [read-aloud](../../../docs/read-aloud.md#generate-and-approve) for generation, word-for-word
    transcription (`transcribe`) and the unhinted spoken-language check (`language-check`). Give an
    independent reviewer the exact text, clips, transcripts, language-check results, any timing
    flags, and the app's language review skill (_Read-aloud verification_ section). Collect every
    failed clip of the run first, then record them again in one batch with the stronger voice model
    (`--model gemini-3.8-flash-tts`), two takes each, and keep the take that passes. Record the
-   approving agent in the audio manifest and source review. Bundle the approved clips, then use the [presentation fields](../../../docs/read-aloud.md#worksheet-presentation)
+   approving agent in the source review. Bundle the approved clips with `read_aloud.py bundle`, which
+   records the approver in the audio manifest, then use the [presentation fields](../../../docs/read-aloud.md#worksheet-presentation)
    to bind the approved clips to their exact text, including choice keys in displayed order.
 4. **Play each game once.** Save the definition with its clip references as a new revision, run the
    layout check on it again, rebuild, and play every game with the
