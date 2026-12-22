@@ -87,6 +87,8 @@ Use `--build preview` for the preview app. `--forms` starts new rounds until eac
 shown; matching and sorting games take the set letter alone (`--forms b`). It writes screenshots and
 `result.json`, and exits 1 when anything is wrong, so look at the screenshots too: it reads texts,
 not pictures.
+Choices and tiles that are silent on purpose are listed under `texts_without_clip`: compare that
+list with the one in the PR.
 
 ## Verification by change
 
