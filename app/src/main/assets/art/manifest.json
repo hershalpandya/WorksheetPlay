@@ -975,7 +975,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-01-00.py",
     "programSha256": "f441f08fb2fa222ac798698889870d522e76eec7f97749e2a51d247a90817c0e",
-    "svgSha256": "612b4851a0ac5cac733d7a709c12ea96ea39baa4ed3c052e0f2f2f1111e1080f",
+    "svgSha256": "cfccd2d416f8fc05779ff7969a2f880cc074962e4d42317720ef7ce12f728a91",
     "year": "P1",
     "sha256": "3cb58eff065b12941f59ac3de46037494fb292b0043a13cf76c8b087b0c21fc8"
   },
@@ -985,7 +985,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-01-15.py",
     "programSha256": "6b61ee77e326c251ff6ba8661766a669e041b070e61760983b8d787932e638b6",
-    "svgSha256": "180c526956343bd2cc0b19be544f5905a84a5685b3cd027052b39bfb1d0a202e",
+    "svgSha256": "425e3a7f2530a46624e893c496856f9731808c5524fbda7cbb09ccd435d07d3f",
     "year": "P2",
     "sha256": "fb4fe372de5e31bbbc06135ca9849ab3c808c78a00dc2fe5cf56a1e6d41c10fb"
   },
@@ -995,7 +995,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-01-20.py",
     "programSha256": "0536d5adb7e62439be63b7cc4786db6d63ca706512168ecdb78a7db7070cf26a",
-    "svgSha256": "b0a91514673f7e72f9915cdc2e77d98e33dd3b3240dc6eeb655912f0c588fd20",
+    "svgSha256": "a0650d0f28fb2436e4017d4dbec0a42f53325251f44de4d1c4224a222f1bb9d6",
     "year": "P3",
     "sha256": "bdd0657b43a4f3cfdcc99745b9b259e72f342c50fd1f49d76122fae656fdfcd8"
   },
@@ -1005,7 +1005,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-01-30.py",
     "programSha256": "deeead19762047a36426fa2fe41b25c8af24a1cdc0c0e2e708f2ef537b63bf4e",
-    "svgSha256": "8cd8652364b39adab3c23e4d0e23dfd83481b22a197b08c32e909924729111ec",
+    "svgSha256": "ee679cf8878a2f525d051995e88cf7deddf5188b80db6650195f679d33d6f770",
     "year": "P2",
     "sha256": "ba16fad213f72d2e6f658626458a403ce7b354824a4442169d0baf949d79aa73"
   },
@@ -1015,7 +1015,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-01-40.py",
     "programSha256": "6a4b526bfe4866ccc5beb03bca7808103b0081b2dfd236e9b08961e268be9f2f",
-    "svgSha256": "fc1c710af0bc77e28d52849099f95571c52abc7915273175be34635281387077",
+    "svgSha256": "e86565c9375773de38ee47085f519e22a349ba4c72a482a6b2111dc5e42e2961",
     "year": "P3",
     "sha256": "b9f885ea9d8304258a6c670e7bd040e02f9ab03d754126d91a0cf0ad29e6c066"
   },
@@ -1025,7 +1025,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-01-45.py",
     "programSha256": "d67f020b922c71af467bf7446864a19950335b120db4b5da61351f48fe9bd518",
-    "svgSha256": "a8c052d5e180743104c2e817f9c42cdfd238c3f36d9047aaea8104f3f6023b7a",
+    "svgSha256": "3ad7700fe98a6a066bacc8046f7cc83ad4edc03efeb5025ae5bbb66997a94c17",
     "year": "P3",
     "sha256": "1cb3d6e9590c6700217d5ff24aa3b7ec0710ef153c3e4b58384014530b605286"
   },
@@ -1035,7 +1035,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-01-55.py",
     "programSha256": "e6c5a90de6545624d13f0424fd44f0edb74a4d6d55aa2594708b82d3b00ca0e2",
-    "svgSha256": "c010314fa430300cf77d1ca03fe4afebbdd84654169a868ccbae0843d7f7c5ee",
+    "svgSha256": "35dfce061163e652fadf0c859bb1007931856d565a8f3385e318fa24ff553d93",
     "year": "P3",
     "sha256": "9be94caee061bf2e8f413a7c14dd9658370d9627bf730d490f890c37073c98e0"
   },
@@ -1045,7 +1045,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-02-00.py",
     "programSha256": "bd52106c3533640f806a54e288a46646d3f53c82ab259b425ce8a4fc56f1d3a3",
-    "svgSha256": "b2cc0f302e3deb6f78ff0ea8c39c481c4394264280dba4073a25dbc3c180942c",
+    "svgSha256": "77063baaf75d70a44eb6e9236809cd3dd0562fc0d7df5872d0ec8928d6b9c355",
     "year": "P1",
     "sha256": "3ad15eaf60a9d0a20895b0c33a7091ea7993985f9281942bb00cb64f07e5b324"
   },
@@ -1055,7 +1055,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-02-15.py",
     "programSha256": "5c89c75840a61b6424c66f9301522cf7ada098eb7ba0076d640c5b86970bf697",
-    "svgSha256": "8ac608bdd594fd94eebe02bf848a7ced77487b3507adb71b43508b3c0f835ed2",
+    "svgSha256": "a538b2ba31287f6c122e005a4c98a39c8e5466f2dd71f85c410d6072bbf0db9c",
     "year": "P2",
     "sha256": "34cc5c89a857d2671f52c35e62bb146073e8a054a6634bcfd15975af48aa2899"
   },
@@ -1065,7 +1065,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-02-20.py",
     "programSha256": "cec1ee701521113cee4a705613586e77a5c1be2cf6cd4b118be3cfd55ff8c04c",
-    "svgSha256": "d7574efdf471b4dcef88ff305cfa8f3be0d9876bd236b3b686e18f24d16d50d2",
+    "svgSha256": "148b60426dc0bab7794fc4f2b985020ce95e2b3a7e7c0df87c20212f6ee0fc0b",
     "year": "P3",
     "sha256": "03349503126caf3402e64adf38632cf19420e3ec2821b11684acdf693203b75e"
   },
@@ -1075,7 +1075,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-02-30.py",
     "programSha256": "e6377384953350a9e7225d247b2a5c137d4bde2a03976ef086316e4b2cd2dfde",
-    "svgSha256": "5be7278aae2e8bddb555fc48a44f39d1257015868c48db33c920f9e1dccccf50",
+    "svgSha256": "2b7d3f1a58a883fe954e53edbd59aae966dd287690f4ac3eb95970f6e5af467e",
     "year": "P2",
     "sha256": "5d55cf3a81abfa805b8a5c665f8ff601e537923a623269a6f713d11c8cceb2c4"
   },
@@ -1085,7 +1085,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-02-35.py",
     "programSha256": "9be74984c3f08da6d036413cf58dd173d9311f23af8440007fa01c05cd5e46d1",
-    "svgSha256": "7d0c94f6b6bd893a27cb65c08d3ef290c332e7daeb864df8a0b383abbd03e3bd",
+    "svgSha256": "de2915fa2ecf7020e75b57127402c2bedd9a0070d61e9a5764c5a67f61fefef2",
     "year": "P3",
     "sha256": "bb15f76ed96f357752edacab6d3fdfac3ee81202c1d519158a76609cbb57de11"
   },
@@ -1095,7 +1095,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-02-40.py",
     "programSha256": "5403f1a92b68d8dcc18f6e0e8d588a7582ff0a2e038e97e859d580f860908d4e",
-    "svgSha256": "c2cee915de59982db75c734f558c63155ff7db2bdf52a770549b92922b0e7b9d",
+    "svgSha256": "b1fda53b44c05b4f3fc4e42047a28ac1a65edbb1ca540c644f54a590d429094c",
     "year": "P3",
     "sha256": "530e9632b9f6604a1d83fa01e23605676d0dbd87f44b6a5b012a3cad495fb008"
   },
@@ -1105,7 +1105,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-02-45.py",
     "programSha256": "5970a66377abf2a881763e04349165a3d395834a31e9921651e8884302c15f4c",
-    "svgSha256": "3d7626ac1acb2c82a44d950b5672232605cbd3de00af20421488dfbf7f140f59",
+    "svgSha256": "9f1702cb6083b628fc22ddda833fb1d47764a5aba8902572db2b91e4daccbd1e",
     "year": "P2",
     "sha256": "f820d96ee288da4c47aead5c57ccd30321e541e3283ede12b5b0d40a92491f06"
   },
@@ -1115,7 +1115,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-03-00.py",
     "programSha256": "c0d798d1a7ac076a2c18f68576fad49e077a410b73b43c2ed9e387f53651d0e1",
-    "svgSha256": "23bd605d708139a670727994b49284e1083fb89ab223e00475060c7efeba9cbb",
+    "svgSha256": "460f5c22bf8650ac4a66845670f1fb2617a95750dc7f1271967f92f67f1a6d1b",
     "year": "P1",
     "sha256": "f7ae9d8a4de7c537ccd96367e8acc791bf3111ce2764f4ce447838cd92e4108c"
   },
@@ -1125,7 +1125,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-03-20.py",
     "programSha256": "135142a75e35c7d41a8483a2c09e6b2dd8b95a1c698b282cc417da0d0032072c",
-    "svgSha256": "3acd8db082f889033daec544556e21097c939d3d68cf560489eea9b95e6c375e",
+    "svgSha256": "a4523602588f65b99cc4f26f00f818298f4c9899b8de6a9e4c7623635d158689",
     "year": "P3",
     "sha256": "062388057affe2a68fe29a29390364c298616572e0d55e4a3527bee3fa91ea84"
   },
@@ -1135,7 +1135,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-03-30.py",
     "programSha256": "0b079a630d073ab20297f03d0e5cd62226b6cb91e8b0003ff0eb191eecdcaeec",
-    "svgSha256": "5da935a6271d1151e62488c5f1e9513bb531b5553da72f166f06de81dd82e0f0",
+    "svgSha256": "bbfc1dcae822f3dc03b2c9ae7c449801562d75823eb5737eae106eea6f520d30",
     "year": "P2",
     "sha256": "ff629b67cc31982cd947e8626a339648bfe4e3a92651ff834c509f989b51a714"
   },
@@ -1145,7 +1145,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-03-35.py",
     "programSha256": "9d4202ebfac9f89298e1b348d432d636b16981bdf5a0df96a45332770105364e",
-    "svgSha256": "2e276ccb6c9d5c4a6b2c2c6c26c897ccde9c1a9a20d9ed44e058dd06e2bb543c",
+    "svgSha256": "905e2507d5c3f89d4a809ac9e377c0a153ee20a43d60933b624de37ae2aeeaa3",
     "year": "P3",
     "sha256": "0a8666a2d862467d9e4ea1540f77e82c7da1a685c87df68306ee1afbf22b0755"
   },
@@ -1155,7 +1155,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-03-40.py",
     "programSha256": "ba0370aae6bbfb445051cb0cf8f4aa8a5e88eb316097c4319fa86a322dfba0f2",
-    "svgSha256": "3e882c5889b723fa5bf9afef34007e699b50f392e198649f9b283bfc659af444",
+    "svgSha256": "8a745c7a1151dab880c0a2a516d553a44d6f0ffd742f2ca1e18eb74285649ee2",
     "year": "P3",
     "sha256": "ba47a46ca9fe95986365855e816d9d9bc80e8b05cc1d8223ee3f67876975961b"
   },
@@ -1165,7 +1165,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-03-50.py",
     "programSha256": "3e680c181e576bc827988e7ce7569e1b1e82bef32b8bb4372c123129a13f438f",
-    "svgSha256": "aaa52d1499d0a8e294465600d204495a93fe3a880c27d06e2735242f1660ad08",
+    "svgSha256": "bc472cb187a322b6b9af6ed3012e745d3e03021589b957b656ba6eedb1274e63",
     "year": "P3",
     "sha256": "1c81d859387a1d21fd4cdcbd1f51bbf9a52cd9f83a2608c06a78c5bef4b45788"
   },
@@ -1175,7 +1175,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-03-55.py",
     "programSha256": "6ab1f9e5067d4ba48753d1e8c38f17a29422213598831691fdebb641df7723a0",
-    "svgSha256": "7e842142b570703aaa18a12f4c95b06952db9c135a02d7ec521e6b07718c4960",
+    "svgSha256": "59399386362e037e51c80fc8716e2cc953dfbd17a375c11ad1c5448ec857d647",
     "year": "P3",
     "sha256": "5b4e2ab38f8b45478deffca1d10fec3db2c7a426d0318dbbb6170d0a29ad2171"
   },
@@ -1185,7 +1185,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-04-00.py",
     "programSha256": "9748ab7e0910ef49e47866dd14fb68e0d8cd7a5b9dd06054cfd70708cf637c8c",
-    "svgSha256": "993b162b008dc074238d54e07e4a0d85360d27662a7e421f29a3b009957cc9ad",
+    "svgSha256": "da608e4b458eb1b070f380013b2df1cf7b951d13a600fbccf7cf1f6d2191a9b4",
     "year": "P1",
     "sha256": "03e7c3b83dae7e74cfb9f79cfed5ed325fcb3de31e6b2211d0838a6d03e8aa67"
   },
@@ -1195,7 +1195,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-04-10.py",
     "programSha256": "3f26a232daf28dbb9137f036234704fc6acb332e8e12289407ff9e5dabd58ad8",
-    "svgSha256": "bb9dafae55995fded5434e99e3c11f261cc51d65821f90eac272ce3ff058e407",
+    "svgSha256": "2de34545009d393fd45e27a4436b8f60629887aa51c94e8cab076f6e3570a77f",
     "year": "P3",
     "sha256": "94d989e7305471be0f118f9639f4685c3074cd63e15dca25596b3db577d4b022"
   },
@@ -1205,7 +1205,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-04-15.py",
     "programSha256": "f0b6d0796fbb347daf148052b506e89f915d11e0f2856f62c887cec41b356419",
-    "svgSha256": "b39ee6c026ab57fb01b41f17001cf4eda899ce8f8090c7445abff1978026e37c",
+    "svgSha256": "46ca32e89e5b0a8c5e73161b966d88c8a5b234b1df2aef867486d11a238c6499",
     "year": "P2",
     "sha256": "ea337ab351ce52fe45ae50e20b6c1add9349aab85b75a85d55208efef1178796"
   },
@@ -1215,7 +1215,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-04-30.py",
     "programSha256": "723b37a0c8d9ec0fe636a7a705960841cbfb4bb1cf7972c17f3a5a72bb334b91",
-    "svgSha256": "d4699b4ddcef1e17fd9033e6f5c573ee89bafab7a727e2fdc1042e3f7b4b368c",
+    "svgSha256": "0b609273bd44001c50ac0798f83a51c445931e3a9b1e4cf4b614b7293902d89f",
     "year": "P2",
     "sha256": "4537652c3dcf553645c8bb80b1928a7c62a69aa147cfb25b9aab95f243b9bb95"
   },
@@ -1225,7 +1225,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-04-35.py",
     "programSha256": "1a6763e395b27c2749e059f30e7a249767cc971d3cca74675015753c3a53eec7",
-    "svgSha256": "229ba40ac121293d9aa5329e565e5dd3d8360ca31795e0a0b2b0e1089b873999",
+    "svgSha256": "c6a983420002f778de7166eb046bc88398a21a5f971893c2aa354311fea24f30",
     "year": "P3",
     "sha256": "d5be22dc4930a8becdfe7b9cf4689f64eaa3747aa767dda0dd98a5a0fda15063"
   },
@@ -1235,7 +1235,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-04-40.py",
     "programSha256": "94780dd4700cd9086b9fe5fd29d5ea692007f94bd0b89e0e46491a098af60dd7",
-    "svgSha256": "1115f517272385f5e1f7bd6a1a55f2162b5d0a94c980732d4ba9c07cb824d7f2",
+    "svgSha256": "dc18fabcaddce51a02f17698867a87aeb1f11cc4dbc46ec9b259180b28702977",
     "year": "P3",
     "sha256": "b039b85a982a1058414b16f89c52840daf0b7efef0bc51c05b6ca936daf4aab6"
   },
@@ -1245,7 +1245,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-04-45.py",
     "programSha256": "9842defa6a078259b8dd255250c310896d76ba3197e86e2794e9970420bb73fb",
-    "svgSha256": "2cca04321c18d5813aaa08859bec2f25cbd13a965c8027025e048896069c6459",
+    "svgSha256": "913e597f97b408d9725954c2b055f8502352e164f397be0bd7af2fd87286f609",
     "year": "P3",
     "sha256": "f3f1299d66d83b525d8a8454e1b724415a6e7a1fa1bda102a2f638fd39593e53"
   },
@@ -1255,7 +1255,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-05-00.py",
     "programSha256": "05825d524f5e14c8c7c9ae3211671e7bd66d7fe97fedaedb12f73311712ecb86",
-    "svgSha256": "9cbd3d1081713591d933f9fe50d11d07c411a531be2d5ede36fdda459e678854",
+    "svgSha256": "1f87eb54c47469da9fd5b175b36b43548b9047251e4ae5aac13ba53106ca4598",
     "year": "P1",
     "sha256": "cdfaa57f42e83e956809d2eb52c3c6aba4633cc66ed50a7110e8a6c3ee292b73"
   },
@@ -1265,7 +1265,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-05-10.py",
     "programSha256": "6c6f6f7d0481a1ab981a1ff138c8de7de8146e2b3f2541b6b69026d3094c08ab",
-    "svgSha256": "5a319591b36bce408b5763915ff1eab96b7da20954e78a6480b0b4d888195f50",
+    "svgSha256": "312e497eceb457fc951c7f3bce561c228dea607bfa7ed32393801a64069085a3",
     "year": "P3",
     "sha256": "e17a4470e2a8931465b2ba171e94313cdc2760aef133229633972117bda921bd"
   },
@@ -1275,7 +1275,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-05-15.py",
     "programSha256": "8f98773ee092d00e4cf3f8efac96bdb8e3ecb281fbb7ee768c8851127e2f2f90",
-    "svgSha256": "ea61c10dedf6f79c5bf59884434cbfbdc14e13bd26b1cd0a43a5965dc84a3e52",
+    "svgSha256": "83c71e4a68fd0f43c1e0df3f4b4a1fab9afead7eedd6619c22f2beb982ce3f55",
     "year": "P2",
     "sha256": "40ba1e69c1f01905dd9441987a295cde05b57c55b2883ffbb80313096c936cf7"
   },
@@ -1285,7 +1285,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-05-30.py",
     "programSha256": "b9dc02c59381ebf9b5c02e0c33bcbcfbc8e0ab8dfeebdd3ee405dc907ba48860",
-    "svgSha256": "f85d057e26e302cc29f3f18a14c6c2a0e09746b7cf0b559ff9a404977e82304d",
+    "svgSha256": "767e42ce6cc971606408d316dbc081af0042dfdb8d343d1853fa72eb82a936a5",
     "year": "P2",
     "sha256": "c20cfd7afeccd33a35ea7a22d544ec8547014db82561638c0ea65df23821a666"
   },
@@ -1295,7 +1295,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-05-40.py",
     "programSha256": "05d6f079404358776f290f34ff7befacfc63a86ed7181f7f7a4c202dde2d86db",
-    "svgSha256": "7464997cdb80e428602c9cefd00363b4c95021fbbff93b7f3ac945927fcda193",
+    "svgSha256": "8dab8858f151575389a1bc9d1fac2ae1709f2af17c54a5e7f7b59783584b31e2",
     "year": "P3",
     "sha256": "bf9b0b1daa1963bc370d6a5cfb56b5f1c09f900180aaf95cd8c6378f6cea6434"
   },
@@ -1305,7 +1305,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-05-45.py",
     "programSha256": "24a67088be5d8c78954d077dbea1365c94ee4f22ffb472158c32608b72182a14",
-    "svgSha256": "3dc858cc1a59ac8217349f1af0a231ddbcd7021cca631196b5b7e9c9cc48d98b",
+    "svgSha256": "3a72230db3d4483c5e3ea78eb7f8d7c862a8718eb00b915ce4bec86715135358",
     "year": "P2",
     "sha256": "3de96ba4dcb39e8f78f27bafc055fb9e8ea9d58f0b037178167a8a3ca4f3126e"
   },
@@ -1315,7 +1315,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-05-55.py",
     "programSha256": "101f2f749a0161af442482f7428ab09f67e54bdd342ba080f3a1e4e67dc47199",
-    "svgSha256": "41f4ef7ccf0feeed0e5127fcc918fbbe46c5d7d0e7467196f8cb6830d9f7b9dc",
+    "svgSha256": "09fda869ef061e82095117e959b58d35baadceb18dd7b3aa5ec45548aabbb16f",
     "year": "P3",
     "sha256": "550b6fdb4884aca371a4453364bc370021cfa6c080388aafcaf20b1cfd52bc4e"
   },
@@ -1325,7 +1325,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-06-00.py",
     "programSha256": "97f814dbbd232167913120b6b1ed4ba6140158e22bd34efa6d0a939c676e8f0a",
-    "svgSha256": "3bb1682c25d0be73ae8e0b6ffbdecccf31e5cd8b62ddd990a24c078eaa976754",
+    "svgSha256": "ddf9725c03af0c0d0ea0726db4f579fa93c7d83fa54a484118d8e57590591b22",
     "year": "P1",
     "sha256": "1da8fae471d7840b52b77ecec86a1e30c29a59fbc4af5b821fab8df9ba13cb44"
   },
@@ -1335,7 +1335,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-06-05.py",
     "programSha256": "60633dc71addc5cafbe43e15554b82a43124c4031cb59da17644a023b3e40628",
-    "svgSha256": "732f2e140ad8da77c3625a363e36c1ea8a3394124da2215a2c25845533a0b639",
+    "svgSha256": "366c6aea6c7e45e952f7688b071c3b7ec20e61e1b593b08e4b83c3350ce74695",
     "year": "P3",
     "sha256": "4aff4e23a8860c462d76d2130250716745b25c42b1fe0ca08a9804c20e9c6220"
   },
@@ -1345,7 +1345,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-06-10.py",
     "programSha256": "fe4fd52618c320d37d6fe627f2bce4babb543eb0cf173c6e2d8e9321ae094354",
-    "svgSha256": "7dd49c005851b25de3425c485030fbcb6f31da46a96e08f925d81c54b743bf8e",
+    "svgSha256": "5ad0d8dde11a8cbcabe709f02d536419da0a69e7c7ab62d597a6f0e729b482d7",
     "year": "P3",
     "sha256": "8ed053e47a77a81aee920956ff72577bdc7b6c35daa7fcc031f0d8eb599ec5f0"
   },
@@ -1355,7 +1355,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-06-15.py",
     "programSha256": "99e55e0b749cdaf753ae206b46ab7f65eadc73caa77dcee3c53af26a84dc5f1e",
-    "svgSha256": "06630074570a0212315fda4d417a474979b58530b462ed6478babae1ba92928b",
+    "svgSha256": "357eb04ee9179d5934e6210ebbde1e7f042058b311c5210ba7539b4d1e87fe37",
     "year": "P2",
     "sha256": "0f024a0dc0d5b39d5f6393926ffdbf0b0775ccc5a8d864e7afd301785fc42271"
   },
@@ -1365,7 +1365,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-06-30.py",
     "programSha256": "35736c46233a311ff7a7e8476fbeb738e03d827c7e8303e7a456c1c00fc4b981",
-    "svgSha256": "9ebb01b8ab225ef708c4a175e20470feafbfffe2d0a8d855e6402abcbe880be7",
+    "svgSha256": "f619129f95dd3d9524327276009dda1fe757e6ef66c62a5ab03a920f69105574",
     "year": "P2",
     "sha256": "12d47c92775dfbb94776b90efb58564380738d77f526e2671c9f64e700bc36d3"
   },
@@ -1375,7 +1375,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-06-35.py",
     "programSha256": "381499258801017fe5b20ea126505fabdf9e6fdf2f13369575ddd7fd5f680499",
-    "svgSha256": "4f9c87ddd496d1096504b3fbd64c103acf0ad6a4462783340c0ed74501a4f118",
+    "svgSha256": "b29a93812c5fcc84ba90573671b5bc056bb1af2baed2390e6d007e73fbb4c7c7",
     "year": "P3",
     "sha256": "698cc7a2cecf7aa55f85c9665729ca081f67c607a9b542028373727cf80b9a19"
   },
@@ -1385,7 +1385,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-06-40.py",
     "programSha256": "216033b06922fa4d7797d87a5e707b866c69ff2006cc943a289285330653d0dc",
-    "svgSha256": "0205b46ca0f759a829adcb0ba860c09c4d1beb36811bf5104feec60fefda25d9",
+    "svgSha256": "98390a6a5300acdd44df1da01fed9a69f13316c6f4b733335b0659bf5dadd4ec",
     "year": "P3",
     "sha256": "e906c62a91f2e2b0d2709415d630678460d9e25a08c17c17b2da95fa8d4de607"
   },
@@ -1395,7 +1395,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-06-45.py",
     "programSha256": "cbf3650d9cd77e633ddf538ec1fde876953f9c81b3aab30faf2eb9a1b740abb3",
-    "svgSha256": "97132a6ac14ec47d2957e0b455a78147fb87fcc498ce7c1a0787127160900fd2",
+    "svgSha256": "dc3127625e3de742a43e272e3bb38f7fa826935bb1a4e21d7ba0b44402541423",
     "year": "P2",
     "sha256": "9e8a04d2f41be423cbc4fff1f2af63d225f72c7cedc9671575c12f15f3d72dab"
   },
@@ -1405,7 +1405,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-06-55.py",
     "programSha256": "a0165c23d54c7d091b355a0b0a77ebce1e44776c6bd24d4889a59f131fdf1f11",
-    "svgSha256": "c3109a939d983a926fd6fa3b1d2a511d269ba4e84116065d9a4ca91359251cd6",
+    "svgSha256": "33105bb2ea00328568ee902a7bbfbc130463376a3795c71097790a3796a0c3bd",
     "year": "P3",
     "sha256": "37f7e21fdf8bcb651e2165c4497d319cc37e4f474ed6f2ee0204e128527e93c1"
   },
@@ -1415,7 +1415,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-07-00.py",
     "programSha256": "3eb3dc9392dd04138516976379440a447ebfc62af75505f92a8f99a81dd8e94d",
-    "svgSha256": "3597fe514c8201218017de7151aed76bcaca5a0a6b8d0c50c0bbc082f8dd560e",
+    "svgSha256": "5474138bb57fba27530788048077a844bdf2fbd9fbc2a867151240e79e81d632",
     "year": "P1",
     "sha256": "8859739757bc51f97ed7dd1abd6916461c0315b126e51d5b4138da135fb55467"
   },
@@ -1425,7 +1425,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-07-15.py",
     "programSha256": "79d2853d504512ffc46434b355688fa479a36baa15da50044199e874135b662d",
-    "svgSha256": "41b55f6cc7c6ccccf5ee03a1966572cb3a590c14257231de8da9501736db4779",
+    "svgSha256": "2fecbb6fa87dd7de2f0fe0c71bf292ef51543df4e8dbd8b7b1751063c7d8c73f",
     "year": "P2",
     "sha256": "57c9839e8ed40de34029933c2ed4c9592bab7950ac16bc489d1620cd6ba7be3b"
   },
@@ -1435,7 +1435,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-07-20.py",
     "programSha256": "db1cf2548cf87e3686816bdeaddf285bf6f98f3ce00987bd319cf65d954d71b7",
-    "svgSha256": "399185a1cd24fe7893d61e6e2cc40033701e6868d5715eb62a1f4ff1662e54fb",
+    "svgSha256": "2cd6f0cc0e96dde2bda6e8f4dfbd36a404b00901201fbd1428589624a050b8d4",
     "year": "P3",
     "sha256": "67d3b17335d2281ac2ef00938682f914b67d0418893adc6c9c48f214ffe92a26"
   },
@@ -1445,7 +1445,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-07-25.py",
     "programSha256": "53a70ef1ba5e98f4858bff81ea40a26e2a78685dde8e198d115d97062a005d18",
-    "svgSha256": "35775533e1a7c0692836c72f002023c4950f6e80a15aabe029666f8d0247c1d9",
+    "svgSha256": "41862fa8739f1fdcf19bb5bb92a2277b5e45d91c5a7818a332778793559c26df",
     "year": "P3",
     "sha256": "dc867d193a68601874db6752018d015ef23903bae5a95635cc68f3dfde14cd04"
   },
@@ -1455,7 +1455,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-07-30.py",
     "programSha256": "8012aa4d104a498da042743564bf550c7385c5fbd06ad5966ee7ba5a127b17ea",
-    "svgSha256": "659bb026891a21f2803bdebd068b4745683f3c79cff60251250bf52244366d54",
+    "svgSha256": "1cdf4fa0d7d149e5f32a67df699bdf2aaeeaaa02b23399ca402a5fd29ecf109a",
     "year": "P2",
     "sha256": "cf56cfd896a5360640fe684882337db680d7700e95ef346bfdb925cac02926b6"
   },
@@ -1465,7 +1465,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-07-35.py",
     "programSha256": "c44cf2fb1f852eb7e89bd28ea073ebf09272ddf226822895a91d40bc4ce074f4",
-    "svgSha256": "da929c43291f480d5ba1ed15c8dc32c69bd1dd1182674f2cca20e8b7cc2fea2d",
+    "svgSha256": "360f0b77f0af23fcd8403dbca7e5b1142bdc29a99afd55bd0f7cf58534151ee0",
     "year": "P3",
     "sha256": "4ca64bc34fb5ee3f6042cdc612194ea69dcd44fdaea92127cc6a2d244e7a4c8f"
   },
@@ -1475,7 +1475,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-07-45.py",
     "programSha256": "c9093770bf55941d177758477c28ea0d95db90cd63101077e00fb7282aae8b2e",
-    "svgSha256": "f936f44402494a3f0be7d80d884a8f91896d26f383effdf1874089819ac5060c",
+    "svgSha256": "cafd1cdffc6c3016b1b49f3809e5bd68d5fd3fd9552e6611dc91ee1772e894c5",
     "year": "P2",
     "sha256": "008e658aeebb415f5a9c9277f8189ee88cad4d2dbed6f75830eb856778aee66e"
   },
@@ -1485,7 +1485,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-07-55.py",
     "programSha256": "d71ea72946f2d7549a923852ec1643c08d59423d424c3ccb2d5fca94580c8955",
-    "svgSha256": "649e566cd11141f9bccf221ef58a2603f9dd364b3b76b58a12ce52539efb4be9",
+    "svgSha256": "4dafdcef1768fc2cee829f3b0d9598cba76a05fbdd64631e21adf962b0e4f5ff",
     "year": "P3",
     "sha256": "f17488b8fc42623911ecb383090281dfcc671e9976532bac6855a8e866696adf"
   },
@@ -1495,7 +1495,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-08-00.py",
     "programSha256": "f7387606652498eaa0b8c4f3209357370de206d9d58eebb467067904d58e062f",
-    "svgSha256": "e4f3309c18fe25a5791681c26da5d666a0cf46d09f7d4ed657585194dec8c67f",
+    "svgSha256": "df3908c930d3a76132b1867911dbd2f48b4677f21b23970e2fca215cc24a9faa",
     "year": "P1",
     "sha256": "35684854c2bcdbb04c56a54badae69d074470488ae1edc126804f0f41932360c"
   },
@@ -1505,7 +1505,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-08-15.py",
     "programSha256": "5dccd696c505d2458fb32ae7436f27209a8674692d569be41c335027b822351b",
-    "svgSha256": "aa0f00ab546a90850d6b18eafea422b85a62223fb556f7e173ce501e52070b0f",
+    "svgSha256": "1fdd2340479d09268e9dfe2df8fa7b256bd2f529ba613da8a432b8accfabfb99",
     "year": "P2",
     "sha256": "afe516e1c850f6c727c2bce15e66f110d2769ff56843f7d98d4e66061087b1a9"
   },
@@ -1515,7 +1515,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-08-25.py",
     "programSha256": "8241ebd706b53454568f8a4443714053d7e1a25b4a26601032dca33b356c5ceb",
-    "svgSha256": "9d50a029249edc95f584cb25c9f3ce8cbcd839133e42dd287b5c35830152608c",
+    "svgSha256": "66682d843e2b942e1bdb4a184e313a758b70e6cd563c0e1fa8607423fef5c061",
     "year": "P3",
     "sha256": "20547ec035b9c9a312022f83d5bc0dab3da9a30cf663743bd26a73a2f93f7045"
   },
@@ -1525,7 +1525,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-08-40.py",
     "programSha256": "173a18dfe04fde7dd3a6b149e04693a26939c723553ada9ecde59549692fc649",
-    "svgSha256": "c7c6d1b418db19ab75a845ad0cd6e696b1a1db9f1fb8899debab525a255c2cc2",
+    "svgSha256": "f0ad8c941cb62e969e3eb344fcc01090c573f493f5742d2bbce82251e3b849e1",
     "year": "P3",
     "sha256": "90372778550dd80c945077d32ad00e398994864e7c5018d47a0dc7e353e28f21"
   },
@@ -1535,7 +1535,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-08-55.py",
     "programSha256": "5c131f8e99271ec9f44989115334053b21c1b1d853d70f7570c76c33504da4d6",
-    "svgSha256": "02c5c2ff22487dc30051730754d6e4f92467266849fac695755b56e7d449f4ba",
+    "svgSha256": "bfd42514d83f1bff30585f1e841c6aa1228cf181947b3f3e19b6989b4a6084b4",
     "year": "P3",
     "sha256": "4f0874ebcd1cd9c2e375fd220ae902d510fb7dddb1f69e5b25e438fe418db833"
   },
@@ -1545,7 +1545,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-09-00.py",
     "programSha256": "37fcb9b94542752c52f62260640473a38de74cc0f630382c0a5e659dcd6aca13",
-    "svgSha256": "3541d1511893fc588371cf202cb54426be11ccf1e0a03935b71ad22af7b84a33",
+    "svgSha256": "d3c6693abd11d6315a2498d219cea58f2c31bd880592f52a13880af1f15b3865",
     "year": "P1",
     "sha256": "79d534a7bab6022414ed8f8e961ad0625d2abbe4ccfaf240177c6546b75c2fd5"
   },
@@ -1555,7 +1555,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-09-10.py",
     "programSha256": "0c79b9db647edef998378bb3d846fa717f5b8a42b45fd423ef56507bb116b203",
-    "svgSha256": "9a11c4689d072481f24e92b78da694f85ffa73d331a83743c57ee91c2a21ae8a",
+    "svgSha256": "1ef14a4e71e555f1a9bf61c6fc99c710f4e38b44c0f6fca8edc718f042348e52",
     "year": "P3",
     "sha256": "c27888514509f09ea193b1ab049d54d62a9c11a0a3e94f571966fa158daa42fb"
   },
@@ -1565,7 +1565,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-09-20.py",
     "programSha256": "e47f94a91404f5e3ffdd2eabc5c6fcb1cdd7d930e667b8700b42699a930e414c",
-    "svgSha256": "570db1336f6d67bb9e4e48c68ceee3fe17c9d7e8596d4b12239dceed60c3d91f",
+    "svgSha256": "0bb6869cefccde2563eb92110b90d5d830fb9d6e0fd97944b483b8ca228397d5",
     "year": "P3",
     "sha256": "3dd61f0c4cbac93ff0fde488b900c00016c819f2e03ee14a2e2c49536b7d42fe"
   },
@@ -1575,7 +1575,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-09-25.py",
     "programSha256": "ce1eccad35dad3108af33134528eb20910aabe319a7030663e5ab8f06ae4e059",
-    "svgSha256": "8dd37bc1d8e89eb3763cea75a87de974341ef5a6f70f368cf3ddf673fdbe2bd3",
+    "svgSha256": "48e8a0d5ecdc845a54af879cc217333d8758ba4ba7f3cac87f59985571bd6de0",
     "year": "P3",
     "sha256": "20e886d95e9d6b59e0c0da0ce287aaedf9af5eb2ab388ca6548cb6084bfad08c"
   },
@@ -1585,7 +1585,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-09-30.py",
     "programSha256": "5f8d4add999a2d2d02135e847d8ad96eeb68595138b5b51c3131ef109cedf07f",
-    "svgSha256": "7358065e9b21e4a03647d6e64d94f3d0e629f9fd41aa5911cf8fd266fb623e73",
+    "svgSha256": "bff54be2d299af326d06016718bfa07747e52b55b703b6bb9c824c0498faca53",
     "year": "P2",
     "sha256": "fde7319fe208b7e3f1cf131911f118ba97c57ba34b32116210d09e1282e84dee"
   },
@@ -1595,7 +1595,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-09-35.py",
     "programSha256": "1101bcb9a37b3417615173c4379663ec0a327e79df3ff4ee530c91c4cd504f9e",
-    "svgSha256": "f020d80886dd04272fdecfee7fc7d767cf6dece72f317d60133b7bfe8304da7f",
+    "svgSha256": "0e91fc5c2284a3a9ec7ba2b88430b3b08dc7b1b869a1567b8f4b79f4a4af9015",
     "year": "P3",
     "sha256": "8d5e5bd2b16ea5062f41dfa733843204e94a3fe56e14c9439a33a1a2e12e41fe"
   },
@@ -1605,7 +1605,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-09-55.py",
     "programSha256": "b67f755c489dc0488b2f182dc1224b41f3e85c2685f09f9420e31b7639a10d6d",
-    "svgSha256": "ed196b5e8dde9a8b94f38b2637a7a291d5fb3263fe764082218ea1ebb509dd45",
+    "svgSha256": "48ec2524f3f2f39b726d28bb93e62aa6344b429645cdd5ae53fff5466ba0567d",
     "year": "P3",
     "sha256": "42cad53b9b9c2d728469682b35286448d2e7b9b27e0a4793fbbb88cb3b885848"
   },
@@ -1615,7 +1615,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-10-00.py",
     "programSha256": "680c659898dc7fa602ea8df0b173489a3fae5bf3ddcad904e83e4c85b4f7cb7f",
-    "svgSha256": "28a5d8620c13c50fd5023ce04da6bcfde74d383700eaee9e01afe954f96c79fd",
+    "svgSha256": "4efdab6e9b1b929836c882c4992da1c4d6142f1c94b6efa1bbb40e8ef5ba1d59",
     "year": "P1",
     "sha256": "bf5ff8be82b98933a02f397f352a38731f6ffc09e22df03a6382989ab2ce2fb3"
   },
@@ -1625,7 +1625,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-10-15.py",
     "programSha256": "07bbffd4ca86f175f3e4cf9573b5cbdb495ca85a1266b6cc05204573f247355b",
-    "svgSha256": "669b8080eec011c91aa37a165042a105e034ea883eed1dbf69110d1b2699af14",
+    "svgSha256": "2205682d17345511e5d86a80129b9c9b195dbf68423dbd1f30b3872b7b678f76",
     "year": "P2",
     "sha256": "48fe14af7357b5e6f2aa4ebc51cc2d7b409da60cd998f1d75042f70c0cea28b0"
   },
@@ -1635,7 +1635,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-10-45.py",
     "programSha256": "28a73a3a91d6dd834d2951c34cc524ef46f7ca1da6c487634be7ba9c1d9419a6",
-    "svgSha256": "6e2c9fcd8eb153865c8f0fea3010dc4029a8a41628999fb794927ce9aa30f246",
+    "svgSha256": "2ea1cf85bd091fa79fe2d9abb2d47b5d292254e3d8fb9a0ec4b8bf140bf3600c",
     "year": "P2",
     "sha256": "bd3a3bfeaaa46ef110d018f5fe06b0cd84afbc3cbe4b64f376ba6199e242851f"
   },
@@ -1645,7 +1645,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-10-50.py",
     "programSha256": "e8a5729e21d4b1195d2ef1a346971fc4b9ab53d6560d92c9442f08ad5febede1",
-    "svgSha256": "21f00057b6427212c30968ced25a3b45249ead2def203cd99216ee7e01e7f058",
+    "svgSha256": "8416c96ac2acd9c761b64f77e6935248b42bd09a6c2c581b1890d6e8e6a278da",
     "year": "P3",
     "sha256": "7451d918574d8e36f7872a2da46fd92b60c10ff22247f3212bf7620890c1d9c7"
   },
@@ -1655,7 +1655,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-11-00.py",
     "programSha256": "678bf6bf51213266bd104b96ed29f707bdd6dbef0b5614ff2fc25f0b4e73899a",
-    "svgSha256": "b5ebb18dfbf6a5afb8f0d46d5fb979280b1a92dcb319661989b98a18f4696a1d",
+    "svgSha256": "f3160560649759b2642848d7c2091e3dde0696cd87fdfb396b56a32170499ab8",
     "year": "P1",
     "sha256": "f01dddb72427915d1fd3fa63d733dbbd6f260f1f5c97bbee3ca437218804cc8e"
   },
@@ -1665,7 +1665,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-11-05.py",
     "programSha256": "1a606e823240f7cd15f82954e0cd3e4b93b9d1fe44855d9000719ae71ef9c60b",
-    "svgSha256": "6d45f1fd01303d42234be5d69d656a210831087b6dd1736789243db4770b1717",
+    "svgSha256": "73ba6dd41704a0efb596029d6b8cee3c81d2a7fdad92d0db233b782808df57c6",
     "year": "P3",
     "sha256": "6e289e353278f8551343bbf074cd47e9454f5fd34650396b8f03c0299822194d"
   },
@@ -1675,7 +1675,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-11-15.py",
     "programSha256": "b0f26fe05d20354336029cd335eaf2b4f280ed3aa0174a68ba602256bde5d290",
-    "svgSha256": "fc940ebcd6632addb2dba0299a9af5e41e50bcbee5771466e523a42f95cdb531",
+    "svgSha256": "a566c48cd035c942a760917a27725772e50e36ab2b087148b992b587ab0ff886",
     "year": "P2",
     "sha256": "00764f804981ede855543e1f209ef0793b8b729f4d1e8dc4fd3602e76ee4a502"
   },
@@ -1685,7 +1685,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-11-30.py",
     "programSha256": "ae9ec6ce497e7df3fc42437ffcb468b16ba4eaa9dfe8d8fae623001f2506892b",
-    "svgSha256": "d54823e9a6264e958b33cd7c07797f4601735f7e668c666d7d246fc50c098a65",
+    "svgSha256": "f4767fa5e26ccadbf091a0ada677dd106fca6965c0f0b7e4f2feeb015309bcb2",
     "year": "P2",
     "sha256": "0eab90be5c1174f5674e5f50d173f6f2469d0d64246d88819fa7ee145ad0d759"
   },
@@ -1695,7 +1695,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-11-50.py",
     "programSha256": "0ff9aba54b06875eef764071dabd5e0bf1051fbca3e4f7a7abcf3fdd041e8c5e",
-    "svgSha256": "ad7f267ff2f66f2e70c05c2edc2833b76fab23f3e6bbe379090de161aae5a5b7",
+    "svgSha256": "95bc4d82a449a1af9da0876191d0f3f74cdde43bb44b9fdabd6c5b21393487d8",
     "year": "P3",
     "sha256": "38926f53966a00c4b93f830159cd0f58b9ddd89376ff22c08c5cfdd19b161b0d"
   },
@@ -1705,7 +1705,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-12-00.py",
     "programSha256": "24ba358b88cfdb0a06f8ffb54d1388ec517861564d467b820aa1c3e99292864c",
-    "svgSha256": "0f644195ff1770a6e7035f7431491a5cb7cd1a7552209384eafbaac6101aabdd",
+    "svgSha256": "1c627e2b99955129232e73e01aea00a649b657ca5d72194912d04c2ddbc35cf4",
     "year": "P1",
     "sha256": "9a78c5f08ac2669aa7dcf22eaf17e240a56c0715b31997472b7ef7b19549d5db"
   },
@@ -1715,7 +1715,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-12-15.py",
     "programSha256": "fb7b93facd7b23f4595a28fea14658425eaa612d51df847aa32dbc6d407014bc",
-    "svgSha256": "ad7b1f29ffa3288788f22959ad950e8f7a1b5e4bc8fe80dec04f20d9380ca5f6",
+    "svgSha256": "853fb567cb9f98d828375b88eb1f4bc8e8f02569a9e598b4b4952c3e87d48c0d",
     "year": "P3",
     "sha256": "c4671aa62fbf087753852d6994491ae82f068a66ba7af0f2241f3199fe6326dd"
   },
@@ -1725,7 +1725,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-12-30.py",
     "programSha256": "0bf2e47c0af76eab7e6dacba6ddd16473a51f6a69dc1a675782d7a6fe6047293",
-    "svgSha256": "e67b3c03ff962daa508edb124739e88501aa966778dc929d0e464032af2a9082",
+    "svgSha256": "f34a81bcceb23ce9e9c23b427288ae6496c23a02e4f56927dc4008acece43084",
     "year": "P2",
     "sha256": "da619757bd9dad52ac5f825546b0b14fb0bf5db4dc0c577c8d41dc4faec9692a"
   },
@@ -1735,7 +1735,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-12-45.py",
     "programSha256": "b8b13614f796e20ad84498a81ea5f0bff096d384f1699060888b7206615c56b7",
-    "svgSha256": "7a82d9e051a2db8e6fbcde751b75a48777b63684fcf607a62ef520eee8d8aa65",
+    "svgSha256": "223790ca0f0a323922093b86ab74e2c219f21764d687ee3e58dfbf04409e58c1",
     "year": "P2",
     "sha256": "7ddb41b9247e9db5d2e201bb9a1246098c7a48cdf7b5da90e9f1db97f2fcbde7"
   },
@@ -1745,7 +1745,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-01-56.py",
     "programSha256": "76d63aaef6a441572ec5bc914dcac2e35a4cf467da6559dbb68441e323a1c27b",
-    "svgSha256": "0638f2dbf816ef5779501c3752fdb9a48751ab51a68ecbfed4d71ded51332e05",
+    "svgSha256": "53f06152f2906d98429c5451216fb23d7fe0c0b5c19e9d57f07780713508a363",
     "year": "P3",
     "sha256": "152ba74e6fb5d8f784c9dd5e2e1de3bdb3ff324b179ccee0bdb650bc6230da9a"
   },
@@ -1755,7 +1755,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-02-23.py",
     "programSha256": "b94cca865efe8980dbfef76e7577fc6401ec392a7af5864e98fc472fd77c0a5a",
-    "svgSha256": "f6ec103ed95b349e4b0c8392bbae74e37f7257eedd32f1cbed04795bd9a90795",
+    "svgSha256": "74b4e76d862b6c3d72b8e48cef90f20d7c139cb32fd2a9fd856551dc112521ad",
     "year": "P3",
     "sha256": "19fb27a419b60a4c4287f81b0c0830e3235aac1f113b7db80c2ee6eb9a86c42b"
   },
@@ -1765,7 +1765,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-02-28.py",
     "programSha256": "d9f12102e578efb682e77a9ec15d4d4df86ab0148643c13c09be33909b8e71ca",
-    "svgSha256": "fd5e5c8fd18daed6bde7fd81beb118b56f0b62077d9a0d07625a6f0cffcbc2cf",
+    "svgSha256": "3a2a9f0d7a5d7084e503e312a4daebd4db52d9e4c8d86dedaf6c4b7e62fcf96e",
     "year": "P3",
     "sha256": "c8b67207f630d2877e155c54fdfdf1d429aba2eff01f97805ecd89761c649e1c"
   },
@@ -1775,7 +1775,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-03-38.py",
     "programSha256": "6f70b958d84a51d2c18f2272a77435d80271490b875f454ef21cf97c5a3d7133",
-    "svgSha256": "7ae322bab99ce5808d93d7f0545c7badc6f6e61927e82659899f540965ba1228",
+    "svgSha256": "2d14f9f63b79f8d1607560624e68946fd837acb59c7d56fb3219010cae2066a4",
     "year": "P3",
     "sha256": "e55553c0beb9226d0493b47d33d4aeb0c65efaa1330adc0c224bd50dad264c8c"
   },
@@ -1785,7 +1785,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-04-16.py",
     "programSha256": "1e0eb94a284909e1d08e521fddadf6d4170e4c05054a15bfee3d48b6c82b01ab",
-    "svgSha256": "14d587c3cf2026e0943c67a76fb7866e19f1a1c507e15b8b63429995d86f9f86",
+    "svgSha256": "d8e7dd362cc1083c01d64b5d6a7c1dd26bf7a0ff400cbf7e305108f7e383e848",
     "year": "P3",
     "sha256": "4ba1fd00dd26747a1461d472a24d53cac2ca883e4c9fd9ab4bfd13e2fe02f73f"
   },
@@ -1795,7 +1795,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-04-34.py",
     "programSha256": "4be0c495e9020a327e9d5c73a3f9a3b3c42167d123f993717ffb03f6209bcb98",
-    "svgSha256": "a4553f398d5f2a57a54d5eee9ccf7b7ba6d17103428824c623f2932bf112c395",
+    "svgSha256": "f47634ed0647f5c0f6e1711ee73075c2ead3821ebf30cf0ea059cdb8090acb06",
     "year": "P3",
     "sha256": "9e126de9357d19e46d835bcaa0e10faf936b4d33ce4186e7ff156448914d9d11"
   },
@@ -1805,7 +1805,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-05-52.py",
     "programSha256": "c1ad518963738bf0d305ba58795bbc73887d67aaa19c635aad22fb994110dfb5",
-    "svgSha256": "abc37a79e8f5eb638898a638ecc6449bc5117fb48855ab0c498cf9f09d2723c2",
+    "svgSha256": "c69c1310290720ade5abd44fb8d6a6f5555c10976ee6c822ca9d94a07e6a9892",
     "year": "P3",
     "sha256": "a34fdb02081afb11079710bf8a207601eada2699b32c66837b12cdae08429b66"
   },
@@ -1815,7 +1815,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-06-18.py",
     "programSha256": "108ac78587f5b8dd8f233366512809c99d53a85bac5b91f66972e0db75cd7e85",
-    "svgSha256": "2b8490a0c2fab97069618fed099ab4952121ece3228d72cd6577072bc85265aa",
+    "svgSha256": "0e956b49a7696f9049617cc7678b86f2cf31feb92ed37eee746314da92d98363",
     "year": "P3",
     "sha256": "0c2753904daae76763272cde5e1ab31e60b99327dca32a534753db8dc0116e3e"
   },
@@ -1825,7 +1825,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-06-26.py",
     "programSha256": "115bd3441a4a48e823faa7419b2da9d60e5ccc1eff2058374d27725b3acb3ee5",
-    "svgSha256": "e2df1cac1609bc3df45f681211924a0fa9b776496778045b09230d4dc671c44c",
+    "svgSha256": "fdd1da17e2e7931810040fbbaa57e9539d190a420d4f2222b07aa6918c629660",
     "year": "P3",
     "sha256": "ca77b16912ede401e69e18660125baa6d14872aecf539cdae12fc938e131b7a2"
   },
@@ -1835,7 +1835,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-07-19.py",
     "programSha256": "6fe30e7739fba5a45d7930de738271717681c6e9381e3d02fcff90fc9a862b27",
-    "svgSha256": "43026423377c6c77b218d040e955d6693a2f713457f5e7c60810858d69016b36",
+    "svgSha256": "fdbd670b4e9dfb7a94312f7210cc5902f79571a88ca98a3326110cdebd481caf",
     "year": "P3",
     "sha256": "2ff65b1d7fac1fc489084415c91757580ccf49db52ae77216693a55d892347a7"
   },
@@ -1845,7 +1845,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-07-27.py",
     "programSha256": "abf79db41229930a67b3e1e17001f99ea7c9a4bdd51ab5ed093395c00cf6faa5",
-    "svgSha256": "23e87a09750cf1a0c6c69872713502c8034958abc2d34f1a8677a4753411ef20",
+    "svgSha256": "0ddc6d878f3b19cf67d5ce0e59fe81e42fbf37c8415a7736e95b31bf40655d55",
     "year": "P3",
     "sha256": "fd1ba2f652e3c1e94e23e75c9c429be26e444988366b8749f283eb2dccb93e24"
   },
@@ -1855,7 +1855,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-08-47.py",
     "programSha256": "4845eac319d39f2bb3a36a3be93e2a08e833e99ff2ab0de75db540cce9b19d78",
-    "svgSha256": "c0d018a2810b4a22c5d2500275732b551b25a75a448f1cbcf137ca8a9b2b5b33",
+    "svgSha256": "6bdbb35dd07e64eff2c74dd930ab26e5db6139c48e8b7b92c0dd45790028074f",
     "year": "P3",
     "sha256": "98e3044dc73a051e36b06b68ce25dd5bafbefab0213e46ee50e63d3e40b7bbde"
   },
@@ -1865,7 +1865,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-09-13.py",
     "programSha256": "f6ca840619ee6d9ce4b8f6aa097f12fba16746e7a66b687ffdd55ba2d5ffd224",
-    "svgSha256": "7d657bac597f2bd779a9e744dbdf72d269ec1aaf7a31cb490ed490c4e9fe6ac7",
+    "svgSha256": "f96f32ac05d0176e43f2d2409c498f62c8739704f541bcf9695b698c82d5c7ca",
     "year": "P3",
     "sha256": "9a8bc5bcba1addcab6e22570e7ec7c6cb5e2a642eb7227b275e931b6331d3815"
   },
@@ -1875,7 +1875,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-09-43.py",
     "programSha256": "ed75c6c3ac8f818f0dca0f9dbe80e2f1eaf9925b87eb74a6130f626d3475413e",
-    "svgSha256": "b93b18cc5e8349f63c060ab6250319b6eb9a0cc51d71755cdaa36cd08593efc1",
+    "svgSha256": "2ca4396f095c6243e26306a9c2e8c33059047ff1d88ed88ee56132a5bba56ec2",
     "year": "P3",
     "sha256": "e68b27f10675bd8c40757db3aca2e2923faccc0e738b3af5846cb147bd2b46d5"
   },
@@ -1885,7 +1885,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-minutes-10-32.py",
     "programSha256": "dcdec34c779c162c56a3572949dee2a7fb901e7d26da96fc3fcbf7043aa9c2d6",
-    "svgSha256": "7e14c7b76c14f2dbea88f8f5f1aba2f97f4883667de1f3f7155d8df8f1a530a1",
+    "svgSha256": "8a18bd48123df61517efa319b6ee8fc46f338b89a190a281fe71343c9c7a4f13",
     "year": "P3",
     "sha256": "7fd46394f2a5ddf8e1154c41f0e7cb0c124ebfd02f4886eef6e9085ff6c7fb7b"
   },
@@ -1895,7 +1895,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-part-15-02-15.py",
     "programSha256": "d77bad693f4e6ebc4001a99be2d55a07c98281dfc378626e7c71a19d0a5c4e9c",
-    "svgSha256": "8b39b21ac5854ed2c265037ad6e0ca9bd2f956122cad3b81fcd381ebcd70ea0d",
+    "svgSha256": "05594298f8c1874374c688d132e028346d369e12791915761811366daba8951f",
     "year": "P2",
     "sha256": "97c90d3c9b4e9d2e736dde0f758a7602a3d1a4614c22be62759a7f04b00aac19"
   },
@@ -1905,7 +1905,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-part-15-05-15.py",
     "programSha256": "75e20aa9d942119872d9a54cc60236ba851b47ec3ff2492ee56581a4ca1f84b7",
-    "svgSha256": "33b8d6774bf6543b6f7f6a14f510c4bbd6c25dda6f492642dfff3ee9d0883866",
+    "svgSha256": "251cbc7fe6f807c669e1b34504038367785d715a3db13fc30fc550073144b9a6",
     "year": "P2",
     "sha256": "2eb796be93d6afd9e152f28462fad1b59ceef8682bf3b2ee4a935f6147c31a88"
   },
@@ -1915,7 +1915,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-part-15-06-15.py",
     "programSha256": "1bebba039a506c07639eac32d732e1f54438fabbcd5f6f27483a0304a9e5433c",
-    "svgSha256": "66bdbd31e944d6d8da7a4f06306ba6ac9d0e857fcea0921c6d69526bd441708c",
+    "svgSha256": "7241b7255e50fb2fdcf520f286524b7d3d7d9baa89cf48a15e647668a0c413f2",
     "year": "P2",
     "sha256": "bb90e06facd57a6a8423d4edca625fe857ece25d3de43abc11e7e327fd5b8c35"
   },
@@ -1925,7 +1925,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-part-15-08-15.py",
     "programSha256": "bed95bd28d91170782d0a32860d22be068baa805329c12e4902204ecce55550e",
-    "svgSha256": "0a8eb6c66aa1064229d1a4772a0a501444e5d281c3d65b86a6eea27e4bd46460",
+    "svgSha256": "cde41bfa948d15284f5e484f68cbda393a559b6341abbdb2155d6d56db6934f3",
     "year": "P2",
     "sha256": "24b55fff606b0610427d3a3fd92865380ea98b33e242e967845a58eaed306b86"
   },
@@ -1935,7 +1935,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-part-15-11-15.py",
     "programSha256": "440e3c2fe9d2b79a666ebb620d981e973327b310c09c27c8963881fdbe1ce2ff",
-    "svgSha256": "7e0dcf408eebc5627841a3b4804bfe414c8275b8d597b14e0472b5c95fc8018c",
+    "svgSha256": "311b51abe09417d07a524f656a4511884f042771321fe46fc723ce06e84b888f",
     "year": "P2",
     "sha256": "6b1b48f3e7d9562081d827de19c5360cda97bcb7afdb9417ca2f009420b1ade5"
   },
@@ -1945,7 +1945,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-part-30-02-30.py",
     "programSha256": "e74bd2c44eac1c484f1ba16f27841512ce0389d4b0ca7fd4ec0afc57dcad1cc6",
-    "svgSha256": "22b20a6823b23cecb96813775533e9da463f436150baf8d13a51fe5c91595be2",
+    "svgSha256": "a82eed2d5fe45e53bd93367a860979d26798fce4becc536dde41a704e3532742",
     "year": "P2",
     "sha256": "3afc8b50492f015ab3d6c45bd5504eeb6ab807bbbe76e80652ce4033a22fc587"
   },
@@ -1955,7 +1955,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-part-30-03-30.py",
     "programSha256": "b2210a1aeb2c60c9a487f7f5fbf8a2b4688cdd8236180725aea6a25610442d80",
-    "svgSha256": "da8a9af46b0e6ddc6783b0d47d8d629de84b450cfc1d4ffc139b1b9b00d2d5c5",
+    "svgSha256": "17ab361d097b870e883fa947fef0e13a8077d32761fae35914c1ef51913b2b90",
     "year": "P2",
     "sha256": "4be1e70e2fc405c256f4031e39af1507228a943325a1dd27952dc4c1a41c363a"
   },
@@ -1965,7 +1965,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-part-30-05-30.py",
     "programSha256": "8f0f79a0374caa74db258c08b41f268918553c2373a40fb71b76e58987807183",
-    "svgSha256": "b50fae029f42cd315442637a64c42cdf1b67ea6966127f753dc215e2aa1dcf27",
+    "svgSha256": "10872215bb487393294c4078f00942f76c86959d8e079ad90ce9ed2d385d0dac",
     "year": "P2",
     "sha256": "7d32bb88603ecdf980bec6f35407da204b8430268267ea19ce40c618fd042ee3"
   },
@@ -1975,7 +1975,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-part-30-07-30.py",
     "programSha256": "fbd2d0f88473902b5bcd29c32f1fc9496b6a2189b45a8a2d5aedca0d6a2a7689",
-    "svgSha256": "e44d55046535a6e79ede642bec0c93bd4676874a3fe7be39562fd8e5da42a2a6",
+    "svgSha256": "800afc481fea316f9a7dea840e4804c1c5a73dce3ca15895f57e5ee16e3228be",
     "year": "P2",
     "sha256": "583e01d5fe168a7d62b8bde22368bdf75f7b5e8529ea6641cb951c2b6164169b"
   },
@@ -1985,7 +1985,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloge-part-30-10-30.py",
     "programSha256": "8930340dba5a991231ccc26155c2f56ce4bb0626fbdad1558a6c9c15da39697e",
-    "svgSha256": "198b5546cb37c64897d9df0f759c994b7620d97a6f2f33508b2d0dbf888c49b2",
+    "svgSha256": "3b2e6776f1b85dd4c8b49fd5f4179d61ebc21aaf9efeea9f02b1a6516dc5a836",
     "year": "P2",
     "sha256": "484c2642638e979de159195383b4cbcc9d9ae55cbf26a90ed4e012be3bb4d1b2"
   },
@@ -1995,7 +1995,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-02-00-04-00-08-00.py",
     "programSha256": "366d844cf959934f450efa0c06fd789355e2de8eeab523332f88019099389aa8",
-    "svgSha256": "f92dfab6e5f9d507b3683fada9f92b948bd25d6b82b2f06268cad6d3a5dde5fa",
+    "svgSha256": "017da5a6f0aec54a9b97d7233aed7696de5e2a55599a9ebb34e4041359d4882a",
     "year": "P1",
     "sha256": "ff09f540f005e6860b482335c3e26bdc91631400af4dc1b508c7c7ff1d7d05cf"
   },
@@ -2005,7 +2005,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-02-00-04-00-10-00.py",
     "programSha256": "18378c7ac109b0e1c1e325d548fa05eea634283cb2a0afb407f18fb9d4e64293",
-    "svgSha256": "09dd979e100149b2c523e5f7dc3424e9bda6e5223c0721a64ba3977f5c673a77",
+    "svgSha256": "03755c28e95db84cb89bfde4522682cc7446de51b54e1d183a4a94178c887a48",
     "year": "P3",
     "sha256": "91ff850b5b7166492171ee8402d25ff2d493f854d88b99399cf583cbe43430a9"
   },
@@ -2015,7 +2015,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-02-00-10-00-12-50.py",
     "programSha256": "de4312b58c7b3682c4ce9249d1d76cb0eaae7443cdf9085f4614636ad875205f",
-    "svgSha256": "ca7c5fdb0e7b4d9e1fde0962dbdfda91ec3e38594101a85d76a39dfa784a8da7",
+    "svgSha256": "46f7864661cae64c7b6aa04dfe1d8584f3299ce77e5c26a9a39c4bfaeca0edad",
     "year": "P2",
     "sha256": "f49c30d8660ca1f08c6f97bda5eebece64e7c9a979616c7ff28be2a1992465be"
   },
@@ -2025,7 +2025,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-02-00-12-50-10-00.py",
     "programSha256": "a3b192cb66f404800cf4d3725147dd533480dcc930eedd8782919a4f7bfba243",
-    "svgSha256": "b533a13313b02d7db5d8f1703d50da644c1877114fdbbd1e76634487d7e53f87",
+    "svgSha256": "9121ffa8191ccd98abeadda1747a177fedc510b5280223cb58fdac74cc866362",
     "year": "P2",
     "sha256": "349a61da68f705a07aa274ec7c290bb688987d5f219a0f85b803f2ccf39a10f6"
   },
@@ -2035,7 +2035,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-02-15-01-45-01-15.py",
     "programSha256": "22ac1f1b065f007577e37a2f29cae902f2c7b8a34938e0bd411c4a1a45a733c2",
-    "svgSha256": "412e68d219cc94d223d4863def8169f6bddbfa585491c00b32285e07590a2781",
+    "svgSha256": "166763254dec6e98b5cc05b853652965c2094450d9ecfd5735fb9a7671edda73",
     "year": "P2",
     "sha256": "01eac9870ca2245a1abe3171eca5a0ad113abb95d6230b1f9170aac9248e8379"
   },
@@ -2045,7 +2045,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-02-20-03-40-02-40.py",
     "programSha256": "e39e746a2a105cb186ebf6dc864883fbbdabceb7b61f229683f7f44d6e4555c9",
-    "svgSha256": "52c29c82c2abfcf0ded8239baf9be444aee7df1cda9df478c245d360118a9044",
+    "svgSha256": "60a80a63edaef00a54806d077795473d837208a88967bd9254a12808f3a48fcc",
     "year": "P3",
     "sha256": "27a9d424bb0d4ad7a503f89f040b24f8650d99803012b64fcb8cadaa088c6e6e"
   },
@@ -2055,7 +2055,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-02-30-01-30-02-00.py",
     "programSha256": "33084a1a54fbd23528c2be8342cf0f05f56e9d31a52af9e62a9890f2e4c29844",
-    "svgSha256": "364b4c41d0b47f7c2393ef185671a16bb9102edb6a42450fcdee88ad3f6d5a4f",
+    "svgSha256": "7573987c6e1be3f8d7d0f8810783f3a9533378efa9b50f5153b24c39c1eb54f7",
     "year": "P2",
     "sha256": "252f6b2479768b142e811960136e9ddd84787c911ff5f752569572d9d65aa94a"
   },
@@ -2065,7 +2065,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-02-50-01-10-01-50.py",
     "programSha256": "68b14cdacb91d4e8a16f82876d97f52e99d679f9fee97269d7e68252cff37ac8",
-    "svgSha256": "f75bb118bb2e3420e44f7c7e25bcb8585723f213a1f6b78255d84e94f74c1192",
+    "svgSha256": "9abe2a2bcb9765ced3843cb6df19a58599c4ea36a5ef772b4667720203b9542f",
     "year": "P3",
     "sha256": "df559abcc59c43c0f811513d1c9a9221270fde88a6d8b5dc8f5d197125b61690"
   },
@@ -2075,7 +2075,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-03-00-09-00-01-00.py",
     "programSha256": "85f528d9b60686452e430135949eb30eb624c41125b1b87b9642e092649bba17",
-    "svgSha256": "1ed05ba0a72c1f317d77db11c091c2f204baa302fb6e0ee07ea8ffc71a59122b",
+    "svgSha256": "171eda5ae5c23c93872f52b24b102d1b18b36948a9fa563e8c89ed7eb6538e96",
     "year": "P3",
     "sha256": "cb4e223d7d160e3e0efebf30c727b829b6bdeb96259fd41f361a84c55404acc8"
   },
@@ -2085,7 +2085,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-03-00-12-15-09-00.py",
     "programSha256": "87c3f118020f1e90d122d7aba6c3dc55e5b5f8304d3068a3703b682366700d46",
-    "svgSha256": "b2d49dbd846d41d9cdfd97ffe9817ba2b4779ab12cb021b38dcef00324f16791",
+    "svgSha256": "e5915e99232e0aaaa2becc112e1a31f4e2a439ae76c60cd4f5232cec38b3105d",
     "year": "P2",
     "sha256": "12847c805fc17eb318fd205656cdcdcf0a0129ad10e322ea997589eb732b0727"
   },
@@ -2095,7 +2095,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-03-00-12-45-09-00.py",
     "programSha256": "e7095b834b613c419df2f8091c76b6216df3c8d8507b71bfb31ec664119f4e4c",
-    "svgSha256": "934333fae5a459aaf72f3967224d3d918e707ac426c3ca5c99545ca4ca85fb32",
+    "svgSha256": "e9db17023591355df897e225b5800727a46812279051664f60d88c5d89783b67",
     "year": "P1",
     "sha256": "57990456ab4948b9f10471d64ae7d70d7fb6374ca898f687cc10e2c239b7785a"
   },
@@ -2105,7 +2105,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-03-10-03-50-04-50.py",
     "programSha256": "4989914d4f36c5683c4387915e07f18741b34e6acfdee77c3dc62134c36c9f55",
-    "svgSha256": "9d67f4587fe2d59555ed591cf2505cf00c81a4fd52659b6416031d0938edff30",
+    "svgSha256": "6e99b926529c9247287bc6c67124a3ca5a39082fbe87409f4da19f20ffe78443",
     "year": "P3",
     "sha256": "29397739de0ef496b46f5894eb7f96b2a368798d7b72965dd55878a2d12cdfe3"
   },
@@ -2115,7 +2115,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-03-20-03-25-04-15.py",
     "programSha256": "b67de772f42027c3bbaf531e8a9f8023976a2eaea03cdd50fbd40eb227c52911",
-    "svgSha256": "3b9b009d56518f6c6854da92efddc8681d4100bb604067a833c7d0c7fd33cfd8",
+    "svgSha256": "66eb7a092ff1e88b791a25bab807f28c79ca78872d9f489517cadffddfaf7f6a",
     "year": "P3",
     "sha256": "310e77b6f1b80927f84d923a0728572eaa0b4e9bf49cf0daa505b6ac6aaf4213"
   },
@@ -2125,7 +2125,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-03-30-04-45-02-45.py",
     "programSha256": "9790d3b01878e3c46c76ceaf1137d41297b32c3583ec8570dde42c53f10400ed",
-    "svgSha256": "bbd766ccecd487735f18dd13c1dce65dc97f2eb133f80c10d33c15d500818f57",
+    "svgSha256": "58d3388cbdf52f09ba01f522494bb54e10caaac0c640520ea11284615a7692a5",
     "year": "P2",
     "sha256": "638fc72c76c178b9c0c2dcb40745e20df0304d1aab057dee844290f17982be09"
   },
@@ -2135,7 +2135,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-04-00-04-30.py",
     "programSha256": "5c953f6de8639ca6c258409586569eca2b3988cac234f0ca9686b05c8094900b",
-    "svgSha256": "fd103ebb141d14ad7bd85a70d4f099160f65441ad16f33f41e74ed8894c54e0e",
+    "svgSha256": "70cd4e48eac1f41c13c5fae8cfd45ed80a8d778f88a78992032b75c3a2fef77c",
     "year": "P3",
     "sha256": "b26db3521ee95ad7db8eb202bc9037794664ab1840664400e12c476ab52fd4c6"
   },
@@ -2145,7 +2145,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-04-00-08-00-02-00.py",
     "programSha256": "870da4e56294dc1a7591cd89184a942779321f0e3f27414448d739e2c5ee0a67",
-    "svgSha256": "c8c1106176e50167fd4a264a3ae38e2a4628dbde8f5e253ff44da991d2cb4e35",
+    "svgSha256": "0437636e66cb0cc54c21916d6d9424463b004b6d8964f2cd12bf11f54a252816",
     "year": "P1",
     "sha256": "90280c88bd763cc104e6892270c6098fd91258c16e73043fca074fba92bf6ddc"
   },
@@ -2155,7 +2155,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-04-00-08-00-05-00.py",
     "programSha256": "4eaa015b85c61b43e448da83bfc221de01796f06d460fcd9dd884538beabd887",
-    "svgSha256": "19d1f27a0e609ce1dd99ccd5cc6dd5cbb08a0361d09b80a0ff1bb19ce36e6428",
+    "svgSha256": "676ca401fe66e955248c1298355b380d49b69c91af71659a5797cc298c0b7bd5",
     "year": "P1",
     "sha256": "822ae1d62830bafdeeafccf38304e309f9974fbe7c7fb6acc45ab2a9d4bff242"
   },
@@ -2165,7 +2165,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-04-15-05-00-04-30.py",
     "programSha256": "5487d73a099e55170a62d2b5ac2a957b6423cc77bf75b2a3131463a1b352d2db",
-    "svgSha256": "cf6926349ac6fd9d1aef84cd65017bfc5cd753664c5a1b3528702782db00379c",
+    "svgSha256": "05210b5843d16a82bb2fea2ff1113ba40176e4a69c823ecc4666f4d6c1e7882e",
     "year": "P3",
     "sha256": "2fb1b3b6f163613beb76056a02b865cb739bfcf229d384a7e8a08358c6c64463"
   },
@@ -2175,7 +2175,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-04-30-05-15-04-15.py",
     "programSha256": "5fb6d4783acd61a4e641ae857f108b3159f4820ba4c6839c3f7e8837c877de73",
-    "svgSha256": "303c1c6aae87cf1e64bb29eb3c5a071517c5dc2f8220489cb16f9fcb06e0b5e4",
+    "svgSha256": "f2502cc66748085a4ec1873c1697ef061a9b5a048d549525c6e311da386482be",
     "year": "P2",
     "sha256": "00223a90324f3f6a81a1a694462b41b0d69fdfc6bd6490cff84bb09e3b82d2b2"
   },
@@ -2185,7 +2185,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-04-50-04-10-05-50.py",
     "programSha256": "bb9bc91bc9eadaf2fd734c85c888d70d990b1c941369c3d47d20864615a96968",
-    "svgSha256": "192a30d728f2a485cc1458a179aca20589384469a0693529b1caf9be45c347bc",
+    "svgSha256": "49782775896e5c546aed4019d692eed476b0ad97bb8e8216a54d4e31c0994424",
     "year": "P3",
     "sha256": "784a5b7b56ce6e96d82794722242564ed7f6e83fb013b41fa4c48d852f6b63e7"
   },
@@ -2195,7 +2195,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-04-50-04-25-05-50.py",
     "programSha256": "fae0d056a7e192c6d8de90879d4edd194de7fd1fab7c0b60bb16d357f788e254",
-    "svgSha256": "2f1d3fb6efa9f8e7983dc5bab11e4f428771c0d0d90d804f740836458ec53d35",
+    "svgSha256": "9a3f8e3186146562ce2e06cbfcc72e490ee44ae2a2f5bfdfd3603db78cb27d1e",
     "year": "P3",
     "sha256": "b3bdfef63696b5a1510585adeb3df47fefaee034d2220be9eda3383802dee96d"
   },
@@ -2205,7 +2205,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-05-00-03-00-09-00.py",
     "programSha256": "635668d7a583bbd2d0beea40da0198e1052418cd5fc39f88b0d483df23a302da",
-    "svgSha256": "d31601e5a4a488384c44dcb0e4cf7de5e6e42f5b3019be61dd8bf5693642b0f8",
+    "svgSha256": "dd706d228d6856b54683089982a2807417366ee9acad926b6451561079b57662",
     "year": "P3",
     "sha256": "ed3e1eaa3e94e428dfb39cfc5679f4485af97d5d632bac8c5bdf13639ee9cdf4"
   },
@@ -2215,7 +2215,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-05-00-04-00-12-20.py",
     "programSha256": "47805b515b0d32ccf7cb7ef990c9e5045db744010f636dd1befe86020bff92f1",
-    "svgSha256": "47bb21742379dab335388f12214879b37480bc4927e005469d424478821bd38b",
+    "svgSha256": "33d107564912e7d1b9b87b5626e48c0912805cfb96653f21236ff7951272b2a8",
     "year": "P2",
     "sha256": "559dd461e46acb59a6481459ddd154b5acf8f05c048f09cc0ccafa3113223deb"
   },
@@ -2225,7 +2225,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-05-00-04-30-05-30.py",
     "programSha256": "07e079c6dc7cc50ebcc7316d7df6fd08d365a426cf74e24df52f67c9a24ccc9a",
-    "svgSha256": "bbe97e454ae2e95c771b2b2e6bfaa45a8d2afc6757dd1652165ef9afb4376fb5",
+    "svgSha256": "fae5ab015ab48c4006c2ed4e0671e8e04d684bd28fcfc0b1516837f0bbac8cda",
     "year": "P2",
     "sha256": "139752d15f48eb8ccee9950e998ef1fa5ec41b6ab6c32d748d2f648f4fdac278"
   },
@@ -2235,7 +2235,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-05-00-05-15.py",
     "programSha256": "e02af2a93772116dea8017012fb5353c3f284b20f8d2e26f3ba07b5532666738",
-    "svgSha256": "db12777373a9c703f319faf8ae80678b27558db755d22d45f30ab099c35e3171",
+    "svgSha256": "7d7f1e7050424bfa424a04f0b72b98c4245e6a67dc1ee412f1cf32d735162973",
     "year": "P3",
     "sha256": "139523aad69b7a94493df2d5292c0784432d727866314f722693a18dc648c83a"
   },
@@ -2245,7 +2245,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-05-00-07-00-12-35.py",
     "programSha256": "697e6268f921313d1326a5b7306ea85718c7e5588f62e509eac42e787223339f",
-    "svgSha256": "573bd8b962d78c13b7d0f6fe2ba25cb55fdd11a3adfa1a62c8fed73ee981c634",
+    "svgSha256": "9a094c028bac44c81a77b3ff2ce346f046b713b80129821ea257dab01739443d",
     "year": "P2",
     "sha256": "2b6a75cb60c9b6d329f853deef2e982b78992789bb4af80c5733184edb9ecd46"
   },
@@ -2255,7 +2255,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-05-00-12-25-04-00.py",
     "programSha256": "ca578422f69e225b2393b59b821b4be1e4f5e73aa33dd1a1a6c929442d122ba5",
-    "svgSha256": "5c7b66d32c49bb706971734dfc5860c687b90d0420a0849abec0aed10c497014",
+    "svgSha256": "da1651076d0d22d10a60425eab72f7ab022558cb8054465d0fb4b64b5f02b4e8",
     "year": "P1",
     "sha256": "bafbb7b6ec77b90400f3234e0131331bd32dba5bfc200cc3e1131760332d691e"
   },
@@ -2265,7 +2265,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-05-05-05-25-05-20.py",
     "programSha256": "e8b0bb3adff30661d1013755fecdb8093619733f6440f498f834fe7cd54867be",
-    "svgSha256": "57ee2ee7739d829859021ef67162e1423500d10abf555e3843a7b5772429cbc6",
+    "svgSha256": "cb88e335b05049ce2f2e4ec9af2dc5a7cbc6e21b07744acc7f4e4d6232678e02",
     "year": "P3",
     "sha256": "7f091fcd7dd7a7233f488a6b6d250ddc82ab0bbfe2ec30cb181f46613efae8c8"
   },
@@ -2275,7 +2275,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-05-15-05-30-06-00.py",
     "programSha256": "375417df0f6161b288801a9bc4b14f6debc75a246d0769c05b471660c44900b3",
-    "svgSha256": "364f9f956dcbc3aaddd3193252e1b250f8de7524eac52a401be9ebc05ebfc28e",
+    "svgSha256": "89a379067bee6b22310e760aa2c154838951e42490fe5ea2fc86e92d80b1f825",
     "year": "P3",
     "sha256": "2964c5b33dab0dc3b6ff935063319a5616da68d90175539afea3082f4b477722"
   },
@@ -2285,7 +2285,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-05-15-06-15-05-30.py",
     "programSha256": "0e273c2c6b812faab03903d5ff86e55ebfb531146313c61aca0f0bbd86a553c6",
-    "svgSha256": "501f5825d350e63d17e285e8df2c70655f00d333bf353dc7d691aa94b993860f",
+    "svgSha256": "40371a53122e7cc66ac835aacb9510aab454ba5823994227a652eec7c26ddfa1",
     "year": "P2",
     "sha256": "923b270086a177fa585e1d9fdaa27e2759a97a44be3a0b21b732481738ce0f4e"
   },
@@ -2295,7 +2295,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-05-30-09-15-02-00.py",
     "programSha256": "91f9a6b384c4eb12599c17014dd2fb43f4c17393955a5b44d3c49446ccc00027",
-    "svgSha256": "a56592fbbd330cbfef5f7215ef571a03dc671e22797d81a56db6b5caad63a605",
+    "svgSha256": "ca21b7e9acda442620f555ed57f112e4316b2738aee0d00b440b51916ef88fc6",
     "year": "P1",
     "sha256": "1e09e5ca06d07fca1b804b632dbfc8a25dd55e7dde20aaee8f19068305a44eb5"
   },
@@ -2305,7 +2305,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-06-00-04-00-08-00.py",
     "programSha256": "c379996d48624949c595d0175d4086e0ff7fdc27b28c77aa759a28b8959e167f",
-    "svgSha256": "55d6aee8f65f5c85f1ccfe43acf55b6950d6848cf84f6957a3317f7552df1565",
+    "svgSha256": "3f46310e4b5a642b16ef049d67de335535bb2c5720ed4178d9ff57a298c10823",
     "year": "P3",
     "sha256": "1bf4105ca16afaf22141e0f00d88e5288cf8076db7952a60173eac934c83e7eb"
   },
@@ -2315,7 +2315,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-06-00-06-15.py",
     "programSha256": "ddd38c36bbcc37568e9695e7cc78a0b87022331e8aee692f836f7522b82795c1",
-    "svgSha256": "b6c1c42d0138050adc06844808155608c4267435a14858e2bf8a0a9910a6b3af",
+    "svgSha256": "8fe1c799cc66d91c24d68a500222272d634e4083b996fd8996fcb727ef967155",
     "year": "P3",
     "sha256": "0ac46d58bee1c62091d8b2f8c1e677cbbcee31c105591f20bf6bc9700607f863"
   },
@@ -2325,7 +2325,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-06-10-07-50-06-50.py",
     "programSha256": "27be72887841c4b2acb10e08502a9e1be0c2d29e5e3035e6a5ea88e0f644f51d",
-    "svgSha256": "a2ee3a0646e5c3a4745b862db25b6a1d3e3b6143bb53b495c15e4ca97fc489c8",
+    "svgSha256": "06eca1de7175c2b26096ed67180dfd7a97fbded4a9ce3dacac63fbabde2f9802",
     "year": "P3",
     "sha256": "127853c7856b6bd5dcce20d9273a4371f9fe1484241755921441145628900fcf"
   },
@@ -2335,7 +2335,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-06-15-06-45-05-45.py",
     "programSha256": "0c6fcec3e80fec3b9072af556d3e529df06fea3f35d6279085946c16d5b06888",
-    "svgSha256": "09c68799c902a1f432624442852a39ac9de47d322dd7bdb96634718d62e2b73d",
+    "svgSha256": "687dfda4239407d2e0773a36db0eb14b4c151da07278e5760ef1a2565d10f353",
     "year": "P2",
     "sha256": "c164d0da552e52ea11511ce9f3e9b670504d14e35e479ffd57e5da1a13f7aedd"
   },
@@ -2345,7 +2345,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-06-25-01-30-06-05.py",
     "programSha256": "39119e30bbcd2f329ac2a1a6ab9e39a15c2a2bc2b4c615c52e324b3f9cc481d8",
-    "svgSha256": "0c66dd03d952e98381316a101fcb0da412035ee2daececb4620b40c61d85f00e",
+    "svgSha256": "94dbdd8f7fc2d5fd75c4bf7ee98155f48925e2644486fdd09552d73fa59ba114",
     "year": "P3",
     "sha256": "97daecf7068618923090a4a64ad1cd98cf4d1cd76493be616a11f3021646c01c"
   },
@@ -2355,7 +2355,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-06-30-06-15-07-15.py",
     "programSha256": "57a464270721569363b424974556fbb81f4e1b137e1d3f9e6acae2fa82c47f90",
-    "svgSha256": "41ae2032f5ad96b04fb3c1c77e2e0830f8bf47da3e3164c7a949ad0432b9f8b3",
+    "svgSha256": "e7779801417699a9b12a54fd8f81349307c80a3f10b01420f908e510f382cae3",
     "year": "P2",
     "sha256": "5ee677b93624eccb814fdefaa62b75fda71acb57269dd147820f33097ec6e504"
   },
@@ -2365,7 +2365,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-07-00-03-00-01-00.py",
     "programSha256": "f212f30c58cc30f0f9df865816a6e4a2a957d2ddfafc4bdadba16a03fb75d7e1",
-    "svgSha256": "a3a556d0da488446b19a39edf051c96289e57e7ce389bfd40124430db5d7d8ef",
+    "svgSha256": "b7ab2749a73cb8a7f2f1129d490499dea9fe376a92f23814bc8e6073a7365856",
     "year": "P1",
     "sha256": "9066b7566590941a7f415990e763cb5af8a9f9f891a18e3f594e9771832e9f90"
   },
@@ -2375,7 +2375,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-07-00-06-00-12-30.py",
     "programSha256": "462e34368352e39ca5d78270a5dc05a6520e46b822ccf02e1c70559fa700c5b9",
-    "svgSha256": "20f10ea9961a75498aeb377d8d9eaa3d3721cc88df4c1665f3d103f01175660c",
+    "svgSha256": "d9b451ad2ac6b7ce5f28cf907c7d6b9001506b106a84677f377dd7d56fc40673",
     "year": "P2",
     "sha256": "c7595ebaa9aed447efd721616ddddf9bb8f2664bc712c6afa963341d18fe3ef9"
   },
@@ -2385,7 +2385,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-07-00-07-30-06-30.py",
     "programSha256": "eb1c653822963fa91c7d90796dbe56c6a5419cb4af39ca55140e4d7fc659ab12",
-    "svgSha256": "4896ebfc4ffb4b1574f75d8ff02d040bf48afa261dd157ffeea2d6b8e047449b",
+    "svgSha256": "129e01f86a2d5c94f1cfecc9c8f89d2afb7257bce2c5bafb2f2c0d54e8d613bd",
     "year": "P2",
     "sha256": "c9131b23d8552995bc75a270864f2153ecab1b941454205a776898ad7b7edb97"
   },
@@ -2395,7 +2395,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-07-00-07-45.py",
     "programSha256": "0c63bc399f05a63b3e6c9e9e10b7c485d3fba35fd730f4c2f14fe538e28de907",
-    "svgSha256": "3165cf1ebd6e6d1999672278ffff8b39816f41b21ccb3f1a7404941992f34040",
+    "svgSha256": "0196cd9bbd019b515cde886be9db0406aad860a2e4efaaedf666b0351f3ca219",
     "year": "P3",
     "sha256": "e2c086d1adc828d42937b6e2a1ef04bba6801a5e429621bd2e4e4d4144b82f1c"
   },
@@ -2405,7 +2405,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-07-00-09-00-05-00.py",
     "programSha256": "dffee0586d15798f1eef53d0bd6dc5223b4b4bf7de23c900cfaf26fbcae75108",
-    "svgSha256": "8249939bc1b37552aca5198a8650c20ace553bb6609c4b5fa3d4dacecfc212d0",
+    "svgSha256": "3e0bd172391e22ea3d7af56f352b3ba1860954deab837cb55bd41e936d52becd",
     "year": "P3",
     "sha256": "fba048ccfe9633cb6cb46f6eb32aff5929eb457675d36e22699af8a627bfb34d"
   },
@@ -2415,7 +2415,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-07-15-06-45-07-45.py",
     "programSha256": "a55d86aebe2abb302f7c3384b76dbe220decd9e70722efbb07464b8ed05e16b4",
-    "svgSha256": "5a06a6a914abebf4b06881a23c69cda4ba869d253ee9fb20bc8762c2a77cb76c",
+    "svgSha256": "04f6755449e44f10d9865a1698c00015b6d626bb60ea7fb93819de9de774618a",
     "year": "P2",
     "sha256": "6a4404374caccdd8a8ae7517ebbf33cff622ec84446433983a9c5defb4f74720"
   },
@@ -2425,7 +2425,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-07-55-07-05-08-55.py",
     "programSha256": "feee5bd01047ef80449c6532c5f72f311d6da4cc8584a2e65e9325df9add54b0",
-    "svgSha256": "ac9b07995eb7bd3281d9ce17c61acfb8678c5d0819bcac202dad579c3d00fa5b",
+    "svgSha256": "eed6c925b7c811f394ac8ee0ed162c2c500b048f7ea550732b2bf2b216b3c97a",
     "year": "P3",
     "sha256": "5aeb8b3ee4711c5121c3e070eaded17acb632fc8bac30bd14e19dfdb8bb73dbc"
   },
@@ -2435,7 +2435,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-08-00-04-00-12-20.py",
     "programSha256": "46cd596c702bc5c25f274d28f9a695f1370ce5899f4325fab79670136c7d7d0c",
-    "svgSha256": "18f0f2ed9c51d9c7332fe2ca621942a133aff548d9e307ebda13f04d2e1840c9",
+    "svgSha256": "69b4be4135fe568538c7c8ecfb852984d08c901bff84cd89da8451a0e9a1511e",
     "year": "P1",
     "sha256": "1bfc9fdab73f62d37f293b9e1386ac75ce881d1585e5f08c46e417862ec4237b"
   },
@@ -2445,7 +2445,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-08-00-04-30-10-15.py",
     "programSha256": "77dfa38d6aef53ac900a06957efe3320866e46d5f87c379bd9b5caaff2a2e43b",
-    "svgSha256": "7769e42b43a65a399ccc32f94927e6f6e581dfc1a1690bd8423fcb2160f34881",
+    "svgSha256": "d5e61cb0b6c5e0be661931fe27aecc1d972e25ddf897857cac5f9204b15b594d",
     "year": "P1",
     "sha256": "63e2641ea7398c94f0aa411ac3e399e876a446026b750b08c760bdd1744f6493"
   },
@@ -2455,7 +2455,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-08-10-07-50-08-50.py",
     "programSha256": "a9f854dfb0535293402374ef0a6cb93ffb346b1325e308d190d104439d7a4d39",
-    "svgSha256": "332cccde083808e96c905a2f86e8434d7308c3d4df232cb0fe0b872682ae7fd7",
+    "svgSha256": "c6e7e10095ecf0e755cf36481983ebc7aee10ba6bb1bc1df6181b1e0c62cbf69",
     "year": "P3",
     "sha256": "fbdaf1d702bf0dc0574940610fe963f1b0b5dcd311da352f208dd24aa788b449"
   },
@@ -2465,7 +2465,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-08-30-08-15-09-00.py",
     "programSha256": "b1be6d59a687e549b21cf7cd386aa31bd570e4e0c91c31624258b9027c2dc545",
-    "svgSha256": "a56fa28563a022ab79f2d316b3710a401e3deecec91adc75dde0ac885d4742c7",
+    "svgSha256": "68a834f6e0db57044af8088c0d68258aad31668b559fc07d2cf5145a9036a1d5",
     "year": "P3",
     "sha256": "55be6028b1b80de4aa0f61da4c3fe8efcad0214e3dec71f458e38c0a8b8b1481"
   },
@@ -2475,7 +2475,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-08-30-08-15-09-15.py",
     "programSha256": "a2cfefe796aadddc3dcae1e91905143f7fdbf4fca53dd87374fa8b4c57e8f55f",
-    "svgSha256": "ad7c0b989ec327cdf9695a2cc3279b6087fc4858d387f9bd0bb71ac85835d4f4",
+    "svgSha256": "685bd9ab23b066ea8f2818d55e43f6e198a104da871767cf9a6fbdd6a19e21df",
     "year": "P2",
     "sha256": "fdc444d50a414374640f4156e69294b134909c2be08f19bde5b5fc8284ac944a"
   },
@@ -2485,7 +2485,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-09-00-03-00-05-00.py",
     "programSha256": "8d4af6764e12161167fb48eddf4ba3df036ac4b160e25d092c39a2e58ed91f3b",
-    "svgSha256": "0a3a54230ef816ab7177467788707d3268ab9ebe1b65cfa4705c8a4f45f27471",
+    "svgSha256": "b774bfa87102a2653b0460f929af7ffb51a32273b206c37587b8613ac8af4cd1",
     "year": "P1",
     "sha256": "6afed255095a138034607cd27ce04c1f71646982719bd469c1f584b7d4113ed1"
   },
@@ -2495,7 +2495,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-09-00-03-00-12-45.py",
     "programSha256": "33872f65e0b2d45a0ecc6ac6a0916b2f389fc25482b03967dbc06ac95f412fe2",
-    "svgSha256": "19c7d0122b0b246278ef775fee9952f39bb562e3dbf209bfdfd105315b036dd1",
+    "svgSha256": "ae1f384b8438e53ea5107d15b60500a0ffdaaa5081ba510f5d2adec317d46be2",
     "year": "P2",
     "sha256": "5a8086fa8559eaa7fae1b6b857559bd26b332616c036ec5334e64bea4cf29dd4"
   },
@@ -2505,7 +2505,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-09-00-09-30-10-30.py",
     "programSha256": "b3225969d8044f7adecdad9e1059bc71842e000da2b47079ef8abae8074f9599",
-    "svgSha256": "a18b40ca46c7b0615193328e171d9275441672efafc6d4b2a62d7d9df5955d44",
+    "svgSha256": "6d7c8368c02f510ed9aedd22a1d104bd59675935fe3100eb7526f0b1b5134799",
     "year": "P2",
     "sha256": "242802b3c5e831dfcb277a5f37d2f91be8ffad1c93588d7e30401561d1caba31"
   },
@@ -2515,7 +2515,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-09-00-10-00-05-00.py",
     "programSha256": "a043e7951b45bfd2be1dfb09a49f1a3cda6633dd6368ad1540f03df2ca3d5c0a",
-    "svgSha256": "4cc69c599fa69a2528f3f5df405db71375b167dedefa0b164999d7a47152c92e",
+    "svgSha256": "6f0882ee245386946bc698a3758aa930ede52c6fe36326d9c3bc3e2153fbb44e",
     "year": "P1",
     "sha256": "cc894e43e850d7477da290e276cf262384b2b032ca043b6e5b8e3412d45c0b3d"
   },
@@ -2525,7 +2525,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-09-05-09-35-10-35.py",
     "programSha256": "addd6a5dc20aba23e6d6a2964e68d5063866181b3d21824acccdd8b8fc547521",
-    "svgSha256": "6f5d62dda8501897d8593f8fc5670fbda8703c6a1b0bc9f882e1d61467d25e86",
+    "svgSha256": "9bdc57772e06004c0a4b54f1086ca88271928b885b938a92d3b58b27c75907c3",
     "year": "P3",
     "sha256": "9ff7a64807996728fae384a7a7cb600ffd53176bb1fed0ef0eb5a0298d8a403a"
   },
@@ -2535,7 +2535,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-09-15-03-45-09-20.py",
     "programSha256": "06997af263290833882ed35c3e0042646cdef0205a329980fd86e356e6651f03",
-    "svgSha256": "5f88b0b1c823c860bf4f9270d8dab8e737e3cb49231eaab9541910ea1d319ed4",
+    "svgSha256": "684c612b5364a7ba23c065ff05b6671e963a7ec61f64a334f0dad05b5820ebb2",
     "year": "P3",
     "sha256": "e106f4a57486fefc99f7fe50184bc27e8d8ff890414946caa3e1064162a6ee94"
   },
@@ -2545,7 +2545,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-09-15-09-30-10-00.py",
     "programSha256": "33ae0b3993a9ea7a746cee7ff8b647a36f8d5a1aa1dac489af159859c19c15d2",
-    "svgSha256": "1965402b3d694fa4400638650ba86e1937aec30baf2581192e4199e074873f99",
+    "svgSha256": "03549fdc81476063da160b220c9d551918d5cebd597cbaf885a9f3ae4f5d2cce",
     "year": "P3",
     "sha256": "25381efb869859b6540282e918855444ce995b836001bc0d85ccd2789e8e35ba"
   },
@@ -2555,7 +2555,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-10-00-08-00-04-00.py",
     "programSha256": "6422f1177f58a21a2dc7ac4b3e420f377579a665befe459bb0f1f986b5d02c83",
-    "svgSha256": "88a811494b04f518a31094fad8372b732543620ddd17ca8775cf5a59f29b3ce4",
+    "svgSha256": "46d9413f1822b612bc5d048bf9bcca5252efd0d6c850cb6a556da20bc56c3ee4",
     "year": "P1",
     "sha256": "7e3fabb1dd3b81541dbb64fa5fe68463ec9ba942f16f5a6f4e226709dfa3fd5f"
   },
@@ -2565,7 +2565,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-10-00-11-00-07-00.py",
     "programSha256": "636afbfd51577e16cf1b16de288994ed24b61abc715baf58fe897c9d65622f2b",
-    "svgSha256": "410b6bcc9b83335bc3a6f91347f94eed85f8afc59156987fee839f943c8ef9f5",
+    "svgSha256": "7cf6f261b8b05dd779ab40f2b7f0f4a05bcd4c15cdcea41b6d805da537b827ff",
     "year": "P1",
     "sha256": "af1c455563d1df177f21e6517d73cba3c2dfd258647831337c7c61ac2248d027"
   },
@@ -2575,7 +2575,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-10-15-11-00-10-30.py",
     "programSha256": "804b8276e0c424ee1607b3ef5988663c035bbf305afc365d31f979e8e9c96d59",
-    "svgSha256": "d6e03958f2fd3f198cd63d728235d375aa93ccb0a938ca1dda6bdddfa05f0084",
+    "svgSha256": "cdade84537ea037ab7f6b55970a63b205ac66a482eae7f348aa0f271b673709b",
     "year": "P3",
     "sha256": "5ee361b6a91b41b7341ccd92e70d0484c0fbb23653bf56c17548bbb43044185d"
   },
@@ -2585,7 +2585,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-10-40-08-50-08-10.py",
     "programSha256": "9983791223f2cab251e7f95d4d22c7b2760836dbd778b51d882c49cfbe6e1a69",
-    "svgSha256": "c56224a7d00a8eb8288e58916e88b048bc6cdb753a5d825a4e861540264fc5fc",
+    "svgSha256": "cd3cdb45e0b207b4a1b8ba02088501b275e512f3858e1bee0a1602a28d37a1ac",
     "year": "P3",
     "sha256": "0a593b87265ae200b527e47be9db64a2e5b9eaef98abf29c1a12148e7892eced"
   },
@@ -2595,7 +2595,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-11-00-07-00-05-00.py",
     "programSha256": "41f9f06d28f032f3ea35ec35700a531ac5fe0c26f3daea81dd04fb0d040ae0fd",
-    "svgSha256": "8df90646ca0c5e5d0ee473a554806d43632d3b18576bc05a9a4b8f60be024600",
+    "svgSha256": "025f7e4b798dc9edc54c2f6e58d87dafb8afa40697f62c139bbb3c1a8f5bad0e",
     "year": "P1",
     "sha256": "88c0f8ae80bfcf18204ac41982bf5198a694684a295ab410673f0a425c34e41e"
   },
@@ -2605,7 +2605,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-11-00-11-45.py",
     "programSha256": "ee10743994ea0a83a6e46fed65a79d1030e946d76535f4ba59c1a9d6a5832b85",
-    "svgSha256": "7e9973ec42a5dbfae23c211dd4970b27b8e798bf83142c59c623658e49c0e344",
+    "svgSha256": "d54f962c8cf226f53f0068144c67d3fd28c3982956508c656fd0abb41a77f97f",
     "year": "P3",
     "sha256": "f57695e564ecd043576abcd55fadcf5cc78d78db46d4049ae821d06c32ecd354"
   },
@@ -2615,7 +2615,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-11-00-12-00-01-00.py",
     "programSha256": "a2292193b14ec346b92384b21e592badfdcdb144ffac18d6b838edffaab06ebc",
-    "svgSha256": "e046b9bf10009b901c4cd186cab33d9f8916fc2afbb1f8b9d6e9bbe82fcf4750",
+    "svgSha256": "54cf27f1787c77bcc8e4a16736e685c0816ceccb966a2677077c88aa65917ae1",
     "year": "P1",
     "sha256": "3719be9476ee269f92b108b5f2fb9a8bc6afc059df98981133137541da416836"
   },
@@ -2625,7 +2625,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-11-00-12-30-11-30.py",
     "programSha256": "d6d9406d6e42416a7c52c2a3b5225ac8a3bd17f5707d64718f3dc9c99d02accb",
-    "svgSha256": "8b9a88def81e379329dabc8128e8947be28290031bc3ec6187658a10a63dd781",
+    "svgSha256": "1c038fe6cf2edf8dfff04263aebe389326dd56424b32654dfbc14e976d3197c9",
     "year": "P2",
     "sha256": "1abc75deb072174b655276abfdc693fdb0b1a3f7e248458c42119d21e283121e"
   },
@@ -2635,7 +2635,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-11-15-10-30-10-15.py",
     "programSha256": "ba5fb7c9cef280f42d9832f10ff0f26b4cd9cb9bf74fb24fc0e1a174d83c448d",
-    "svgSha256": "a6d771128a26750b31ab0507a91f66559d350986c6a907f6a9a05be75583f0c5",
+    "svgSha256": "0b1a1eac6f1a9b89b4f7a8c08273ae404f032cae680f20c44b3f5f3a6998e9f8",
     "year": "P2",
     "sha256": "d0d17b76c1c0737c2d6042d536c127e3048a3ec4bb77ecf1ddc8c392c553c918"
   },
@@ -2645,7 +2645,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-11-30-09-00-04-15.py",
     "programSha256": "e1bea07421db1a78a91c95c58bd06cca0394a62089b956d595d2f51942f5376b",
-    "svgSha256": "1a263db6b01120d0336bda4b4de6ca8b56bd10d304efcda52912302f9283054d",
+    "svgSha256": "5e5fd62f530e8f323f1b49264ea539a8a21b4afb2d0adad4a9ed619eaa9dfe90",
     "year": "P1",
     "sha256": "fd3e024b7c509b628e9e7043828c1be65b03900c8f4732e2dce2f574b1c25004"
   },
@@ -2655,7 +2655,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-11-45-12-15-11-15.py",
     "programSha256": "f234141e972df92a7033479c24cb5223dda55586a7e878ea5f3b229907460186",
-    "svgSha256": "7338d565cb236936d01ed5a8ef94fc7fbf6522e86a103e84f4e97afd42a618f0",
+    "svgSha256": "47abbffcec4851e01447ca295a583b014c9bad5ca9cbbe4bfcbd4e031d916748",
     "year": "P2",
     "sha256": "ed720881ade7edbca257f8e66841266ce455f8ea21582d6e607537c564f920b6"
   },
@@ -2665,7 +2665,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-12-00-02-00-10-00.py",
     "programSha256": "f6fe6ee4aeb375638c688c9b0e34e199ed74657c72f689fd7adfcc2298432548",
-    "svgSha256": "2b41b7a265d62b5ee2f7922fef58ba6fea4ca104d6d69a38747daacddf568819",
+    "svgSha256": "f72959860ee67d9c0455ae32d65fb9e39a8de72b18e606c0880f9ec1e6dcaa07",
     "year": "P1",
     "sha256": "b928f7dc8e054374622b607e87d690818d42377f81382257e63f345f96ced37a"
   },
@@ -2675,7 +2675,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-12-25-05-00-07-00.py",
     "programSha256": "335afa03a7ecb4c0a37ffbe8f82b0776c49496032329ea4b436781f410b274a6",
-    "svgSha256": "b18bfb06a30d6b5ea3d4457741ec21c3e6fd91f45c6e158c97cefd5b161ad84f",
+    "svgSha256": "6f11e03355abf0a632d81d3cfb4d2fce16d0721481d9f5ab65d8f3bc539fea79",
     "year": "P2",
     "sha256": "8acc38cc3981e013f2ab7586c85f52a81b7435b9c12f2b0d4a69837ed5b10428"
   },
@@ -2685,7 +2685,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-12-30-07-00-06-00.py",
     "programSha256": "8ff91cbde7fb4f36b344a408945c1c65acede729ec43d6a7283788f9fbcb88f7",
-    "svgSha256": "35b00382d154c571fc28533ba38222681e967edc3506cb72a5edca90c37e6649",
+    "svgSha256": "b40fcff84423c8dfaa0eada3197f3636832705fd7a52fb3928a305ef21d01b42",
     "year": "P2",
     "sha256": "716e92e2908b14992a0657b9d3511fdf40421eaabe28b817754ff292c95a1f93"
   },
@@ -2695,7 +2695,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-12-45-03-00-09-00.py",
     "programSha256": "9a290cb38d9296ec8d7544b08b5559c5f98f6670ab480ee6e550fc930ecefa7f",
-    "svgSha256": "6c7786d7699c0b3190ad45f5df749f0e2c8735fe771d2748953b768403ef5ea7",
+    "svgSha256": "b3c622e5a284f3378d77ccf9c85871a97cf9482aa09111c015b213440f82f554",
     "year": "P2",
     "sha256": "8a3dc9d38e1afafea6eebe31ba49763c0096eee288780a39b725118f7a9aa8c4"
   },
@@ -2705,7 +2705,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/horloges-12-45-11-40-11-45.py",
     "programSha256": "83a3e982083bbc32d3710016e45c297749cc4ed69e85aa7becd2650706dceff3",
-    "svgSha256": "0351bdb5569a28ff975c92db00e2b0c584d8c2c5f35dd249d4c4bc2e853e50b9",
+    "svgSha256": "72564c941caf6aadba3178dc8cd1a16e55068eb5f3dfcad6a0d871618656f534",
     "year": "P3",
     "sha256": "e9ca8781d95b5c1d92fdd628ecc18326705b8126b96df2d470b3db362cf58c2d"
   },
@@ -2715,7 +2715,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/petite-aiguille-02-30.py",
     "programSha256": "54bfc936846e6e66aa4f885eb4106e1dbf49507778a242d490460193c655b9f4",
-    "svgSha256": "a1da303714c4465df8b937ca02455405b58b33fa4b62ed0b0fcc5d9bd4d64a12",
+    "svgSha256": "243f4e729a656b21169d189918e6779f18cae42c63b6f8f9825f1e34f3d577ef",
     "year": "P2",
     "sha256": "19e338b207547bb511ebd42632ced061644705795db582c8d652aed2b3c18101"
   },
@@ -2725,7 +2725,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/petite-aiguille-04-00.py",
     "programSha256": "efa07f83866d2b1bc9efbe4e3f1f7fed0c17fa1e2a75c717485664c6152d3546",
-    "svgSha256": "c3f62c6c79e9a75b4bece5d16f763bb8c1f4f77bd71ce4777bf86844404465ce",
+    "svgSha256": "3370b04ba2e2a7742cec21619c67f11d03194570ab6adb91a44933f7d3b2a424",
     "year": "P1",
     "sha256": "105c9eb714e122f0be854efe3092a47c1a58b2ef7836e3e7d284c97e8fcb9dd8"
   },
@@ -2735,7 +2735,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/petite-aiguille-04-30.py",
     "programSha256": "6fafdf12f5e4a2f2946f1a9fef021a35dbcbf601740cb4aca136eb70695a8515",
-    "svgSha256": "693c11de2421d7a2d39a9f0397814f6f5d15b1a197e89b73b024048b7315e514",
+    "svgSha256": "2251b3b5b41980474516b3bad418f24f1966e71f389b1937db2fabe83f22da0f",
     "year": "P2",
     "sha256": "7812462d9311e18cf69e928a915e0809d345dcdc68a28ca2bbba221b20e190ea"
   },
@@ -2745,7 +2745,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/petite-aiguille-05-00.py",
     "programSha256": "8b9981552d5dd82336389d685bc0b438d6a47df7318c64b24762f84c91788a09",
-    "svgSha256": "3b19ae78eee75ec74266b66c70d4a5686c01a2716604dee6130742232ece9d3f",
+    "svgSha256": "4322d11552cbc3fc7205bc795ca093f07c16e1680265de402c5348a19963d9f1",
     "year": "P1",
     "sha256": "30d1caacddd09f6e76fe04e65c326c5cceed13951357819aec232b89c01c3d0b"
   },
@@ -2755,7 +2755,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/petite-aiguille-07-00.py",
     "programSha256": "dbd842fc073b56d4ba128fbe7938dbdee7b965a4892e9150d6e641a6f8574b1f",
-    "svgSha256": "310a14e9a6f768a9140c87c00c38147d7a46e89d9037f196948eedb76a253c60",
+    "svgSha256": "3b9248702dae92a1938fb9e64a97a7d7b7c61b6d35790eb77d038afcb4d89731",
     "year": "P1",
     "sha256": "e4940161dfb1375a62368bca6b447c064e9cb34d3a2ca4bc7d58e2549e9fef1c"
   },
@@ -2765,7 +2765,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/petite-aiguille-08-30.py",
     "programSha256": "8f2e5b8d015c201fe9d5eeeea96f69e4dc21290860f278b472e731f8df7de6e3",
-    "svgSha256": "0cf4f03878495a05de455859edf5374bf244fb4e7a284fcbf94cc8147545b1d3",
+    "svgSha256": "614e6bcc1069a3d1c6a7680fded3cf2a72770cef9dd7ec5880a53f253b9a50b6",
     "year": "P2",
     "sha256": "12d13ed3ddec3ff8d0882a4e055805b9e411d873607022ff6a4007fce8077fec"
   },
@@ -2775,7 +2775,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/petite-aiguille-09-00.py",
     "programSha256": "e4804e556ef91017903a10509b77617d311c7d6abbb04d13dd87b5cf2981116d",
-    "svgSha256": "549c54792f703bbc052c62d1c902abfedbf6bdfc59ac98575c1746a84048f7e5",
+    "svgSha256": "07a1185dd2692050775117ae0aeedf2d36132c2f9a891584e2bfbb8fd561ae92",
     "year": "P1",
     "sha256": "22eb11266cbe1125492ca4a3d13722360f7a6687b030aed244465d795b4873c7"
   },
@@ -2785,7 +2785,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/petite-aiguille-09-30.py",
     "programSha256": "2ced78f974dec569c64c3d351e0b3aa7f78cc3733860b2f689c16efbb82b3189",
-    "svgSha256": "8b1db6132bb8a61246793ebbbf6ae96109e8a042d9af9daa03646932f3a78fb7",
+    "svgSha256": "d5aef1c396e3e76e0366e1988274ba6b8f959e350f8edd4281f234ece37aefba",
     "year": "P2",
     "sha256": "86c38b0c76eb5d12b858aebfc683c74fc9158b9de914886b4d74653cbd5195fe"
   },
@@ -2795,7 +2795,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/petite-aiguille-10-00.py",
     "programSha256": "bef6ab6d66809800c84ebaf3fe2adb3abf571e7a7cfd57e656c04799dc812ff8",
-    "svgSha256": "42af7d1271bc2dfd6b60cd74d26c51cff1cb5d5b3bd0f46892f6122eca05d4ae",
+    "svgSha256": "df599b430ecfa80d44bdf3ed35994426a08485e8d76bc0d5e20ed800ef0e1730",
     "year": "P1",
     "sha256": "06fdd797705ebc3984ec3d4a0ca295fc8f420a29b61e4733f6c77f1a1c3c1598"
   },
@@ -2805,7 +2805,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/petite-aiguille-11-00.py",
     "programSha256": "82cb5c8cd8d8efae27c487d1596c46559a7877e05601d969efe7e3b6fe6e3994",
-    "svgSha256": "7fc402e51bdfa5b8b08384083569e3a6cd0978a10c05a254d485d31b51a1555e",
+    "svgSha256": "2657c953a531fc19197cd7b0e9bdeb11e986355b803ae9b806e94d3cca03d057",
     "year": "P1",
     "sha256": "bb2b533d9c6a08473ea74072aca1322ebd0705f21cdbaf1889a79c208edcfbcb"
   },
@@ -2815,7 +2815,7 @@
     "drawnBy": "scripts/diagram.py",
     "program": "diagrams/petite-aiguille-11-30.py",
     "programSha256": "8b1e5b25ad572006cc7ce0313a577a5ef8b39594fc94eae1e3ce1abf53262a73",
-    "svgSha256": "5cb7f448de9317031172f46730a09c283623423017a244ccb0d99d12b561a536",
+    "svgSha256": "a853f3b7097a37ae5368276c41972baf0c5b220663f78bf0dbf17e155f60529f",
     "year": "P2",
     "sha256": "4d92e64c6e547d77f589e8d848d105998374677677acc84721cc294d97bff1bd"
   },

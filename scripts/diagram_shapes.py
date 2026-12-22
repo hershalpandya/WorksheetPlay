@@ -733,7 +733,8 @@ SHADE = "#ffd86e"
 def towards(cx: float, cy: float, length: float, minutes: float) -> tuple[float, float]:
     """The point `length` from the centre in the direction a minute hand points at `minutes`."""
     a = math.radians(minutes * 6)
-    return cx + length * math.sin(a), cy - length * math.cos(a)
+    # Rounded, because the last digit of sin and cos differs between macOS and Linux.
+    return round(cx + length * math.sin(a), 6), round(cy - length * math.cos(a), 6)
 
 
 def clock(
