@@ -2,13 +2,13 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "heure-7-moins-vingt-moins-dix",
-  "revision": 3,
+  "revision": 4,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "L’heure 7 : moins vingt, moins dix",
   "objective": "Lire et dire l’heure quand la grande aiguille a passé le 6 : avec « moins » et avec les minutes.",
-  "instructions": "Après la demi-heure, compte de 5 en 5 les minutes qui manquent pour arriver à l’heure suivante. On dit « moins » : à 9 h 40, il manque 20 minutes pour arriver à 10 h, donc « dix heures moins vingt ». Touche la bonne réponse.",
-  "workedExample": "Exemple : à 9 h 40, la grande aiguille est sur le 8. Il manque 20 minutes pour arriver à 10 h. On dit « dix heures moins vingt », ou aussi « neuf heures quarante ».",
+  "instructions": "Après la demi-heure, compte de 5 en 5 les minutes qui manquent pour arriver à l’heure suivante. On dit « moins » : à 9 h 40, il manque 20 minutes pour arriver à 10 h, donc « dix heures moins vingt ». Touche la bonne réponse.",
+  "workedExample": "Exemple : à 9 h 40, la grande aiguille est sur le 8. Il manque 20 minutes pour arriver à 10 h. On dit « dix heures moins vingt », ou aussi « neuf heures quarante ».",
   "completionMessage": "Bravo, tu as lu des heures avec « moins » et avec les minutes.",
   "questionOrder": "fixed",
   "vocabularyVersion": 7,
@@ -550,7 +550,7 @@
       "visualRows": [],
       "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
       "answer": "l’horloge 2",
-      "correctFeedback": "Oui, l’horloge 2 : à 3 h 50, il manque 10 minutes pour arriver à 4 h.",
+      "correctFeedback": "Oui, l’horloge 2 : à 3 h 50, il manque 10 minutes pour arriver à 4 h.",
       "retryFeedback": "« Moins dix » : il manque 10 minutes pour arriver à l’heure suivante. Où doit être la grande aiguille ?",
       "picture": {
         "art": "diagrams/horloges-03-10-03-50-04-50",
@@ -562,7 +562,7 @@
           "visualRows": [],
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 3",
-          "correctFeedback": "Oui, l’horloge 3 : à 6 h 50, il manque 10 minutes pour arriver à 7 h.",
+          "correctFeedback": "Oui, l’horloge 3 : à 6 h 50, il manque 10 minutes pour arriver à 7 h.",
           "retryFeedback": "« Moins dix » : il manque 10 minutes pour arriver à l’heure suivante. Où doit être la grande aiguille ?",
           "picture": {
             "art": "diagrams/horloges-06-10-07-50-06-50",
@@ -594,7 +594,7 @@
           "visualRows": [],
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 3",
-          "correctFeedback": "Oui, l’horloge 3 : à 1 h 50, il manque 10 minutes pour arriver à 2 h.",
+          "correctFeedback": "Oui, l’horloge 3 : à 1 h 50, il manque 10 minutes pour arriver à 2 h.",
           "retryFeedback": "« Moins dix » : il manque 10 minutes pour arriver à l’heure suivante. Où doit être la grande aiguille ?",
           "picture": {
             "art": "diagrams/horloges-02-50-01-10-01-50",
@@ -626,7 +626,7 @@
           "visualRows": [],
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 1",
-          "correctFeedback": "Oui, l’horloge 1 : à 4 h 50, il manque 10 minutes pour arriver à 5 h.",
+          "correctFeedback": "Oui, l’horloge 1 : à 4 h 50, il manque 10 minutes pour arriver à 5 h.",
           "retryFeedback": "« Moins dix » : il manque 10 minutes pour arriver à l’heure suivante. Où doit être la grande aiguille ?",
           "picture": {
             "art": "diagrams/horloges-04-50-04-10-05-50",
@@ -658,7 +658,7 @@
           "visualRows": [],
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 2",
-          "correctFeedback": "Oui, l’horloge 2 : à 7 h 50, il manque 10 minutes pour arriver à 8 h.",
+          "correctFeedback": "Oui, l’horloge 2 : à 7 h 50, il manque 10 minutes pour arriver à 8 h.",
           "retryFeedback": "« Moins dix » : il manque 10 minutes pour arriver à l’heure suivante. Où doit être la grande aiguille ?",
           "picture": {
             "art": "diagrams/horloges-08-10-07-50-08-50",
@@ -1262,7 +1262,7 @@
         "quatre heures moins dix"
       ],
       "answer": "quatre heures moins dix",
-      "correctFeedback": "Oui, à 3 h 50 il manque 10 minutes pour arriver à 4 h : « quatre heures moins dix ».",
+      "correctFeedback": "Oui, à 3 h 50 il manque 10 minutes pour arriver à 4 h : « quatre heures moins dix ».",
       "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante, puis dis cette heure avec « moins ».",
       "variations": [
         {
@@ -1274,7 +1274,7 @@
             "six heures vingt"
           ],
           "answer": "six heures moins vingt",
-          "correctFeedback": "Oui, à 5 h 40 il manque 20 minutes pour arriver à 6 h : « six heures moins vingt ».",
+          "correctFeedback": "Oui, à 5 h 40 il manque 20 minutes pour arriver à 6 h : « six heures moins vingt ».",
           "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante, puis dis cette heure avec « moins ».",
           "presentation": {
             "prompt": {
@@ -1306,7 +1306,7 @@
             "trois heures vingt-cinq"
           ],
           "answer": "trois heures moins vingt-cinq",
-          "correctFeedback": "Oui, à 2 h 35 il manque 25 minutes pour arriver à 3 h : « trois heures moins vingt-cinq ».",
+          "correctFeedback": "Oui, à 2 h 35 il manque 25 minutes pour arriver à 3 h : « trois heures moins vingt-cinq ».",
           "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante, puis dis cette heure avec « moins ».",
           "presentation": {
             "prompt": {
@@ -1338,7 +1338,7 @@
             "huit heures cinq"
           ],
           "answer": "huit heures moins cinq",
-          "correctFeedback": "Oui, à 7 h 55 il manque 5 minutes pour arriver à 8 h : « huit heures moins cinq ».",
+          "correctFeedback": "Oui, à 7 h 55 il manque 5 minutes pour arriver à 8 h : « huit heures moins cinq ».",
           "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante, puis dis cette heure avec « moins ».",
           "presentation": {
             "prompt": {
@@ -1370,7 +1370,7 @@
             "cinq heures et quart"
           ],
           "answer": "cinq heures moins le quart",
-          "correctFeedback": "Oui, à 4 h 45 il manque un quart d’heure pour arriver à 5 h : « cinq heures moins le quart ».",
+          "correctFeedback": "Oui, à 4 h 45 il manque un quart d’heure pour arriver à 5 h : « cinq heures moins le quart ».",
           "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante, puis dis cette heure avec « moins ».",
           "presentation": {
             "prompt": {

@@ -164526,7 +164526,7 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-instructions": {
-      "text": "Après la demi-heure, compte de 5 en 5 les minutes qui manquent pour arriver à l’heure suivante. On dit « moins » : à 9 h 40, il manque 20 minutes pour arriver à 10 h, donc « dix heures moins vingt ». Touche la bonne réponse.",
+      "text": "Après la demi-heure, compte de 5 en 5 les minutes qui manquent pour arriver à l’heure suivante. On dit « moins » : à 9 h 40, il manque 20 minutes pour arriver à 10 h, donc « dix heures moins vingt ». Touche la bonne réponse.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -164537,7 +164537,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Après la demi-heure, compte de 5 en 5 les minutes qui manquent pour arriver à l’heure suivante. On dit « moins » : à 9 h 40, il manque 20 minutes pour arriver à 10 h, donc « dix heures moins vingt ». Touche la bonne réponse.",
+        "text": "Après la demi-heure, compte de 5 en 5 les minutes qui manquent pour arriver à l’heure suivante. On dit « moins » : à 9 h 40, il manque 20 minutes pour arriver à 10 h, donc « dix heures moins vingt ». Touche la bonne réponse.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -167178,7 +167178,7 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-right-4a": {
-      "text": "Oui, l’horloge 2 : à 3 h 50, il manque 10 minutes pour arriver à 4 h.",
+      "text": "Oui, l’horloge 2 : à 3 h 50, il manque 10 minutes pour arriver à 4 h.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -167189,7 +167189,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, l’horloge 2 : à 3 h 50, il manque 10 minutes pour arriver à 4 h.",
+        "text": "Oui, l’horloge 2 : à 3 h 50, il manque 10 minutes pour arriver à 4 h.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -167212,7 +167212,7 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-right-4b": {
-      "text": "Oui, l’horloge 3 : à 6 h 50, il manque 10 minutes pour arriver à 7 h.",
+      "text": "Oui, l’horloge 3 : à 6 h 50, il manque 10 minutes pour arriver à 7 h.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -167223,7 +167223,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, l’horloge 3 : à 6 h 50, il manque 10 minutes pour arriver à 7 h.",
+        "text": "Oui, l’horloge 3 : à 6 h 50, il manque 10 minutes pour arriver à 7 h.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -167246,7 +167246,7 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-right-4c": {
-      "text": "Oui, l’horloge 3 : à 1 h 50, il manque 10 minutes pour arriver à 2 h.",
+      "text": "Oui, l’horloge 3 : à 1 h 50, il manque 10 minutes pour arriver à 2 h.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -167257,7 +167257,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, l’horloge 3 : à 1 h 50, il manque 10 minutes pour arriver à 2 h.",
+        "text": "Oui, l’horloge 3 : à 1 h 50, il manque 10 minutes pour arriver à 2 h.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -167280,7 +167280,7 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-right-4d": {
-      "text": "Oui, l’horloge 1 : à 4 h 50, il manque 10 minutes pour arriver à 5 h.",
+      "text": "Oui, l’horloge 1 : à 4 h 50, il manque 10 minutes pour arriver à 5 h.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -167291,7 +167291,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, l’horloge 1 : à 4 h 50, il manque 10 minutes pour arriver à 5 h.",
+        "text": "Oui, l’horloge 1 : à 4 h 50, il manque 10 minutes pour arriver à 5 h.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -167314,7 +167314,7 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-right-4e": {
-      "text": "Oui, l’horloge 2 : à 7 h 50, il manque 10 minutes pour arriver à 8 h.",
+      "text": "Oui, l’horloge 2 : à 7 h 50, il manque 10 minutes pour arriver à 8 h.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -167325,7 +167325,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, l’horloge 2 : à 7 h 50, il manque 10 minutes pour arriver à 8 h.",
+        "text": "Oui, l’horloge 2 : à 7 h 50, il manque 10 minutes pour arriver à 8 h.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -167858,7 +167858,7 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-right-8a": {
-      "text": "Oui, à 3 h 50 il manque 10 minutes pour arriver à 4 h : « quatre heures moins dix ».",
+      "text": "Oui, à 3 h 50 il manque 10 minutes pour arriver à 4 h : « quatre heures moins dix ».",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -167869,7 +167869,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, à 3 h 50 il manque 10 minutes pour arriver à 4 h : « quatre heures moins dix ».",
+        "text": "Oui, à 3 h 50 il manque 10 minutes pour arriver à 4 h : « quatre heures moins dix ».",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -167892,7 +167892,7 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-right-8b": {
-      "text": "Oui, à 5 h 40 il manque 20 minutes pour arriver à 6 h : « six heures moins vingt ».",
+      "text": "Oui, à 5 h 40 il manque 20 minutes pour arriver à 6 h : « six heures moins vingt ».",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -167903,7 +167903,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, à 5 h 40 il manque 20 minutes pour arriver à 6 h : « six heures moins vingt ».",
+        "text": "Oui, à 5 h 40 il manque 20 minutes pour arriver à 6 h : « six heures moins vingt ».",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -167926,7 +167926,7 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-right-8c": {
-      "text": "Oui, à 2 h 35 il manque 25 minutes pour arriver à 3 h : « trois heures moins vingt-cinq ».",
+      "text": "Oui, à 2 h 35 il manque 25 minutes pour arriver à 3 h : « trois heures moins vingt-cinq ».",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -167937,7 +167937,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, à 2 h 35 il manque 25 minutes pour arriver à 3 h : « trois heures moins vingt-cinq ».",
+        "text": "Oui, à 2 h 35 il manque 25 minutes pour arriver à 3 h : « trois heures moins vingt-cinq ».",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -167960,7 +167960,7 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-right-8d": {
-      "text": "Oui, à 7 h 55 il manque 5 minutes pour arriver à 8 h : « huit heures moins cinq ».",
+      "text": "Oui, à 7 h 55 il manque 5 minutes pour arriver à 8 h : « huit heures moins cinq ».",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -167971,7 +167971,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, à 7 h 55 il manque 5 minutes pour arriver à 8 h : « huit heures moins cinq ».",
+        "text": "Oui, à 7 h 55 il manque 5 minutes pour arriver à 8 h : « huit heures moins cinq ».",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -167994,7 +167994,7 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-right-8e": {
-      "text": "Oui, à 4 h 45 il manque un quart d’heure pour arriver à 5 h : « cinq heures moins le quart ».",
+      "text": "Oui, à 4 h 45 il manque un quart d’heure pour arriver à 5 h : « cinq heures moins le quart ».",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168005,7 +168005,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, à 4 h 45 il manque un quart d’heure pour arriver à 5 h : « cinq heures moins le quart ».",
+        "text": "Oui, à 4 h 45 il manque un quart d’heure pour arriver à 5 h : « cinq heures moins le quart ».",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -168300,7 +168300,7 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-worked-example": {
-      "text": "Exemple : à 9 h 40, la grande aiguille est sur le 8. Il manque 20 minutes pour arriver à 10 h. On dit « dix heures moins vingt », ou aussi « neuf heures quarante ».",
+      "text": "Exemple : à 9 h 40, la grande aiguille est sur le 8. Il manque 20 minutes pour arriver à 10 h. On dit « dix heures moins vingt », ou aussi « neuf heures quarante ».",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168311,7 +168311,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Exemple : à 9 h 40, la grande aiguille est sur le 8. Il manque 20 minutes pour arriver à 10 h. On dit « dix heures moins vingt », ou aussi « neuf heures quarante ».",
+        "text": "Exemple : à 9 h 40, la grande aiguille est sur le 8. Il manque 20 minutes pour arriver à 10 h. On dit « dix heures moins vingt », ou aussi « neuf heures quarante ».",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -168470,7 +168470,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-choice-11a1": {
-      "text": "4 h 30",
+      "text": "4 h 30",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168481,7 +168481,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "4 h 30",
+        "text": "4 h 30",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -168504,7 +168504,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-choice-11a2": {
-      "text": "4 h 15",
+      "text": "4 h 15",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168515,7 +168515,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "4 h 15",
+        "text": "4 h 15",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -168538,7 +168538,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-choice-11a3": {
-      "text": "5 h 15",
+      "text": "5 h 15",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168549,7 +168549,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "5 h 15",
+        "text": "5 h 15",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -168572,7 +168572,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-choice-11b1": {
-      "text": "2 h 15",
+      "text": "2 h 15",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168583,7 +168583,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "2 h 15",
+        "text": "2 h 15",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -168606,7 +168606,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-choice-11b2": {
-      "text": "3 h 30",
+      "text": "3 h 30",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168617,7 +168617,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "3 h 30",
+        "text": "3 h 30",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -168640,7 +168640,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-choice-11b3": {
-      "text": "2 h 30",
+      "text": "2 h 30",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168651,7 +168651,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "2 h 30",
+        "text": "2 h 30",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -168674,7 +168674,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-choice-11c1": {
-      "text": "7 h 30",
+      "text": "7 h 30",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168685,7 +168685,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "7 h 30",
+        "text": "7 h 30",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -168708,7 +168708,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-choice-11c2": {
-      "text": "7 h 15",
+      "text": "7 h 15",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168719,7 +168719,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "7 h 15",
+        "text": "7 h 15",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -168742,7 +168742,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-choice-11c3": {
-      "text": "8 h 30",
+      "text": "8 h 30",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168753,7 +168753,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "8 h 30",
+        "text": "8 h 30",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -168776,7 +168776,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-choice-11d3": {
-      "text": "3 h 15",
+      "text": "3 h 15",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168787,7 +168787,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "3 h 15",
+        "text": "3 h 15",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -168810,7 +168810,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-choice-11e1": {
-      "text": "10 h 15",
+      "text": "10 h 15",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168821,7 +168821,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "10 h 15",
+        "text": "10 h 15",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -168844,7 +168844,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-choice-11e2": {
-      "text": "10 h 30",
+      "text": "10 h 30",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168855,7 +168855,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "10 h 30",
+        "text": "10 h 30",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -168878,7 +168878,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-choice-11e3": {
-      "text": "11 h 30",
+      "text": "11 h 30",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -168889,7 +168889,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "11 h 30",
+        "text": "11 h 30",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -172210,7 +172210,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-prompt-12a": {
-      "text": "Le dessin animé de Zoé commence à 3 h 15 et finit à 3 h 45. Combien de temps dure-t-il ?",
+      "text": "Le dessin animé de Zoé commence à 3 h 15 et finit à 3 h 45. Combien de temps dure-t-il ?",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -172221,7 +172221,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Le dessin animé de Zoé commence à 3 h 15 et finit à 3 h 45. Combien de temps dure-t-il ?",
+        "text": "Le dessin animé de Zoé commence à 3 h 15 et finit à 3 h 45. Combien de temps dure-t-il ?",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -172244,7 +172244,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-prompt-12b": {
-      "text": "La leçon de piano de Léo commence à 4 h 10 et finit à 4 h 55. Combien de temps dure-t-elle ?",
+      "text": "La leçon de piano de Léo commence à 4 h 10 et finit à 4 h 55. Combien de temps dure-t-elle ?",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -172255,7 +172255,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "La leçon de piano de Léo commence à 4 h 10 et finit à 4 h 55. Combien de temps dure-t-elle ?",
+        "text": "La leçon de piano de Léo commence à 4 h 10 et finit à 4 h 55. Combien de temps dure-t-elle ?",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -172278,7 +172278,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-prompt-12c": {
-      "text": "La promenade de Nina commence à 6 h 30 et finit à 6 h 45. Combien de temps dure-t-elle ?",
+      "text": "La promenade de Nina commence à 6 h 30 et finit à 6 h 45. Combien de temps dure-t-elle ?",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -172289,7 +172289,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "La promenade de Nina commence à 6 h 30 et finit à 6 h 45. Combien de temps dure-t-elle ?",
+        "text": "La promenade de Nina commence à 6 h 30 et finit à 6 h 45. Combien de temps dure-t-elle ?",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -172312,7 +172312,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-prompt-12d": {
-      "text": "Le cours de judo de Tom commence à 8 h 20 et finit à 8 h 50. Combien de temps dure-t-il ?",
+      "text": "Le cours de judo de Tom commence à 8 h 20 et finit à 8 h 50. Combien de temps dure-t-il ?",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -172323,7 +172323,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Le cours de judo de Tom commence à 8 h 20 et finit à 8 h 50. Combien de temps dure-t-il ?",
+        "text": "Le cours de judo de Tom commence à 8 h 20 et finit à 8 h 50. Combien de temps dure-t-il ?",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -172346,7 +172346,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-prompt-12e": {
-      "text": "Le jeu d’Inès commence à 9 h 05 et finit à 9 h 50. Combien de temps dure-t-il ?",
+      "text": "Le jeu d’Inès commence à 9 h 05 et finit à 9 h 50. Combien de temps dure-t-il ?",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -172357,7 +172357,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Le jeu d’Inès commence à 9 h 05 et finit à 9 h 50. Combien de temps dure-t-il ?",
+        "text": "Le jeu d’Inès commence à 9 h 05 et finit à 9 h 50. Combien de temps dure-t-il ?",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -173706,7 +173706,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-right-11a": {
-      "text": "Oui, il finit à 4 h 15. Tu as ajouté les minutes à l’heure du début.",
+      "text": "Oui, il finit à 4 h 15. Tu as ajouté les minutes à l’heure du début.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-tts",
@@ -173717,7 +173717,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, il finit à 4 h 15. Tu as ajouté les minutes à l’heure du début.",
+        "text": "Oui, il finit à 4 h 15. Tu as ajouté les minutes à l’heure du début.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-tts",
@@ -173740,7 +173740,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-right-11b": {
-      "text": "Oui, il finit à 2 h 30. Tu as ajouté les minutes à l’heure du début.",
+      "text": "Oui, il finit à 2 h 30. Tu as ajouté les minutes à l’heure du début.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -173751,7 +173751,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, il finit à 2 h 30. Tu as ajouté les minutes à l’heure du début.",
+        "text": "Oui, il finit à 2 h 30. Tu as ajouté les minutes à l’heure du début.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -173774,7 +173774,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-right-11c": {
-      "text": "Oui, il finit à 7 h 30. Tu as ajouté les minutes à l’heure du début.",
+      "text": "Oui, il finit à 7 h 30. Tu as ajouté les minutes à l’heure du début.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-tts",
@@ -173785,7 +173785,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, il finit à 7 h 30. Tu as ajouté les minutes à l’heure du début.",
+        "text": "Oui, il finit à 7 h 30. Tu as ajouté les minutes à l’heure du début.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-tts",
@@ -173808,7 +173808,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-right-11d": {
-      "text": "Oui, elle finit à 3 h 15. Tu as ajouté les minutes à l’heure du début.",
+      "text": "Oui, elle finit à 3 h 15. Tu as ajouté les minutes à l’heure du début.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-tts",
@@ -173819,7 +173819,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, elle finit à 3 h 15. Tu as ajouté les minutes à l’heure du début.",
+        "text": "Oui, elle finit à 3 h 15. Tu as ajouté les minutes à l’heure du début.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-tts",
@@ -173842,7 +173842,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-right-11e": {
-      "text": "Oui, il finit à 10 h 30. Tu as ajouté les minutes à l’heure du début.",
+      "text": "Oui, il finit à 10 h 30. Tu as ajouté les minutes à l’heure du début.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-tts",
@@ -173853,7 +173853,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, il finit à 10 h 30. Tu as ajouté les minutes à l’heure du début.",
+        "text": "Oui, il finit à 10 h 30. Tu as ajouté les minutes à l’heure du début.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-tts",
@@ -175168,7 +175168,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-right-9a": {
-      "text": "Oui, 4 heures plus une demi-heure, c’est 4 h 30. Tu as compté la durée depuis le début.",
+      "text": "Oui, 4 heures plus une demi-heure, c’est 4 h 30. Tu as compté la durée depuis le début.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-tts",
@@ -175179,7 +175179,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, 4 heures plus une demi-heure, c’est 4 h 30. Tu as compté la durée depuis le début.",
+        "text": "Oui, 4 heures plus une demi-heure, c’est 4 h 30. Tu as compté la durée depuis le début.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-tts",
@@ -175202,7 +175202,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-right-9b": {
-      "text": "Oui, 5 heures plus un quart d’heure, c’est 5 h 15. Tu as compté la durée depuis le début.",
+      "text": "Oui, 5 heures plus un quart d’heure, c’est 5 h 15. Tu as compté la durée depuis le début.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -175213,7 +175213,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, 5 heures plus un quart d’heure, c’est 5 h 15. Tu as compté la durée depuis le début.",
+        "text": "Oui, 5 heures plus un quart d’heure, c’est 5 h 15. Tu as compté la durée depuis le début.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -175236,7 +175236,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-right-9c": {
-      "text": "Oui, 9 heures plus une demi-heure, c’est 9 h 30. Tu as compté la durée depuis le début.",
+      "text": "Oui, 9 heures plus une demi-heure, c’est 9 h 30. Tu as compté la durée depuis le début.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -175247,7 +175247,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, 9 heures plus une demi-heure, c’est 9 h 30. Tu as compté la durée depuis le début.",
+        "text": "Oui, 9 heures plus une demi-heure, c’est 9 h 30. Tu as compté la durée depuis le début.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -175270,7 +175270,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-right-9d": {
-      "text": "Oui, 8 heures plus un quart d’heure, c’est 8 h 15. Tu as compté la durée depuis le début.",
+      "text": "Oui, 8 heures plus un quart d’heure, c’est 8 h 15. Tu as compté la durée depuis le début.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -175281,7 +175281,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, 8 heures plus un quart d’heure, c’est 8 h 15. Tu as compté la durée depuis le début.",
+        "text": "Oui, 8 heures plus un quart d’heure, c’est 8 h 15. Tu as compté la durée depuis le début.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -175304,7 +175304,7 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-right-9e": {
-      "text": "Oui, 10 heures plus une demi-heure, c’est 10 h 30. Tu as compté la durée depuis le début.",
+      "text": "Oui, 10 heures plus une demi-heure, c’est 10 h 30. Tu as compté la durée depuis le début.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -175315,7 +175315,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui, 10 heures plus une demi-heure, c’est 10 h 30. Tu as compté la durée depuis le début.",
+        "text": "Oui, 10 heures plus une demi-heure, c’est 10 h 30. Tu as compté la durée depuis le début.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",

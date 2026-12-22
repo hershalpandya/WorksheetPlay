@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "heure-8-l-heure-dans-la-journee",
-  "revision": 3,
+  "revision": 4,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "L’heure 8 : l’heure dans la journée",
@@ -1300,7 +1300,7 @@
       "visualRows": [],
       "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
       "answer": "l’horloge 3",
-      "correctFeedback": "Oui, 4 heures plus une demi-heure, c’est 4 h 30. Tu as compté la durée depuis le début.",
+      "correctFeedback": "Oui, 4 heures plus une demi-heure, c’est 4 h 30. Tu as compté la durée depuis le début.",
       "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
       "picture": {
         "art": "diagrams/horloges-04-15-05-00-04-30",
@@ -1312,7 +1312,7 @@
           "visualRows": [],
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 1",
-          "correctFeedback": "Oui, 5 heures plus un quart d’heure, c’est 5 h 15. Tu as compté la durée depuis le début.",
+          "correctFeedback": "Oui, 5 heures plus un quart d’heure, c’est 5 h 15. Tu as compté la durée depuis le début.",
           "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
           "picture": {
             "art": "diagrams/horloges-05-15-05-30-06-00",
@@ -1344,7 +1344,7 @@
           "visualRows": [],
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 2",
-          "correctFeedback": "Oui, 9 heures plus une demi-heure, c’est 9 h 30. Tu as compté la durée depuis le début.",
+          "correctFeedback": "Oui, 9 heures plus une demi-heure, c’est 9 h 30. Tu as compté la durée depuis le début.",
           "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
           "picture": {
             "art": "diagrams/horloges-09-15-09-30-10-00",
@@ -1376,7 +1376,7 @@
           "visualRows": [],
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 2",
-          "correctFeedback": "Oui, 8 heures plus un quart d’heure, c’est 8 h 15. Tu as compté la durée depuis le début.",
+          "correctFeedback": "Oui, 8 heures plus un quart d’heure, c’est 8 h 15. Tu as compté la durée depuis le début.",
           "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
           "picture": {
             "art": "diagrams/horloges-08-30-08-15-09-00",
@@ -1408,7 +1408,7 @@
           "visualRows": [],
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 3",
-          "correctFeedback": "Oui, 10 heures plus une demi-heure, c’est 10 h 30. Tu as compté la durée depuis le début.",
+          "correctFeedback": "Oui, 10 heures plus une demi-heure, c’est 10 h 30. Tu as compté la durée depuis le début.",
           "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
           "picture": {
             "art": "diagrams/horloges-10-15-11-00-10-30",
@@ -1602,17 +1602,17 @@
     {
       "prompt": "Le goûter de Tom commence à 4 heures. Il dure un quart d’heure. À quelle heure finit-il ?",
       "visualRows": [],
-      "choices": ["4 h 30", "4 h 15", "5 h 15"],
-      "answer": "4 h 15",
-      "correctFeedback": "Oui, il finit à 4 h 15. Tu as ajouté les minutes à l’heure du début.",
+      "choices": ["4 h 30", "4 h 15", "5 h 15"],
+      "answer": "4 h 15",
+      "correctFeedback": "Oui, il finit à 4 h 15. Tu as ajouté les minutes à l’heure du début.",
       "retryFeedback": "Ajoute les minutes à l’heure du début, sans changer l’heure.",
       "variations": [
         {
           "prompt": "Le cours de dessin de Nina commence à 2 heures. Il dure une demi-heure. À quelle heure finit-il ?",
           "visualRows": [],
-          "choices": ["2 h 15", "3 h 30", "2 h 30"],
-          "answer": "2 h 30",
-          "correctFeedback": "Oui, il finit à 2 h 30. Tu as ajouté les minutes à l’heure du début.",
+          "choices": ["2 h 15", "3 h 30", "2 h 30"],
+          "answer": "2 h 30",
+          "correctFeedback": "Oui, il finit à 2 h 30. Tu as ajouté les minutes à l’heure du début.",
           "retryFeedback": "Ajoute les minutes à l’heure du début, sans changer l’heure.",
           "presentation": {
             "prompt": {
@@ -1638,9 +1638,9 @@
         {
           "prompt": "Le bain de Léa commence à 7 heures. Il dure une demi-heure. À quelle heure finit-il ?",
           "visualRows": [],
-          "choices": ["7 h 30", "7 h 15", "8 h 30"],
-          "answer": "7 h 30",
-          "correctFeedback": "Oui, il finit à 7 h 30. Tu as ajouté les minutes à l’heure du début.",
+          "choices": ["7 h 30", "7 h 15", "8 h 30"],
+          "answer": "7 h 30",
+          "correctFeedback": "Oui, il finit à 7 h 30. Tu as ajouté les minutes à l’heure du début.",
           "retryFeedback": "Ajoute les minutes à l’heure du début, sans changer l’heure.",
           "presentation": {
             "prompt": {
@@ -1666,9 +1666,9 @@
         {
           "prompt": "La lecture de Samir commence à 3 heures. Elle dure un quart d’heure. À quelle heure finit-elle ?",
           "visualRows": [],
-          "choices": ["3 h 30", "4 h 15", "3 h 15"],
-          "answer": "3 h 15",
-          "correctFeedback": "Oui, elle finit à 3 h 15. Tu as ajouté les minutes à l’heure du début.",
+          "choices": ["3 h 30", "4 h 15", "3 h 15"],
+          "answer": "3 h 15",
+          "correctFeedback": "Oui, elle finit à 3 h 15. Tu as ajouté les minutes à l’heure du début.",
           "retryFeedback": "Ajoute les minutes à l’heure du début, sans changer l’heure.",
           "presentation": {
             "prompt": {
@@ -1694,9 +1694,9 @@
         {
           "prompt": "Le cours de gym d’Inès commence à 10 heures. Il dure une demi-heure. À quelle heure finit-il ?",
           "visualRows": [],
-          "choices": ["10 h 15", "10 h 30", "11 h 30"],
-          "answer": "10 h 30",
-          "correctFeedback": "Oui, il finit à 10 h 30. Tu as ajouté les minutes à l’heure du début.",
+          "choices": ["10 h 15", "10 h 30", "11 h 30"],
+          "answer": "10 h 30",
+          "correctFeedback": "Oui, il finit à 10 h 30. Tu as ajouté les minutes à l’heure du début.",
           "retryFeedback": "Ajoute les minutes à l’heure du début, sans changer l’heure.",
           "presentation": {
             "prompt": {
@@ -1742,7 +1742,7 @@
       }
     },
     {
-      "prompt": "Le dessin animé de Zoé commence à 3 h 15 et finit à 3 h 45. Combien de temps dure-t-il ?",
+      "prompt": "Le dessin animé de Zoé commence à 3 h 15 et finit à 3 h 45. Combien de temps dure-t-il ?",
       "visualRows": [],
       "choices": ["15 minutes", "30 minutes", "45 minutes"],
       "answer": "30 minutes",
@@ -1750,7 +1750,7 @@
       "retryFeedback": "Compte les minutes de l’heure du début jusqu’à l’heure de la fin.",
       "variations": [
         {
-          "prompt": "La leçon de piano de Léo commence à 4 h 10 et finit à 4 h 55. Combien de temps dure-t-elle ?",
+          "prompt": "La leçon de piano de Léo commence à 4 h 10 et finit à 4 h 55. Combien de temps dure-t-elle ?",
           "visualRows": [],
           "choices": ["45 minutes", "15 minutes", "30 minutes"],
           "answer": "45 minutes",
@@ -1778,7 +1778,7 @@
           }
         },
         {
-          "prompt": "La promenade de Nina commence à 6 h 30 et finit à 6 h 45. Combien de temps dure-t-elle ?",
+          "prompt": "La promenade de Nina commence à 6 h 30 et finit à 6 h 45. Combien de temps dure-t-elle ?",
           "visualRows": [],
           "choices": ["30 minutes", "45 minutes", "15 minutes"],
           "answer": "15 minutes",
@@ -1806,7 +1806,7 @@
           }
         },
         {
-          "prompt": "Le cours de judo de Tom commence à 8 h 20 et finit à 8 h 50. Combien de temps dure-t-il ?",
+          "prompt": "Le cours de judo de Tom commence à 8 h 20 et finit à 8 h 50. Combien de temps dure-t-il ?",
           "visualRows": [],
           "choices": ["30 minutes", "15 minutes", "45 minutes"],
           "answer": "30 minutes",
@@ -1834,7 +1834,7 @@
           }
         },
         {
-          "prompt": "Le jeu d’Inès commence à 9 h 05 et finit à 9 h 50. Combien de temps dure-t-il ?",
+          "prompt": "Le jeu d’Inès commence à 9 h 05 et finit à 9 h 50. Combien de temps dure-t-il ?",
           "visualRows": [],
           "choices": ["15 minutes", "45 minutes", "30 minutes"],
           "answer": "45 minutes",
