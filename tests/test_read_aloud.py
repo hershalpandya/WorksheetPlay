@@ -2279,7 +2279,25 @@ class BundleTest(unittest.TestCase):
 
     def test_a_recording_changed_after_review_is_refused(self) -> None:
         (self.review / "one.mp3").write_bytes(MP3_FRAME * 4)
-        self.assert_refused("one: the recording changed")
+        self.assert_refused("one: run transcribe")
+
+    def test_a_review_entry_of_another_recording_is_refused(self) -> None:
+        self.write("review.json", {"one": {**self.entry("one"), "sha256": self.sha256("two")}})
+        self.assert_refused("one: approval does not match")
+
+    def test_a_clip_name_that_the_check_refuses_is_refused(self) -> None:
+        for name, words in (
+            ("review.json", self.entry("one")),
+            ("transcripts.json", self.hearing("one", "text")),
+            ("language-check.json", self.hearing("one", "transcript")),
+        ):
+            self.write(name, {"../One": words})
+        (self.review.parent / "One.mp3").write_bytes(self.clips["one"])
+        self.assert_refused("invalid clip key")
+
+    def test_a_clip_for_other_required_words_is_refused(self) -> None:
+        self.manifest.write_text('{"required": {"one": "Ils"}, "clips": {}}', encoding="utf-8")
+        self.assert_refused("one: the app requires other words")
 
     def test_prune_keeps_only_hearings_of_bundled_recordings(self) -> None:
         self.bundle("one")

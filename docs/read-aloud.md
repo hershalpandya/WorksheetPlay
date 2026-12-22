@@ -116,8 +116,8 @@ and review folder through generation, collection and transcription.
    clip that is too long and stops after a second long reading, and `batch-collect` keeps no
    too-long clip and names it for resubmission. When the parent has delegated listening (30 November 2026), a
    clean transcript is the approval: put `Claude (transcript check delegated by the parent)` in `by`.
-   In a [create-game run](../.agents/skills/create-game/SKILL.md), record the independent reviewer in
-   `by` after they review the clip. For manual approvals, have the parent listen to the entire
+   In a [create-game run](../.agents/skills/create-game/SKILL.md), record the independent reviewer as
+   the approver (`--by` in step 4) after they review the clip. For manual approvals, have the parent listen to the entire
    file and confirm the text, pronunciation and absence of noise or music.
 3. **Run the spoken-language check (required before bundling).** A French-hinted transcriber will
    write « elles » even when the audio says English _else_. Run the unhinted 1-clip check:
@@ -174,11 +174,14 @@ and review folder through generation, collection and transcription.
    uv run python scripts/read_aloud.py prune-heard --app "$app"
    ```
 
-   It writes nothing when a clip lacks `transcribe`, lacks or fails `language-check`, or changed
-   after it was recorded. Add `--only <key>` (repeatable) for part of a folder, such as a clip that
+   It writes nothing when a clip lacks `transcribe`, lacks or fails `language-check`, or would be
+   refused by `check`. It does not judge `≠` differences: settle those in the review. A clip of one
+   or two words that still fails `language-check` after a clean retake is the exception: enter it in
+   `manifest.json` by hand, with `"status": "ambiguous-short-word"` and a `note` in its
+   `languageCheck`. Add `--only <key>` (repeatable) for part of a folder, such as a clip that
    someone else approved. Every take that was heard leaves a line in `heard-clips.json`:
-   `prune-heard` drops those of recordings the app does not bundle. Run it once all approved clips
-   are bundled, before committing.
+   `prune-heard` drops those of recordings the app does not bundle. Run it before committing. A
+   review folder keeps its own copy of its hearings, so its clips can still be bundled later.
 
 5. For each clip used by a screen, put its key and exact displayed text in `required` in the same
    manifest. Pass the text's view and that same key to `ReadAloudSpeakers.add`, which puts a 🔊

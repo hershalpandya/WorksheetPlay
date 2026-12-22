@@ -206,8 +206,8 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    flags, and the app's language review skill (_Read-aloud verification_ section). Collect every
    failed clip of the run first, then record them again in one batch with the stronger voice model
    (`--model gemini-3.8-flash-tts`), two takes each, and keep the take that passes. Record the
-   approving agent in the source review. Bundle the approved clips with `read_aloud.py bundle`, which
-   records the approver in the audio manifest, then use the [presentation fields](../../../docs/read-aloud.md#worksheet-presentation)
+   approving agent in the source review. Bundle the approved clips with `read_aloud.py bundle --by`,
+   naming that agent, then use the [presentation fields](../../../docs/read-aloud.md#worksheet-presentation)
    to bind the approved clips to their exact text, including choice keys in displayed order.
 4. **Play each game once.** Save the definition with its clip references as a new revision, run the
    layout check on it again, rebuild, and play every game with the
