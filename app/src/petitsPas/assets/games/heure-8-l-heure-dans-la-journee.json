@@ -1,0 +1,1899 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "heure-8-l-heure-dans-la-journee",
+  "revision": 3,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "L’heure 8 : l’heure dans la journée",
+  "objective": "Lire l’heure du matin, de l’après-midi et du soir, en comptant jusqu’à 24 heures, et trouver des durées de la vie de tous les jours.",
+  "instructions": "Le matin dure jusqu’à midi. Ensuite viennent l’après-midi, puis le soir. Après midi, on continue de compter : 13 h, 14 h, 15 h…",
+  "workedExample": "Exemple : 11 heures du soir, c’est 23 h, car 11 + 12 = 23. Pour lire 23 h sur l’horloge, on enlève 12.",
+  "completionMessage": "Bravo, tu as lu l’heure dans la journée et tu as trouvé des durées.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 7,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["time"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Regarde l’horloge. C’est l’heure où Zoé se lève pour aller à l’école. Quelle heure est-ce ?",
+      "visualRows": [],
+      "choices": [
+        "7 heures de l’après-midi",
+        "7 heures du matin",
+        "7 heures du soir"
+      ],
+      "answer": "7 heures du matin",
+      "correctFeedback": "Oui, 7 heures du matin. Tu as lu la petite aiguille et pensé à ce que fait Zoé.",
+      "retryFeedback": "Regarde la petite aiguille, puis pense à ce que fait Zoé. À quel moment de la journée le fait-on ?",
+      "picture": {
+        "art": "diagrams/horloge-07-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. C’est l’heure où Léo prend son goûter, après l’école. Quelle heure est-ce ?",
+          "visualRows": [],
+          "choices": [
+            "4 heures du matin",
+            "5 heures de l’après-midi",
+            "4 heures de l’après-midi"
+          ],
+          "answer": "4 heures de l’après-midi",
+          "correctFeedback": "Oui, 4 heures de l’après-midi. Tu as lu la petite aiguille et pensé à ce que fait Léo.",
+          "retryFeedback": "Regarde la petite aiguille, puis pense à ce que fait Léo. À quel moment de la journée le fait-on ?",
+          "picture": {
+            "art": "diagrams/horloge-04-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-1b"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-1b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-1b"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. C’est l’heure où Nina va se coucher. Quelle heure est-ce ?",
+          "visualRows": [],
+          "choices": [
+            "8 heures du matin",
+            "8 heures du soir",
+            "8 heures de l’après-midi"
+          ],
+          "answer": "8 heures du soir",
+          "correctFeedback": "Oui, 8 heures du soir. Tu as lu la petite aiguille et pensé à ce que fait Nina.",
+          "retryFeedback": "Regarde la petite aiguille, puis pense à ce que fait Nina. À quel moment de la journée le fait-on ?",
+          "picture": {
+            "art": "diagrams/horloge-08-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-1c"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-1c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-1c"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. C’est l’heure où Tom est en récréation, avant le repas de midi. Quelle heure est-ce ?",
+          "visualRows": [],
+          "choices": [
+            "10 heures de l’après-midi",
+            "10 heures du soir",
+            "10 heures du matin"
+          ],
+          "answer": "10 heures du matin",
+          "correctFeedback": "Oui, 10 heures du matin. Tu as lu la petite aiguille et pensé à ce que fait Tom.",
+          "retryFeedback": "Regarde la petite aiguille, puis pense à ce que fait Tom. À quel moment de la journée le fait-on ?",
+          "picture": {
+            "art": "diagrams/horloge-10-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-1d"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-1d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-1d"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. C’est l’heure où Chloé a cours de gym, après le temps de midi. Quelle heure est-ce ?",
+          "visualRows": [],
+          "choices": [
+            "2 heures de la nuit",
+            "2 heures du soir",
+            "2 heures de l’après-midi"
+          ],
+          "answer": "2 heures de l’après-midi",
+          "correctFeedback": "Oui, 2 heures de l’après-midi. Tu as lu la petite aiguille et pensé à ce que fait Chloé.",
+          "retryFeedback": "Regarde la petite aiguille, puis pense à ce que fait Chloé. À quel moment de la journée le fait-on ?",
+          "picture": {
+            "art": "diagrams/horloge-02-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-1e"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-1e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-1e"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-prompt-1a"
+        },
+        "choice-1": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-1a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-1a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-1a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-right-1a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-hint-1a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Il est plus de midi : on ajoute 12. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": ["9 h", "13 h", "15 h"],
+      "answer": "15 h",
+      "correctFeedback": "Oui, 3 + 12 = 15. Tu as ajouté 12 à l’heure de l’horloge.",
+      "retryFeedback": "Lis la petite aiguille. Ajoute 12 à son nombre.",
+      "picture": {
+        "art": "diagrams/horloge-03-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Il est plus de midi : on ajoute 12. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": ["17 h", "7 h", "15 h"],
+          "answer": "17 h",
+          "correctFeedback": "Oui, 5 + 12 = 17. Tu as ajouté 12 à l’heure de l’horloge.",
+          "retryFeedback": "Lis la petite aiguille. Ajoute 12 à son nombre.",
+          "picture": {
+            "art": "diagrams/horloge-05-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-2a"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-2b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-2b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-2b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Il est plus de midi : on ajoute 12. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": ["8 h", "14 h", "16 h"],
+          "answer": "16 h",
+          "correctFeedback": "Oui, 4 + 12 = 16. Tu as ajouté 12 à l’heure de l’horloge.",
+          "retryFeedback": "Lis la petite aiguille. Ajoute 12 à son nombre.",
+          "picture": {
+            "art": "diagrams/horloge-04-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-2a"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-2c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-2c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-2c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-2c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Il est plus de midi : on ajoute 12. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": ["14 h", "10 h", "12 h"],
+          "answer": "14 h",
+          "correctFeedback": "Oui, 2 + 12 = 14. Tu as ajouté 12 à l’heure de l’horloge.",
+          "retryFeedback": "Lis la petite aiguille. Ajoute 12 à son nombre.",
+          "picture": {
+            "art": "diagrams/horloge-02-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-2a"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-2c2"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-2d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-2d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-2d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Il est plus de midi : on ajoute 12. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": ["5 h", "17 h", "19 h"],
+          "answer": "19 h",
+          "correctFeedback": "Oui, 7 + 12 = 19. Tu as ajouté 12 à l’heure de l’horloge.",
+          "retryFeedback": "Lis la petite aiguille. Ajoute 12 à son nombre.",
+          "picture": {
+            "art": "diagrams/horloge-07-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-2a"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-2e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-2b1"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-2e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-2e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-2a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-prompt-2a"
+        },
+        "choice-1": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-2a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-2a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-2a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-right-2a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-hint-2a"
+        }
+      }
+    },
+    {
+      "prompt": "Après midi, on enlève 12 pour lire l’horloge. Quelle horloge montre 14 h ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 1",
+      "correctFeedback": "Oui, 14 − 12 = 2. Tu as enlevé 12 et trouvé l’horloge 1.",
+      "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche cette heure sur chaque horloge.",
+      "picture": {
+        "art": "diagrams/horloges-02-00-04-00-10-00",
+        "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Après midi, on enlève 12 pour lire l’horloge. Quelle horloge montre 16 h ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, 16 − 12 = 4. Tu as enlevé 12 et trouvé l’horloge 2.",
+          "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche cette heure sur chaque horloge.",
+          "picture": {
+            "art": "diagrams/horloges-06-00-04-00-08-00",
+            "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-3b"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-3b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Après midi, on enlève 12 pour lire l’horloge. Quelle horloge montre 19 h ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 1",
+          "correctFeedback": "Oui, 19 − 12 = 7. Tu as enlevé 12 et trouvé l’horloge 1.",
+          "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche cette heure sur chaque horloge.",
+          "picture": {
+            "art": "diagrams/horloges-07-00-09-00-05-00",
+            "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-3c"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-3c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Après midi, on enlève 12 pour lire l’horloge. Quelle horloge montre 15 h ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, 15 − 12 = 3. Tu as enlevé 12 et trouvé l’horloge 2.",
+          "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche cette heure sur chaque horloge.",
+          "picture": {
+            "art": "diagrams/horloges-05-00-03-00-09-00",
+            "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-3d"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-3d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Après midi, on enlève 12 pour lire l’horloge. Quelle horloge montre 21 h ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, 21 − 12 = 9. Tu as enlevé 12 et trouvé l’horloge 2.",
+          "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche cette heure sur chaque horloge.",
+          "picture": {
+            "art": "diagrams/horloges-03-00-09-00-01-00",
+            "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-3e"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-3e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-3a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-prompt-3a"
+        },
+        "choice-1": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-right-3a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-hint-3a"
+        }
+      }
+    },
+    {
+      "prompt": "Cet écran compte les heures jusqu’à 24. Quelle heure est-ce sur une horloge à aiguilles ?",
+      "visualRows": [],
+      "choices": [
+        "3 heures du matin",
+        "3 heures de l’après-midi",
+        "5 heures de l’après-midi"
+      ],
+      "answer": "3 heures de l’après-midi",
+      "correctFeedback": "Oui, 15 − 12 = 3 : 3 heures de l’après-midi. Tu as enlevé 12.",
+      "retryFeedback": "Regarde le nombre de l’écran. S’il est plus grand que 12, enlève 12. Choisis ensuite le moment de la journée.",
+      "picture": {
+        "art": "diagrams/ecran-15-00",
+        "description": "Un écran numérique qui affiche une heure."
+      },
+      "variations": [
+        {
+          "prompt": "Cet écran compte les heures jusqu’à 24. Quelle heure est-ce sur une horloge à aiguilles ?",
+          "visualRows": [],
+          "choices": [
+            "8 heures du soir",
+            "8 heures du matin",
+            "10 heures du soir"
+          ],
+          "answer": "8 heures du soir",
+          "correctFeedback": "Oui, 20 − 12 = 8 : 8 heures du soir. Tu as enlevé 12.",
+          "retryFeedback": "Regarde le nombre de l’écran. S’il est plus grand que 12, enlève 12. Choisis ensuite le moment de la journée.",
+          "picture": {
+            "art": "diagrams/ecran-20-00",
+            "description": "Un écran numérique qui affiche une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1c2"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1c1"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1d2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-4b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Cet écran compte les heures jusqu’à 24. Quelle heure est-ce sur une horloge à aiguilles ?",
+          "visualRows": [],
+          "choices": [
+            "7 heures du matin",
+            "9 heures du soir",
+            "7 heures du soir"
+          ],
+          "answer": "7 heures du soir",
+          "correctFeedback": "Oui, 19 − 12 = 7 : 7 heures du soir. Tu as enlevé 12.",
+          "retryFeedback": "Regarde le nombre de l’écran. S’il est plus grand que 12, enlève 12. Choisis ensuite le moment de la journée.",
+          "picture": {
+            "art": "diagrams/ecran-19-00",
+            "description": "Un écran numérique qui affiche une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1a2"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-4c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-4c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Cet écran compte les heures jusqu’à 24. Quelle heure est-ce sur une horloge à aiguilles ?",
+          "visualRows": [],
+          "choices": [
+            "2 heures du matin",
+            "2 heures de l’après-midi",
+            "4 heures de l’après-midi"
+          ],
+          "answer": "2 heures de l’après-midi",
+          "correctFeedback": "Oui, 14 − 12 = 2 : 2 heures de l’après-midi. Tu as enlevé 12.",
+          "retryFeedback": "Regarde le nombre de l’écran. S’il est plus grand que 12, enlève 12. Choisis ensuite le moment de la journée.",
+          "picture": {
+            "art": "diagrams/ecran-14-00",
+            "description": "Un écran numérique qui affiche une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-4d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1e3"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-4d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Cet écran compte les heures jusqu’à 24. Quelle heure est-ce sur une horloge à aiguilles ?",
+          "visualRows": [],
+          "choices": [
+            "6 heures du soir",
+            "6 heures du matin",
+            "8 heures du soir"
+          ],
+          "answer": "6 heures du soir",
+          "correctFeedback": "Oui, 18 − 12 = 6 : 6 heures du soir. Tu as enlevé 12.",
+          "retryFeedback": "Regarde le nombre de l’écran. S’il est plus grand que 12, enlève 12. Choisis ensuite le moment de la journée.",
+          "picture": {
+            "art": "diagrams/ecran-18-00",
+            "description": "Un écran numérique qui affiche une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-4e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-4e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-1c2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-4e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-4a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-prompt-4a"
+        },
+        "choice-1": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-4a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-4a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-1b2"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-right-4a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-hint-4a"
+        }
+      }
+    },
+    {
+      "prompt": "Un écran compte les heures jusqu’à 24. Il est 9 heures du soir. Que montre-t-il ?",
+      "visualRows": [],
+      "choices": ["9:00", "19:00", "21:00"],
+      "answer": "21:00",
+      "correctFeedback": "Oui, 9 + 12 = 21. L’écran montre 21:00.",
+      "retryFeedback": "Après midi, on ajoute 12 à l’heure de l’horloge.",
+      "variations": [
+        {
+          "prompt": "Un écran compte les heures jusqu’à 24. Il est 4 heures de l’après-midi. Que montre-t-il ?",
+          "visualRows": [],
+          "choices": ["16:00", "4:00", "14:00"],
+          "answer": "16:00",
+          "correctFeedback": "Oui, 4 + 12 = 16. L’écran montre 16:00.",
+          "retryFeedback": "Après midi, on ajoute 12 à l’heure de l’horloge.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-5b"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-5b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-5b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-5b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-5b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Un écran compte les heures jusqu’à 24. Il est 10 heures du soir. Que montre-t-il ?",
+          "visualRows": [],
+          "choices": ["10:00", "22:00", "20:00"],
+          "answer": "22:00",
+          "correctFeedback": "Oui, 10 + 12 = 22. L’écran montre 22:00.",
+          "retryFeedback": "Après midi, on ajoute 12 à l’heure de l’horloge.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-5c"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-5c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-5c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-5c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-5c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Un écran compte les heures jusqu’à 24. Il est 5 heures de l’après-midi. Que montre-t-il ?",
+          "visualRows": [],
+          "choices": ["5:00", "15:00", "17:00"],
+          "answer": "17:00",
+          "correctFeedback": "Oui, 5 + 12 = 17. L’écran montre 17:00.",
+          "retryFeedback": "Après midi, on ajoute 12 à l’heure de l’horloge.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-5d"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-5d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-5d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-5d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-5d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Un écran compte les heures jusqu’à 24. Il est 7 heures du soir. Que montre-t-il ?",
+          "visualRows": [],
+          "choices": ["19:00", "7:00", "17:00"],
+          "answer": "19:00",
+          "correctFeedback": "Oui, 7 + 12 = 19. L’écran montre 19:00.",
+          "retryFeedback": "Après midi, on ajoute 12 à l’heure de l’horloge.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-5e"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-5a2"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-5e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-5d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-5e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-5a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-prompt-5a"
+        },
+        "choice-1": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-5a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-5a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-5a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-right-5a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-hint-5a"
+        }
+      }
+    },
+    {
+      "prompt": "Une heure, c’est 60 minutes. Complète : une demi-heure, c’est … minutes.",
+      "visualRows": [],
+      "choices": ["30", "15", "60"],
+      "answer": "30",
+      "correctFeedback": "Oui, une demi-heure, c’est la moitié de 60 minutes : 30 minutes.",
+      "retryFeedback": "Une heure, c’est 60 minutes. Partage 60 en deux parts, ou en quatre parts.",
+      "variations": [
+        {
+          "prompt": "Une heure, c’est 60 minutes. Complète : un quart d’heure, c’est … minutes.",
+          "visualRows": [],
+          "choices": ["30", "15", "60"],
+          "answer": "15",
+          "correctFeedback": "Oui, un quart d’heure, c’est 15 minutes : quatre quarts d’heure font 60 minutes.",
+          "retryFeedback": "Une heure, c’est 60 minutes. Partage 60 en deux parts, ou en quatre parts.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-6b"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-6a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-6b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Une heure, c’est 60 minutes. Complète : Tom joue pendant une demi-heure. Cela fait … minutes.",
+          "visualRows": [],
+          "choices": ["15", "45", "30"],
+          "answer": "30",
+          "correctFeedback": "Oui, une demi-heure, c’est la moitié de 60 minutes : 30 minutes.",
+          "retryFeedback": "Une heure, c’est 60 minutes. Partage 60 en deux parts, ou en quatre parts.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-6c"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-6a2"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-6c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-6a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-6a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Une heure, c’est 60 minutes. Complète : Nina lit pendant un quart d’heure. Cela fait … minutes.",
+          "visualRows": [],
+          "choices": ["30", "15", "45"],
+          "answer": "15",
+          "correctFeedback": "Oui, un quart d’heure, c’est 15 minutes : quatre quarts d’heure font 60 minutes.",
+          "retryFeedback": "Une heure, c’est 60 minutes. Partage 60 en deux parts, ou en quatre parts.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-6d"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-6c2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-6b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Une heure, c’est 60 minutes. Complète : Léa chante pendant une demi-heure. Cela fait … minutes.",
+          "visualRows": [],
+          "choices": ["15", "60", "30"],
+          "answer": "30",
+          "correctFeedback": "Oui, une demi-heure, c’est la moitié de 60 minutes : 30 minutes.",
+          "retryFeedback": "Une heure, c’est 60 minutes. Partage 60 en deux parts, ou en quatre parts.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-6e"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-6a2"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-6a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-6a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-6a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-6a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-prompt-6a"
+        },
+        "choice-1": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-6a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-6a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-6a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-right-6a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-hint-6a"
+        }
+      }
+    },
+    {
+      "prompt": "Combien de temps faut-il pour se brosser les dents ?",
+      "visualRows": [],
+      "choices": ["2 heures", "20 minutes", "2 minutes"],
+      "answer": "2 minutes",
+      "correctFeedback": "Oui, 2 minutes pour se brosser les dents.",
+      "retryFeedback": "Imagine ce moment. Est-ce très court, assez long ou très long ?",
+      "variations": [
+        {
+          "prompt": "Combien de temps dure une récréation à l’école ?",
+          "visualRows": [],
+          "choices": ["15 minutes", "15 heures", "2 minutes"],
+          "answer": "15 minutes",
+          "correctFeedback": "Oui, 15 minutes pour une récréation.",
+          "retryFeedback": "Imagine ce moment. Est-ce très court, assez long ou très long ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-7b"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-7b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Combien de temps dort un enfant pendant la nuit ?",
+          "visualRows": [],
+          "choices": ["10 minutes", "10 heures", "1 heure"],
+          "answer": "10 heures",
+          "correctFeedback": "Oui, 10 heures pour dormir la nuit.",
+          "retryFeedback": "Imagine ce moment. Est-ce très court, assez long ou très long ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-7c"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-7c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Combien de temps dure un épisode de dessin animé ?",
+          "visualRows": [],
+          "choices": ["20 heures", "2 minutes", "20 minutes"],
+          "answer": "20 minutes",
+          "correctFeedback": "Oui, 20 minutes pour un épisode de dessin animé.",
+          "retryFeedback": "Imagine ce moment. Est-ce très court, assez long ou très long ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-7d"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-7d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Combien de temps dure une leçon de natation ?",
+          "visualRows": [],
+          "choices": ["30 heures", "30 minutes", "3 minutes"],
+          "answer": "30 minutes",
+          "correctFeedback": "Oui, 30 minutes pour une leçon de natation.",
+          "retryFeedback": "Imagine ce moment. Est-ce très court, assez long ou très long ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-7e"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-7e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-7a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-prompt-7a"
+        },
+        "choice-1": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-7a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-7a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-7a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-right-7a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-hint-7a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde les deux horloges. Zoé dessine de l’horloge 1 à l’horloge 2. Combien de temps cela dure-t-il ?",
+      "visualRows": [],
+      "choices": ["6 minutes", "30 minutes", "60 minutes"],
+      "answer": "30 minutes",
+      "correctFeedback": "Oui, 6 fois 5 minutes : 6 × 5 = 30.",
+      "retryFeedback": "Compte de 5 en 5, de la grande aiguille de l’horloge 1 jusqu’à celle de l’horloge 2.",
+      "picture": {
+        "art": "diagrams/horloges-04-00-04-30",
+        "description": "Deux horloges numérotées 1 et 2, chacune avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les deux horloges. Léo lit de l’horloge 1 à l’horloge 2. Combien de temps cela dure-t-il ?",
+          "visualRows": [],
+          "choices": ["15 minutes", "3 minutes", "30 minutes"],
+          "answer": "15 minutes",
+          "correctFeedback": "Oui, 3 fois 5 minutes : 3 × 5 = 15.",
+          "retryFeedback": "Compte de 5 en 5, de la grande aiguille de l’horloge 1 jusqu’à celle de l’horloge 2.",
+          "picture": {
+            "art": "diagrams/horloges-06-00-06-15",
+            "description": "Deux horloges numérotées 1 et 2, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-8b"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7e3"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7e2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-8b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les deux horloges. Nina joue de l’horloge 1 à l’horloge 2. Combien de temps cela dure-t-il ?",
+          "visualRows": [],
+          "choices": ["9 minutes", "15 minutes", "45 minutes"],
+          "answer": "45 minutes",
+          "correctFeedback": "Oui, 9 fois 5 minutes : 9 × 5 = 45.",
+          "retryFeedback": "Compte de 5 en 5, de la grande aiguille de l’horloge 1 jusqu’à celle de l’horloge 2.",
+          "picture": {
+            "art": "diagrams/horloges-07-00-07-45",
+            "description": "Deux horloges numérotées 1 et 2, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-8c"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-8c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7b1"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-8c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-8c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les deux horloges. Tom range sa chambre de l’horloge 1 à l’horloge 2. Combien de temps cela dure-t-il ?",
+          "visualRows": [],
+          "choices": ["3 minutes", "15 minutes", "45 minutes"],
+          "answer": "15 minutes",
+          "correctFeedback": "Oui, 3 fois 5 minutes : 3 × 5 = 15.",
+          "retryFeedback": "Compte de 5 en 5, de la grande aiguille de l’horloge 1 jusqu’à celle de l’horloge 2.",
+          "picture": {
+            "art": "diagrams/horloges-05-00-05-15",
+            "description": "Deux horloges numérotées 1 et 2, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-8d"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7e3"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7b1"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-8c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-8b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les deux horloges. Inès peint de l’horloge 1 à l’horloge 2. Combien de temps cela dure-t-il ?",
+          "visualRows": [],
+          "choices": ["45 minutes", "9 minutes", "30 minutes"],
+          "answer": "45 minutes",
+          "correctFeedback": "Oui, 9 fois 5 minutes : 9 × 5 = 45.",
+          "retryFeedback": "Compte de 5 en 5, de la grande aiguille de l’horloge 1 jusqu’à celle de l’horloge 2.",
+          "picture": {
+            "art": "diagrams/horloges-11-00-11-45",
+            "description": "Deux horloges numérotées 1 et 2, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-8e"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-8c3"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-8c1"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7e2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-8c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-8a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-prompt-8a"
+        },
+        "choice-1": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-8a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-7e2"
+        },
+        "choice-3": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-8a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-right-8a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-hint-8a"
+        }
+      }
+    },
+    {
+      "prompt": "Léo commence à jouer à 4 heures. Cela dure une demi-heure. Quelle horloge montre la fin ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 3",
+      "correctFeedback": "Oui, 4 heures plus une demi-heure, c’est 4 h 30. Tu as compté la durée depuis le début.",
+      "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
+      "picture": {
+        "art": "diagrams/horloges-04-15-05-00-04-30",
+        "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Nina commence à lire à 5 heures. Cela dure un quart d’heure. Quelle horloge montre la fin ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 1",
+          "correctFeedback": "Oui, 5 heures plus un quart d’heure, c’est 5 h 15. Tu as compté la durée depuis le début.",
+          "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
+          "picture": {
+            "art": "diagrams/horloges-05-15-05-30-06-00",
+            "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-9b"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-9b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Tom commence à dessiner à 9 heures. Cela dure une demi-heure. Quelle horloge montre la fin ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, 9 heures plus une demi-heure, c’est 9 h 30. Tu as compté la durée depuis le début.",
+          "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
+          "picture": {
+            "art": "diagrams/horloges-09-15-09-30-10-00",
+            "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-9c"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-9c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Zoé commence à chanter à 8 heures. Cela dure un quart d’heure. Quelle horloge montre la fin ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, 8 heures plus un quart d’heure, c’est 8 h 15. Tu as compté la durée depuis le début.",
+          "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
+          "picture": {
+            "art": "diagrams/horloges-08-30-08-15-09-00",
+            "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-9d"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-9d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Inès commence à nager à 10 heures. Cela dure une demi-heure. Quelle horloge montre la fin ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, 10 heures plus une demi-heure, c’est 10 h 30. Tu as compté la durée depuis le début.",
+          "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
+          "picture": {
+            "art": "diagrams/horloges-10-15-11-00-10-30",
+            "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-9e"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-9e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-9a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-prompt-9a"
+        },
+        "choice-1": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-3a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-right-9a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-hint-9a"
+        }
+      }
+    },
+    {
+      "prompt": "Il est 4 heures juste. Une demi-heure passe. Sur quel nombre est la grande aiguille ?",
+      "visualRows": [],
+      "choices": ["sur le 3", "sur le 6", "sur le 12"],
+      "answer": "sur le 6",
+      "correctFeedback": "Oui, une demi-heure, c’est 30 minutes : la grande aiguille est sur le 6. Tu as compté de 5 en 5.",
+      "retryFeedback": "Compte les minutes de la durée. D’un nombre au suivant, la grande aiguille avance de 5 minutes.",
+      "variations": [
+        {
+          "prompt": "Il est 5 heures juste. Un quart d’heure passe. Sur quel nombre est la grande aiguille ?",
+          "visualRows": [],
+          "choices": ["sur le 3", "sur le 6", "sur le 12"],
+          "answer": "sur le 3",
+          "correctFeedback": "Oui, un quart d’heure, c’est 15 minutes : la grande aiguille est sur le 3. Tu as compté de 5 en 5.",
+          "retryFeedback": "Compte les minutes de la durée. D’un nombre au suivant, la grande aiguille avance de 5 minutes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-10b"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-10a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-10a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-10a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-10b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Il est 9 heures juste. Une demi-heure passe. Sur quel nombre est la grande aiguille ?",
+          "visualRows": [],
+          "choices": ["sur le 3", "sur le 9", "sur le 6"],
+          "answer": "sur le 6",
+          "correctFeedback": "Oui, une demi-heure, c’est 30 minutes : la grande aiguille est sur le 6. Tu as compté de 5 en 5.",
+          "retryFeedback": "Compte les minutes de la durée. D’un nombre au suivant, la grande aiguille avance de 5 minutes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-10c"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-10a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-10c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-10a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-10a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Il est 8 heures juste. Un quart d’heure passe. Sur quel nombre est la grande aiguille ?",
+          "visualRows": [],
+          "choices": ["sur le 6", "sur le 9", "sur le 3"],
+          "answer": "sur le 3",
+          "correctFeedback": "Oui, un quart d’heure, c’est 15 minutes : la grande aiguille est sur le 3. Tu as compté de 5 en 5.",
+          "retryFeedback": "Compte les minutes de la durée. D’un nombre au suivant, la grande aiguille avance de 5 minutes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-10d"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-10a2"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-10c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-10a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-10b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Il est 11 heures juste. Une demi-heure passe. Sur quel nombre est la grande aiguille ?",
+          "visualRows": [],
+          "choices": ["sur le 6", "sur le 3", "sur le 12"],
+          "answer": "sur le 6",
+          "correctFeedback": "Oui, une demi-heure, c’est 30 minutes : la grande aiguille est sur le 6. Tu as compté de 5 en 5.",
+          "retryFeedback": "Compte les minutes de la durée. D’un nombre au suivant, la grande aiguille avance de 5 minutes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-10e"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-10a2"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-10a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-10a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-10a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-10a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-prompt-10a"
+        },
+        "choice-1": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-10a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-10a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-10a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-right-10a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-hint-10a"
+        }
+      }
+    },
+    {
+      "prompt": "Le goûter de Tom commence à 4 heures. Il dure un quart d’heure. À quelle heure finit-il ?",
+      "visualRows": [],
+      "choices": ["4 h 30", "4 h 15", "5 h 15"],
+      "answer": "4 h 15",
+      "correctFeedback": "Oui, il finit à 4 h 15. Tu as ajouté les minutes à l’heure du début.",
+      "retryFeedback": "Ajoute les minutes à l’heure du début, sans changer l’heure.",
+      "variations": [
+        {
+          "prompt": "Le cours de dessin de Nina commence à 2 heures. Il dure une demi-heure. À quelle heure finit-il ?",
+          "visualRows": [],
+          "choices": ["2 h 15", "3 h 30", "2 h 30"],
+          "answer": "2 h 30",
+          "correctFeedback": "Oui, il finit à 2 h 30. Tu as ajouté les minutes à l’heure du début.",
+          "retryFeedback": "Ajoute les minutes à l’heure du début, sans changer l’heure.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-11b"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-11b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-11b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-11b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-11b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Le bain de Léa commence à 7 heures. Il dure une demi-heure. À quelle heure finit-il ?",
+          "visualRows": [],
+          "choices": ["7 h 30", "7 h 15", "8 h 30"],
+          "answer": "7 h 30",
+          "correctFeedback": "Oui, il finit à 7 h 30. Tu as ajouté les minutes à l’heure du début.",
+          "retryFeedback": "Ajoute les minutes à l’heure du début, sans changer l’heure.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-11c"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-11c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-11c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-11c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-11c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "La lecture de Samir commence à 3 heures. Elle dure un quart d’heure. À quelle heure finit-elle ?",
+          "visualRows": [],
+          "choices": ["3 h 30", "4 h 15", "3 h 15"],
+          "answer": "3 h 15",
+          "correctFeedback": "Oui, elle finit à 3 h 15. Tu as ajouté les minutes à l’heure du début.",
+          "retryFeedback": "Ajoute les minutes à l’heure du début, sans changer l’heure.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-11d"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-11b2"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-11a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-11d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-11d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Le cours de gym d’Inès commence à 10 heures. Il dure une demi-heure. À quelle heure finit-il ?",
+          "visualRows": [],
+          "choices": ["10 h 15", "10 h 30", "11 h 30"],
+          "answer": "10 h 30",
+          "correctFeedback": "Oui, il finit à 10 h 30. Tu as ajouté les minutes à l’heure du début.",
+          "retryFeedback": "Ajoute les minutes à l’heure du début, sans changer l’heure.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-11e"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-11e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-11e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-11e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-11e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-11a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-prompt-11a"
+        },
+        "choice-1": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-11a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-11a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-11a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-right-11a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-hint-11a"
+        }
+      }
+    },
+    {
+      "prompt": "Le dessin animé de Zoé commence à 3 h 15 et finit à 3 h 45. Combien de temps dure-t-il ?",
+      "visualRows": [],
+      "choices": ["15 minutes", "30 minutes", "45 minutes"],
+      "answer": "30 minutes",
+      "correctFeedback": "Oui, 30 minutes. Tu as compté depuis l’heure du début jusqu’à l’heure de la fin.",
+      "retryFeedback": "Compte les minutes de l’heure du début jusqu’à l’heure de la fin.",
+      "variations": [
+        {
+          "prompt": "La leçon de piano de Léo commence à 4 h 10 et finit à 4 h 55. Combien de temps dure-t-elle ?",
+          "visualRows": [],
+          "choices": ["45 minutes", "15 minutes", "30 minutes"],
+          "answer": "45 minutes",
+          "correctFeedback": "Oui, 45 minutes. Tu as compté depuis l’heure du début jusqu’à l’heure de la fin.",
+          "retryFeedback": "Compte les minutes de l’heure du début jusqu’à l’heure de la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-12b"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-8c3"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7b1"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7e2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-12b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "La promenade de Nina commence à 6 h 30 et finit à 6 h 45. Combien de temps dure-t-elle ?",
+          "visualRows": [],
+          "choices": ["30 minutes", "45 minutes", "15 minutes"],
+          "answer": "15 minutes",
+          "correctFeedback": "Oui, 15 minutes. Tu as compté depuis l’heure du début jusqu’à l’heure de la fin.",
+          "retryFeedback": "Compte les minutes de l’heure du début jusqu’à l’heure de la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-12c"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7e2"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-8c3"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7b1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-12c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Le cours de judo de Tom commence à 8 h 20 et finit à 8 h 50. Combien de temps dure-t-il ?",
+          "visualRows": [],
+          "choices": ["30 minutes", "15 minutes", "45 minutes"],
+          "answer": "30 minutes",
+          "correctFeedback": "Oui, 30 minutes. Tu as compté depuis l’heure du début jusqu’à l’heure de la fin.",
+          "retryFeedback": "Compte les minutes de l’heure du début jusqu’à l’heure de la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-12d"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7e2"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7b1"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-8c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-12a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Le jeu d’Inès commence à 9 h 05 et finit à 9 h 50. Combien de temps dure-t-il ?",
+          "visualRows": [],
+          "choices": ["15 minutes", "45 minutes", "30 minutes"],
+          "answer": "45 minutes",
+          "correctFeedback": "Oui, 45 minutes. Tu as compté depuis l’heure du début jusqu’à l’heure de la fin.",
+          "retryFeedback": "Compte les minutes de l’heure du début jusqu’à l’heure de la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-prompt-12e"
+            },
+            "choice-1": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-8c3"
+            },
+            "choice-3": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-choice-7e2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-right-12b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-8-l-heure-dans-la-journee-hint-12a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-prompt-12a"
+        },
+        "choice-1": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-7b1"
+        },
+        "choice-2": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-7e2"
+        },
+        "choice-3": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-choice-8c3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-right-12a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-8-l-heure-dans-la-journee-hint-12a"
+        }
+      }
+    }
+  ],
+  "story": {
+    "intro": "Aide l’escargot à suivre les heures d’une journée, du matin jusqu’au soir.",
+    "ending": "Bravo, l’escargot a suivi les heures de toute la journée !"
+  },
+  "presentation": {
+    "workedExample": {
+      "clip": "game-heure-8-l-heure-dans-la-journee-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-heure-8-l-heure-dans-la-journee-completion"
+    }
+  }
+}

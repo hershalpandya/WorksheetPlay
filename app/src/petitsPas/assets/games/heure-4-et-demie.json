@@ -1,0 +1,1972 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "heure-4-et-demie",
+  "revision": 3,
+  "year": "P2",
+  "type": "tap-to-choose",
+  "title": "L’heure 4 : et demie",
+  "objective": "Lire l’heure « et demie » : la grande aiguille est sur le 6.",
+  "instructions": "La grande aiguille fait un demi-tour : du 12 au 6. C’est une demi-heure, 30 minutes. La petite aiguille a dépassé un nombre : c’est l’heure. On dit « et demie ». Avec midi, on dit « midi et demi ». Touche la bonne réponse.",
+  "workedExample": "Exemple : la grande aiguille est sur le 6. La petite aiguille a dépassé le 10. Il est dix heures et demie. Sur un écran, 10:30 se lit dix heures trente.",
+  "completionMessage": "Bravo, tu as lu l’heure quand la grande aiguille est sur le 6.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 7,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["time"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Regarde la partie colorée de l’horloge. C’est le chemin de la grande aiguille. Cela dure combien de minutes ?",
+      "visualRows": [],
+      "choices": ["6 minutes", "30 minutes", "60 minutes"],
+      "answer": "30 minutes",
+      "correctFeedback": "Oui, un demi-tour de la grande aiguille, c’est 30 minutes.",
+      "retryFeedback": "Un tour entier, c’est 60 minutes. La partie colorée est la moitié du tour.",
+      "picture": {
+        "art": "diagrams/horloge-part-30-02-30",
+        "description": "Une horloge avec une petite et une grande aiguille. Une partie du cadran est colorée à partir du 12."
+      },
+      "variations": [
+        {
+          "prompt": "La grande aiguille a suivi la partie colorée. Cela dure combien de minutes ?",
+          "visualRows": [],
+          "choices": ["60 minutes", "15 minutes", "30 minutes"],
+          "answer": "30 minutes",
+          "correctFeedback": "Oui, un demi-tour de la grande aiguille, c’est 30 minutes.",
+          "retryFeedback": "Un tour entier, c’est 60 minutes. La partie colorée est la moitié du tour.",
+          "picture": {
+            "art": "diagrams/horloge-part-30-05-30",
+            "description": "Une horloge avec une petite et une grande aiguille. Une partie du cadran est colorée à partir du 12."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-1b"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-1a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-1b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-1a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-1a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "La partie colorée montre le temps qui passe. Cela dure combien de minutes ?",
+          "visualRows": [],
+          "choices": ["6 minutes", "30 minutes", "15 minutes"],
+          "answer": "30 minutes",
+          "correctFeedback": "Oui, un demi-tour de la grande aiguille, c’est 30 minutes.",
+          "retryFeedback": "Un tour entier, c’est 60 minutes. La partie colorée est la moitié du tour.",
+          "picture": {
+            "art": "diagrams/horloge-part-30-10-30",
+            "description": "Une horloge avec une petite et une grande aiguille. Une partie du cadran est colorée à partir du 12."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-1c"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-1a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-1a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-1b2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-1a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la partie colorée de l’horloge. La grande aiguille met combien de minutes pour faire ce chemin ?",
+          "visualRows": [],
+          "choices": ["15 minutes", "60 minutes", "30 minutes"],
+          "answer": "30 minutes",
+          "correctFeedback": "Oui, un demi-tour de la grande aiguille, c’est 30 minutes.",
+          "retryFeedback": "Un tour entier, c’est 60 minutes. La partie colorée est la moitié du tour.",
+          "picture": {
+            "art": "diagrams/horloge-part-30-03-30",
+            "description": "Une horloge avec une petite et une grande aiguille. Une partie du cadran est colorée à partir du 12."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-1d"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-1b2"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-1a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-1a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-1a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "La grande aiguille a fait ce chemin coloré. Cela dure combien de minutes ?",
+          "visualRows": [],
+          "choices": ["6 minutes", "60 minutes", "30 minutes"],
+          "answer": "30 minutes",
+          "correctFeedback": "Oui, un demi-tour de la grande aiguille, c’est 30 minutes.",
+          "retryFeedback": "Un tour entier, c’est 60 minutes. La partie colorée est la moitié du tour.",
+          "picture": {
+            "art": "diagrams/horloge-part-30-07-30",
+            "description": "Une horloge avec une petite et une grande aiguille. Une partie du cadran est colorée à partir du 12."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-1e"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-1a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-1a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-1a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-1a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-1a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-4-et-demie-prompt-1a"
+        },
+        "choice-1": {
+          "clip": "game-heure-4-et-demie-choice-1a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-4-et-demie-choice-1a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-4-et-demie-choice-1a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-4-et-demie-right-1a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-4-et-demie-hint-1a"
+        }
+      }
+    },
+    {
+      "prompt": "Il est trois heures et demie. Où est la grande aiguille ?",
+      "visualRows": [],
+      "choices": ["sur le 12", "sur le 3", "sur le 6"],
+      "answer": "sur le 6",
+      "correctFeedback": "Oui, à trois heures et demie, la grande aiguille est sur le 6.",
+      "retryFeedback": "Au début, la grande aiguille est sur le 12. Elle fait un demi-tour. Où arrive-t-elle ?",
+      "variations": [
+        {
+          "prompt": "Léa regarde l’horloge à neuf heures et demie. Où est la grande aiguille ?",
+          "visualRows": [],
+          "choices": ["sur le 6", "sur le 12", "sur le 9"],
+          "answer": "sur le 6",
+          "correctFeedback": "Oui, à neuf heures et demie, la grande aiguille est sur le 6.",
+          "retryFeedback": "Au début, la grande aiguille est sur le 12. Elle fait un demi-tour. Où arrive-t-elle ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-2b"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-2a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-2a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-2b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-2b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "À cinq heures et demie, où est la grande aiguille ?",
+          "visualRows": [],
+          "choices": ["sur le 12", "sur le 6", "sur le 5"],
+          "answer": "sur le 6",
+          "correctFeedback": "Oui, à cinq heures et demie, la grande aiguille est sur le 6.",
+          "retryFeedback": "Au début, la grande aiguille est sur le 12. Elle fait un demi-tour. Où arrive-t-elle ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-2c"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-2a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-2c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-2c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "L’école commence à une heure et demie. Où est la grande aiguille ?",
+          "visualRows": [],
+          "choices": ["sur le 12", "sur le 1", "sur le 6"],
+          "answer": "sur le 6",
+          "correctFeedback": "Oui, à une heure et demie, la grande aiguille est sur le 6.",
+          "retryFeedback": "Au début, la grande aiguille est sur le 12. Elle fait un demi-tour. Où arrive-t-elle ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-2d"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-2d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-2d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Tom lit l’heure : onze heures et demie. Où est la grande aiguille ?",
+          "visualRows": [],
+          "choices": ["sur le 6", "sur le 12", "sur le 11"],
+          "answer": "sur le 6",
+          "correctFeedback": "Oui, à onze heures et demie, la grande aiguille est sur le 6.",
+          "retryFeedback": "Au début, la grande aiguille est sur le 12. Elle fait un demi-tour. Où arrive-t-elle ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-2e"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-2a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-2a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-2e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-2e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-2a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-4-et-demie-prompt-2a"
+        },
+        "choice-1": {
+          "clip": "game-heure-4-et-demie-choice-2a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-4-et-demie-choice-2a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-4-et-demie-choice-2a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-4-et-demie-right-2a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-4-et-demie-hint-2a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde la petite aiguille. Quel nombre a-t-elle dépassé ?",
+      "visualRows": [],
+      "choices": ["5", "4"],
+      "answer": "4",
+      "correctFeedback": "Oui, la petite aiguille a dépassé le 4.",
+      "retryFeedback": "Suis les nombres dans le sens de l’aiguille. Quel nombre a-t-elle déjà dépassé ?",
+      "picture": {
+        "art": "diagrams/petite-aiguille-04-30",
+        "description": "Une horloge avec une seule aiguille, la petite."
+      },
+      "variations": [
+        {
+          "prompt": "La petite aiguille est entre deux nombres. Quel nombre a-t-elle dépassé ?",
+          "visualRows": [],
+          "choices": ["11", "12"],
+          "answer": "11",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 11.",
+          "retryFeedback": "Suis les nombres dans le sens de l’aiguille. Quel nombre a-t-elle déjà dépassé ?",
+          "picture": {
+            "art": "diagrams/petite-aiguille-11-30",
+            "description": "Une horloge avec une seule aiguille, la petite."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-3b"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-3b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-3b2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-3b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la petite aiguille. Quel nombre a-t-elle dépassé ?",
+          "visualRows": [],
+          "choices": ["9", "8"],
+          "answer": "8",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 8.",
+          "retryFeedback": "Suis les nombres dans le sens de l’aiguille. Quel nombre a-t-elle déjà dépassé ?",
+          "picture": {
+            "art": "diagrams/petite-aiguille-08-30",
+            "description": "Une horloge avec une seule aiguille, la petite."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-3a"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-3c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-3c2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-3c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la petite aiguille. Elle a dépassé quel nombre ?",
+          "visualRows": [],
+          "choices": ["2", "3"],
+          "answer": "2",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 2.",
+          "retryFeedback": "Suis les nombres dans le sens de l’aiguille. Quel nombre a-t-elle déjà dépassé ?",
+          "picture": {
+            "art": "diagrams/petite-aiguille-02-30",
+            "description": "Une horloge avec une seule aiguille, la petite."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-3d"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-3d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-3d2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-3d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la petite aiguille. Quel nombre a-t-elle dépassé ?",
+          "visualRows": [],
+          "choices": ["10", "9"],
+          "answer": "9",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 9.",
+          "retryFeedback": "Suis les nombres dans le sens de l’aiguille. Quel nombre a-t-elle déjà dépassé ?",
+          "picture": {
+            "art": "diagrams/petite-aiguille-09-30",
+            "description": "Une horloge avec une seule aiguille, la petite."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-3a"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-3e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-3c1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-3e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-3a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-4-et-demie-prompt-3a"
+        },
+        "choice-1": {
+          "clip": "game-heure-4-et-demie-choice-3a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-4-et-demie-choice-3a2"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-4-et-demie-right-3a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-4-et-demie-hint-3a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "trois heures et demie",
+        "quatre heures et demie",
+        "six heures et demie"
+      ],
+      "answer": "trois heures et demie",
+      "correctFeedback": "Oui, la petite aiguille a dépassé le 3 et la grande est sur le 6 : trois heures et demie.",
+      "retryFeedback": "Regarde d’abord la petite aiguille. Quel nombre a-t-elle dépassé ? Regarde ensuite la grande aiguille.",
+      "picture": {
+        "art": "diagrams/horloge-03-30",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Quelle heure l’horloge montre-t-elle ?",
+          "visualRows": [],
+          "choices": [
+            "six heures et demie",
+            "sept heures et demie",
+            "sept heures"
+          ],
+          "answer": "sept heures et demie",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 7 et la grande est sur le 6 : sept heures et demie.",
+          "retryFeedback": "Regarde d’abord la petite aiguille. Quel nombre a-t-elle dépassé ? Regarde ensuite la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-07-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-4b"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-4a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-4b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-4b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-4b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure vois-tu ?",
+          "visualRows": [],
+          "choices": [
+            "deux heures",
+            "trois heures et demie",
+            "deux heures et demie"
+          ],
+          "answer": "deux heures et demie",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 2 et la grande est sur le 6 : deux heures et demie.",
+          "retryFeedback": "Regarde d’abord la petite aiguille. Quel nombre a-t-elle dépassé ? Regarde ensuite la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-02-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-4c"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-4c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-4a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-4c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-4c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Que montre l’horloge ?",
+          "visualRows": [],
+          "choices": [
+            "cinq heures et demie",
+            "six heures et demie",
+            "quatre heures et demie"
+          ],
+          "answer": "cinq heures et demie",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 5 et la grande est sur le 6 : cinq heures et demie.",
+          "retryFeedback": "Regarde d’abord la petite aiguille. Quel nombre a-t-elle dépassé ? Regarde ensuite la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-05-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-4d"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-4d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-4a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-4a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-4d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure lis-tu ?",
+          "visualRows": [],
+          "choices": ["six heures et demie", "une heure et demie", "une heure"],
+          "answer": "une heure et demie",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 1 et la grande est sur le 6 : une heure et demie.",
+          "retryFeedback": "Regarde d’abord la petite aiguille. Quel nombre a-t-elle dépassé ? Regarde ensuite la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-01-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-4e"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-4a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-4e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-4e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-4e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-4a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-4-et-demie-prompt-4a"
+        },
+        "choice-1": {
+          "clip": "game-heure-4-et-demie-choice-4a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-4-et-demie-choice-4a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-4-et-demie-choice-4a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-4-et-demie-right-4a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-4-et-demie-hint-4a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde les trois horloges. Quelle horloge montre cinq heures et demie ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 3",
+      "correctFeedback": "Oui, sur l’horloge 3, la petite aiguille a dépassé le 5 et la grande est sur le 6.",
+      "retryFeedback": "Cherche les horloges où la grande aiguille est sur le 6. Regarde ensuite la petite aiguille.",
+      "picture": {
+        "art": "diagrams/horloges-05-00-04-30-05-30",
+        "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les trois horloges. Laquelle montre neuf heures et demie ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, sur l’horloge 2, la petite aiguille a dépassé le 9 et la grande est sur le 6.",
+          "retryFeedback": "Cherche les horloges où la grande aiguille est sur le 6. Regarde ensuite la petite aiguille.",
+          "picture": {
+            "art": "diagrams/horloges-09-00-09-30-10-30",
+            "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-5b"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-5a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-5a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-5a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-5b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les trois horloges. Quelle horloge montre deux heures et demie ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 1",
+          "correctFeedback": "Oui, sur l’horloge 1, la petite aiguille a dépassé le 2 et la grande est sur le 6.",
+          "retryFeedback": "Cherche les horloges où la grande aiguille est sur le 6. Regarde ensuite la petite aiguille.",
+          "picture": {
+            "art": "diagrams/horloges-02-30-01-30-02-00",
+            "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-5c"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-5a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-5a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-5a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-5c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les trois horloges. Quelle horloge montre onze heures et demie ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, sur l’horloge 3, la petite aiguille a dépassé le 11 et la grande est sur le 6.",
+          "retryFeedback": "Cherche les horloges où la grande aiguille est sur le 6. Regarde ensuite la petite aiguille.",
+          "picture": {
+            "art": "diagrams/horloges-11-00-12-30-11-30",
+            "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-5d"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-5a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-5a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-5a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-5d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle horloge montre sept heures et demie ? Regarde les trois.",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, sur l’horloge 2, la petite aiguille a dépassé le 7 et la grande est sur le 6.",
+          "retryFeedback": "Cherche les horloges où la grande aiguille est sur le 6. Regarde ensuite la petite aiguille.",
+          "picture": {
+            "art": "diagrams/horloges-07-00-07-30-06-30",
+            "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-5e"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-5a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-5a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-5a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-5e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-5a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-4-et-demie-prompt-5a"
+        },
+        "choice-1": {
+          "clip": "game-heure-4-et-demie-choice-5a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-4-et-demie-choice-5a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-4-et-demie-choice-5a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-4-et-demie-right-5a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-4-et-demie-hint-5a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+      "visualRows": [],
+      "choices": ["4:06", "4:30", "5:30"],
+      "answer": "4:30",
+      "correctFeedback": "Oui, quatre heures et demie, c’est 4:30 sur un écran.",
+      "retryFeedback": "Lis d’abord l’heure sur l’horloge. Puis regarde où est la grande aiguille.",
+      "picture": {
+        "art": "diagrams/horloge-04-30",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Quel écran montre l’heure de l’horloge ?",
+          "visualRows": [],
+          "choices": ["11:00", "12:30", "11:30"],
+          "answer": "11:30",
+          "correctFeedback": "Oui, onze heures et demie, c’est 11:30 sur un écran.",
+          "retryFeedback": "Lis d’abord l’heure sur l’horloge. Puis regarde où est la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-11-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-6b"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-6b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-6b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-6b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-6b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Lequel de ces écrans dit la même heure ?",
+          "visualRows": [],
+          "choices": ["6:30", "7:30", "6:00"],
+          "answer": "6:30",
+          "correctFeedback": "Oui, six heures et demie, c’est 6:30 sur un écran.",
+          "retryFeedback": "Lis d’abord l’heure sur l’horloge. Puis regarde où est la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-06-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-6c"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-6c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-6c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-6c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-6c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Sur quel écran lit-on la même heure ?",
+          "visualRows": [],
+          "choices": ["2:06", "2:30", "1:30"],
+          "answer": "2:30",
+          "correctFeedback": "Oui, deux heures et demie, c’est 2:30 sur un écran.",
+          "retryFeedback": "Lis d’abord l’heure sur l’horloge. Puis regarde où est la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-02-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-6d"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-6d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-6d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-6d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-6d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Quel écran va avec l’horloge ?",
+          "visualRows": [],
+          "choices": ["10:30", "9:00", "9:30"],
+          "answer": "9:30",
+          "correctFeedback": "Oui, neuf heures et demie, c’est 9:30 sur un écran.",
+          "retryFeedback": "Lis d’abord l’heure sur l’horloge. Puis regarde où est la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-09-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-6e"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-6e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-6e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-6e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-6e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-6a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-4-et-demie-prompt-6a"
+        },
+        "choice-1": {
+          "clip": "game-heure-4-et-demie-choice-6a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-4-et-demie-choice-6a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-4-et-demie-choice-6a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-4-et-demie-right-6a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-4-et-demie-hint-6a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’écran. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": ["une heure et demie", "une heure", "deux heures et demie"],
+      "answer": "une heure et demie",
+      "correctFeedback": "Oui, 1:30 se lit une heure et demie.",
+      "retryFeedback": "Lis d’abord le nombre avant les deux points. Puis lis l’autre nombre.",
+      "picture": {
+        "art": "diagrams/ecran-01-30",
+        "description": "Un écran numérique qui montre une heure."
+      },
+      "variations": [
+        {
+          "prompt": "Quelle heure l’écran montre-t-il ?",
+          "visualRows": [],
+          "choices": [
+            "cinq heures",
+            "cinq heures et demie",
+            "six heures et demie"
+          ],
+          "answer": "cinq heures et demie",
+          "correctFeedback": "Oui, 5:30 se lit cinq heures et demie.",
+          "retryFeedback": "Lis d’abord le nombre avant les deux points. Puis lis l’autre nombre.",
+          "picture": {
+            "art": "diagrams/ecran-05-30",
+            "description": "Un écran numérique qui montre une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-7b"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-7b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-4d1"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-4a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-7b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure vois-tu ?",
+          "visualRows": [],
+          "choices": ["onze heures", "midi et demi", "onze heures et demie"],
+          "answer": "onze heures et demie",
+          "correctFeedback": "Oui, 11:30 se lit onze heures et demie.",
+          "retryFeedback": "Lis d’abord le nombre avant les deux points. Puis lis l’autre nombre.",
+          "picture": {
+            "art": "diagrams/ecran-11-30",
+            "description": "Un écran numérique qui montre une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-7c"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-7c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-7c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-7c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-7c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Que montre l’écran ?",
+          "visualRows": [],
+          "choices": [
+            "trois heures et demie",
+            "trois heures",
+            "quatre heures et demie"
+          ],
+          "answer": "trois heures et demie",
+          "correctFeedback": "Oui, 3:30 se lit trois heures et demie.",
+          "retryFeedback": "Lis d’abord le nombre avant les deux points. Puis lis l’autre nombre.",
+          "picture": {
+            "art": "diagrams/ecran-03-30",
+            "description": "Un écran numérique qui montre une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-7d"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-4a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-7d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-4a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-7d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure lis-tu ?",
+          "visualRows": [],
+          "choices": [
+            "six heures",
+            "six heures et demie",
+            "sept heures et demie"
+          ],
+          "answer": "six heures et demie",
+          "correctFeedback": "Oui, 6:30 se lit six heures et demie.",
+          "retryFeedback": "Lis d’abord le nombre avant les deux points. Puis lis l’autre nombre.",
+          "picture": {
+            "art": "diagrams/ecran-06-30",
+            "description": "Un écran numérique qui montre une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-7e"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-7e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-4a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-4b2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-7e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-7a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-4-et-demie-prompt-7a"
+        },
+        "choice-1": {
+          "clip": "game-heure-4-et-demie-choice-4e2"
+        },
+        "choice-2": {
+          "clip": "game-heure-4-et-demie-choice-4e3"
+        },
+        "choice-3": {
+          "clip": "game-heure-4-et-demie-choice-4c3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-4-et-demie-right-7a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-4-et-demie-hint-7a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. La grande aiguille fait un demi-tour. Quelle heure est-il maintenant ?",
+      "visualRows": [],
+      "choices": [
+        "cinq heures",
+        "cinq heures et demie",
+        "quatre heures et demie"
+      ],
+      "answer": "quatre heures et demie",
+      "correctFeedback": "Oui, une demi-heure après quatre heures, il est quatre heures et demie.",
+      "retryFeedback": "La grande aiguille part du 12 et fait un demi-tour. Où arrive-t-elle ? La petite aiguille n’a pas encore touché le nombre suivant.",
+      "picture": {
+        "art": "diagrams/horloge-04-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Une demi-heure passe. Quelle heure est-il alors ?",
+          "visualRows": [],
+          "choices": [
+            "sept heures et demie",
+            "huit heures",
+            "huit heures et demie"
+          ],
+          "answer": "sept heures et demie",
+          "correctFeedback": "Oui, une demi-heure après sept heures, il est sept heures et demie.",
+          "retryFeedback": "La grande aiguille part du 12 et fait un demi-tour. Où arrive-t-elle ? La petite aiguille n’a pas encore touché le nombre suivant.",
+          "picture": {
+            "art": "diagrams/horloge-07-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-8b"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-4b2"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-8b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-8b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-8b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Après une demi-heure, quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "dix heures",
+            "neuf heures et demie",
+            "dix heures et demie"
+          ],
+          "answer": "neuf heures et demie",
+          "correctFeedback": "Oui, une demi-heure après neuf heures, il est neuf heures et demie.",
+          "retryFeedback": "La grande aiguille part du 12 et fait un demi-tour. Où arrive-t-elle ? La petite aiguille n’a pas encore touché le nombre suivant.",
+          "picture": {
+            "art": "diagrams/horloge-09-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-8c"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-8c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-8c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-8c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-8c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. La grande aiguille tourne d’un demi-tour. Quelle heure est-il alors ?",
+          "visualRows": [],
+          "choices": [
+            "trois heures",
+            "trois heures et demie",
+            "deux heures et demie"
+          ],
+          "answer": "deux heures et demie",
+          "correctFeedback": "Oui, une demi-heure après deux heures, il est deux heures et demie.",
+          "retryFeedback": "La grande aiguille part du 12 et fait un demi-tour. Où arrive-t-elle ? La petite aiguille n’a pas encore touché le nombre suivant.",
+          "picture": {
+            "art": "diagrams/horloge-02-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-8d"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-7d2"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-4a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-4c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-8d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Il se passe une demi-heure. Quelle heure est-il ensuite ?",
+          "visualRows": [],
+          "choices": ["onze heures et demie", "midi", "midi et demi"],
+          "answer": "onze heures et demie",
+          "correctFeedback": "Oui, une demi-heure après onze heures, il est onze heures et demie.",
+          "retryFeedback": "La grande aiguille part du 12 et fait un demi-tour. Où arrive-t-elle ? La petite aiguille n’a pas encore touché le nombre suivant.",
+          "picture": {
+            "art": "diagrams/horloge-11-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-8e"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-7c3"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-8e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-7c2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-8e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-8a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-4-et-demie-prompt-8a"
+        },
+        "choice-1": {
+          "clip": "game-heure-4-et-demie-choice-7b1"
+        },
+        "choice-2": {
+          "clip": "game-heure-4-et-demie-choice-4d1"
+        },
+        "choice-3": {
+          "clip": "game-heure-4-et-demie-choice-4a2"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-4-et-demie-right-8a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-4-et-demie-hint-8a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": ["midi", "midi et demi", "une heure et demie"],
+      "answer": "midi et demi",
+      "correctFeedback": "Oui, la petite aiguille a dépassé le 12 : midi et demi.",
+      "retryFeedback": "Cherche le nombre que la petite aiguille montre ou a dépassé. Puis regarde la grande aiguille.",
+      "picture": {
+        "art": "diagrams/horloge-12-30",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Quelle heure l’horloge montre-t-elle ?",
+          "visualRows": [],
+          "choices": ["midi et demi", "onze heures", "midi"],
+          "answer": "midi",
+          "correctFeedback": "Oui, la petite et la grande aiguille sont sur le 12 : midi.",
+          "retryFeedback": "Cherche le nombre que la petite aiguille montre ou a dépassé. Puis regarde la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-12-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-4b"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-7c2"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-7c1"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-8e2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-9b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure vois-tu ?",
+          "visualRows": [],
+          "choices": ["onze heures et demie", "midi et demi", "onze heures"],
+          "answer": "onze heures et demie",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 11 : onze heures et demie.",
+          "retryFeedback": "Cherche le nombre que la petite aiguille montre ou a dépassé. Puis regarde la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-11-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-4c"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-7c3"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-7c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-7c1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-9c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Que montre l’horloge ?",
+          "visualRows": [],
+          "choices": ["midi et demi", "une heure et demie", "une heure"],
+          "answer": "une heure et demie",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 1 : une heure et demie.",
+          "retryFeedback": "Cherche le nombre que la petite aiguille montre ou a dépassé. Puis regarde la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-01-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-4d"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-7c2"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-4e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-4e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-9d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il maintenant ?",
+          "visualRows": [],
+          "choices": ["midi", "onze heures et demie", "onze heures"],
+          "answer": "onze heures",
+          "correctFeedback": "Oui, la petite aiguille est sur le 11 et la grande sur le 12 : onze heures.",
+          "retryFeedback": "Cherche le nombre que la petite aiguille montre ou a dépassé. Puis regarde la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-11-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-9e"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-8e2"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-7c3"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-7c1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-9e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-9a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-4-et-demie-prompt-4a"
+        },
+        "choice-1": {
+          "clip": "game-heure-4-et-demie-choice-8e2"
+        },
+        "choice-2": {
+          "clip": "game-heure-4-et-demie-choice-7c2"
+        },
+        "choice-3": {
+          "clip": "game-heure-4-et-demie-choice-4e2"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-4-et-demie-right-9a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-4-et-demie-hint-9a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Tom dit : « Il est six heures. » Quel nombre donne l’heure ?",
+      "visualRows": [],
+      "choices": ["2", "3", "6"],
+      "answer": "2",
+      "correctFeedback": "Oui, la petite aiguille a dépassé le 2 : c’est l’heure.",
+      "retryFeedback": "Tom a lu la grande aiguille. Pense à ce que montre chaque aiguille : l’heure ou les minutes ?",
+      "picture": {
+        "art": "diagrams/horloge-02-30",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Léa dit : « Il est six heures. » Quel nombre donne l’heure ?",
+          "visualRows": [],
+          "choices": ["10", "9", "6"],
+          "answer": "9",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 9 : c’est l’heure.",
+          "retryFeedback": "Léa a lu la grande aiguille. Pense à ce que montre chaque aiguille : l’heure ou les minutes ?",
+          "picture": {
+            "art": "diagrams/horloge-09-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-10b"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-3e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-3c1"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-10a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-10b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-10b"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Noé dit : « Il est six heures. » Quel nombre donne l’heure ?",
+          "visualRows": [],
+          "choices": ["12", "6", "11"],
+          "answer": "11",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 11 : c’est l’heure.",
+          "retryFeedback": "Noé a lu la grande aiguille. Pense à ce que montre chaque aiguille : l’heure ou les minutes ?",
+          "picture": {
+            "art": "diagrams/horloge-11-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-10c"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-3b2"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-10a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-3b1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-10c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-10c"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Zoé dit : « Il est six heures. » Quel nombre donne l’heure ?",
+          "visualRows": [],
+          "choices": ["4", "5", "6"],
+          "answer": "4",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 4 : c’est l’heure.",
+          "retryFeedback": "Zoé a lu la grande aiguille. Pense à ce que montre chaque aiguille : l’heure ou les minutes ?",
+          "picture": {
+            "art": "diagrams/horloge-04-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-10d"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-3a2"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-3a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-10a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-10d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-10d"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Max dit : « Il est six heures. » Quel nombre donne l’heure ?",
+          "visualRows": [],
+          "choices": ["2", "1", "6"],
+          "answer": "1",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 1 : c’est l’heure.",
+          "retryFeedback": "Max a lu la grande aiguille. Pense à ce que montre chaque aiguille : l’heure ou les minutes ?",
+          "picture": {
+            "art": "diagrams/horloge-01-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-10e"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-3d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-10e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-10a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-10e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-10e"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-4-et-demie-prompt-10a"
+        },
+        "choice-1": {
+          "clip": "game-heure-4-et-demie-choice-3d1"
+        },
+        "choice-2": {
+          "clip": "game-heure-4-et-demie-choice-3d2"
+        },
+        "choice-3": {
+          "clip": "game-heure-4-et-demie-choice-10a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-4-et-demie-right-10a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-4-et-demie-hint-10a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. La grande aiguille fait encore un demi-tour. Quelle heure est-il alors ?",
+      "visualRows": [],
+      "choices": ["six heures et demie", "cinq heures", "six heures"],
+      "answer": "six heures",
+      "correctFeedback": "Oui, une demi-heure après cinq heures et demie, il est six heures.",
+      "retryFeedback": "La grande aiguille part du 6 et fait un demi-tour. Où arrive-t-elle ? Où est alors la petite aiguille ?",
+      "picture": {
+        "art": "diagrams/horloge-05-30",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Une demi-heure passe. Quelle heure est-il alors ?",
+          "visualRows": [],
+          "choices": [
+            "quatre heures",
+            "quatre heures et demie",
+            "trois heures"
+          ],
+          "answer": "quatre heures",
+          "correctFeedback": "Oui, une demi-heure après trois heures et demie, il est quatre heures.",
+          "retryFeedback": "La grande aiguille part du 6 et fait un demi-tour. Où arrive-t-elle ? Où est alors la petite aiguille ?",
+          "picture": {
+            "art": "diagrams/horloge-03-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-8b"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-11b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-4a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-7d2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-11b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Après une demi-heure de plus, quelle heure est-il ?",
+          "visualRows": [],
+          "choices": ["trois heures et demie", "trois heures", "deux heures"],
+          "answer": "trois heures",
+          "correctFeedback": "Oui, une demi-heure après deux heures et demie, il est trois heures.",
+          "retryFeedback": "La grande aiguille part du 6 et fait un demi-tour. Où arrive-t-elle ? Où est alors la petite aiguille ?",
+          "picture": {
+            "art": "diagrams/horloge-02-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-11c"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-4a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-7d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-4c1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-11c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Il se passe encore une demi-heure. Quelle heure est-il ensuite ?",
+          "visualRows": [],
+          "choices": ["midi et demi", "onze heures", "midi"],
+          "answer": "midi",
+          "correctFeedback": "Oui, une demi-heure après onze heures et demie, il est midi.",
+          "retryFeedback": "La grande aiguille part du 6 et fait un demi-tour. Où arrive-t-elle ? Où est alors la petite aiguille ?",
+          "picture": {
+            "art": "diagrams/horloge-11-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-11d"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-7c2"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-7c1"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-8e2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-11d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. La grande aiguille refait un demi-tour. Quelle heure est-il alors ?",
+          "visualRows": [],
+          "choices": ["cinq heures", "cinq heures et demie", "quatre heures"],
+          "answer": "cinq heures",
+          "correctFeedback": "Oui, une demi-heure après quatre heures et demie, il est cinq heures.",
+          "retryFeedback": "La grande aiguille part du 6 et fait un demi-tour. Où arrive-t-elle ? Où est alors la petite aiguille ?",
+          "picture": {
+            "art": "diagrams/horloge-04-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-11e"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-7b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-4d1"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-11b1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-11e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-11a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-4-et-demie-prompt-11a"
+        },
+        "choice-1": {
+          "clip": "game-heure-4-et-demie-choice-4a3"
+        },
+        "choice-2": {
+          "clip": "game-heure-4-et-demie-choice-7b1"
+        },
+        "choice-3": {
+          "clip": "game-heure-4-et-demie-choice-7e1"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-4-et-demie-right-11a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-4-et-demie-hint-11a"
+        }
+      }
+    },
+    {
+      "prompt": "Quel écran montre neuf heures et demie ?",
+      "visualRows": [],
+      "choices": ["9:30", "9:06", "10:30"],
+      "answer": "9:30",
+      "correctFeedback": "Oui, neuf heures et demie, c’est 9:30.",
+      "retryFeedback": "Cherche d’abord l’heure demandée. Puis regarde les minutes.",
+      "variations": [
+        {
+          "prompt": "Parmi ces écrans, lequel montre une heure et demie ?",
+          "visualRows": [],
+          "choices": ["1:00", "2:30", "1:30"],
+          "answer": "1:30",
+          "correctFeedback": "Oui, une heure et demie, c’est 1:30.",
+          "retryFeedback": "Cherche d’abord l’heure demandée. Puis regarde les minutes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-12b"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-12b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-6d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-6d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-12b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Sur quel écran lit-on six heures et demie ?",
+          "visualRows": [],
+          "choices": ["6:30", "5:30", "6:06"],
+          "answer": "6:30",
+          "correctFeedback": "Oui, six heures et demie, c’est 6:30.",
+          "retryFeedback": "Cherche d’abord l’heure demandée. Puis regarde les minutes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-12c"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-6c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-6a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-12c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-12c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Quel écran dit trois heures et demie ?",
+          "visualRows": [],
+          "choices": ["3:00", "4:30", "3:30"],
+          "answer": "3:30",
+          "correctFeedback": "Oui, trois heures et demie, c’est 3:30.",
+          "retryFeedback": "Cherche d’abord l’heure demandée. Puis regarde les minutes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-12d"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-12d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-12d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-12d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Quel écran affiche onze heures et demie ?",
+          "visualRows": [],
+          "choices": ["12:30", "11:00", "11:30"],
+          "answer": "11:30",
+          "correctFeedback": "Oui, onze heures et demie, c’est 11:30.",
+          "retryFeedback": "Cherche d’abord l’heure demandée. Puis regarde les minutes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-4-et-demie-prompt-12e"
+            },
+            "choice-1": {
+              "clip": "game-heure-4-et-demie-choice-6b2"
+            },
+            "choice-2": {
+              "clip": "game-heure-4-et-demie-choice-6b1"
+            },
+            "choice-3": {
+              "clip": "game-heure-4-et-demie-choice-6b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-4-et-demie-right-12e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-4-et-demie-hint-12a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-4-et-demie-prompt-12a"
+        },
+        "choice-1": {
+          "clip": "game-heure-4-et-demie-choice-6e3"
+        },
+        "choice-2": {
+          "clip": "game-heure-4-et-demie-choice-12a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-4-et-demie-choice-6e1"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-4-et-demie-right-12a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-4-et-demie-hint-12a"
+        }
+      }
+    }
+  ],
+  "story": {
+    "intro": "Je regarde une horloge. Aide-moi à lire l’heure quand la grande aiguille est sur le 6.",
+    "ending": "Nous avons lu des heures et demie sur des horloges et sur des écrans."
+  },
+  "presentation": {
+    "workedExample": {
+      "clip": "game-heure-4-et-demie-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-heure-4-et-demie-completion"
+    }
+  }
+}

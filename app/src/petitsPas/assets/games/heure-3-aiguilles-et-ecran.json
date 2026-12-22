@@ -1,0 +1,2009 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "heure-3-aiguilles-et-ecran",
+  "revision": 2,
+  "year": "P2",
+  "type": "tap-to-choose",
+  "title": "L’heure 3 : aiguilles et écran",
+  "objective": "Lire la même heure sur une horloge à aiguilles et sur un écran.",
+  "instructions": "La petite aiguille montre l’heure. Si la grande aiguille est sur le 12, c’est une heure juste. Sur un écran, le nombre avant les deux points donne les heures. Le nombre après donne les minutes. Touche la bonne réponse.",
+  "workedExample": "Exemple : petite aiguille sur le 8 et grande aiguille sur le 12, l’écran montre 8:00. L’écran 8:10 se lit « huit heures dix ».",
+  "completionMessage": "Bravo, tu as lu l’heure sur des horloges et sur des écrans.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 7,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["time"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "Il est neuf heures.",
+        "Il est trois heures.",
+        "Il est douze heures."
+      ],
+      "answer": "Il est trois heures.",
+      "correctFeedback": "Oui, la petite aiguille est sur le 3. Il est trois heures.",
+      "retryFeedback": "Regarde d’abord la petite aiguille. Sur quel nombre est-elle ?",
+      "picture": {
+        "art": "diagrams/horloge-03-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "Il est cinq heures.",
+            "Il est douze heures.",
+            "Il est sept heures."
+          ],
+          "answer": "Il est cinq heures.",
+          "correctFeedback": "Oui, la petite aiguille est sur le 5. Il est cinq heures.",
+          "retryFeedback": "Regarde d’abord la petite aiguille. Sur quel nombre est-elle ?",
+          "picture": {
+            "art": "diagrams/horloge-05-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-1b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "Il est douze heures.",
+            "Il est deux heures.",
+            "Il est dix heures."
+          ],
+          "answer": "Il est dix heures.",
+          "correctFeedback": "Oui, la petite aiguille est sur le 10. Il est dix heures.",
+          "retryFeedback": "Regarde d’abord la petite aiguille. Sur quel nombre est-elle ?",
+          "picture": {
+            "art": "diagrams/horloge-10-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-1c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure montre-t-elle ?",
+          "visualRows": [],
+          "choices": [
+            "Il est sept heures.",
+            "Il est six heures.",
+            "Il est douze heures."
+          ],
+          "answer": "Il est six heures.",
+          "correctFeedback": "Oui, la petite aiguille est sur le 6. Il est six heures.",
+          "retryFeedback": "Regarde d’abord la petite aiguille. Sur quel nombre est-elle ?",
+          "picture": {
+            "art": "diagrams/horloge-06-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-1d"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1b3"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-1d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure montre-t-elle ?",
+          "visualRows": [],
+          "choices": [
+            "Il est trois heures.",
+            "Il est douze heures.",
+            "Il est neuf heures."
+          ],
+          "answer": "Il est neuf heures.",
+          "correctFeedback": "Oui, la petite aiguille est sur le 9. Il est neuf heures.",
+          "retryFeedback": "Regarde d’abord la petite aiguille. Sur quel nombre est-elle ?",
+          "picture": {
+            "art": "diagrams/horloge-09-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-1d"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1a2"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-1e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-1a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-3-aiguilles-et-ecran-prompt-1a"
+        },
+        "choice-1": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-1a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-1a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-1a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-right-1a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-hint-1a"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle horloge montre sept heures ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 2",
+      "correctFeedback": "Oui, sur l’horloge 2, la petite aiguille est sur le 7.",
+      "retryFeedback": "Cherche la petite aiguille de chaque horloge. Sur quel nombre est-elle ?",
+      "picture": {
+        "art": "diagrams/horloges-05-00-07-00-12-35",
+        "description": "Trois horloges côte à côte, avec les étiquettes 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Quelle horloge montre neuf heures ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, sur l’horloge 3, la petite aiguille est sur le 9.",
+          "retryFeedback": "Cherche la petite aiguille de chaque horloge. Sur quel nombre est-elle ?",
+          "picture": {
+            "art": "diagrams/horloges-12-45-03-00-09-00",
+            "description": "Trois horloges côte à côte, avec les étiquettes 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-2b"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-2b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle horloge montre quatre heures ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, sur l’horloge 2, la petite aiguille est sur le 4.",
+          "retryFeedback": "Cherche la petite aiguille de chaque horloge. Sur quel nombre est-elle ?",
+          "picture": {
+            "art": "diagrams/horloges-05-00-04-00-12-20",
+            "description": "Trois horloges côte à côte, avec les étiquettes 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-2c"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-2c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle horloge montre six heures ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, sur l’horloge 3, la petite aiguille est sur le 6.",
+          "retryFeedback": "Cherche la petite aiguille de chaque horloge. Sur quel nombre est-elle ?",
+          "picture": {
+            "art": "diagrams/horloges-12-30-07-00-06-00",
+            "description": "Trois horloges côte à côte, avec les étiquettes 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-2d"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-2d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle horloge montre dix heures ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, sur l’horloge 2, la petite aiguille est sur le 10.",
+          "retryFeedback": "Cherche la petite aiguille de chaque horloge. Sur quel nombre est-elle ?",
+          "picture": {
+            "art": "diagrams/horloges-02-00-10-00-12-50",
+            "description": "Trois horloges côte à côte, avec les étiquettes 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-2e"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-2e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-2a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-3-aiguilles-et-ecran-prompt-2a"
+        },
+        "choice-1": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-2a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-2a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-2a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-right-2a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-hint-2a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Tom dit : « Il est douze heures. » Sur quel nombre doit-il lire l’heure ?",
+      "visualRows": [],
+      "choices": ["le 12", "le 4", "le 6"],
+      "answer": "le 4",
+      "correctFeedback": "Oui, la petite aiguille est sur le 4. Il est quatre heures.",
+      "retryFeedback": "Compare la longueur des deux aiguilles. L’une montre l’heure, l’autre les minutes.",
+      "picture": {
+        "art": "diagrams/horloge-04-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Léa dit : « Il est douze heures. » Sur quel nombre doit-elle lire l’heure ?",
+          "visualRows": [],
+          "choices": ["le 11", "le 12", "le 5"],
+          "answer": "le 11",
+          "correctFeedback": "Oui, la petite aiguille est sur le 11. Il est onze heures.",
+          "retryFeedback": "Compare la longueur des deux aiguilles. L’une montre l’heure, l’autre les minutes.",
+          "picture": {
+            "art": "diagrams/horloge-11-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-3b"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-3b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Samir dit : « Il est douze heures. » Sur quel nombre doit-il lire l’heure ?",
+          "visualRows": [],
+          "choices": ["le 12", "le 10", "le 2"],
+          "answer": "le 2",
+          "correctFeedback": "Oui, la petite aiguille est sur le 2. Il est deux heures.",
+          "retryFeedback": "Compare la longueur des deux aiguilles. L’une montre l’heure, l’autre les minutes.",
+          "picture": {
+            "art": "diagrams/horloge-02-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-3c"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-3c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Nina dit : « Il est douze heures. » Sur quel nombre doit-elle lire l’heure ?",
+          "visualRows": [],
+          "choices": ["le 12", "le 7", "le 5"],
+          "answer": "le 7",
+          "correctFeedback": "Oui, la petite aiguille est sur le 7. Il est sept heures.",
+          "retryFeedback": "Compare la longueur des deux aiguilles. L’une montre l’heure, l’autre les minutes.",
+          "picture": {
+            "art": "diagrams/horloge-07-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-3d"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-3d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Karim dit : « Il est douze heures. » Sur quel nombre doit-il lire l’heure ?",
+          "visualRows": [],
+          "choices": ["le 10", "le 12", "le 2"],
+          "answer": "le 10",
+          "correctFeedback": "Oui, la petite aiguille est sur le 10. Il est dix heures.",
+          "retryFeedback": "Compare la longueur des deux aiguilles. L’une montre l’heure, l’autre les minutes.",
+          "picture": {
+            "art": "diagrams/horloge-10-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-3e"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3c2"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-1c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-3a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-3-aiguilles-et-ecran-prompt-3a"
+        },
+        "choice-1": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-3a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-3a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-3a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-right-3a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-hint-3a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’écran. Quel nombre donne les heures ?",
+      "visualRows": [],
+      "choices": ["00", "5"],
+      "answer": "5",
+      "correctFeedback": "Oui, avant les deux points, on lit les heures : 5.",
+      "retryFeedback": "Regarde le nombre avant les deux points.",
+      "picture": {
+        "art": "diagrams/ecran-05-00",
+        "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’écran. Quel nombre donne les heures ?",
+          "visualRows": [],
+          "choices": ["11", "00"],
+          "answer": "11",
+          "correctFeedback": "Oui, avant les deux points, on lit les heures : 11.",
+          "retryFeedback": "Regarde le nombre avant les deux points.",
+          "picture": {
+            "art": "diagrams/ecran-11-00",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-4b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-4a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-4b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quel nombre donne les heures ?",
+          "visualRows": [],
+          "choices": ["00", "2"],
+          "answer": "2",
+          "correctFeedback": "Oui, avant les deux points, on lit les heures : 2.",
+          "retryFeedback": "Regarde le nombre avant les deux points.",
+          "picture": {
+            "art": "diagrams/ecran-02-00",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-4a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-4c2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-4c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quel nombre donne les heures ?",
+          "visualRows": [],
+          "choices": ["9", "00"],
+          "answer": "9",
+          "correctFeedback": "Oui, avant les deux points, on lit les heures : 9.",
+          "retryFeedback": "Regarde le nombre avant les deux points.",
+          "picture": {
+            "art": "diagrams/ecran-09-00",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-4d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-4a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-4d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quel nombre donne les heures ?",
+          "visualRows": [],
+          "choices": ["00", "4"],
+          "answer": "4",
+          "correctFeedback": "Oui, avant les deux points, on lit les heures : 4.",
+          "retryFeedback": "Regarde le nombre avant les deux points.",
+          "picture": {
+            "art": "diagrams/ecran-04-00",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-4a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-4e2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-4e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-4a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-3-aiguilles-et-ecran-prompt-4a"
+        },
+        "choice-1": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-4a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-4a2"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-right-4a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-hint-4a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’écran. Quel nombre donne les minutes ?",
+      "visualRows": [],
+      "choices": ["6", "20"],
+      "answer": "20",
+      "correctFeedback": "Oui, après les deux points, on lit les minutes : 20.",
+      "retryFeedback": "Regarde le nombre après les deux points.",
+      "picture": {
+        "art": "diagrams/ecran-06-20",
+        "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’écran. Quel nombre donne les minutes ?",
+          "visualRows": [],
+          "choices": ["40", "9"],
+          "answer": "40",
+          "correctFeedback": "Oui, après les deux points, on lit les minutes : 40.",
+          "retryFeedback": "Regarde le nombre après les deux points.",
+          "picture": {
+            "art": "diagrams/ecran-09-40",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-5a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-5b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-4d1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-5b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quel nombre donne les minutes ?",
+          "visualRows": [],
+          "choices": ["3", "10"],
+          "answer": "10",
+          "correctFeedback": "Oui, après les deux points, on lit les minutes : 10.",
+          "retryFeedback": "Regarde le nombre après les deux points.",
+          "picture": {
+            "art": "diagrams/ecran-03-10",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-5a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-5c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-5c2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-5c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quel nombre donne les minutes ?",
+          "visualRows": [],
+          "choices": ["4", "50"],
+          "answer": "50",
+          "correctFeedback": "Oui, après les deux points, on lit les minutes : 50.",
+          "retryFeedback": "Regarde le nombre après les deux points.",
+          "picture": {
+            "art": "diagrams/ecran-04-50",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-5a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-4e2"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-5d2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-5d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quel nombre donne les minutes ?",
+          "visualRows": [],
+          "choices": ["20", "10"],
+          "answer": "20",
+          "correctFeedback": "Oui, après les deux points, on lit les minutes : 20.",
+          "retryFeedback": "Regarde le nombre après les deux points.",
+          "picture": {
+            "art": "diagrams/ecran-10-20",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-5a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-5a2"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-5c2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-5a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-5a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-3-aiguilles-et-ecran-prompt-5a"
+        },
+        "choice-1": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-5a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-5a2"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-right-5a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-hint-5a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’écran. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "Il est sept heures.",
+        "Il est sept minutes.",
+        "Il est douze heures."
+      ],
+      "answer": "Il est sept heures.",
+      "correctFeedback": "Oui, l’écran 7:00 montre sept heures.",
+      "retryFeedback": "Regarde le nombre avant les deux points. Il dit les heures.",
+      "picture": {
+        "art": "diagrams/ecran-07-00",
+        "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "Il est quatre minutes.",
+            "Il est douze heures.",
+            "Il est quatre heures."
+          ],
+          "answer": "Il est quatre heures.",
+          "correctFeedback": "Oui, l’écran 4:00 montre quatre heures.",
+          "retryFeedback": "Regarde le nombre avant les deux points. Il dit les heures.",
+          "picture": {
+            "art": "diagrams/ecran-04-00",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-6b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-6b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-6b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "Il est dix heures.",
+            "Il est douze heures.",
+            "Il est dix minutes."
+          ],
+          "answer": "Il est dix heures.",
+          "correctFeedback": "Oui, l’écran 10:00 montre dix heures.",
+          "retryFeedback": "Regarde le nombre avant les deux points. Il dit les heures.",
+          "picture": {
+            "art": "diagrams/ecran-10-00",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1c3"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-6c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-6c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "Il est cinq minutes.",
+            "Il est douze heures.",
+            "Il est cinq heures."
+          ],
+          "answer": "Il est cinq heures.",
+          "correctFeedback": "Oui, l’écran 5:00 montre cinq heures.",
+          "retryFeedback": "Regarde le nombre avant les deux points. Il dit les heures.",
+          "picture": {
+            "art": "diagrams/ecran-05-00",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-6d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1b1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-6d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "Il est neuf heures.",
+            "Il est douze heures.",
+            "Il est neuf minutes."
+          ],
+          "answer": "Il est neuf heures.",
+          "correctFeedback": "Oui, l’écran 9:00 montre neuf heures.",
+          "retryFeedback": "Regarde le nombre avant les deux points. Il dit les heures.",
+          "picture": {
+            "art": "diagrams/ecran-09-00",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-1a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-6e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-6e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-6a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+        },
+        "choice-1": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-1b3"
+        },
+        "choice-2": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-6a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-1a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-right-6a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-hint-6a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+      "visualRows": [],
+      "choices": ["12:09", "9:12", "9:00"],
+      "answer": "9:00",
+      "correctFeedback": "Oui, la petite aiguille est sur le 9 : l’écran montre 9:00.",
+      "retryFeedback": "Regarde d’abord la petite aiguille. Elle donne le nombre avant les deux points.",
+      "picture": {
+        "art": "diagrams/horloge-09-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+          "visualRows": [],
+          "choices": ["12:04", "4:00", "4:12"],
+          "answer": "4:00",
+          "correctFeedback": "Oui, la petite aiguille est sur le 4 : l’écran montre 4:00.",
+          "retryFeedback": "Regarde d’abord la petite aiguille. Elle donne le nombre avant les deux points.",
+          "picture": {
+            "art": "diagrams/horloge-04-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-7a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-7b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+          "visualRows": [],
+          "choices": ["11:00", "12:11", "11:12"],
+          "answer": "11:00",
+          "correctFeedback": "Oui, la petite aiguille est sur le 11 : l’écran montre 11:00.",
+          "retryFeedback": "Regarde d’abord la petite aiguille. Elle donne le nombre avant les deux points.",
+          "picture": {
+            "art": "diagrams/horloge-11-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-7a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-7c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+          "visualRows": [],
+          "choices": ["6:00", "12:06", "6:12"],
+          "answer": "6:00",
+          "correctFeedback": "Oui, la petite aiguille est sur le 6 : l’écran montre 6:00.",
+          "retryFeedback": "Regarde d’abord la petite aiguille. Elle donne le nombre avant les deux points.",
+          "picture": {
+            "art": "diagrams/horloge-06-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-7a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-7d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+          "visualRows": [],
+          "choices": ["3:12", "12:03", "3:00"],
+          "answer": "3:00",
+          "correctFeedback": "Oui, la petite aiguille est sur le 3 : l’écran montre 3:00.",
+          "retryFeedback": "Regarde d’abord la petite aiguille. Elle donne le nombre avant les deux points.",
+          "picture": {
+            "art": "diagrams/horloge-03-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-7a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-7e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-7a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-3-aiguilles-et-ecran-prompt-7a"
+        },
+        "choice-1": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-7a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-7a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-7a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-right-7a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-hint-7a"
+        }
+      }
+    },
+    {
+      "prompt": "Un écran montre 3:00. Quelle horloge montre la même heure ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 1",
+      "correctFeedback": "Oui, sur l’horloge 1, la petite aiguille est sur le 3.",
+      "retryFeedback": "Lis le nombre avant les deux points. Cherche ensuite la petite aiguille sur ce nombre.",
+      "picture": {
+        "art": "diagrams/horloges-03-00-12-15-09-00",
+        "description": "Trois horloges côte à côte, avec les étiquettes 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Un écran montre 10:00. Quelle horloge montre la même heure ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, sur l’horloge 3, la petite aiguille est sur le 10.",
+          "retryFeedback": "Lis le nombre avant les deux points. Cherche ensuite la petite aiguille sur ce nombre.",
+          "picture": {
+            "art": "diagrams/horloges-02-00-12-50-10-00",
+            "description": "Trois horloges côte à côte, avec les étiquettes 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-8b"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-8b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Un écran montre 6:00. Quelle horloge montre la même heure ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, sur l’horloge 2, la petite aiguille est sur le 6.",
+          "retryFeedback": "Lis le nombre avant les deux points. Cherche ensuite la petite aiguille sur ce nombre.",
+          "picture": {
+            "art": "diagrams/horloges-07-00-06-00-12-30",
+            "description": "Trois horloges côte à côte, avec les étiquettes 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-8c"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-8c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Sur un écran, on lit 5:00. Quelle horloge montre la même heure ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, sur l’horloge 2, la petite aiguille est sur le 5.",
+          "retryFeedback": "Lis le nombre avant les deux points. Cherche ensuite la petite aiguille sur ce nombre.",
+          "picture": {
+            "art": "diagrams/horloges-12-25-05-00-07-00",
+            "description": "Trois horloges côte à côte, avec les étiquettes 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-8d"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-8d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Sur un écran, on lit 9:00. Quelle horloge montre la même heure ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 1",
+          "correctFeedback": "Oui, sur l’horloge 1, la petite aiguille est sur le 9.",
+          "retryFeedback": "Lis le nombre avant les deux points. Cherche ensuite la petite aiguille sur ce nombre.",
+          "picture": {
+            "art": "diagrams/horloges-09-00-03-00-12-45",
+            "description": "Trois horloges côte à côte, avec les étiquettes 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-8e"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-8e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-8a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-3-aiguilles-et-ecran-prompt-8a"
+        },
+        "choice-1": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-2a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-2a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-2a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-right-8a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-hint-8a"
+        }
+      }
+    },
+    {
+      "prompt": "Un écran montre 5:00. Sur l’horloge qui montre la même heure, sur quel nombre est la grande aiguille ?",
+      "visualRows": [],
+      "choices": ["le 5", "le 6", "le 12"],
+      "answer": "le 12",
+      "correctFeedback": "Oui, avec 5:00, la grande aiguille est sur le 12.",
+      "retryFeedback": "Les minutes sont 00 : c’est une heure juste. Où est alors la grande aiguille ?",
+      "variations": [
+        {
+          "prompt": "Un écran montre 9:00. Sur l’horloge qui montre la même heure, sur quel nombre est la grande aiguille ?",
+          "visualRows": [],
+          "choices": ["le 12", "le 9", "le 3"],
+          "answer": "le 12",
+          "correctFeedback": "Oui, avec 9:00, la grande aiguille est sur le 12.",
+          "retryFeedback": "Les minutes sont 00 : c’est une heure juste. Où est alors la grande aiguille ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-9b"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-9b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-9b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-9b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Un écran montre 2:00. Sur l’horloge qui montre la même heure, sur quel nombre est la grande aiguille ?",
+          "visualRows": [],
+          "choices": ["le 6", "le 12", "le 2"],
+          "answer": "le 12",
+          "correctFeedback": "Oui, avec 2:00, la grande aiguille est sur le 12.",
+          "retryFeedback": "Les minutes sont 00 : c’est une heure juste. Où est alors la grande aiguille ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-9c"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-9c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Sur un écran, on lit 7:00. Sur l’horloge qui montre la même heure, sur quel nombre est la grande aiguille ?",
+          "visualRows": [],
+          "choices": ["le 7", "le 12", "le 6"],
+          "answer": "le 12",
+          "correctFeedback": "Oui, avec 7:00, la grande aiguille est sur le 12.",
+          "retryFeedback": "Les minutes sont 00 : c’est une heure juste. Où est alors la grande aiguille ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-9d"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3d2"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-9d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Sur un écran, on lit 4:00. Sur l’horloge qui montre la même heure, sur quel nombre est la grande aiguille ?",
+          "visualRows": [],
+          "choices": ["le 12", "le 4", "le 6"],
+          "answer": "le 12",
+          "correctFeedback": "Oui, avec 4:00, la grande aiguille est sur le 12.",
+          "retryFeedback": "Les minutes sont 00 : c’est une heure juste. Où est alors la grande aiguille ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-9e"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-9e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-9a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-3-aiguilles-et-ecran-prompt-9a"
+        },
+        "choice-1": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-3b3"
+        },
+        "choice-2": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-3a3"
+        },
+        "choice-3": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-3a1"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-right-9a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-hint-9a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Une heure plus tard, que montre l’écran ?",
+      "visualRows": [],
+      "choices": ["3:00", "5:00", "4:01"],
+      "answer": "5:00",
+      "correctFeedback": "Oui, une heure après 4:00, l’écran montre 5:00.",
+      "retryFeedback": "Trouve d’abord l’heure sur l’horloge. Ensuite, avance d’une heure.",
+      "picture": {
+        "art": "diagrams/horloge-04-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Une heure plus tard, que montre l’écran ?",
+          "visualRows": [],
+          "choices": ["10:01", "9:00", "11:00"],
+          "answer": "11:00",
+          "correctFeedback": "Oui, une heure après 10:00, l’écran montre 11:00.",
+          "retryFeedback": "Trouve d’abord l’heure sur l’horloge. Ensuite, avance d’une heure.",
+          "picture": {
+            "art": "diagrams/horloge-10-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-10a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-10b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7c1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-10b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Une heure plus tard, que montre l’écran ?",
+          "visualRows": [],
+          "choices": ["6:01", "7:00", "5:00"],
+          "answer": "7:00",
+          "correctFeedback": "Oui, une heure après 6:00, l’écran montre 7:00.",
+          "retryFeedback": "Trouve d’abord l’heure sur l’horloge. Ensuite, avance d’une heure.",
+          "picture": {
+            "art": "diagrams/horloge-06-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-10a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-10c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-10c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-10a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-10c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Une heure plus tard, que montre l’écran ?",
+          "visualRows": [],
+          "choices": ["4:00", "2:00", "3:01"],
+          "answer": "4:00",
+          "correctFeedback": "Oui, une heure après 3:00, l’écran montre 4:00.",
+          "retryFeedback": "Trouve d’abord l’heure sur l’horloge. Ensuite, avance d’une heure.",
+          "picture": {
+            "art": "diagrams/horloge-03-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-10a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7b2"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-10d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-10d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-10d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Une heure plus tard, que montre l’écran ?",
+          "visualRows": [],
+          "choices": ["5:01", "4:00", "6:00"],
+          "answer": "6:00",
+          "correctFeedback": "Oui, une heure après 5:00, l’écran montre 6:00.",
+          "retryFeedback": "Trouve d’abord l’heure sur l’horloge. Ensuite, avance d’une heure.",
+          "picture": {
+            "art": "diagrams/horloge-05-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-10a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-10e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-7d1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-10e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-10a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-3-aiguilles-et-ecran-prompt-10a"
+        },
+        "choice-1": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-7e3"
+        },
+        "choice-2": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-10a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-10a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-right-10a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-hint-10a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’écran. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "Il est dix heures sept.",
+        "Il est sept heures une.",
+        "Il est sept heures dix."
+      ],
+      "answer": "Il est sept heures dix.",
+      "correctFeedback": "Oui, 7:10 se lit « sept heures dix ».",
+      "retryFeedback": "Lis d’abord le nombre avant les deux points : ce sont les heures. Lis ensuite l’autre nombre.",
+      "picture": {
+        "art": "diagrams/ecran-07-10",
+        "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "Il est cinq heures vingt.",
+            "Il est vingt heures cinq.",
+            "Il est cinq heures deux."
+          ],
+          "answer": "Il est cinq heures vingt.",
+          "correctFeedback": "Oui, 5:20 se lit « cinq heures vingt ».",
+          "retryFeedback": "Lis d’abord le nombre avant les deux points : ce sont les heures. Lis ensuite l’autre nombre.",
+          "picture": {
+            "art": "diagrams/ecran-05-20",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-11b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-11b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-11b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-11b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "Il est onze heures deux.",
+            "Il est onze heures vingt.",
+            "Il est vingt heures onze."
+          ],
+          "answer": "Il est onze heures vingt.",
+          "correctFeedback": "Oui, 11:20 se lit « onze heures vingt ».",
+          "retryFeedback": "Lis d’abord le nombre avant les deux points : ce sont les heures. Lis ensuite l’autre nombre.",
+          "picture": {
+            "art": "diagrams/ecran-11-20",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-11c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-11c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-11c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-11c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "Il est neuf heures quarante.",
+            "Il est neuf heures quatre.",
+            "Il est quatre heures neuf."
+          ],
+          "answer": "Il est neuf heures quarante.",
+          "correctFeedback": "Oui, 9:40 se lit « neuf heures quarante ».",
+          "retryFeedback": "Lis d’abord le nombre avant les deux points : ce sont les heures. Lis ensuite l’autre nombre.",
+          "picture": {
+            "art": "diagrams/ecran-09-40",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-11d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-11d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-11d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-11d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "Il est cinq heures trois.",
+            "Il est trois heures cinq.",
+            "Il est trois heures cinquante."
+          ],
+          "answer": "Il est trois heures cinquante.",
+          "correctFeedback": "Oui, 3:50 se lit « trois heures cinquante ».",
+          "retryFeedback": "Lis d’abord le nombre avant les deux points : ce sont les heures. Lis ensuite l’autre nombre.",
+          "picture": {
+            "art": "diagrams/ecran-03-50",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-11e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-11e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-11e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-11e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-11a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+        },
+        "choice-1": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-11a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-11a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-11a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-right-11a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-hint-11a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’écran. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "quatre heures vingt-cinq",
+        "quatre heures cinquante-deux",
+        "quatre heures vingt"
+      ],
+      "answer": "quatre heures vingt-cinq",
+      "correctFeedback": "Oui, 4:25 se lit « quatre heures vingt-cinq ».",
+      "retryFeedback": "Lis d’abord les heures, puis le nombre après les deux points en entier : il a deux chiffres.",
+      "picture": {
+        "art": "diagrams/ecran-04-25",
+        "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "dix heures quarante-trois",
+            "dix heures trente",
+            "dix heures trente-quatre"
+          ],
+          "answer": "dix heures trente-quatre",
+          "correctFeedback": "Oui, 10:34 se lit « dix heures trente-quatre ».",
+          "retryFeedback": "Lis d’abord les heures, puis le nombre après les deux points en entier : il a deux chiffres.",
+          "picture": {
+            "art": "diagrams/ecran-10-34",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-12b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-12b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-12b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-12b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "six heures vingt",
+            "six heures vingt-quatre",
+            "six heures quarante-deux"
+          ],
+          "answer": "six heures vingt-quatre",
+          "correctFeedback": "Oui, 6:24 se lit « six heures vingt-quatre ».",
+          "retryFeedback": "Lis d’abord les heures, puis le nombre après les deux points en entier : il a deux chiffres.",
+          "picture": {
+            "art": "diagrams/ecran-06-24",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-12c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-12c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-12c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-12c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "neuf heures quarante",
+            "neuf heures trente-quatre",
+            "neuf heures quarante-trois"
+          ],
+          "answer": "neuf heures quarante-trois",
+          "correctFeedback": "Oui, 9:43 se lit « neuf heures quarante-trois ».",
+          "retryFeedback": "Lis d’abord les heures, puis le nombre après les deux points en entier : il a deux chiffres.",
+          "picture": {
+            "art": "diagrams/ecran-09-43",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-12d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-12d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-12d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-12d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "cinq heures cinquante-deux",
+            "cinq heures vingt-cinq",
+            "cinq heures cinquante"
+          ],
+          "answer": "cinq heures cinquante-deux",
+          "correctFeedback": "Oui, 5:52 se lit « cinq heures cinquante-deux ».",
+          "retryFeedback": "Lis d’abord les heures, puis le nombre après les deux points en entier : il a deux chiffres.",
+          "picture": {
+            "art": "diagrams/ecran-05-52",
+            "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+            },
+            "choice-1": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-12e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-12e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-3-aiguilles-et-ecran-choice-12e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-right-12e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-12a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-3-aiguilles-et-ecran-prompt-6a"
+        },
+        "choice-1": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-12a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-12a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-3-aiguilles-et-ecran-choice-12a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-right-12a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-3-aiguilles-et-ecran-hint-12a"
+        }
+      }
+    }
+  ],
+  "story": {
+    "intro": "Je regarde une horloge et un écran. Découvrons ensemble comment lire la même heure sur les deux.",
+    "ending": "Nous avons lu l’heure sur des horloges et sur des écrans."
+  },
+  "presentation": {
+    "workedExample": {
+      "clip": "game-heure-3-aiguilles-et-ecran-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-heure-3-aiguilles-et-ecran-completion"
+    }
+  }
+}

@@ -1,0 +1,1214 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "heure-1-les-deux-aiguilles",
+  "revision": 2,
+  "year": "P1",
+  "type": "tap-to-choose",
+  "title": "L’heure 1 : les deux aiguilles",
+  "objective": "Placer les nombres sur le cadran, reconnaitre la petite et la grande aiguille d’une horloge et lire une heure entière avec la petite aiguille.",
+  "instructions": "Une horloge a un cadran : le rond avec les nombres. Le 12 est en haut. La petite aiguille dit l’heure. La grande aiguille est la plus longue. Touche la bonne réponse.",
+  "workedExample": "Exemple : la petite aiguille est sur le 2 et la grande aiguille est sur le 12. Il est deux heures.",
+  "completionMessage": "Bravo, tu as lu l’heure avec la petite aiguille.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 7,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["time"]
+    }
+  ],
+  "story": {
+    "intro": "Aide l’escargot à lire les horloges de la maison.",
+    "ending": "Bravo, l’escargot a lu toutes les horloges !"
+  },
+  "questions": [
+    {
+      "prompt": "Regarde le cadran, le rond avec les nombres. Où est le 6 ?",
+      "visualRows": [],
+      "choices": ["à droite", "à gauche", "en bas"],
+      "answer": "en bas",
+      "correctFeedback": "Oui, le 6 est en bas du cadran. Tu as suivi les nombres depuis le 12.",
+      "retryFeedback": "Pars du 12, en haut. Suis les nombres autour du cadran jusqu’au 6.",
+      "picture": {
+        "art": "diagrams/horloge-04-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde le cadran, le rond avec les nombres. Où est le 3 ?",
+          "visualRows": [],
+          "choices": ["à droite", "en bas", "à gauche"],
+          "answer": "à droite",
+          "correctFeedback": "Oui, le 3 est à droite sur le cadran. Tu as suivi les nombres depuis le 12.",
+          "retryFeedback": "Pars du 12, en haut. Suis les nombres autour du cadran jusqu’au 3.",
+          "picture": {
+            "art": "diagrams/horloge-07-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-1b"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-1a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-1a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-1a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-1b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-1b"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde le cadran, le rond avec les nombres. Où est le 9 ?",
+          "visualRows": [],
+          "choices": ["en bas", "à gauche", "à droite"],
+          "answer": "à gauche",
+          "correctFeedback": "Oui, le 9 est à gauche sur le cadran. Tu as suivi les nombres depuis le 12.",
+          "retryFeedback": "Pars du 12, en haut. Suis les nombres autour du cadran jusqu’au 9.",
+          "picture": {
+            "art": "diagrams/horloge-05-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-1c"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-1a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-1a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-1a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-1c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-1c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-1-les-deux-aiguilles-prompt-1a"
+        },
+        "choice-1": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-1a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-1a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-1a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-right-1a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-hint-1a"
+        }
+      }
+    },
+    {
+      "prompt": "Ici, il y a seulement la petite aiguille. Sur quel nombre est-elle ?",
+      "visualRows": [],
+      "choices": ["le 12", "le 4", "le 8"],
+      "answer": "le 4",
+      "correctFeedback": "Oui, la petite aiguille est sur le 4. Tu as lu le nombre au bout de l’aiguille.",
+      "retryFeedback": "Suis la petite aiguille avec ton doigt jusqu’au bout. Lis le nombre qui est là.",
+      "picture": {
+        "art": "diagrams/petite-aiguille-04-00",
+        "description": "Une horloge avec seulement la petite aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Ici, il y a seulement la petite aiguille. Sur quel nombre est-elle ?",
+          "visualRows": [],
+          "choices": ["le 7", "le 5", "le 12"],
+          "answer": "le 7",
+          "correctFeedback": "Oui, la petite aiguille est sur le 7. Tu as lu le nombre au bout de l’aiguille.",
+          "retryFeedback": "Suis la petite aiguille avec ton doigt jusqu’au bout. Lis le nombre qui est là.",
+          "picture": {
+            "art": "diagrams/petite-aiguille-07-00",
+            "description": "Une horloge avec seulement la petite aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-2a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-2b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-2b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-2a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-2b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Ici, il y a seulement la petite aiguille. Sur quel nombre est-elle ?",
+          "visualRows": [],
+          "choices": ["le 2", "le 12", "le 10"],
+          "answer": "le 10",
+          "correctFeedback": "Oui, la petite aiguille est sur le 10. Tu as lu le nombre au bout de l’aiguille.",
+          "retryFeedback": "Suis la petite aiguille avec ton doigt jusqu’au bout. Lis le nombre qui est là.",
+          "picture": {
+            "art": "diagrams/petite-aiguille-10-00",
+            "description": "Une horloge avec seulement la petite aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-2a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-2c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-2a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-2c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-2c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-2a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-1-les-deux-aiguilles-prompt-2a"
+        },
+        "choice-1": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-2a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-2a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-2a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-right-2a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-hint-2a"
+        }
+      }
+    },
+    {
+      "prompt": "La petite aiguille dit l’heure. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": ["douze heures", "cinq heures", "sept heures"],
+      "answer": "cinq heures",
+      "correctFeedback": "Oui, il est cinq heures. Tu as lu la petite aiguille, sur le 5.",
+      "retryFeedback": "Regarde le nombre au bout de la petite aiguille. Dis-le avec le mot « heures ».",
+      "picture": {
+        "art": "diagrams/petite-aiguille-05-00",
+        "description": "Une horloge avec seulement la petite aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "La petite aiguille dit l’heure. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": ["trois heures", "six heures", "neuf heures"],
+          "answer": "neuf heures",
+          "correctFeedback": "Oui, il est neuf heures. Tu as lu la petite aiguille, sur le 9.",
+          "retryFeedback": "Regarde le nombre au bout de la petite aiguille. Dis-le avec le mot « heures ».",
+          "picture": {
+            "art": "diagrams/petite-aiguille-09-00",
+            "description": "Une horloge avec seulement la petite aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-3a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-3b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "La petite aiguille dit l’heure. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": ["une heure", "dix heures", "onze heures"],
+          "answer": "onze heures",
+          "correctFeedback": "Oui, il est onze heures. Tu as lu la petite aiguille, sur le 11.",
+          "retryFeedback": "Regarde le nombre au bout de la petite aiguille. Dis-le avec le mot « heures ».",
+          "picture": {
+            "art": "diagrams/petite-aiguille-11-00",
+            "description": "Une horloge avec seulement la petite aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-3a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-3c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-3a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-1-les-deux-aiguilles-prompt-3a"
+        },
+        "choice-1": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-3a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-3a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-3a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-right-3a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-hint-3a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quelle aiguille dit l’heure ?",
+      "visualRows": [],
+      "choices": ["l’aiguille sur le 12", "l’aiguille sur le 5"],
+      "answer": "l’aiguille sur le 5",
+      "correctFeedback": "Oui, c’est la petite aiguille, sur le 5. Elle dit l’heure.",
+      "retryFeedback": "Cherche l’aiguille la plus courte. C’est elle qui dit l’heure.",
+      "picture": {
+        "art": "diagrams/horloge-05-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Quelle aiguille dit l’heure ?",
+          "visualRows": [],
+          "choices": ["l’aiguille sur le 8", "l’aiguille sur le 12"],
+          "answer": "l’aiguille sur le 8",
+          "correctFeedback": "Oui, c’est la petite aiguille, sur le 8. Elle dit l’heure.",
+          "retryFeedback": "Cherche l’aiguille la plus courte. C’est elle qui dit l’heure.",
+          "picture": {
+            "art": "diagrams/horloge-08-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-4b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-4a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-4b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle aiguille dit l’heure ?",
+          "visualRows": [],
+          "choices": ["l’aiguille sur le 12", "l’aiguille sur le 10"],
+          "answer": "l’aiguille sur le 10",
+          "correctFeedback": "Oui, c’est la petite aiguille, sur le 10. Elle dit l’heure.",
+          "retryFeedback": "Cherche l’aiguille la plus courte. C’est elle qui dit l’heure.",
+          "picture": {
+            "art": "diagrams/horloge-10-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-4a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-4c2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-4c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-4a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-1-les-deux-aiguilles-prompt-4a"
+        },
+        "choice-1": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-4a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-4a2"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-right-4a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-hint-4a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde la grande aiguille, la plus longue. Sur quel nombre est-elle ?",
+      "visualRows": [],
+      "choices": ["le 3", "le 12", "le 6"],
+      "answer": "le 12",
+      "correctFeedback": "Oui, la grande aiguille est sur le 12. Tu as regardé l’aiguille la plus longue.",
+      "retryFeedback": "Pose ton doigt sur l’aiguille la plus longue. Lis le nombre au bout.",
+      "picture": {
+        "art": "diagrams/horloge-03-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde la grande aiguille, la plus longue. Sur quel nombre est-elle ?",
+          "visualRows": [],
+          "choices": ["le 12", "le 8", "le 4"],
+          "answer": "le 12",
+          "correctFeedback": "Oui, la grande aiguille est sur le 12. Tu as regardé l’aiguille la plus longue.",
+          "retryFeedback": "Pose ton doigt sur l’aiguille la plus longue. Lis le nombre au bout.",
+          "picture": {
+            "art": "diagrams/horloge-08-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-5a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-2a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-2a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-5a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la grande aiguille, la plus longue. Sur quel nombre est-elle ?",
+          "visualRows": [],
+          "choices": ["le 6", "le 11", "le 12"],
+          "answer": "le 12",
+          "correctFeedback": "Oui, la grande aiguille est sur le 12. Tu as regardé l’aiguille la plus longue.",
+          "retryFeedback": "Pose ton doigt sur l’aiguille la plus longue. Lis le nombre au bout.",
+          "picture": {
+            "art": "diagrams/horloge-11-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-5a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-5a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-5c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-2a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-5a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-5a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-1-les-deux-aiguilles-prompt-5a"
+        },
+        "choice-1": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-5a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-2a1"
+        },
+        "choice-3": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-5a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-right-5a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-hint-5a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde les trois horloges. Sur quelle horloge la petite aiguille est-elle sur le 9 ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 1",
+      "correctFeedback": "Oui, c’est l’horloge 1. Tu as regardé la petite aiguille de chaque horloge.",
+      "retryFeedback": "Lis le nombre de la petite aiguille sur chaque horloge.",
+      "picture": {
+        "art": "diagrams/horloges-09-00-03-00-05-00",
+        "description": "Trois horloges côte à côte, numérotées 1, 2 et 3."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les trois horloges. Sur quelle horloge la petite aiguille est-elle sur le 4 ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, c’est l’horloge 3. Tu as regardé la petite aiguille de chaque horloge.",
+          "retryFeedback": "Lis le nombre de la petite aiguille sur chaque horloge.",
+          "picture": {
+            "art": "diagrams/horloges-10-00-08-00-04-00",
+            "description": "Trois horloges côte à côte, numérotées 1, 2 et 3."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-6b"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-6a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-6b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les trois horloges. Sur quelle horloge la petite aiguille est-elle sur le 7 ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, c’est l’horloge 2. Tu as regardé la petite aiguille de chaque horloge.",
+          "retryFeedback": "Lis le nombre de la petite aiguille sur chaque horloge.",
+          "picture": {
+            "art": "diagrams/horloges-11-00-07-00-05-00",
+            "description": "Trois horloges côte à côte, numérotées 1, 2 et 3."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-6c"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-6a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-6c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-6a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-1-les-deux-aiguilles-prompt-6a"
+        },
+        "choice-1": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-6a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-6a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-6a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-right-6a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-hint-6a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde la petite aiguille. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": ["douze heures", "cinq heures", "sept heures"],
+      "answer": "sept heures",
+      "correctFeedback": "Oui, il est sept heures. Tu as lu la petite aiguille, sur le 7.",
+      "retryFeedback": "Cherche la petite aiguille, la plus courte. Lis le nombre au bout.",
+      "picture": {
+        "art": "diagrams/horloge-07-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde la petite aiguille. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": ["dix heures", "deux heures", "douze heures"],
+          "answer": "dix heures",
+          "correctFeedback": "Oui, il est dix heures. Tu as lu la petite aiguille, sur le 10.",
+          "retryFeedback": "Cherche la petite aiguille, la plus courte. Lis le nombre au bout.",
+          "picture": {
+            "art": "diagrams/horloge-10-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-7a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3c2"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-7b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-7b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la petite aiguille. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": ["huit heures", "quatre heures", "douze heures"],
+          "answer": "quatre heures",
+          "correctFeedback": "Oui, il est quatre heures. Tu as lu la petite aiguille, sur le 4.",
+          "retryFeedback": "Cherche la petite aiguille, la plus courte. Lis le nombre au bout.",
+          "picture": {
+            "art": "diagrams/horloge-04-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-7a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-7c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-7c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-7c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-7a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-1-les-deux-aiguilles-prompt-7a"
+        },
+        "choice-1": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-3a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-3a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-3a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-right-7a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-hint-7a"
+        }
+      }
+    },
+    {
+      "prompt": "Tom regarde la grande aiguille. Il dit : « Il est douze heures. » Quelle heure est-il vraiment ?",
+      "visualRows": [],
+      "choices": ["sept heures", "cinq heures", "douze heures"],
+      "answer": "cinq heures",
+      "correctFeedback": "Oui, il est cinq heures. Il faut regarder la petite aiguille.",
+      "retryFeedback": "Tom a regardé la grande aiguille. Regarde la petite : c’est elle qui dit l’heure.",
+      "picture": {
+        "art": "diagrams/horloge-05-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Lina regarde la grande aiguille. Elle dit : « Il est douze heures. » Quelle heure est-il vraiment ?",
+          "visualRows": [],
+          "choices": ["douze heures", "trois heures", "neuf heures"],
+          "answer": "neuf heures",
+          "correctFeedback": "Oui, il est neuf heures. Il faut regarder la petite aiguille.",
+          "retryFeedback": "Lina a regardé la grande aiguille. Regarde la petite : c’est elle qui dit l’heure.",
+          "picture": {
+            "art": "diagrams/horloge-09-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-8b"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3b1"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-8b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-8b"
+            }
+          }
+        },
+        {
+          "prompt": "Noé regarde la grande aiguille. Il dit : « Il est douze heures. » Quelle heure est-il vraiment ?",
+          "visualRows": [],
+          "choices": ["huit heures", "quatre heures", "douze heures"],
+          "answer": "huit heures",
+          "correctFeedback": "Oui, il est huit heures. Il faut regarder la petite aiguille.",
+          "retryFeedback": "Noé a regardé la grande aiguille. Regarde la petite : c’est elle qui dit l’heure.",
+          "picture": {
+            "art": "diagrams/horloge-08-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-8c"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-7c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-7c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-8c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-8c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-1-les-deux-aiguilles-prompt-8a"
+        },
+        "choice-1": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-3a3"
+        },
+        "choice-2": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-3a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-3a1"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-right-8a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-hint-8a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde les trois horloges. Quelle horloge montre quatre heures ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 1",
+      "correctFeedback": "Oui, c’est l’horloge 1. Sa petite aiguille est sur le 4.",
+      "retryFeedback": "Lis le nombre de la petite aiguille sur chaque horloge.",
+      "picture": {
+        "art": "diagrams/horloges-04-00-08-00-05-00",
+        "description": "Trois horloges côte à côte, numérotées 1, 2 et 3."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les trois horloges. Quelle horloge montre cinq heures ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, c’est l’horloge 3. Sa petite aiguille est sur le 5.",
+          "retryFeedback": "Lis le nombre de la petite aiguille sur chaque horloge.",
+          "picture": {
+            "art": "diagrams/horloges-09-00-10-00-05-00",
+            "description": "Trois horloges côte à côte, numérotées 1, 2 et 3."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-9b"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-6a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-9b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les trois horloges. Quelle horloge montre sept heures ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, c’est l’horloge 3. Sa petite aiguille est sur le 7.",
+          "retryFeedback": "Lis le nombre de la petite aiguille sur chaque horloge.",
+          "picture": {
+            "art": "diagrams/horloges-10-00-11-00-07-00",
+            "description": "Trois horloges côte à côte, numérotées 1, 2 et 3."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-9c"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-6a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-9c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-6a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-1-les-deux-aiguilles-prompt-9a"
+        },
+        "choice-1": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-6a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-6a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-6a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-right-9a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-hint-6a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Qu’est-ce qui est vrai ?",
+      "visualRows": [],
+      "choices": [
+        "grande aiguille sur le 6",
+        "petite aiguille sur le 6",
+        "petite aiguille sur le 12"
+      ],
+      "answer": "petite aiguille sur le 6",
+      "correctFeedback": "Oui, la petite aiguille est sur le 6. Tu as vérifié chaque réponse.",
+      "retryFeedback": "Cherche la petite aiguille, puis la grande. Lis chaque réponse et vérifie.",
+      "picture": {
+        "art": "diagrams/horloge-06-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Qu’est-ce qui est vrai ?",
+          "visualRows": [],
+          "choices": [
+            "petite aiguille sur le 12",
+            "grande aiguille sur le 3",
+            "petite aiguille sur le 3"
+          ],
+          "answer": "petite aiguille sur le 3",
+          "correctFeedback": "Oui, la petite aiguille est sur le 3. Tu as vérifié chaque réponse.",
+          "retryFeedback": "Cherche la petite aiguille, puis la grande. Lis chaque réponse et vérifie.",
+          "picture": {
+            "art": "diagrams/horloge-03-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-10a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-10a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-10b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-10b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-10b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Qu’est-ce qui est vrai ?",
+          "visualRows": [],
+          "choices": [
+            "petite aiguille sur le 11",
+            "petite aiguille sur le 12",
+            "grande aiguille sur le 11"
+          ],
+          "answer": "petite aiguille sur le 11",
+          "correctFeedback": "Oui, la petite aiguille est sur le 11. Tu as vérifié chaque réponse.",
+          "retryFeedback": "Cherche la petite aiguille, puis la grande. Lis chaque réponse et vérifie.",
+          "picture": {
+            "art": "diagrams/horloge-11-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-10a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-10c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-10a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-10c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-10c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-10a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-1-les-deux-aiguilles-prompt-10a"
+        },
+        "choice-1": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-10a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-10a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-10a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-right-10a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-hint-10a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Complète : « Il est … heures. »",
+      "visualRows": [],
+      "choices": ["8", "4", "12"],
+      "answer": "8",
+      "correctFeedback": "Oui, il est huit heures. La petite aiguille est sur le 8.",
+      "retryFeedback": "Lis le nombre de la petite aiguille. Mets-le dans la phrase.",
+      "picture": {
+        "art": "diagrams/horloge-08-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Complète : « Il est … heures. »",
+          "visualRows": [],
+          "choices": ["7", "12", "5"],
+          "answer": "5",
+          "correctFeedback": "Oui, il est cinq heures. La petite aiguille est sur le 5.",
+          "retryFeedback": "Lis le nombre de la petite aiguille. Mets-le dans la phrase.",
+          "picture": {
+            "art": "diagrams/horloge-05-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-11a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-11b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-11a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-11b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-11b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Complète : « Il est … heures. »",
+          "visualRows": [],
+          "choices": ["2", "10", "12"],
+          "answer": "10",
+          "correctFeedback": "Oui, il est dix heures. La petite aiguille est sur le 10.",
+          "retryFeedback": "Lis le nombre de la petite aiguille. Mets-le dans la phrase.",
+          "picture": {
+            "art": "diagrams/horloge-10-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-11a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-11c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-11c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-11a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-11c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-11a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-1-les-deux-aiguilles-prompt-11a"
+        },
+        "choice-1": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-11a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-11a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-11a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-right-11a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-hint-11a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": ["douze heures", "une heure", "onze heures"],
+      "answer": "une heure",
+      "correctFeedback": "Oui, il est une heure. Tu as lu la petite aiguille, sur le 1.",
+      "retryFeedback": "Cherche la petite aiguille, la plus courte. Lis le nombre au bout.",
+      "picture": {
+        "art": "diagrams/horloge-01-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": ["six heures", "douze heures", "trois heures"],
+          "answer": "six heures",
+          "correctFeedback": "Oui, il est six heures. Tu as lu la petite aiguille, sur le 6.",
+          "retryFeedback": "Cherche la petite aiguille, la plus courte. Lis le nombre au bout.",
+          "picture": {
+            "art": "diagrams/horloge-06-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-12a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3b2"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3b1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-12b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": ["neuf heures", "douze heures", "trois heures"],
+          "answer": "trois heures",
+          "correctFeedback": "Oui, il est trois heures. Tu as lu la petite aiguille, sur le 3.",
+          "retryFeedback": "Cherche la petite aiguille, la plus courte. Lis le nombre au bout.",
+          "picture": {
+            "art": "diagrams/horloge-03-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-1-les-deux-aiguilles-prompt-12a"
+            },
+            "choice-1": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3b3"
+            },
+            "choice-2": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-1-les-deux-aiguilles-choice-3b1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-right-12c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-1-les-deux-aiguilles-hint-7a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-1-les-deux-aiguilles-prompt-12a"
+        },
+        "choice-1": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-3a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-3c1"
+        },
+        "choice-3": {
+          "clip": "game-heure-1-les-deux-aiguilles-choice-3c3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-right-12a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-1-les-deux-aiguilles-hint-7a"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "workedExample": {
+      "clip": "game-heure-1-les-deux-aiguilles-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-heure-1-les-deux-aiguilles-completion"
+    }
+  }
+}

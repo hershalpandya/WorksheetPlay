@@ -1,0 +1,1975 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "heure-6-de-cinq-en-cinq",
+  "revision": 2,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "L’heure 6 : de cinq en cinq",
+  "objective": "Lire l’heure en heures et minutes en comptant de 5 en 5.",
+  "instructions": "Regarde la grande aiguille. D’un nombre au suivant, elle avance de 5 minutes. Sur le 1, elle montre 5 minutes. Sur le 2, elle montre 10 minutes. Compte de 5 en 5. La petite aiguille donne l’heure : c’est le nombre qu’elle a dépassé.",
+  "workedExample": "Exemple : la grande aiguille est sur le 9. 9 × 5 = 45. Elle montre 45 minutes.",
+  "completionMessage": "Bravo, tu as lu l’heure en comptant de 5 en 5.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 7,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["time"]
+    }
+  ],
+  "story": {
+    "intro": "Aidons l’escargot à lire l’heure sur les horloges. Nous allons compter de 5 en 5.",
+    "ending": "Bravo, l’escargot a lu l’heure sur toutes les horloges en comptant de 5 en 5."
+  },
+  "questions": [
+    {
+      "prompt": "Regarde la grande aiguille de l’horloge. Combien de minutes montre-t-elle ?",
+      "visualRows": [],
+      "choices": ["4 minutes", "20 minutes", "15 minutes"],
+      "answer": "20 minutes",
+      "correctFeedback": "Oui, la grande aiguille est sur le 4 : 5, 10, 15, 20. Elle montre 20 minutes.",
+      "retryFeedback": "Regarde sur quel nombre est la grande aiguille. Compte de 5 en 5 jusqu’à ce nombre.",
+      "picture": {
+        "art": "diagrams/horloge-03-20",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde la grande aiguille de l’horloge. Combien de minutes montre-t-elle ?",
+          "visualRows": [],
+          "choices": ["10 minutes", "2 minutes", "5 minutes"],
+          "answer": "10 minutes",
+          "correctFeedback": "Oui, la grande aiguille est sur le 2 : 5, 10. Elle montre 10 minutes.",
+          "retryFeedback": "Regarde sur quel nombre est la grande aiguille. Compte de 5 en 5 jusqu’à ce nombre.",
+          "picture": {
+            "art": "diagrams/horloge-06-10",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-1b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-1b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-1b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-1b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la grande aiguille de l’horloge. Combien de minutes montre-t-elle ?",
+          "visualRows": [],
+          "choices": ["5 minutes", "25 minutes", "20 minutes"],
+          "answer": "25 minutes",
+          "correctFeedback": "Oui, la grande aiguille est sur le 5 : 5, 10, 15, 20, 25. Elle montre 25 minutes.",
+          "retryFeedback": "Regarde sur quel nombre est la grande aiguille. Compte de 5 en 5 jusqu’à ce nombre.",
+          "picture": {
+            "art": "diagrams/horloge-09-25",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-1b3"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-1c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-1a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-1c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la grande aiguille de l’horloge. Combien de minutes montre-t-elle ?",
+          "visualRows": [],
+          "choices": ["10 minutes", "15 minutes", "3 minutes"],
+          "answer": "15 minutes",
+          "correctFeedback": "Oui, la grande aiguille est sur le 3 : 5, 10, 15. Elle montre 15 minutes.",
+          "retryFeedback": "Regarde sur quel nombre est la grande aiguille. Compte de 5 en 5 jusqu’à ce nombre.",
+          "picture": {
+            "art": "diagrams/horloge-12-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-1b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-1a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-1d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-1d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la grande aiguille de l’horloge. Combien de minutes montre-t-elle ?",
+          "visualRows": [],
+          "choices": ["30 minutes", "6 minutes", "25 minutes"],
+          "answer": "30 minutes",
+          "correctFeedback": "Oui, la grande aiguille est sur le 6 : 5, 10, 15, 20, 25, 30. Elle montre 30 minutes.",
+          "retryFeedback": "Regarde sur quel nombre est la grande aiguille. Compte de 5 en 5 jusqu’à ce nombre.",
+          "picture": {
+            "art": "diagrams/horloge-01-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-1e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-1e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-1c2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-1e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-1a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-6-de-cinq-en-cinq-prompt-1a"
+        },
+        "choice-1": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-1a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-1a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-1a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-right-1a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-hint-1a"
+        }
+      }
+    },
+    {
+      "prompt": "Compte de 5 en 5 : 5, 10, 15, … Quel nombre vient ensuite ?",
+      "visualRows": [],
+      "choices": ["16", "20", "25"],
+      "answer": "20",
+      "correctFeedback": "Oui, après 15 on dit 20. Tu as compté de 5 en 5.",
+      "retryFeedback": "Dis tous les nombres, de 5 en 5. Quel nombre vient après le dernier ?",
+      "variations": [
+        {
+          "prompt": "Compte de 5 en 5 : 10, 15, 20, … Quel nombre vient ensuite ?",
+          "visualRows": [],
+          "choices": ["25", "30", "21"],
+          "answer": "25",
+          "correctFeedback": "Oui, après 20 on dit 25. Tu as compté de 5 en 5.",
+          "retryFeedback": "Dis tous les nombres, de 5 en 5. Quel nombre vient après le dernier ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-2b"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-2a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-2b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-2b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-2b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Compte de 5 en 5 : 15, 20, 25, … Quel nombre vient ensuite ?",
+          "visualRows": [],
+          "choices": ["26", "35", "30"],
+          "answer": "30",
+          "correctFeedback": "Oui, après 25 on dit 30. Tu as compté de 5 en 5.",
+          "retryFeedback": "Dis tous les nombres, de 5 en 5. Quel nombre vient après le dernier ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-2c"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-2c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-2c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-2b2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-2c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Compte de 5 en 5 : 5, 10, 15, 20, … Quel nombre vient ensuite ?",
+          "visualRows": [],
+          "choices": ["30", "25", "21"],
+          "answer": "25",
+          "correctFeedback": "Oui, après 20 on dit 25. Tu as compté de 5 en 5.",
+          "retryFeedback": "Dis tous les nombres, de 5 en 5. Quel nombre vient après le dernier ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-2d"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-2b2"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-2a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-2b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-2b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Compte de 5 en 5 : 10, 15, 20, 25, … Quel nombre vient ensuite ?",
+          "visualRows": [],
+          "choices": ["30", "26", "35"],
+          "answer": "30",
+          "correctFeedback": "Oui, après 25 on dit 30. Tu as compté de 5 en 5.",
+          "retryFeedback": "Dis tous les nombres, de 5 en 5. Quel nombre vient après le dernier ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-2e"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-2b2"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-2c1"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-2c2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-2c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-2a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-6-de-cinq-en-cinq-prompt-2a"
+        },
+        "choice-1": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-2a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-2a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-2a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-right-2a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-hint-2a"
+        }
+      }
+    },
+    {
+      "prompt": "La grande aiguille doit montrer 15 minutes. Sur quel nombre doit-elle être ?",
+      "visualRows": [],
+      "choices": ["2", "4", "3"],
+      "answer": "3",
+      "correctFeedback": "Oui, 5, 10, 15 : la grande aiguille est sur le 3.",
+      "retryFeedback": "Compte de 5 en 5 jusqu’à la bonne durée. Chaque nombre du cadran ajoute 5 minutes.",
+      "variations": [
+        {
+          "prompt": "La grande aiguille doit montrer 20 minutes. Sur quel nombre doit-elle être ?",
+          "visualRows": [],
+          "choices": ["3", "4", "5"],
+          "answer": "4",
+          "correctFeedback": "Oui, 5, 10, 15, 20 : la grande aiguille est sur le 4.",
+          "retryFeedback": "Compte de 5 en 5 jusqu’à la bonne durée. Chaque nombre du cadran ajoute 5 minutes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-3b"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-3b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "La grande aiguille doit montrer 10 minutes. Sur quel nombre doit-elle être ?",
+          "visualRows": [],
+          "choices": ["1", "2", "3"],
+          "answer": "2",
+          "correctFeedback": "Oui, 5, 10 : la grande aiguille est sur le 2.",
+          "retryFeedback": "Compte de 5 en 5 jusqu’à la bonne durée. Chaque nombre du cadran ajoute 5 minutes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-3c"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-3c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Pour 5 minutes, la grande aiguille doit être sur quel nombre de l’horloge ?",
+          "visualRows": [],
+          "choices": ["2", "1", "3"],
+          "answer": "1",
+          "correctFeedback": "Oui, 5 minutes : la grande aiguille est sur le 1.",
+          "retryFeedback": "Compte de 5 en 5 jusqu’à la bonne durée. Chaque nombre du cadran ajoute 5 minutes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-3d"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3c1"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-3d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "La grande aiguille doit montrer 30 minutes. Sur quel nombre doit-elle être ?",
+          "visualRows": [],
+          "choices": ["7", "5", "6"],
+          "answer": "6",
+          "correctFeedback": "Oui, 5, 10, 15, 20, 25, 30 : la grande aiguille est sur le 6.",
+          "retryFeedback": "Compte de 5 en 5 jusqu’à la bonne durée. Chaque nombre du cadran ajoute 5 minutes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-3e"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3b3"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-3e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-3a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-6-de-cinq-en-cinq-prompt-3a"
+        },
+        "choice-1": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-3a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-3a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-3a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-right-3a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-hint-3a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "quatre heures dix",
+        "quatre heures deux",
+        "deux heures vingt"
+      ],
+      "answer": "quatre heures dix",
+      "correctFeedback": "Oui, la petite aiguille a dépassé le 4 et la grande est sur le 2 : quatre heures dix.",
+      "retryFeedback": "Regarde d’abord la petite aiguille pour l’heure. Puis compte de 5 en 5 avec la grande aiguille.",
+      "picture": {
+        "art": "diagrams/horloge-04-10",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "sept heures cinq",
+            "sept heures vingt-cinq",
+            "cinq heures trente-cinq"
+          ],
+          "answer": "sept heures vingt-cinq",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 7 et la grande est sur le 5 : sept heures vingt-cinq.",
+          "retryFeedback": "Regarde d’abord la petite aiguille pour l’heure. Puis compte de 5 en 5 avec la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-07-25",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-4b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-4b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-4b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-4b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "dix heures trois",
+            "trois heures cinquante",
+            "dix heures quinze"
+          ],
+          "answer": "dix heures quinze",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 10 et la grande est sur le 3 : dix heures quinze.",
+          "retryFeedback": "Regarde d’abord la petite aiguille pour l’heure. Puis compte de 5 en 5 avec la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-10-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-4c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-4c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-4c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-4c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "une heure quatre",
+            "une heure vingt",
+            "quatre heures cinq"
+          ],
+          "answer": "une heure vingt",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 1 et la grande est sur le 4 : une heure vingt.",
+          "retryFeedback": "Regarde d’abord la petite aiguille pour l’heure. Puis compte de 5 en 5 avec la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-01-20",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-4d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-4d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-4d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-4d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": ["six heures cinq", "une heure trente", "six heures dix"],
+          "answer": "six heures cinq",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 6 et la grande est sur le 1 : six heures cinq.",
+          "retryFeedback": "Regarde d’abord la petite aiguille pour l’heure. Puis compte de 5 en 5 avec la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-06-05",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-4e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-4e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-4e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-4e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-4a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-6-de-cinq-en-cinq-prompt-4a"
+        },
+        "choice-1": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-4a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-4a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-4a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-right-4a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-hint-4a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+      "visualRows": [],
+      "choices": ["7:04", "4:35", "7:20"],
+      "answer": "7:20",
+      "correctFeedback": "Oui, sept heures vingt s’écrit 7:20.",
+      "retryFeedback": "Cherche l’heure avec la petite aiguille, puis les minutes avec la grande. Compare avec chaque écran.",
+      "picture": {
+        "art": "diagrams/horloge-07-20",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+          "visualRows": [],
+          "choices": ["1:55", "11:05", "11:01"],
+          "answer": "11:05",
+          "correctFeedback": "Oui, onze heures cinq s’écrit 11:05.",
+          "retryFeedback": "Cherche l’heure avec la petite aiguille, puis les minutes avec la grande. Compare avec chaque écran.",
+          "picture": {
+            "art": "diagrams/horloge-11-05",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-5a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-5b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-5b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-5b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-5b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+          "visualRows": [],
+          "choices": ["8:25", "8:05", "5:40"],
+          "answer": "8:25",
+          "correctFeedback": "Oui, huit heures vingt-cinq s’écrit 8:25.",
+          "retryFeedback": "Cherche l’heure avec la petite aiguille, puis les minutes avec la grande. Compare avec chaque écran.",
+          "picture": {
+            "art": "diagrams/horloge-08-25",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-5a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-5c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-5c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-5c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-5c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+          "visualRows": [],
+          "choices": ["2:15", "2:03", "3:10"],
+          "answer": "2:15",
+          "correctFeedback": "Oui, deux heures quinze s’écrit 2:15.",
+          "retryFeedback": "Cherche l’heure avec la petite aiguille, puis les minutes avec la grande. Compare avec chaque écran.",
+          "picture": {
+            "art": "diagrams/horloge-02-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-5a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-5d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-5d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-5d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-5d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+          "visualRows": [],
+          "choices": ["9:02", "9:10", "2:45"],
+          "answer": "9:10",
+          "correctFeedback": "Oui, neuf heures dix s’écrit 9:10.",
+          "retryFeedback": "Cherche l’heure avec la petite aiguille, puis les minutes avec la grande. Compare avec chaque écran.",
+          "picture": {
+            "art": "diagrams/horloge-09-10",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-5a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-5e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-5e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-5e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-5e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-5a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-6-de-cinq-en-cinq-prompt-5a"
+        },
+        "choice-1": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-5a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-5a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-5a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-right-5a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-hint-5a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde les trois horloges. Quelle horloge montre cinq heures vingt-cinq ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 2",
+      "correctFeedback": "Oui, l’horloge 2 : la grande aiguille est sur le 5, comme pour 25 minutes.",
+      "retryFeedback": "Lis l’heure et les minutes de la phrase. Cherche l’horloge où la petite aiguille et la grande aiguille sont bien placées.",
+      "picture": {
+        "art": "diagrams/horloges-05-05-05-25-05-20",
+        "description": "Trois horloges côte à côte, marquées 1, 2 et 3."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les trois horloges. Quelle horloge montre huit heures dix ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, l’horloge 3 : la petite aiguille a dépassé le 8 et la grande est sur le 2.",
+          "retryFeedback": "Lis l’heure et les minutes de la phrase. Cherche l’horloge où la petite aiguille et la grande aiguille sont bien placées.",
+          "picture": {
+            "art": "diagrams/horloges-10-40-08-50-08-10",
+            "description": "Trois horloges côte à côte, marquées 1, 2 et 3."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-6b"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-6b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les trois horloges. Quelle horloge montre neuf heures quinze ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 1",
+          "correctFeedback": "Oui, l’horloge 1 : la petite aiguille a dépassé le 9 et la grande est sur le 3.",
+          "retryFeedback": "Lis l’heure et les minutes de la phrase. Cherche l’horloge où la petite aiguille et la grande aiguille sont bien placées.",
+          "picture": {
+            "art": "diagrams/horloges-09-15-03-45-09-20",
+            "description": "Trois horloges côte à côte, marquées 1, 2 et 3."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-6c"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-6c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les trois horloges. Quelle horloge montre trois heures vingt ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 1",
+          "correctFeedback": "Oui, l’horloge 1 : la petite aiguille a dépassé le 3 et la grande est sur le 4.",
+          "retryFeedback": "Lis l’heure et les minutes de la phrase. Cherche l’horloge où la petite aiguille et la grande aiguille sont bien placées.",
+          "picture": {
+            "art": "diagrams/horloges-03-20-03-25-04-15",
+            "description": "Trois horloges côte à côte, marquées 1, 2 et 3."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-6d"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-6d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les trois horloges. Quelle horloge montre six heures cinq ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, l’horloge 3 : la petite aiguille a dépassé le 6 et la grande est sur le 1.",
+          "retryFeedback": "Lis l’heure et les minutes de la phrase. Cherche l’horloge où la petite aiguille et la grande aiguille sont bien placées.",
+          "picture": {
+            "art": "diagrams/horloges-06-25-01-30-06-05",
+            "description": "Trois horloges côte à côte, marquées 1, 2 et 3."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-6e"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-6e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-6a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-6-de-cinq-en-cinq-prompt-6a"
+        },
+        "choice-1": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-6a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-6a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-6a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-right-6a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-hint-6a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde la petite aiguille. Quel nombre a-t-elle dépassé ?",
+      "visualRows": [],
+      "choices": ["7", "8", "9"],
+      "answer": "8",
+      "correctFeedback": "Oui, la petite aiguille a dépassé le 8 : il est 8 heures passées.",
+      "retryFeedback": "Regarde où est la petite aiguille. Elle n’est pas encore arrivée sur le nombre suivant.",
+      "picture": {
+        "art": "diagrams/horloge-08-25",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde la petite aiguille. Quel nombre a-t-elle dépassé ?",
+          "visualRows": [],
+          "choices": ["3", "1", "2"],
+          "answer": "2",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 2 : il est 2 heures passées.",
+          "retryFeedback": "Regarde où est la petite aiguille. Elle n’est pas encore arrivée sur le nombre suivant.",
+          "picture": {
+            "art": "diagrams/horloge-02-20",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-7a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3c1"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-7b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la petite aiguille. Quel nombre a-t-elle dépassé ?",
+          "visualRows": [],
+          "choices": ["11", "10", "12"],
+          "answer": "11",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 11 : il est 11 heures passées.",
+          "retryFeedback": "Regarde où est la petite aiguille. Elle n’est pas encore arrivée sur le nombre suivant.",
+          "picture": {
+            "art": "diagrams/horloge-11-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-7a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-7c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-7c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-7c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-7c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la petite aiguille. Quel nombre a-t-elle dépassé ?",
+          "visualRows": [],
+          "choices": ["4", "5", "6"],
+          "answer": "5",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 5 : il est 5 heures passées.",
+          "retryFeedback": "Regarde où est la petite aiguille. Elle n’est pas encore arrivée sur le nombre suivant.",
+          "picture": {
+            "art": "diagrams/horloge-05-10",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-7a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3a2"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3b3"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-3e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-7d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la petite aiguille. Quel nombre a-t-elle dépassé ?",
+          "visualRows": [],
+          "choices": ["9", "10", "8"],
+          "answer": "9",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 9 : il est 9 heures passées.",
+          "retryFeedback": "Regarde où est la petite aiguille. Elle n’est pas encore arrivée sur le nombre suivant.",
+          "picture": {
+            "art": "diagrams/horloge-09-20",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-7a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-7a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-7c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-7a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-7e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-7a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-6-de-cinq-en-cinq-prompt-7a"
+        },
+        "choice-1": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-3e1"
+        },
+        "choice-2": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-7a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-7a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-right-7a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-hint-7a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde la grande aiguille de l’horloge. Après le 6, on continue de compter de 5 en 5. Combien de minutes montre-t-elle ?",
+      "visualRows": [],
+      "choices": ["7 minutes", "30 minutes", "35 minutes"],
+      "answer": "35 minutes",
+      "correctFeedback": "Oui, la grande aiguille est sur le 7 : 7 × 5 = 35. Elle montre 35 minutes.",
+      "retryFeedback": "Compte de 5 en 5 jusqu’au nombre de la grande aiguille. Ne t’arrête pas trop tôt.",
+      "picture": {
+        "art": "diagrams/horloge-02-35",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde la grande aiguille de l’horloge. Après le 6, on continue de compter de 5 en 5. Combien de minutes montre-t-elle ?",
+          "visualRows": [],
+          "choices": ["8 minutes", "40 minutes", "45 minutes"],
+          "answer": "40 minutes",
+          "correctFeedback": "Oui, la grande aiguille est sur le 8 : 8 × 5 = 40. Elle montre 40 minutes.",
+          "retryFeedback": "Compte de 5 en 5 jusqu’au nombre de la grande aiguille. Ne t’arrête pas trop tôt.",
+          "picture": {
+            "art": "diagrams/horloge-06-40",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-8a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-8b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-8b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-8b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-8b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la grande aiguille de l’horloge. Après le 6, on continue de compter de 5 en 5. Combien de minutes montre-t-elle ?",
+          "visualRows": [],
+          "choices": ["50 minutes", "10 minutes", "45 minutes"],
+          "answer": "50 minutes",
+          "correctFeedback": "Oui, la grande aiguille est sur le 10 : 10 × 5 = 50. Elle montre 50 minutes.",
+          "retryFeedback": "Compte de 5 en 5 jusqu’au nombre de la grande aiguille. Ne t’arrête pas trop tôt.",
+          "picture": {
+            "art": "diagrams/horloge-11-50",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-8a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-8c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-1b1"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-8b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-8c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la grande aiguille de l’horloge. Après le 6, on continue de compter de 5 en 5. Combien de minutes montre-t-elle ?",
+          "visualRows": [],
+          "choices": ["55 minutes", "50 minutes", "11 minutes"],
+          "answer": "55 minutes",
+          "correctFeedback": "Oui, la grande aiguille est sur le 11 : 11 × 5 = 55. Elle montre 55 minutes.",
+          "retryFeedback": "Compte de 5 en 5 jusqu’au nombre de la grande aiguille. Ne t’arrête pas trop tôt.",
+          "picture": {
+            "art": "diagrams/horloge-07-55",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-8a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-8d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-8c1"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-8d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-8d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la grande aiguille de l’horloge. Après le 6, on continue de compter de 5 en 5. Combien de minutes montre-t-elle ?",
+          "visualRows": [],
+          "choices": ["8 minutes", "40 minutes", "35 minutes"],
+          "answer": "40 minutes",
+          "correctFeedback": "Oui, la grande aiguille est sur le 8 : 8 × 5 = 40. Elle montre 40 minutes.",
+          "retryFeedback": "Compte de 5 en 5 jusqu’au nombre de la grande aiguille. Ne t’arrête pas trop tôt.",
+          "picture": {
+            "art": "diagrams/horloge-01-40",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-8a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-8b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-8b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-8a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-8b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-8a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-6-de-cinq-en-cinq-prompt-8a"
+        },
+        "choice-1": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-8a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-1e1"
+        },
+        "choice-3": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-8a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-right-8a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-hint-8a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "cinq heures trente-cinq",
+        "quatre heures sept",
+        "quatre heures trente-cinq"
+      ],
+      "answer": "quatre heures trente-cinq",
+      "correctFeedback": "Oui, la petite aiguille a dépassé le 4 et la grande est sur le 7 : quatre heures trente-cinq.",
+      "retryFeedback": "Regarde la petite aiguille : elle n’est pas encore arrivée sur le nombre suivant. Puis compte les minutes de 5 en 5.",
+      "picture": {
+        "art": "diagrams/horloge-04-35",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "huit heures quarante",
+            "neuf heures quarante",
+            "huit heures huit"
+          ],
+          "answer": "huit heures quarante",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 8 et la grande est sur le 8 : huit heures quarante.",
+          "retryFeedback": "Regarde la petite aiguille : elle n’est pas encore arrivée sur le nombre suivant. Puis compte les minutes de 5 en 5.",
+          "picture": {
+            "art": "diagrams/horloge-08-40",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-9b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-9b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-9b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-9b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "trois heures dix",
+            "trois heures cinquante",
+            "quatre heures cinquante"
+          ],
+          "answer": "trois heures cinquante",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 3 et la grande est sur le 10 : trois heures cinquante.",
+          "retryFeedback": "Regarde la petite aiguille : elle n’est pas encore arrivée sur le nombre suivant. Puis compte les minutes de 5 en 5.",
+          "picture": {
+            "art": "diagrams/horloge-03-50",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-9c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-4c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-9c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-9c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "dix heures trente-cinq",
+            "neuf heures trente-cinq",
+            "neuf heures sept"
+          ],
+          "answer": "neuf heures trente-cinq",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 9 et la grande est sur le 7 : neuf heures trente-cinq.",
+          "retryFeedback": "Regarde la petite aiguille : elle n’est pas encore arrivée sur le nombre suivant. Puis compte les minutes de 5 en 5.",
+          "picture": {
+            "art": "diagrams/horloge-09-35",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-9d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-9d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-9d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-9d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "six heures neuf",
+            "sept heures quarante-cinq",
+            "six heures quarante-cinq"
+          ],
+          "answer": "six heures quarante-cinq",
+          "correctFeedback": "Oui, la petite aiguille a dépassé le 6 et la grande est sur le 9 : six heures quarante-cinq.",
+          "retryFeedback": "Regarde la petite aiguille : elle n’est pas encore arrivée sur le nombre suivant. Puis compte les minutes de 5 en 5.",
+          "picture": {
+            "art": "diagrams/horloge-06-45",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-9e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-9e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-9e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-9e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-9a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-6-de-cinq-en-cinq-prompt-4a"
+        },
+        "choice-1": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-4b3"
+        },
+        "choice-2": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-9a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-9a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-right-9a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-hint-9a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde les trois horloges. Quelle horloge montre deux heures quarante ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 3",
+      "correctFeedback": "Oui, l’horloge 3 : la grande aiguille est sur le 8, comme pour 40 minutes.",
+      "retryFeedback": "Cherche d’abord la petite aiguille de chaque horloge. Puis compte les minutes de 5 en 5.",
+      "picture": {
+        "art": "diagrams/horloges-02-20-03-40-02-40",
+        "description": "Trois horloges côte à côte, marquées 1, 2 et 3."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les trois horloges. Quelle horloge montre sept heures cinquante-cinq ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 1",
+          "correctFeedback": "Oui, l’horloge 1 : la grande aiguille est sur le 11, comme pour 55 minutes.",
+          "retryFeedback": "Cherche d’abord la petite aiguille de chaque horloge. Puis compte les minutes de 5 en 5.",
+          "picture": {
+            "art": "diagrams/horloges-07-55-07-05-08-55",
+            "description": "Trois horloges côte à côte, marquées 1, 2 et 3."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-10b"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-10b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les trois horloges. Quelle horloge montre neuf heures trente-cinq ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, l’horloge 2 : la grande aiguille est sur le 7, comme pour 35 minutes.",
+          "retryFeedback": "Cherche d’abord la petite aiguille de chaque horloge. Puis compte les minutes de 5 en 5.",
+          "picture": {
+            "art": "diagrams/horloges-09-05-09-35-10-35",
+            "description": "Trois horloges côte à côte, marquées 1, 2 et 3."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-10c"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-10c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les trois horloges. Quelle horloge montre quatre heures cinquante ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 1",
+          "correctFeedback": "Oui, l’horloge 1 : la grande aiguille est sur le 10, comme pour 50 minutes.",
+          "retryFeedback": "Cherche d’abord la petite aiguille de chaque horloge. Puis compte les minutes de 5 en 5.",
+          "picture": {
+            "art": "diagrams/horloges-04-50-04-25-05-50",
+            "description": "Trois horloges côte à côte, marquées 1, 2 et 3."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-10d"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-10d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les trois horloges. Quelle horloge montre onze heures quarante-cinq ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, l’horloge 3 : la petite aiguille a dépassé le 11 et la grande est sur le 9.",
+          "retryFeedback": "Cherche d’abord la petite aiguille de chaque horloge. Puis compte les minutes de 5 en 5.",
+          "picture": {
+            "art": "diagrams/horloges-12-45-11-40-11-45",
+            "description": "Trois horloges côte à côte, marquées 1, 2 et 3."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-10e"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-6a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-10e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-10a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-6-de-cinq-en-cinq-prompt-10a"
+        },
+        "choice-1": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-6a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-6a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-6a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-right-10a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-hint-10a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’écran. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "quatre heures six",
+        "six heures quarante",
+        "six heures quatre"
+      ],
+      "answer": "six heures quarante",
+      "correctFeedback": "Oui, 6:40 se dit six heures quarante.",
+      "retryFeedback": "Lis d’abord le nombre avant les deux points : c’est l’heure. Lis ensuite le nombre après : ce sont les minutes.",
+      "picture": {
+        "art": "diagrams/ecran-06-40",
+        "description": "Un écran numérique qui affiche une heure."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "dix heures cinquante",
+            "dix heures cinq",
+            "onze heures cinquante"
+          ],
+          "answer": "dix heures cinquante",
+          "correctFeedback": "Oui, 10:50 se dit dix heures cinquante.",
+          "retryFeedback": "Lis d’abord le nombre avant les deux points : c’est l’heure. Lis ensuite le nombre après : ce sont les minutes.",
+          "picture": {
+            "art": "diagrams/ecran-10-50",
+            "description": "Un écran numérique qui affiche une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-11a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-11b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-11b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-11b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-11b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "trois heures trois",
+            "trois heures cinq",
+            "trois heures trente-cinq"
+          ],
+          "answer": "trois heures trente-cinq",
+          "correctFeedback": "Oui, 3:35 se dit trois heures trente-cinq.",
+          "retryFeedback": "Lis d’abord le nombre avant les deux points : c’est l’heure. Lis ensuite le nombre après : ce sont les minutes.",
+          "picture": {
+            "art": "diagrams/ecran-03-35",
+            "description": "Un écran numérique qui affiche une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-11a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-11c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-11c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-11c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-11c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "cinq heures sept",
+            "sept heures quarante-cinq",
+            "sept heures quatre"
+          ],
+          "answer": "sept heures quarante-cinq",
+          "correctFeedback": "Oui, 7:45 se dit sept heures quarante-cinq.",
+          "retryFeedback": "Lis d’abord le nombre avant les deux points : c’est l’heure. Lis ensuite le nombre après : ce sont les minutes.",
+          "picture": {
+            "art": "diagrams/ecran-07-45",
+            "description": "Un écran numérique qui affiche une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-11a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-11d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-9e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-11d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-11d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "deux heures cinquante-cinq",
+            "deux heures cinq",
+            "cinq heures deux"
+          ],
+          "answer": "deux heures cinquante-cinq",
+          "correctFeedback": "Oui, 2:55 se dit deux heures cinquante-cinq.",
+          "retryFeedback": "Lis d’abord le nombre avant les deux points : c’est l’heure. Lis ensuite le nombre après : ce sont les minutes.",
+          "picture": {
+            "art": "diagrams/ecran-02-55",
+            "description": "Un écran numérique qui affiche une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-11a"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-11e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-11e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-11e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-11e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-11a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-6-de-cinq-en-cinq-prompt-11a"
+        },
+        "choice-1": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-11a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-11a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-11a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-right-11a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-hint-11a"
+        }
+      }
+    },
+    {
+      "prompt": "Un tour entier de la grande aiguille dure 1 heure. Combien de minutes passent pendant un tour entier ?",
+      "visualRows": [],
+      "choices": ["60 minutes", "12 minutes", "100 minutes"],
+      "answer": "60 minutes",
+      "correctFeedback": "Oui, un tour entier, c’est 60 minutes. C’est 1 heure.",
+      "retryFeedback": "Pense à un tour entier de la grande aiguille. Compte de 5 en 5 sur tout le tour de l’horloge.",
+      "variations": [
+        {
+          "prompt": "Un tour entier de la grande aiguille dure 1 heure. Complète : 1 heure, c’est … minutes.",
+          "visualRows": [],
+          "choices": ["30", "100", "60"],
+          "answer": "60",
+          "correctFeedback": "Oui, 1 heure = 60 minutes.",
+          "retryFeedback": "Pense à un tour entier de la grande aiguille. Compte de 5 en 5 sur tout le tour de l’horloge.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-12b"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-2b2"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-12b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-12b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-12b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Un tour entier de la grande aiguille dure 1 heure. Tom joue pendant 1 heure. Combien de minutes cela fait-il ?",
+          "visualRows": [],
+          "choices": ["100 minutes", "45 minutes", "60 minutes"],
+          "answer": "60 minutes",
+          "correctFeedback": "Oui, 1 heure, c’est 60 minutes. Un tour entier de la grande aiguille.",
+          "retryFeedback": "Pense à un tour entier de la grande aiguille. Compte de 5 en 5 sur tout le tour de l’horloge.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-12c"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-12a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-8b3"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-12a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-12c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "La grande aiguille part du 12 et revient sur le 12 : 1 heure est passée. Combien de minutes sont passées ?",
+          "visualRows": [],
+          "choices": ["60 minutes", "50 minutes", "12 minutes"],
+          "answer": "60 minutes",
+          "correctFeedback": "Oui, elle a fait un tour entier : 60 minutes, c’est 1 heure.",
+          "retryFeedback": "Pense à un tour entier de la grande aiguille. Compte de 5 en 5 sur tout le tour de l’horloge.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-12d"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-12a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-8c1"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-12a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-12d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Un tour entier de la grande aiguille dure 1 heure. Quelle durée est égale à 1 heure ?",
+          "visualRows": [],
+          "choices": ["12 minutes", "100 minutes", "60 minutes"],
+          "answer": "60 minutes",
+          "correctFeedback": "Oui, 1 heure est égale à 60 minutes.",
+          "retryFeedback": "Pense à un tour entier de la grande aiguille. Compte de 5 en 5 sur tout le tour de l’horloge.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-6-de-cinq-en-cinq-prompt-12e"
+            },
+            "choice-1": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-12a2"
+            },
+            "choice-2": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-12a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-6-de-cinq-en-cinq-choice-12a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-right-12e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-6-de-cinq-en-cinq-hint-12a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-6-de-cinq-en-cinq-prompt-12a"
+        },
+        "choice-1": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-12a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-12a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-6-de-cinq-en-cinq-choice-12a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-right-12a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-6-de-cinq-en-cinq-hint-12a"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "workedExample": {
+      "clip": "game-heure-6-de-cinq-en-cinq-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-heure-6-de-cinq-en-cinq-completion"
+    }
+  }
+}
