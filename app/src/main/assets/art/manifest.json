@@ -2359,15 +2359,15 @@
     "year": "P2",
     "sha256": "5ee677b93624eccb814fdefaa62b75fda71acb57269dd147820f33097ec6e504"
   },
-  "diagrams/horloges-07-00-03-00-10-00.webp": {
+  "diagrams/horloges-07-00-03-00-01-00.webp": {
     "answer": "1",
-    "asks": "3 clocks side by side, tagged in order: 7:00, 3:00, 10:00.",
+    "asks": "3 clocks side by side, tagged in order: 7:00, 3:00, 1:00.",
     "drawnBy": "scripts/diagram.py",
-    "program": "diagrams/horloges-07-00-03-00-10-00.py",
-    "programSha256": "faf7640fc88e09580d36b07da213401d8a8f8ca59fd441df5efeabf0e00c0d22",
-    "svgSha256": "44cf71c666abc1c19993ba21ec70808d4f3c564d1cd1f5b4d00adcabf7f6db00",
+    "program": "diagrams/horloges-07-00-03-00-01-00.py",
+    "programSha256": "f212f30c58cc30f0f9df865816a6e4a2a957d2ddfafc4bdadba16a03fb75d7e1",
+    "svgSha256": "a3a556d0da488446b19a39edf051c96289e57e7ce389bfd40124430db5d7d8ef",
     "year": "P1",
-    "sha256": "36ad3b2c0c96a6223eff755479de7f2ceecfa28747a03f86c480b4c105eba313"
+    "sha256": "9066b7566590941a7f415990e763cb5af8a9f9f891a18e3f594e9771832e9f90"
   },
   "diagrams/horloges-07-00-06-00-12-30.webp": {
     "answer": "2",

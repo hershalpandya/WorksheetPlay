@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "heure-2-les-heures-justes",
-  "revision": 2,
+  "revision": 3,
   "year": "P1",
   "type": "tap-to-choose",
   "title": "L’heure 2 : les heures justes",
@@ -803,7 +803,7 @@
       "correctFeedback": "Oui, l’horloge 1 montre sept heures. Tu as pensé à ton réveil : c’est souvent vers sept heures.",
       "retryFeedback": "Pense à ta journée. À quelle heure fais-tu cela, d’habitude ?",
       "picture": {
-        "art": "diagrams/horloges-07-00-03-00-10-00",
+        "art": "diagrams/horloges-07-00-03-00-01-00",
         "description": "Trois horloges, numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
       },
       "variations": [

@@ -31,7 +31,9 @@ checkout. Each step ends on its done-condition.
    Something exact that no fact can measure needs a new fact and measurer first
    ([Add a helper](#add-a-helper)).
 2. **Write the program.** Copy the closest example from `scripts/diagram_examples/` to
-   `$draft/diagrams/<name>.py`, named after what the picture shows, never the answer. Set `ASKS`
+   `$draft/diagrams/<name>.py`, named after what the picture shows, never the answer. A clock is
+   named by its time (`horloge-07-20`), because one drawing serves several questions and the child
+   never sees the name. Set `ASKS`
    (what the child reads), `YEAR` and `ANSWER`, and change `draw()`. Done when the program draws
    only through helpers or marked shapes for everything exact.
 3. **Draw and measure.**
