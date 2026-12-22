@@ -27,6 +27,7 @@ from play_games import (  # noqa: E402
     expected_score,
     form_counts,
     hint_cut,
+    lines_after,
     max_rounds,
     maximum_score,
     package_for,
@@ -352,6 +353,16 @@ class SpeakerTest(unittest.TestCase):
         self.assertTrue(book.has("Oui !"))
         self.assertFalse(book.has("Non"))
         self.assertEqual(["Jouer", "mystery"], book.heard(["play", "mystery"]))
+
+
+class LogTest(unittest.TestCase):
+    def test_only_lines_after_the_last_one_read_are_new(self) -> None:
+        self.assertEqual(lines_after(["a", "b", "c"], "b"), ["c"])
+        self.assertEqual(lines_after(["a", "b"], "b"), [])
+        self.assertEqual(lines_after(["a", "b"], None), ["a", "b"])
+
+    def test_a_log_that_rolled_over_hides_nothing(self) -> None:
+        self.assertEqual(lines_after(["x", "Could not play"], "gone"), ["x", "Could not play"])
 
 
 class ScreenMatchingTest(unittest.TestCase):

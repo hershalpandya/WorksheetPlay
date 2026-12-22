@@ -73,9 +73,15 @@ public final class GameFormsLayoutTest {
     Set<String> only =
         new LinkedHashSet<>(List.of(System.getProperty(ONLY, "").split("\\s*,\\s*")));
     only.remove("");
+    Set<String> played = new LinkedHashSet<>();
     for (GameDefinition game : loaded.games()) {
-      if (only.isEmpty() || only.contains(game.id)) layout.check(game);
+      if (!only.isEmpty() && !only.contains(game.id)) continue;
+      layout.check(game);
+      played.add(game.id);
     }
+    // A mistyped ID or an empty catalogue must not pass by checking nothing.
+    if (!played.containsAll(only)) fail("Asked for " + only + ", but only found " + played);
+    if (played.isEmpty() && loaded.failures().isEmpty()) fail("No game was checked");
 
     List<GameFormsLayout.Fault> faults = new ArrayList<>(loaded.failures());
     faults.addAll(layout.faults());
@@ -89,10 +95,6 @@ public final class GameFormsLayoutTest {
     List<String> fixed = new ArrayList<>();
     // A known fault of a game that was not played here, such as one that only the full catalogue
     // bundles, cannot be told from a fixed one.
-    Set<String> played = new LinkedHashSet<>();
-    for (GameDefinition game : loaded.games()) {
-      if (only.isEmpty() || only.contains(game.id)) played.add(game.id);
-    }
     for (String key : known) {
       if (played.contains(key.split(" ")[0]) && !failing.contains(key)) fixed.add(key);
     }

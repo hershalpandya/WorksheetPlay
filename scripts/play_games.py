@@ -374,6 +374,16 @@ def parse_volume(output: str) -> int | None:
     return int(found[1]) if found else None
 
 
+def lines_after(lines: Sequence[str], last: str | None) -> list[str]:
+    """The log lines after ``last``; all of them once the log has rolled past it.
+
+    A position would go stale when the emulator drops old lines, and hide new errors."""
+    for index in range(len(lines) - 1, -1, -1):
+        if lines[index] == last:
+            return list(lines[index + 1 :])
+    return list(lines)
+
+
 def proves_clip(text: str, started_texts: Sequence[str]) -> bool:
     """Whether the clip(s) that started are the recording of exactly this text."""
     return bool(started_texts) and all(spaced(heard) == spaced(text) for heard in started_texts)
@@ -554,7 +564,7 @@ class Player:
         self.game: dict[str, Any] = {}
         self.folder = options.evidence
         self.scope: set[str] = set()
-        self.mark = 0
+        self.last_line: str | None = None
         self.display_height: int | None = None
 
     # --- bookkeeping -------------------------------------------------------------------------
@@ -736,13 +746,14 @@ class Player:
     def reset_log(self) -> None:
         """Forget the clips logged so far, keeping any playback or app error as a problem."""
         lines = self.log_lines()
-        for line in lines[self.mark :]:
+        for line in lines_after(lines, self.last_line):
             if "ReadAloud" not in line or "Could not" in line or "unavailable" in line:
                 self.problem(f"app log: {line.strip()}")
-        self.mark = len(lines)
+        self.last_line = lines[-1] if lines else None
 
     def started(self) -> list[str]:
-        return re.findall(r"Naming ([A-Za-z0-9_-]+)", "\n".join(self.log_lines()[self.mark :]))
+        new = lines_after(self.log_lines(), self.last_line)
+        return re.findall(r"Naming ([A-Za-z0-9_-]+)", "\n".join(new))
 
     def wait_started(self, seconds: float) -> list[str]:
         deadline = time.monotonic() + seconds
@@ -1247,7 +1258,7 @@ class Player:
                 self.problem(message)
             return result
         adb("logcat", "-c", check=False)
-        self.mark = 0
+        self.last_line = None
         tracker = FormTracker(self.focus.forms)
         try:
             self.play_rounds(tracker)

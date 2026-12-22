@@ -252,7 +252,8 @@ in the same PR. A win is clear when all of these hold:
 - It holds for every mode, app, school year and game type here, or names the case it is for.
 - Every review, check, approval and spending cap stays as strong as it was.
 
-This is a by-product of the run: one pass from what you already know, two edits at most. List the
+This is a by-product of the run: one pass from what you already know, two edits at most. Have the
+code-review Standards reviewer check the edit against this list, and let CI pass on it. List the
 parent's corrections in the PR, including when there were none, with each promising idea that is not a
 clear win on one line. When nothing qualifies, say so and leave the skill as it is.
 
