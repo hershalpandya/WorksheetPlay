@@ -172298,10 +172298,10 @@
       "text": "Tu as trouvé 6/8. Tu prends 6 parts sur 8.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -172309,16 +172309,16 @@
         "text": "Tu as trouvé 6/8. Tu prends 6 parts sur 8.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "c8c8278b33e13e5e3324688e40c05f8eafceac8c7f779840df9a5ac55bb216fe",
+        "sha256": "3c6e8699f5226ebf2fda209e5038449f53934d22725068baa1a63a4b110ce9f1",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
