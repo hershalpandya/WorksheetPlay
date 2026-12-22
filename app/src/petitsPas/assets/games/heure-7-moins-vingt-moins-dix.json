@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "heure-7-moins-vingt-moins-dix",
-  "revision": 4,
+  "revision": 5,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "L’heure 7 : moins vingt, moins dix",
@@ -899,7 +899,7 @@
       ],
       "answer": "Neuf heures moins cinq.",
       "correctFeedback": "Oui, il manque 5 minutes pour arriver à 9 h : « neuf heures moins cinq ».",
-      "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit cette heure-là.",
+      "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit l’heure suivante.",
       "picture": {
         "art": "diagrams/horloge-08-55",
         "description": "Une horloge avec une petite et une grande aiguille."
@@ -915,7 +915,7 @@
           ],
           "answer": "Quatre heures moins cinq.",
           "correctFeedback": "Oui, il manque 5 minutes pour arriver à 4 h : « quatre heures moins cinq ».",
-          "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit cette heure-là.",
+          "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit l’heure suivante.",
           "picture": {
             "art": "diagrams/horloge-03-55",
             "description": "Une horloge avec une petite et une grande aiguille."
@@ -951,7 +951,7 @@
           ],
           "answer": "Deux heures moins cinq.",
           "correctFeedback": "Oui, il manque 5 minutes pour arriver à 2 h : « deux heures moins cinq ».",
-          "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit cette heure-là.",
+          "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit l’heure suivante.",
           "picture": {
             "art": "diagrams/horloge-01-55",
             "description": "Une horloge avec une petite et une grande aiguille."
@@ -987,7 +987,7 @@
           ],
           "answer": "Six heures moins cinq.",
           "correctFeedback": "Oui, il manque 5 minutes pour arriver à 6 h : « six heures moins cinq ».",
-          "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit cette heure-là.",
+          "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit l’heure suivante.",
           "picture": {
             "art": "diagrams/horloge-05-55",
             "description": "Une horloge avec une petite et une grande aiguille."
@@ -1023,7 +1023,7 @@
           ],
           "answer": "Dix heures moins cinq.",
           "correctFeedback": "Oui, il manque 5 minutes pour arriver à 10 h : « dix heures moins cinq ».",
-          "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit cette heure-là.",
+          "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit l’heure suivante.",
           "picture": {
             "art": "diagrams/horloge-09-55",
             "description": "Une horloge avec une petite et une grande aiguille."
@@ -1072,7 +1072,7 @@
       }
     },
     {
-      "prompt": "Regarde l’écran. Comment dit-on cette heure avec « moins » ?",
+      "prompt": "Regarde l’écran. Comment dit-on la même heure avec « moins » ?",
       "visualRows": [],
       "choices": [
         "sept heures moins dix",
@@ -1088,7 +1088,7 @@
       },
       "variations": [
         {
-          "prompt": "Regarde l’écran. Quelle phrase dit cette heure avec « moins » ?",
+          "prompt": "Regarde l’écran. Quelle phrase dit la même heure avec « moins » ?",
           "visualRows": [],
           "choices": [
             "quatre heures moins vingt-cinq",
@@ -1124,7 +1124,7 @@
           }
         },
         {
-          "prompt": "Lis l’écran. Comment dit-on cette heure avec « moins » ?",
+          "prompt": "Lis l’écran. Comment dit-on la même heure avec « moins » ?",
           "visualRows": [],
           "choices": [
             "deux heures moins vingt",
@@ -1160,7 +1160,7 @@
           }
         },
         {
-          "prompt": "Regarde l’écran. Quelle phrase dit cette heure avec « moins » ?",
+          "prompt": "Regarde l’écran. Quelle phrase dit la même heure avec « moins » ?",
           "visualRows": [],
           "choices": [
             "dix heures moins le quart",
@@ -1196,7 +1196,7 @@
           }
         },
         {
-          "prompt": "Lis l’écran. Comment dit-on cette heure avec « moins » ?",
+          "prompt": "Lis l’écran. Comment dit-on la même heure avec « moins » ?",
           "visualRows": [],
           "choices": [
             "six heures moins cinq",
@@ -1263,7 +1263,7 @@
       ],
       "answer": "quatre heures moins dix",
       "correctFeedback": "Oui, à 3 h 50 il manque 10 minutes pour arriver à 4 h : « quatre heures moins dix ».",
-      "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante, puis dis cette heure avec « moins ».",
+      "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante. Dis l’heure suivante avec « moins ».",
       "variations": [
         {
           "prompt": "Quelle phrase dit aussi « cinq heures quarante » ?",
@@ -1275,7 +1275,7 @@
           ],
           "answer": "six heures moins vingt",
           "correctFeedback": "Oui, à 5 h 40 il manque 20 minutes pour arriver à 6 h : « six heures moins vingt ».",
-          "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante, puis dis cette heure avec « moins ».",
+          "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante. Dis l’heure suivante avec « moins ».",
           "presentation": {
             "prompt": {
               "clip": "game-heure-7-moins-vingt-moins-dix-prompt-8b"
@@ -1307,7 +1307,7 @@
           ],
           "answer": "trois heures moins vingt-cinq",
           "correctFeedback": "Oui, à 2 h 35 il manque 25 minutes pour arriver à 3 h : « trois heures moins vingt-cinq ».",
-          "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante, puis dis cette heure avec « moins ».",
+          "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante. Dis l’heure suivante avec « moins ».",
           "presentation": {
             "prompt": {
               "clip": "game-heure-7-moins-vingt-moins-dix-prompt-8c"
@@ -1339,7 +1339,7 @@
           ],
           "answer": "huit heures moins cinq",
           "correctFeedback": "Oui, à 7 h 55 il manque 5 minutes pour arriver à 8 h : « huit heures moins cinq ».",
-          "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante, puis dis cette heure avec « moins ».",
+          "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante. Dis l’heure suivante avec « moins ».",
           "presentation": {
             "prompt": {
               "clip": "game-heure-7-moins-vingt-moins-dix-prompt-8d"
@@ -1371,7 +1371,7 @@
           ],
           "answer": "cinq heures moins le quart",
           "correctFeedback": "Oui, à 4 h 45 il manque un quart d’heure pour arriver à 5 h : « cinq heures moins le quart ».",
-          "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante, puis dis cette heure avec « moins ».",
+          "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante. Dis l’heure suivante avec « moins ».",
           "presentation": {
             "prompt": {
               "clip": "game-heure-7-moins-vingt-moins-dix-prompt-8e"

@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "heure-2-les-heures-justes",
-  "revision": 3,
+  "revision": 4,
   "year": "P1",
   "type": "tap-to-choose",
   "title": "L’heure 2 : les heures justes",
@@ -796,7 +796,7 @@
       }
     },
     {
-      "prompt": "Le matin, le réveil sonne pour aller à l’école. Quelle horloge montre cette heure ?",
+      "prompt": "Le matin, le réveil sonne pour aller à l’école. Quelle horloge va avec ce moment ?",
       "visualRows": [],
       "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
       "answer": "l’horloge 1",
@@ -808,7 +808,7 @@
       },
       "variations": [
         {
-          "prompt": "Le soir, Zoé va au lit pour dormir. Quelle horloge montre cette heure ?",
+          "prompt": "Le soir, Zoé va au lit pour dormir. Quelle horloge va avec ce moment ?",
           "visualRows": [],
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 3",
@@ -840,7 +840,7 @@
           }
         },
         {
-          "prompt": "Le matin, l’école commence pour Hugo. Quelle horloge montre cette heure ?",
+          "prompt": "Le matin, l’école commence pour Hugo. Quelle horloge va avec ce moment ?",
           "visualRows": [],
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 2",

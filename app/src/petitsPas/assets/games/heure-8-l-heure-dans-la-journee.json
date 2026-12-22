@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "heure-8-l-heure-dans-la-journee",
-  "revision": 4,
+  "revision": 5,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "L’heure 8 : l’heure dans la journée",
@@ -369,7 +369,7 @@
       "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
       "answer": "l’horloge 1",
       "correctFeedback": "Oui, 14 − 12 = 2. Tu as enlevé 12 et trouvé l’horloge 1.",
-      "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche cette heure sur chaque horloge.",
+      "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche le résultat sur chaque horloge.",
       "picture": {
         "art": "diagrams/horloges-02-00-04-00-10-00",
         "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
@@ -381,7 +381,7 @@
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 2",
           "correctFeedback": "Oui, 16 − 12 = 4. Tu as enlevé 12 et trouvé l’horloge 2.",
-          "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche cette heure sur chaque horloge.",
+          "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche le résultat sur chaque horloge.",
           "picture": {
             "art": "diagrams/horloges-06-00-04-00-08-00",
             "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
@@ -413,7 +413,7 @@
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 1",
           "correctFeedback": "Oui, 19 − 12 = 7. Tu as enlevé 12 et trouvé l’horloge 1.",
-          "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche cette heure sur chaque horloge.",
+          "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche le résultat sur chaque horloge.",
           "picture": {
             "art": "diagrams/horloges-07-00-09-00-05-00",
             "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
@@ -445,7 +445,7 @@
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 2",
           "correctFeedback": "Oui, 15 − 12 = 3. Tu as enlevé 12 et trouvé l’horloge 2.",
-          "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche cette heure sur chaque horloge.",
+          "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche le résultat sur chaque horloge.",
           "picture": {
             "art": "diagrams/horloges-05-00-03-00-09-00",
             "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
@@ -477,7 +477,7 @@
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 2",
           "correctFeedback": "Oui, 21 − 12 = 9. Tu as enlevé 12 et trouvé l’horloge 2.",
-          "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche cette heure sur chaque horloge.",
+          "retryFeedback": "Enlève 12 à l’heure donnée, puis cherche le résultat sur chaque horloge.",
           "picture": {
             "art": "diagrams/horloges-03-00-09-00-01-00",
             "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
@@ -1301,7 +1301,7 @@
       "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
       "answer": "l’horloge 3",
       "correctFeedback": "Oui, 4 heures plus une demi-heure, c’est 4 h 30. Tu as compté la durée depuis le début.",
-      "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
+      "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre la fin.",
       "picture": {
         "art": "diagrams/horloges-04-15-05-00-04-30",
         "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
@@ -1313,7 +1313,7 @@
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 1",
           "correctFeedback": "Oui, 5 heures plus un quart d’heure, c’est 5 h 15. Tu as compté la durée depuis le début.",
-          "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
+          "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre la fin.",
           "picture": {
             "art": "diagrams/horloges-05-15-05-30-06-00",
             "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
@@ -1345,7 +1345,7 @@
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 2",
           "correctFeedback": "Oui, 9 heures plus une demi-heure, c’est 9 h 30. Tu as compté la durée depuis le début.",
-          "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
+          "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre la fin.",
           "picture": {
             "art": "diagrams/horloges-09-15-09-30-10-00",
             "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
@@ -1377,7 +1377,7 @@
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 2",
           "correctFeedback": "Oui, 8 heures plus un quart d’heure, c’est 8 h 15. Tu as compté la durée depuis le début.",
-          "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
+          "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre la fin.",
           "picture": {
             "art": "diagrams/horloges-08-30-08-15-09-00",
             "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."
@@ -1409,7 +1409,7 @@
           "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
           "answer": "l’horloge 3",
           "correctFeedback": "Oui, 10 heures plus une demi-heure, c’est 10 h 30. Tu as compté la durée depuis le début.",
-          "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
+          "retryFeedback": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre la fin.",
           "picture": {
             "art": "diagrams/horloges-10-15-11-00-10-30",
             "description": "Trois horloges numérotées 1, 2 et 3, chacune avec une petite et une grande aiguille."

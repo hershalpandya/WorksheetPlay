@@ -125146,7 +125146,7 @@
         "sha256": "a0f98be7cb8d182d50dba8c8396250a8790e228ee79dfa444566b2a42337b91a",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -125656,7 +125656,7 @@
         "sha256": "8528f2dd48388d16f93dc3fa40f49fbc8a415e06e9b93ea0b951a47d210f8b1c",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -129294,7 +129294,7 @@
         "sha256": "cd170906588b323b8b0b901abf3bb3c6bb77ea3bd5cdb83ad7958c3d4014bfbe",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -129702,7 +129702,7 @@
         "sha256": "b736c0dbcbef1a65f968b96f8422188a0a702db41340085e4788faef34395410",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -131308,10 +131308,10 @@
       }
     },
     "game-heure-2-les-heures-justes-prompt-9a": {
-      "text": "Le matin, le réveil sonne pour aller à l’école. Quelle horloge montre cette heure ?",
+      "text": "Le matin, le réveil sonne pour aller à l’école. Quelle horloge va avec ce moment ?",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -131319,10 +131319,10 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Le matin, le réveil sonne pour aller à l’école. Quelle horloge montre cette heure ?",
+        "text": "Le matin, le réveil sonne pour aller à l’école. Quelle horloge va avec ce moment ?",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -131331,7 +131331,7 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "1ec8a9ea2612f6cab574fb15fdfa8fa4e81496eb97d04772c9dddf71ff3253a0",
+        "sha256": "d76b3481e1d31441c09e91f216c749b4c07bd014db5e0cc5c496c6c35eccbbb4",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
@@ -131342,10 +131342,10 @@
       }
     },
     "game-heure-2-les-heures-justes-prompt-9b": {
-      "text": "Le soir, Zoé va au lit pour dormir. Quelle horloge montre cette heure ?",
+      "text": "Le soir, Zoé va au lit pour dormir. Quelle horloge va avec ce moment ?",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -131353,10 +131353,10 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Le soir, Zoé va au lit pour dormir. Quelle horloge montre cette heure ?",
+        "text": "Le soir, Zoé va au lit pour dormir. Quelle horloge va avec ce moment ?",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -131365,10 +131365,10 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "c1ef92a68a391c8f9f056828f2878d0292edf07c1a741bc6b0ad62c96e12fa0e",
+        "sha256": "1cdc1a0b0cc84c969df9be6dc4ed1a03b11ac2de72c8f9d0fe883cb950e92271",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -131376,10 +131376,10 @@
       }
     },
     "game-heure-2-les-heures-justes-prompt-9c": {
-      "text": "Le matin, l’école commence pour Hugo. Quelle horloge montre cette heure ?",
+      "text": "Le matin, l’école commence pour Hugo. Quelle horloge va avec ce moment ?",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -131387,10 +131387,10 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Le matin, l’école commence pour Hugo. Quelle horloge montre cette heure ?",
+        "text": "Le matin, l’école commence pour Hugo. Quelle horloge va avec ce moment ?",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -131399,7 +131399,7 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "6a5bcbcab6786c6bd66d0e9821c608031b9efa1423f918903154236ed48c8e15",
+        "sha256": "d34c2c7ed67228b8c43ced7cfdf4770c047b602cb5cea4ef6a55188b212deff2",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
@@ -134360,7 +134360,7 @@
         "sha256": "cd170906588b323b8b0b901abf3bb3c6bb77ea3bd5cdb83ad7958c3d4014bfbe",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -134394,7 +134394,7 @@
         "sha256": "564a3982502cad049f092f81a9cf77b6818107bb93226ce5c9a6fb160e593894",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -134462,7 +134462,7 @@
         "sha256": "8528f2dd48388d16f93dc3fa40f49fbc8a415e06e9b93ea0b951a47d210f8b1c",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -134530,7 +134530,7 @@
         "sha256": "385d672e44192717e1468cf41927df5531a5d875bb912d1e8687651b2d84be14",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -134564,7 +134564,7 @@
         "sha256": "a0f98be7cb8d182d50dba8c8396250a8790e228ee79dfa444566b2a42337b91a",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -134598,7 +134598,7 @@
         "sha256": "1cc1f15d25fdc90bb81d90ac79546b1b123f3cfd48427dce47cdfebe051a638a",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -135822,7 +135822,7 @@
         "sha256": "70fa06d9224440ff4a4802d4fb5ed091c95df43d8e7b44bf23be3230ffd6b422",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -136468,7 +136468,7 @@
         "sha256": "cfd599c8ae68136e83f4ca001c2b4827df413b98dc0de0f9fba69083e60a12be",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -140718,7 +140718,7 @@
         "sha256": "cd170906588b323b8b0b901abf3bb3c6bb77ea3bd5cdb83ad7958c3d4014bfbe",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -141194,7 +141194,7 @@
         "sha256": "b1a5596632bf5af6a7381e531f6fc028b23e76fa6d8fa865f6f6a63fd68f649e",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -146430,7 +146430,7 @@
         "sha256": "cba01c7a468dd6cca9b2ce3e012be53e7e839c7b54cd4b345010957180a67746",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -147144,7 +147144,7 @@
         "sha256": "cd170906588b323b8b0b901abf3bb3c6bb77ea3bd5cdb83ad7958c3d4014bfbe",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -152992,7 +152992,7 @@
         "sha256": "c4156a029df905c4f1b3d92297cf0cab3e1dbf05921b38ce04d02621658cbd8d",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -153162,7 +153162,7 @@
         "sha256": "d964d0c5a4c4d803247fb3b4e55ee83be37325298ba489b89299539d69ee9519",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -153536,7 +153536,7 @@
         "sha256": "b736c0dbcbef1a65f968b96f8422188a0a702db41340085e4788faef34395410",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -154692,7 +154692,7 @@
         "sha256": "cd170906588b323b8b0b901abf3bb3c6bb77ea3bd5cdb83ad7958c3d4014bfbe",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -157072,7 +157072,7 @@
         "sha256": "a6abd90b03ef26fc98b2b7e358f342d15d5e72b6069cb08bd915d52815ca1c4c",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -160744,7 +160744,7 @@
         "sha256": "cba01c7a468dd6cca9b2ce3e012be53e7e839c7b54cd4b345010957180a67746",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -160846,7 +160846,7 @@
         "sha256": "d58a996d2929293059fe25e8b57f25c36c450618f8a7712d4baaf90ea976cac1",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -160982,7 +160982,7 @@
         "sha256": "2f105cb5f6aac29d6f66f5c3f220e7e2753fa4368b9cca3850c9ad558b81acda",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -161152,7 +161152,7 @@
         "sha256": "c4156a029df905c4f1b3d92297cf0cab3e1dbf05921b38ce04d02621658cbd8d",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -161220,7 +161220,7 @@
         "sha256": "57ef42323aa277d2dff182d77fd3339344bdb054ad1ae6ffc5dd4ff6a6586908",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -162070,7 +162070,7 @@
         "sha256": "cd170906588b323b8b0b901abf3bb3c6bb77ea3bd5cdb83ad7958c3d4014bfbe",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -164390,30 +164390,30 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-hint-6a": {
-      "text": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit cette heure-là.",
+      "text": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit l’heure suivante.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit cette heure-là.",
+        "text": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit l’heure suivante.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "72bea688d31b819726bf60bae6e0d20fd2a8a3624d85f6ef63aaebd07f839bb7",
+        "sha256": "c5d256cca45327efc7a433cf23d50190ac51594436717277976888b31d44e1e7",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
@@ -164458,10 +164458,10 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-hint-8a": {
-      "text": "Cherche combien de minutes manquent pour arriver à l’heure suivante, puis dis cette heure avec « moins ».",
+      "text": "Cherche combien de minutes manquent pour arriver à l’heure suivante. Dis l’heure suivante avec « moins ».",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -164469,10 +164469,10 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Cherche combien de minutes manquent pour arriver à l’heure suivante, puis dis cette heure avec « moins ».",
+        "text": "Cherche combien de minutes manquent pour arriver à l’heure suivante. Dis l’heure suivante avec « moins ».",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -164481,7 +164481,7 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "2e4cadda047676151b8c03a37e73fd625060c7ee1411d83577fae2861ac27123",
+        "sha256": "a2edcf6a77493bde0dea89554db3728ebd20fd14aa71d8a9e11328cfc6aafbf6",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
@@ -165130,7 +165130,7 @@
         "sha256": "8d2d036118fb53f93d9ac773e849ddae72822326d197cd4ca88dcd7b2c227446",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -165164,7 +165164,7 @@
         "sha256": "71419e554e1d7c73f7af41e0ab3622569d1aaf583f1fc69d665bb8ec4fb5356b",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -165716,10 +165716,10 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-prompt-7a": {
-      "text": "Regarde l’écran. Comment dit-on cette heure avec « moins » ?",
+      "text": "Regarde l’écran. Comment dit-on la même heure avec « moins » ?",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -165727,10 +165727,10 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Regarde l’écran. Comment dit-on cette heure avec « moins » ?",
+        "text": "Regarde l’écran. Comment dit-on la même heure avec « moins » ?",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -165739,7 +165739,7 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "72b8b7af70fa33824360e5e514a84b319de0ef131ed22c68a4749ff3d2900acf",
+        "sha256": "9927e09f75a7801739153b94d5d96b668432a1bc791b35d05da139f7a2813117",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
@@ -165750,30 +165750,30 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-prompt-7b": {
-      "text": "Regarde l’écran. Quelle phrase dit cette heure avec « moins » ?",
+      "text": "Regarde l’écran. Quelle phrase dit la même heure avec « moins » ?",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Regarde l’écran. Quelle phrase dit cette heure avec « moins » ?",
+        "text": "Regarde l’écran. Quelle phrase dit la même heure avec « moins » ?",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "90245131b5e0a1c5853198c76ffd21035fbfda25fb569a0c8c5a2fef70e05b48",
+        "sha256": "b1e1c83db209c54cacaadaa884b828da8eb13c4ce4e4a0e715a138df98691779",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
@@ -165784,10 +165784,10 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-prompt-7c": {
-      "text": "Lis l’écran. Comment dit-on cette heure avec « moins » ?",
+      "text": "Lis l’écran. Comment dit-on la même heure avec « moins » ?",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -165795,10 +165795,10 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Lis l’écran. Comment dit-on cette heure avec « moins » ?",
+        "text": "Lis l’écran. Comment dit-on la même heure avec « moins » ?",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -165807,7 +165807,7 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "4b4ce3ed4484f06fb03b495937a616383f3f873b1642316910f2bc416c1a9daa",
+        "sha256": "095d718ce227fc63837ee3787ece8b433e6100d246c6e84914c02eda913dacf7",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
@@ -169924,7 +169924,7 @@
         "sha256": "cd170906588b323b8b0b901abf3bb3c6bb77ea3bd5cdb83ad7958c3d4014bfbe",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -170162,7 +170162,7 @@
         "sha256": "b1a5596632bf5af6a7381e531f6fc028b23e76fa6d8fa865f6f6a63fd68f649e",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -170774,7 +170774,7 @@
         "sha256": "57ef42323aa277d2dff182d77fd3339344bdb054ad1ae6ffc5dd4ff6a6586908",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -171598,10 +171598,10 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-hint-3a": {
-      "text": "Enlève 12 à l’heure donnée, puis cherche cette heure sur chaque horloge.",
+      "text": "Enlève 12 à l’heure donnée, puis cherche le résultat sur chaque horloge.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -171609,10 +171609,10 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Enlève 12 à l’heure donnée, puis cherche cette heure sur chaque horloge.",
+        "text": "Enlève 12 à l’heure donnée, puis cherche le résultat sur chaque horloge.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -171621,10 +171621,10 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "bdff2ecd375c0c4152e43ada4867693cf0daecb23b1f12bd997a64cc2d1e38b7",
+        "sha256": "b6a1245e2fa498961e4dcc1db04934edb3117fb45e72a1866d85d4d1f6d5f3b4",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -171802,10 +171802,10 @@
       }
     },
     "game-heure-8-l-heure-dans-la-journee-hint-9a": {
-      "text": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
+      "text": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre la fin.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -171813,10 +171813,10 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre cette heure.",
+        "text": "Pars de l’heure du début. Compte la durée en minutes, de 5 en 5, puis cherche l’horloge qui montre la fin.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -171825,7 +171825,7 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "72fd10b1af6e5c7bf88c5a7f520b4edf9daf5ff14fcbd9a81d7b234f9eedb99c",
+        "sha256": "0c560b05ee72fc5779cb9d178efb6820e09bef8c9782af8f02924a2b76162a26",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
