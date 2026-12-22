@@ -181,7 +181,9 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    references out of this revision. Check the title, card, year and classification in the catalogue. Open through the normal entry point and play each
    game against its answer key through the story intro, wrong answers, retries, correct feedback,
    completion with the story ending, and replay. Check picture legibility and accessibility, and that
-   the hint after a wrong answer shows without scrolling: shorten choices that wrap to two lines. For moves, check the old and new year
+   the hint after a wrong answer shows without scrolling: shorten choices that wrap to two lines.
+   The 🔊 buttons added with the audio narrow each choice, so check every form's length for that
+   width now, before recording: a round shows only one form of each question. For moves, check the old and new year
    filters and confirm every moved ID is still present exactly once.
 3. **Record and review.** Inventory the exact displayed text and clip keys for every form,
    including all answer choices and matching tiles. Include instructions, worked examples and

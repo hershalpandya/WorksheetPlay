@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "heure-7-moins-vingt-moins-dix",
-  "revision": 2,
+  "revision": 3,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "L’heure 7 : moins vingt, moins dix",
@@ -1926,12 +1926,12 @@
       "visualRows": [],
       "choices": [
         "huit heures quarante-sept",
-        "huit heures quarante-cinq",
+        "huit heures quarante",
         "neuf heures quarante-sept"
       ],
       "answer": "huit heures quarante-sept",
       "correctFeedback": "Oui, 45 minutes pour le 9, plus 2 petits traits : 47 minutes.",
-      "retryFeedback": "Regarde la petite aiguille : elle n’est pas encore arrivée sur le nombre suivant. Puis compte les minutes : de 5 en 5, puis un par un.",
+      "retryFeedback": "Lis l’heure que la petite aiguille a dépassée. Compte les minutes de 5 en 5, puis un par un.",
       "picture": {
         "art": "diagrams/horloge-minutes-08-47",
         "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
@@ -1947,7 +1947,7 @@
           ],
           "answer": "cinq heures cinquante-deux",
           "correctFeedback": "Oui, 50 minutes pour le 10, plus 2 petits traits : 52 minutes.",
-          "retryFeedback": "Regarde la petite aiguille : elle n’est pas encore arrivée sur le nombre suivant. Puis compte les minutes : de 5 en 5, puis un par un.",
+          "retryFeedback": "Lis l’heure que la petite aiguille a dépassée. Compte les minutes de 5 en 5, puis un par un.",
           "picture": {
             "art": "diagrams/horloge-minutes-05-52",
             "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
@@ -1983,7 +1983,7 @@
           ],
           "answer": "trois heures trente-huit",
           "correctFeedback": "Oui, 35 minutes pour le 7, plus 3 petits traits : 38 minutes.",
-          "retryFeedback": "Regarde la petite aiguille : elle n’est pas encore arrivée sur le nombre suivant. Puis compte les minutes : de 5 en 5, puis un par un.",
+          "retryFeedback": "Lis l’heure que la petite aiguille a dépassée. Compte les minutes de 5 en 5, puis un par un.",
           "picture": {
             "art": "diagrams/horloge-minutes-03-38",
             "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
@@ -2019,7 +2019,7 @@
           ],
           "answer": "neuf heures quarante-trois",
           "correctFeedback": "Oui, 40 minutes pour le 8, plus 3 petits traits : 43 minutes.",
-          "retryFeedback": "Regarde la petite aiguille : elle n’est pas encore arrivée sur le nombre suivant. Puis compte les minutes : de 5 en 5, puis un par un.",
+          "retryFeedback": "Lis l’heure que la petite aiguille a dépassée. Compte les minutes de 5 en 5, puis un par un.",
           "picture": {
             "art": "diagrams/horloge-minutes-09-43",
             "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
@@ -2055,7 +2055,7 @@
           ],
           "answer": "une heure cinquante-six",
           "correctFeedback": "Oui, 55 minutes pour le 11, plus 1 petit trait : 56 minutes.",
-          "retryFeedback": "Regarde la petite aiguille : elle n’est pas encore arrivée sur le nombre suivant. Puis compte les minutes : de 5 en 5, puis un par un.",
+          "retryFeedback": "Lis l’heure que la petite aiguille a dépassée. Compte les minutes de 5 en 5, puis un par un.",
           "picture": {
             "art": "diagrams/horloge-minutes-01-56",
             "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."

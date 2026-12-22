@@ -147866,10 +147866,10 @@
       }
     },
     "game-heure-5-et-quart-moins-le-quart-choice-7a1": {
-      "text": "Ce sont 30 minutes, pas 3.",
+      "text": "Les minutes : 30, pas 3.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -147877,10 +147877,10 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Ce sont 30 minutes, pas 3.",
+        "text": "Les minutes : 30, pas 3.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -147889,10 +147889,10 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "4fa67ee786194c85c9b10c0597e8afda077f770714bda3d632bf873407f893f7",
+        "sha256": "4cc4ff8cb60e9160bab70cf8237f071048d7d5c9e6d1bd2357c89cb3dc9ee770",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -147900,10 +147900,10 @@
       }
     },
     "game-heure-5-et-quart-moins-le-quart-choice-7a2": {
-      "text": "C’est cinq heures, pas quatre heures.",
+      "text": "L’heure : 5, pas 4.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -147911,10 +147911,10 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "C’est cinq heures, pas quatre heures.",
+        "text": "L’heure : 5, pas 4.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -147923,7 +147923,7 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "f3f788b6c5e9a3478480b3ad3fa365993fccfde758b34704156e34eeffdc1b7d",
+        "sha256": "2f2fa8db83a22934013f1fcd05cde83f22e61943716ff59179c24513c7849cbb",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
@@ -147934,10 +147934,10 @@
       }
     },
     "game-heure-5-et-quart-moins-le-quart-choice-7a3": {
-      "text": "Ce sont 15 minutes, pas 3.",
+      "text": "Les minutes : 15, pas 3.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -147945,10 +147945,10 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Ce sont 15 minutes, pas 3.",
+        "text": "Les minutes : 15, pas 3.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -147957,10 +147957,10 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "c005300234d468e085489c4ca7a13f2d13e24c283e41bdf6afce9eebefa56550",
+        "sha256": "1e10f983c029fdfcc93f1d8954df57a1f0669282b01d0485b9715dcc07d49f95",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -147968,10 +147968,10 @@
       }
     },
     "game-heure-5-et-quart-moins-le-quart-choice-7b3": {
-      "text": "C’est neuf heures, pas huit heures.",
+      "text": "L’heure : 9, pas 8.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -147979,10 +147979,10 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "C’est neuf heures, pas huit heures.",
+        "text": "L’heure : 9, pas 8.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -147991,10 +147991,10 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "6fd2d82f20415db281a8bd893cda4cdf7333a3e1e995554b17fefca72ae4afc3",
+        "sha256": "e907c691ff6e21d9329d926ab28b71fd125db8df14ed0887341e3a74a38ac844",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -148002,10 +148002,10 @@
       }
     },
     "game-heure-5-et-quart-moins-le-quart-choice-7c3": {
-      "text": "C’est trois heures, pas deux heures.",
+      "text": "L’heure : 3, pas 2.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -148013,10 +148013,10 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "C’est trois heures, pas deux heures.",
+        "text": "L’heure : 3, pas 2.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -148025,10 +148025,10 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "044b5e8af3250ab1a051f711275a5695a9d8f1176cb83da94639f12f8bf38513",
+        "sha256": "c509ec3021acafd79920008023a17413713852a7af164c49832da9b18f15e648",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -148036,10 +148036,10 @@
       }
     },
     "game-heure-5-et-quart-moins-le-quart-choice-7d2": {
-      "text": "C’est sept heures, pas six heures.",
+      "text": "L’heure : 7, pas 6.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -148047,10 +148047,10 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "C’est sept heures, pas six heures.",
+        "text": "L’heure : 7, pas 6.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -148059,10 +148059,10 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "49ba3c980641a354d5dcfc1503cd01c6c0376da6d20de1215e79381f23229938",
+        "sha256": "b26e8e4775e42d1a67a6ad9195b8ae9c8811b35b09b5fe67c669d1e882c7eada",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -148070,7 +148070,7 @@
       }
     },
     "game-heure-5-et-quart-moins-le-quart-choice-7e3": {
-      "text": "C’est onze heures, pas dix heures.",
+      "text": "L’heure : 11, pas 10.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -148081,7 +148081,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "C’est onze heures, pas dix heures.",
+        "text": "L’heure : 11, pas 10.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -148093,10 +148093,10 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "1c02ea24099e0f1fb001786bcbf6026ae4845317576daaa66fea6b145281f202",
+        "sha256": "80dd7ed6fcf3053d715df44a22f42a925dc2bb41f363816e68b492ea4882d0a8",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -160106,7 +160106,7 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-choice-12a2": {
-      "text": "huit heures quarante-cinq",
+      "text": "huit heures quarante",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -160117,7 +160117,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "huit heures quarante-cinq",
+        "text": "huit heures quarante",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -160129,7 +160129,7 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "fee5741c6a00cbff3e48bb42425e3337527a273abd2c6984d3802dd7e0818896",
+        "sha256": "a0ffbc856754b65ce61ecc455be4b33676fc6476512d28b4704000e24fe08d21",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -164186,7 +164186,7 @@
       }
     },
     "game-heure-7-moins-vingt-moins-dix-hint-12a": {
-      "text": "Regarde la petite aiguille : elle n’est pas encore arrivée sur le nombre suivant. Puis compte les minutes : de 5 en 5, puis un par un.",
+      "text": "Lis l’heure que la petite aiguille a dépassée. Compte les minutes de 5 en 5, puis un par un.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -164197,7 +164197,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Regarde la petite aiguille : elle n’est pas encore arrivée sur le nombre suivant. Puis compte les minutes : de 5 en 5, puis un par un.",
+        "text": "Lis l’heure que la petite aiguille a dépassée. Compte les minutes de 5 en 5, puis un par un.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -164209,10 +164209,10 @@
         },
         "by": "Independent Claude agent (audio review of transcripts and French checks)",
         "date": "2026-12-22",
-        "sha256": "e35f210c757453d2d64438565d3f26469bb669239f7158e31f2d65f7a6021f2f",
+        "sha256": "cc8cba76238f35284e0afb8ae2e72a926c69bc526416253b8100e9acf1fcb229",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -175501,6 +175501,40 @@
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-heure-3-aiguilles-et-ecran-hint-11d": {
+      "text": "Les heures sont avant les deux points. Et après ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Les heures sont avant les deux points. Et après ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent Claude agent (audio review of transcripts and French checks)",
+        "date": "2026-12-22",
+        "sha256": "07f5e1454120dcad1715b7e436da93189ba2819f9edfa68a19758b9c9e95cfac",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"

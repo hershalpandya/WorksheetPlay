@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "heure-3-aiguilles-et-ecran",
-  "revision": 2,
+  "revision": 3,
   "year": "P2",
   "type": "tap-to-choose",
   "title": "L’heure 3 : aiguilles et écran",
@@ -1727,7 +1727,7 @@
           ],
           "answer": "Il est neuf heures quarante.",
           "correctFeedback": "Oui, 9:40 se lit « neuf heures quarante ».",
-          "retryFeedback": "Lis d’abord le nombre avant les deux points : ce sont les heures. Lis ensuite l’autre nombre.",
+          "retryFeedback": "Les heures sont avant les deux points. Et après ?",
           "picture": {
             "art": "diagrams/ecran-09-40",
             "description": "Un écran qui montre une heure, avec deux nombres séparés par deux points."
@@ -1749,7 +1749,7 @@
               "clip": "game-heure-3-aiguilles-et-ecran-right-11d"
             },
             "retryFeedback": {
-              "clip": "game-heure-3-aiguilles-et-ecran-hint-11a"
+              "clip": "game-heure-3-aiguilles-et-ecran-hint-11d"
             }
           }
         },

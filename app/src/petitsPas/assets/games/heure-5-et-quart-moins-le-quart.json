@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "heure-5-et-quart-moins-le-quart",
-  "revision": 2,
+  "revision": 3,
   "year": "P2",
   "type": "tap-to-choose",
   "title": "L’heure 5 : et quart, moins le quart",
@@ -1035,11 +1035,11 @@
       "prompt": "Regarde l’horloge. Tom dit : « Il est quatre heures trois. » Qu’est-ce qui est faux ?",
       "visualRows": [],
       "choices": [
-        "Ce sont 30 minutes, pas 3.",
-        "C’est cinq heures, pas quatre heures.",
-        "Ce sont 15 minutes, pas 3."
+        "Les minutes : 30, pas 3.",
+        "L’heure : 5, pas 4.",
+        "Les minutes : 15, pas 3."
       ],
-      "answer": "Ce sont 15 minutes, pas 3.",
+      "answer": "Les minutes : 15, pas 3.",
       "correctFeedback": "Oui, du 12 au 3, c’est un quart d’heure : 15 minutes. Il fallait dire quatre heures et quart.",
       "retryFeedback": "Compte les minutes de la grande aiguille depuis le 12. Un quart d’heure, c’est combien de minutes ?",
       "picture": {
@@ -1051,11 +1051,11 @@
           "prompt": "Regarde l’horloge. Léa dit : « Il est huit heures trois. » Qu’est-ce qui est faux ?",
           "visualRows": [],
           "choices": [
-            "Ce sont 15 minutes, pas 3.",
-            "Ce sont 30 minutes, pas 3.",
-            "C’est neuf heures, pas huit heures."
+            "Les minutes : 15, pas 3.",
+            "Les minutes : 30, pas 3.",
+            "L’heure : 9, pas 8."
           ],
-          "answer": "Ce sont 15 minutes, pas 3.",
+          "answer": "Les minutes : 15, pas 3.",
           "correctFeedback": "Oui, du 12 au 3, c’est un quart d’heure : 15 minutes. Il fallait dire huit heures et quart.",
           "retryFeedback": "Compte les minutes de la grande aiguille depuis le 12. Un quart d’heure, c’est combien de minutes ?",
           "picture": {
@@ -1087,11 +1087,11 @@
           "prompt": "Regarde l’horloge. Noé dit : « Il est deux heures trois. » Qu’est-ce qui est faux ?",
           "visualRows": [],
           "choices": [
-            "Ce sont 30 minutes, pas 3.",
-            "Ce sont 15 minutes, pas 3.",
-            "C’est trois heures, pas deux heures."
+            "Les minutes : 30, pas 3.",
+            "Les minutes : 15, pas 3.",
+            "L’heure : 3, pas 2."
           ],
-          "answer": "Ce sont 15 minutes, pas 3.",
+          "answer": "Les minutes : 15, pas 3.",
           "correctFeedback": "Oui, du 12 au 3, c’est un quart d’heure : 15 minutes. Il fallait dire deux heures et quart.",
           "retryFeedback": "Compte les minutes de la grande aiguille depuis le 12. Un quart d’heure, c’est combien de minutes ?",
           "picture": {
@@ -1123,11 +1123,11 @@
           "prompt": "Regarde l’horloge. Zoé dit : « Il est six heures trois. » Qu’est-ce qui est faux ?",
           "visualRows": [],
           "choices": [
-            "Ce sont 30 minutes, pas 3.",
-            "C’est sept heures, pas six heures.",
-            "Ce sont 15 minutes, pas 3."
+            "Les minutes : 30, pas 3.",
+            "L’heure : 7, pas 6.",
+            "Les minutes : 15, pas 3."
           ],
-          "answer": "Ce sont 15 minutes, pas 3.",
+          "answer": "Les minutes : 15, pas 3.",
           "correctFeedback": "Oui, du 12 au 3, c’est un quart d’heure : 15 minutes. Il fallait dire six heures et quart.",
           "retryFeedback": "Compte les minutes de la grande aiguille depuis le 12. Un quart d’heure, c’est combien de minutes ?",
           "picture": {
@@ -1159,11 +1159,11 @@
           "prompt": "Regarde l’horloge. Sam dit : « Il est dix heures trois. » Qu’est-ce qui est faux ?",
           "visualRows": [],
           "choices": [
-            "Ce sont 15 minutes, pas 3.",
-            "Ce sont 30 minutes, pas 3.",
-            "C’est onze heures, pas dix heures."
+            "Les minutes : 15, pas 3.",
+            "Les minutes : 30, pas 3.",
+            "L’heure : 11, pas 10."
           ],
-          "answer": "Ce sont 15 minutes, pas 3.",
+          "answer": "Les minutes : 15, pas 3.",
           "correctFeedback": "Oui, du 12 au 3, c’est un quart d’heure : 15 minutes. Il fallait dire dix heures et quart.",
           "retryFeedback": "Compte les minutes de la grande aiguille depuis le 12. Un quart d’heure, c’est combien de minutes ?",
           "picture": {
