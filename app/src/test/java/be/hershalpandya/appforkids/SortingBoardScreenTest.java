@@ -7,6 +7,9 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ScrollView;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -211,5 +214,48 @@ public final class SortingBoardScreenTest {
         rig.hasText(
             rig.activity.getString(
                 R.string.points_score, 0, GameRound.maximum(round.itemCount()))));
+  }
+
+  @Test
+  @Config(qualifiers = "w1333dp-h800dp-land-hdpi")
+  public void nineCardsAllShowOnTheTabletWithoutScrolling() throws Exception {
+    JSONObject data =
+        new JSONObject(
+            new String(
+                Files.readAllBytes(
+                    Path.of("..", "tests", "fixtures", "les-syllabes-a-ranger.json")),
+                "UTF-8"));
+    data.remove("itemVariations");
+    JSONArray items = data.getJSONArray("items");
+    for (int i = 0; items.length() < 9; i++) {
+      JSONObject item = new JSONObject(items.getJSONObject(i).toString());
+      items.put(item.put("text", item.getString("text") + " bis"));
+    }
+    try (InputStream input = new java.io.ByteArrayInputStream(data.toString().getBytes("UTF-8"))) {
+      rig.host.game = GameDefinition.load(input, rig.activity);
+    }
+    rig.host.round = Round.start(rig.host.game);
+    GameScreens gameScreens = new GameScreens(rig.activity, rig.host, rig.views, rig.pictures);
+    new SortingBoard(rig.activity, rig.host, rig.views, gameScreens, rig.page());
+    ScreenRig.idle();
+
+    ScrollView cards = firstBoundedScroll(rig.content);
+    assertNotNull(cards);
+    assertTrue(cards.getHeight() > 0);
+    assertTrue(
+        "Cards need " + cards.getChildAt(0).getHeight() + " px of " + cards.getHeight(),
+        cards.getChildAt(0).getHeight() <= cards.getHeight());
+  }
+
+  private static ScrollView firstBoundedScroll(ViewGroup group) {
+    for (int i = 0; i < group.getChildCount(); i++) {
+      View child = group.getChildAt(i);
+      if (child instanceof ScrollView) return (ScrollView) child;
+      if (child instanceof ViewGroup) {
+        ScrollView found = firstBoundedScroll((ViewGroup) child);
+        if (found != null) return found;
+      }
+    }
+    return null;
   }
 }
