@@ -10,7 +10,7 @@ photos stay in the parent's private folder. In December 2026 every game and arch
 compared with the private source pages and source reviews. A form **matches** a source item when it
 keeps its wording, sentence pattern, numbers, word list or context; bare verb paradigms do not count.
 
-Pictures are Gemini-generated clay art, code-drawn diagrams and OpenMoji symbols (CC BY-SA 4.0).
+Pictures are Gemini-generated clay art, code-drawn diagrams, and OpenMoji symbols and counting pictures (CC BY-SA 4.0).
 Read-aloud audio is Gemini-generated. Game text was written with Gemini, Codex and Claude Code.
 [Third-party notices](third-party-notices.md) give the terms.
 

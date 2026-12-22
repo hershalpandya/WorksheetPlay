@@ -42,3 +42,10 @@ In every symbol, black outlines and shapes become `text_primary` and white stays
 3. Turn `<polygon>`, `<polyline>`, `<line>`, `<rect>`, `<circle>` and `<ellipse>` into `<path>` elements (apply any `transform` to the coordinates), then convert with [svg2vectordrawable](https://www.npmjs.com/package/svg2vectordrawable) 2.x (`s2v -i in.svg -o out.xml`). The converter silently drops polygons and lines, so compare the shape count with the SVG.
 4. Replace palette hex colours with `@color/…` references, and start the file with a comment naming the OpenMoji code and version.
 5. Add a row above, and re-record the screenshot goldens.
+
+## Counting pictures
+
+The first singular and plural game shows one to four copies of an OpenMoji 17.0.0 drawing in a row, so the
+count is exact. These are WebP pictures in `app/src/main/assets/art/games/pl-<noun>-<count>.webp`,
+bundled with `game_art.py approve`; their colours are unchanged and they stay under CC BY-SA 4.0. The
+art manifest records each drawing's code, version, licence and source.

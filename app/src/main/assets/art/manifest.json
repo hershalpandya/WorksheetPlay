@@ -3514,6 +3514,326 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "c8f2ef0a9a2f6e9ac172a104abe7ea39f571060555106fb36e7d4cead7ff584c"
   },
+  "games/pl-balle-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F3BE (tennis) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F3BE.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F3BE",
+    "sha256": "1102de5a0201cae10a37186f1e5e4a1bb8daea8d41fca3bc04dc3cb51d5861d0"
+  },
+  "games/pl-balle-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F3BE (tennis) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F3BE.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F3BE",
+    "sha256": "fd55e6167ca47e3027191a8f1eee0f0888f28bb24d1b59548e30b128cc42a3b8"
+  },
+  "games/pl-banane-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F34C (banana) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F34C.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F34C",
+    "sha256": "881a55eef4388a198beb5c1f965e27ca2db7e4477d3613f4df1590de68479122"
+  },
+  "games/pl-banane-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F34C (banana) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F34C.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F34C",
+    "sha256": "db538d69f1f3f1fef7340f7b64fd24eb143d98d178d2071ced41ff837e9ee9b0"
+  },
+  "games/pl-canard-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F986 (duck) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F986.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F986",
+    "sha256": "edfa8d694ec37e1c6d04d0509208413c06dfaaeeb10f8c54656584804e917969"
+  },
+  "games/pl-canard-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F986 (duck) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F986.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F986",
+    "sha256": "d5a0ef8657294aaf48ecba759bcad218626d1153f85c5aa2188f1d022838786d"
+  },
+  "games/pl-carotte-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F955 (carrot) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F955.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F955",
+    "sha256": "267607cc8d0b9a021667baefbbb08b8fe0b60dad9b46034425b9692b7796b858"
+  },
+  "games/pl-carotte-4.webp": {
+    "prompt": "4 identical copies of OpenMoji 1F955 (carrot) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F955.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F955",
+    "sha256": "9171a95577e175a4f3a97d8c034ea3833120e6f6ee682f675006f08b9ad7b094"
+  },
+  "games/pl-chat-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F408 (cat) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F408.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F408",
+    "sha256": "330279c24febcb5e888b9cb7841df8ad6effb706a82606c58e965c0266b3ed55"
+  },
+  "games/pl-chat-2.webp": {
+    "prompt": "2 identical copies of OpenMoji 1F408 (cat) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F408.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F408",
+    "sha256": "e17a672ec9971da79ffb8b068c81278f97f005e2ed970bb5489d5af121cb3715"
+  },
+  "games/pl-cle-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F511 (key) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F511.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F511",
+    "sha256": "46970b05f2672ebaf11c65f0897b3bb43cbfa39fc7f4e81d4dd289def1a6079c"
+  },
+  "games/pl-cle-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F511 (key) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F511.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F511",
+    "sha256": "d6a403dd27471e360b68196239a4c9e98e9f07292ccc3a828e6e9693359f54d9"
+  },
+  "games/pl-etoile-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 2B50 (star) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/2B50.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "2B50",
+    "sha256": "7f80942cefaa7761523146c3a83395907055df50ef898a9ba3f8888c68cfb6f9"
+  },
+  "games/pl-etoile-4.webp": {
+    "prompt": "4 identical copies of OpenMoji 2B50 (star) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/2B50.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "2B50",
+    "sha256": "484c7938123949e5587485b37fe22627781569e75e473b2042fa699522795a8e"
+  },
+  "games/pl-fleur-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F33C (blossom) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F33C.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F33C",
+    "sha256": "214735db037dbdf791e61b688b2f39443826cf3875a6c47aeb3ed131483a2581"
+  },
+  "games/pl-fleur-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F33C (blossom) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F33C.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F33C",
+    "sha256": "e178c7e63c7428a80f7ddf256b298a9f12328e27e07b2e3d6bf9bf27da77e509"
+  },
+  "games/pl-lapin-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F407 (rabbit) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F407.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F407",
+    "sha256": "896216d5fe273e1762ef50b343de8a28768709ecd11eebafbc6848d3accc97ad"
+  },
+  "games/pl-lapin-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F407 (rabbit) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F407.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F407",
+    "sha256": "1e60d391582fde3a09a684c55c3f0aeb1b26e9c30b4a456dd6a4fdef7f0e008a"
+  },
+  "games/pl-lion-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F981 (lion) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F981.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F981",
+    "sha256": "f9f6f1e6e17aaab831741b4a851b79413a31b9a18aafe7d3e7903d264ac0f56e"
+  },
+  "games/pl-lion-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F981 (lion) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F981.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F981",
+    "sha256": "8e448e8bf4bb7ace6aa174db9deb69d70641c525388c213e9455ce20431c04f8"
+  },
+  "games/pl-livre-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F4D6 (open book) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F4D6.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F4D6",
+    "sha256": "5528af8efd5277f55e7641656d00c9b74e348edda1d0cf013bb6872aedc6a8ba"
+  },
+  "games/pl-livre-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F4D6 (open book) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F4D6.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F4D6",
+    "sha256": "519920cdcb433665437d8743e29ebb3e8376df4752e61c1bc66ce7676b06e1f6"
+  },
+  "games/pl-lune-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F319 (crescent moon) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F319.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F319",
+    "sha256": "9be47e5703037e87fc83e5e7b9e799309dfb4df7cb29dfbfd912d75a4a8272ed"
+  },
+  "games/pl-lune-2.webp": {
+    "prompt": "2 identical copies of OpenMoji 1F319 (crescent moon) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F319.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F319",
+    "sha256": "fbfad47621d71bfd38d122b5d4fd7b2ba03b96dbfb097473751753aa9c7cfcc5"
+  },
+  "games/pl-moto-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F3CD (motorcycle) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F3CD.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F3CD",
+    "sha256": "8f7f28ea1d5bf5251a4f0ef5b24e76d3fd34182c3cc97e51ce08fd34c62b1e87"
+  },
+  "games/pl-moto-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F3CD (motorcycle) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F3CD.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F3CD",
+    "sha256": "7a82ca0fb3e9c2d36f2705ba099687a56b06aa5e246048bb7d901a2081c91ac0"
+  },
+  "games/pl-poisson-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F41F (fish) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F41F.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F41F",
+    "sha256": "32a233349388265a3dca03d71c0d5c083246a0b2340ad3595c8b8b8a4c032551"
+  },
+  "games/pl-poisson-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F41F (fish) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F41F.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F41F",
+    "sha256": "2bba728a634a612202e05045964b6a96e22bfb7038831ba340df505b39152054"
+  },
+  "games/pl-pomme-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F34E (red apple) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F34E.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F34E",
+    "sha256": "ea6d04e63b6e098ae80f7be27d5810d5aad4e89fb05a3a6366f408e3711140e7"
+  },
+  "games/pl-pomme-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F34E (red apple) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F34E.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F34E",
+    "sha256": "eb12b6592645786d14e3f59601710f49dc35419fdd741e854dd837a5fd7a8fff"
+  },
+  "games/pl-robe-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F457 (dress) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F457.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F457",
+    "sha256": "184e9486063fc3e5826f401a372ade940797720cdb4cf417c206faf34f69fdcd"
+  },
+  "games/pl-robe-4.webp": {
+    "prompt": "4 identical copies of OpenMoji 1F457 (dress) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F457.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F457",
+    "sha256": "67a334d664c80c00014fe9701bfb21b3354fb89d3a87e01a4734cd9354eefa49"
+  },
+  "games/pl-tomate-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F345 (tomato) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F345.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F345",
+    "sha256": "3c591072f367d09b5c856e47ae565fff233b1aa279f37179b5920b371fe39508"
+  },
+  "games/pl-tomate-4.webp": {
+    "prompt": "4 identical copies of OpenMoji 1F345 (tomato) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F345.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F345",
+    "sha256": "04b1399eec42979684df674dfd626b97da2e503f886b3f0666e3158e527f197e"
+  },
+  "games/pl-tortue-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F422 (turtle) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F422.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F422",
+    "sha256": "971c89517ed445417b407218b82036c298fc7d685b086841f0cff1ec1721df6e"
+  },
+  "games/pl-tortue-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F422 (turtle) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F422.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F422",
+    "sha256": "0a588c791f18566c351fe8606d0d6a3b8673c5f2d9ba384851cb8ed1158cf563"
+  },
+  "games/pl-vache-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F404 (cow) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F404.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F404",
+    "sha256": "ec2a7b8d126b8903ad0d0a3e302834de74509360e2c776cc8d6b4aafd6c8a2a7"
+  },
+  "games/pl-vache-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F404 (cow) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F404.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F404",
+    "sha256": "07be28e0f0ccfa1b03ddbf6b786872369fda57b43aafb38cd55672aba35b33e8"
+  },
+  "games/pl-velo-1.webp": {
+    "prompt": "1 identical copies of OpenMoji 1F6B2 (bicycle) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F6B2.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F6B2",
+    "sha256": "b9047f8e94964058a5360e3d0250c6eb2545b139a08168b198d4427843feb3d4"
+  },
+  "games/pl-velo-3.webp": {
+    "prompt": "3 identical copies of OpenMoji 1F6B2 (bicycle) laid out in one row by plural-series/part1/pictures/compose.py, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F6B2.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F6B2",
+    "sha256": "b8358064fa2f60650ca1e19fc8575034eaa138c638e7130edbae0eb40341137a"
+  },
   "games/qui-suis-je-dans-le-systeme-solaire.webp": {
     "prompt": "A picture for a children's learning game card: a child's clay magnifying glass held in front of a red planet and a ringed planet. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",

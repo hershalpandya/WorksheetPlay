@@ -11,6 +11,10 @@ switch to GPL-3.0-or-later remain under the MIT License.
   recoloured them and converted them to Android vector drawables. Keep the
   in-app credit and license reference and share adapted symbols under the same
   license. [Source and changes](symbols.md), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- **OpenMoji counting pictures** (`app/src/main/assets/art/games/pl-*.webp`) also come from
+  OpenMoji 17.0.0 under CC BY-SA 4.0. Changes: each drawing is repeated one to four times in a row,
+  cropped and converted to WebP, with its colours kept. The adapted pictures stay under CC BY-SA 4.0.
+  The art manifest names each drawing's code.
 - **Clay art, snail logo and read-aloud recordings** are Gemini-generated outputs.
   Google's Gemini API terms say Google does not claim ownership of original
   generated content. You may reuse and redistribute the bundled outputs with
