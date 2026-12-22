@@ -3834,6 +3834,31 @@
     "codepoint": "1F6B2",
     "sha256": "b8358064fa2f60650ca1e19fc8575034eaa138c638e7130edbae0eb40341137a"
   },
+  "games/pluriel-1-un-ou-plusieurs.webp": {
+    "prompt": "A picture for a children's learning game card: On the left, one single red apple. On the right, a little heap of exactly four red apples. Clear space between the two sides. No letters, no numbers, no writing. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "e60ef26f4f20c5ca362a0ae1a9f322672c4d86bd9992f84398166b9d115f4380"
+  },
+  "games/pluriel-2-le-s-qui-se-tait.webp": {
+    "prompt": "A picture for a children's learning game card: A washing line between two wooden posts with four blue socks pegged along it, and one single blue sock lying on a patch of grass below. No letters, no numbers, no writing. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "fccc2bbd8a9602d1b28fc807d1b39b77a7e66ad10f43e716f9059ead44fe2b97"
+  },
+  "games/pluriel-3-tout-le-monde-s-accorde.webp": {
+    "prompt": "A picture for a children's learning game card: Three yellow ducklings walking in a line, all three wearing the same matching orange scarf and the same matching orange hat. No letters, no numbers, no writing. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "22f71f1cddff5a49409c8e5794710a1b3b2781e56980129a8754ea01f2b8705a"
+  },
+  "games/pluriel-4-s-x-ou-rien.webp": {
+    "prompt": "A picture for a children's learning game card: A friendly green toy sorting machine with a funnel on top and three slides in light, medium and dark green at the bottom; plain blank square tiles slide down the three slides. The tiles are completely blank. No letters, no numbers, no writing. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "6114676b08f7a5dc2c276e32d42f012949a3859e4469ea2603557f3565dc2324"
+  },
+  "games/pluriel-5-al-aux-et-compagnie.webp": {
+    "prompt": "A picture for a children's learning game card: Two large jigsaw puzzle pieces about to click together, one long orange piece on the left and one short purple piece on the right, with a few loose small puzzle pieces lying around. The pieces are plain. No letters, no numbers, no writing. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "38f11f5622b96bb31bc76f59c4573f073f65be32ab705304d8cc6c67bb6ad0b6"
+  },
   "games/qui-suis-je-dans-le-systeme-solaire.webp": {
     "prompt": "A picture for a children's learning game card: a child's clay magnifying glass held in front of a red planet and a ringed planet. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
