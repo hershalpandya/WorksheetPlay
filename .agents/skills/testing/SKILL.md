@@ -27,7 +27,7 @@ Needed whenever the change can reach an APK or a device: anything under `app/`, 
 
    It reuses a running emulator or starts the `petitspas-tablet` AVD with its window open, then gives it the tablet's screen size, airplane mode and volume 0. Done when `ANDROID_SERIAL` holds an `emulator-…` serial.
 
-2. Build the `coverage` build of each app the change touches, for example `APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:assemblePetitsPasCoverage`. Its package is the app's ID plus `.coverage`; use synthetic names.
+2. Build the `coverage` build of each app the change touches, for example `APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:assemblePetitsPasCoverage`. Its package is the app's ID plus `.coverage`; use synthetic names. That variable packs only the starter games: leave it unset when you play any other bundled game.
 
 3. Install and run the device work inside the emulator lock, so agents sharing the emulator take turns:
 

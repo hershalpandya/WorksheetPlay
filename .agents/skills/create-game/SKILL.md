@@ -7,6 +7,10 @@ description: Create AppForKids games or series from worksheets or researched top
 
 ## 1. Resolve the request and get Go
 
+Work on Petits Pas only. Kleine Stapjes and Little Steps are stubs that get no new games, ports,
+rewrites, pictures or recordings until [ADR 0015](../../../docs/adr/0015-keep-two-apps-as-stubs.md)
+changes. If a request targets one of them, say so and stop there.
+
 Keep kickoff read-only. Read the supplied pages, feedback or existing games and resolve the app(s),
 school year(s), mode, topic and learning goal. Reuse answers already given. Identify the source
 language from the material when clear. Resolve the target app independently of the source language.
