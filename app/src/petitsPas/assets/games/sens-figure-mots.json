@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "sens-figure-mots",
-  "revision": 7,
+  "revision": 8,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Les mots nouveaux (1)",
@@ -18,6 +18,139 @@
     }
   ],
   "questions": [
+    {
+      "prompt": "La gorge, c’est l’intérieur du cou. La voix passe par là. Où est la gorge ?",
+      "visualRows": ["🗣️"],
+      "choices": ["dans le pied", "dans le cou", "dans le bras"],
+      "answer": "dans le cou",
+      "correctFeedback": "Oui ! Tu as lu que la gorge est dans le cou.",
+      "retryFeedback": "Relis la première phrase de l’explication.",
+      "variations": [
+        {
+          "prompt": "« J’ai mal à la gorge. Je parle tout bas. » Où est-ce que j’ai mal ?",
+          "visualRows": ["🗣️"],
+          "choices": ["au pied", "au ventre", "au cou"],
+          "answer": "au cou",
+          "correctFeedback": "Oui ! Tu as trouvé : la gorge est dans le cou.",
+          "retryFeedback": "Quand tu parles, où sens-tu ta voix passer ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q1b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q1b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q1b-retry"
+            }
+          }
+        },
+        {
+          "prompt": "Ma voix gratte et je tousse. J’ai mal à la …",
+          "visualRows": [],
+          "choices": ["gorge", "main", "jambe"],
+          "answer": "gorge",
+          "correctFeedback": "Oui ! Tu as complété avec « gorge ».",
+          "retryFeedback": "Par où passe ta voix ? Cherche ce mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q1c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q1c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q1c-retry"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q1a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q1a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q1a-retry"
+        }
+      }
+    },
+    {
+      "prompt": "Complète au présent : « Léo voit une petite tache sur son cahier et il se … dans un verre d’eau. »",
+      "visualRows": [
+        "se noyer, au présent :",
+        "je me noie",
+        "tu te noies",
+        "il / elle se noie"
+      ],
+      "choices": ["noyer", "noie", "noies"],
+      "answer": "noie",
+      "correctFeedback": "Oui ! Avec « il », on écrit « se noie » : le y de « noyer » devient i.",
+      "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe.",
+      "variations": [
+        {
+          "prompt": "Complète au présent : « Pour un crayon cassé, tu te … dans un verre d’eau ! »",
+          "visualRows": [
+            "se noyer, au présent :",
+            "je me noie",
+            "tu te noies",
+            "il / elle se noie"
+          ],
+          "choices": ["noie", "noyer", "noies"],
+          "answer": "noies",
+          "correctFeedback": "Oui ! Avec « tu », on écrit « te noies », avec un s.",
+          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q2b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q2b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q2a-retry"
+            }
+          }
+        },
+        {
+          "prompt": "Complète au présent : « Pour un petit bruit, je me … dans un verre d’eau ! »",
+          "visualRows": [
+            "se noyer, au présent :",
+            "je me noie",
+            "tu te noies",
+            "il / elle se noie"
+          ],
+          "choices": ["noies", "noie", "noyer"],
+          "answer": "noie",
+          "correctFeedback": "Oui ! Avec « je », on écrit « me noie », sans s.",
+          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q2c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q2c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q2a-retry"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q2a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q2a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q2a-retry"
+        }
+      }
+    },
     {
       "prompt": "Un agneau, c’est le bébé du mouton. Un agneau est le bébé de quel animal ?",
       "visualRows": [],
@@ -40,17 +173,254 @@
           "picture": {
             "art": "games/sf-agneau",
             "description": "Un petit animal tout frisé."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q3b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q3b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q3b-retry"
+            }
           }
         },
         {
           "prompt": "Le bébé du mouton s’appelle un …",
           "visualRows": [],
-          "choices": ["âne", "agneau", "taureau"],
+          "choices": ["canard", "agneau", "cochon"],
           "answer": "agneau",
           "correctFeedback": "Oui ! Tu as complété avec « agneau ».",
-          "retryFeedback": "Cherche le nom du bébé tout doux et frisé."
+          "retryFeedback": "Cherche le nom du bébé tout doux et frisé.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q3c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q3c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q3c-retry"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q3a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q3a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q3a-retry"
+        }
+      }
+    },
+    {
+      "prompt": "Paresseux veut dire : qui n’aime pas travailler. Que fait un enfant paresseux ?",
+      "visualRows": ["🛋️"],
+      "choices": [
+        "il aide beaucoup",
+        "il ne veut pas travailler",
+        "il court partout"
+      ],
+      "answer": "il ne veut pas travailler",
+      "correctFeedback": "Oui ! Tu as lu qu’un enfant paresseux ne veut pas travailler.",
+      "retryFeedback": "Relis l’explication : qu’est-ce qu’il n’aime pas ?",
+      "variations": [
+        {
+          "prompt": "« Tom reste sur le canapé. Il ne veut pas ranger sa chambre. » Comment est Tom ?",
+          "visualRows": ["🛋️"],
+          "choices": ["paresseux", "rapide", "courageux"],
+          "answer": "paresseux",
+          "correctFeedback": "Oui ! Tu as trouvé : Tom est paresseux.",
+          "retryFeedback": "Est-ce que Tom aime travailler ? Cherche le mot qui le dit.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q4b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q4b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q4b-retry"
+            }
+          }
+        },
+        {
+          "prompt": "Qui est paresseux ?",
+          "visualRows": [],
+          "choices": [
+            "Lina range ses jouets.",
+            "Hugo ne veut jamais rien faire.",
+            "Sami aide papa."
+          ],
+          "answer": "Hugo ne veut jamais rien faire.",
+          "correctFeedback": "Oui ! Tu as trouvé Hugo, qui ne veut rien faire.",
+          "retryFeedback": "Cherche l’enfant qui n’aime pas travailler.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q4c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q4c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q4c-retry"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q4a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q4a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q4a-retry"
+        }
+      }
+    },
+    {
+      "prompt": "Une expression, ce sont des mots qui, ensemble, veulent dire autre chose que ce qu’ils disent. « Avoir un cœur de pierre » veut dire ne pas avoir de peine pour ceux qui sont tristes. Parle-t-on d’une vraie pierre ?",
+      "visualRows": ["💬"],
+      "choices": ["non, pas d’une vraie pierre", "oui, d’une vraie pierre"],
+      "answer": "non, pas d’une vraie pierre",
+      "correctFeedback": "Oui ! Tu as compris : l’expression parle du cœur, pas d’une pierre.",
+      "retryFeedback": "Relis : que veut dire « avoir un cœur de pierre » ?",
+      "variations": [
+        {
+          "prompt": "Une expression, ce sont des mots qui, ensemble, veulent dire autre chose que ce qu’ils disent. Où vois-tu une expression ?",
+          "visualRows": ["💬"],
+          "choices": [
+            "un chat noir",
+            "avoir un chat dans la gorge",
+            "manger une pomme"
+          ],
+          "answer": "avoir un chat dans la gorge",
+          "correctFeedback": "Oui ! Tu as trouvé l’expression « avoir un chat dans la gorge ».",
+          "retryFeedback": "Cherche les mots qui veulent dire autre chose qu’un vrai chat ou une vraie pomme.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q5b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q5b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q5b-retry"
+            }
+          }
+        },
+        {
+          "prompt": "« Il pleut des cordes » est une expression. Elle veut dire : il pleut très fort. Tombe-t-il de vraies cordes ?",
+          "visualRows": ["💬"],
+          "choices": ["oui, de vraies cordes", "non, pas de vraies cordes"],
+          "answer": "non, pas de vraies cordes",
+          "correctFeedback": "Oui ! Tu as compris : il pleut très fort, il n’y a pas de cordes.",
+          "retryFeedback": "Relis : que veut dire « il pleut des cordes » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q5c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q5c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q5c-retry"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q5a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q5a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q5a-retry"
+        }
+      }
+    },
+    {
+      "prompt": "Complète au présent : « Zoé … son livre. »",
+      "visualRows": [
+        "dévorer, au présent :",
+        "je dévore",
+        "tu dévores",
+        "il / elle dévore"
+      ],
+      "choices": ["dévore", "dévorer", "dévores"],
+      "answer": "dévore",
+      "correctFeedback": "Oui ! Zoé, c’est « elle » : elle dévore.",
+      "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe.",
+      "variations": [
+        {
+          "prompt": "Complète au présent : « Arrête, tu me … les pieds ! »",
+          "visualRows": [
+            "casser, au présent :",
+            "je casse",
+            "tu casses",
+            "il / elle casse"
+          ],
+          "choices": ["casses", "casse", "casser"],
+          "answer": "casses",
+          "correctFeedback": "Oui ! Avec « tu », on écrit « casses », avec un s.",
+          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q6b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q6b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q2a-retry"
+            }
+          }
+        },
+        {
+          "prompt": "Complète au présent : « Tu … pour un petit problème. »",
+          "visualRows": [
+            "paniquer, au présent :",
+            "je panique",
+            "tu paniques",
+            "il / elle panique"
+          ],
+          "choices": ["panique", "paniquer", "paniques"],
+          "answer": "paniques",
+          "correctFeedback": "Oui ! Avec « tu », on écrit « paniques », avec un s.",
+          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q6c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q6c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q2a-retry"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q6a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q6a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q2a-retry"
+        }
+      }
     },
     {
       "prompt": "Un taureau, c’est un grand animal de la ferme. Il a deux cornes sur la tête. Qu’est-ce qu’un taureau a sur la tête ?",
@@ -78,17 +448,250 @@
           "picture": {
             "art": "games/sf-taureau",
             "description": "Un grand animal brun."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q7b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q7b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q7b-retry"
+            }
           }
         },
         {
           "prompt": "Un grand animal de la ferme avec deux cornes, c’est un …",
           "visualRows": [],
-          "choices": ["lapin", "taureau", "agneau"],
+          "choices": ["lapin", "taureau", "poney"],
           "answer": "taureau",
           "correctFeedback": "Oui ! Tu as complété avec « taureau ».",
-          "retryFeedback": "Quel animal a des cornes ? Cherche-le dans les réponses."
+          "retryFeedback": "Quel animal a des cornes ? Cherche-le dans les réponses.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q7c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q7c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q7c-retry"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q7a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q7a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q7a-retry"
+        }
+      }
+    },
+    {
+      "prompt": "Ronronner, c’est faire « rrr » quand on est content, comme un chat. Qui ronronne ?",
+      "visualRows": ["🐈"],
+      "choices": ["le poisson", "le chat", "la vache"],
+      "answer": "le chat",
+      "correctFeedback": "Oui ! Tu as lu que le chat ronronne.",
+      "retryFeedback": "Relis l’explication : quel animal fait « rrr » ?",
+      "variations": [
+        {
+          "prompt": "Mia caresse son chat, tout calme sur ses genoux. Le chat ronronne. Que fait le chat ?",
+          "visualRows": ["🐈"],
+          "choices": [
+            "il fait « rrr », il est content",
+            "il se cache, il a peur",
+            "il court partout, il joue"
+          ],
+          "answer": "il fait « rrr », il est content",
+          "correctFeedback": "Oui ! Tu as trouvé : le chat fait « rrr », il est content.",
+          "retryFeedback": "Imagine un chat tout calme sur tes genoux. Quel bruit fait-il ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q8b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q8b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q8b-retry"
+            }
+          }
+        },
+        {
+          "prompt": "Le chat est content. Il fait « rrr ». Il …",
+          "visualRows": [],
+          "choices": ["court", "ronronne", "mange"],
+          "answer": "ronronne",
+          "correctFeedback": "Oui ! Tu as complété avec « ronronne ».",
+          "retryFeedback": "Cherche le mot qui veut dire : faire « rrr ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q8c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q8c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q8c-retry"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q8a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q8a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q8a-retry"
+        }
+      }
+    },
+    {
+      "prompt": "Paniquer, c’est avoir très peur et ne plus savoir quoi faire. Quand on panique, on …",
+      "visualRows": ["😰"],
+      "choices": ["dort bien", "ne sait plus quoi faire", "rit beaucoup"],
+      "answer": "ne sait plus quoi faire",
+      "correctFeedback": "Oui ! Tu as lu que quand on panique, on ne sait plus quoi faire.",
+      "retryFeedback": "Relis l’explication jusqu’au bout.",
+      "variations": [
+        {
+          "prompt": "« Léo ne trouve plus son doudou. Il crie, il pleure, il court partout ! » Que fait Léo ?",
+          "visualRows": ["😰"],
+          "choices": ["il panique", "il dort", "il chante"],
+          "answer": "il panique",
+          "correctFeedback": "Oui ! Tu as trouvé : Léo panique.",
+          "retryFeedback": "Léo a très peur et ne sait plus quoi faire. Cherche ce mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q9b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q9b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q9b-retry"
+            }
+          }
+        },
+        {
+          "prompt": "Qui panique ?",
+          "visualRows": [],
+          "choices": [
+            "Zoé lit calmement.",
+            "Lou mange sa soupe.",
+            "Max a très peur et ne sait plus quoi faire."
+          ],
+          "answer": "Max a très peur et ne sait plus quoi faire.",
+          "correctFeedback": "Oui ! Tu as trouvé Max, qui a très peur.",
+          "retryFeedback": "Paniquer, c’est avoir très peur. Lis chaque phrase, puis choisis.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q9c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q9c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q9c-retry"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q9a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q9a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q9a-retry"
+        }
+      }
+    },
+    {
+      "prompt": "Complète au présent : « Pour ne pas être grondé, Tim … et dit qu’il n’a rien cassé. »",
+      "visualRows": [
+        "mentir, au présent :",
+        "je mens",
+        "tu mens",
+        "il / elle ment"
+      ],
+      "choices": ["mens", "ment", "mentir"],
+      "answer": "ment",
+      "correctFeedback": "Oui ! Tim, c’est « il » : il ment, avec un t.",
+      "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe.",
+      "variations": [
+        {
+          "prompt": "Complète au présent : « Devant un problème difficile, Inès … le taureau par les cornes. »",
+          "visualRows": [
+            "prendre, au présent :",
+            "je prends",
+            "tu prends",
+            "il / elle prend"
+          ],
+          "choices": ["prends", "prend", "prendre"],
+          "answer": "prend",
+          "correctFeedback": "Oui ! Inès, c’est « elle » : elle prend, avec un d.",
+          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q10b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q10b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q2a-retry"
+            }
+          }
+        },
+        {
+          "prompt": "Complète au présent : « Le soir, tu … des histoires à ton frère. »",
+          "visualRows": [
+            "raconter, au présent :",
+            "je raconte",
+            "tu racontes",
+            "il / elle raconte"
+          ],
+          "choices": ["raconte", "racontes", "raconter"],
+          "answer": "racontes",
+          "correctFeedback": "Oui ! Avec « tu », on écrit « racontes », avec un s.",
+          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q10c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q10c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q2a-retry"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q10a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q10a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q2a-retry"
+        }
+      }
     },
     {
       "prompt": "Un âne, c’est un animal gris. Il a de très grandes oreilles. Qu’est-ce qu’un âne a de très grand ?",
@@ -116,73 +719,50 @@
           "picture": {
             "art": "games/sf-ane",
             "description": "Un animal gris."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q11b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q11b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q11b-retry"
+            }
           }
         },
         {
           "prompt": "Un animal gris avec de grandes oreilles, c’est un …",
           "visualRows": [],
-          "choices": ["coq", "agneau", "âne"],
+          "choices": ["chat", "mouton", "âne"],
           "answer": "âne",
           "correctFeedback": "Oui ! Tu as complété avec « âne ».",
-          "retryFeedback": "Pense à l’animal qui porte des sacs et qui a de grandes oreilles."
+          "retryFeedback": "Pense à l’animal qui porte des sacs et qui a de grandes oreilles.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q11c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q11c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q11c-retry"
+            }
+          }
         }
-      ]
-    },
-    {
-      "prompt": "La gorge, c’est l’intérieur du cou. La voix passe par là. Où est la gorge ?",
-      "visualRows": ["🗣️"],
-      "choices": ["dans le pied", "dans le cou", "dans le bras"],
-      "answer": "dans le cou",
-      "correctFeedback": "Oui ! Tu as lu que la gorge est dans le cou.",
-      "retryFeedback": "Relis la première phrase de l’explication.",
-      "variations": [
-        {
-          "prompt": "« J’ai mal à la gorge. Je parle tout bas. » Où est-ce que j’ai mal ?",
-          "visualRows": ["🗣️"],
-          "choices": ["au pied", "au ventre", "au cou"],
-          "answer": "au cou",
-          "correctFeedback": "Oui ! Tu as trouvé : la gorge est dans le cou.",
-          "retryFeedback": "Quand tu parles, où sens-tu ta voix passer ?"
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q11a-prompt"
         },
-        {
-          "prompt": "Ma voix gratte et je tousse. J’ai mal à la …",
-          "visualRows": [],
-          "choices": ["gorge", "main", "jambe"],
-          "answer": "gorge",
-          "correctFeedback": "Oui ! Tu as complété avec « gorge ».",
-          "retryFeedback": "Par où passe ta voix ? Cherche ce mot."
-        }
-      ]
-    },
-    {
-      "prompt": "Ronronner, c’est faire « rrr » quand on est content, comme un chat. Qui ronronne ?",
-      "visualRows": ["🐈"],
-      "choices": ["le poisson", "le chat", "la vache"],
-      "answer": "le chat",
-      "correctFeedback": "Oui ! Tu as lu que le chat ronronne.",
-      "retryFeedback": "Relis l’explication : quel animal fait « rrr » ?",
-      "variations": [
-        {
-          "prompt": "« Sur mes genoux, le chat ronronne. » Que fait le chat ?",
-          "visualRows": ["🐈"],
-          "choices": [
-            "il fait « rrr » parce qu’il est content",
-            "il a peur",
-            "il mange"
-          ],
-          "answer": "il fait « rrr » parce qu’il est content",
-          "correctFeedback": "Oui ! Tu as trouvé : le chat fait « rrr », il est content.",
-          "retryFeedback": "Imagine un chat tout calme sur tes genoux. Quel bruit fait-il ?"
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q11a-correct"
         },
-        {
-          "prompt": "Le chat est content. Il fait « rrr ». Il …",
-          "visualRows": [],
-          "choices": ["court", "ronronne", "mange"],
-          "answer": "ronronne",
-          "correctFeedback": "Oui ! Tu as complété avec « ronronne ».",
-          "retryFeedback": "Cherche le mot qui veut dire : faire « rrr »."
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q11a-retry"
         }
-      ]
+      }
     },
     {
       "prompt": "Se noyer, c’est être sous l’eau et ne plus pouvoir respirer. C’est très dangereux. Où peut-on se noyer ?",
@@ -202,7 +782,18 @@
           ],
           "answer": "ne plus pouvoir respirer sous l’eau",
           "correctFeedback": "Oui ! Tu as trouvé : se noyer, c’est ne plus pouvoir respirer sous l’eau.",
-          "retryFeedback": "Pourquoi Léo porte-t-il des brassards dans l’eau ?"
+          "retryFeedback": "Pourquoi Léo porte-t-il des brassards dans l’eau ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q12b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q12b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q12b-retry"
+            }
+          }
         },
         {
           "prompt": "Sous l’eau, on ne peut plus respirer. On risque de se …",
@@ -210,43 +801,31 @@
           "choices": ["coiffer", "lever", "noyer"],
           "answer": "noyer",
           "correctFeedback": "Oui ! Tu as complété avec « noyer ».",
-          "retryFeedback": "Cherche le mot qui parle de l’eau et du danger."
+          "retryFeedback": "Cherche le mot qui parle de l’eau et du danger.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q12c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q12c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q12c-retry"
+            }
+          }
         }
-      ]
-    },
-    {
-      "prompt": "Paresseux veut dire : qui n’aime pas travailler. Que fait un enfant paresseux ?",
-      "visualRows": ["🛋️"],
-      "choices": [
-        "il aide beaucoup",
-        "il ne veut pas travailler",
-        "il court partout"
       ],
-      "answer": "il ne veut pas travailler",
-      "correctFeedback": "Oui ! Tu as lu qu’un enfant paresseux ne veut pas travailler.",
-      "retryFeedback": "Relis l’explication : qu’est-ce qu’il n’aime pas ?",
-      "variations": [
-        {
-          "prompt": "« Tom reste sur le canapé. Il ne veut pas ranger sa chambre. » Comment est Tom ?",
-          "visualRows": ["🛋️"],
-          "choices": ["paresseux", "rapide", "courageux"],
-          "answer": "paresseux",
-          "correctFeedback": "Oui ! Tu as trouvé : Tom est paresseux.",
-          "retryFeedback": "Est-ce que Tom aime travailler ? Cherche le mot qui le dit."
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q12a-prompt"
         },
-        {
-          "prompt": "Qui est paresseux ?",
-          "visualRows": [],
-          "choices": [
-            "Lina range ses jouets.",
-            "Hugo ne veut jamais rien faire.",
-            "Sami aide papa."
-          ],
-          "answer": "Hugo ne veut jamais rien faire.",
-          "correctFeedback": "Oui ! Tu as trouvé Hugo, qui ne veut rien faire.",
-          "retryFeedback": "Cherche l’enfant qui n’aime pas travailler."
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q12a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q12a-retry"
         }
-      ]
+      }
     },
     {
       "prompt": "Précieux veut dire : qui coute très cher. Quelle chose est précieuse ?",
@@ -266,7 +845,18 @@
           ],
           "answer": "très belles et très chères",
           "correctFeedback": "Oui ! Tu as trouvé : précieuses veut dire très belles et très chères.",
-          "retryFeedback": "Imagine la couronne d’une reine. Ses pierres sont-elles ordinaires ?"
+          "retryFeedback": "Imagine la couronne d’une reine. Ses pierres sont-elles ordinaires ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q13b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q13b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q13b-retry"
+            }
+          }
         },
         {
           "prompt": "Un diamant coute très cher. C’est une pierre …",
@@ -274,39 +864,100 @@
           "choices": ["molle", "précieuse", "mouillée"],
           "answer": "précieuse",
           "correctFeedback": "Oui ! Tu as complété avec « précieuse ».",
-          "retryFeedback": "Cherche le mot qui veut dire : qui coute très cher."
+          "retryFeedback": "Cherche le mot qui veut dire : qui coute très cher.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q13c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q13c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q13c-retry"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q13a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q13a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q13a-retry"
+        }
+      }
     },
     {
-      "prompt": "Paniquer, c’est avoir très peur et ne plus savoir quoi faire. Quand on panique, on …",
-      "visualRows": ["😰"],
-      "choices": ["dort bien", "ne sait plus quoi faire", "rit beaucoup"],
-      "answer": "ne sait plus quoi faire",
-      "correctFeedback": "Oui ! Tu as lu que quand on panique, on ne sait plus quoi faire.",
-      "retryFeedback": "Relis l’explication jusqu’au bout.",
+      "prompt": "Complète au présent : « Tu … une très bonne idée pour le jeu ! »",
+      "visualRows": ["avoir, au présent :", "j’ai", "tu as", "il / elle a"],
+      "choices": ["a", "ai", "as"],
+      "answer": "as",
+      "correctFeedback": "Oui ! Avec « tu », on écrit « as » : tu as une idée.",
+      "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie le mot.",
       "variations": [
         {
-          "prompt": "« Léo ne trouve plus son doudou. Il crie, il pleure, il court partout ! » Que fait Léo ?",
-          "visualRows": ["😰"],
-          "choices": ["il panique", "il dort", "il chante"],
-          "answer": "il panique",
-          "correctFeedback": "Oui ! Tu as trouvé : Léo panique.",
-          "retryFeedback": "Léo a très peur et ne sait plus quoi faire. Cherche ce mot."
+          "prompt": "Complète au présent : « Mon cousin … très grand pour son âge. »",
+          "visualRows": [
+            "être, au présent :",
+            "je suis",
+            "tu es",
+            "il / elle est"
+          ],
+          "choices": ["est", "es", "suis"],
+          "answer": "est",
+          "correctFeedback": "Oui ! Mon cousin, c’est « il » : il est.",
+          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie le mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q14b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q14b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q14a-retry"
+            }
+          }
         },
         {
-          "prompt": "Qui panique ?",
-          "visualRows": [],
-          "choices": [
-            "Zoé lit calmement.",
-            "Lou mange sa soupe.",
-            "Max a très peur et ne sait plus quoi faire."
+          "prompt": "Complète au présent : « Tu veux un bonbon ? Je te … un bonbon. »",
+          "visualRows": [
+            "donner, au présent :",
+            "je donne",
+            "tu donnes",
+            "il / elle donne"
           ],
-          "answer": "Max a très peur et ne sait plus quoi faire.",
-          "correctFeedback": "Oui ! Tu as trouvé Max, qui a très peur.",
-          "retryFeedback": "Paniquer, c’est avoir très peur. Lis chaque phrase, puis choisis."
+          "choices": ["donnes", "donne", "donner"],
+          "answer": "donne",
+          "correctFeedback": "Oui ! Avec « je », on écrit « donne », sans s.",
+          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q14c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q14c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q2a-retry"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q14a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q14a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q14a-retry"
+        }
+      }
     },
     {
       "prompt": "Mentir, c’est dire une chose qui n’est pas vraie. Quand on ment, on dit une chose …",
@@ -322,51 +973,54 @@
           "choices": ["il aide", "il ment", "il chante"],
           "answer": "il ment",
           "correctFeedback": "Oui ! Tu as trouvé : Max ment.",
-          "retryFeedback": "Max dit une chose qui n’est pas vraie. Cherche ce mot."
+          "retryFeedback": "Max dit une chose qui n’est pas vraie. Cherche ce mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q15b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q15b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q15b-retry"
+            }
+          }
         },
         {
           "prompt": "Qui ment ?",
           "visualRows": [],
           "choices": [
             "Lou dit qu’il pleut, et il pleut.",
-            "Zoé dit bonjour à la maitresse.",
+            "Zoé dit bonjour.",
             "Tim dit qu’il a vu un dragon. Ce n’est pas vrai."
           ],
           "answer": "Tim dit qu’il a vu un dragon. Ce n’est pas vrai.",
           "correctFeedback": "Oui ! Tu as trouvé Tim, qui dit une chose pas vraie.",
-          "retryFeedback": "Mentir, c’est dire une chose pas vraie. Lis chaque phrase, puis choisis."
+          "retryFeedback": "Mentir, c’est dire une chose pas vraie. Lis chaque phrase, puis choisis.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q15c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q15c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q15c-retry"
+            }
+          }
         }
-      ]
-    },
-    {
-      "prompt": "Une expression, ce sont des mots qui, ensemble, veulent dire autre chose que ce qu’ils disent. « Avoir la pêche » veut dire être en forme. Parle-t-on d’un vrai fruit ?",
-      "visualRows": ["💬"],
-      "choices": ["non, pas d’un vrai fruit", "oui, d’un vrai fruit"],
-      "answer": "non, pas d’un vrai fruit",
-      "correctFeedback": "Oui ! Tu as compris : l’expression parle d’être en forme, pas d’un fruit.",
-      "retryFeedback": "Relis : que veut dire « avoir la pêche » ?",
-      "variations": [
-        {
-          "prompt": "Une expression, ce sont des mots qui, ensemble, veulent dire autre chose que ce qu’ils disent. Où vois-tu une expression ?",
-          "visualRows": ["💬"],
-          "choices": [
-            "un chat noir",
-            "avoir un chat dans la gorge",
-            "manger une pomme"
-          ],
-          "answer": "avoir un chat dans la gorge",
-          "correctFeedback": "Oui ! Tu as trouvé l’expression « avoir un chat dans la gorge ».",
-          "retryFeedback": "Cherche les mots qui veulent dire autre chose qu’un vrai chat ou une vraie pomme."
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q15a-prompt"
         },
-        {
-          "prompt": "« Il pleut des cordes » est une expression. Elle veut dire : il pleut très fort. Tombe-t-il de vraies cordes ?",
-          "visualRows": ["💬"],
-          "choices": ["oui, de vraies cordes", "non, pas de vraies cordes"],
-          "answer": "non, pas de vraies cordes",
-          "correctFeedback": "Oui ! Tu as compris : il pleut très fort, il n’y a pas de cordes.",
-          "retryFeedback": "Relis : que veut dire « il pleut des cordes » ?"
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q15a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q15a-retry"
         }
-      ]
+      }
     },
     {
       "prompt": "Dévorer, c’est manger très vite parce qu’on a très faim. Qui dévore ?",
@@ -386,7 +1040,18 @@
           "choices": ["il dort", "il chante", "il mange très vite"],
           "answer": "il mange très vite",
           "correctFeedback": "Oui ! Tu as trouvé : le loup mange très vite.",
-          "retryFeedback": "Le loup a très faim. Que fait-il avec sa viande ?"
+          "retryFeedback": "Le loup a très faim. Que fait-il avec sa viande ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q16b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q16b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q16b-retry"
+            }
+          }
         },
         {
           "prompt": "Le chien a très faim. Il … son repas.",
@@ -394,163 +1059,31 @@
           "choices": ["lave", "dévore", "dessine"],
           "answer": "dévore",
           "correctFeedback": "Oui ! Tu as complété avec « dévore ».",
-          "retryFeedback": "Cherche le mot qui veut dire : manger très vite."
+          "retryFeedback": "Cherche le mot qui veut dire : manger très vite.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-mots-r8-q16c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-mots-r8-q16c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-sens-figure-mots-r8-q16c-retry"
+            }
+          }
         }
-      ]
-    },
-    {
-      "prompt": "Complète au présent : « Elle se … dans un verre d’eau. »",
-      "visualRows": [
-        "se noyer, au présent :",
-        "je me noie",
-        "tu te noies",
-        "il / elle se noie"
       ],
-      "choices": ["noyer", "noie", "noies"],
-      "answer": "noie",
-      "correctFeedback": "Oui ! Avec « elle », on écrit « se noie » : le y de « noyer » devient i.",
-      "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe.",
-      "variations": [
-        {
-          "prompt": "Complète au présent : « Tu te … dans un verre d’eau ! »",
-          "visualRows": [
-            "se noyer, au présent :",
-            "je me noie",
-            "tu te noies",
-            "il / elle se noie"
-          ],
-          "choices": ["noie", "noyer", "noies"],
-          "answer": "noies",
-          "correctFeedback": "Oui ! Avec « tu », on écrit « te noies », avec un s.",
-          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe."
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-mots-r8-q16a-prompt"
         },
-        {
-          "prompt": "« Zoé se noie dans un verre d’eau. » Quel verbe se cache dans « se noie » ?",
-          "visualRows": ["je me noie", "tu te noies", "il / elle se noie"],
-          "choices": ["se laver", "nager", "se noyer"],
-          "answer": "se noyer",
-          "correctFeedback": "Oui ! « Se noie », c’est le verbe « se noyer » au présent.",
-          "retryFeedback": "Dis « je me noie, tu te noies ». Quel verbe est-ce ?"
-        }
-      ]
-    },
-    {
-      "prompt": "Complète au présent : « Zoé … son livre. »",
-      "visualRows": [
-        "dévorer, au présent :",
-        "je dévore",
-        "tu dévores",
-        "il / elle dévore"
-      ],
-      "choices": ["dévore", "dévorer", "dévores"],
-      "answer": "dévore",
-      "correctFeedback": "Oui ! Zoé, c’est « elle » : elle dévore.",
-      "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe.",
-      "variations": [
-        {
-          "prompt": "Complète au présent : « Arrête, tu me … les pieds ! »",
-          "visualRows": [
-            "casser, au présent :",
-            "je casse",
-            "tu casses",
-            "il / elle casse"
-          ],
-          "choices": ["casses", "casse", "casser"],
-          "answer": "casses",
-          "correctFeedback": "Oui ! Avec « tu », on écrit « casses », avec un s.",
-          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe."
+        "correctFeedback": {
+          "clip": "game-sens-figure-mots-r8-q16a-correct"
         },
-        {
-          "prompt": "Complète au présent : « Tu … pour un petit problème. »",
-          "visualRows": [
-            "paniquer, au présent :",
-            "je panique",
-            "tu paniques",
-            "il / elle panique"
-          ],
-          "choices": ["panique", "paniquer", "paniques"],
-          "answer": "paniques",
-          "correctFeedback": "Oui ! Avec « tu », on écrit « paniques », avec un s.",
-          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe."
+        "retryFeedback": {
+          "clip": "game-sens-figure-mots-r8-q16a-retry"
         }
-      ]
-    },
-    {
-      "prompt": "Complète au présent : « Max … : il raconte des salades. »",
-      "visualRows": [
-        "mentir, au présent :",
-        "je mens",
-        "tu mens",
-        "il / elle ment"
-      ],
-      "choices": ["mens", "ment", "mentir"],
-      "answer": "ment",
-      "correctFeedback": "Oui ! Max, c’est « il » : il ment, avec un t.",
-      "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe.",
-      "variations": [
-        {
-          "prompt": "Complète au présent : « Jules … le taureau par les cornes. »",
-          "visualRows": [
-            "prendre, au présent :",
-            "je prends",
-            "tu prends",
-            "il / elle prend"
-          ],
-          "choices": ["prend", "prends", "prendre"],
-          "answer": "prend",
-          "correctFeedback": "Oui ! Jules, c’est « il » : il prend, avec un d.",
-          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe."
-        },
-        {
-          "prompt": "Complète au présent : « Tu … des salades ! »",
-          "visualRows": [
-            "raconter, au présent :",
-            "je raconte",
-            "tu racontes",
-            "il / elle raconte"
-          ],
-          "choices": ["raconte", "racontes", "raconter"],
-          "answer": "racontes",
-          "correctFeedback": "Oui ! Avec « tu », on écrit « racontes », avec un s.",
-          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe."
-        }
-      ]
-    },
-    {
-      "prompt": "Complète au présent : « Tu … la pêche ce matin ! »",
-      "visualRows": ["avoir, au présent :", "j’ai", "tu as", "il / elle a"],
-      "choices": ["a", "ai", "as"],
-      "answer": "as",
-      "correctFeedback": "Oui ! Avec « tu », on écrit « as » : tu as la pêche.",
-      "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe.",
-      "variations": [
-        {
-          "prompt": "Complète au présent : « Léo … haut comme trois pommes. »",
-          "visualRows": [
-            "être, au présent :",
-            "je suis",
-            "tu es",
-            "il / elle est"
-          ],
-          "choices": ["est", "es", "suis"],
-          "answer": "est",
-          "correctFeedback": "Oui ! Léo, c’est « il » : il est.",
-          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe."
-        },
-        {
-          "prompt": "Complète au présent : « Je te … un coup de main. »",
-          "visualRows": [
-            "donner, au présent :",
-            "je donne",
-            "tu donnes",
-            "il / elle donne"
-          ],
-          "choices": ["donnes", "donne", "donner"],
-          "answer": "donne",
-          "correctFeedback": "Oui ! Avec « je », on écrit « donne », sans s.",
-          "retryFeedback": "Quel mot dit qui fait l’action ? Cherche cette ligne dans le tableau, puis copie la fin du verbe."
-        }
-      ]
+      }
     }
   ],
   "questionOrder": "shuffled",
