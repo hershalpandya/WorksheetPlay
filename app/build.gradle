@@ -83,8 +83,9 @@ def pythonCommand = System.getProperty('os.name').startsWith('Windows') ? 'pytho
 def shippedApps = ['petits-pas', 'kleine-stapjes', 'little-steps']
 // The JVM unit and screenshot tests drive the French Petits Pas screens and compare them with one
 // set of goldens, so they run only for these apps. Every other shipped app runs just
-// ShippedAppSmokeTest (its generated profile, app name and bundled catalogue), wired into
-// verifyRoborazzi*; its strings are also checked by the Python tests and its own lint.
+// ShippedAppSmokeTest (its generated profile, app name and bundled catalogue) and, in Debug,
+// GameFormsLayoutTest, wired into verifyRoborazzi*; its strings are also checked by the Python
+// tests and its own lint.
 def jvmTestedApps = ['petits-pas']
 
 // The looks' and games' pictures, drawn with scripts/game_art.py and approved by the parent.
@@ -331,6 +332,18 @@ android {
                 systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2'
                 systemProperty 'robolectric.dependency.repo.id', 'google-maven-central-mirror'
                 maxHeapSize = '2g'
+                // GameFormsLayoutTest checks these private draft definitions, absolute paths
+                // separated by commas, instead of the bundled catalogue.
+                // -PappforkidsLayoutOnly=id,id limits the games; -PappforkidsLayoutShots=/folder
+                // saves a screenshot of each fault there.
+                def layoutGames = providers.gradleProperty('appforkidsLayoutGames').getOrElse('')
+                systemProperty 'appforkids.layoutGames', layoutGames
+                inputs.files(layoutGames.split(',').findAll { it.trim() }.collect { new File(it.trim()) })
+                    .withPropertyName('layoutGameFiles')
+                systemProperty 'appforkids.layoutOnly',
+                    providers.gradleProperty('appforkidsLayoutOnly').getOrElse('')
+                systemProperty 'appforkids.layoutShots',
+                    providers.gradleProperty('appforkidsLayoutShots').getOrElse('')
             }
         }
     }
@@ -371,7 +384,9 @@ androidComponents {
     }
 }
 
-// Other shipped apps run only the flavor-agnostic smoke test, never the French screen tests.
+// Other shipped apps run only the flavor-agnostic tests, never the French screen tests: the smoke
+// test (Debug and Coverage) and, in Debug, GameFormsLayoutTest, which plays every form of every
+// bundled game of the app at the tablet's size.
 def smokeOnlyFlavors = appStaging.findAll { flavor, staged ->
     staged.app.id in shippedApps && !(staged.app.id in jvmTestedApps)
 }.keySet()
@@ -379,12 +394,13 @@ smokeOnlyFlavors.each { flavor ->
     ['Debug', 'Coverage'].each { buildType ->
         tasks.matching { it.name == "test${flavor.capitalize()}${buildType}UnitTest" }.configureEach {
             filter.includeTestsMatching '*ShippedAppSmokeTest'
+            if (buildType == 'Debug') filter.includeTestsMatching '*GameFormsLayoutTest'
         }
     }
 }
 
-// Whole-project commands run every JVM-tested app's variant (and the smoke test of the other
-// shipped apps); lint runs every built app's.
+// Whole-project commands run every JVM-tested app's variant (and the smoke and game-forms tests of
+// the other shipped apps); lint runs every built app's.
 ['Debug', 'Coverage'].each { buildType ->
     ['verifyRoborazzi', 'recordRoborazzi'].each { action ->
         tasks.register("${action}${buildType}") {

@@ -1,5 +1,5 @@
 ---
-name: pick-up-github-issue
+name: pickup-issue
 description: Pick up a GitHub issue, ask for decisions and a low/medium-tier delegation plan before Go, then orchestrate subagents autonomously through implementation, review, testing, merge, and closure.
 ---
 
@@ -105,15 +105,27 @@ Track CI on the merge candidate. Diagnose failures, retry transient failures, an
 affected by fixes. Record which acceptance items passed, which still need evidence, and which I
 explicitly waived.
 
+### Log the cost
+
 Before the issue closes, whether by a merge with `Closes #n` or by hand, comment on it with the
 session's usage: read the plan limits with the app's usage tool (under Claude Code,
 `mcp__ccd_session_mgmt__get_usage`) and post the 5-hour limit's percent used (the usage card's
 current session), with the weekly limit and this session's context window beside it. Where the
 tool reports no plan limits, post what it does report and why.
 
+### Merge and close
+
 Honor any merge hold. Otherwise, when the required reviews, checks, and acceptance items are
 satisfied or explicitly waived, merge the PR if one is needed. Verify the issue is closed. If the
-merge didn't close it automatically, close it. Report the PR, merge result, the agent
-approvals you recorded, which tier and model did which task, and any outstanding work. If
-something only I can do blocks the issue, such as typing the signing password, ask for that
-specific action and keep going on independent work.
+merge didn't close it automatically, close it. If something only I can do blocks the issue, such as
+typing the signing password, ask for that specific action and keep going on independent work.
+
+### Clean up
+
+Once the PR has merged, follow **Cleaning up** in `AGENTS.md`: your worktree and branch, other
+finished worktrees, and caches when the disk is low. Stop the background tasks and servers this
+session started, and delete its temporary files. Leave the shared emulator running and muted. Done
+when `git worktree list` shows no worktree of this session, and every worktree you kept has a reason.
+
+Report the PR, merge result, the agent approvals you recorded, which tier and model did which task,
+what you cleaned up or kept, and any outstanding work.
