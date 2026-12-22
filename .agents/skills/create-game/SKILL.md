@@ -29,20 +29,20 @@ Draft the **delegation plan** (see [Orchestration](#orchestration)) and show it 
 as a short table: the tasks this run breaks into, each with its tier and whether it runs in parallel.
 State the agreed scope and wait for Go or an explicit instruction to start. Go accepts the defaults
 and the delegation plan you stated. A Go already given for this game scope through the
-pick-up-github-issue skill counts, and that run's delegation plan covers this one. After Go, own the
+pickup-issue skill counts, and that run's delegation plan covers this one. After Go, own the
 work through merge and resolve ordinary choices through research and reviews. Go authorizes the
 media plan within the 2 USD Gemini cap for this game run.
 
 ## Orchestration
 
 You are the **orchestrator** for steps 2–5. Before dispatching the first subagent, read
-[Orchestration in pick-up-github-issue](../pick-up-github-issue/SKILL.md#orchestration) and follow
+[Orchestration in pickup-issue](../pickup-issue/SKILL.md#orchestration) and follow
 it: the models and effort for each tier, and how to delegate, escalate and assimilate. In a game run
 the tiers take:
 
 | Tier             | Game tasks                                                                                                                                                           |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Low**          | Inventory the displayed text and clip keys, find reusable art and clips, run the deterministic checks, read logs and CI output                                       |
+| **Low**          | Inventory the displayed text and clip keys, find reusable art and clips, run the deterministic checks and the layout check, read logs and CI output                  |
 | **Medium**       | Gather sources, draft one game from a settled brief, every review in steps 3–5, generate pictures and recordings, play a game on the emulator against its answer key |
 | **Orchestrator** | Scope, the teaching sequence and split across parts, settling unsupported claims and review findings, the shared files, recording approvals, the merge               |
 
@@ -52,6 +52,9 @@ the tiers take:
   after another, each briefed with the budget left under the run's cap and reporting what it spent.
 - **Independent reviews.** Each reviewer is a fresh subagent that did not write or make what it
   reviews.
+- **Early CI.** Commit and push shared drawing code (`scripts/diagram*.py`, `clay.py`) and its
+  pictures as soon as they pass locally, and open a draft PR so CI runs while you continue. Linux
+  rounds differently from the Mac, so a picture can fail only there.
 - **Private material.** Brief subagents with private workspace paths, and have them write drafts and
   evidence there.
 
@@ -135,6 +138,9 @@ the private workspace when you pass them on.
   reviewer the page items it covers and the source review's per-item lines. Apply the **matches**
   test from _Rewrite from photos_ to every form, choice, tile, story line and picture or recording
   prompt, and REJECT any that matches.
+- **Sound-alikes.** Read every text as the voice will say it and list each phrase a child could hear
+  as another, such as « cette heure » as « sept heures ». Apply the _Read-aloud verification_
+  section of the app's language review skill to the text now, while a rewrite costs no recording.
 - **Picture plan.** Check the proposed card and question pictures for teaching fit, age
   appropriateness, accessibility and accidental answer clues.
 
@@ -143,7 +149,10 @@ get the affected evidence reviewed again. Record reviewer names, verdicts and di
 source review, including the **Language review** section. This is the approval gate for making
 pictures and recordings. Keep any later approvals tied to the exact assets and fingerprint.
 
-## 4. Make media and play each game twice
+## 4. Make media, then play each game once
+
+Texts and layout are settled before recording, and the emulator comes last: a text changed after
+recording costs new clips, a new review and a replay.
 
 Follow the testing skill. Prepare the muted emulator and run every device action inside
 `scripts/test-devices.sh locked -- …`. Keep airplane mode on. Use the private draft command to
@@ -177,29 +186,36 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    Have a medium-tier picture reviewer inspect the actual files with their questions and answers.
    Apply the [diagram review brief](diagram-review.md) where applicable. Record the approval and
    bundle reviewed WebPs with the [art manifest workflow](../../../docs/game-art.md#draw-and-approve-pictures).
-2. **Before audio.** Save and play each game with its approved pictures bundled. Leave new clip
-   references out of this revision. Check the title, card, year and classification in the catalogue. Open through the normal entry point and play each
-   game against its answer key through the story intro, wrong answers, retries, correct feedback,
-   completion with the story ending, and replay. Check picture legibility and accessibility, and that
-   the hint after a wrong answer shows without scrolling: shorten choices that wrap to two lines.
-   The 🔊 buttons added with the audio narrow each choice, so check every form's length for that
-   width now, before recording: a round shows only one form of each question. For moves, check the old and new year
-   filters and confirm every moved ID is still present exactly once.
+2. **Layout, before recording.** Run the [layout check](../../../docs/quality-practices.md#game-layout-check)
+   on every draft, on the computer. It draws every form with the 🔊 buttons and the wrong-answer hint
+   showing. Fix every fault, usually by shortening a choice that wraps, and read its report for line
+   breaks that split a time or a number from its unit. Have changed texts reviewed again as in
+   [section 3](#3-review-the-content-and-media-plan). Done when the check passes on every draft and no text is waiting for a change.
 3. **Record and review.** Inventory the exact displayed text and clip keys for every form,
    including all answer choices and matching tiles. Include instructions, worked examples and
    feedback where supported. Reuse approved clips when app language and text match exactly.
    Follow [read-aloud](../../../docs/read-aloud.md#generate-and-approve) for generation, word-for-word
    transcription (`transcribe`) and the unhinted spoken-language check (`language-check`). Give an
    independent reviewer the exact text, clips, transcripts, language-check results, any timing
-   flags, and the app's language review skill (_Read-aloud verification_ section). Fix discrepancies
-   and record the approving agent in
-   the audio manifest and source review. Bundle the approved clips, then use the [presentation fields](../../../docs/read-aloud.md#worksheet-presentation)
+   flags, and the app's language review skill (_Read-aloud verification_ section). Collect every
+   failed clip of the run first, then record them again in one batch with the stronger voice model
+   (`--model gemini-3.8-flash-tts`), two takes each, and keep the take that passes. Record the
+   approving agent in the audio manifest and source review. Bundle the approved clips, then use the [presentation fields](../../../docs/read-aloud.md#worksheet-presentation)
    to bind the approved clips to their exact text, including choice keys in displayed order.
-4. **After audio.** Save the definition with the new clip references as a new revision. Rebuild and
-   replay every game, still muted, against the new answer key. Use media state and logs to verify
-   offline playback of the approved clips for prompts, choices or tiles, and feedback. Cover all forms in the answer and media reviews and exercise replay on the emulator.
-   Record both playthroughs and the exact fingerprint. Have a fresh reviewer approve the final
-   fingerprint with the source review, answer key and media and emulator evidence. Record the
+4. **Play each game once.** Save the definition with its clip references as a new revision, run the
+   layout check on it again, rebuild, and play every game with the
+   [game player](../../../docs/quality-practices.md#game-player) against the new answer key: still
+   muted, offline, every 🔊 tapped, a wrong try on every question, the story, the completion screen
+   and replay. Open the game through its normal entry point and look at the screenshots for picture
+   legibility, the title, card, year and classification. For moves, check the old and new year
+   filters and confirm every moved ID is still present exactly once. This pass is the proof that the
+   finished app opens each game, scores it and plays the right recordings, so play every game in full.
+5. **After a late fix, replay what changed.** Save and review the new revision, run the layout check,
+   then replay only the changed questions and forms (`--questions`, `--forms`), which also takes the
+   game from start to finish. Play the whole game again only when the fix touches every question.
+6. **Approve.** Record the playthrough, any replays and the exact fingerprint. Cover all forms in the
+   answer and media reviews. Have a fresh reviewer approve the final
+   fingerprint with the source review, answer key, layout report and media and emulator evidence. Record the
    reviewer and approve the frozen revision with
    `python3 scripts/release.py approve --app "$app_id" --store "$approval_store" --fingerprint "$fingerprint" "$snapshot_path"`.
    Keep the approval store private.
@@ -215,14 +231,37 @@ Before opening the PR, run the [pre-publication checklist](../../../docs/pre-pub
 (plus its [maths](../../../docs/pre-publication-checklist-maths.md) or
 [French](../../../docs/pre-publication-checklist-french.md) list) on every game and fix each REJECT.
 Confirm every game has at least three forms per question, a card picture and approved read-aloud including
-choices; all review blockers are fixed and every review has approved; and both muted emulator
-passes are complete. Run code-review, use the pr skill, apply the `enhancement` label to the PR
+choices; all review blockers are fixed and every review has approved; the layout check
+passes and the muted emulator playthrough is complete. Run code-review, use the pr skill, apply the `enhancement` label to the PR
 so new games appear under **New features & games** in release notes, and follow testing through green CI on the
-merge candidate. Test on the family tablet only if the parent asks. Main CI builds the signed
+merge candidate. When the run adds only games, media and catalogue entries, leave
+`installed_suites.py` to CI. Test on the family tablet only if the parent asks. Main CI builds the signed
 family APK. Leave `v*` tags and tablet installation outside the run; see `docs/release-policy.md`.
 
-In the same PR, report Gemini spend and list what the parent had to correct, including when nothing
-needed correction. Propose corresponding create-game skill edits in that PR so the next run
-handles those corrections by default. Merge when the reviews and CI are green and confirm the
-merge. Report the PR, the games and revisions, which tier and model did which task, and the evidence
-for each completion item.
+**Log the cost.** Before the merge, follow [Log the cost](../pickup-issue/SKILL.md#log-the-cost) and
+add to the same comment the Gemini spend against the cap, by kind (pictures, recordings, checks), and
+the time spent on emulator play, recording and reviews. Post it on the issue the run came from, or on
+the PR when there is none. When pickup-issue started this run, one comment covers both.
+
+**Improve this skill, briefly.** As the last change before the merge, look back over the run once: what
+the parent had to correct, what was redone, and what took longest. Put a **clear win** into this skill
+in the same PR. A win is clear when all of these hold:
+
+- This run showed the cause and that the change works, so it needs no further test or research.
+- It is a small edit: sharpen or replace an existing line before adding one.
+- It holds for every mode, app, school year and game type here, or names the case it is for.
+- Every review, check, approval and spending cap stays as strong as it was.
+
+This is a by-product of the run: one pass from what you already know, two edits at most. List the
+parent's corrections in the PR, including when there were none, with each promising idea that is not a
+clear win on one line. When nothing qualifies, say so and leave the skill as it is.
+
+Merge when the reviews and CI are green and confirm the merge.
+
+**Clean up.** Follow [Clean up](../pickup-issue/SKILL.md#clean-up). In the private workspace, delete
+only what this run made and can make again: superseded renders, preview builds and screenshots of
+earlier revisions. Keep the source reviews, revisions, answer keys, approval snapshots, approved
+clips with their transcripts, and the final playthrough's evidence.
+
+Report the PR, the games and revisions, which tier and model did which task, the evidence for each
+completion item, and what you cleaned up or kept.

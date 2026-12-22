@@ -1,0 +1,7 @@
+# Layout faults of bundled games that are known and not yet fixed (GameFormsLayoutTest).
+# One line each: gameId question form state, then a short reason. Form a is the question itself,
+# b its first variation, and so on. A listed fault does not fail the test; a listed entry that no
+# longer fails does, so this list only shrinks. It applies to the bundled catalogue only.
+sens-figure-expressions-1 8 b wrong the last line of the hint is cut off by the navigation bar (long prompt and three two-line choices)
+sens-figure-expressions-2 4 b wrong the last lines of the hint are cut off by the navigation bar
+sens-figure-mots 10 c wrong the hint is cut off by the navigation bar (three two-line choices)

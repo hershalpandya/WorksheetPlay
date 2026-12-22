@@ -20,7 +20,8 @@ running muted emulator. Before it starts:
 
 Work in this order: sections 1 to 5 (text, audio, language, answers, spoken question) first, then
 sections 6 to 8 (navigation, scoring, layout) on the emulator, only once every text item is
-**yes**.
+**yes**. The [game player](quality-practices.md#game-player) gathers the evidence for A22, A45, A46,
+A52, A53 and A56 in its one playthrough: quote its `result.json` and screenshots.
 
 Answer every item **yes** or **no** and quote the evidence for each answer: the field value, the
 transcript line, the dump line or the script output. Report one row per item:
@@ -249,6 +250,9 @@ Run on the emulator with a synthetic child, in `scripts/test-devices.sh locked -
       dp and at font scale 2.0?
 
 ## 8. Layout, text size and art
+
+The [game layout check](quality-practices.md#game-layout-check) answers A62 and A65 at normal text
+size for every form; quote its report. Look at the rest on the emulator.
 
 Set the emulator to the tablet's size with `scripts/test-devices.sh emulator` (2000×1200 px at
 240 dpi, so 1333×800 dp), landscape. Take `adb exec-out screencap -p > shot.png` and shrink with

@@ -28,7 +28,7 @@ Research for Android Gradle plugin 9.5.3, Gradle 9.9.2, JaCoCo 0.8.16 and Java 1
 
 ## Screenshot tests
 
-JVM screenshot tests check every screen's layout before an emulator or the tablet sees it. See [ADR 0003](adr/0003-jvm-screenshot-tests.md) for the tool, what it covers and what only a device can show. Kleine Stapjes and Little Steps run only `ShippedAppSmokeTest` (generated profile, app name, bundled catalogue) through `verifyRoborazziDebug` and `verifyRoborazziCoverage`. The golden images are in `app/src/test/screenshots/`, named `<state>-<device>.png`. For example, `catalogue-end-tablet-200.png` is the end of the catalogue at the tablet size with 200% text. `tablet-largest` is the tablet at its largest display size with 200% text.
+JVM screenshot tests check every screen's layout before an emulator or the tablet sees it. See [ADR 0003](adr/0003-jvm-screenshot-tests.md) for the tool, what it covers and what only a device can show. Kleine Stapjes and Little Steps run only `ShippedAppSmokeTest` (generated profile, app name, bundled catalogue) and, in Debug, `GameFormsLayoutTest` (every form of every bundled game at the tablet size) through `verifyRoborazziDebug` and `verifyRoborazziCoverage`. The golden images are in `app/src/test/screenshots/`, named `<state>-<device>.png`. For example, `catalogue-end-tablet-200.png` is the end of the catalogue at the tablet size with 200% text. `tablet-largest` is the tablet at its largest display size with 200% text.
 
 ```bash
 # Compare every screen with its golden image (CI runs this).
@@ -42,6 +42,51 @@ APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:recordRoborazziCoverage :app:recordRob
 - A pull request that changes the UI on purpose re-records its goldens in the same pull request. Re-recording doesn't remove the golden of a state that was renamed or deleted, so delete it by hand.
 - Reviewers open each changed PNG in GitHub's image diff (swipe or onion skin) and check that every change was intended. A re-recorded golden that still breaks a layout check doesn't pass, so recording can't hide a fault.
 - These tests add to the device checks and don't replace them. The emulator jobs stay, and the `testing` skill says when a change also needs the tablet.
+
+## Game layout check
+
+`GameFormsLayoutTest` plays every form of every question on the JVM, at the family tablet's size,
+with a 🔊 beside every text and the hint of a wrong answer showing. It lists every prompt, choice or
+hint that does not fit, by game, question, form and state (`heure-4-et-demie 3 b wrong: …`). An
+emulator round shows one form of each question, so only this check sees them all.
+
+```bash
+# Drafts, before recording: pictures bundled, clips not needed. Absolute paths, comma-separated.
+./gradlew :app:testPetitsPasDebugUnitTest --tests '*GameFormsLayoutTest' \
+  -PappforkidsLayoutGames=/path/one.json,/path/two.json
+
+# The bundled catalogue of an app, as CI runs it. Leave APPFORKIDS_TEST_STARTERS unset: with it,
+# the app holds only the two starter games.
+./gradlew :app:testPetitsPasDebugUnitTest --tests '*GameFormsLayoutTest'
+```
+
+- The report in `app/build/reports/game-forms/` also lists every text that wraps and where. Add
+  `-PappforkidsLayoutShots=/folder` for a picture of each fault.
+- `app/src/test/resources/known-layout-faults.txt` holds faults of games shipped before this check.
+  It only shrinks: fix a new fault in the game, and remove a line once its fault is gone.
+- It checks the tablet at normal text size. Large text and matching or sorting boards that scroll
+  still need a look on the emulator.
+
+## Game player
+
+`scripts/play_games.py` plays bundled games or definition files on the muted, offline emulator and
+checks each screen, the points and the clip that every 🔊 starts. Run it inside the emulator lock,
+on an installed build that holds the games:
+
+```bash
+# A whole game: a wrong try on every question, every 🔊, the story, the end and a replay.
+scripts/test-devices.sh locked -- python3 scripts/play_games.py --app petits-pas \
+  --evidence "$evidence" heure-4-et-demie
+
+# After a late fix: only the changed questions in full, the others answered straight through.
+scripts/test-devices.sh locked -- python3 scripts/play_games.py --app petits-pas \
+  --evidence "$evidence" --forms 3b,7a heure-4-et-demie
+```
+
+Use `--build preview` for the preview app. `--forms` starts new rounds until each named form was
+shown; matching and sorting games take the set letter alone (`--forms b`). It writes screenshots and
+`result.json`, and exits 1 when anything is wrong, so look at the screenshots too: it reads texts,
+not pictures.
 
 ## Verification by change
 
