@@ -1,0 +1,2119 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "heure-5-et-quart-moins-le-quart",
+  "revision": 3,
+  "year": "P2",
+  "type": "tap-to-choose",
+  "title": "L’heure 5 : et quart, moins le quart",
+  "objective": "Lire l’heure quand la grande aiguille est sur le 3 (et quart) ou sur le 9 (moins le quart).",
+  "instructions": "La petite aiguille montre l’heure. Un quart du cadran, c’est un quart d’heure : 15 minutes. Quand la grande aiguille est sur le 3, on dit « et quart ». Sur le 9, il manque un quart d’heure : on dit « moins le quart ».",
+  "workedExample": "Exemple : 9:15, c’est neuf heures et quart. 3:45, c’est quatre heures moins le quart.",
+  "completionMessage": "Bravo, tu as lu des heures avec « et quart » et « moins le quart ».",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 7,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["time"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "deux heures et quart",
+        "deux heures et demie",
+        "trois heures et quart"
+      ],
+      "answer": "deux heures et quart",
+      "correctFeedback": "Oui, tu as vu la grande aiguille sur le 3 : deux heures et quart.",
+      "retryFeedback": "Regarde la petite aiguille pour l’heure. Puis regarde où la grande aiguille s’arrête.",
+      "picture": {
+        "art": "diagrams/horloge-02-15",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "sept heures trois",
+            "sept heures et quart",
+            "sept heures et demie"
+          ],
+          "answer": "sept heures et quart",
+          "correctFeedback": "Oui, tu as vu la grande aiguille sur le 3 : sept heures et quart.",
+          "retryFeedback": "Regarde la petite aiguille pour l’heure. Puis regarde où la grande aiguille s’arrête.",
+          "picture": {
+            "art": "diagrams/horloge-07-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-1b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "onze heures et demie",
+            "midi et quart",
+            "onze heures et quart"
+          ],
+          "answer": "onze heures et quart",
+          "correctFeedback": "Oui, tu as vu la grande aiguille sur le 3 : onze heures et quart.",
+          "retryFeedback": "Regarde la petite aiguille pour l’heure. Puis regarde où la grande aiguille s’arrête.",
+          "picture": {
+            "art": "diagrams/horloge-11-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-1c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "cinq heures et demie",
+            "cinq heures et quart",
+            "six heures et quart"
+          ],
+          "answer": "cinq heures et quart",
+          "correctFeedback": "Oui, tu as vu la grande aiguille sur le 3 : cinq heures et quart.",
+          "retryFeedback": "Regarde la petite aiguille pour l’heure. Puis regarde où la grande aiguille s’arrête.",
+          "picture": {
+            "art": "diagrams/horloge-05-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-1d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "huit heures trois",
+            "huit heures et demie",
+            "huit heures et quart"
+          ],
+          "answer": "huit heures et quart",
+          "correctFeedback": "Oui, tu as vu la grande aiguille sur le 3 : huit heures et quart.",
+          "retryFeedback": "Regarde la petite aiguille pour l’heure. Puis regarde où la grande aiguille s’arrête.",
+          "picture": {
+            "art": "diagrams/horloge-08-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-1e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-1a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-prompt-1a"
+        },
+        "choice-1": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-1a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-1a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-1a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-right-1a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-hint-1a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde la partie colorée de l’horloge. C’est un quart du cadran. Combien de minutes montre-t-elle ?",
+      "visualRows": [],
+      "choices": ["5 minutes", "15 minutes", "30 minutes"],
+      "answer": "15 minutes",
+      "correctFeedback": "Oui, la partie colorée est un quart du cadran : un quart d’heure, 15 minutes.",
+      "retryFeedback": "Un tour entier, c’est 60 minutes. La partie colorée est une des 4 parts égales.",
+      "picture": {
+        "art": "diagrams/horloge-part-15-02-15",
+        "description": "Une horloge avec une partie du cadran en couleur, du 12 jusqu’à la grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde la partie colorée de l’horloge. C’est un quart du cadran. Combien de minutes montre-t-elle ?",
+          "visualRows": [],
+          "choices": ["60 minutes", "3 minutes", "15 minutes"],
+          "answer": "15 minutes",
+          "correctFeedback": "Oui, la partie colorée est un quart du cadran : un quart d’heure, 15 minutes.",
+          "retryFeedback": "Un tour entier, c’est 60 minutes. La partie colorée est une des 4 parts égales.",
+          "picture": {
+            "art": "diagrams/horloge-part-15-06-15",
+            "description": "Une horloge avec une partie du cadran en couleur, du 12 jusqu’à la grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-2a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-2b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-2b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-2a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-2a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la partie colorée de l’horloge. C’est un quart du cadran. Combien de minutes montre-t-elle ?",
+          "visualRows": [],
+          "choices": ["45 minutes", "15 minutes", "5 minutes"],
+          "answer": "15 minutes",
+          "correctFeedback": "Oui, la partie colorée est un quart du cadran : un quart d’heure, 15 minutes.",
+          "retryFeedback": "Un tour entier, c’est 60 minutes. La partie colorée est une des 4 parts égales.",
+          "picture": {
+            "art": "diagrams/horloge-part-15-08-15",
+            "description": "Une horloge avec une partie du cadran en couleur, du 12 jusqu’à la grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-2a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-2c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-2a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-2a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la partie colorée de l’horloge. C’est un quart du cadran. Combien de minutes montre-t-elle ?",
+          "visualRows": [],
+          "choices": ["30 minutes", "60 minutes", "15 minutes"],
+          "answer": "15 minutes",
+          "correctFeedback": "Oui, la partie colorée est un quart du cadran : un quart d’heure, 15 minutes.",
+          "retryFeedback": "Un tour entier, c’est 60 minutes. La partie colorée est une des 4 parts égales.",
+          "picture": {
+            "art": "diagrams/horloge-part-15-11-15",
+            "description": "Une horloge avec une partie du cadran en couleur, du 12 jusqu’à la grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-2a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-2a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-2b1"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-2a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-2a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la partie colorée de l’horloge. C’est un quart du cadran. Combien de minutes montre-t-elle ?",
+          "visualRows": [],
+          "choices": ["3 minutes", "15 minutes", "45 minutes"],
+          "answer": "15 minutes",
+          "correctFeedback": "Oui, la partie colorée est un quart du cadran : un quart d’heure, 15 minutes.",
+          "retryFeedback": "Un tour entier, c’est 60 minutes. La partie colorée est une des 4 parts égales.",
+          "picture": {
+            "art": "diagrams/horloge-part-15-05-15",
+            "description": "Une horloge avec une partie du cadran en couleur, du 12 jusqu’à la grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-2a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-2b2"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-2c1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-2a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-2a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-prompt-2a"
+        },
+        "choice-1": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-2a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-2a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-2a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-right-2a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-hint-2a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde les horloges. Quelle horloge montre six heures et quart ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 2",
+      "correctFeedback": "Oui, tu as trouvé l’horloge 2 : petite aiguille après le 6, grande aiguille sur le 3.",
+      "retryFeedback": "Où est la grande aiguille quand on dit « et quart » ? Regarde ensuite la petite aiguille.",
+      "picture": {
+        "art": "diagrams/horloges-06-30-06-15-07-15",
+        "description": "Trois horloges numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les horloges. Quelle horloge montre quatre heures et quart ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, tu as trouvé l’horloge 3 : petite aiguille après le 4, grande aiguille sur le 3.",
+          "retryFeedback": "Où est la grande aiguille quand on dit « et quart » ? Regarde ensuite la petite aiguille.",
+          "picture": {
+            "art": "diagrams/horloges-04-30-05-15-04-15",
+            "description": "Trois horloges numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-3b"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-3b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les horloges. Quelle horloge montre cinq heures et quart ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 1",
+          "correctFeedback": "Oui, tu as trouvé l’horloge 1 : petite aiguille après le 5, grande aiguille sur le 3.",
+          "retryFeedback": "Où est la grande aiguille quand on dit « et quart » ? Regarde ensuite la petite aiguille.",
+          "picture": {
+            "art": "diagrams/horloges-05-15-06-15-05-30",
+            "description": "Trois horloges numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-3c"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-3c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les horloges. Quelle horloge montre dix heures et quart ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, tu as trouvé l’horloge 3 : petite aiguille après le 10, grande aiguille sur le 3.",
+          "retryFeedback": "Où est la grande aiguille quand on dit « et quart » ? Regarde ensuite la petite aiguille.",
+          "picture": {
+            "art": "diagrams/horloges-11-15-10-30-10-15",
+            "description": "Trois horloges numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-3d"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-3d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les horloges. Quelle horloge montre huit heures et quart ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, tu as trouvé l’horloge 2 : petite aiguille après le 8, grande aiguille sur le 3.",
+          "retryFeedback": "Où est la grande aiguille quand on dit « et quart » ? Regarde ensuite la petite aiguille.",
+          "picture": {
+            "art": "diagrams/horloges-08-30-08-15-09-15",
+            "description": "Trois horloges numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-3e"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-3e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-3a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-prompt-3a"
+        },
+        "choice-1": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-right-3a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-hint-3a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+      "visualRows": [],
+      "choices": ["4:15", "4:03", "5:15"],
+      "answer": "4:15",
+      "correctFeedback": "Oui, la grande aiguille sur le 3, c’est 15 minutes : 4:15.",
+      "retryFeedback": "Regarde la petite aiguille pour le premier nombre. Un quart d’heure, c’est combien de minutes ?",
+      "picture": {
+        "art": "diagrams/horloge-04-15",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+          "visualRows": [],
+          "choices": ["8:30", "8:03", "8:15"],
+          "answer": "8:15",
+          "correctFeedback": "Oui, la grande aiguille sur le 3, c’est 15 minutes : 8:15.",
+          "retryFeedback": "Regarde la petite aiguille pour le premier nombre. Un quart d’heure, c’est combien de minutes ?",
+          "picture": {
+            "art": "diagrams/horloge-08-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-4b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-4b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-4b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-4b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+          "visualRows": [],
+          "choices": ["1:15", "2:15", "1:03"],
+          "answer": "1:15",
+          "correctFeedback": "Oui, la grande aiguille sur le 3, c’est 15 minutes : 1:15.",
+          "retryFeedback": "Regarde la petite aiguille pour le premier nombre. Un quart d’heure, c’est combien de minutes ?",
+          "picture": {
+            "art": "diagrams/horloge-01-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-4c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-4c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-4c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-4c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+          "visualRows": [],
+          "choices": ["6:30", "6:03", "6:15"],
+          "answer": "6:15",
+          "correctFeedback": "Oui, la grande aiguille sur le 3, c’est 15 minutes : 6:15.",
+          "retryFeedback": "Regarde la petite aiguille pour le premier nombre. Un quart d’heure, c’est combien de minutes ?",
+          "picture": {
+            "art": "diagrams/horloge-06-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-4d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-4d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-4d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-4d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quel écran montre la même heure ?",
+          "visualRows": [],
+          "choices": ["11:03", "12:15", "11:15"],
+          "answer": "11:15",
+          "correctFeedback": "Oui, la grande aiguille sur le 3, c’est 15 minutes : 11:15.",
+          "retryFeedback": "Regarde la petite aiguille pour le premier nombre. Un quart d’heure, c’est combien de minutes ?",
+          "picture": {
+            "art": "diagrams/horloge-11-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-4a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-4e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-4e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-4e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-4e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-4a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-prompt-4a"
+        },
+        "choice-1": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-4a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-4a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-4a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-right-4a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-hint-4a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’écran. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "dix heures et quart",
+        "dix heures et demie",
+        "onze heures et quart"
+      ],
+      "answer": "dix heures et quart",
+      "correctFeedback": "Oui, 15 minutes, c’est un quart d’heure : dix heures et quart.",
+      "retryFeedback": "Le nombre avant les deux points donne l’heure. Que veulent dire 15 minutes ?",
+      "picture": {
+        "art": "diagrams/ecran-10-15",
+        "description": "Un écran numérique qui montre une heure en chiffres."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "sept heures et quart",
+            "six heures et quart",
+            "six heures et demie"
+          ],
+          "answer": "six heures et quart",
+          "correctFeedback": "Oui, 15 minutes, c’est un quart d’heure : six heures et quart.",
+          "retryFeedback": "Le nombre avant les deux points donne l’heure. Que veulent dire 15 minutes ?",
+          "picture": {
+            "art": "diagrams/ecran-06-15",
+            "description": "Un écran numérique qui montre une heure en chiffres."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-5a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1b2"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1d3"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-5b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-5b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "deux heures et quart",
+            "deux heures et demie",
+            "trois heures et quart"
+          ],
+          "answer": "deux heures et quart",
+          "correctFeedback": "Oui, 15 minutes, c’est un quart d’heure : deux heures et quart.",
+          "retryFeedback": "Le nombre avant les deux points donne l’heure. Que veulent dire 15 minutes ?",
+          "picture": {
+            "art": "diagrams/ecran-02-15",
+            "description": "Un écran numérique qui montre une heure en chiffres."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-5a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-5c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "huit heures et quart",
+            "sept heures et quart",
+            "sept heures et demie"
+          ],
+          "answer": "sept heures et quart",
+          "correctFeedback": "Oui, 15 minutes, c’est un quart d’heure : sept heures et quart.",
+          "retryFeedback": "Le nombre avant les deux points donne l’heure. Que veulent dire 15 minutes ?",
+          "picture": {
+            "art": "diagrams/ecran-07-15",
+            "description": "Un écran numérique qui montre une heure en chiffres."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-5a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1e3"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-5d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "onze heures et quart",
+            "onze heures et demie",
+            "midi et quart"
+          ],
+          "answer": "onze heures et quart",
+          "correctFeedback": "Oui, 15 minutes, c’est un quart d’heure : onze heures et quart.",
+          "retryFeedback": "Le nombre avant les deux points donne l’heure. Que veulent dire 15 minutes ?",
+          "picture": {
+            "art": "diagrams/ecran-11-15",
+            "description": "Un écran numérique qui montre une heure en chiffres."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-5a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1c3"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1c1"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1c2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-5e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-5a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-prompt-5a"
+        },
+        "choice-1": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-5a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-5a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-1c3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-right-5a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-hint-5a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Complète : il est huit heures …",
+      "visualRows": [],
+      "choices": ["juste", "et quart", "et demie"],
+      "answer": "et quart",
+      "correctFeedback": "Oui, la grande aiguille est sur le 3 : huit heures et quart.",
+      "retryFeedback": "Regarde la grande aiguille. Est-elle sur le 12, sur le 3 ou sur le 6 ?",
+      "picture": {
+        "art": "diagrams/horloge-08-15",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Complète : il est quatre heures …",
+          "visualRows": [],
+          "choices": ["et demie", "juste", "et quart"],
+          "answer": "et demie",
+          "correctFeedback": "Oui, la grande aiguille est sur le 6 : quatre heures et demie.",
+          "retryFeedback": "Regarde la grande aiguille. Est-elle sur le 12, sur le 3 ou sur le 6 ?",
+          "picture": {
+            "art": "diagrams/horloge-04-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-6b"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-6b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Complète : il est onze heures …",
+          "visualRows": [],
+          "choices": ["juste", "et demie", "et quart"],
+          "answer": "et quart",
+          "correctFeedback": "Oui, la grande aiguille est sur le 3 : onze heures et quart.",
+          "retryFeedback": "Regarde la grande aiguille. Est-elle sur le 12, sur le 3 ou sur le 6 ?",
+          "picture": {
+            "art": "diagrams/horloge-11-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-6c"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-6c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Complète : il est sept heures …",
+          "visualRows": [],
+          "choices": ["juste", "et demie", "et quart"],
+          "answer": "et demie",
+          "correctFeedback": "Oui, la grande aiguille est sur le 6 : sept heures et demie.",
+          "retryFeedback": "Regarde la grande aiguille. Est-elle sur le 12, sur le 3 ou sur le 6 ?",
+          "picture": {
+            "art": "diagrams/horloge-07-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-6d"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-6d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Complète : il est cinq heures …",
+          "visualRows": [],
+          "choices": ["et quart", "juste", "et demie"],
+          "answer": "et quart",
+          "correctFeedback": "Oui, la grande aiguille est sur le 3 : cinq heures et quart.",
+          "retryFeedback": "Regarde la grande aiguille. Est-elle sur le 12, sur le 3 ou sur le 6 ?",
+          "picture": {
+            "art": "diagrams/horloge-05-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-6e"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a2"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-6e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-6a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-prompt-6a"
+        },
+        "choice-1": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-6a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-right-6a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-hint-6a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Tom dit : « Il est quatre heures trois. » Qu’est-ce qui est faux ?",
+      "visualRows": [],
+      "choices": [
+        "Les minutes : 30, pas 3.",
+        "L’heure : 5, pas 4.",
+        "Les minutes : 15, pas 3."
+      ],
+      "answer": "Les minutes : 15, pas 3.",
+      "correctFeedback": "Oui, du 12 au 3, c’est un quart d’heure : 15 minutes. Il fallait dire quatre heures et quart.",
+      "retryFeedback": "Compte les minutes de la grande aiguille depuis le 12. Un quart d’heure, c’est combien de minutes ?",
+      "picture": {
+        "art": "diagrams/horloge-04-15",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Léa dit : « Il est huit heures trois. » Qu’est-ce qui est faux ?",
+          "visualRows": [],
+          "choices": [
+            "Les minutes : 15, pas 3.",
+            "Les minutes : 30, pas 3.",
+            "L’heure : 9, pas 8."
+          ],
+          "answer": "Les minutes : 15, pas 3.",
+          "correctFeedback": "Oui, du 12 au 3, c’est un quart d’heure : 15 minutes. Il fallait dire huit heures et quart.",
+          "retryFeedback": "Compte les minutes de la grande aiguille depuis le 12. Un quart d’heure, c’est combien de minutes ?",
+          "picture": {
+            "art": "diagrams/horloge-08-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-7b"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-7a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-7a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-7b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-7b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Noé dit : « Il est deux heures trois. » Qu’est-ce qui est faux ?",
+          "visualRows": [],
+          "choices": [
+            "Les minutes : 30, pas 3.",
+            "Les minutes : 15, pas 3.",
+            "L’heure : 3, pas 2."
+          ],
+          "answer": "Les minutes : 15, pas 3.",
+          "correctFeedback": "Oui, du 12 au 3, c’est un quart d’heure : 15 minutes. Il fallait dire deux heures et quart.",
+          "retryFeedback": "Compte les minutes de la grande aiguille depuis le 12. Un quart d’heure, c’est combien de minutes ?",
+          "picture": {
+            "art": "diagrams/horloge-02-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-7c"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-7a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-7a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-7c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-7c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Zoé dit : « Il est six heures trois. » Qu’est-ce qui est faux ?",
+          "visualRows": [],
+          "choices": [
+            "Les minutes : 30, pas 3.",
+            "L’heure : 7, pas 6.",
+            "Les minutes : 15, pas 3."
+          ],
+          "answer": "Les minutes : 15, pas 3.",
+          "correctFeedback": "Oui, du 12 au 3, c’est un quart d’heure : 15 minutes. Il fallait dire six heures et quart.",
+          "retryFeedback": "Compte les minutes de la grande aiguille depuis le 12. Un quart d’heure, c’est combien de minutes ?",
+          "picture": {
+            "art": "diagrams/horloge-06-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-7d"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-7a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-7d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-7a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-7d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Sam dit : « Il est dix heures trois. » Qu’est-ce qui est faux ?",
+          "visualRows": [],
+          "choices": [
+            "Les minutes : 15, pas 3.",
+            "Les minutes : 30, pas 3.",
+            "L’heure : 11, pas 10."
+          ],
+          "answer": "Les minutes : 15, pas 3.",
+          "correctFeedback": "Oui, du 12 au 3, c’est un quart d’heure : 15 minutes. Il fallait dire dix heures et quart.",
+          "retryFeedback": "Compte les minutes de la grande aiguille depuis le 12. Un quart d’heure, c’est combien de minutes ?",
+          "picture": {
+            "art": "diagrams/horloge-10-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-7e"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-7a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-7a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-7e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-7e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-7a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-prompt-7a"
+        },
+        "choice-1": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-7a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-7a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-7a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-right-7a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-hint-7a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Dans un quart d’heure, quelle heure sera-t-il ?",
+      "visualRows": [],
+      "choices": [
+        "quatre heures et demie",
+        "cinq heures",
+        "quatre heures et quart"
+      ],
+      "answer": "quatre heures et quart",
+      "correctFeedback": "Oui, un quart d’heure plus tard : quatre heures et quart.",
+      "retryFeedback": "Où arrive la grande aiguille après 15 minutes, en partant du 12 ?",
+      "picture": {
+        "art": "diagrams/horloge-04-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Dans un quart d’heure, quelle heure sera-t-il ?",
+          "visualRows": [],
+          "choices": [
+            "huit heures et quart",
+            "huit heures et demie",
+            "neuf heures"
+          ],
+          "answer": "huit heures et quart",
+          "correctFeedback": "Oui, un quart d’heure plus tard : huit heures et quart.",
+          "retryFeedback": "Où arrive la grande aiguille après 15 minutes, en partant du 12 ?",
+          "picture": {
+            "art": "diagrams/horloge-08-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-8a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1e3"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-8b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-8b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Dans un quart d’heure, quelle heure sera-t-il ?",
+          "visualRows": [],
+          "choices": [
+            "une heure et demie",
+            "une heure et quart",
+            "deux heures"
+          ],
+          "answer": "une heure et quart",
+          "correctFeedback": "Oui, un quart d’heure plus tard : une heure et quart.",
+          "retryFeedback": "Où arrive la grande aiguille après 15 minutes, en partant du 12 ?",
+          "picture": {
+            "art": "diagrams/horloge-01-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-8a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-8c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-8c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-8c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-8c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Dans un quart d’heure, quelle heure sera-t-il ?",
+          "visualRows": [],
+          "choices": [
+            "six heures et demie",
+            "six heures et quart",
+            "sept heures"
+          ],
+          "answer": "six heures et quart",
+          "correctFeedback": "Oui, un quart d’heure plus tard : six heures et quart.",
+          "retryFeedback": "Où arrive la grande aiguille après 15 minutes, en partant du 12 ?",
+          "picture": {
+            "art": "diagrams/horloge-06-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-8a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-5b3"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1d3"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-8d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-8d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Dans un quart d’heure, quelle heure sera-t-il ?",
+          "visualRows": [],
+          "choices": [
+            "dix heures et quart",
+            "dix heures et demie",
+            "onze heures"
+          ],
+          "answer": "dix heures et quart",
+          "correctFeedback": "Oui, un quart d’heure plus tard : dix heures et quart.",
+          "retryFeedback": "Où arrive la grande aiguille après 15 minutes, en partant du 12 ?",
+          "picture": {
+            "art": "diagrams/horloge-10-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-8a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-5a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-5a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-8e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-8e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-8a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-prompt-8a"
+        },
+        "choice-1": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-8a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-8a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-8a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-right-8a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-hint-8a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge : sur le 9, on dit « moins le quart ». Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "deux heures moins le quart",
+        "trois heures moins le quart",
+        "deux heures et quart"
+      ],
+      "answer": "trois heures moins le quart",
+      "correctFeedback": "Oui, la petite aiguille va arriver sur le 3 : il manque un quart d’heure. Trois heures moins le quart.",
+      "retryFeedback": "Moins le quart : il manque un quart d’heure pour arriver à l’heure suivante. Quel nombre la petite aiguille va-t-elle atteindre ?",
+      "picture": {
+        "art": "diagrams/horloge-02-45",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge : sur le 9, on dit « moins le quart ». Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "cinq heures moins le quart",
+            "cinq heures et quart",
+            "six heures moins le quart"
+          ],
+          "answer": "six heures moins le quart",
+          "correctFeedback": "Oui, la petite aiguille va arriver sur le 6 : il manque un quart d’heure. Six heures moins le quart.",
+          "retryFeedback": "Moins le quart : il manque un quart d’heure pour arriver à l’heure suivante. Quel nombre la petite aiguille va-t-elle atteindre ?",
+          "picture": {
+            "art": "diagrams/horloge-05-45",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-9a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-9b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge : sur le 9, on dit « moins le quart ». Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "onze heures moins le quart",
+            "dix heures moins le quart",
+            "dix heures et quart"
+          ],
+          "answer": "onze heures moins le quart",
+          "correctFeedback": "Oui, la petite aiguille va arriver sur le 11 : il manque un quart d’heure. Onze heures moins le quart.",
+          "retryFeedback": "Moins le quart : il manque un quart d’heure pour arriver à l’heure suivante. Quel nombre la petite aiguille va-t-elle atteindre ?",
+          "picture": {
+            "art": "diagrams/horloge-10-45",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-9a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-5a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-9c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge : sur le 9, on dit « moins le quart ». Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "huit heures moins le quart",
+            "sept heures moins le quart",
+            "sept heures et quart"
+          ],
+          "answer": "huit heures moins le quart",
+          "correctFeedback": "Oui, la petite aiguille va arriver sur le 8 : il manque un quart d’heure. Huit heures moins le quart.",
+          "retryFeedback": "Moins le quart : il manque un quart d’heure pour arriver à l’heure suivante. Quel nombre la petite aiguille va-t-elle atteindre ?",
+          "picture": {
+            "art": "diagrams/horloge-07-45",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-9a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1b2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-9d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge : sur le 9, on dit « moins le quart ». Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "six heures moins le quart",
+            "six heures et quart",
+            "sept heures moins le quart"
+          ],
+          "answer": "sept heures moins le quart",
+          "correctFeedback": "Oui, la petite aiguille va arriver sur le 7 : il manque un quart d’heure. Sept heures moins le quart.",
+          "retryFeedback": "Moins le quart : il manque un quart d’heure pour arriver à l’heure suivante. Quel nombre la petite aiguille va-t-elle atteindre ?",
+          "picture": {
+            "art": "diagrams/horloge-06-45",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-9a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9b3"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1d3"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9d2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-9e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-9a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-prompt-9a"
+        },
+        "choice-1": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-9a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-9a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-1a1"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-right-9a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-hint-9a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’écran. 45 minutes, c’est la grande aiguille sur le 9. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "cinq heures moins le quart",
+        "quatre heures moins le quart",
+        "quatre heures et demie"
+      ],
+      "answer": "cinq heures moins le quart",
+      "correctFeedback": "Oui, 45 minutes, c’est moins le quart : cinq heures moins le quart.",
+      "retryFeedback": "Regarde le nombre avant les deux points. Moins le quart, c’est l’heure suivante.",
+      "picture": {
+        "art": "diagrams/ecran-04-45",
+        "description": "Un écran numérique qui montre une heure en chiffres."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’écran. 45 minutes, c’est la grande aiguille sur le 9. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "sept heures moins le quart",
+            "sept heures et demie",
+            "huit heures moins le quart"
+          ],
+          "answer": "huit heures moins le quart",
+          "correctFeedback": "Oui, 45 minutes, c’est moins le quart : huit heures moins le quart.",
+          "retryFeedback": "Regarde le nombre avant les deux points. Moins le quart, c’est l’heure suivante.",
+          "picture": {
+            "art": "diagrams/ecran-07-45",
+            "description": "Un écran numérique qui montre une heure en chiffres."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-10a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9d2"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1b3"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9d1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-10b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. 45 minutes, c’est la grande aiguille sur le 9. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "une heure moins le quart",
+            "deux heures moins le quart",
+            "deux heures et quart"
+          ],
+          "answer": "deux heures moins le quart",
+          "correctFeedback": "Oui, 45 minutes, c’est moins le quart : deux heures moins le quart.",
+          "retryFeedback": "Regarde le nombre avant les deux points. Moins le quart, c’est l’heure suivante.",
+          "picture": {
+            "art": "diagrams/ecran-01-45",
+            "description": "Un écran numérique qui montre une heure en chiffres."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-10a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-10c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-10c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. 45 minutes, c’est la grande aiguille sur le 9. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "onze heures moins le quart",
+            "dix heures moins le quart",
+            "dix heures et demie"
+          ],
+          "answer": "onze heures moins le quart",
+          "correctFeedback": "Oui, 45 minutes, c’est moins le quart : onze heures moins le quart.",
+          "retryFeedback": "Regarde le nombre avant les deux points. Moins le quart, c’est l’heure suivante.",
+          "picture": {
+            "art": "diagrams/ecran-10-45",
+            "description": "Un écran numérique qui montre une heure en chiffres."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-10a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-5a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-10d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. 45 minutes, c’est la grande aiguille sur le 9. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "six heures et quart",
+            "six heures moins le quart",
+            "cinq heures moins le quart"
+          ],
+          "answer": "six heures moins le quart",
+          "correctFeedback": "Oui, 45 minutes, c’est moins le quart : six heures moins le quart.",
+          "retryFeedback": "Regarde le nombre avant les deux points. Moins le quart, c’est l’heure suivante.",
+          "picture": {
+            "art": "diagrams/ecran-05-45",
+            "description": "Un écran numérique qui montre une heure en chiffres."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-10a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1d3"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9b3"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9b1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-10e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-10a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-prompt-10a"
+        },
+        "choice-1": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-9b1"
+        },
+        "choice-2": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-10a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-8a1"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-right-10a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-hint-10a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde les horloges. Quelle horloge montre sept heures moins le quart ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 2",
+      "correctFeedback": "Oui, tu as trouvé l’horloge 2 : grande aiguille sur le 9, petite aiguille presque sur le 7.",
+      "retryFeedback": "Où est la grande aiguille quand on dit « moins le quart » ? La petite aiguille n’est pas encore arrivée sur l’heure demandée.",
+      "picture": {
+        "art": "diagrams/horloges-07-15-06-45-07-45",
+        "description": "Trois horloges numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les horloges. Quelle horloge montre six heures moins le quart ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, tu as trouvé l’horloge 3 : grande aiguille sur le 9, petite aiguille presque sur le 6.",
+          "retryFeedback": "Où est la grande aiguille quand on dit « moins le quart » ? La petite aiguille n’est pas encore arrivée sur l’heure demandée.",
+          "picture": {
+            "art": "diagrams/horloges-06-15-06-45-05-45",
+            "description": "Trois horloges numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-11b"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-11b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les horloges. Quelle horloge montre midi moins le quart ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 1",
+          "correctFeedback": "Oui, tu as trouvé l’horloge 1 : grande aiguille sur le 9, petite aiguille presque sur le 12.",
+          "retryFeedback": "Où est la grande aiguille quand on dit « moins le quart » ? La petite aiguille n’est pas encore arrivée sur l’heure demandée.",
+          "picture": {
+            "art": "diagrams/horloges-11-45-12-15-11-15",
+            "description": "Trois horloges numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-11c"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-11c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les horloges. Quelle horloge montre trois heures moins le quart ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, tu as trouvé l’horloge 3 : grande aiguille sur le 9, petite aiguille presque sur le 3.",
+          "retryFeedback": "Où est la grande aiguille quand on dit « moins le quart » ? La petite aiguille n’est pas encore arrivée sur l’heure demandée.",
+          "picture": {
+            "art": "diagrams/horloges-03-30-04-45-02-45",
+            "description": "Trois horloges numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-11d"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-11d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les horloges. Quelle horloge montre deux heures moins le quart ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, tu as trouvé l’horloge 2 : grande aiguille sur le 9, petite aiguille presque sur le 2.",
+          "retryFeedback": "Où est la grande aiguille quand on dit « moins le quart » ? La petite aiguille n’est pas encore arrivée sur l’heure demandée.",
+          "picture": {
+            "art": "diagrams/horloges-02-15-01-45-01-15",
+            "description": "Trois horloges numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-11e"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-11e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-11a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-prompt-11a"
+        },
+        "choice-1": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-3a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-right-11a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-hint-11a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "sept heures et quart",
+        "huit heures moins le quart",
+        "sept heures et demie"
+      ],
+      "answer": "huit heures moins le quart",
+      "correctFeedback": "Oui, la grande aiguille est sur le 9 : huit heures moins le quart.",
+      "retryFeedback": "Regarde la grande aiguille : sur le 3, sur le 6 ou sur le 9 ? Puis regarde la petite aiguille.",
+      "picture": {
+        "art": "diagrams/horloge-07-45",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "neuf heures et demie",
+            "dix heures et demie",
+            "neuf heures et quart"
+          ],
+          "answer": "neuf heures et demie",
+          "correctFeedback": "Oui, la grande aiguille est sur le 6 : neuf heures et demie.",
+          "retryFeedback": "Regarde la grande aiguille : sur le 3, sur le 6 ou sur le 9 ? Puis regarde la petite aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-09-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-12b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-5a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-12b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-12b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "six heures moins le quart",
+            "sept heures et quart",
+            "six heures et quart"
+          ],
+          "answer": "six heures et quart",
+          "correctFeedback": "Oui, la grande aiguille est sur le 3 : six heures et quart.",
+          "retryFeedback": "Regarde la grande aiguille : sur le 3, sur le 6 ou sur le 9 ? Puis regarde la petite aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-06-15",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-9b3"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-12c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "midi moins le quart",
+            "une heure moins le quart",
+            "midi et demi"
+          ],
+          "answer": "une heure moins le quart",
+          "correctFeedback": "Oui, la grande aiguille est sur le 9 : une heure moins le quart.",
+          "retryFeedback": "Regarde la grande aiguille : sur le 3, sur le 6 ou sur le 9 ? Puis regarde la petite aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-12-45",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-12d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-10c1"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-12d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-12d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "trois heures et demie",
+            "quatre heures moins le quart",
+            "trois heures et quart"
+          ],
+          "answer": "trois heures et demie",
+          "correctFeedback": "Oui, la grande aiguille est sur le 6 : trois heures et demie.",
+          "retryFeedback": "Regarde la grande aiguille : sur le 3, sur le 6 ou sur le 9 ? Puis regarde la petite aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-03-30",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-12e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-10a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-choice-1a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-right-12e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-5-et-quart-moins-le-quart-hint-12a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-prompt-1a"
+        },
+        "choice-1": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-1b2"
+        },
+        "choice-2": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-9d1"
+        },
+        "choice-3": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-choice-1b3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-right-12a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-5-et-quart-moins-le-quart-hint-12a"
+        }
+      }
+    }
+  ],
+  "story": {
+    "intro": "Je regarde des horloges. Cherchons ensemble où s’arrête la grande aiguille.",
+    "ending": "Nous avons lu des heures avec « et quart » et « moins le quart »."
+  },
+  "presentation": {
+    "workedExample": {
+      "clip": "game-heure-5-et-quart-moins-le-quart-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-heure-5-et-quart-moins-le-quart-completion"
+    }
+  }
+}

@@ -110,6 +110,8 @@ The transcript (`transcripts.json[key].text`) is what the child hears; the manif
       prompt?
 - [ ] **F33** Does the prompt end with an explicit question or order to the child (_Touche…_,
       _Quel mot…_ ?)?
+- [ ] **F36** In a game on time or numbers, can no spoken text be heard as another answer? « cette
+      heure » sounds like « sept heures »: write « ce moment » or « la même heure ».
 
 ## On the screen
 

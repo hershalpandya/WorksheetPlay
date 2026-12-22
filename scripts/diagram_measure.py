@@ -145,18 +145,23 @@ def measure_angle(fact: dict[str, Any], root: ET.Element) -> Report:
 
 
 def measure_clock(fact: dict[str, Any], root: ET.Element) -> Report:
-    """Both hands start at the dial's centre and point where hour:minute puts them; the minute
-    hand is the longer."""
+    """Both hands (or the hour hand alone, when the fact says so) start at the dial's centre and
+    point where hour:minute puts them, the hour hand moving on between numbers as the minutes
+    pass; the minute hand is the longer."""
     group, hour, minute = fact["group"], fact["hour"], fact["minute"]
+    names = ("hour",) if fact.get("hands") == "hour" else ("hour", "minute")
     dials = marked(root, "data-dial", group)
     hands = {name: marked(root, "data-hand", f"{group}:{name}") for name in ("hour", "minute")}
-    if len(dials) != 1 or any(len(found) != 1 for found in hands.values()):
-        return [f"{group}: expected one dial and one hour and one minute hand"]
+    if len(dials) != 1 or any(len(hands[name]) != 1 for name in names):
+        return [f"{group}: expected one dial and the {' and '.join(names)} hand"]
+    if len(names) == 1 and hands["minute"]:
+        return [f"{group}: a minute hand is drawn on an hour-hand-only clock"]
     cx, cy = float(dials[0].get("cx", 0)), float(dials[0].get("cy", 0))
     problems = []
     lengths = {}
     asked = {"hour": (hour % 12) * 30 + minute * 0.5, "minute": minute * 6.0}
-    for name, (element,) in hands.items():
+    for name in names:
+        (element,) = hands[name]
         x1, y1, x2, y2 = line_ends(element)
         if abs(x1 - cx) > 0.01 or abs(y1 - cy) > 0.01:
             problems.append(f"{group}: the {name} hand does not start at the centre")
@@ -166,8 +171,96 @@ def measure_clock(fact: dict[str, Any], root: ET.Element) -> Report:
         off = abs((clockwise - asked[name] + 180) % 360 - 180)
         if off > 0.05:
             problems.append(f"{group}: the {name} hand is {off:.2f}° off")
-    if lengths["minute"] <= lengths["hour"] * 1.2:
+    if len(names) == 2 and lengths["minute"] <= lengths["hour"] * 1.2:
         problems.append(f"{group}: the minute hand is not clearly longer than the hour hand")
+    return problems
+
+
+def measure_minutes(fact: dict[str, Any], root: ET.Element) -> Report:
+    """One tick for each minute, every 6° round the dial's centre, all upright to the rim."""
+    group, asked = fact["group"], fact["ticks"]
+    dials = marked(root, "data-dial", group)
+    ticks = marked(root, "data-minute-tick", group)
+    if len(dials) != 1 or len(ticks) != asked:
+        return [f"{group}: {len(ticks)} minute ticks drawn, {asked} asked"]
+    cx, cy = float(dials[0].get("cx", 0)), float(dials[0].get("cy", 0))
+    angles = []
+    for tick in ticks:
+        x1, y1, x2, y2 = line_ends(tick)
+        # A tick lies along a radius: its two ends are in the same direction from the centre.
+        a, b = (math.atan2(y - cy, x - cx) for x, y in ((x1, y1), (x2, y2)))
+        if abs((a - b + math.pi) % (2 * math.pi) - math.pi) > 0.001:
+            return [f"{group}: a minute tick does not lie along a radius"]
+        angles.append((90 + math.degrees(a)) % 360)
+    found = sorted(round(angle / 6) % 60 for angle in angles)
+    worst = max(abs(angle / 6 - round(angle / 6)) * 6 for angle in angles)
+    print(f"  {group}: {len(ticks)} minute ticks, furthest from its minute {worst:.3f}°")
+    if found != list(range(asked)) or worst > 0.05:
+        return [f"{group}: minute ticks are not one for each minute, every 6°"]
+    return []
+
+
+def measure_tags(fact: dict[str, Any], root: ET.Element) -> Report:
+    """Each clock has its tag: written as asked, centred under its own clock and nearer to it
+    than to any other."""
+    problems = []
+    dials = {}
+    for name in fact["clocks"]:
+        found = marked(root, "data-dial", name)
+        if len(found) != 1:
+            return [f"{name}: expected one clock"]
+        dials[name] = (
+            float(found[0].get("cx", 0)),
+            float(found[0].get("cy", 0)),
+            float(found[0].get("r", 0)),
+        )
+    for name, written in zip(fact["clocks"], fact["tags"], strict=True):
+        tags = marked(root, "data-tag", name)
+        if len(tags) != 1:
+            problems.append(f"{name}: {len(tags)} tags drawn, 1 asked")
+            continue
+        read = "".join(tags[0].itertext()).strip()
+        x, y = float(tags[0].get("x", 0)), float(tags[0].get("y", 0))
+        cx, cy, r = dials[name]
+        nearest = min(dials, key=lambda other: math.dist((x, y), dials[other][:2]))
+        print(f"  {name}: tag {read} {x - cx:+.2f} px across and {y - cy - r:.0f} px below")
+        if read != written:
+            problems.append(f"{name}: the tag reads {read!r}, asked {written!r}")
+        if abs(x - cx) > 0.01 or y <= cy + r:
+            problems.append(f"{name}: the tag is not centred under its clock")
+        if nearest != name:
+            problems.append(f"{name}: the tag is nearer to {nearest}")
+    if len(set(fact["tags"])) != len(fact["tags"]):
+        problems.append(f"{fact['group']}: two clocks share a tag")
+    return problems
+
+
+# Andika's digits and colon are at most this wide, in ems.
+DIGIT_EM = 0.62
+
+
+def measure_digital(fact: dict[str, Any], root: ET.Element) -> Report:
+    """The display reads hh:mm of the stated time, inside its screen."""
+    group = fact["group"]
+    reads, screens = marked(root, "data-reads", group), marked(root, "data-screen", group)
+    if len(reads) != 1 or len(screens) != 1:
+        return [f"{group}: expected one display and one screen"]
+    shown = "".join(reads[0].itertext()).strip()
+    asked = f"{fact['hour']}:{fact['minute']:02d}"
+    problems = []
+    print(f"  {group}: the display reads {shown} (asked {asked})")
+    if shown != asked:
+        problems.append(f"{group}: the display reads {shown!r}, asked {asked!r}")
+    x, y, size = (float(reads[0].get(key, 0)) for key in ("x", "y", "font-size"))
+    left, top = float(screens[0].get("x", 0)), float(screens[0].get("y", 0))
+    wide, high = float(screens[0].get("width", 0)), float(screens[0].get("height", 0))
+    if (
+        abs(x - (left + wide / 2)) > 0.5
+        or abs(y - (top + high / 2)) > 0.5
+        or len(shown) * size * DIGIT_EM > wide * 0.95
+        or size > high
+    ):
+        problems.append(f"{group}: the display does not fit centred in its screen")
     return problems
 
 
@@ -350,6 +443,9 @@ MEASURERS: dict[str, Callable[[dict[str, Any], ET.Element], Report]] = {
     "count": measure_count,
     "angle": measure_angle,
     "clock": measure_clock,
+    "minutes": measure_minutes,
+    "tags": measure_tags,
+    "digital": measure_digital,
     "scale": measure_scale,
     "orbits": measure_orbits,
     "body": measure_body,
@@ -364,7 +460,7 @@ def plain(text: str) -> str:
 
 
 def measure_labels(root: ET.Element, answer: str | None) -> Report:
-    """Every label is digits or simple symbols in the bundled font, and none but a scale's
+    """Every label is digits or simple symbols in the bundled font, and none but a scale's, a clock's tags, a full dial's or a digital display's
     spells the answer."""
     problems = []
     texts = [element for element in root.iter() if element.tag.split("}")[-1] == "text"]
@@ -374,10 +470,14 @@ def measure_labels(root: ET.Element, answer: str | None) -> Report:
             problems.append(f"the label {content!r} has more than digits and symbols")
         if text.get("font-family") != FONT_FAMILY:
             problems.append(f"the label {content!r} is not in the bundled font")
-        # A scale's labels list every value on it: reading the scale is the task, so they may
-        # include the answer. A free label never spells it.
-        on_scale = text.get("data-at") is not None
-        if answer is not None and not on_scale and plain(content) == plain(answer):
+        # A scale's labels list every value on it, a clock's tags list every clock, a full dial
+        # lists all 12 hours and a digital display is what is read: reading them is the task, so
+        # they may include the answer. A free label never spells it.
+        read_task = any(
+            text.get(mark) is not None
+            for mark in ("data-at", "data-tag", "data-face", "data-reads")
+        )
+        if answer is not None and not read_task and plain(content) == plain(answer):
             problems.append(f"the label {content!r} gives the answer away")
     if texts:
         print(f"  labels: {', '.join(''.join(t.itertext()) for t in texts)}")

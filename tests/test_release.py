@@ -165,10 +165,19 @@ class ReleaseTest(unittest.TestCase):
         )
         accepted = self.approve()
         self.assertEqual(0, accepted.returncode, accepted.stderr)
-        self.game["vocabularyVersion"] = 7
+        self.game["vocabularyVersion"] = 8
         refused = self.approve()
         self.assertNotEqual(0, refused.returncode)
-        self.assertIn("expected one of 1, 2, 3, 4, 5, 6", refused.stderr)
+        self.assertIn("expected one of 1, 2, 3, 4, 5, 6, 7", refused.stderr)
+
+    def test_time_topic_is_in_vocabulary_v7(self) -> None:
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=7,
+            classification=[{"subject": "mathematics", "topics": ["time"]}],
+        )
+        accepted = self.approve()
+        self.assertEqual(0, accepted.returncode, accepted.stderr)
 
     def test_multiplication_topic_is_in_vocabulary_v6(self) -> None:
         self.game.update(

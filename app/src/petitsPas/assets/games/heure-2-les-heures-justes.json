@@ -1,0 +1,1210 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "heure-2-les-heures-justes",
+  "revision": 4,
+  "year": "P1",
+  "type": "tap-to-choose",
+  "title": "L’heure 2 : les heures justes",
+  "objective": "Lire une heure juste sur une horloge : la petite aiguille dit l’heure et la grande aiguille est sur le 12.",
+  "instructions": "La petite aiguille dit l’heure. Quand la grande aiguille est sur le 12, c’est une heure juste. À midi, les deux aiguilles sont sur le 12. Touche la bonne réponse.",
+  "workedExample": "Exemple : la grande aiguille est sur le 12 et la petite sur le 6. Il est six heures. Si la petite aiguille avance d’une heure, elle est sur le 7.",
+  "completionMessage": "Bravo, tu as lu des heures justes sur les horloges.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 7,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["time"]
+    }
+  ],
+  "story": {
+    "intro": "Je regarde les horloges de l’école. Lisons ensemble des heures justes.",
+    "ending": "Nous avons lu des heures justes sur toutes les horloges."
+  },
+  "questions": [
+    {
+      "prompt": "Regarde le cadran, le rond avec les nombres. La petite aiguille est sur quel nombre ?",
+      "visualRows": [],
+      "choices": ["5", "4", "8"],
+      "answer": "4",
+      "correctFeedback": "Oui, la petite aiguille est sur le 4. Tu as suivi la petite aiguille.",
+      "retryFeedback": "Suis la petite aiguille avec ton doigt jusqu’au nombre.",
+      "picture": {
+        "art": "diagrams/petite-aiguille-04-00",
+        "description": "Un cadran avec les nombres de 1 à 12 et une seule aiguille, la petite."
+      },
+      "variations": [
+        {
+          "prompt": "Voici le cadran, le rond avec les nombres. Sur quel nombre est la petite aiguille ?",
+          "visualRows": [],
+          "choices": ["9", "3", "10"],
+          "answer": "9",
+          "correctFeedback": "Oui, la petite aiguille est sur le 9. Tu as suivi la petite aiguille.",
+          "retryFeedback": "Suis la petite aiguille avec ton doigt jusqu’au nombre.",
+          "picture": {
+            "art": "diagrams/petite-aiguille-09-00",
+            "description": "Un cadran avec les nombres de 1 à 12 et une seule aiguille, la petite."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-1b"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-1b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-1b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-1b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-1b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde bien le cadran, le rond avec les nombres. Sur quel nombre est la petite aiguille ?",
+          "visualRows": [],
+          "choices": ["10", "12", "11"],
+          "answer": "11",
+          "correctFeedback": "Oui, la petite aiguille est sur le 11. Tu as suivi la petite aiguille.",
+          "retryFeedback": "Suis la petite aiguille avec ton doigt jusqu’au nombre.",
+          "picture": {
+            "art": "diagrams/petite-aiguille-11-00",
+            "description": "Un cadran avec les nombres de 1 à 12 et une seule aiguille, la petite."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-1c"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-1b3"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-1c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-1c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-1c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-1a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-2-les-heures-justes-prompt-1a"
+        },
+        "choice-1": {
+          "clip": "game-heure-2-les-heures-justes-choice-1a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-2-les-heures-justes-choice-1a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-2-les-heures-justes-choice-1a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-2-les-heures-justes-right-1a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-2-les-heures-justes-hint-1a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde les trois horloges. Quelle horloge montre une heure juste ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 3",
+      "correctFeedback": "Oui, l’horloge 3 montre une heure juste. Tu as regardé la grande aiguille.",
+      "retryFeedback": "Cherche la grande aiguille de chaque horloge. Pour une heure juste, elle est sur le 12.",
+      "picture": {
+        "art": "diagrams/horloges-05-30-09-15-02-00",
+        "description": "Trois horloges, numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les horloges. Laquelle montre une heure juste ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 1",
+          "correctFeedback": "Oui, l’horloge 1 montre une heure juste. Tu as regardé la grande aiguille.",
+          "retryFeedback": "Cherche la grande aiguille de chaque horloge. Pour une heure juste, elle est sur le 12.",
+          "picture": {
+            "art": "diagrams/horloges-08-00-04-30-10-15",
+            "description": "Trois horloges, numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-2b"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-2b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Sur quelle horloge est-ce une heure juste ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, l’horloge 2 montre une heure juste. Tu as regardé la grande aiguille.",
+          "retryFeedback": "Cherche la grande aiguille de chaque horloge. Pour une heure juste, elle est sur le 12.",
+          "picture": {
+            "art": "diagrams/horloges-11-30-09-00-04-15",
+            "description": "Trois horloges, numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-2c"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-2c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-2a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-2-les-heures-justes-prompt-2a"
+        },
+        "choice-1": {
+          "clip": "game-heure-2-les-heures-justes-choice-2a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-2-les-heures-justes-choice-2a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-2-les-heures-justes-choice-2a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-2-les-heures-justes-right-2a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-2-les-heures-justes-hint-2a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": ["neuf heures", "quatre heures", "trois heures"],
+      "answer": "trois heures",
+      "correctFeedback": "Oui, il est trois heures. Tu as lu la petite aiguille.",
+      "retryFeedback": "Regarde la petite aiguille. Sur quel nombre est-elle ?",
+      "picture": {
+        "art": "diagrams/horloge-03-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Quelle heure est-il sur cette horloge ?",
+          "visualRows": [],
+          "choices": ["huit heures", "quatre heures", "neuf heures"],
+          "answer": "huit heures",
+          "correctFeedback": "Oui, il est huit heures. Tu as lu la petite aiguille.",
+          "retryFeedback": "Regarde la petite aiguille. Sur quel nombre est-elle ?",
+          "picture": {
+            "art": "diagrams/horloge-08-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-3b"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-3b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-3a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-3a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-3b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Lis l’heure sur l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": ["onze heures", "dix heures", "deux heures"],
+          "answer": "dix heures",
+          "correctFeedback": "Oui, il est dix heures. Tu as lu la petite aiguille.",
+          "retryFeedback": "Regarde la petite aiguille. Sur quel nombre est-elle ?",
+          "picture": {
+            "art": "diagrams/horloge-10-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-3c"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-3c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-3c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-3c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-3c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-3a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-2-les-heures-justes-prompt-3a"
+        },
+        "choice-1": {
+          "clip": "game-heure-2-les-heures-justes-choice-3a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-2-les-heures-justes-choice-3a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-2-les-heures-justes-choice-3a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-2-les-heures-justes-right-3a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-2-les-heures-justes-hint-3a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde les trois horloges. Quelle horloge montre quatre heures ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 2",
+      "correctFeedback": "Oui, l’horloge 2 montre quatre heures. Tu as cherché la petite aiguille sur le 4.",
+      "retryFeedback": "Cherche la petite aiguille de chaque horloge. Sur quel nombre doit-elle être ?",
+      "picture": {
+        "art": "diagrams/horloges-08-00-04-00-12-20",
+        "description": "Trois horloges, numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Quelle horloge montre neuf heures ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, l’horloge 3 montre neuf heures. Tu as cherché la petite aiguille sur le 9.",
+          "retryFeedback": "Cherche la petite aiguille de chaque horloge. Sur quel nombre doit-elle être ?",
+          "picture": {
+            "art": "diagrams/horloges-03-00-12-45-09-00",
+            "description": "Trois horloges, numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-4b"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-4b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Laquelle de ces horloges montre cinq heures ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 1",
+          "correctFeedback": "Oui, l’horloge 1 montre cinq heures. Tu as cherché la petite aiguille sur le 5.",
+          "retryFeedback": "Cherche la petite aiguille de chaque horloge. Sur quel nombre doit-elle être ?",
+          "picture": {
+            "art": "diagrams/horloges-05-00-12-25-04-00",
+            "description": "Trois horloges, numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-4c"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-4c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-4a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-2-les-heures-justes-prompt-4a"
+        },
+        "choice-1": {
+          "clip": "game-heure-2-les-heures-justes-choice-2a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-2-les-heures-justes-choice-2a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-2-les-heures-justes-choice-2a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-2-les-heures-justes-right-4a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-2-les-heures-justes-hint-4a"
+        }
+      }
+    },
+    {
+      "prompt": "Il est trois heures juste. La grande aiguille est sur quel nombre ?",
+      "visualRows": [],
+      "choices": ["6", "12", "3"],
+      "answer": "12",
+      "correctFeedback": "Oui, sur le 12. Tu as pensé à la grande aiguille d’une heure juste.",
+      "retryFeedback": "Pour une heure juste, la grande aiguille est tout en haut. Quel nombre est en haut du cadran ?",
+      "variations": [
+        {
+          "prompt": "Il est neuf heures juste. La grande aiguille est sur quel nombre ?",
+          "visualRows": [],
+          "choices": ["9", "6", "12"],
+          "answer": "12",
+          "correctFeedback": "Oui, sur le 12. Tu as pensé à la grande aiguille d’une heure juste.",
+          "retryFeedback": "Pour une heure juste, la grande aiguille est tout en haut. Quel nombre est en haut du cadran ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-5b"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-1b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-5a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-1c2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-5a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Il est cinq heures juste. La grande aiguille est sur quel nombre ?",
+          "visualRows": [],
+          "choices": ["3", "12", "5"],
+          "answer": "12",
+          "correctFeedback": "Oui, sur le 12. Tu as pensé à la grande aiguille d’une heure juste.",
+          "retryFeedback": "Pour une heure juste, la grande aiguille est tout en haut. Quel nombre est en haut du cadran ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-5c"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-1b2"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-1c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-1a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-5a"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-5a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-2-les-heures-justes-prompt-5a"
+        },
+        "choice-1": {
+          "clip": "game-heure-2-les-heures-justes-choice-5a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-2-les-heures-justes-choice-1c2"
+        },
+        "choice-3": {
+          "clip": "game-heure-2-les-heures-justes-choice-1b2"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-2-les-heures-justes-right-5a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-2-les-heures-justes-hint-5a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": ["une heure", "midi", "onze heures"],
+      "answer": "midi",
+      "correctFeedback": "Oui, c’est midi. Tu as vu les deux aiguilles sur le 12.",
+      "retryFeedback": "Regarde les deux aiguilles. Où sont-elles ?",
+      "picture": {
+        "art": "diagrams/horloge-12-00",
+        "description": "Une horloge avec une petite et une grande aiguille. Les deux aiguilles sont l’une sur l’autre."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les horloges. Laquelle montre midi ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, l’horloge 2 montre midi. Tu as vu les deux aiguilles sur le 12.",
+          "retryFeedback": "Regarde les deux aiguilles de chaque horloge. Où sont-elles à midi ?",
+          "picture": {
+            "art": "diagrams/horloges-11-00-12-00-01-00",
+            "description": "Trois horloges, numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-6b"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-6b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-6b"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle horloge est à midi ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 1",
+          "correctFeedback": "Oui, l’horloge 1 montre midi. Tu as vu les deux aiguilles sur le 12.",
+          "retryFeedback": "Regarde les deux aiguilles de chaque horloge. Où sont-elles à midi ?",
+          "picture": {
+            "art": "diagrams/horloges-12-00-02-00-10-00",
+            "description": "Trois horloges, numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-6c"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-6c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-6b"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-2-les-heures-justes-prompt-3a"
+        },
+        "choice-1": {
+          "clip": "game-heure-2-les-heures-justes-choice-6a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-2-les-heures-justes-choice-6a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-2-les-heures-justes-choice-3c1"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-2-les-heures-justes-right-6a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-2-les-heures-justes-hint-6a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. La petite aiguille avance d’une heure. Elle est sur quel nombre ?",
+      "visualRows": [],
+      "choices": ["1", "4", "3"],
+      "answer": "3",
+      "correctFeedback": "Oui, elle est sur le 3 : il est trois heures. Tu as avancé d’un nombre.",
+      "retryFeedback": "Pose ton doigt sur la petite aiguille. Avance d’un seul nombre, vers un nombre plus grand.",
+      "picture": {
+        "art": "diagrams/horloge-02-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde bien l’horloge. La petite aiguille avance d’une heure. Sur quel nombre est-elle ?",
+          "visualRows": [],
+          "choices": ["9", "7", "10"],
+          "answer": "9",
+          "correctFeedback": "Oui, elle est sur le 9 : il est neuf heures. Tu as avancé d’un nombre.",
+          "retryFeedback": "Pose ton doigt sur la petite aiguille. Avance d’un seul nombre, vers un nombre plus grand.",
+          "picture": {
+            "art": "diagrams/horloge-08-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-7b"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-1b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-7b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-1b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-7b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Voici l’horloge. La petite aiguille avance d’une heure. Elle va sur quel nombre ?",
+          "visualRows": [],
+          "choices": ["12", "11", "9"],
+          "answer": "11",
+          "correctFeedback": "Oui, elle est sur le 11 : il est onze heures. Tu as avancé d’un nombre.",
+          "retryFeedback": "Pose ton doigt sur la petite aiguille. Avance d’un seul nombre, vers un nombre plus grand.",
+          "picture": {
+            "art": "diagrams/horloge-10-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-7c"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-1c2"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-1c3"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-1b1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-7c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-7a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-2-les-heures-justes-prompt-7a"
+        },
+        "choice-1": {
+          "clip": "game-heure-2-les-heures-justes-choice-7a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-2-les-heures-justes-choice-1a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-2-les-heures-justes-choice-1b2"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-2-les-heures-justes-right-7a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-2-les-heures-justes-hint-7a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Une heure plus tôt, la petite aiguille est sur quel nombre ?",
+      "visualRows": [],
+      "choices": ["8", "10", "7"],
+      "answer": "8",
+      "correctFeedback": "Oui, elle est sur le 8 : il est huit heures. Tu as reculé d’un nombre.",
+      "retryFeedback": "Pose ton doigt sur la petite aiguille. Reviens d’un seul nombre, vers un nombre plus petit.",
+      "picture": {
+        "art": "diagrams/horloge-09-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde bien l’horloge. Une heure plus tôt, sur quel nombre est la petite aiguille ?",
+          "visualRows": [],
+          "choices": ["6", "3", "4"],
+          "answer": "4",
+          "correctFeedback": "Oui, elle est sur le 4 : il est quatre heures. Tu as reculé d’un nombre.",
+          "retryFeedback": "Pose ton doigt sur la petite aiguille. Reviens d’un seul nombre, vers un nombre plus petit.",
+          "picture": {
+            "art": "diagrams/horloge-05-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-8b"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-5a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-1b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-1a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-8b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Voici l’horloge. Une heure plus tôt, la petite aiguille est sur quel nombre ?",
+          "visualRows": [],
+          "choices": ["10", "12", "9"],
+          "answer": "10",
+          "correctFeedback": "Oui, elle est sur le 10 : il est dix heures. Tu as reculé d’un nombre.",
+          "retryFeedback": "Pose ton doigt sur la petite aiguille. Reviens d’un seul nombre, vers un nombre plus petit.",
+          "picture": {
+            "art": "diagrams/horloge-11-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-8c"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-1b3"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-1c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-1b1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-8c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-8a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-2-les-heures-justes-prompt-8a"
+        },
+        "choice-1": {
+          "clip": "game-heure-2-les-heures-justes-choice-1a3"
+        },
+        "choice-2": {
+          "clip": "game-heure-2-les-heures-justes-choice-1b3"
+        },
+        "choice-3": {
+          "clip": "game-heure-2-les-heures-justes-choice-7b2"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-2-les-heures-justes-right-8a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-2-les-heures-justes-hint-8a"
+        }
+      }
+    },
+    {
+      "prompt": "Le matin, le réveil sonne pour aller à l’école. Quelle horloge va avec ce moment ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 1",
+      "correctFeedback": "Oui, l’horloge 1 montre sept heures. Tu as pensé à ton réveil : c’est souvent vers sept heures.",
+      "retryFeedback": "Pense à ta journée. À quelle heure fais-tu cela, d’habitude ?",
+      "picture": {
+        "art": "diagrams/horloges-07-00-03-00-01-00",
+        "description": "Trois horloges, numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Le soir, Zoé va au lit pour dormir. Quelle horloge va avec ce moment ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, l’horloge 3 montre huit heures. Tu as pensé au coucher : c’est souvent vers huit heures.",
+          "retryFeedback": "Pense à ta journée. À quelle heure fais-tu cela, d’habitude ?",
+          "picture": {
+            "art": "diagrams/horloges-02-00-04-00-08-00",
+            "description": "Trois horloges, numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-9b"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-9b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Le matin, l’école commence pour Hugo. Quelle horloge va avec ce moment ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, l’horloge 2 montre huit heures. Tu as pensé à l’école : elle commence souvent vers huit heures.",
+          "retryFeedback": "Pense à ta journée. À quelle heure fais-tu cela, d’habitude ?",
+          "picture": {
+            "art": "diagrams/horloges-04-00-08-00-02-00",
+            "description": "Trois horloges, numérotées 1, 2 et 3. Chacune a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-9c"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-2a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-9c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-9a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-2-les-heures-justes-prompt-9a"
+        },
+        "choice-1": {
+          "clip": "game-heure-2-les-heures-justes-choice-2a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-2-les-heures-justes-choice-2a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-2-les-heures-justes-choice-2a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-2-les-heures-justes-right-9a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-2-les-heures-justes-hint-9a"
+        }
+      }
+    },
+    {
+      "prompt": "Tom regarde l’horloge. Il dit : « Il est douze heures. » Quelle aiguille a-t-il lue ?",
+      "visualRows": [],
+      "choices": ["la petite aiguille", "la grande aiguille"],
+      "answer": "la grande aiguille",
+      "correctFeedback": "Oui, tu as cherché l’aiguille sur le 12 : c’est la grande. La petite aiguille dit l’heure : il est trois heures.",
+      "retryFeedback": "Cherche l’aiguille qui est sur le 12.",
+      "picture": {
+        "art": "diagrams/horloge-03-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Léa regarde l’horloge. Elle dit : « Il est douze heures. » Quelle aiguille a-t-elle lue ?",
+          "visualRows": [],
+          "choices": ["la grande aiguille", "la petite aiguille"],
+          "answer": "la grande aiguille",
+          "correctFeedback": "Oui, tu as cherché l’aiguille sur le 12 : c’est la grande. La petite aiguille dit l’heure : il est huit heures.",
+          "retryFeedback": "Cherche l’aiguille qui est sur le 12.",
+          "picture": {
+            "art": "diagrams/horloge-08-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-10b"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-10a2"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-10a1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-10b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Nina regarde l’horloge. Elle dit : « Il est douze heures. » Quelle aiguille a-t-elle lue ?",
+          "visualRows": [],
+          "choices": ["la petite aiguille", "la grande aiguille"],
+          "answer": "la grande aiguille",
+          "correctFeedback": "Oui, tu as cherché l’aiguille sur le 12 : c’est la grande. La petite aiguille dit l’heure : il est cinq heures.",
+          "retryFeedback": "Cherche l’aiguille qui est sur le 12.",
+          "picture": {
+            "art": "diagrams/horloge-05-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-10c"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-10a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-10a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-10c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-10a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-2-les-heures-justes-prompt-10a"
+        },
+        "choice-1": {
+          "clip": "game-heure-2-les-heures-justes-choice-10a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-2-les-heures-justes-choice-10a2"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-2-les-heures-justes-right-10a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-2-les-heures-justes-hint-10a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Où sont la petite et la grande aiguille ?",
+      "visualRows": [],
+      "choices": [
+        "petite : 2, grande : 12",
+        "petite : 12, grande : 2",
+        "petite : 2, grande : 6"
+      ],
+      "answer": "petite : 2, grande : 12",
+      "correctFeedback": "Oui, tu as trouvé les deux aiguilles : la petite est sur le 2, la grande sur le 12. Il est deux heures.",
+      "retryFeedback": "Regarde la petite aiguille, puis la grande. Dis où est chacune.",
+      "picture": {
+        "art": "diagrams/horloge-02-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde bien l’horloge. Où sont la petite et la grande aiguille ?",
+          "visualRows": [],
+          "choices": [
+            "petite : 5, grande : 6",
+            "petite : 12, grande : 5",
+            "petite : 5, grande : 12"
+          ],
+          "answer": "petite : 5, grande : 12",
+          "correctFeedback": "Oui, tu as trouvé les deux aiguilles : la petite est sur le 5, la grande sur le 12. Il est cinq heures.",
+          "retryFeedback": "Regarde la petite aiguille, puis la grande. Dis où est chacune.",
+          "picture": {
+            "art": "diagrams/horloge-05-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-11b"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-11b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-11b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-11b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-11b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Voici l’horloge. Où sont la petite et la grande aiguille ?",
+          "visualRows": [],
+          "choices": [
+            "petite : 12, grande : 10",
+            "petite : 10, grande : 12",
+            "petite : 10, grande : 6"
+          ],
+          "answer": "petite : 10, grande : 12",
+          "correctFeedback": "Oui, tu as trouvé les deux aiguilles : la petite est sur le 10, la grande sur le 12. Il est dix heures.",
+          "retryFeedback": "Regarde la petite aiguille, puis la grande. Dis où est chacune.",
+          "picture": {
+            "art": "diagrams/horloge-10-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-11c"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-11c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-11c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-11c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-11c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-11a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-2-les-heures-justes-prompt-11a"
+        },
+        "choice-1": {
+          "clip": "game-heure-2-les-heures-justes-choice-11a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-2-les-heures-justes-choice-11a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-2-les-heures-justes-choice-11a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-2-les-heures-justes-right-11a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-2-les-heures-justes-hint-11a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quelle phrase est vraie ?",
+      "visualRows": [],
+      "choices": ["Il est midi.", "Il est onze heures.", "Il est une heure."],
+      "answer": "Il est onze heures.",
+      "correctFeedback": "Oui, il est onze heures. Tu as lu la petite aiguille.",
+      "retryFeedback": "Regarde la petite aiguille, pas la grande. Sur quel nombre est-elle ?",
+      "picture": {
+        "art": "diagrams/horloge-11-00",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde bien l’horloge. Quelle phrase est vraie ?",
+          "visualRows": [],
+          "choices": [
+            "Il est une heure.",
+            "Il est midi.",
+            "Il est onze heures."
+          ],
+          "answer": "Il est une heure.",
+          "correctFeedback": "Oui, il est une heure. Tu as lu la petite aiguille.",
+          "retryFeedback": "Regarde la petite aiguille, pas la grande. Sur quel nombre est-elle ?",
+          "picture": {
+            "art": "diagrams/horloge-01-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-12b"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-12a3"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-12a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-12a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-12b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Voici l’horloge. Quelle phrase est vraie ?",
+          "visualRows": [],
+          "choices": [
+            "Il est onze heures.",
+            "Il est midi.",
+            "Il est deux heures."
+          ],
+          "answer": "Il est deux heures.",
+          "correctFeedback": "Oui, il est deux heures. Tu as lu la petite aiguille.",
+          "retryFeedback": "Regarde la petite aiguille, pas la grande. Sur quel nombre est-elle ?",
+          "picture": {
+            "art": "diagrams/horloge-02-00",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-2-les-heures-justes-prompt-12c"
+            },
+            "choice-1": {
+              "clip": "game-heure-2-les-heures-justes-choice-12a2"
+            },
+            "choice-2": {
+              "clip": "game-heure-2-les-heures-justes-choice-12a1"
+            },
+            "choice-3": {
+              "clip": "game-heure-2-les-heures-justes-choice-12c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-2-les-heures-justes-right-12c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-2-les-heures-justes-hint-12a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-2-les-heures-justes-prompt-12a"
+        },
+        "choice-1": {
+          "clip": "game-heure-2-les-heures-justes-choice-12a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-2-les-heures-justes-choice-12a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-2-les-heures-justes-choice-12a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-2-les-heures-justes-right-12a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-2-les-heures-justes-hint-12a"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "workedExample": {
+      "clip": "game-heure-2-les-heures-justes-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-heure-2-les-heures-justes-completion"
+    }
+  }
+}

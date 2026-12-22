@@ -6,6 +6,14 @@
   "conjugaison-4-retrouve-l-infinitif": "4ec7960f4497e71597860e1c2392ebdf11bf1948eabb8ded900450dad8646de0",
   "conjugaison-5-hier-aujourd-hui-demain": "a3531ab4c97ecff676928bf4aac2ab217e390d486d4266ddcb416eec4f36a156",
   "ecrire-et-decouper-les-fractions": "7934bc12a6a372dd91fe7c3444a3e343827d5bbacf1f9d2f2a040e31ec87ec4c",
+  "heure-1-les-deux-aiguilles": "003de4d382352d3796e1119c0b0c5af45b541ad617bf020259e3bc0dcceeb37f",
+  "heure-2-les-heures-justes": "d85e065fa0aa3213ffa359920bcf9df3619320cec062b9f9489b111c710881be",
+  "heure-3-aiguilles-et-ecran": "87f181a88d704a718a6e9bcc109ce2da5eed7fb18f9808d9a1075884ebaf90ee",
+  "heure-4-et-demie": "1ae33200c37dfb712d9a3105577652b07ff8d6b56537a561877b0c77ce8cf954",
+  "heure-5-et-quart-moins-le-quart": "1e12f4ba21be3d2d55ad853332d762bd25c0825adf0213ec61300ed76ffa51c7",
+  "heure-6-de-cinq-en-cinq": "c8a1ff679ad237c9777c80e1c8632f2b757e80822b4c1ed89aa8646b40dc071c",
+  "heure-7-moins-vingt-moins-dix": "72ea894d424601e974f711f8bdc10649091d0ec2d4849e6c3f53e5eadc2ae3ae",
+  "heure-8-l-heure-dans-la-journee": "2ab983d8185e0ce28aef4418a4633d1b697068ce667cebb5a39575376d08ddf6",
   "l-atelier-des-fractions": "cab0e587ebe53214abcc0bab32241bed5e9b59766db2c3e404a8f0bf38c0d0b5",
   "le-present-1-qui-parle": "ea97689dfe17b9711c53a9a61ea16992f201cd11278080f3ef99aa0581be75ca",
   "le-present-2-etre-et-avoir": "98ce64096a46df8c8706f2bed5a7cc88f7ba7ed695ac3dce4abfe6f32fe7ae90",
@@ -15,6 +23,7 @@
   "le-present-6-prendre-vouloir-voir": "783c241b9aa1e1cf63115021d754ad9c828cb4e1493b9b2cf22344b9e9e0ea6a",
   "les-fractions-autour-de-moi": "66a9f60110fadf05ec132b0a0af52200be3c44befa6f96382a4c6285a74d6a81",
   "les-mots-de-meme-sens": "5f6d3dddea2e6498e6fc5d675736a2185f4ccfe0d4b13993c9fe90e8f5cb7b7d",
+  "les-nombres-a-ranger": "c1ca2122afcda4b3a72cd010be120911a75662a90ce8189308fb3312183deeee",
   "les-planetes": "557a7929cde6372b42a0931f8a05073a07d8adb2a43e50fcf5d8d099912e0bbc",
   "les-syllabes-des-planetes": "6c9bf5e882272ea79d26a1be67fd54c48bc392448ff44cb13554d86769229f85",
   "multiplication-1-des-assiettes": "a6c8d948b5600d909d3493523fce101823b51ad0e3379f5c01fec3e2f117b6f2",
@@ -32,6 +41,5 @@
   "sens-figure-expressions-1": "70bc6d93c954bbb890d9e1078906cc642167c52e08fd5bd4099977a347e25065",
   "sens-figure-expressions-2": "079bcbb249a49eff1f3df65ff0162924255473c2d8c73cf82a3af4d1f8cbc70a",
   "sens-figure-je-me-teste": "463e30d46fbf7f74f601f4e77bb8f223a27bfd919a4356a8fcec4517a72b2263",
-  "sens-figure-mots": "a47d0357bc9163073d6b312e8b05d34c82fd64d6b1cc96da913fc66cc1236bc1",
-  "les-nombres-a-ranger": "c1ca2122afcda4b3a72cd010be120911a75662a90ce8189308fb3312183deeee"
+  "sens-figure-mots": "a47d0357bc9163073d6b312e8b05d34c82fd64d6b1cc96da913fc66cc1236bc1"
 }

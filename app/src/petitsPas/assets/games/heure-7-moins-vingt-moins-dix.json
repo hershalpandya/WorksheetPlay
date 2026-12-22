@@ -1,0 +1,2119 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "heure-7-moins-vingt-moins-dix",
+  "revision": 5,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "L’heure 7 : moins vingt, moins dix",
+  "objective": "Lire et dire l’heure quand la grande aiguille a passé le 6 : avec « moins » et avec les minutes.",
+  "instructions": "Après la demi-heure, compte de 5 en 5 les minutes qui manquent pour arriver à l’heure suivante. On dit « moins » : à 9 h 40, il manque 20 minutes pour arriver à 10 h, donc « dix heures moins vingt ». Touche la bonne réponse.",
+  "workedExample": "Exemple : à 9 h 40, la grande aiguille est sur le 8. Il manque 20 minutes pour arriver à 10 h. On dit « dix heures moins vingt », ou aussi « neuf heures quarante ».",
+  "completionMessage": "Bravo, tu as lu des heures avec « moins » et avec les minutes.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 7,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["time"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Regarde la petite et la grande aiguille. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "une heure et quart",
+        "deux heures moins le quart",
+        "deux heures et quart"
+      ],
+      "answer": "deux heures moins le quart",
+      "correctFeedback": "Oui, il manque un quart d’heure pour arriver à 2 h : « deux heures moins le quart ».",
+      "retryFeedback": "Regarde la petite aiguille : quelle heure arrive ensuite ? Regarde aussi le nombre de la grande aiguille.",
+      "picture": {
+        "art": "diagrams/horloge-01-45",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Quelle heure montre-t-elle ?",
+          "visualRows": [],
+          "choices": [
+            "trois heures moins le quart",
+            "trois heures et quart",
+            "deux heures et quart"
+          ],
+          "answer": "trois heures moins le quart",
+          "correctFeedback": "Oui, il manque un quart d’heure pour arriver à 3 h : « trois heures moins le quart ».",
+          "retryFeedback": "Regarde la petite aiguille : quelle heure arrive ensuite ? Regarde aussi le nombre de la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-02-45",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-1b"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-1b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "Lis l’heure sur l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "dix heures et quart",
+            "onze heures et quart",
+            "onze heures moins le quart"
+          ],
+          "answer": "onze heures moins le quart",
+          "correctFeedback": "Oui, il manque un quart d’heure pour arriver à 11 h : « onze heures moins le quart ».",
+          "retryFeedback": "Regarde la petite aiguille : quelle heure arrive ensuite ? Regarde aussi le nombre de la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-10-45",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-1c"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-1c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la grande aiguille et la petite aiguille. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "quatre heures et quart",
+            "cinq heures et quart",
+            "cinq heures moins le quart"
+          ],
+          "answer": "cinq heures moins le quart",
+          "correctFeedback": "Oui, il manque un quart d’heure pour arriver à 5 h : « cinq heures moins le quart ».",
+          "retryFeedback": "Regarde la petite aiguille : quelle heure arrive ensuite ? Regarde aussi le nombre de la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-04-45",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-1d"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-1d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-1a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "sept heures moins le quart",
+            "six heures et quart",
+            "sept heures et quart"
+          ],
+          "answer": "sept heures moins le quart",
+          "correctFeedback": "Oui, il manque un quart d’heure pour arriver à 7 h : « sept heures moins le quart ».",
+          "retryFeedback": "Regarde la petite aiguille : quelle heure arrive ensuite ? Regarde aussi le nombre de la grande aiguille.",
+          "picture": {
+            "art": "diagrams/horloge-06-45",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-1e"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-1e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-1a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-prompt-1a"
+        },
+        "choice-1": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-1a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-1a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-1a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-right-1a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-hint-1a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde la grande aiguille. Combien de minutes manquent pour arriver à l’heure suivante ?",
+      "visualRows": [],
+      "choices": ["7 minutes", "35 minutes", "25 minutes"],
+      "answer": "25 minutes",
+      "correctFeedback": "Oui, de la grande aiguille jusqu’au 12, tu as compté 5 nombres de 5 en 5 : 25 minutes. On dit « quatre heures moins vingt-cinq ».",
+      "retryFeedback": "Pars de la grande aiguille et compte de 5 en 5 jusqu’au 12.",
+      "picture": {
+        "art": "diagrams/horloge-03-35",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Combien de minutes faut-il encore pour arriver à l’heure suivante ?",
+          "visualRows": [],
+          "choices": ["8 minutes", "20 minutes", "40 minutes"],
+          "answer": "20 minutes",
+          "correctFeedback": "Oui, de la grande aiguille jusqu’au 12, tu as compté 4 nombres de 5 en 5 : 20 minutes. On dit « cinq heures moins vingt ».",
+          "retryFeedback": "Pars de la grande aiguille et compte de 5 en 5 jusqu’au 12.",
+          "picture": {
+            "art": "diagrams/horloge-04-40",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-2b"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-2b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-2b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-2b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-2b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la grande aiguille. Combien de minutes manquent pour arriver à l’heure suivante ?",
+          "visualRows": [],
+          "choices": ["9 minutes", "45 minutes", "15 minutes"],
+          "answer": "15 minutes",
+          "correctFeedback": "Oui, de la grande aiguille jusqu’au 12, tu as compté 3 nombres de 5 en 5 : 15 minutes. On dit « huit heures moins le quart ».",
+          "retryFeedback": "Pars de la grande aiguille et compte de 5 en 5 jusqu’au 12.",
+          "picture": {
+            "art": "diagrams/horloge-07-45",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-2a"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-2c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-2c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-2c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-2c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Combien de minutes faut-il encore pour arriver à l’heure suivante ?",
+          "visualRows": [],
+          "choices": ["50 minutes", "10 minutes", "5 minutes"],
+          "answer": "10 minutes",
+          "correctFeedback": "Oui, de la grande aiguille jusqu’au 12, tu as compté 2 nombres de 5 en 5 : 10 minutes. On dit « onze heures moins dix ».",
+          "retryFeedback": "Pars de la grande aiguille et compte de 5 en 5 jusqu’au 12.",
+          "picture": {
+            "art": "diagrams/horloge-10-50",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-2b"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-2d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-2d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-2d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-2d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-2a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la grande aiguille. Combien de minutes manquent pour arriver à l’heure suivante ?",
+          "visualRows": [],
+          "choices": ["11 minutes", "55 minutes", "5 minutes"],
+          "answer": "5 minutes",
+          "correctFeedback": "Oui, de la grande aiguille jusqu’au 12, tu as compté 1 nombre : 5 minutes. On dit « sept heures moins cinq ».",
+          "retryFeedback": "Pars de la grande aiguille et compte de 5 en 5 jusqu’au 12.",
+          "picture": {
+            "art": "diagrams/horloge-06-55",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-2a"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-2e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-2e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-2d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-2e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-2a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-prompt-2a"
+        },
+        "choice-1": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-2a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-2a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-2a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-right-2a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-hint-2a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "six heures moins vingt",
+        "six heures vingt",
+        "cinq heures moins vingt"
+      ],
+      "answer": "six heures moins vingt",
+      "correctFeedback": "Oui, il manque 20 minutes pour arriver à 6 h : « six heures moins vingt ».",
+      "retryFeedback": "Compte de 5 en 5 de la grande aiguille jusqu’au 12. Regarde aussi quelle heure la petite aiguille va atteindre.",
+      "picture": {
+        "art": "diagrams/horloge-05-40",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde la petite et la grande aiguille. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "deux heures moins vingt",
+            "trois heures vingt",
+            "trois heures moins vingt"
+          ],
+          "answer": "trois heures moins vingt",
+          "correctFeedback": "Oui, il manque 20 minutes pour arriver à 3 h : « trois heures moins vingt ».",
+          "retryFeedback": "Compte de 5 en 5 de la grande aiguille jusqu’au 12. Regarde aussi quelle heure la petite aiguille va atteindre.",
+          "picture": {
+            "art": "diagrams/horloge-02-40",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-3b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Lis l’heure sur l’horloge. Quelle heure montre-t-elle ?",
+          "visualRows": [],
+          "choices": [
+            "huit heures moins vingt",
+            "neuf heures moins vingt",
+            "neuf heures vingt"
+          ],
+          "answer": "neuf heures moins vingt",
+          "correctFeedback": "Oui, il manque 20 minutes pour arriver à 9 h : « neuf heures moins vingt ».",
+          "retryFeedback": "Compte de 5 en 5 de la grande aiguille jusqu’au 12. Regarde aussi quelle heure la petite aiguille va atteindre.",
+          "picture": {
+            "art": "diagrams/horloge-08-40",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-3c"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-3c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la petite et la grande aiguille. Quelle heure montre l’horloge ?",
+          "visualRows": [],
+          "choices": [
+            "trois heures moins vingt",
+            "quatre heures vingt",
+            "quatre heures moins vingt"
+          ],
+          "answer": "quatre heures moins vingt",
+          "correctFeedback": "Oui, il manque 20 minutes pour arriver à 4 h : « quatre heures moins vingt ».",
+          "retryFeedback": "Compte de 5 en 5 de la grande aiguille jusqu’au 12. Regarde aussi quelle heure la petite aiguille va atteindre.",
+          "picture": {
+            "art": "diagrams/horloge-03-40",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-3d"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3b3"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-3d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-3a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "six heures moins vingt",
+            "sept heures moins vingt",
+            "sept heures vingt"
+          ],
+          "answer": "sept heures moins vingt",
+          "correctFeedback": "Oui, il manque 20 minutes pour arriver à 7 h : « sept heures moins vingt ».",
+          "retryFeedback": "Compte de 5 en 5 de la grande aiguille jusqu’au 12. Regarde aussi quelle heure la petite aiguille va atteindre.",
+          "picture": {
+            "art": "diagrams/horloge-06-40",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-1e"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-3e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-3a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-prompt-1e"
+        },
+        "choice-1": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-3a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-3a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-3a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-right-3a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-hint-3a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde les trois horloges. Laquelle montre quatre heures moins dix ?",
+      "visualRows": [],
+      "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+      "answer": "l’horloge 2",
+      "correctFeedback": "Oui, l’horloge 2 : à 3 h 50, il manque 10 minutes pour arriver à 4 h.",
+      "retryFeedback": "« Moins dix » : il manque 10 minutes pour arriver à l’heure suivante. Où doit être la grande aiguille ?",
+      "picture": {
+        "art": "diagrams/horloges-03-10-03-50-04-50",
+        "description": "Trois horloges côte à côte, numérotées 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les trois horloges. Laquelle montre sept heures moins dix ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, l’horloge 3 : à 6 h 50, il manque 10 minutes pour arriver à 7 h.",
+          "retryFeedback": "« Moins dix » : il manque 10 minutes pour arriver à l’heure suivante. Où doit être la grande aiguille ?",
+          "picture": {
+            "art": "diagrams/horloges-06-10-07-50-06-50",
+            "description": "Trois horloges côte à côte, numérotées 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-4b"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-4b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les trois horloges. Quelle horloge montre deux heures moins dix ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 3",
+          "correctFeedback": "Oui, l’horloge 3 : à 1 h 50, il manque 10 minutes pour arriver à 2 h.",
+          "retryFeedback": "« Moins dix » : il manque 10 minutes pour arriver à l’heure suivante. Où doit être la grande aiguille ?",
+          "picture": {
+            "art": "diagrams/horloges-02-50-01-10-01-50",
+            "description": "Trois horloges côte à côte, numérotées 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-4c"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-4c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les trois horloges. Laquelle montre cinq heures moins dix ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 1",
+          "correctFeedback": "Oui, l’horloge 1 : à 4 h 50, il manque 10 minutes pour arriver à 5 h.",
+          "retryFeedback": "« Moins dix » : il manque 10 minutes pour arriver à l’heure suivante. Où doit être la grande aiguille ?",
+          "picture": {
+            "art": "diagrams/horloges-04-50-04-10-05-50",
+            "description": "Trois horloges côte à côte, numérotées 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-4d"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-4d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-4a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les trois horloges. Quelle horloge montre huit heures moins dix ?",
+          "visualRows": [],
+          "choices": ["l’horloge 1", "l’horloge 2", "l’horloge 3"],
+          "answer": "l’horloge 2",
+          "correctFeedback": "Oui, l’horloge 2 : à 7 h 50, il manque 10 minutes pour arriver à 8 h.",
+          "retryFeedback": "« Moins dix » : il manque 10 minutes pour arriver à l’heure suivante. Où doit être la grande aiguille ?",
+          "picture": {
+            "art": "diagrams/horloges-08-10-07-50-08-50",
+            "description": "Trois horloges côte à côte, numérotées 1, 2 et 3. Chaque horloge a une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-4e"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-4e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-4a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-prompt-4a"
+        },
+        "choice-1": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-4a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-right-4a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-hint-4a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "deux heures moins vingt-cinq",
+        "trois heures vingt-cinq",
+        "trois heures moins vingt-cinq"
+      ],
+      "answer": "trois heures moins vingt-cinq",
+      "correctFeedback": "Oui, la grande aiguille est sur le 7 : il manque 25 minutes pour arriver à 3 h.",
+      "retryFeedback": "Compte de 5 en 5 de la grande aiguille jusqu’au 12. Regarde quelle heure la petite aiguille va atteindre.",
+      "picture": {
+        "art": "diagrams/horloge-02-35",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde la petite et la grande aiguille. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "sept heures moins vingt-cinq",
+            "sept heures vingt-cinq",
+            "six heures moins vingt-cinq"
+          ],
+          "answer": "sept heures moins vingt-cinq",
+          "correctFeedback": "Oui, la grande aiguille est sur le 7 : il manque 25 minutes pour arriver à 7 h.",
+          "retryFeedback": "Compte de 5 en 5 de la grande aiguille jusqu’au 12. Regarde quelle heure la petite aiguille va atteindre.",
+          "picture": {
+            "art": "diagrams/horloge-06-35",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-1a"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-5b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Lis l’heure sur l’horloge. Quelle heure montre-t-elle ?",
+          "visualRows": [],
+          "choices": [
+            "neuf heures moins vingt-cinq",
+            "dix heures vingt-cinq",
+            "dix heures moins vingt-cinq"
+          ],
+          "answer": "dix heures moins vingt-cinq",
+          "correctFeedback": "Oui, la grande aiguille est sur le 7 : il manque 25 minutes pour arriver à 10 h.",
+          "retryFeedback": "Compte de 5 en 5 de la grande aiguille jusqu’au 12. Regarde quelle heure la petite aiguille va atteindre.",
+          "picture": {
+            "art": "diagrams/horloge-09-35",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-3c"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-5c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "cinq heures moins vingt-cinq",
+            "quatre heures moins vingt-cinq",
+            "cinq heures vingt-cinq"
+          ],
+          "answer": "cinq heures moins vingt-cinq",
+          "correctFeedback": "Oui, la grande aiguille est sur le 7 : il manque 25 minutes pour arriver à 5 h.",
+          "retryFeedback": "Compte de 5 en 5 de la grande aiguille jusqu’au 12. Regarde quelle heure la petite aiguille va atteindre.",
+          "picture": {
+            "art": "diagrams/horloge-04-35",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-1e"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-5d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-5a"
+            }
+          }
+        },
+        {
+          "prompt": "Lis l’heure sur l’horloge. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "huit heures moins vingt-cinq",
+            "sept heures moins vingt-cinq",
+            "huit heures vingt-cinq"
+          ],
+          "answer": "huit heures moins vingt-cinq",
+          "correctFeedback": "Oui, la grande aiguille est sur le 7 : il manque 25 minutes pour arriver à 8 h.",
+          "retryFeedback": "Compte de 5 en 5 de la grande aiguille jusqu’au 12. Regarde quelle heure la petite aiguille va atteindre.",
+          "picture": {
+            "art": "diagrams/horloge-07-35",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-1c"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5b1"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-5e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-5a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-prompt-1e"
+        },
+        "choice-1": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-5a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-5a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-5a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-right-5a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-hint-5a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’horloge. Tom dit : « Il est huit heures moins cinq. » Ce n’est pas juste. Quelle phrase est juste ?",
+      "visualRows": [],
+      "choices": [
+        "Huit heures cinq.",
+        "Neuf heures cinq.",
+        "Neuf heures moins cinq."
+      ],
+      "answer": "Neuf heures moins cinq.",
+      "correctFeedback": "Oui, il manque 5 minutes pour arriver à 9 h : « neuf heures moins cinq ».",
+      "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit l’heure suivante.",
+      "picture": {
+        "art": "diagrams/horloge-08-55",
+        "description": "Une horloge avec une petite et une grande aiguille."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’horloge. Tom dit : « Il est trois heures moins cinq. » Ce n’est pas juste. Quelle phrase est juste ?",
+          "visualRows": [],
+          "choices": [
+            "Trois heures cinq.",
+            "Quatre heures moins cinq.",
+            "Quatre heures cinq."
+          ],
+          "answer": "Quatre heures moins cinq.",
+          "correctFeedback": "Oui, il manque 5 minutes pour arriver à 4 h : « quatre heures moins cinq ».",
+          "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit l’heure suivante.",
+          "picture": {
+            "art": "diagrams/horloge-03-55",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-6b"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-6b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-6b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-6b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-6b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Tom dit : « Il est une heure moins cinq. » Ce n’est pas juste. Quelle phrase est juste ?",
+          "visualRows": [],
+          "choices": [
+            "Une heure cinq.",
+            "Deux heures cinq.",
+            "Deux heures moins cinq."
+          ],
+          "answer": "Deux heures moins cinq.",
+          "correctFeedback": "Oui, il manque 5 minutes pour arriver à 2 h : « deux heures moins cinq ».",
+          "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit l’heure suivante.",
+          "picture": {
+            "art": "diagrams/horloge-01-55",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-6c"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-6c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-6c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-6c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-6c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Tom dit : « Il est cinq heures moins cinq. » Ce n’est pas juste. Quelle phrase est juste ?",
+          "visualRows": [],
+          "choices": [
+            "Six heures cinq.",
+            "Six heures moins cinq.",
+            "Cinq heures cinq."
+          ],
+          "answer": "Six heures moins cinq.",
+          "correctFeedback": "Oui, il manque 5 minutes pour arriver à 6 h : « six heures moins cinq ».",
+          "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit l’heure suivante.",
+          "picture": {
+            "art": "diagrams/horloge-05-55",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-6d"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-6d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-6d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-6d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-6d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-6a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’horloge. Tom dit : « Il est neuf heures moins cinq. » Ce n’est pas juste. Quelle phrase est juste ?",
+          "visualRows": [],
+          "choices": [
+            "Dix heures moins cinq.",
+            "Neuf heures cinq.",
+            "Dix heures cinq."
+          ],
+          "answer": "Dix heures moins cinq.",
+          "correctFeedback": "Oui, il manque 5 minutes pour arriver à 10 h : « dix heures moins cinq ».",
+          "retryFeedback": "Quelle heure la petite aiguille va-t-elle atteindre ? Avec « moins », on dit l’heure suivante.",
+          "picture": {
+            "art": "diagrams/horloge-09-55",
+            "description": "Une horloge avec une petite et une grande aiguille."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-6e"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-6e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-6a2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-6e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-6e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-6a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-prompt-6a"
+        },
+        "choice-1": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-6a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-6a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-6a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-right-6a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-hint-6a"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde l’écran. Comment dit-on la même heure avec « moins » ?",
+      "visualRows": [],
+      "choices": [
+        "sept heures moins dix",
+        "huit heures moins dix",
+        "huit heures dix"
+      ],
+      "answer": "huit heures moins dix",
+      "correctFeedback": "Oui, à 7:50 il manque 10 minutes pour arriver à 8 h.",
+      "retryFeedback": "Regarde les minutes de l’écran. Combien en manque-t-il pour arriver à l’heure suivante ?",
+      "picture": {
+        "art": "diagrams/ecran-07-50",
+        "description": "Un écran numérique qui affiche une heure."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde l’écran. Quelle phrase dit la même heure avec « moins » ?",
+          "visualRows": [],
+          "choices": [
+            "quatre heures moins vingt-cinq",
+            "cinq heures vingt-cinq",
+            "cinq heures moins vingt-cinq"
+          ],
+          "answer": "cinq heures moins vingt-cinq",
+          "correctFeedback": "Oui, à 4:35 il manque 25 minutes pour arriver à 5 h.",
+          "retryFeedback": "Regarde les minutes de l’écran. Combien en manque-t-il pour arriver à l’heure suivante ?",
+          "picture": {
+            "art": "diagrams/ecran-04-35",
+            "description": "Un écran numérique qui affiche une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-7b"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5d2"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5d3"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5d1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-7b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Lis l’écran. Comment dit-on la même heure avec « moins » ?",
+          "visualRows": [],
+          "choices": [
+            "deux heures moins vingt",
+            "une heure moins vingt",
+            "deux heures vingt"
+          ],
+          "answer": "deux heures moins vingt",
+          "correctFeedback": "Oui, à 1:40 il manque 20 minutes pour arriver à 2 h.",
+          "retryFeedback": "Regarde les minutes de l’écran. Combien en manque-t-il pour arriver à l’heure suivante ?",
+          "picture": {
+            "art": "diagrams/ecran-01-40",
+            "description": "Un écran numérique qui affiche une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-7c"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-7c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-7c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-7c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde l’écran. Quelle phrase dit la même heure avec « moins » ?",
+          "visualRows": [],
+          "choices": [
+            "dix heures moins le quart",
+            "neuf heures moins le quart",
+            "dix heures et quart"
+          ],
+          "answer": "dix heures moins le quart",
+          "correctFeedback": "Oui, à 9:45 il manque un quart d’heure pour arriver à 10 h.",
+          "retryFeedback": "Regarde les minutes de l’écran. Combien en manque-t-il pour arriver à l’heure suivante ?",
+          "picture": {
+            "art": "diagrams/ecran-09-45",
+            "description": "Un écran numérique qui affiche une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-7b"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-7d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-7d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1c1"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-7d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-7a"
+            }
+          }
+        },
+        {
+          "prompt": "Lis l’écran. Comment dit-on la même heure avec « moins » ?",
+          "visualRows": [],
+          "choices": [
+            "six heures moins cinq",
+            "sept heures cinq",
+            "sept heures moins cinq"
+          ],
+          "answer": "sept heures moins cinq",
+          "correctFeedback": "Oui, à 6:55 il manque 5 minutes pour arriver à 7 h.",
+          "retryFeedback": "Regarde les minutes de l’écran. Combien en manque-t-il pour arriver à l’heure suivante ?",
+          "picture": {
+            "art": "diagrams/ecran-06-55",
+            "description": "Un écran numérique qui affiche une heure."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-7c"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-7e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-7e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-7e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-7e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-7a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-prompt-7a"
+        },
+        "choice-1": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-7a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-7a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-7a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-right-7a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-hint-7a"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle phrase dit la même heure que « trois heures cinquante » ?",
+      "visualRows": [],
+      "choices": [
+        "trois heures moins dix",
+        "quatre heures dix",
+        "quatre heures moins dix"
+      ],
+      "answer": "quatre heures moins dix",
+      "correctFeedback": "Oui, à 3 h 50 il manque 10 minutes pour arriver à 4 h : « quatre heures moins dix ».",
+      "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante. Dis l’heure suivante avec « moins ».",
+      "variations": [
+        {
+          "prompt": "Quelle phrase dit aussi « cinq heures quarante » ?",
+          "visualRows": [],
+          "choices": [
+            "six heures moins vingt",
+            "cinq heures moins vingt",
+            "six heures vingt"
+          ],
+          "answer": "six heures moins vingt",
+          "correctFeedback": "Oui, à 5 h 40 il manque 20 minutes pour arriver à 6 h : « six heures moins vingt ».",
+          "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante. Dis l’heure suivante avec « moins ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-8b"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-3a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-8b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle phrase dit la même heure que « deux heures trente-cinq » ?",
+          "visualRows": [],
+          "choices": [
+            "deux heures moins vingt-cinq",
+            "trois heures moins vingt-cinq",
+            "trois heures vingt-cinq"
+          ],
+          "answer": "trois heures moins vingt-cinq",
+          "correctFeedback": "Oui, à 2 h 35 il manque 25 minutes pour arriver à 3 h : « trois heures moins vingt-cinq ».",
+          "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante. Dis l’heure suivante avec « moins ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-8c"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5a1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5a3"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5a2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-8c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle phrase dit la même heure que « sept heures cinquante-cinq » ?",
+          "visualRows": [],
+          "choices": [
+            "sept heures moins cinq",
+            "huit heures moins cinq",
+            "huit heures cinq"
+          ],
+          "answer": "huit heures moins cinq",
+          "correctFeedback": "Oui, à 7 h 55 il manque 5 minutes pour arriver à 8 h : « huit heures moins cinq ».",
+          "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante. Dis l’heure suivante avec « moins ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-8d"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-7e3"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-8d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-8d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-8d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-8a"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle phrase dit aussi « quatre heures quarante-cinq » ?",
+          "visualRows": [],
+          "choices": [
+            "cinq heures moins le quart",
+            "quatre heures moins le quart",
+            "cinq heures et quart"
+          ],
+          "answer": "cinq heures moins le quart",
+          "correctFeedback": "Oui, à 4 h 45 il manque un quart d’heure pour arriver à 5 h : « cinq heures moins le quart ».",
+          "retryFeedback": "Cherche combien de minutes manquent pour arriver à l’heure suivante. Dis l’heure suivante avec « moins ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-8e"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1d3"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-8e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1d2"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-8e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-8a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-prompt-8a"
+        },
+        "choice-1": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-8a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-8a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-8a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-right-8a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-hint-8a"
+        }
+      }
+    },
+    {
+      "prompt": "Quel écran montre cinq heures moins vingt ?",
+      "visualRows": [],
+      "choices": ["5:20", "4:40", "5:40"],
+      "answer": "4:40",
+      "correctFeedback": "Oui, à 4:40 il manque 20 minutes pour arriver à 5 h.",
+      "retryFeedback": "Une heure dure 60 minutes. Enlève les minutes qui manquent. L’écran montre encore l’heure d’avant.",
+      "variations": [
+        {
+          "prompt": "Quel écran montre huit heures moins le quart ?",
+          "visualRows": [],
+          "choices": ["7:45", "8:15", "8:45"],
+          "answer": "7:45",
+          "correctFeedback": "Oui, à 7:45 il manque un quart d’heure pour arriver à 8 h.",
+          "retryFeedback": "Une heure dure 60 minutes. Enlève les minutes qui manquent. L’écran montre encore l’heure d’avant.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-9b"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-9b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-9b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-9b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-9b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Quel écran montre trois heures moins dix ?",
+          "visualRows": [],
+          "choices": ["3:10", "2:50", "3:50"],
+          "answer": "2:50",
+          "correctFeedback": "Oui, à 2:50 il manque 10 minutes pour arriver à 3 h.",
+          "retryFeedback": "Une heure dure 60 minutes. Enlève les minutes qui manquent. L’écran montre encore l’heure d’avant.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-9c"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-9c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-9c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-9c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-9c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Quel écran montre sept heures moins vingt-cinq ?",
+          "visualRows": [],
+          "choices": ["6:35", "7:25", "7:35"],
+          "answer": "6:35",
+          "correctFeedback": "Oui, à 6:35 il manque 25 minutes pour arriver à 7 h.",
+          "retryFeedback": "Une heure dure 60 minutes. Enlève les minutes qui manquent. L’écran montre encore l’heure d’avant.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-9d"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-9d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-9d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-9d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-9d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-9a"
+            }
+          }
+        },
+        {
+          "prompt": "Quel écran montre neuf heures moins cinq ?",
+          "visualRows": [],
+          "choices": ["9:05", "8:55", "9:55"],
+          "answer": "8:55",
+          "correctFeedback": "Oui, à 8:55 il manque 5 minutes pour arriver à 9 h.",
+          "retryFeedback": "Une heure dure 60 minutes. Enlève les minutes qui manquent. L’écran montre encore l’heure d’avant.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-9e"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-9e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-9e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-9e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-9e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-9a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-prompt-9a"
+        },
+        "choice-1": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-9a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-9a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-9a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-right-9a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-hint-9a"
+        }
+      }
+    },
+    {
+      "prompt": "Sur cette horloge, chaque petit trait vaut 1 minute. La grande aiguille est 3 traits après le 3. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "six heures trois",
+        "six heures dix-huit",
+        "six heures et quart"
+      ],
+      "answer": "six heures dix-huit",
+      "correctFeedback": "Oui, 15 minutes pour le 3, plus 3 petits traits : 18 minutes.",
+      "retryFeedback": "Compte d’abord de 5 en 5 jusqu’au nombre, puis ajoute les petits traits un par un.",
+      "picture": {
+        "art": "diagrams/horloge-minutes-06-18",
+        "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+      },
+      "variations": [
+        {
+          "prompt": "Ici, chaque petit trait vaut 1 minute. La grande aiguille est 3 traits après le 5. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "deux heures vingt-huit",
+            "deux heures cinq",
+            "deux heures vingt-cinq"
+          ],
+          "answer": "deux heures vingt-huit",
+          "correctFeedback": "Oui, 25 minutes pour le 5, plus 3 petits traits : 28 minutes.",
+          "retryFeedback": "Compte d’abord de 5 en 5 jusqu’au nombre, puis ajoute les petits traits un par un.",
+          "picture": {
+            "art": "diagrams/horloge-minutes-02-28",
+            "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-10b"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-10b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-10b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-10b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-10b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Sur cette horloge, un petit trait vaut 1 minute. La grande aiguille est 3 traits après le 2. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "neuf heures deux",
+            "neuf heures dix",
+            "neuf heures treize"
+          ],
+          "answer": "neuf heures treize",
+          "correctFeedback": "Oui, 10 minutes pour le 2, plus 3 petits traits : 13 minutes.",
+          "retryFeedback": "Compte d’abord de 5 en 5 jusqu’au nombre, puis ajoute les petits traits un par un.",
+          "picture": {
+            "art": "diagrams/horloge-minutes-09-13",
+            "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-10c"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-10c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-10c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-10c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-10c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Sur cette horloge, chaque petit trait vaut 1 minute. La grande aiguille est 1 trait après le 3. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "quatre heures seize",
+            "quatre heures et quart",
+            "quatre heures une"
+          ],
+          "answer": "quatre heures seize",
+          "correctFeedback": "Oui, 15 minutes pour le 3, plus 1 petit trait : 16 minutes.",
+          "retryFeedback": "Compte d’abord de 5 en 5 jusqu’au nombre, puis ajoute les petits traits un par un.",
+          "picture": {
+            "art": "diagrams/horloge-minutes-04-16",
+            "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-10d"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-10d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-1d1"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-10d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-10d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-10a"
+            }
+          }
+        },
+        {
+          "prompt": "Ici, chaque petit trait vaut 1 minute. La grande aiguille est 4 traits après le 3. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "sept heures quinze",
+            "sept heures dix-neuf",
+            "sept heures quatre"
+          ],
+          "answer": "sept heures dix-neuf",
+          "correctFeedback": "Oui, 15 minutes pour le 3, plus 4 petits traits : 19 minutes.",
+          "retryFeedback": "Compte d’abord de 5 en 5 jusqu’au nombre, puis ajoute les petits traits un par un.",
+          "picture": {
+            "art": "diagrams/horloge-minutes-07-19",
+            "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-10e"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-10e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-10e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-10e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-10e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-10a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-prompt-10a"
+        },
+        "choice-1": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-10a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-10a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-1e2"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-right-10a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-hint-10a"
+        }
+      }
+    },
+    {
+      "prompt": "Sur cette horloge, chaque petit trait vaut 1 minute. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "deux heures vingt",
+        "trois heures vingt-trois",
+        "deux heures vingt-trois"
+      ],
+      "answer": "deux heures vingt-trois",
+      "correctFeedback": "Oui, 20 minutes pour le 4, plus 3 petits traits : 23 minutes.",
+      "retryFeedback": "Compte de 5 en 5 jusqu’au dernier nombre que la grande aiguille a passé, puis ajoute les petits traits un par un.",
+      "picture": {
+        "art": "diagrams/horloge-minutes-02-23",
+        "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+      },
+      "variations": [
+        {
+          "prompt": "Ici, chaque petit trait vaut 1 minute. Lis l’heure.",
+          "visualRows": [],
+          "choices": [
+            "sept heures vingt-cinq",
+            "sept heures vingt-sept",
+            "huit heures vingt-sept"
+          ],
+          "answer": "sept heures vingt-sept",
+          "correctFeedback": "Oui, 25 minutes pour le 5, plus 2 petits traits : 27 minutes.",
+          "retryFeedback": "Compte de 5 en 5 jusqu’au dernier nombre que la grande aiguille a passé, puis ajoute les petits traits un par un.",
+          "picture": {
+            "art": "diagrams/horloge-minutes-07-27",
+            "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-11b"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-5b2"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-11b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-11b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-11b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Un petit trait vaut 1 minute sur cette horloge. Quelle heure montre-t-elle ?",
+          "visualRows": [],
+          "choices": [
+            "quatre heures trente-quatre",
+            "quatre heures trente",
+            "cinq heures trente-quatre"
+          ],
+          "answer": "quatre heures trente-quatre",
+          "correctFeedback": "Oui, 30 minutes pour le 6, plus 4 petits traits : 34 minutes.",
+          "retryFeedback": "Compte de 5 en 5 jusqu’au dernier nombre que la grande aiguille a passé, puis ajoute les petits traits un par un.",
+          "picture": {
+            "art": "diagrams/horloge-minutes-04-34",
+            "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-11c"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-11c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-11c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-11c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-11c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Ici, chaque petit trait vaut 1 minute. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "six heures vingt-cinq",
+            "sept heures vingt-six",
+            "six heures vingt-six"
+          ],
+          "answer": "six heures vingt-six",
+          "correctFeedback": "Oui, 25 minutes pour le 5, plus 1 petit trait : 26 minutes.",
+          "retryFeedback": "Compte de 5 en 5 jusqu’au dernier nombre que la grande aiguille a passé, puis ajoute les petits traits un par un.",
+          "picture": {
+            "art": "diagrams/horloge-minutes-06-26",
+            "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-11d"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-11d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-11d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-11d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-11d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-11a"
+            }
+          }
+        },
+        {
+          "prompt": "Sur cette horloge, chaque petit trait vaut 1 minute. Lis l’heure.",
+          "visualRows": [],
+          "choices": [
+            "dix heures trente-deux",
+            "dix heures trente",
+            "onze heures trente-deux"
+          ],
+          "answer": "dix heures trente-deux",
+          "correctFeedback": "Oui, 30 minutes pour le 6, plus 2 petits traits : 32 minutes.",
+          "retryFeedback": "Compte de 5 en 5 jusqu’au dernier nombre que la grande aiguille a passé, puis ajoute les petits traits un par un.",
+          "picture": {
+            "art": "diagrams/horloge-minutes-10-32",
+            "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-11e"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-11e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-11e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-11e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-11e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-11a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-prompt-11a"
+        },
+        "choice-1": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-7c3"
+        },
+        "choice-2": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-11a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-11a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-right-11a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-hint-11a"
+        }
+      }
+    },
+    {
+      "prompt": "Léa regarde cette horloge. Chaque petit trait vaut 1 minute. Quelle heure est-il ?",
+      "visualRows": [],
+      "choices": [
+        "huit heures quarante-sept",
+        "huit heures quarante",
+        "neuf heures quarante-sept"
+      ],
+      "answer": "huit heures quarante-sept",
+      "correctFeedback": "Oui, 45 minutes pour le 9, plus 2 petits traits : 47 minutes.",
+      "retryFeedback": "Lis l’heure que la petite aiguille a dépassée. Compte les minutes de 5 en 5, puis un par un.",
+      "picture": {
+        "art": "diagrams/horloge-minutes-08-47",
+        "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+      },
+      "variations": [
+        {
+          "prompt": "Noa regarde cette horloge. Un petit trait vaut 1 minute. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "cinq heures cinquante",
+            "six heures cinquante-deux",
+            "cinq heures cinquante-deux"
+          ],
+          "answer": "cinq heures cinquante-deux",
+          "correctFeedback": "Oui, 50 minutes pour le 10, plus 2 petits traits : 52 minutes.",
+          "retryFeedback": "Lis l’heure que la petite aiguille a dépassée. Compte les minutes de 5 en 5, puis un par un.",
+          "picture": {
+            "art": "diagrams/horloge-minutes-05-52",
+            "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-12b"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-12b1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-12b2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-12b3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-12b"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Tom regarde cette horloge. Chaque petit trait vaut 1 minute. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "trois heures trente-cinq",
+            "trois heures trente-huit",
+            "quatre heures trente-huit"
+          ],
+          "answer": "trois heures trente-huit",
+          "correctFeedback": "Oui, 35 minutes pour le 7, plus 3 petits traits : 38 minutes.",
+          "retryFeedback": "Lis l’heure que la petite aiguille a dépassée. Compte les minutes de 5 en 5, puis un par un.",
+          "picture": {
+            "art": "diagrams/horloge-minutes-03-38",
+            "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-12c"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-12c1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-12c2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-12c3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-12c"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Max regarde cette horloge. Chaque petit trait vaut 1 minute. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "neuf heures quarante",
+            "neuf heures quarante-trois",
+            "dix heures quarante-trois"
+          ],
+          "answer": "neuf heures quarante-trois",
+          "correctFeedback": "Oui, 40 minutes pour le 8, plus 3 petits traits : 43 minutes.",
+          "retryFeedback": "Lis l’heure que la petite aiguille a dépassée. Compte les minutes de 5 en 5, puis un par un.",
+          "picture": {
+            "art": "diagrams/horloge-minutes-09-43",
+            "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-12d"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-12d1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-12d2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-12d3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-12d"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-12a"
+            }
+          }
+        },
+        {
+          "prompt": "Jade regarde cette horloge. Un petit trait vaut 1 minute. Quelle heure est-il ?",
+          "visualRows": [],
+          "choices": [
+            "une heure cinquante-cinq",
+            "deux heures cinquante-six",
+            "une heure cinquante-six"
+          ],
+          "answer": "une heure cinquante-six",
+          "correctFeedback": "Oui, 55 minutes pour le 11, plus 1 petit trait : 56 minutes.",
+          "retryFeedback": "Lis l’heure que la petite aiguille a dépassée. Compte les minutes de 5 en 5, puis un par un.",
+          "picture": {
+            "art": "diagrams/horloge-minutes-01-56",
+            "description": "Une horloge avec une petite et une grande aiguille, et un petit trait pour chaque minute."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-prompt-12e"
+            },
+            "choice-1": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-12e1"
+            },
+            "choice-2": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-12e2"
+            },
+            "choice-3": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-choice-12e3"
+            },
+            "correctFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-right-12e"
+            },
+            "retryFeedback": {
+              "clip": "game-heure-7-moins-vingt-moins-dix-hint-12a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-prompt-12a"
+        },
+        "choice-1": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-12a1"
+        },
+        "choice-2": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-12a2"
+        },
+        "choice-3": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-choice-12a3"
+        },
+        "correctFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-right-12a"
+        },
+        "retryFeedback": {
+          "clip": "game-heure-7-moins-vingt-moins-dix-hint-12a"
+        }
+      }
+    }
+  ],
+  "story": {
+    "intro": "Aidons l’escargot à lire l’heure juste avant l’heure suivante.",
+    "ending": "Bravo, l’escargot sait lire les heures avec « moins »."
+  },
+  "presentation": {
+    "workedExample": {
+      "clip": "game-heure-7-moins-vingt-moins-dix-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-heure-7-moins-vingt-moins-dix-completion"
+    }
+  }
+}
