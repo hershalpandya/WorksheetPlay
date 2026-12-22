@@ -284,7 +284,9 @@ Recheck any `choice-N` entries if the choice order changes.
 
 The worksheet format allows drafts without recordings. For an agent-led game run, follow the
 [create-game skill](../.agents/skills/create-game/SKILL.md) for required coverage and independent
-review. After clip approval, bundle the MP3 and manifest entry
+review. Item A10 of the
+[pre-publication checklist](pre-publication-checklist.md) says which choices and tiles may stay
+silent. After clip approval, bundle the MP3 and manifest entry
 using [Generate and approve](#generate-and-approve), then rebuild the preview. Approved worksheet
 feedback clips take precedence when automatic audio is enabled. Prompts, choices and completion audio
 play on tap. On narrow matching boards the 🔊 sits below its tile to leave room for the word.

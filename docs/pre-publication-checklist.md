@@ -100,11 +100,14 @@ Every key below is in `presentation` (`prompt`, `choice-1`…, `correctFeedback`
 
 - [ ] **A10** Does every displayed text of the game have a clip key: title, instructions, worked
       example, story lines, completion message, and for each form the prompt, every choice (or tile,
-      basket and card), `correctFeedback` and `retryFeedback`? A choice, tile or card may stay silent
-      only when a recording would mislead: it reads a cut-off word whole and gives the answer
-      away, or every take says something else. Then every choice of that form, or every
-      tile of the matching game, is silent, so a missing 🔊 is no hint; a sorting card may be silent
-      alone. The PR lists the silent texts. Prompts and feedback always have a clip.
+      basket and card), `correctFeedback` and `retryFeedback`? In a tap-to-choose
+      or matching game, a choice or tile may stay silent only when no recording can match it: the
+      voice says the whole word where the screen shows it cut (_journ…_ read as _journaux_), it
+      corrects a deliberate mistake in every take, or no take passes the checks after a second
+      recording with the stronger voice. Then every choice of that form, or every tile of
+      that game, is silent, so a missing 🔊 is no hint. The PR lists the silent texts, and they are
+      exactly the texts without a clip. Everything else, sorting cards and baskets included, has a
+      clip: replace a word the voice cannot say.
 - [ ] **A11** Is each key in the Audio manifest under `clips`, with `<key>.mp3` in the same folder?
 - [ ] **A12** Is `clips.<key>.text` identical, character for character (including U+00A0, U+202F
       and ’), to the Game file's text it is bound to? Look at forms 2 and 3: a clip reused from form

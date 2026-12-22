@@ -55,14 +55,14 @@ public final class SortingBoardScreenTest {
     return rig.activity.getString(R.string.sort_progress, sorted, round.itemCount());
   }
 
+  private static JSONObject syllables() throws Exception {
+    Path source = Path.of("..", "tests", "fixtures", "les-syllabes-a-ranger.json");
+    return new JSONObject(new String(Files.readAllBytes(source), "UTF-8"));
+  }
+
   /** The syllables game with {@code variations} other sets, each with other item texts. */
   private GameDefinition withVariations(int variations) throws Exception {
-    JSONObject data =
-        new JSONObject(
-            new String(
-                Files.readAllBytes(
-                    Path.of("..", "tests", "fixtures", "les-syllabes-a-ranger.json")),
-                "UTF-8"));
+    JSONObject data = syllables();
     JSONArray sets = new JSONArray();
     for (int set = 1; set <= variations; set++) {
       JSONArray items = new JSONArray(data.getJSONArray("items").toString());
@@ -222,12 +222,7 @@ public final class SortingBoardScreenTest {
   @Config(qualifiers = "w1100dp-h800dp-land-hdpi", shadows = ShadowSpeakersAlwaysReady.class)
   @GraphicsMode(GraphicsMode.Mode.NATIVE)
   public void nineCardsAllShowOnTheTabletWithTheirSpeakers() throws Exception {
-    JSONObject data =
-        new JSONObject(
-            new String(
-                Files.readAllBytes(
-                    Path.of("..", "tests", "fixtures", "les-syllabes-a-ranger.json")),
-                "UTF-8"));
+    JSONObject data = syllables();
     data.remove("itemVariations");
     JSONArray items = data.getJSONArray("items");
     for (int i = 0; items.length() < 9; i++) {
