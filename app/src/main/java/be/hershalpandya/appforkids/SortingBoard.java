@@ -66,14 +66,14 @@ final class SortingBoard {
     List<Button> words = new ArrayList<>();
     LinearLayout waiting = new LinearLayout(context);
     waiting.setOrientation(LinearLayout.VERTICAL);
-    // On the tablet every row of up to nine cards shows, so no card hides below the edge.
+    // On the tablet every row of up to nine cards shows, even with words on two lines.
     int rows = (items.size() + perRow - 1) / perRow;
     views.boundedScroll(
         panes.end,
         waiting,
         context.getResources().getConfiguration().screenWidthDp <= 1000
             ? 110
-            : rows <= 2 ? 180 : 240);
+            : rows <= 2 ? 180 : 304);
     for (int i = 0; i < items.size(); i++) {
       if (i % perRow == 0) row = tileRow(waiting);
       int index = i;

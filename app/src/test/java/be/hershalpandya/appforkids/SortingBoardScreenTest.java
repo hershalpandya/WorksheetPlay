@@ -24,6 +24,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
+import org.robolectric.annotation.GraphicsMode;
 
 /** The sorting board on its own, without {@code MainActivity} (#283). */
 @RunWith(RobolectricTestRunner.class)
@@ -217,8 +218,10 @@ public final class SortingBoardScreenTest {
   }
 
   @Test
-  @Config(qualifiers = "w1333dp-h800dp-land-hdpi")
-  public void nineCardsAllShowOnTheTabletWithoutScrolling() throws Exception {
+  // The rig has no side margins, so a narrower screen gives the cards their width on the tablet.
+  @Config(qualifiers = "w1100dp-h800dp-land-hdpi", shadows = ShadowSpeakersAlwaysReady.class)
+  @GraphicsMode(GraphicsMode.Mode.NATIVE)
+  public void nineCardsAllShowOnTheTabletWithTheirSpeakers() throws Exception {
     JSONObject data =
         new JSONObject(
             new String(
@@ -230,6 +233,14 @@ public final class SortingBoardScreenTest {
     for (int i = 0; items.length() < 9; i++) {
       JSONObject item = new JSONObject(items.getJSONObject(i).toString());
       items.put(item.put("text", item.getString("text") + " bis"));
+    }
+    // Short words on two lines beside their 🔊: the tallest rows a board of short cards has.
+    for (int i = 0; i < 9; i++) {
+      JSONObject clip = new JSONObject().put("clip", "game-les-syllabes-a-ranger-item-" + i);
+      items
+          .getJSONObject(i)
+          .put("text", "les pierres " + (char) ('a' + i))
+          .put("presentation", new JSONObject().put("text", clip));
     }
     try (InputStream input = new java.io.ByteArrayInputStream(data.toString().getBytes("UTF-8"))) {
       rig.host.game = GameDefinition.load(input, rig.activity);
