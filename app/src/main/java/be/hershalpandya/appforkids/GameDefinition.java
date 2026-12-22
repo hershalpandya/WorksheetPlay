@@ -363,8 +363,8 @@ final class GameDefinition {
     forms.add(loadItems(data.getJSONArray("items"), baskets, presentationId));
     if (data.has("itemVariations")) {
       JSONArray sets = data.getJSONArray("itemVariations");
-      if (sets.length() == 0 || sets.length() > 2) {
-        throw new JSONException("A sorting game has one or two item variations");
+      if (sets.length() == 0 || sets.length() > MAX_VARIATIONS) {
+        throw new JSONException("A sorting game has one to four item variations");
       }
       for (int i = 0; i < sets.length(); i++) {
         List<Item> form = loadItems(sets.getJSONArray(i), baskets, presentationId);

@@ -119,7 +119,7 @@ for verb practice and the [feedback wording rules](../../../docs/feedback-wordin
   kickoff questions. For tap-to-choose, write the base
   question and two to four variations, with equivalent skill and difficulty. For matching, provide the
   base set and two equally sized `pairVariations` sets with different words. For sorting, provide
-  two `itemVariations` sets with as many items, sorted into the same baskets. The engine picks
+  two to four `itemVariations` sets with as many items, sorted into the same baskets. The engine picks
   forms at random for each new round, per question or per set. Shuffle question order only
   when questions stand alone. Check answer positions across forms and use picture descriptions
   that keep the answer hidden.

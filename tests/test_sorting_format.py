@@ -99,7 +99,7 @@ class SortingFormatTest(unittest.TestCase):
         validate_game(
             self.changed(lambda g: g.update(itemVariations=[other])), "d", self.vocabulary
         )
-        self.refused(self.changed(lambda g: g.update(itemVariations=[])), "one or two sets")
+        self.refused(self.changed(lambda g: g.update(itemVariations=[])), "one to four sets")
         self.refused(
             self.changed(lambda g: g.update(itemVariations=[other[:3] + [other[0]]])),
             "distinct item texts",
@@ -108,6 +108,14 @@ class SortingFormatTest(unittest.TestCase):
             self.changed(lambda g: g.update(itemVariations=[[*other, {**other[0], "text": "9"}]])),
             "as many items",
         )
+        sets = [
+            [{**item, "text": f"{item['text']}{n}"} for item in self.game["items"]]
+            for n in range(1, 6)
+        ]
+        validate_game(
+            self.changed(lambda g: g.update(itemVariations=sets[:4])), "d", self.vocabulary
+        )
+        self.refused(self.changed(lambda g: g.update(itemVariations=sets)), "one to four sets")
         same = [{**item, "text": f" {item['text']} "} for item in reversed(self.game["items"])]
         self.refused(self.changed(lambda g: g.update(itemVariations=[same])), "different items")
         self.refused(

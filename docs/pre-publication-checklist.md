@@ -76,7 +76,8 @@ evidence for what the screen _shows_. Compare the two.
       `$assets/game-archives/$id@<revision>.json` and listed in that folder's `index.json`
       ([developing](agents/developing.md#saved-places-across-releases))? Skip for a new game.
 - [ ] **A3** Does every question have at least three forms (itself plus two to four `variations`), every matching game
-      two `pairVariations` of equal size, every sorting game two `itemVariations` of equal size
+      two `pairVariations` of equal size, every sorting game two to four
+      `itemVariations` of equal size
       ([game mechanics](game-mechanics.md))?
 - [ ] **A4** Do the forms of one question test the same skill at the same difficulty? Read them all
       side by side; a form that is easier, harder or about another skill is a **no**.

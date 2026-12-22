@@ -11,6 +11,10 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Random;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -45,6 +49,77 @@ public final class SortingBoardScreenTest {
 
   private String progress(int sorted) {
     return rig.activity.getString(R.string.sort_progress, sorted, round.itemCount());
+  }
+
+  /** The syllables game with {@code variations} other sets, each with other item texts. */
+  private GameDefinition withVariations(int variations) throws Exception {
+    JSONObject data =
+        new JSONObject(
+            new String(
+                Files.readAllBytes(
+                    Path.of("..", "tests", "fixtures", "les-syllabes-a-ranger.json")),
+                "UTF-8"));
+    JSONArray sets = new JSONArray();
+    for (int set = 1; set <= variations; set++) {
+      JSONArray items = new JSONArray(data.getJSONArray("items").toString());
+      for (int i = 0; i < items.length(); i++) {
+        JSONObject item = items.getJSONObject(i);
+        item.put("text", item.getString("text") + set);
+      }
+      sets.put(items);
+    }
+    data.put("itemVariations", sets);
+    try (InputStream input = new java.io.ByteArrayInputStream(data.toString().getBytes("UTF-8"))) {
+      return GameDefinition.load(input, rig.activity);
+    }
+  }
+
+  @Test
+  public void aSortingGameHasOneToFourItemVariations() throws Exception {
+    assertEquals(2, withVariations(1).itemForms.size());
+    assertEquals(5, withVariations(4).itemForms.size());
+    assertThrows(JSONException.class, () -> withVariations(5));
+    assertThrows(JSONException.class, () -> withVariations(0));
+  }
+
+  @Test
+  public void aSavedRoundOnTheFifthSetRestores() throws Exception {
+    GameDefinition five = withVariations(4);
+    Random chosen =
+        new Random() {
+          @Override
+          public int nextInt(int bound) {
+            return bound - 1;
+          }
+        };
+    Random before = GameRound.shuffler;
+    GameRound.shuffler = chosen;
+    SortingRound started;
+    try {
+      started = (SortingRound) Round.start(five);
+    } finally {
+      GameRound.shuffler = before;
+    }
+    assertEquals(4, started.variant());
+
+    ExerciseProgress saved = ExerciseProgress.fromJson(started.progress().toJson());
+    SortingRound restored = (SortingRound) Round.resume(five, saved);
+
+    assertNotNull(restored);
+    assertEquals(4, restored.variant());
+    assertEquals(five.itemForms.get(4).get(0).text, restored.items().get(0).text);
+    // A game that lost its fifth set no longer fits the saved place.
+    assertNull(Round.resume(withVariations(3), saved));
+  }
+
+  @Test
+  public void aSavedRoundOnASixthSetIsRefused() throws Exception {
+    String json = round.progress().toJson().toString();
+    JSONObject place = new JSONObject(json);
+    place.put("variants", new JSONArray().put(5));
+    assertThrows(JSONException.class, () -> ExerciseProgress.fromJson(place));
+    place.put("variants", new JSONArray().put(4));
+    assertNotNull(ExerciseProgress.fromJson(place));
   }
 
   @Test
