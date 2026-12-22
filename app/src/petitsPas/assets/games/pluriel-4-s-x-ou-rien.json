@@ -2,12 +2,12 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "pluriel-4-s-x-ou-rien",
-  "revision": 4,
+  "revision": 5,
   "year": "P3",
   "type": "sorting",
   "title": "Le pluriel 4 : s, x ou rien ?",
   "objective": "Range chaque nom au singulier dans le panier qui dit comment il s’écrit au pluriel, en regardant bien la fin du mot.",
-  "instructions": "Touche un nom, puis le panier qui dit comment l’écrire au pluriel. Regarde la fin du mot. Après -eau, -au ou -eu, c’est le plus souvent x. S’il y a déjà s, x ou z au bout, on garde le mot tel quel. Sinon, c’est le plus souvent s.",
+  "instructions": "Touche un nom, puis le panier qui dit comment l’écrire au pluriel. Regarde la fin du mot. Après -eau, après -au et après -eu, c’est le plus souvent x. S’il y a déjà s, x ou z au bout, on garde le mot tel quel. Sinon, c’est le plus souvent s.",
   "workedExample": "Exemple : un râteau va dans le panier « on ajoute x », car il finit par -eau : des râteaux.",
   "completionMessage": "Bravo, tu as rangé tous les noms !",
   "baskets": [
@@ -75,7 +75,7 @@
       "text": "un stylo",
       "basket": "on ajoute s",
       "correctFeedback": "Oui ! Un stylo, des stylos. Tu as regardé la fin : -o, donc on ajoute s.",
-      "retryFeedback": "Regarde la fin du mot « stylo » : -o. Est-ce une des fins -eau, -au ou -eu ?",
+      "retryFeedback": "Le mot « stylo » finit par la lettre o. Quelle lettre faut-il ajouter au pluriel ?",
       "presentation": {
         "text": {
           "clip": "game-pluriel-4-s-x-ou-rien-clip-8e43091725"
@@ -84,7 +84,7 @@
           "clip": "game-pluriel-4-s-x-ou-rien-clip-33ebaa6541"
         },
         "retryFeedback": {
-          "clip": "game-pluriel-4-s-x-ou-rien-clip-3de96912e9"
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-97babb1969"
         }
       }
     },
@@ -109,7 +109,7 @@
       "text": "une queue",
       "basket": "on ajoute s",
       "correctFeedback": "Oui ! Une queue, des queues. Tu as regardé la fin : -ue, donc on ajoute s.",
-      "retryFeedback": "Regarde la fin du mot « queue » : -ue. Est-ce une des fins -eau, -au ou -eu ?",
+      "retryFeedback": "Le mot « queue » finit par la lettre e. Quelle lettre faut-il ajouter au pluriel ?",
       "presentation": {
         "text": {
           "clip": "game-pluriel-4-s-x-ou-rien-clip-5b594f91c8"
@@ -118,7 +118,7 @@
           "clip": "game-pluriel-4-s-x-ou-rien-clip-7b35cc7fea"
         },
         "retryFeedback": {
-          "clip": "game-pluriel-4-s-x-ou-rien-clip-27e15dc257"
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-31248f4ef4"
         }
       }
     },
@@ -160,7 +160,7 @@
       "text": "un ballon",
       "basket": "on ajoute s",
       "correctFeedback": "Oui ! Un ballon, des ballons. Tu as regardé la fin : -on, donc on ajoute s.",
-      "retryFeedback": "Regarde la fin du mot « ballon » : -on. Est-ce une des fins -eau, -au ou -eu ?",
+      "retryFeedback": "Le mot « ballon » finit par la lettre n. Quelle lettre faut-il ajouter au pluriel ?",
       "presentation": {
         "text": {
           "clip": "game-pluriel-4-s-x-ou-rien-clip-d832410470"
@@ -169,7 +169,7 @@
           "clip": "game-pluriel-4-s-x-ou-rien-clip-6f8d4b023d"
         },
         "retryFeedback": {
-          "clip": "game-pluriel-4-s-x-ou-rien-clip-f3c722ad32"
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-f68457cf7b"
         }
       }
     },
@@ -197,7 +197,7 @@
         "text": "une roue",
         "basket": "on ajoute s",
         "correctFeedback": "Oui ! Une roue, des roues. Tu as regardé la fin : -ue, donc on ajoute s.",
-        "retryFeedback": "Regarde la fin du mot « roue » : -ue. Est-ce une des fins -eau, -au ou -eu ?",
+        "retryFeedback": "Le mot « roue » finit par la lettre e. Quelle lettre faut-il ajouter au pluriel ?",
         "presentation": {
           "text": {
             "clip": "game-pluriel-4-s-x-ou-rien-clip-60df0c4527"
@@ -206,7 +206,7 @@
             "clip": "game-pluriel-4-s-x-ou-rien-clip-275ab2b04b"
           },
           "retryFeedback": {
-            "clip": "game-pluriel-4-s-x-ou-rien-clip-695d178791"
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-4fae04d37c"
           }
         }
       },
@@ -248,7 +248,7 @@
         "text": "un piano",
         "basket": "on ajoute s",
         "correctFeedback": "Oui ! Un piano, des pianos. Tu as regardé la fin : -o, donc on ajoute s.",
-        "retryFeedback": "Regarde la fin du mot « piano » : -o. Est-ce une des fins -eau, -au ou -eu ?",
+        "retryFeedback": "Le mot « piano » finit par la lettre o. Quelle lettre faut-il ajouter au pluriel ?",
         "presentation": {
           "text": {
             "clip": "game-pluriel-4-s-x-ou-rien-clip-7881b640cc"
@@ -257,7 +257,7 @@
             "clip": "game-pluriel-4-s-x-ou-rien-clip-aa24dda0e6"
           },
           "retryFeedback": {
-            "clip": "game-pluriel-4-s-x-ou-rien-clip-f9808056a3"
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-fa4b02d061"
           }
         }
       },
@@ -299,7 +299,7 @@
         "text": "un nid",
         "basket": "on ajoute s",
         "correctFeedback": "Oui ! Un nid, des nids. Tu as regardé la fin : -d, donc on ajoute s.",
-        "retryFeedback": "Regarde la fin du mot « nid » : -d. Est-ce une des fins -eau, -au ou -eu ?",
+        "retryFeedback": "Le mot « nid » finit par la lettre d. Quelle lettre faut-il ajouter au pluriel ?",
         "presentation": {
           "text": {
             "clip": "game-pluriel-4-s-x-ou-rien-clip-6b0d283ae9"
@@ -308,7 +308,7 @@
             "clip": "game-pluriel-4-s-x-ou-rien-clip-bfa3ef39c1"
           },
           "retryFeedback": {
-            "clip": "game-pluriel-4-s-x-ou-rien-clip-31e0ba057b"
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-77727436fb"
           }
         }
       },
@@ -386,7 +386,7 @@
         "text": "un vélo",
         "basket": "on ajoute s",
         "correctFeedback": "Oui ! Un vélo, des vélos. Tu as regardé la fin : -o, donc on ajoute s.",
-        "retryFeedback": "Regarde la fin du mot « vélo » : -o. Est-ce une des fins -eau, -au ou -eu ?",
+        "retryFeedback": "Le mot « vélo » finit par la lettre o. Quelle lettre faut-il ajouter au pluriel ?",
         "presentation": {
           "text": {
             "clip": "game-pluriel-4-s-x-ou-rien-clip-dd22e0216f"
@@ -395,7 +395,7 @@
             "clip": "game-pluriel-4-s-x-ou-rien-clip-0cebbb4511"
           },
           "retryFeedback": {
-            "clip": "game-pluriel-4-s-x-ou-rien-clip-8399f415e6"
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-a90a0e1f63"
           }
         }
       },
@@ -437,7 +437,7 @@
         "text": "un sac",
         "basket": "on ajoute s",
         "correctFeedback": "Oui ! Un sac, des sacs. Tu as regardé la fin : -c, donc on ajoute s.",
-        "retryFeedback": "Regarde la fin du mot « sac » : -c. Est-ce une des fins -eau, -au ou -eu ?",
+        "retryFeedback": "Le mot « sac » finit par la lettre c. Quelle lettre faut-il ajouter au pluriel ?",
         "presentation": {
           "text": {
             "clip": "game-pluriel-4-s-x-ou-rien-clip-b48c69f202"
@@ -446,7 +446,7 @@
             "clip": "game-pluriel-4-s-x-ou-rien-clip-a8f01d70ad"
           },
           "retryFeedback": {
-            "clip": "game-pluriel-4-s-x-ou-rien-clip-1a3ca770c5"
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-636bd6093e"
           }
         }
       },
@@ -454,7 +454,7 @@
         "text": "une école",
         "basket": "on ajoute s",
         "correctFeedback": "Oui ! Une école, des écoles. Tu as regardé la fin : -e, donc on ajoute s.",
-        "retryFeedback": "Regarde la fin du mot « école » : -e. Est-ce une des fins -eau, -au ou -eu ?",
+        "retryFeedback": "Le mot « école » finit par la lettre e. Quelle lettre faut-il ajouter au pluriel ?",
         "presentation": {
           "text": {
             "clip": "game-pluriel-4-s-x-ou-rien-clip-bdab960204"
@@ -463,7 +463,7 @@
             "clip": "game-pluriel-4-s-x-ou-rien-clip-c51fc2c98f"
           },
           "retryFeedback": {
-            "clip": "game-pluriel-4-s-x-ou-rien-clip-7405e5a7a2"
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-14e9aee61b"
           }
         }
       },
@@ -541,7 +541,7 @@
         "text": "un robot",
         "basket": "on ajoute s",
         "correctFeedback": "Oui ! Un robot, des robots. Tu as regardé la fin : -ot, donc on ajoute s.",
-        "retryFeedback": "Regarde la fin du mot « robot » : -ot. Est-ce une des fins -eau, -au ou -eu ?",
+        "retryFeedback": "Le mot « robot » finit par la lettre t. Quelle lettre faut-il ajouter au pluriel ?",
         "presentation": {
           "text": {
             "clip": "game-pluriel-4-s-x-ou-rien-clip-9f659fe9e2"
@@ -550,7 +550,7 @@
             "clip": "game-pluriel-4-s-x-ou-rien-clip-2c0f59001f"
           },
           "retryFeedback": {
-            "clip": "game-pluriel-4-s-x-ou-rien-clip-6577b2ad36"
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-33d5314bd4"
           }
         }
       },
@@ -575,7 +575,7 @@
         "text": "une rue",
         "basket": "on ajoute s",
         "correctFeedback": "Oui ! Une rue, des rues. Tu as regardé la fin : -ue, donc on ajoute s.",
-        "retryFeedback": "Regarde la fin du mot « rue » : -ue. Est-ce une des fins -eau, -au ou -eu ?",
+        "retryFeedback": "Le mot « rue » finit par la lettre e. Quelle lettre faut-il ajouter au pluriel ?",
         "presentation": {
           "text": {
             "clip": "game-pluriel-4-s-x-ou-rien-clip-c659a51b3b"
@@ -584,7 +584,7 @@
             "clip": "game-pluriel-4-s-x-ou-rien-clip-101095a0e6"
           },
           "retryFeedback": {
-            "clip": "game-pluriel-4-s-x-ou-rien-clip-fc71961462"
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-f422c63eaf"
           }
         }
       },
@@ -609,7 +609,7 @@
         "text": "une fourmi",
         "basket": "on ajoute s",
         "correctFeedback": "Oui ! Une fourmi, des fourmis. Tu as regardé la fin : -i, donc on ajoute s.",
-        "retryFeedback": "Regarde la fin du mot « fourmi » : -i. Est-ce une des fins -eau, -au ou -eu ?",
+        "retryFeedback": "Le mot « fourmi » finit par la lettre i. Quelle lettre faut-il ajouter au pluriel ?",
         "presentation": {
           "text": {
             "clip": "game-pluriel-4-s-x-ou-rien-clip-cdfbb0eb0e"
@@ -618,7 +618,7 @@
             "clip": "game-pluriel-4-s-x-ou-rien-clip-5cb7526690"
           },
           "retryFeedback": {
-            "clip": "game-pluriel-4-s-x-ou-rien-clip-b378551bb4"
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-5248b29e60"
           }
         }
       },
@@ -662,7 +662,7 @@
         "text": "un pot",
         "basket": "on ajoute s",
         "correctFeedback": "Oui ! Un pot, des pots. Tu as regardé la fin : -ot, donc on ajoute s.",
-        "retryFeedback": "Regarde la fin du mot « pot » : -ot. Est-ce une des fins -eau, -au ou -eu ?",
+        "retryFeedback": "Le mot « pot » finit par la lettre t. Quelle lettre faut-il ajouter au pluriel ?",
         "presentation": {
           "text": {
             "clip": "game-pluriel-4-s-x-ou-rien-clip-4b8e75bff5"
@@ -671,7 +671,7 @@
             "clip": "game-pluriel-4-s-x-ou-rien-clip-dcb4ad9815"
           },
           "retryFeedback": {
-            "clip": "game-pluriel-4-s-x-ou-rien-clip-c9920bea61"
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-b637d5fdea"
           }
         }
       },
@@ -713,7 +713,7 @@
         "text": "un sirop",
         "basket": "on ajoute s",
         "correctFeedback": "Oui ! Un sirop, des sirops. Tu as regardé la fin : -op, donc on ajoute s.",
-        "retryFeedback": "Regarde la fin du mot « sirop » : -op. Est-ce une des fins -eau, -au ou -eu ?",
+        "retryFeedback": "Le mot « sirop » finit par la lettre p. Quelle lettre faut-il ajouter au pluriel ?",
         "presentation": {
           "text": {
             "clip": "game-pluriel-4-s-x-ou-rien-clip-b9f56c28dd"
@@ -722,7 +722,7 @@
             "clip": "game-pluriel-4-s-x-ou-rien-clip-6a0073b613"
           },
           "retryFeedback": {
-            "clip": "game-pluriel-4-s-x-ou-rien-clip-94ac0cbd5a"
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-ee55836dd0"
           }
         }
       },
@@ -781,7 +781,7 @@
         "text": "un lac",
         "basket": "on ajoute s",
         "correctFeedback": "Oui ! Un lac, des lacs. Tu as regardé la fin : -c, donc on ajoute s.",
-        "retryFeedback": "Regarde la fin du mot « lac » : -c. Est-ce une des fins -eau, -au ou -eu ?",
+        "retryFeedback": "Le mot « lac » finit par la lettre c. Quelle lettre faut-il ajouter au pluriel ?",
         "presentation": {
           "text": {
             "clip": "game-pluriel-4-s-x-ou-rien-clip-b452fcdc38"
@@ -790,7 +790,7 @@
             "clip": "game-pluriel-4-s-x-ou-rien-clip-cab3060c87"
           },
           "retryFeedback": {
-            "clip": "game-pluriel-4-s-x-ou-rien-clip-a07e1408ef"
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-42793bbe0e"
           }
         }
       },

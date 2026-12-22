@@ -2,13 +2,13 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "pluriel-5-al-aux-et-compagnie",
-  "revision": 3,
+  "revision": 4,
   "year": "P4",
   "type": "matching",
   "title": "Le pluriel 5 : -al, -aux et compagnie",
   "objective": "Trouve la bonne fin du pluriel de chaque nom.",
-  "instructions": "Touche un mot à gauche, puis la fin de son pluriel à droite. Un nom en -al finit en général par -aux au pluriel. Après -eau ou -eu, on ajoute le plus souvent x. Quand le s est déjà là, on n’ajoute rien. Pour beaucoup d’autres noms, on ajoute s.",
-  "workedExample": "Exemple : un hôpital, des hôpit… → …aux. On lit : des hôpitaux.",
+  "instructions": "Touche un mot à gauche, puis la fin de son pluriel à droite. Un nom en -al finit en général par -aux au pluriel. Après -eau et après -eu, on ajoute le plus souvent x. Quand le s est déjà là, on n’ajoute rien. Pour beaucoup d’autres noms, on ajoute s.",
+  "workedExample": "Exemple : un hôpital, des hôpitaux. La fin -al devient -aux.",
   "completionMessage": "Bravo, tu as trouvé la fin de chaque pluriel !",
   "classification": [
     {

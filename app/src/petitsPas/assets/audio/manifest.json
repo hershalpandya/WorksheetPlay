@@ -189592,7 +189592,7 @@
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -189603,19 +189603,21 @@
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "by": "Hershal Pandya",
         "date": "2026-12-22",
-        "sha256": "0251f6d0f371d7bb43e765722265f36fbcd19940772bd30789867859e8eb0928",
+        "sha256": "5bc169d0f1eb158ef76b4b9f28f2ddb6b159052927e702a6aebb9ba0bbb2d088",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
           "heard": "fr",
           "date": "2026-12-22",
-          "check": "spoken-words-v2"
+          "check": "spoken-words-v2",
+          "status": "ambiguous-short-word",
+          "note": "The unhinted model heard the letter « c », which sounds the same as « ces ». The parent listened and chose this take."
         }
       }
     },
@@ -195816,7 +195818,7 @@
       }
     },
     "game-pluriel-4-s-x-ou-rien-instructions": {
-      "text": "Touche un nom, puis le panier qui dit comment l’écrire au pluriel. Regarde la fin du mot. Après -eau, -au ou -eu, c’est le plus souvent x. S’il y a déjà s, x ou z au bout, on garde le mot tel quel. Sinon, c’est le plus souvent s.",
+      "text": "Touche un nom, puis le panier qui dit comment l’écrire au pluriel. Regarde la fin du mot. Après -eau, après -au et après -eu, c’est le plus souvent x. S’il y a déjà s, x ou z au bout, on garde le mot tel quel. Sinon, c’est le plus souvent s.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -195827,7 +195829,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Touche un nom, puis le panier qui dit comment l’écrire au pluriel. Regarde la fin du mot. Après -eau, -au ou -eu, c’est le plus souvent x. S’il y a déjà s, x ou z au bout, on garde le mot tel quel. Sinon, c’est le plus souvent s.",
+        "text": "Touche un nom, puis le panier qui dit comment l’écrire au pluriel. Regarde la fin du mot. Après -eau, après -au et après -eu, c’est le plus souvent x. S’il y a déjà s, x ou z au bout, on garde le mot tel quel. Sinon, c’est le plus souvent s.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -195839,7 +195841,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "15a98c1387f242ba5afea44d573f0f7fd99de0959aedfd0f159d1ca58bdb546b",
+        "sha256": "22960e4beb3d586cd7a34fce153bb3e53cf09438aa1ba30186b3361b31524863",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -195856,7 +195858,7 @@
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -195867,16 +195869,16 @@
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "f62a6c570725c090d407550edb7626518be26f3a9acb29b6cb8448c45f7947ed",
+        "sha256": "67de1ee642f52cea1c2a9174d0fac4ffc440907ce345e8a3897d9f44e9eb6fe5",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -196125,7 +196127,7 @@
       "text": "Oui ! Un gâteau, des gâteaux. Tu as regardé la fin : -eau.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
+        "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -196136,7 +196138,7 @@
         "text": "Oui ! Un gâteau, des gâteaux. Tu as regardé la fin : -eau.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
+          "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -196145,7 +196147,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "8b7a3faf855086e635ed527d32690abdbdb61201bd89ac76c3557388121a84db",
+        "sha256": "ca784e6caf198a091adb13dc1d902956229920dc95c0c842a02c145459bae5c6",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -196179,7 +196181,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "772770229b5d8be2fc432f31bfd3ad69340c9011d1171cec337b7fc6867add7f",
+        "sha256": "f5d712d43c6e4c24a347d1bc284fd84137ad677d72e4c9dc2a4d001d39130335",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -196359,40 +196361,6 @@
         }
       }
     },
-    "game-pluriel-4-s-x-ou-rien-clip-3de96912e9": {
-      "text": "Regarde la fin du mot « stylo » : -o. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde la fin du mot « stylo » : -o. Est-ce une des fins -eau, -au ou -eu ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "d72bb262afee394f7222be9cbd68ac4767ca753fddd81fb72fefc7304fd5df08",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-pluriel-4-s-x-ou-rien-clip-ba279fd404": {
       "text": "un jeu",
       "settings": {
@@ -196451,7 +196419,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "902e62b05d537f6790b69e0b7b2ba633267f2d8f54cf1c77c4da90ab205f0066",
+        "sha256": "487f99034ec74c37d66d6469be54291ec8c09c8a0bdf524d8ee41c902367928f",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -196485,7 +196453,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "39b1f60d8bdff56e764edd24f5c25ca34c043b14f3fbfae8a3b44093ac14e005",
+        "sha256": "1f02270737b91249758ec37709a1428934851927807ede0e416a22e89a227fc6",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -196533,40 +196501,6 @@
       "text": "Oui ! Une queue, des queues. Tu as regardé la fin : -ue, donc on ajoute s.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui ! Une queue, des queues. Tu as regardé la fin : -ue, donc on ajoute s.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "b6b6a246997a2e54a0a9e800af5690a3b4692a94ad1507301356aa6078c737e4",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-pluriel-4-s-x-ou-rien-clip-27e15dc257": {
-      "text": "Regarde la fin du mot « queue » : -ue. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
@@ -196575,7 +196509,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Regarde la fin du mot « queue » : -ue. Est-ce une des fins -eau, -au ou -eu ?",
+        "text": "Oui ! Une queue, des queues. Tu as regardé la fin : -ue, donc on ajoute s.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -196587,7 +196521,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "655362ca69dbda3f8a4ed8e0dcd1e2a5e7b08f84740a3f011f2083843c625c22",
+        "sha256": "aceef90810a5c1fe676b7ac7ddd3883f9f3644ba6a33282d038ee86739814e97",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -196757,7 +196691,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "040138507743923102912025425140bbc26cf03e69e35758b69b34db149368b6",
+        "sha256": "b086141eb25d354fbf73283e2d65d4301f542906865671293c560805c9393940",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -196791,7 +196725,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "680001f9c070372b644cea533e208ff9db68e897af6f0df548750513be3644fb",
+        "sha256": "0c53bb6c829ced0147aa8646f9018b8f654ee98a4b9e11d78cc81b51e319a987",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -196842,7 +196776,7 @@
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -196853,50 +196787,16 @@
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "6176c905157706a42926a9b6ac291653410c93b2380af8db203a40cfaac1d2d3",
+        "sha256": "b79f812784ea2ec9c03a63c0f7952bebed7e593d123a9c86690bceb45d9c17f0",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-pluriel-4-s-x-ou-rien-clip-f3c722ad32": {
-      "text": "Regarde la fin du mot « ballon » : -on. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde la fin du mot « ballon » : -on. Est-ce une des fins -eau, -au ou -eu ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "1dff63945ce4134e7a2c9df2ec0dcd870770e6321ec0e52f8dca4ce56f97cb38",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -197063,41 +196963,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "ea3e220f4925f7edc1a7ace12f19184de6174603517c8ba3570057dbfc6806e4",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-pluriel-4-s-x-ou-rien-clip-695d178791": {
-      "text": "Regarde la fin du mot « roue » : -ue. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde la fin du mot « roue » : -ue. Est-ce une des fins -eau, -au ou -eu ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "810df35f1b7b16d11d9a9122c975d5faafa3fda1a9824dee4d1748984cd6c721",
+        "sha256": "09c4291b22fbe52f47e7fc200eb2fdf3a01871338f701c0f312d53d4bb016bca",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -197165,7 +197031,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "7b34f64f8fad99c62a181455f57631c4e164e03c101b96a9c33858558c528992",
+        "sha256": "d2250c91d41de9be50435a1610ccffebf1bea9ad146844a82fcab560516713a7",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -197199,7 +197065,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "e4c2f03d08c28122445e7f3e43d7f7d888931cc02beff6103771ab801fe8e8e4",
+        "sha256": "d2ab1e99b5d42c0e6feb553b272881b542e1b4254ba4ce84a94c1117f67a6c29",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -197277,40 +197143,6 @@
         }
       }
     },
-    "game-pluriel-4-s-x-ou-rien-clip-f9808056a3": {
-      "text": "Regarde la fin du mot « piano » : -o. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde la fin du mot « piano » : -o. Est-ce une des fins -eau, -au ou -eu ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "d1311a40ba91f66866adcbfcd9fbfb054aa1e03313c55b41a543f267c9fb418b",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-pluriel-4-s-x-ou-rien-clip-f68220425c": {
       "text": "un cheveu",
       "settings": {
@@ -197349,10 +197181,10 @@
       "text": "Oui ! Un cheveu, des cheveux. Tu as regardé la fin : -eu.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
+        "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -197360,16 +197192,16 @@
         "text": "Oui ! Un cheveu, des cheveux. Tu as regardé la fin : -eu.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
+          "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "89c7a028d9574529d012ef8f1fb8171bddd4e664583b8f0f4b0fb067b0892ac5",
+        "sha256": "317708dc24d34d63e004542cd9f7c5d3b1619c1c8188c374519f04ddcbf78823",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
@@ -197386,7 +197218,7 @@
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -197397,13 +197229,13 @@
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "0c679bf8bb2f0ba7ac32f809473d8211359063b236048792039c4c51200f10c3",
+        "sha256": "b96b4c913909f58fb0f3f26a1fc937f4cb75f13c7fe948b7b429928ea151256e",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -197583,40 +197415,6 @@
         }
       }
     },
-    "game-pluriel-4-s-x-ou-rien-clip-31e0ba057b": {
-      "text": "Regarde la fin du mot « nid » : -d. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde la fin du mot « nid » : -d. Est-ce une des fins -eau, -au ou -eu ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "586d575c5bc532b0de423a7ffe1cacb72b0d4827db9a986389aa74e2aa4911b7",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-pluriel-4-s-x-ou-rien-clip-db66f36387": {
       "text": "un repas",
       "settings": {
@@ -197777,7 +197575,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "ab2a526e5d18a1dac52a5513c392baea9d0e8d9d249f50ffad93ab5db5cf8446",
+        "sha256": "56c2e45daaf1fc380168ff77810e477c57430444ac00f0f7c98b22dae010074f",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -197811,7 +197609,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "ab299b4939441ef31e9045a9dc0e69a7afd7b5d38db77e80ee1db5b48817646e",
+        "sha256": "b37bde54d620acaaaa21568e10884c8333e3e568568367c6639eca520a2c856f",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -197961,10 +197759,10 @@
       "text": "Oui ! Un manteau, des manteaux. Tu as regardé la fin : -eau.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
+        "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -197972,16 +197770,16 @@
         "text": "Oui ! Un manteau, des manteaux. Tu as regardé la fin : -eau.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
+          "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "a5317f1dee841184c1a22f76eab6de403332cedaad21b6827046070f91499049",
+        "sha256": "841add121543c3760783a60b966ff6686e83c7ae151b32d55dc5d16a773a3b7e",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -197998,7 +197796,7 @@
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -198009,16 +197807,16 @@
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "8c378f2ebbc6c8673a98e823fd7d5abd26f2746e88ded26d50d6422b78099cfc",
+        "sha256": "79b53fe4bde7a4377641f9bc76adcf4ba90777071d5eac256973c95749265d2f",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -198084,40 +197882,6 @@
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
         "sha256": "08514e889aa46648a0db35c79bd9374858746df1f040ac93f1dbb72897138d51",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-pluriel-4-s-x-ou-rien-clip-8399f415e6": {
-      "text": "Regarde la fin du mot « vélo » : -o. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde la fin du mot « vélo » : -o. Est-ce une des fins -eau, -au ou -eu ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "73d242678c5c03ab2ed36714b07b40b2fb3fad6efc196b964e39b30f2a5d7a2e",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -198267,10 +198031,10 @@
       "text": "Oui ! Un neveu, des neveux. Tu as regardé la fin : -eu.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -198278,16 +198042,16 @@
         "text": "Oui ! Un neveu, des neveux. Tu as regardé la fin : -eu.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "a2937028c8b43c8671486e9006c7669e86eade4a7f29c01bab175a082d0dc574",
+        "sha256": "9fbcf0033670af34898de7e0761ea24986f2d17126f000abc7aa7e801cd5094b",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -198321,7 +198085,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "afc32b252c4c96c45eb3b9dda1bf53baad7e41bdb5fbeab7c0f6c2e03226c4ee",
+        "sha256": "a992a804090442c298212b447aa505cb416b9ad5cdf04f946c18ff936cfd874f",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -198399,40 +198163,6 @@
         }
       }
     },
-    "game-pluriel-4-s-x-ou-rien-clip-1a3ca770c5": {
-      "text": "Regarde la fin du mot « sac » : -c. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde la fin du mot « sac » : -c. Est-ce une des fins -eau, -au ou -eu ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "4ecbe15228b746cf36a69788692825708eab0317840ca0b8111448142dc1ef1c",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-pluriel-4-s-x-ou-rien-clip-bdab960204": {
       "text": "une école",
       "settings": {
@@ -198501,40 +198231,6 @@
         }
       }
     },
-    "game-pluriel-4-s-x-ou-rien-clip-7405e5a7a2": {
-      "text": "Regarde la fin du mot « école » : -e. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde la fin du mot « école » : -e. Est-ce une des fins -eau, -au ou -eu ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "8ad1654ae46caf1c015aea24d3f661d5c74b4880b823e8ae4c279be742f304d0",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-pluriel-4-s-x-ou-rien-clip-9b49ef21f3": {
       "text": "un couteau",
       "settings": {
@@ -198573,7 +198269,7 @@
       "text": "Oui ! Un couteau, des couteaux. Tu as regardé la fin : -eau.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
+        "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -198584,7 +198280,7 @@
         "text": "Oui ! Un couteau, des couteaux. Tu as regardé la fin : -eau.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
+          "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -198593,10 +198289,10 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "fa67b9a355270e7797352b2b31971ae2f20da44e4063c6a78582d70a178e68b9",
+        "sha256": "be2a1b67bf55aeeea1f22099633c76640a5ccb26ae64d5262e1bdbf88a5123a6",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -198610,7 +198306,7 @@
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -198621,13 +198317,13 @@
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "9e626c10eb055c67c781faaffb7b86549bab1b351ab9443a6b044de28ca4a4cc",
+        "sha256": "c2ae849d120cee0987887e0fdd014e0945aea0057ddbd8d608cd0cec63a03a9f",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -198879,10 +198575,10 @@
       "text": "Oui ! Un rideau, des rideaux. Tu as regardé la fin : -eau.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
+        "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -198890,16 +198586,16 @@
         "text": "Oui ! Un rideau, des rideaux. Tu as regardé la fin : -eau.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
+          "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "eea0d2863ff3a8fe189bf3a21b0424925d03237c50d3320f5b8428644539e30e",
+        "sha256": "06a6325d66744cabbb1d07cb9fdb9a1baf84177d686f9283e2a046dcd5dc5ac5",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -198933,7 +198629,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "931a7b97fc2aeef22b62a2d391b0756f2dc8970e6698fb3a3714d67ca4a9d201",
+        "sha256": "15715a3c1dc948cf55f9e0db232c25e874730aeb3607044530ee70bf9cad97f4",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -199001,44 +198697,10 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "8ce49dc2113dfa7a8cbf293a706929ce8627cfd320d826a543a0aff91f2351bb",
+        "sha256": "7eb15698064f31e0741927739e432c5170d26d4e2b1157e29c4d1238f40e06dd",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-pluriel-4-s-x-ou-rien-clip-6577b2ad36": {
-      "text": "Regarde la fin du mot « robot » : -ot. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde la fin du mot « robot » : -ot. Est-ce une des fins -eau, -au ou -eu ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "6b7b62485412e499a24af4a35d3c8b88602e5f47a9641f7e0b15655c50e9ec14",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -199086,7 +198748,7 @@
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -199097,16 +198759,16 @@
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "b88b9b662b5a0e1c0e45480ab700e88c263928848635f2624dea69d72c69fc95",
+        "sha256": "2d9a0b7cebe0ce8d912d337453987edf5fa3817168273a0962795e54c80dafb1",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -199137,7 +198799,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "589ad748b737260fb3390781e375298813747499df7d59d430aae045c518a4c7",
+        "sha256": "2556e99f4e89f9f950995dac2bc647b3677627ef7c0c969fa49c8cbb2d183eac",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -199185,10 +198847,10 @@
       "text": "Oui ! Une rue, des rues. Tu as regardé la fin : -ue, donc on ajoute s.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
+        "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -199196,50 +198858,16 @@
         "text": "Oui ! Une rue, des rues. Tu as regardé la fin : -ue, donc on ajoute s.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
+          "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "d626ad9dfa3886d2d7bb2c72071d6115cb6aaa278ca0fa0d938445f0a58eda8c",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-pluriel-4-s-x-ou-rien-clip-fc71961462": {
-      "text": "Regarde la fin du mot « rue » : -ue. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde la fin du mot « rue » : -ue. Est-ce une des fins -eau, -au ou -eu ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "1601308890af1e10fcd9b91fb0d4c0c564b943f49b96fbc6fcb1417993a9d7cd",
+        "sha256": "00907635a51cef16f2f2a108d08f1d7ab755a37e730c93e59180e7b3bbcaaf82",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -199419,40 +199047,6 @@
         }
       }
     },
-    "game-pluriel-4-s-x-ou-rien-clip-b378551bb4": {
-      "text": "Regarde la fin du mot « fourmi » : -i. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde la fin du mot « fourmi » : -i. Est-ce une des fins -eau, -au ou -eu ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "6dd736a628e7def9e60ed2c6e349826fae1e23ef90c2e686e80994ba376f49a8",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-pluriel-4-s-x-ou-rien-clip-1c739ca530": {
       "text": "un drapeau",
       "settings": {
@@ -199491,10 +199085,10 @@
       "text": "Oui ! Un drapeau, des drapeaux. Tu as regardé la fin : -eau.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
+        "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -199502,16 +199096,16 @@
         "text": "Oui ! Un drapeau, des drapeaux. Tu as regardé la fin : -eau.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
+          "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "00dc9d14b84f40e17f7d6a2a58cfdc2c1eba6ab54f3a659d99ccf5e09ae58e9d",
+        "sha256": "6114e9eb8c57491595a7c14e9e9784ada8fc105cf3caf704d78fff39e16615f0",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -199545,7 +199139,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "e137bac994bb67533e1f9990cfa1f7525a5e890b964dd7cab9a4a9c836a804ae",
+        "sha256": "74d333fbf9385712d13283a6aac1c5c9ffb8b8fdb786f1dd5f602abab52dc9fc",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -199695,10 +199289,10 @@
       "text": "Oui ! Un pot, des pots. Tu as regardé la fin : -ot, donc on ajoute s.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
+        "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -199706,53 +199300,19 @@
         "text": "Oui ! Un pot, des pots. Tu as regardé la fin : -ot, donc on ajoute s.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "8c1a883a1d57c3416a3d919f0605fb0fdd02fce61f7752e2b202831dc1537968",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-pluriel-4-s-x-ou-rien-clip-c9920bea61": {
-      "text": "Regarde la fin du mot « pot » : -ot. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde la fin du mot « pot » : -ot. Est-ce une des fins -eau, -au ou -eu ?",
-        "settings": {
-          "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "d83eaeb0b61a2210ea42a3fa7572c6d8bdeb04034f31780a60109e9a96aa82c2",
+        "sha256": "2606e4592a2d0c59d430eb85cb523f2549b81b85f03de01615985c7c77c40911",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -199817,7 +199377,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "c6ed6a67f1f480e77313f2eb01591a1e6dc9217863793ebeecb98dacf5b1d85b",
+        "sha256": "ed978061d0529897cec6fc53e9953190d4c082554f54b82bdd69444547a6b3bb",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -199851,7 +199411,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "e8fbb94ed93155627f8f02e26ea395cceb05b136a44f2b7941a1938da5c06457",
+        "sha256": "08e0d62051dbcbdfdfdab3d973755e9734e01e2f1a094fbf0bf7cc5336d68ce3",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -200004,7 +199564,7 @@
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -200015,50 +199575,16 @@
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "4c98ba88368f01454536bbc3fce2d7052d0a14132dee61cfb30a55de1e2f3210",
+        "sha256": "5de43caf161c542bc2040e94a66cd5a8cd045f55804d93d9827e6314cd611f4a",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-pluriel-4-s-x-ou-rien-clip-94ac0cbd5a": {
-      "text": "Regarde la fin du mot « sirop » : -op. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde la fin du mot « sirop » : -op. Est-ce une des fins -eau, -au ou -eu ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "a222c2fb8d7157a6100972968087a99b1f93c65a9a94479e45540d9408f087c6",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -200205,10 +199731,10 @@
       "text": "Oui ! Un milieu, des milieux. Tu as regardé la fin : -eu.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
+        "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -200216,19 +199742,19 @@
         "text": "Oui ! Un milieu, des milieux. Tu as regardé la fin : -eu.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
+          "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "d17f0fadb1337bdcda25da83a1bd4a48dd50b8541af7e7ba4b50ab8232798a8d",
+        "sha256": "fd7e98c4644ecebeb4ca5383a600293d3bc860338dea5d899a566402d85a7f39",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -200259,7 +199785,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "e51312172c79147d3d4eb55bdb7f3440a530aef4b03d560263241eb9995a763d",
+        "sha256": "13ba9635afd2d15b30587d85dfa1d5704e34fe0460fbb36085ff6b3fdbe9e3c8",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -200327,10 +199853,10 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "98bfb69222c4663aabacfbcffd40173c7734b73db6661098c4f2904de7ea6383",
+        "sha256": "1bf070a4ed046e4cc98ffe41e4112438a912f0650f19e817933f4eeefd79f2d3",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -200341,7 +199867,7 @@
       "text": "Regarde la fin du mot « corbeau » : -eau. Cette fin prend-elle un s ou une autre lettre ?",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
+        "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -200352,7 +199878,7 @@
         "text": "Regarde la fin du mot « corbeau » : -eau. Cette fin prend-elle un s ou une autre lettre ?",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
+          "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -200361,7 +199887,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "8cb81aa58c5a5ec440bcc583dbdddedea55392bb5d6ec5657f066dd085f453a5",
+        "sha256": "e53db8d147a41caa783fcbf512340aea8be55fb0915a2563b713f86d021292ff",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -200430,40 +199956,6 @@
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
         "sha256": "77d3adfc7e32ba2bab37af6108f8c3917534a8918588dd16dfa99d8ed3e56cfe",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-22",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-pluriel-4-s-x-ou-rien-clip-a07e1408ef": {
-      "text": "Regarde la fin du mot « lac » : -c. Est-ce une des fins -eau, -au ou -eu ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde la fin du mot « lac » : -c. Est-ce une des fins -eau, -au ou -eu ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
-        "date": "2026-12-22",
-        "sha256": "806dd7f546d55f7dae21ddfc5985c78388774272a51e700f93c861389737414b",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -200599,7 +200091,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "18d8d65ec19d0354f8077cddcc7be369c9b7184e3780e07968780402a6adc63d",
+        "sha256": "70c15b9f9f27729fbf85ee649c52dd49e354612d37d41aa0b300223ef8951927",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -200610,7 +200102,7 @@
       }
     },
     "game-pluriel-5-al-aux-et-compagnie-instructions": {
-      "text": "Touche un mot à gauche, puis la fin de son pluriel à droite. Un nom en -al finit en général par -aux au pluriel. Après -eau ou -eu, on ajoute le plus souvent x. Quand le s est déjà là, on n’ajoute rien. Pour beaucoup d’autres noms, on ajoute s.",
+      "text": "Touche un mot à gauche, puis la fin de son pluriel à droite. Un nom en -al finit en général par -aux au pluriel. Après -eau et après -eu, on ajoute le plus souvent x. Quand le s est déjà là, on n’ajoute rien. Pour beaucoup d’autres noms, on ajoute s.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -200621,7 +200113,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Touche un mot à gauche, puis la fin de son pluriel à droite. Un nom en -al finit en général par -aux au pluriel. Après -eau ou -eu, on ajoute le plus souvent x. Quand le s est déjà là, on n’ajoute rien. Pour beaucoup d’autres noms, on ajoute s.",
+        "text": "Touche un mot à gauche, puis la fin de son pluriel à droite. Un nom en -al finit en général par -aux au pluriel. Après -eau et après -eu, on ajoute le plus souvent x. Quand le s est déjà là, on n’ajoute rien. Pour beaucoup d’autres noms, on ajoute s.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -200633,10 +200125,10 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "0f4b3bd1fe592de61439fe405366c6398c4f3a81d7790db3f91e1c04a2684271",
+        "sha256": "3ce039c68ea28a7e517265e9ff95eebb41e320bc3aba9caa8e10df838111a9c4",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -200644,7 +200136,7 @@
       }
     },
     "game-pluriel-5-al-aux-et-compagnie-worked-example": {
-      "text": "Exemple : un hôpital, des hôpit… → …aux. On lit : des hôpitaux.",
+      "text": "Exemple : un hôpital, des hôpitaux. La fin -al devient -aux.",
       "settings": {
         "engine": "gemini",
         "model": "gemini-3.8-flash-lite-tts",
@@ -200655,7 +200147,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Exemple : un hôpital, des hôpit… → …aux. On lit : des hôpitaux.",
+        "text": "Exemple : un hôpital, des hôpitaux. La fin -al devient -aux.",
         "settings": {
           "engine": "gemini",
           "model": "gemini-3.8-flash-lite-tts",
@@ -200667,10 +200159,10 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "f851ec7e825e439bc98b2fe7e2d7777d6e955f4adf35d0ee6ba1364d76b036c4",
+        "sha256": "ebf955ab250e3eba167241235c7cb62567ad55e15fb4d9f0ada0016593ed5840",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -200854,7 +200346,7 @@
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -200865,16 +200357,16 @@
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
-        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "by": "Hershal Pandya",
         "date": "2026-12-22",
-        "sha256": "1cb6b4587e7aab73d0371f7fdf97edef0533241ed713b985a7357f4d1cdac611",
+        "sha256": "c2ee962555bfc088d4614b95b3ee90e795ca9e0024add04723c79f17ee275f4e",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -200905,7 +200397,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "9935ffc3095c204ea579065addb42e94b48ecd765588a2c0d76c7afa8aeb19d4",
+        "sha256": "8c5b6f6fd26a18cdee185dd1dcc9adc6febf4f9c620dc996caf471400704552b",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -201007,7 +200499,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "fe15c8a2cbb9d5ae8d4781076c87e9206702b327a8b006c064d8aefdf8229eef",
+        "sha256": "d13f71f20a395b867dbe064516d4993919b51c52abb4132bb1859524febd9534",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -201041,7 +200533,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "9d6b8cd3afbde25b8fa9317ec28c4f77ad0771b0886818b7ca8a4982103b2c6e",
+        "sha256": "8186fb1a24e333482e70c9536d1c55c506a5f4a8f1305a7cd4645c6db28a1a71",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -201058,7 +200550,7 @@
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -201069,13 +200561,13 @@
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "da9c16bfd9cb4089c4078eb6cf83b82275d2dbbe8e01f9033962abeeb89558f6",
+        "sha256": "cd2354805e92bf2899632a2b60cdb4eb8dd4ee8f95dd01bcc9448426989dd5d4",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -201109,10 +200601,10 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "15d1f581f6e45ad37fec46b4433d5bbdd3cf554744e394ad5a0bfe94fca729ab",
+        "sha256": "f378e5518369be6658e3299f5b5120363271324a519be5f0982673edc27aa146",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -201211,10 +200703,10 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "a28ed0205a39dd5222c4c6c9f066b9a3e73b4495cc8abf45763ee869c5b78c8f",
+        "sha256": "6e5dfcbd3bbc44c48b577f0e1f81a8203301091224f5cacd2502e419cdd26299",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -201245,7 +200737,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "545e0aec07c7794a0f2e5ee7bd0023688c36a3529e7bb88c2fd7e56265e5c397",
+        "sha256": "a21e3ceeb5ddda35ec7ca8269e5289217400841e29f7e38e39369b331feb097a",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -201347,7 +200839,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "609c371166b5ae7169e75a2a1ab7faf733a5d37db949c0cded7ec520852d9d71",
+        "sha256": "1a8f337deea02598930e099ca8254885d77c540b450a948d97a683b492419c83",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -201381,7 +200873,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "12145245311d85b67ac69817b554122f42b1572afddd93792b5ff211595ab4a8",
+        "sha256": "58f39667ec7abb2e977e9374b92ecc2987f1c1a1c4ff38c6028f9cfd45a52b2c",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -201483,7 +200975,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "bac6a5496d9f10ca03c4db685481bfb9cbe66c9a9d21cfce24b0a77655ea36df",
+        "sha256": "8de55a584e969624ba2a2ca4f0b396ef9b2d7ec07aed158a07d3c29fc123f097",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -201517,10 +201009,10 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "7b4b087b984f4f102bfdce4e135c31deeb7408bec3aa335c42cfe46003e175c3",
+        "sha256": "5fca7f1bad8933f3d2317fb9c652b126f081621186ba52c60d652e267e6255e4",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -201602,7 +201094,7 @@
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -201613,13 +201105,13 @@
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "3134a38470719c6ca373618b92449323cb438c1c118c0132ff5649139b17c54d",
+        "sha256": "e88ded73a2ce72abadb93c52a9b24ff97d0bc8b23118fb8da83e47d4d7cc8e84",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -201653,7 +201145,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "cd562c6e7fd3d4224601cfc683a448a4054fbe4fd4c3783526000160a15440ce",
+        "sha256": "93eb2bb1ab19f600924e9652eb018852d4161c00f8fd3aee381eaab2e9bf4188",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -201755,7 +201247,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "11337a52e1c4e5a871334b0a9f513bb372bc730c09a34187b96cb7c61b33212f",
+        "sha256": "56c95bb4d9250b51711892cab096302c1531273e740b8e6d23371f481e6a933b",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -201789,7 +201281,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "d43dd169ece9b891f03243b9b4e514c860665129d62f7040f158dff25bd5b0d4",
+        "sha256": "fa14f3d0179fb03b693720168c8328dbe367c0a103abd00b1c35507c1e13bb9c",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -202027,7 +201519,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "784bbaf1de02f2cb7c0c9639a138248e9fd7e8806d1e3c8dd2a611de2a944cb4",
+        "sha256": "f11b994fb3841f06f5a8a4a641131316657969a2c43b13c0a2ca82c467139047",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -202061,7 +201553,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "a73fc0760865a596d6d4a350d5979048b60fd9279841d16b45807318ee4180c6",
+        "sha256": "ee2c9d0013ccdffbce625df404b642364eede76e161bfee89e303ffa031e2cdd",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -202279,7 +201771,7 @@
       "text": "Oui ! Tu as trouvé la fin : des seaux. Après -eau, on ajoute x.",
       "settings": {
         "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
+        "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "language": "fr-FR",
         "style": "",
@@ -202290,7 +201782,7 @@
         "text": "Oui ! Tu as trouvé la fin : des seaux. Après -eau, on ajoute x.",
         "settings": {
           "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
+          "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "language": "fr-FR",
           "style": "",
@@ -202299,7 +201791,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "4a9d808af7c4e268de956579d64fb9b1b415c16099ac45189374211d7556985b",
+        "sha256": "d8184c4cbcf6052c3666847c5cc7bd64ee01e542fed6a0f70194a39892b44632",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
@@ -202333,7 +201825,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "8d898bf5c838bce30f06e365cd61e995a77989b333687810df68bb181a736a89",
+        "sha256": "8a76640a526e7a57edde0cd58ee03c484a976cb64c1890207f102856e69ac693",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -202503,7 +201995,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "6ea96b892c9d18606d33b6a34c9e4b1e0d57875a3fef6886d044a8fc64c4cc51",
+        "sha256": "443ae5021d40b2ce4cdf2776bb22a29e283bb8e0934348fcd0f3441b612971b3",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -202537,10 +202029,10 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "198b3aaedc77b25202e3b6edd152e9d93ba905e29367c90177daf3cdbcb554c4",
+        "sha256": "3d38628723794bb95666e753a3f4658098ddd6d111166af4d77e3a2ae1fb1681",
         "languageCheck": {
           "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
@@ -202639,7 +202131,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "0052ce499088fbb3198de151bb87bc7ee31e4e8cd5bd0fed75dd8cf65fc98396",
+        "sha256": "5e3e94c9923c1bea83a1662d343e5b012ff0473eb58f3fc691b3a68b9973326f",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -202673,7 +202165,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "9f012c8783e28ff98334bc0fa9da315a62b0381fcc533661b64e833d70a62667",
+        "sha256": "7b8a9561aa31702a374fd858c4c7ca83c8e0d55ac60ba400c5dcd249b2963654",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -202775,7 +202267,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "2f7b9d3b9d4930489bfe2f37a94c54fc0e70bd8c762463dd8cfd0a0e3ce3df42",
+        "sha256": "040a5c1b6719f26ecde5637b0611379c4ec97c2fa7cee4843ced444178b2946a",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -202809,7 +202301,7 @@
         },
         "by": "Independent read-aloud reviewer (AI, create-game)",
         "date": "2026-12-22",
-        "sha256": "8f7080a96253433902970863f45a304855f6d285a03e3085566fce7d02b8f47d",
+        "sha256": "e90ca4b7dbb437d0a2c1634c1428f15d0780ade4de26cbbbc55e32bf3a489820",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -203187,6 +202679,516 @@
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-97babb1969": {
+      "text": "Le mot « stylo » finit par la lettre o. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « stylo » finit par la lettre o. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "date": "2026-12-22",
+        "sha256": "7b22b3b31b5c3f81ea934e8e36248b07bd079d69657d437c50c9a7084e535a17",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-31248f4ef4": {
+      "text": "Le mot « queue » finit par la lettre e. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « queue » finit par la lettre e. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "date": "2026-12-22",
+        "sha256": "bf01a5d90f09bf4e287f295ac9973d6da302df6ac9b62948f16eb2daa934e730",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-f68457cf7b": {
+      "text": "Le mot « ballon » finit par la lettre n. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « ballon » finit par la lettre n. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "date": "2026-12-22",
+        "sha256": "04ca0afe42a46dc6102453201b5192c2625a52111a97402a793cb225234263c2",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-4fae04d37c": {
+      "text": "Le mot « roue » finit par la lettre e. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « roue » finit par la lettre e. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "date": "2026-12-22",
+        "sha256": "a525b4729461c46bf97367864748bbe79771ac821be9835db38dd217e618bf42",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-fa4b02d061": {
+      "text": "Le mot « piano » finit par la lettre o. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « piano » finit par la lettre o. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "date": "2026-12-22",
+        "sha256": "3dfd3a9b6b32dc7c68e50521652978c0bf2746f7815899057dc6393d3f34f5ef",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-77727436fb": {
+      "text": "Le mot « nid » finit par la lettre d. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « nid » finit par la lettre d. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-12-22",
+        "sha256": "0a3a1a38272dddbcc673cb63fca4e3dace379d7690ecf7d626e8d8fab338af56",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-a90a0e1f63": {
+      "text": "Le mot « vélo » finit par la lettre o. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « vélo » finit par la lettre o. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "date": "2026-12-22",
+        "sha256": "9145387ec96f636f070ddde460511aeba8269acc80ff60709ae5f7a47156bc0a",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-636bd6093e": {
+      "text": "Le mot « sac » finit par la lettre c. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « sac » finit par la lettre c. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "date": "2026-12-22",
+        "sha256": "4e1c78a384224da01b6288348febef02bb6d7ae773cacc07dd51211183987d7f",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-14e9aee61b": {
+      "text": "Le mot « école » finit par la lettre e. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « école » finit par la lettre e. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "date": "2026-12-22",
+        "sha256": "13ecff4e01bb9cd7ae8ba9db0575840f638489b6995c448b6c5c6856aa380c3a",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-33d5314bd4": {
+      "text": "Le mot « robot » finit par la lettre t. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « robot » finit par la lettre t. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "date": "2026-12-22",
+        "sha256": "8dee4dad2e5c2843162a5233ff5d36d1252f26553099617f615555c31ad4a6a1",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-f422c63eaf": {
+      "text": "Le mot « rue » finit par la lettre e. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « rue » finit par la lettre e. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "date": "2026-12-22",
+        "sha256": "84827b99edadbf22eca97cc18316857b33fd6378b87594a943b4416f5aa2a33c",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-5248b29e60": {
+      "text": "Le mot « fourmi » finit par la lettre i. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « fourmi » finit par la lettre i. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "date": "2026-12-22",
+        "sha256": "9f1347e033de840cb7b16987aa9cb075d5ad44622882ae16e981ceebf38dc31c",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-b637d5fdea": {
+      "text": "Le mot « pot » finit par la lettre t. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « pot » finit par la lettre t. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "date": "2026-12-22",
+        "sha256": "9d6541c1bb3a67d7eb280611abc04c2b5dc34a027de2382112e5b24dedb9b34b",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-ee55836dd0": {
+      "text": "Le mot « sirop » finit par la lettre p. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « sirop » finit par la lettre p. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "date": "2026-12-22",
+        "sha256": "cb8bde078a5622ac73a86c3f5a3a8b822ab7db06475de2f0f393dcc4d2d2640f",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-22",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-pluriel-4-s-x-ou-rien-clip-42793bbe0e": {
+      "text": "Le mot « lac » finit par la lettre c. Quelle lettre faut-il ajouter au pluriel ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot « lac » finit par la lettre c. Quelle lettre faut-il ajouter au pluriel ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer (AI, create-game)",
+        "date": "2026-12-22",
+        "sha256": "20d1f25f339d2c8c85d3e83c984f48197d820736500089cb6af2c74df903c8cb",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
           "heard": "fr",
           "date": "2026-12-22",
           "check": "spoken-words-v2"
