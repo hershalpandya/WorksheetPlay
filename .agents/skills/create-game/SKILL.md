@@ -192,7 +192,8 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    breaks that split a time or a number from its unit. Have changed texts reviewed again as in
    [section 3](#3-review-the-content-and-media-plan). Done when the check passes on every draft and no text is waiting for a change.
 3. **Record and review.** Inventory the exact displayed text and clip keys for every form,
-   including all answer choices and matching tiles. Include instructions, worked examples and
+   including all answer choices and matching tiles, except what the checklist's A10 lets stay
+   silent. Include instructions, worked examples and
    feedback where supported. Reuse approved clips when app language and text match exactly.
    Follow [read-aloud](../../../docs/read-aloud.md#generate-and-approve) for generation, word-for-word
    transcription (`transcribe`) and the unhinted spoken-language check (`language-check`). Give an
@@ -231,7 +232,7 @@ Before opening the PR, run the [pre-publication checklist](../../../docs/pre-pub
 (plus its [maths](../../../docs/pre-publication-checklist-maths.md) or
 [French](../../../docs/pre-publication-checklist-french.md) list) on every game and fix each REJECT.
 Confirm every game has at least three forms per question, a card picture and approved read-aloud including
-choices; all review blockers are fixed and every review has approved; the layout check
+choices (silent only as A10 allows); all review blockers are fixed and every review has approved; the layout check
 passes and the muted emulator playthrough is complete. Run code-review, use the pr skill, apply the `enhancement` label to the PR
 so new games appear under **New features & games** in release notes, and follow testing through green CI on the
 merge candidate. When the run adds only games, media and catalogue entries, leave
