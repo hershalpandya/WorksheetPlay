@@ -208,11 +208,11 @@
           "clip": "game-ecrire-et-decouper-les-fractions-q4-prompt"
         },
         "retryFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q4-retry"
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q4a-retry"
         }
       },
       "prompt": "Quel partage montre bien des quarts d’une tarte ?",
-      "retryFeedback": "Pour des quarts, il faut 4 parts et elles doivent avoir la même taille.",
+      "retryFeedback": "Pour des quarts, compte les parts et compare leur taille.",
       "visualRows": [],
       "variations": [
         {
@@ -221,16 +221,16 @@
           "choices": ["8 parts égales", "8 parts inégales", "4 parts égales"],
           "answer": "8 parts égales",
           "correctFeedback": "Tu as choisi 8 parts égales. Chacune est un huitième.",
-          "retryFeedback": "Pour des huitièmes, il faut 8 parts et elles doivent avoir la même taille.",
+          "retryFeedback": "Pour des huitièmes, compte les parts et compare leur taille.",
           "presentation": {
             "prompt": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-30"
             },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-140"
-            },
             "correctFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-141"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q4b-retry"
             }
           }
         },
@@ -240,16 +240,16 @@
           "choices": ["2 parts inégales", "4 parts égales", "2 parts égales"],
           "answer": "2 parts égales",
           "correctFeedback": "Tu as choisi 2 parts égales. Chacune est un demi.",
-          "retryFeedback": "Pour des demis, il faut 2 parts et elles doivent avoir la même taille.",
+          "retryFeedback": "Pour des demis, compte les parts et compare leur taille.",
           "presentation": {
             "prompt": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-36"
             },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-142"
-            },
             "correctFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-143"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q4c-retry"
             }
           }
         }
@@ -318,84 +318,84 @@
       "answer": "4",
       "cakeDiagrams": [
         {
-          "description": "Gâteau rond coupé en 4 parts égales. Aucune part n’a de glaçage rose.",
+          "description": "Tablette de chocolat carrée partagée en parts égales. Aucune part n’est colorée.",
           "highlighted": 0,
           "parts": 4,
-          "shape": "round"
+          "shape": "square"
         }
       ],
       "choices": ["2", "8", "4"],
       "correctFeedback": "Tu as compté 4 parts égales. Chaque part est un quart.",
-      "presentation": {
-        "correctFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
-        },
-        "prompt": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q6-prompt"
-        },
-        "retryFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q6-retry"
-        }
-      },
-      "prompt": "En combien de parts égales ce gâteau est-il coupé ?",
-      "retryFeedback": "Suis les traits de découpe et compte les parts.",
+      "prompt": "Cette tablette de chocolat est partagée en combien de parts égales ?",
+      "retryFeedback": "Compte les parts une par une, en suivant les traits.",
       "visualRows": [],
       "variations": [
         {
-          "prompt": "Combien de parts égales vois-tu dans ce gâteau rond ?",
+          "prompt": "Ce jardin est divisé en combien de zones égales ?",
           "visualRows": [],
           "choices": ["8", "4", "6"],
           "answer": "8",
-          "correctFeedback": "Tu as compté 8 parts égales. Chaque part est un huitième.",
-          "retryFeedback": "Suis les traits de découpe et compte les parts.",
+          "correctFeedback": "Tu as compté 8 zones égales. Chaque zone est un huitième.",
+          "retryFeedback": "Compte les zones une par une, en suivant les traits.",
           "cakeDiagrams": [
             {
-              "shape": "round",
+              "shape": "square",
               "parts": 8,
               "highlighted": 0,
-              "description": "Gâteau rond coupé en parts égales. Aucune part n’a de glaçage rose."
+              "description": "Jardin carré divisé en zones égales. Aucune zone n’est colorée."
             }
           ],
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-45"
-            },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-q6-retry"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q6b-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-q8-correct"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q6b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q6b-retry"
             }
           }
         },
         {
-          "prompt": "Ce gâteau carré est partagé en combien de parts égales ?",
+          "prompt": "Ce toast est coupé en combien de morceaux égaux ?",
           "visualRows": [],
-          "choices": ["4", "8", "2"],
-          "answer": "4",
-          "correctFeedback": "Tu as compté 4 parts égales. Chaque part est un quart.",
-          "retryFeedback": "Compte les parts une par une, en suivant les traits.",
+          "choices": ["2", "8", "4"],
+          "answer": "2",
+          "correctFeedback": "Tu as compté 2 morceaux égaux. Un morceau, c’est un demi.",
+          "retryFeedback": "Compte les morceaux un par un, en suivant le trait.",
           "cakeDiagrams": [
             {
               "shape": "square",
-              "parts": 4,
+              "parts": 2,
               "highlighted": 0,
-              "description": "Gâteau carré coupé en parts égales. Aucune part n’a de glaçage rose."
+              "description": "Toast carré coupé en morceaux égaux. Aucun morceau n’est coloré."
             }
           ],
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-46"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q6c-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q6c-correct"
             },
             "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-147"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q6c-retry"
             }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q6a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q6a-retry"
+        }
+      }
     },
     {
       "answer": "/",
@@ -457,87 +457,87 @@
       ]
     },
     {
-      "answer": "8",
+      "answer": "1/8",
       "cakeDiagrams": [
         {
-          "description": "Gâteau carré coupé en 8 parts égales. Aucune part n’a de glaçage rose.",
+          "description": "Tapis carré partagé en parts égales. Aucune part n’est colorée.",
           "highlighted": 0,
           "parts": 8,
           "shape": "square"
         }
       ],
-      "choices": ["4", "8", "6"],
-      "correctFeedback": "Tu as compté 8 parts égales. Chaque part est un huitième.",
-      "presentation": {
-        "correctFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q8-correct"
-        },
-        "prompt": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q8-prompt"
-        },
-        "retryFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q8-retry"
-        }
-      },
-      "prompt": "En combien de parts égales ce gâteau carré est-il coupé ?",
-      "retryFeedback": "Compte les parts une par une, en tournant autour du centre.",
+      "choices": ["1/4", "1/8", "1/2"],
+      "correctFeedback": "Tu as compté 8 parts égales. Une seule part est un huitième.",
+      "prompt": "Ce tapis est partagé en parts égales. Quelle fraction du tapis est une seule part ?",
+      "retryFeedback": "Compte toutes les parts égales, puis pense au nom d’une seule part.",
       "visualRows": [],
       "variations": [
         {
-          "prompt": "Combien de parts égales y a-t-il dans ce gâteau rond ?",
+          "prompt": "Cette feuille de papier est partagée en parts égales. Quelle fraction de la feuille est une seule part ?",
           "visualRows": [],
-          "choices": ["4", "8", "2"],
-          "answer": "2",
-          "correctFeedback": "Tu as compté 2 parts égales. Chaque part est un demi.",
-          "retryFeedback": "Suis les traits de découpe et compte les parts.",
+          "choices": ["1/4", "1/8", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "Tu as compté 2 parts égales. Une seule part est un demi.",
+          "retryFeedback": "Compte toutes les parts égales, puis pense au nom d’une seule part.",
           "cakeDiagrams": [
             {
-              "shape": "round",
+              "shape": "square",
               "parts": 2,
               "highlighted": 0,
-              "description": "Gâteau rond coupé en parts égales. Aucune part n’a de glaçage rose."
+              "description": "Feuille carrée partagée en parts égales. Aucune part n’est colorée."
             }
           ],
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-52"
-            },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-q6-retry"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q8b-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-q20-correct"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q8b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q8a-retry"
             }
           }
         },
         {
-          "prompt": "Quel est le nombre de parts égales de ce gâteau rond ?",
+          "prompt": "Cette cour de récréation est divisée en zones égales. Quelle fraction de la cour est une seule zone ?",
           "visualRows": [],
-          "choices": ["8", "2", "4"],
-          "answer": "4",
-          "correctFeedback": "Tu as compté 4 parts égales. Chaque part est un quart.",
-          "retryFeedback": "Compte les parts une par une, en tournant autour du centre.",
+          "choices": ["1/2", "1/8", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "Tu as compté 4 zones égales. Une seule zone est un quart.",
+          "retryFeedback": "Compte toutes les zones égales, puis pense au nom d’une seule zone.",
           "cakeDiagrams": [
             {
-              "shape": "round",
+              "shape": "square",
               "parts": 4,
               "highlighted": 0,
-              "description": "Gâteau rond coupé en parts égales. Aucune part n’a de glaçage rose."
+              "description": "Cour carrée divisée en zones égales. Aucune zone n’est colorée."
             }
           ],
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-53"
-            },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-q8-retry"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q8c-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q8c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q8c-retry"
             }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q8a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q8a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q8a-retry"
+        }
+      }
     },
     {
       "answer": "3",
@@ -599,175 +599,229 @@
       ]
     },
     {
-      "answer": "1/4",
-      "choices": ["1/4", "1/8", "1/2"],
-      "correctFeedback": "Tu as divisé un demi par 2 : tu obtiens un quart.",
-      "presentation": {
-        "correctFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q10-correct"
-        }
-      },
-      "prompt": "Tu coupes un demi en 2 parts égales. Quelle fraction du tout représente chaque petite part ?",
-      "retryFeedback": "Imagine que chaque part du tout est coupée en 2 parts égales. Combien de petites parts y aurait-il en tout ?",
+      "answer": "3/8",
+      "choices": ["3/8", "5/8", "3/4"],
+      "correctFeedback": "Tu as lu la fraction colorée : 3 parts roses sur 8 parts égales.",
+      "prompt": "Quelle fraction de cette tarte est colorée en rose ?",
+      "retryFeedback": "Compte les parts roses, puis toutes les parts de la tarte.",
       "visualRows": [],
       "variations": [
         {
-          "prompt": "Tu coupes un quart en 2 parts égales. Quelle fraction du tout représente chaque petite part ?",
+          "prompt": "Quelle fraction de ce gâteau est colorée en rose ?",
           "visualRows": [],
-          "choices": ["1/2", "1/4", "1/8"],
-          "answer": "1/8",
-          "correctFeedback": "Tu as divisé un quart par 2 : tu obtiens un huitième.",
-          "retryFeedback": "Imagine que chaque part du tout est coupée en 2 parts égales. Combien de petites parts y aurait-il en tout ?",
+          "choices": ["1/4", "3/8", "3/4"],
+          "answer": "3/4",
+          "correctFeedback": "Tu as lu la fraction colorée : 3 parts roses sur 4 parts égales.",
+          "retryFeedback": "Compte les parts roses, puis toutes les parts du gâteau.",
+          "cakeDiagrams": [
+            {
+              "description": "Gâteau rond coupé en parts égales. Certaines parts sont roses.",
+              "highlighted": 3,
+              "parts": 4,
+              "shape": "round"
+            }
+          ],
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-154"
-            },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-155"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q10b-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-156"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q10b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q10b-retry"
             }
           }
         },
         {
-          "prompt": "Une tarte est coupée en 2 parts égales. Tu coupes chaque part en 2 parts égales. Quelle fraction de la tarte est chaque petite part ?",
+          "prompt": "Quelle fraction de cette crêpe est colorée en rose ?",
           "visualRows": [],
-          "choices": ["1/8", "1/2", "1/4"],
+          "choices": ["3/8", "1/8", "5/8"],
+          "answer": "5/8",
+          "correctFeedback": "Tu as lu la fraction colorée : 5 parts roses sur 8 parts égales.",
+          "retryFeedback": "Compte les parts roses, puis toutes les parts de la crêpe.",
+          "cakeDiagrams": [
+            {
+              "description": "Crêpe ronde coupée en parts égales. Certaines parts sont roses.",
+              "highlighted": 5,
+              "parts": 8,
+              "shape": "round"
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q10c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q10c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q10c-retry"
+            }
+          }
+        }
+      ],
+      "cakeDiagrams": [
+        {
+          "description": "Tarte ronde coupée en parts égales. Certaines parts sont roses.",
+          "highlighted": 3,
+          "parts": 8,
+          "shape": "round"
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q10a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q10a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q10a-retry"
+        }
+      }
+    },
+    {
+      "answer": "5",
+      "choices": ["5", "8", "3"],
+      "correctFeedback": "Tu as placé le 5 avant la barre : 5 parts roses sur 8 parts égales.",
+      "prompt": "Pour écrire la fraction rose de cette pizza, quel nombre places-tu avant la barre ?",
+      "retryFeedback": "Pense à ce que compte le numérateur, puis regarde le dessin.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Pour écrire la fraction rose de cette galette, quel nombre places-tu avant la barre ?",
+          "visualRows": [],
+          "choices": ["4", "1", "3"],
+          "answer": "3",
+          "correctFeedback": "Tu as placé le 3 avant la barre : 3 parts roses sur 4 parts égales.",
+          "retryFeedback": "Pense à ce que compte le numérateur, puis regarde le dessin.",
+          "cakeDiagrams": [
+            {
+              "description": "Galette ronde coupée en parts égales. Certaines parts sont roses.",
+              "highlighted": 3,
+              "parts": 4,
+              "shape": "round"
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q11b-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q11b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q11a-retry"
+            }
+          }
+        },
+        {
+          "prompt": "Pour écrire la fraction rose de cette tarte, quel nombre places-tu avant la barre ?",
+          "visualRows": [],
+          "choices": ["1", "7", "8"],
+          "answer": "7",
+          "correctFeedback": "Tu as placé le 7 avant la barre : 7 parts roses sur 8 parts égales.",
+          "retryFeedback": "Pense à ce que compte le numérateur, puis regarde le dessin.",
+          "cakeDiagrams": [
+            {
+              "description": "Tarte ronde coupée en parts égales. Certaines parts sont roses.",
+              "highlighted": 7,
+              "parts": 8,
+              "shape": "round"
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q11c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q11c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q11a-retry"
+            }
+          }
+        }
+      ],
+      "cakeDiagrams": [
+        {
+          "description": "Pizza ronde coupée en parts égales. Certaines parts sont roses.",
+          "highlighted": 5,
+          "parts": 8,
+          "shape": "round"
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q11a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q11a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q11a-retry"
+        }
+      }
+    },
+    {
+      "answer": "4/8",
+      "choices": ["8/4", "4/8", "4/2"],
+      "correctFeedback": "Tu as trouvé 4/8 : le numérateur avant la barre, le dénominateur après.",
+      "prompt": "Le numérateur est 4 et le dénominateur est 8. Quelle est cette fraction ?",
+      "retryFeedback": "Regarde dans quel ordre on écrit le numérateur et le dénominateur.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Le numérateur est 1 et le dénominateur est 4. Quelle est cette fraction ?",
+          "visualRows": [],
+          "choices": ["4/1", "1/4", "1/8"],
           "answer": "1/4",
-          "correctFeedback": "Tu as coupé chaque demi en 2 parts égales : tu obtiens des quarts.",
-          "retryFeedback": "Imagine que chaque part du tout est coupée en 2 parts égales. Combien de petites parts y aurait-il en tout ?",
+          "correctFeedback": "Tu as trouvé 1/4 : le numérateur avant la barre, le dénominateur après.",
+          "retryFeedback": "Regarde dans quel ordre on écrit le numérateur et le dénominateur.",
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-157"
-            },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-155"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q12b-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-158"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q12b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q12a-retry"
+            }
+          }
+        },
+        {
+          "prompt": "Le numérateur est 1 et le dénominateur est 2. Quelle est cette fraction ?",
+          "visualRows": [],
+          "choices": ["2/1", "1/4", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "Tu as trouvé 1/2 : le numérateur avant la barre, le dénominateur après.",
+          "retryFeedback": "Regarde dans quel ordre on écrit le numérateur et le dénominateur.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q12c-prompt"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q12c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q12a-retry"
             }
           }
         }
-      ]
-    },
-    {
-      "answer": "huitième",
-      "choices": ["quart", "demi", "huitième"],
-      "correctFeedback": "Tu as lu un huitième : 1 part sur 8 parts égales.",
+      ],
       "presentation": {
-        "correctFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q11-correct"
-        },
         "prompt": {
-          "clip": "game-ecrire-et-decouper-les-fractions-prompt-7"
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q12a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q12a-correct"
         },
         "retryFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q11-retry"
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q12a-retry"
         }
-      },
-      "prompt": "Regarde la fraction écrite. Quel mot complète « un … » pour la lire ?",
-      "retryFeedback": "Regarde le nombre après la barre et pense au nom des parts.",
-      "visualRows": ["1/8"],
-      "variations": [
-        {
-          "prompt": "Observe la fraction écrite. Quel mot complète « un … » pour la lire ?",
-          "visualRows": ["1/4"],
-          "choices": ["huitième", "quart", "demi"],
-          "answer": "quart",
-          "correctFeedback": "Tu as lu un quart : 1 part sur 4 parts égales.",
-          "retryFeedback": "Regarde le nombre après la barre et pense au nom des parts.",
-          "presentation": {
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-q11-retry"
-            },
-            "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-prompt-8"
-            },
-            "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-160"
-            }
-          }
-        },
-        {
-          "prompt": "Regarde la fraction écrite. Quel mot vient après « un » quand on la lit ?",
-          "visualRows": ["1/2"],
-          "choices": ["quart", "huitième", "demi"],
-          "answer": "demi",
-          "correctFeedback": "Tu as lu un demi : 1 part sur 2 parts égales.",
-          "retryFeedback": "Regarde le nombre après la barre et pense au nom des parts.",
-          "presentation": {
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-q11-retry"
-            },
-            "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-prompt-9"
-            },
-            "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-162"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "answer": "2",
-      "choices": ["4", "2", "8"],
-      "correctFeedback": "Tu as trouvé : un quart divisé par 2 donne un huitième.",
-      "presentation": {
-        "correctFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q12-correct"
-        },
-        "prompt": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q12-prompt"
-        },
-        "retryFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q12-retry"
-        }
-      },
-      "prompt": "Pour passer d’un quart à un huitième, par combien divises-tu ?",
-      "retryFeedback": "Combien de huitièmes faut-il pour faire un quart ?",
-      "visualRows": [],
-      "variations": [
-        {
-          "prompt": "Pour passer d’un demi à un quart, par combien divises-tu ?",
-          "visualRows": [],
-          "choices": ["8", "2", "4"],
-          "answer": "2",
-          "correctFeedback": "Tu as trouvé : un demi divisé par 2 donne un quart.",
-          "retryFeedback": "Combien de quarts faut-il pour faire un demi ?",
-          "presentation": {
-            "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-73"
-            },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-163"
-            },
-            "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-164"
-            }
-          }
-        },
-        {
-          "prompt": "Combien de huitièmes faut-il pour faire un quart ?",
-          "visualRows": [],
-          "choices": ["4", "8", "2"],
-          "answer": "2",
-          "correctFeedback": "Tu as trouvé : 2 huitièmes font un quart.",
-          "retryFeedback": "Dessine un quart et partage-le en huitièmes. Compte les petites parts.",
-          "presentation": {
-            "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-q12-retry"
-            },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-165"
-            },
-            "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-166"
-            }
-          }
-        }
-      ]
+      }
     },
     {
       "answer": "2",
@@ -829,99 +883,88 @@
       ]
     },
     {
-      "answer": "8",
-      "choices": ["8", "2", "4"],
-      "correctFeedback": "Tu as trouvé : 1 divisé par 8 donne un huitième.",
-      "presentation": {
-        "correctFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q14-correct"
-        },
-        "prompt": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q14-prompt"
-        },
-        "retryFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q14-retry"
-        }
-      },
-      "prompt": "Pour couper l’unité en huitièmes d’un seul coup, par combien divises-tu ?",
-      "retryFeedback": "Trois fois « couper en 2 » donne combien de parts ?",
+      "answer": "3/8",
+      "choices": ["3/8", "2/8", "3/2"],
+      "correctFeedback": "Tu as trouvé la part de Hugo : 3 parts sur 8 parts égales.",
+      "prompt": "Zoé et Hugo partagent une pizza en 8 parts égales. Zoé mange 2 parts, Hugo en mange 3. Quelle fraction de la pizza Hugo mange-t-il ?",
+      "retryFeedback": "Compte seulement les parts de Hugo, puis toutes les parts de la pizza.",
       "visualRows": [],
       "variations": [
         {
-          "prompt": "Pour couper l’unité en quarts d’un seul coup, par combien divises-tu ?",
+          "prompt": "Inès et Malo partagent une tarte en 4 parts égales. Inès prend 1 part, Malo en prend 3. Quelle fraction de la tarte Malo prend-il ?",
           "visualRows": [],
-          "choices": ["2", "8", "4"],
-          "answer": "4",
-          "correctFeedback": "Tu as trouvé : 1 divisé par 4 donne un quart.",
-          "retryFeedback": "Combien de parts égales veux-tu obtenir dans l’unité ?",
+          "choices": ["1/4", "3/8", "3/4"],
+          "answer": "3/4",
+          "correctFeedback": "Tu as trouvé la part de Malo : 3 parts sur 4 parts égales.",
+          "retryFeedback": "Compte seulement les parts de Malo, puis toutes les parts de la tarte.",
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-84"
-            },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-173"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q14b-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-174"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q14b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q14b-retry"
             }
           }
         },
         {
-          "prompt": "Pour couper l’unité en demis d’un seul coup, par combien divises-tu ?",
+          "prompt": "Alice et Samir partagent une tablette de 8 carrés. Alice mange 3 carrés, Samir en mange 5. Quelle fraction de la tablette Samir mange-t-il ?",
           "visualRows": [],
-          "choices": ["4", "2", "8"],
-          "answer": "2",
-          "correctFeedback": "Tu as trouvé : 1 divisé par 2 donne un demi.",
-          "retryFeedback": "Combien de parts égales veux-tu obtenir dans l’unité ?",
+          "choices": ["3/8", "5/8", "5/3"],
+          "answer": "5/8",
+          "correctFeedback": "Tu as trouvé la part de Samir : 5 carrés sur 8 carrés égaux.",
+          "retryFeedback": "Compte seulement les carrés de Samir, puis tous les carrés de la tablette.",
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-175"
-            },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-173"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q14c-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-176"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q14c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q14c-retry"
             }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q14a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q14a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q14a-retry"
+        }
+      }
     },
     {
       "answer": "2/4",
       "choices": ["4/2", "2/8", "2/4"],
-      "correctFeedback": "Tu as écrit 2/4. Tu prends 2 parts sur 4.",
-      "presentation": {
-        "correctFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q15-correct"
-        },
-        "prompt": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q15-prompt"
-        },
-        "retryFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q15-retry"
-        }
-      },
+      "correctFeedback": "Tu as trouvé 2/4. Tu prends 2 parts sur 4.",
       "prompt": "Un partage donne deux quarts. Comment écris-tu cette fraction ?",
       "retryFeedback": "Écris d’abord combien de parts sont prises, puis combien il y en a en tout.",
       "visualRows": [],
       "variations": [
         {
-          "prompt": "Un partage donne cinq huitièmes. Comment écris-tu cette fraction ?",
+          "prompt": "Un partage donne six huitièmes. Comment écris-tu cette fraction ?",
           "visualRows": [],
-          "choices": ["5/8", "8/5", "5/4"],
-          "answer": "5/8",
-          "correctFeedback": "Tu as écrit 5/8. Tu prends 5 parts sur 8.",
+          "choices": ["6/8", "8/6", "6/4"],
+          "answer": "6/8",
+          "correctFeedback": "Tu as trouvé 6/8. Tu prends 6 parts sur 8.",
           "retryFeedback": "Écris d’abord combien de parts sont prises, puis combien il y en a en tout.",
           "presentation": {
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-q15-retry"
-            },
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-89"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q15b-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-177"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q15b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q15a-retry"
             }
           }
         },
@@ -930,80 +973,91 @@
           "visualRows": [],
           "choices": ["7/4", "7/8", "8/7"],
           "answer": "7/8",
-          "correctFeedback": "Tu as écrit 7/8. Tu prends 7 parts sur 8.",
+          "correctFeedback": "Tu as trouvé 7/8. Tu prends 7 parts sur 8.",
           "retryFeedback": "Écris d’abord combien de parts sont prises, puis combien il y en a en tout.",
           "presentation": {
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-q15-retry"
-            },
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-178"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q15c-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-179"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q15c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q15a-retry"
             }
           }
         }
-      ]
-    },
-    {
-      "answer": "8",
-      "choices": ["4", "2", "8"],
-      "correctFeedback": "Tu as pris les 8 huitièmes. Ils reforment l’unité.",
+      ],
       "presentation": {
-        "correctFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q16-correct"
-        },
         "prompt": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q16-prompt"
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q15a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q15a-correct"
         },
         "retryFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q16-retry"
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q15a-retry"
         }
-      },
-      "prompt": "Pour reconstituer l’unité avec des huitièmes, combien en faut-il ?",
-      "retryFeedback": "Pour reformer l’unité, il faut prendre TOUS les morceaux.",
-      "visualRows": [],
+      }
+    },
+    {
+      "answer": "trois huitièmes",
+      "choices": ["trois quarts", "un huitième", "trois huitièmes"],
+      "correctFeedback": "Tu as lu 3/8 : trois parts sur huit parts égales, trois huitièmes.",
+      "prompt": "Regarde la fraction écrite. Comment la lit-on ?",
+      "retryFeedback": "Lis le nombre avant la barre, puis le nom des parts.",
+      "visualRows": ["3/8"],
       "variations": [
         {
-          "prompt": "Pour reconstituer un ruban entier avec des quarts, combien de quarts faut-il ?",
-          "visualRows": [],
-          "choices": ["8", "4", "2"],
-          "answer": "4",
-          "correctFeedback": "Tu as pris les 4 quarts. Ils reforment le ruban entier.",
-          "retryFeedback": "Pour reformer le ruban, il faut prendre TOUS les morceaux.",
+          "prompt": "Observe la fraction écrite. Comment la lit-on ?",
+          "visualRows": ["5/8"],
+          "choices": ["cinq quarts", "cinq huitièmes", "trois huitièmes"],
+          "answer": "cinq huitièmes",
+          "correctFeedback": "Tu as lu 5/8 : cinq parts sur huit parts égales, cinq huitièmes.",
+          "retryFeedback": "Lis le nombre avant la barre, puis le nom des parts.",
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-180"
-            },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-181"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q16b-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-182"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q16b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q16a-retry"
             }
           }
         },
         {
-          "prompt": "Pour reconstituer une pizza entière avec des huitièmes, combien de parts faut-il ?",
-          "visualRows": [],
-          "choices": ["2", "8", "4"],
-          "answer": "8",
-          "correctFeedback": "Tu as pris les 8 huitièmes. Ils reforment la pizza entière.",
-          "retryFeedback": "Pour reformer la pizza, il faut prendre TOUS les morceaux.",
+          "prompt": "Regarde la fraction écrite. Comment faut-il la lire ?",
+          "visualRows": ["3/4"],
+          "choices": ["trois demis", "trois quarts", "un quart"],
+          "answer": "trois quarts",
+          "correctFeedback": "Tu as lu 3/4 : trois parts sur quatre parts égales, trois quarts.",
+          "retryFeedback": "Lis le nombre avant la barre, puis le nom des parts.",
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-102"
-            },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-183"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q16c-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-184"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q16c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q16a-retry"
             }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q16a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q16a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q16a-retry"
+        }
+      }
     },
     {
       "answer": "Numérateur",
@@ -1065,99 +1119,112 @@
       ]
     },
     {
-      "answer": "2",
-      "choices": ["2", "4", "1"],
-      "correctFeedback": "Tu as pris les 2 demis. Ils reforment la tarte entière.",
-      "presentation": {
-        "correctFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q18-correct"
-        },
-        "prompt": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q18-prompt"
-        },
-        "retryFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q18-retry"
-        }
-      },
-      "prompt": "Pour reconstituer une tarte avec des demis, combien de demis faut-il ?",
-      "retryFeedback": "Une tarte coupée en 2 : prends tous les morceaux.",
+      "answer": "3/8",
+      "choices": ["3/8", "5/8", "3/5"],
+      "correctFeedback": "Tu as compté les parts qui ne sont pas roses : 3 parts sur 8 parts égales.",
+      "prompt": "Quelle fraction de cette pizza n’est pas colorée en rose ?",
+      "retryFeedback": "Compte les parts qui ne sont pas roses, puis toutes les parts de la pizza.",
       "visualRows": [],
       "variations": [
         {
-          "prompt": "Combien de demis faut-il pour refaire une pizza entière ?",
+          "prompt": "Quelle fraction de cette tarte n’est pas colorée en rose ?",
           "visualRows": [],
-          "choices": ["1", "2", "4"],
-          "answer": "2",
-          "correctFeedback": "Tu as pris les 2 demis. Ils reforment la pizza entière.",
-          "retryFeedback": "Une pizza coupée en 2 : prends tous les morceaux.",
+          "choices": ["1/4", "3/4", "3/8"],
+          "answer": "3/4",
+          "correctFeedback": "Tu as compté les parts qui ne sont pas roses : 3 parts sur 4 parts égales.",
+          "retryFeedback": "Compte les parts qui ne sont pas roses, puis toutes les parts de la tarte.",
+          "cakeDiagrams": [
+            {
+              "description": "Tarte ronde coupée en parts égales. Certaines parts sont roses, les autres ne le sont pas.",
+              "highlighted": 1,
+              "parts": 4,
+              "shape": "round"
+            }
+          ],
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-111"
-            },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-186"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q18b-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-187"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q18b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q18b-retry"
             }
           }
         },
         {
-          "prompt": "Pour reconstituer une bande de papier avec des demis, combien en faut-il ?",
+          "prompt": "Quelle fraction de cette galette n’est pas colorée en rose ?",
           "visualRows": [],
-          "choices": ["4", "1", "2"],
-          "answer": "2",
-          "correctFeedback": "Tu as pris les 2 demis. Ils reforment la bande entière.",
-          "retryFeedback": "Une bande coupée en 2 : prends tous les morceaux.",
+          "choices": ["7/8", "3/8", "1/8"],
+          "answer": "1/8",
+          "correctFeedback": "Tu as compté les parts qui ne sont pas roses : 1 part sur 8 parts égales.",
+          "retryFeedback": "Compte les parts qui ne sont pas roses, puis toutes les parts de la galette.",
+          "cakeDiagrams": [
+            {
+              "description": "Galette ronde coupée en parts égales. Certaines parts sont roses, les autres ne le sont pas.",
+              "highlighted": 7,
+              "parts": 8,
+              "shape": "round"
+            }
+          ],
           "presentation": {
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-114"
-            },
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-188"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q18c-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-189"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q18c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q18c-retry"
             }
           }
         }
-      ]
+      ],
+      "cakeDiagrams": [
+        {
+          "description": "Pizza ronde coupée en parts égales. Certaines parts sont roses, les autres ne le sont pas.",
+          "highlighted": 5,
+          "parts": 8,
+          "shape": "round"
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q18a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q18a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q18a-retry"
+        }
+      }
     },
     {
       "answer": "3/4",
       "choices": ["3/4", "4/3", "3/8"],
-      "correctFeedback": "Tu as écrit 3 parts prises parmi 4 parts égales.",
-      "presentation": {
-        "correctFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q19-correct"
-        },
-        "prompt": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q19-prompt"
-        },
-        "retryFeedback": {
-          "clip": "game-ecrire-et-decouper-les-fractions-q19-retry"
-        }
-      },
+      "correctFeedback": "Tu as trouvé 3 parts prises parmi 4 parts égales.",
       "prompt": "Quelle écriture se lit « trois quarts » ?",
       "retryFeedback": "Le premier mot compte les parts prises. Le dernier donne le nombre de parts du tout.",
       "visualRows": [],
       "variations": [
         {
-          "prompt": "Quelle écriture se lit « cinq huitièmes » ?",
+          "prompt": "Quelle écriture se lit « un huitième » ?",
           "visualRows": [],
-          "choices": ["8/5", "5/8", "5/4"],
-          "answer": "5/8",
-          "correctFeedback": "Tu as écrit 5 parts prises parmi 8 parts égales.",
+          "choices": ["8/1", "1/8", "1/4"],
+          "answer": "1/8",
+          "correctFeedback": "Tu as trouvé 1 part prise parmi 8 parts égales.",
           "retryFeedback": "Le premier mot compte les parts prises. Le dernier donne le nombre de parts du tout.",
           "presentation": {
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-q19-retry"
-            },
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-190"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q19b-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-191"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q19b-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q19a-retry"
             }
           }
         },
@@ -1166,21 +1233,32 @@
           "visualRows": [],
           "choices": ["8/2", "2/8", "2/4"],
           "answer": "2/8",
-          "correctFeedback": "Tu as écrit 2 parts prises parmi 8 parts égales.",
+          "correctFeedback": "Tu as trouvé 2 parts prises parmi 8 parts égales.",
           "retryFeedback": "Le premier mot compte les parts prises. Le dernier donne le nombre de parts du tout.",
           "presentation": {
-            "retryFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-q19-retry"
-            },
             "prompt": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-192"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q19c-prompt"
             },
             "correctFeedback": {
-              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-193"
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q19c-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-r7-q19a-retry"
             }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q19a-prompt"
+        },
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q19a-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-r7-q19a-retry"
+        }
+      }
     },
     {
       "answer": "2",
@@ -1242,7 +1320,7 @@
       ]
     }
   ],
-  "revision": 6,
+  "revision": 7,
   "schemaVersion": 2,
   "title": "Écrire et découper les fractions",
   "type": "tap-to-choose",

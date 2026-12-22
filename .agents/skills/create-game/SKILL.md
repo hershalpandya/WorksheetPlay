@@ -1,11 +1,15 @@
 ---
 name: create-game
-description: Create AppForKids games or series from worksheets or researched topics, improve games from feedback, port games between apps, or move games between school years.
+description: Create AppForKids games or series from worksheets or researched topics, improve games from feedback, or move games between school years.
 ---
 
 # Create a game
 
 ## 1. Resolve the request and get Go
+
+Work on Petits Pas only. Kleine Stapjes and Little Steps are stubs that get no new games, ports,
+rewrites, pictures or recordings until [ADR 0015](../../../docs/adr/0015-keep-two-apps-as-stubs.md)
+changes. If a request targets one of them, say so and stop there.
 
 Keep kickoff read-only. Read the supplied pages, feedback or existing games and resolve the app(s),
 school year(s), mode, topic and learning goal. Reuse answers already given. Identify the source
@@ -13,7 +17,7 @@ language from the material when clear. Resolve the target app independently of t
 
 Use [worksheet intake](../../../scripts/worksheet_intake.py) for each app and grade. Pass UTF-8 JSON
 on stdin with `sourceLanguage`, `targetApp`, `grade` and `learningGoal`, using `null` for unresolved fields.
-Set `adaptationRequested` to true when the parent requests adaptation. For a port, record the
+Set `adaptationRequested` to true when the parent requests adaptation. For a port (paused, ADR 0015), record the
 original game and its language in the source review. The registry currently has same-language
 worksheet routes, so use a target-language adaptation brief as the source for the new intake.
 Translate the teaching goal into that brief and record how the activity changes for the new app.
@@ -64,7 +68,7 @@ the tiers take:
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | New game or series | Read each supplied JPG, PNG or PDF and record page and item references in the source review. With no worksheet, research the topic online at the target year in the app's curriculum. Set aside unreadable items and record the reason.                                                                                                                                                                                                           |
 | Improve            | Trace the parent or child feedback back to the original worksheet material. Find similar exercises online for that year and use them to check the revision. Rewrite any form that still matches a page item. Keep the app and game ID and increment the revision.                                                                                                                                                                                 |
-| Port               | Start independent drafts for Kleine Stapjes or Little Steps from Petits Pas. Adapt meaning, terminology and level to the local curriculum. Reuse the same pictures and omit material that has no equivalent in the target language. Verify that every retained activity still tests the intended skill.                                                                                                                                           |
+| Port (paused)      | Only once ADR 0015 changes. Start independent drafts for Kleine Stapjes or Little Steps from Petits Pas. Adapt meaning, terminology and level to the local curriculum. Reuse the same pictures and omit material that has no equivalent in the target language. Verify that every retained activity still tests the intended skill.                                                                                                               |
 | Move between years | Map existing IDs to destination years and part numbers. Update year, titles, series order and catalogue placement as needed. Keep every game and its ID, and increment each changed revision. Resolve intake for the destination grade. The private revise command uses the grade saved in the original intake. For a moved private draft, save the new revision under a separate private root with the new intake and keep the original history. |
 
 Use the language review skill and other review requirements returned by intake. Check the

@@ -16,12 +16,10 @@ PETITS_PAS = REPO / "app/src/petitsPas/assets/games"
 
 # The planet and fraction games adapted from Petits Pas, under the same IDs and card pictures.
 ADAPTED = {
-    "ecrire-et-decouper-les-fractions.json",
     "l-atelier-des-fractions.json",
     "les-fractions-autour-de-moi.json",
     "les-planetes.json",
     "les-syllabes-des-planetes.json",
-    "partager-et-comparer-les-parts.json",
     "qui-suis-je-dans-le-systeme-solaire.json",
 }
 

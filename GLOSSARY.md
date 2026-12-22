@@ -8,6 +8,8 @@ depends on.
 - **AppForKids** — this repository: the framework (shared engine, tools and docs) that builds the
   apps. Not an app itself.
 - **App** — one installable learning app for one language and school system, identified by its _app ID_ (for example `petits-pas`).
+- **Stub** — an app that is still built, tested and published, but gets no new games, ports,
+  rewrites, pictures or recordings. Kleine Stapjes and Little Steps are stubs ([ADR 0015](docs/adr/0015-keep-two-apps-as-stubs.md)).
 - **Publisher** — the person or organisation responsible for a distributed app, including its display name, signing key and published privacy policy.
 - **Registry** — `config/apps.json`: the list of apps and routes. The only source of an app's
   identity; read through `scripts/app_registry.py`.
