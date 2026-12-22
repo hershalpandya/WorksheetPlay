@@ -1,0 +1,832 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "pluriel-4-s-x-ou-rien",
+  "revision": 4,
+  "year": "P3",
+  "type": "sorting",
+  "title": "Le pluriel 4 : s, x ou rien ?",
+  "objective": "Range chaque nom au singulier dans le panier qui dit comment il s’écrit au pluriel, en regardant bien la fin du mot.",
+  "instructions": "Touche un nom, puis le panier qui dit comment l’écrire au pluriel. Regarde la fin du mot. Après -eau, -au ou -eu, c’est le plus souvent x. S’il y a déjà s, x ou z au bout, on garde le mot tel quel. Sinon, c’est le plus souvent s.",
+  "workedExample": "Exemple : un râteau va dans le panier « on ajoute x », car il finit par -eau : des râteaux.",
+  "completionMessage": "Bravo, tu as rangé tous les noms !",
+  "baskets": [
+    {
+      "label": "on ajoute s",
+      "presentation": {
+        "label": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-30ff1fd99b"
+        }
+      }
+    },
+    {
+      "label": "on ajoute x",
+      "presentation": {
+        "label": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-8f8df87aa2"
+        }
+      }
+    },
+    {
+      "label": "on n’ajoute rien",
+      "presentation": {
+        "label": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-51a1da8ef2"
+        }
+      }
+    }
+  ],
+  "items": [
+    {
+      "text": "un gâteau",
+      "basket": "on ajoute x",
+      "correctFeedback": "Oui ! Un gâteau, des gâteaux. Tu as regardé la fin : -eau.",
+      "retryFeedback": "Regarde la fin du mot « gâteau » : -eau. Cette fin prend-elle un s ou une autre lettre ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-79608c692c"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-b309e44ba6"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-ea07b1f7f8"
+        }
+      }
+    },
+    {
+      "text": "un tapis",
+      "basket": "on n’ajoute rien",
+      "correctFeedback": "Oui ! Un tapis, des tapis. Tu as regardé la fin : -s, rien à ajouter.",
+      "retryFeedback": "Regarde la dernière lettre du mot « tapis » : -s. Ce mot a-t-il besoin d’une autre lettre ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-301bac27a9"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-997388cfe1"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-b213d531cf"
+        }
+      }
+    },
+    {
+      "text": "un stylo",
+      "basket": "on ajoute s",
+      "correctFeedback": "Oui ! Un stylo, des stylos. Tu as regardé la fin : -o, donc on ajoute s.",
+      "retryFeedback": "Regarde la fin du mot « stylo » : -o. Est-ce une des fins -eau, -au ou -eu ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-8e43091725"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-33ebaa6541"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-3de96912e9"
+        }
+      }
+    },
+    {
+      "text": "un jeu",
+      "basket": "on ajoute x",
+      "correctFeedback": "Oui ! Un jeu, des jeux. Tu as regardé la fin : -eu.",
+      "retryFeedback": "Regarde la fin du mot « jeu » : -eu. Cette fin prend-elle un s ou une autre lettre ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-ba279fd404"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-5859e611bd"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-69bb434fdc"
+        }
+      }
+    },
+    {
+      "text": "une queue",
+      "basket": "on ajoute s",
+      "correctFeedback": "Oui ! Une queue, des queues. Tu as regardé la fin : -ue, donc on ajoute s.",
+      "retryFeedback": "Regarde la fin du mot « queue » : -ue. Est-ce une des fins -eau, -au ou -eu ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-5b594f91c8"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-7b35cc7fea"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-27e15dc257"
+        }
+      }
+    },
+    {
+      "text": "une croix",
+      "basket": "on n’ajoute rien",
+      "correctFeedback": "Oui ! Une croix, des croix. Tu as regardé la fin : -x, rien à ajouter.",
+      "retryFeedback": "Regarde la dernière lettre du mot « croix » : -x. Ce mot a-t-il besoin d’une autre lettre ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-b27ef3b00e"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-6721bd526f"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-1c9260bc6f"
+        }
+      }
+    },
+    {
+      "text": "un chapeau",
+      "basket": "on ajoute x",
+      "correctFeedback": "Oui ! Un chapeau, des chapeaux. Tu as regardé la fin : -eau.",
+      "retryFeedback": "Regarde la fin du mot « chapeau » : -eau. Cette fin prend-elle un s ou une autre lettre ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-b09e2599f4"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-5c1f24d7b6"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-900bc5cc7d"
+        }
+      }
+    },
+    {
+      "text": "un ballon",
+      "basket": "on ajoute s",
+      "correctFeedback": "Oui ! Un ballon, des ballons. Tu as regardé la fin : -on, donc on ajoute s.",
+      "retryFeedback": "Regarde la fin du mot « ballon » : -on. Est-ce une des fins -eau, -au ou -eu ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-d832410470"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-6f8d4b023d"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-f3c722ad32"
+        }
+      }
+    },
+    {
+      "text": "un bras",
+      "basket": "on n’ajoute rien",
+      "correctFeedback": "Oui ! Un bras, des bras. Tu as regardé la fin : -s, rien à ajouter.",
+      "retryFeedback": "Regarde la dernière lettre du mot « bras » : -s. Ce mot a-t-il besoin d’une autre lettre ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-0915ab0b4e"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-f0992b5a4b"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-4-s-x-ou-rien-clip-f4d4776643"
+        }
+      }
+    }
+  ],
+  "itemVariations": [
+    [
+      {
+        "text": "une roue",
+        "basket": "on ajoute s",
+        "correctFeedback": "Oui ! Une roue, des roues. Tu as regardé la fin : -ue, donc on ajoute s.",
+        "retryFeedback": "Regarde la fin du mot « roue » : -ue. Est-ce une des fins -eau, -au ou -eu ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-60df0c4527"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-275ab2b04b"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-695d178791"
+          }
+        }
+      },
+      {
+        "text": "un oiseau",
+        "basket": "on ajoute x",
+        "correctFeedback": "Oui ! Un oiseau, des oiseaux. Tu as regardé la fin : -eau.",
+        "retryFeedback": "Regarde la fin du mot « oiseau » : -eau. Cette fin prend-elle un s ou une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-f88fb745a0"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-15f264702e"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-ee15c82e48"
+          }
+        }
+      },
+      {
+        "text": "un pays",
+        "basket": "on n’ajoute rien",
+        "correctFeedback": "Oui ! Un pays, des pays. Tu as regardé la fin : -s, rien à ajouter.",
+        "retryFeedback": "Regarde la dernière lettre du mot « pays » : -s. Ce mot a-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-944964e16a"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-db61d54c78"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-35da077edd"
+          }
+        }
+      },
+      {
+        "text": "un piano",
+        "basket": "on ajoute s",
+        "correctFeedback": "Oui ! Un piano, des pianos. Tu as regardé la fin : -o, donc on ajoute s.",
+        "retryFeedback": "Regarde la fin du mot « piano » : -o. Est-ce une des fins -eau, -au ou -eu ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-7881b640cc"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-aa24dda0e6"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-f9808056a3"
+          }
+        }
+      },
+      {
+        "text": "un cheveu",
+        "basket": "on ajoute x",
+        "correctFeedback": "Oui ! Un cheveu, des cheveux. Tu as regardé la fin : -eu.",
+        "retryFeedback": "Regarde la fin du mot « cheveu » : -eu. Cette fin prend-elle un s ou une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-f68220425c"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-5593d7833e"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-3677371ba9"
+          }
+        }
+      },
+      {
+        "text": "un nez",
+        "basket": "on n’ajoute rien",
+        "correctFeedback": "Oui ! Un nez, des nez. Tu as regardé la fin : -z, rien à ajouter.",
+        "retryFeedback": "Regarde la dernière lettre du mot « nez » : -z. Ce mot a-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-d1801c8d70"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-ce00150031"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-e332ee0fc8"
+          }
+        }
+      },
+      {
+        "text": "un nid",
+        "basket": "on ajoute s",
+        "correctFeedback": "Oui ! Un nid, des nids. Tu as regardé la fin : -d, donc on ajoute s.",
+        "retryFeedback": "Regarde la fin du mot « nid » : -d. Est-ce une des fins -eau, -au ou -eu ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-6b0d283ae9"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-bfa3ef39c1"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-31e0ba057b"
+          }
+        }
+      },
+      {
+        "text": "un repas",
+        "basket": "on n’ajoute rien",
+        "correctFeedback": "Oui ! Un repas, des repas. Tu as regardé la fin : -s, rien à ajouter.",
+        "retryFeedback": "Regarde la dernière lettre du mot « repas » : -s. Ce mot a-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-db66f36387"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-d4ae2624b2"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-df53a72ab5"
+          }
+        }
+      },
+      {
+        "text": "un cadeau",
+        "basket": "on ajoute x",
+        "correctFeedback": "Oui ! Un cadeau, des cadeaux. Tu as regardé la fin : -eau.",
+        "retryFeedback": "Regarde la fin du mot « cadeau » : -eau. Cette fin prend-elle un s ou une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-32a733c2e2"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-b6f110f547"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-cd913fdde1"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "text": "un ours",
+        "basket": "on n’ajoute rien",
+        "correctFeedback": "Oui ! Un ours, des ours. Tu as regardé la fin : -s, rien à ajouter.",
+        "retryFeedback": "Regarde la dernière lettre du mot « ours » : -s. Ce mot a-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-812298e8eb"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-7b954906f3"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-951c9b0ced"
+          }
+        }
+      },
+      {
+        "text": "un manteau",
+        "basket": "on ajoute x",
+        "correctFeedback": "Oui ! Un manteau, des manteaux. Tu as regardé la fin : -eau.",
+        "retryFeedback": "Regarde la fin du mot « manteau » : -eau. Cette fin prend-elle un s ou une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-e3f7c321bb"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-89aa358770"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-8efb598a63"
+          }
+        }
+      },
+      {
+        "text": "un vélo",
+        "basket": "on ajoute s",
+        "correctFeedback": "Oui ! Un vélo, des vélos. Tu as regardé la fin : -o, donc on ajoute s.",
+        "retryFeedback": "Regarde la fin du mot « vélo » : -o. Est-ce une des fins -eau, -au ou -eu ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-dd22e0216f"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-0cebbb4511"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-8399f415e6"
+          }
+        }
+      },
+      {
+        "text": "une voix",
+        "basket": "on n’ajoute rien",
+        "correctFeedback": "Oui ! Une voix, des voix. Tu as regardé la fin : -x, rien à ajouter.",
+        "retryFeedback": "Regarde la dernière lettre du mot « voix » : -x. Ce mot a-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-889d332f4d"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-b1d99083c6"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-ca1b1fd6f3"
+          }
+        }
+      },
+      {
+        "text": "un neveu",
+        "basket": "on ajoute x",
+        "correctFeedback": "Oui ! Un neveu, des neveux. Tu as regardé la fin : -eu.",
+        "retryFeedback": "Regarde la fin du mot « neveu » : -eu. Cette fin prend-elle un s ou une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-fe7b088939"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-d2b1840ae0"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-06f2fb6a66"
+          }
+        }
+      },
+      {
+        "text": "un sac",
+        "basket": "on ajoute s",
+        "correctFeedback": "Oui ! Un sac, des sacs. Tu as regardé la fin : -c, donc on ajoute s.",
+        "retryFeedback": "Regarde la fin du mot « sac » : -c. Est-ce une des fins -eau, -au ou -eu ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-b48c69f202"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-a8f01d70ad"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-1a3ca770c5"
+          }
+        }
+      },
+      {
+        "text": "une école",
+        "basket": "on ajoute s",
+        "correctFeedback": "Oui ! Une école, des écoles. Tu as regardé la fin : -e, donc on ajoute s.",
+        "retryFeedback": "Regarde la fin du mot « école » : -e. Est-ce une des fins -eau, -au ou -eu ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-bdab960204"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-c51fc2c98f"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-7405e5a7a2"
+          }
+        }
+      },
+      {
+        "text": "un couteau",
+        "basket": "on ajoute x",
+        "correctFeedback": "Oui ! Un couteau, des couteaux. Tu as regardé la fin : -eau.",
+        "retryFeedback": "Regarde la fin du mot « couteau » : -eau. Cette fin prend-elle un s ou une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-9b49ef21f3"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-a269311a7b"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-8287b6a1e1"
+          }
+        }
+      },
+      {
+        "text": "un radis",
+        "basket": "on n’ajoute rien",
+        "correctFeedback": "Oui ! Un radis, des radis. Tu as regardé la fin : -s, rien à ajouter.",
+        "retryFeedback": "Regarde la dernière lettre du mot « radis » : -s. Ce mot a-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-9e9becbfe9"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-eb7ba649b2"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-7eab01c467"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "text": "un prix",
+        "basket": "on n’ajoute rien",
+        "correctFeedback": "Oui ! Un prix, des prix. Tu as regardé la fin : -x, rien à ajouter.",
+        "retryFeedback": "Regarde la dernière lettre du mot « prix » : -x. Ce mot a-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-49f97eee47"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-1adc4c0518"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-11590788af"
+          }
+        }
+      },
+      {
+        "text": "un rideau",
+        "basket": "on ajoute x",
+        "correctFeedback": "Oui ! Un rideau, des rideaux. Tu as regardé la fin : -eau.",
+        "retryFeedback": "Regarde la fin du mot « rideau » : -eau. Cette fin prend-elle un s ou une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-2628407da6"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-0cd84a8df4"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-e05e297318"
+          }
+        }
+      },
+      {
+        "text": "un robot",
+        "basket": "on ajoute s",
+        "correctFeedback": "Oui ! Un robot, des robots. Tu as regardé la fin : -ot, donc on ajoute s.",
+        "retryFeedback": "Regarde la fin du mot « robot » : -ot. Est-ce une des fins -eau, -au ou -eu ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-9f659fe9e2"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-2c0f59001f"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-6577b2ad36"
+          }
+        }
+      },
+      {
+        "text": "un noyau",
+        "basket": "on ajoute x",
+        "correctFeedback": "Oui ! Un noyau, des noyaux. Tu as regardé la fin : -au.",
+        "retryFeedback": "Regarde la fin du mot « noyau » : -au. Cette fin prend-elle un s ou une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-ccf6143bbc"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-dba816b8e4"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-85bb638381"
+          }
+        }
+      },
+      {
+        "text": "une rue",
+        "basket": "on ajoute s",
+        "correctFeedback": "Oui ! Une rue, des rues. Tu as regardé la fin : -ue, donc on ajoute s.",
+        "retryFeedback": "Regarde la fin du mot « rue » : -ue. Est-ce une des fins -eau, -au ou -eu ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-c659a51b3b"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-101095a0e6"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-fc71961462"
+          }
+        }
+      },
+      {
+        "text": "un bois",
+        "basket": "on n’ajoute rien",
+        "correctFeedback": "Oui ! Un bois, des bois. Tu as regardé la fin : -s, rien à ajouter.",
+        "retryFeedback": "Regarde la dernière lettre du mot « bois » : -s. Ce mot a-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-8ed836d880"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-259a10ace6"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-f8d6d71c87"
+          }
+        }
+      },
+      {
+        "text": "une fourmi",
+        "basket": "on ajoute s",
+        "correctFeedback": "Oui ! Une fourmi, des fourmis. Tu as regardé la fin : -i, donc on ajoute s.",
+        "retryFeedback": "Regarde la fin du mot « fourmi » : -i. Est-ce une des fins -eau, -au ou -eu ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-cdfbb0eb0e"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-5cb7526690"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-b378551bb4"
+          }
+        }
+      },
+      {
+        "text": "un drapeau",
+        "basket": "on ajoute x",
+        "correctFeedback": "Oui ! Un drapeau, des drapeaux. Tu as regardé la fin : -eau.",
+        "retryFeedback": "Regarde la fin du mot « drapeau » : -eau. Cette fin prend-elle un s ou une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-1c739ca530"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-e1a61b8cf9"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-dfb4e091c3"
+          }
+        }
+      },
+      {
+        "text": "un bus",
+        "basket": "on n’ajoute rien",
+        "correctFeedback": "Oui ! Un bus, des bus. Tu as regardé la fin : -s, rien à ajouter.",
+        "retryFeedback": "Regarde la dernière lettre du mot « bus » : -s. Ce mot a-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-b283b302dc"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-cc44c3e24d"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-03cfd55da3"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "text": "un pot",
+        "basket": "on ajoute s",
+        "correctFeedback": "Oui ! Un pot, des pots. Tu as regardé la fin : -ot, donc on ajoute s.",
+        "retryFeedback": "Regarde la fin du mot « pot » : -ot. Est-ce une des fins -eau, -au ou -eu ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-4b8e75bff5"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-dcb4ad9815"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-c9920bea61"
+          }
+        }
+      },
+      {
+        "text": "un tableau",
+        "basket": "on ajoute x",
+        "correctFeedback": "Oui ! Un tableau, des tableaux. Tu as regardé la fin : -eau.",
+        "retryFeedback": "Regarde la fin du mot « tableau » : -eau. Cette fin prend-elle un s ou une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-089f2c1645"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-91557646e4"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-2901e025bf"
+          }
+        }
+      },
+      {
+        "text": "un colis",
+        "basket": "on n’ajoute rien",
+        "correctFeedback": "Oui ! Un colis, des colis. Tu as regardé la fin : -s, rien à ajouter.",
+        "retryFeedback": "Regarde la dernière lettre du mot « colis » : -s. Ce mot a-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-134c66754f"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-c55bfd7331"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-2de70b02c4"
+          }
+        }
+      },
+      {
+        "text": "un sirop",
+        "basket": "on ajoute s",
+        "correctFeedback": "Oui ! Un sirop, des sirops. Tu as regardé la fin : -op, donc on ajoute s.",
+        "retryFeedback": "Regarde la fin du mot « sirop » : -op. Est-ce une des fins -eau, -au ou -eu ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-b9f56c28dd"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-6a0073b613"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-94ac0cbd5a"
+          }
+        }
+      },
+      {
+        "text": "un puits",
+        "basket": "on n’ajoute rien",
+        "correctFeedback": "Oui ! Un puits, des puits. Tu as regardé la fin : -s, rien à ajouter.",
+        "retryFeedback": "Regarde la dernière lettre du mot « puits » : -s. Ce mot a-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-8d5d11aae5"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-1d71290fe9"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-46900b37f3"
+          }
+        }
+      },
+      {
+        "text": "un milieu",
+        "basket": "on ajoute x",
+        "correctFeedback": "Oui ! Un milieu, des milieux. Tu as regardé la fin : -eu.",
+        "retryFeedback": "Regarde la fin du mot « milieu » : -eu. Cette fin prend-elle un s ou une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-cecffcf49d"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-d62ba15bef"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-b6dc32436b"
+          }
+        }
+      },
+      {
+        "text": "un corbeau",
+        "basket": "on ajoute x",
+        "correctFeedback": "Oui ! Un corbeau, des corbeaux. Tu as regardé la fin : -eau.",
+        "retryFeedback": "Regarde la fin du mot « corbeau » : -eau. Cette fin prend-elle un s ou une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-5ee89ce373"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-617b5dee95"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-59ba89b22d"
+          }
+        }
+      },
+      {
+        "text": "un lac",
+        "basket": "on ajoute s",
+        "correctFeedback": "Oui ! Un lac, des lacs. Tu as regardé la fin : -c, donc on ajoute s.",
+        "retryFeedback": "Regarde la fin du mot « lac » : -c. Est-ce une des fins -eau, -au ou -eu ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-b452fcdc38"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-cab3060c87"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-a07e1408ef"
+          }
+        }
+      },
+      {
+        "text": "un choix",
+        "basket": "on n’ajoute rien",
+        "correctFeedback": "Oui ! Un choix, des choix. Tu as regardé la fin : -x, rien à ajouter.",
+        "retryFeedback": "Regarde la dernière lettre du mot « choix » : -x. Ce mot a-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-8c2e9707e2"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-6d800c915c"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-4-s-x-ou-rien-clip-ef4abc6630"
+          }
+        }
+      }
+    ]
+  ],
+  "vocabularyVersion": 8,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["singular-plural"]
+    }
+  ],
+  "story": {
+    "intro": "Je prépare trois paniers pour ranger des noms. Regardons bien la fin de chaque mot.",
+    "ending": "Les noms sont rangés dans les trois paniers. Nous avons regardé la fin de chaque mot."
+  },
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-pluriel-4-s-x-ou-rien-clip-f1fa95d26f"
+    }
+  }
+}

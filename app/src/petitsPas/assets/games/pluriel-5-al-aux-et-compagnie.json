@@ -1,0 +1,461 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "pluriel-5-al-aux-et-compagnie",
+  "revision": 3,
+  "year": "P4",
+  "type": "matching",
+  "title": "Le pluriel 5 : -al, -aux et compagnie",
+  "objective": "Trouve la bonne fin du pluriel de chaque nom.",
+  "instructions": "Touche un mot à gauche, puis la fin de son pluriel à droite. Un nom en -al finit en général par -aux au pluriel. Après -eau ou -eu, on ajoute le plus souvent x. Quand le s est déjà là, on n’ajoute rien. Pour beaucoup d’autres noms, on ajoute s.",
+  "workedExample": "Exemple : un hôpital, des hôpit… → …aux. On lit : des hôpitaux.",
+  "completionMessage": "Bravo, tu as trouvé la fin de chaque pluriel !",
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["singular-plural"]
+    }
+  ],
+  "vocabularyVersion": 8,
+  "pairs": [
+    {
+      "left": "un canot, des can…",
+      "right": "…ots",
+      "correctFeedback": "Oui ! Tu as trouvé la fin : des canots. On ajoute s.",
+      "retryFeedback": "Écris le mot « canot » dans ta tête. Quelle lettre ajoutes-tu à la fin ?",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-pluriel-5-al-aux-et-compagnie-clip-08c5ac04cb"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-5-al-aux-et-compagnie-clip-47361b82a1"
+        }
+      }
+    },
+    {
+      "left": "un canal, des can…",
+      "right": "…aux",
+      "correctFeedback": "Oui ! Tu as trouvé la fin : des canaux. Ici, -al devient -aux.",
+      "retryFeedback": "Le mot « canal » finit par -al. Quelle fin prend-il quand il y en a plusieurs ?",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-pluriel-5-al-aux-et-compagnie-clip-77173db66c"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-5-al-aux-et-compagnie-clip-19e9660e8a"
+        }
+      }
+    },
+    {
+      "left": "un cadenas, des caden…",
+      "right": "…as",
+      "correctFeedback": "Oui ! Tu as trouvé la fin : des cadenas. Le s est déjà là, on n’ajoute rien.",
+      "retryFeedback": "Regarde la dernière lettre du mot « cadenas ». A-t-il besoin d’une autre lettre ?",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-pluriel-5-al-aux-et-compagnie-clip-60bc3d9236"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-5-al-aux-et-compagnie-clip-1884bf8dfd"
+        }
+      }
+    },
+    {
+      "left": "un neveu, des nev…",
+      "right": "…eux",
+      "correctFeedback": "Oui ! Tu as trouvé la fin : des neveux. Après -eu, on ajoute x.",
+      "retryFeedback": "Le mot « neveu » finit par -eu. Garde ces lettres et cherche ce qu’on ajoute.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-pluriel-5-al-aux-et-compagnie-clip-b7eb02e3f6"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-5-al-aux-et-compagnie-clip-60f1b75416"
+        }
+      }
+    },
+    {
+      "left": "un cadeau, des cad…",
+      "right": "…eaux",
+      "correctFeedback": "Oui ! Tu as trouvé la fin : des cadeaux. Après -eau, on ajoute x.",
+      "retryFeedback": "Le mot « cadeau » finit par -eau. Garde ces lettres et cherche ce qu’on ajoute.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-pluriel-5-al-aux-et-compagnie-clip-6c669ac383"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-5-al-aux-et-compagnie-clip-74874d0774"
+        }
+      }
+    },
+    {
+      "left": "un canard, des can…",
+      "right": "…ards",
+      "correctFeedback": "Oui ! Tu as trouvé la fin : des canards. On ajoute s.",
+      "retryFeedback": "Écris le mot « canard » dans ta tête. Quelle lettre ajoutes-tu à la fin ?",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-pluriel-5-al-aux-et-compagnie-clip-18d39af553"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-5-al-aux-et-compagnie-clip-b4971d6df3"
+        }
+      }
+    }
+  ],
+  "pairVariations": [
+    [
+      {
+        "left": "un jeu, des j…",
+        "right": "…eux",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des jeux. Après -eu, on ajoute x.",
+        "retryFeedback": "Le mot « jeu » finit par -eu. Garde ces lettres et cherche ce qu’on ajoute.",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-0df975c4cd"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-4e413b0b16"
+          }
+        }
+      },
+      {
+        "left": "un jouet, des jou…",
+        "right": "…ets",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des jouets. On ajoute s.",
+        "retryFeedback": "Écris le mot « jouet » dans ta tête. Quelle lettre ajoutes-tu à la fin ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-385ceb6746"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-df5cc6fdcc"
+          }
+        }
+      },
+      {
+        "left": "un jumeau, des jum…",
+        "right": "…eaux",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des jumeaux. Après -eau, on ajoute x.",
+        "retryFeedback": "Le mot « jumeau » finit par -eau. Garde ces lettres et cherche ce qu’on ajoute.",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-c5af272945"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-709c95a250"
+          }
+        }
+      },
+      {
+        "left": "un jus, des j…",
+        "right": "…us",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des jus. Le s est déjà là, on n’ajoute rien.",
+        "retryFeedback": "Regarde la dernière lettre du mot « jus ». A-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-092ced09cc"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-499d9a2db2"
+          }
+        }
+      },
+      {
+        "left": "un journal, des journ…",
+        "right": "…aux",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des journaux. Ici, -al devient -aux.",
+        "retryFeedback": "Le mot « journal » finit par -al. Quelle fin prend-il quand il y en a plusieurs ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-4eb6f02d79"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-ed652994a3"
+          }
+        }
+      },
+      {
+        "left": "une journée, des journ…",
+        "right": "…ées",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des journées. On ajoute s.",
+        "retryFeedback": "Écris le mot « journée » dans ta tête. Quelle lettre ajoutes-tu à la fin ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-7e0b53e651"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-12b6709fd2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "left": "un marteau, des mart…",
+        "right": "…eaux",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des marteaux. Après -eau, on ajoute x.",
+        "retryFeedback": "Le mot « marteau » finit par -eau. Garde ces lettres et cherche ce qu’on ajoute.",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-2610692edc"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-351fe09565"
+          }
+        }
+      },
+      {
+        "left": "une médaille, des méd…",
+        "right": "…ailles",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des médailles. On ajoute s.",
+        "retryFeedback": "Écris le mot « médaille » dans ta tête. Quelle lettre ajoutes-tu à la fin ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-0a3b881190"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-296f51a436"
+          }
+        }
+      },
+      {
+        "left": "un métal, des mét…",
+        "right": "…aux",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des métaux. Ici, -al devient -aux.",
+        "retryFeedback": "Le mot « métal » finit par -al. Quelle fin prend-il quand il y en a plusieurs ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-49f9a2a800"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-83418906f2"
+          }
+        }
+      },
+      {
+        "left": "un moulin, des moul…",
+        "right": "…ins",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des moulins. On ajoute s.",
+        "retryFeedback": "Écris le mot « moulin » dans ta tête. Quelle lettre ajoutes-tu à la fin ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-9f57550416"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-f776cc3a7d"
+          }
+        }
+      },
+      {
+        "left": "un matelas, des matel…",
+        "right": "…as",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des matelas. Le s est déjà là, on n’ajoute rien.",
+        "retryFeedback": "Regarde la dernière lettre du mot « matelas ». A-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-ef968c3af1"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-6f652f8f13"
+          }
+        }
+      },
+      {
+        "left": "un métro, des métr…",
+        "right": "…os",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des métros. On ajoute s.",
+        "retryFeedback": "Écris le mot « métro » dans ta tête. Quelle lettre ajoutes-tu à la fin ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-0a5447af5f"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-2a306534a3"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "left": "un signal, des sign…",
+        "right": "…aux",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des signaux. Ici, -al devient -aux.",
+        "retryFeedback": "Le mot « signal » finit par -al. Quelle fin prend-il quand il y en a plusieurs ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-30c7e1c1bd"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-62212b21d3"
+          }
+        }
+      },
+      {
+        "left": "un signe, des sign…",
+        "right": "…es",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des signes. On ajoute s.",
+        "retryFeedback": "Écris le mot « signe » dans ta tête. Quelle lettre ajoutes-tu à la fin ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-184e0fb7d1"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-dd51348579"
+          }
+        }
+      },
+      {
+        "left": "un succès, des succ…",
+        "right": "…ès",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des succès. Le s est déjà là, on n’ajoute rien.",
+        "retryFeedback": "Regarde la dernière lettre du mot « succès ». A-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-005989bc25"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-ec8fdddbcf"
+          }
+        }
+      },
+      {
+        "left": "un sirop, des sir…",
+        "right": "…ops",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des sirops. On ajoute s.",
+        "retryFeedback": "Écris le mot « sirop » dans ta tête. Quelle lettre ajoutes-tu à la fin ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-2ceceaade4"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-95767afd90"
+          }
+        }
+      },
+      {
+        "left": "un seau, des s…",
+        "right": "…eaux",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des seaux. Après -eau, on ajoute x.",
+        "retryFeedback": "Le mot « seau » finit par -eau. Garde ces lettres et cherche ce qu’on ajoute.",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-28be9dd322"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-ed05e41f52"
+          }
+        }
+      },
+      {
+        "left": "un sifflet, des siffl…",
+        "right": "…ets",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des sifflets. On ajoute s.",
+        "retryFeedback": "Écris le mot « sifflet » dans ta tête. Quelle lettre ajoutes-tu à la fin ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-2ae1643f74"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-bfc15f4bf0"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "left": "une année, des ann…",
+        "right": "…ées",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des années. On ajoute s.",
+        "retryFeedback": "Écris le mot « année » dans ta tête. Quelle lettre ajoutes-tu à la fin ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-5149da3d4e"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-23cd559b1e"
+          }
+        }
+      },
+      {
+        "left": "un anneau, des ann…",
+        "right": "…eaux",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des anneaux. Après -eau, on ajoute x.",
+        "retryFeedback": "Le mot « anneau » finit par -eau. Garde ces lettres et cherche ce qu’on ajoute.",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-82de527b9c"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-6c64f915cf"
+          }
+        }
+      },
+      {
+        "left": "un avion, des av…",
+        "right": "…ions",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des avions. On ajoute s.",
+        "retryFeedback": "Écris le mot « avion » dans ta tête. Quelle lettre ajoutes-tu à la fin ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-2255e56dce"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-3f06fd01b3"
+          }
+        }
+      },
+      {
+        "left": "un adieu, des adi…",
+        "right": "…eux",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des adieux. Après -eu, on ajoute x.",
+        "retryFeedback": "Le mot « adieu » finit par -eu. Garde ces lettres et cherche ce qu’on ajoute.",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-5d3a6d746d"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-b61ca78f2b"
+          }
+        }
+      },
+      {
+        "left": "un ananas, des anan…",
+        "right": "…as",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des ananas. Le s est déjà là, on n’ajoute rien.",
+        "retryFeedback": "Regarde la dernière lettre du mot « ananas ». A-t-il besoin d’une autre lettre ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-b5eb9d0aee"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-489bc0fdc2"
+          }
+        }
+      },
+      {
+        "left": "un animal, des anim…",
+        "right": "…aux",
+        "correctFeedback": "Oui ! Tu as trouvé la fin : des animaux. Ici, -al devient -aux.",
+        "retryFeedback": "Le mot « animal » finit par -al. Quelle fin prend-il quand il y en a plusieurs ?",
+        "presentation": {
+          "correctFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-ad2999722c"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-5-al-aux-et-compagnie-clip-c7b58afd2f"
+          }
+        }
+      }
+    ]
+  ],
+  "story": {
+    "intro": "Les fins de mes mots se sont détachées. Lisons chaque mot et cherchons la fin de son pluriel.",
+    "ending": "Chaque mot a retrouvé sa fin. Nous avons bien regardé les lettres."
+  },
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-pluriel-5-al-aux-et-compagnie-clip-5037f3d070"
+    }
+  }
+}
