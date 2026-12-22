@@ -77,7 +77,9 @@ and review folder through generation, collection and transcription.
    ```
 
    Live generation combines up to 600 characters per call and cuts the pauses between texts.
-   Failed cuts split in halves; a text with a « … » blank, several sentences, a worked example, or a short `risky_alone`
+   An ending written with a hyphen is spelled for the voice: « -eau » is sent as « E, A, U », and the
+   saved text stays « -eau » ([`word_endings.py`](../scripts/word_endings.py)).
+   Failed cuts split in halves; a text with an ending, a « … » blank, several sentences, a worked example, or a short `risky_alone`
    word (such as a lone pronoun) is sent alone. When an isolated 1–2 word clip still drifts or fails
    `language-check`, pass `--carrier` (`read_aloud.py generate --carrier ...`) to anchor each word
    behind the pack's `carrier_prefix` (for example « Bonjour, les amis. ») in the same call and

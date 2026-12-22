@@ -104,7 +104,7 @@ The transcript (`transcripts.json[key].text`) is what the child hears; the manif
       and _elles_, _a_ and _à_) are written-French spelling practice, not an error; the prompt then
       must not say « Quel mot entends-tu ? » and the choice clips may sound alike.
 - [ ] **F31** For a game on sounds, syllables or letters: does the clip say the sound, not the letter
-      name, and does the choice clip say the syllable the choice shows? Ask a phonetics reviewer
+      name (a spelling ending is the opposite: [A71](pre-publication-checklist.md#2-audio-and-read-aloud-text)), and does the choice clip say the syllable the choice shows? Ask a phonetics reviewer
       ([create-game](../.agents/skills/create-game/SKILL.md#3-review-the-content-and-media-plan)).
 - [ ] **F32** Does the question have one task: read, choose, then the hint, not two questions in one
       prompt?

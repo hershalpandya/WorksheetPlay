@@ -12,6 +12,7 @@ import wave
 from pathlib import Path
 
 from jsonio import DataError
+from word_endings import spell_endings
 
 SILENCE = 400  # 16-bit amplitude below which a sample counts as silent
 MIN_GAP_SECONDS = 0.35
@@ -81,6 +82,8 @@ def mp3_seconds(audio: bytes, location: Path) -> float:
 SECONDS_PER_LETTER = 0.103
 LEAD_SECONDS = 0.5
 EXTRA_SECONDS = 6.0
+# A letter of a spelled ending (« E, A, U ») is a word of its own, with a pause.
+SECONDS_PER_SPELLED_LETTER = 0.6
 
 
 def wav_seconds(audio: bytes) -> float:
@@ -90,8 +93,11 @@ def wav_seconds(audio: bytes) -> float:
 
 def too_long(text: str, seconds: float) -> bool:
     """Whether a clip is too long to be a reading of its text alone."""
-    letters = len(re.findall(r"\w", text))
-    return seconds > LEAD_SECONDS + SECONDS_PER_LETTER * letters + EXTRA_SECONDS
+    spoken = spell_endings(text)
+    letters = len(re.findall(r"\w", spoken))
+    spelled = len(re.findall(r"\b[^\W\d_a-zà-ÿ]\b", spoken))
+    expected = LEAD_SECONDS + SECONDS_PER_LETTER * letters + SECONDS_PER_SPELLED_LETTER * spelled
+    return seconds > expected + EXTRA_SECONDS
 
 
 def split_speech(audio: bytes, texts: list[str]) -> list[bytes]:

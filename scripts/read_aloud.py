@@ -69,6 +69,7 @@ from language_packs import (
 )
 from languages import SpeechLanguage
 from speech_engine import Heard, NoVerdict, SpeechEngine, available_engines, get_engine
+from word_endings import ENDING, spell_endings, unspelled_ending
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -534,9 +535,9 @@ def has_inner_pause(text: str, language: SpeechLanguage | None = None) -> bool:
 
 
 def must_send_alone(text: str, language: SpeechLanguage | None = None) -> bool:
-    """Keep inner-pause texts and short risky-alone words in single-text requests."""
+    """Keep texts with a pause or a spelled ending, and short risky words, in their own request."""
     lang = language or LANGUAGE
-    if has_inner_pause(text, lang):
+    if has_inner_pause(text, lang) or ENDING.search(text):
         return True
     words = normalized_words(text)
     return len(words) <= 2 and any(word in lang.risky_alone for word in words)
@@ -686,7 +687,8 @@ def generate(
     done = 0
     for group in groups:
         group_keys = keys[done : done + len(group)]
-        request_group = [active_language.carrier_prefix, group[0]] if use_carrier else group
+        spoken = [spell_endings(text) for text in group]
+        request_group = [active_language.carrier_prefix, spoken[0]] if use_carrier else spoken
         if isinstance(active_engine, GeminiEngine):
             produced = active_engine.synthesize_group(
                 request_group,
@@ -779,7 +781,10 @@ def batch_submit(
             api,
             display,
             (
-                {"key": key, "request": gemini_speech.speech_request(text, active_language)}
+                {
+                    "key": key,
+                    "request": gemini_speech.speech_request(spell_endings(text), active_language),
+                }
                 for text, key in lead_by_text.items()
             ),
         )
@@ -1251,6 +1256,9 @@ def evaluate_language_check(
     unheard = unheard_sentence(expected_text, heard.text)
     if unheard is not None:
         return f"does not say {unheard!r}"
+    unspelled = unspelled_ending(expected_text, heard.text)
+    if unspelled is not None:
+        return f"does not spell out {unspelled!r}"
     changed = language.changed_number(expected_text, heard.text)
     if changed is not None:
         return f"says {changed[1]} instead of {changed[0]}"
