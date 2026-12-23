@@ -70,6 +70,14 @@ public final class MainActivity extends Activity implements ScreenHost {
   /** Replaced by tests to simulate a preferences write failure. */
   static Function<MainActivity, LocalData> localDataFactory = LocalData::open;
 
+  @FunctionalInterface
+  interface CatalogueLoader {
+    List<GameDefinition> load(Context context) throws IOException, JSONException;
+  }
+
+  /** Replaced by tests to simulate an unreadable bundled catalogue. */
+  static CatalogueLoader catalogueLoader = GameDefinition::loadCatalogue;
+
   /** The registered back callback on Android 13 and later; null while Back leaves the app. */
   private Object backCallback;
 
@@ -109,17 +117,16 @@ public final class MainActivity extends Activity implements ScreenHost {
             views.dp(4));
     localData = localDataFactory.apply(this);
     configureSystemBars();
-    GameDefinition.Archives archives;
+    GameDefinition.Archives archives = GameDefinition.loadArchives(this);
+    session =
+        new PlaySession(localData, archives, BuildConfig.PREVIEW, SystemClock::elapsedRealtime);
     try {
-      games = GameDefinition.loadCatalogue(this);
-      archives = GameDefinition.loadArchives(this);
+      games = catalogueLoader.load(this);
     } catch (IOException | JSONException error) {
       Log.e("AppForKids", "Could not open the bundled catalogue", error);
       views.heading(page(Width.READING), getString(R.string.games_unavailable), 28);
       return;
     }
-    session =
-        new PlaySession(localData, archives, BuildConfig.PREVIEW, SystemClock::elapsedRealtime);
 
     loadWorksheetPreview();
     if (!BuildConfig.PREVIEW) {
@@ -231,6 +238,7 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   /** Where Back goes from the current screen; null leaves the app. */
   private Screen backTarget() {
+    if (games == null) return null;
     // The preview has no children, so its catalogue is the first screen.
     return BuildConfig.PREVIEW && screen == Screen.CATALOGUE ? null : screen.back();
   }

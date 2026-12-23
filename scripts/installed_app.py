@@ -22,6 +22,7 @@ from zipfile import ZipFile
 import app_coverage
 from app_registry import AppProfile
 from app_strings import AppStrings
+from game_format import AppVocabulary
 
 REPO = Path(__file__).resolve().parents[1]
 HIERARCHY = "/sdcard/appforkids-window.xml"
@@ -44,7 +45,9 @@ def parse_bounds(node: ET.Element) -> tuple[int, int, int, int]:
 
 def expected_apk_assets(app: AppProfile, bundled_games: Iterable[str]) -> set[str]:
     """Compute the exact set of APK ``assets/`` entries expected for ``app`` and its catalogue."""
-    classifications = sorted(path.name for path in app.assets.glob("classification-v*.json"))
+    classifications = sorted(
+        f"classification-v{version}.json" for version in AppVocabulary.for_app(app.id).digests
+    )
     audio_manifest = app.assets / "audio/manifest.json"
     read_aloud_assets = (
         "assets/audio/manifest.json",

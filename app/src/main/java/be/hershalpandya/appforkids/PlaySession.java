@@ -30,7 +30,7 @@ final class PlaySession {
   }
 
   /** The outcome of trying an answer or a board target, with its save status. */
-  record MoveOutcome(boolean accepted, boolean correct, Save save) {}
+  record MoveOutcome(boolean accepted, Save save) {}
 
   /** The outcome of moving to the next question, with its save status. */
   record AdvanceOutcome(boolean moved, Save save) {}
@@ -54,10 +54,6 @@ final class PlaySession {
   private boolean recorded;
 
   private int reviewPosition = NOT_REVIEWING;
-
-  PlaySession(LocalData data, Clock clock) {
-    this(data, null, false, clock);
-  }
 
   PlaySession(LocalData data, GameDefinition.Archives archives, boolean preview, Clock clock) {
     this.data = data;
@@ -198,10 +194,10 @@ final class PlaySession {
   /** Answers the current question and records the move atomically. */
   MoveOutcome answer(String choice) {
     if (!(round instanceof GameRound questions) || questions.isAnswered()) {
-      return new MoveOutcome(false, false, Save.OK);
+      return new MoveOutcome(false, Save.OK);
     }
-    if (!questions.answer(choice)) return new MoveOutcome(false, false, Save.OK);
-    return new MoveOutcome(true, questions.isAnswered(), recordMove());
+    if (!questions.answer(choice)) return new MoveOutcome(false, Save.OK);
+    return new MoveOutcome(true, recordMove());
   }
 
   /** Moves to the next question and records the move atomically. */
@@ -222,10 +218,9 @@ final class PlaySession {
 
   /** Attempts {@code target} for the chosen tile on a board round and records it atomically. */
   MoveOutcome attemptTarget(int target) {
-    if (!(round instanceof BoardRound board)) return new MoveOutcome(false, false, Save.OK);
-    int tile = board.selected();
-    if (!board.attempt(target)) return new MoveOutcome(false, false, Save.OK);
-    return new MoveOutcome(true, board.isDone(tile), recordMove());
+    if (!(round instanceof BoardRound board)) return new MoveOutcome(false, Save.OK);
+    if (!board.attempt(target)) return new MoveOutcome(false, Save.OK);
+    return new MoveOutcome(true, recordMove());
   }
 
   /**

@@ -495,6 +495,58 @@ class GeminiBatchTest(unittest.TestCase):
                 )
             upload.assert_not_called()
 
+    def test_pending_batch_checked_before_review_or_empty_todo(self) -> None:
+        self.review.mkdir(parents=True)
+        (self.review / "batch.json").write_text(
+            json.dumps({"display": "d-tts", "model": "m", "job": "batches/tts"}),
+            encoding="utf-8",
+        )
+        (self.review / "review.json").write_text(
+            json.dumps({"one": {"text": "Bravo !"}}), encoding="utf-8"
+        )
+        with self.assertRaisesRegex(DataError, "use batch-collect"):
+            read_aloud.batch_submit(
+                {"one": "Bravo !"}, self.review, gemini_speech.DEFAULT_MODEL, max_budget_usd=1.0
+            )
+
+        (self.review / "one.mp3").write_bytes(MP3_FRAME * 2)
+        (self.review / "transcripts.json").write_text(
+            json.dumps(
+                {
+                    "one": {
+                        "text": "Bravo !",
+                        "sha256": hashlib.sha256(MP3_FRAME * 2).hexdigest(),
+                    }
+                }
+            ),
+            encoding="utf-8",
+        )
+        (self.review / "transcribe-batch.json").write_text(
+            json.dumps({"display": "d-stt", "model": "m", "job": "batches/stt"}),
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(DataError, "use transcribe-batch-collect"):
+            read_aloud.transcribe_batch_submit(self.review, max_budget_usd=1.0)
+
+        (self.review / "language-check.json").write_text(
+            json.dumps(
+                {
+                    "one": {
+                        "transcript": "Bravo !",
+                        "language": "fr",
+                        "sha256": hashlib.sha256(MP3_FRAME * 2).hexdigest(),
+                    }
+                }
+            ),
+            encoding="utf-8",
+        )
+        (self.review / "language-check-batch.json").write_text(
+            json.dumps({"display": "d-lc", "model": "m", "job": "batches/lc"}),
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(DataError, "use language-check-batch-collect"):
+            read_aloud.language_check_batch_submit(self.review, max_budget_usd=1.0, language=FRENCH)
+
     def test_a_batch_clip_too_long_for_its_text_is_not_kept(self) -> None:
         texts = {"one": "Bravo !", "three": "Encore"}
         with (

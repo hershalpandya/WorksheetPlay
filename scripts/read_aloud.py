@@ -622,6 +622,7 @@ def batch_submit(
     mp3_encoder()  # batch-collect needs it: say so before paying for the job.
     output.mkdir(parents=True, exist_ok=True)
     state_path = output / "batch.json"
+    gemini_batch.ensure_no_pending_job(state_path, "use batch-collect")
     if (output / "review.json").exists():
         raise DataError(f"{output}: choose a new folder for the batch review")
 
@@ -920,6 +921,9 @@ def transcribe_batch_submit(
     active_model = transcribe_chain_for(model)[0]
     expected = _load_review_entries(review / "review.json")
     state_path = review / "transcribe-batch.json"
+    gemini_batch.ensure_no_pending_job(
+        state_path, "use transcribe-batch-collect", label="transcription batch"
+    )
     records = _saved_transcripts(review, expected, heard_store)
     todo = [key for key in expected if key not in records]
     if not todo:
@@ -959,6 +963,7 @@ def transcribe_batch_submit(
             "digests": {key: _clip_digest(review, key) for key in todo},
         },
         collect_hint="use transcribe-batch-collect",
+        job_label="transcription batch",
         summary=(
             f"Submitting {len(groups)} transcription batch row(s) for {len(todo)} clip(s) "
             f"as {{display}} (est. ${est:.4f})"
@@ -1547,6 +1552,9 @@ def language_check_batch_submit(
     work_dir = _resolve_state_dir(target, state_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
     state_path = work_dir / "language-check-batch.json"
+    gemini_batch.ensure_no_pending_job(
+        state_path, "use language-check-batch-collect", label="language-check batch"
+    )
     results_path = work_dir / "language-check.json"
     results = _saved_checks(target, expected, results_path, heard_store)
     todo = [
@@ -1582,6 +1590,7 @@ def language_check_batch_submit(
             "digests": {key: _clip_digest(target, key) for key in todo},
         },
         collect_hint="use language-check-batch-collect",
+        job_label="language-check batch",
         summary=f"Submitting {len(todo)} language-check batch row(s) as {{display}} (est. ${est:.4f})",
     )
     print(f"{state['job']} queued. Use language-check-batch-collect to check or collect it.")

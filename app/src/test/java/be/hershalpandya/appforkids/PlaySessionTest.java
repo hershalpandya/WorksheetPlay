@@ -21,6 +21,7 @@ public final class PlaySessionTest {
 
   private ScreenRig rig;
   private LocalData data;
+  private GameDefinition.Archives archives;
   private LocalData.Child child;
   private GameDefinition game;
   private PlaySession session;
@@ -30,10 +31,11 @@ public final class PlaySessionTest {
   public void openSession() throws Exception {
     rig = new ScreenRig();
     data = rig.host.localData;
+    archives = GameDefinition.loadArchives(rig.activity);
     assertEquals(LocalData.AddResult.ADDED, data.addChild("Zoe"));
     child = data.children().get(0);
     game = rig.game(AppScreens.P1_GAME);
-    session = new PlaySession(data, () -> now);
+    session = new PlaySession(data, archives, false, () -> now);
     session.setChild(child);
     session.open(game);
   }
@@ -207,7 +209,7 @@ public final class PlaySessionTest {
     session.start(game);
     answerRight();
 
-    PlaySession reopened = new PlaySession(data, () -> now);
+    PlaySession reopened = new PlaySession(data, archives, false, () -> now);
     reopened.setChild(child);
     assertTrue(reopened.openGame(game));
     assertNotNull(reopened.round());
@@ -222,7 +224,7 @@ public final class PlaySessionTest {
     answerRight();
     ExerciseProgress saved = place();
 
-    PlaySession restored = new PlaySession(data, () -> now);
+    PlaySession restored = new PlaySession(data, archives, false, () -> now);
     restored.setChild(child);
     assertFalse(restored.restoreRound(game, saved, true));
     assertTrue(restored.restoreRound(game, saved, false));
@@ -241,8 +243,28 @@ public final class PlaySessionTest {
     assertEquals(PlaySession.Save.OK, session.selectTile(0));
     PlaySession.MoveOutcome outcome = session.attemptTarget(0);
     assertTrue(outcome.accepted());
-    assertTrue(outcome.correct());
+    assertTrue(((BoardRound) session.round()).isDone(0));
     assertEquals(PlaySession.Save.OK, outcome.save());
     assertNotNull(data.progress(child, boardGame.id));
+  }
+
+  @Test
+  public void openGameAndResumeRoundUseArchivedRevisionUnlessInPreview() {
+    GameDefinition archived = archives.get("compter-les-etoiles", 2);
+    assertNotNull(archived);
+    assertTrue(archived.revision != game.revision);
+    Round archivedRound = Round.start(archived);
+    ExerciseProgress archivedProgress = archivedRound.progress();
+    assertTrue(data.saveProgress(child, game.id, archivedProgress));
+
+    PlaySession resumed = new PlaySession(data, archives, false, () -> now);
+    resumed.setChild(child);
+    assertTrue(resumed.openGame(game));
+    assertEquals(2, resumed.game().revision);
+    assertEquals(2, resumed.resumeRound(game, archivedProgress).progress().revision);
+
+    PlaySession preview = new PlaySession(data, archives, true, () -> now);
+    preview.setChild(child);
+    assertNull(preview.resumeRound(game, archivedProgress));
   }
 }

@@ -117,10 +117,12 @@ class InstalledAppTest(unittest.TestCase):
         driver.pass_parent_check()
         self.assertIn(("shell", "input", "text", "21"), calls)
 
-    def test_expected_apk_assets_discovers_classifications_dynamically(self) -> None:
+    def test_expected_apk_assets_pins_approved_classification_versions(self) -> None:
         app = registry().app("petits-pas")
         expected = expected_apk_assets(app, ["compter-les-etoiles.json"])
         self.assertIn("assets/classification-v1.json", expected)
+        self.assertIn("assets/classification-v8.json", expected)
+        self.assertNotIn("assets/classification-v99.json", expected)
         self.assertIn("assets/games/compter-les-etoiles.json", expected)
         self.assertIn("assets/dexopt/baseline.prof", expected)
         with tempfile.TemporaryDirectory() as folder:
@@ -138,9 +140,21 @@ class InstalledAppTest(unittest.TestCase):
                 ["compter-les-etoiles.json"],
             )
             with ZipFile(apk, "a") as archive:
-                archive.writestr("assets/unexpected.txt", b"oops")
+                archive.writestr("assets/classification-v99.json", b"{}")
             with self.assertRaises(AssertionError):
                 verify_apk_assets(apk, app)
+            apk_extra = Path(folder) / "extra.apk"
+            with ZipFile(apk_extra, "w") as archive:
+                archive.writestr(
+                    "assets/games/catalogue.json",
+                    json.dumps({"games": ["compter-les-etoiles.json"]}),
+                )
+                for asset in expected:
+                    if asset != "assets/games/catalogue.json":
+                        archive.writestr(asset, b"x")
+                archive.writestr("assets/unexpected.txt", b"oops")
+            with self.assertRaises(AssertionError):
+                verify_apk_assets(apk_extra, app)
 
 
 if __name__ == "__main__":

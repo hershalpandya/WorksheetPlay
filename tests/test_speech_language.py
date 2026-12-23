@@ -74,7 +74,7 @@ class SpeechLanguageTest(unittest.TestCase):
         self.assertIn("elles", FRENCH.risky_alone)
         self.assertIn("want", DUTCH.risky_alone)
 
-    def test_french_adapter_keeps_the_read_aloud_names(self) -> None:
+    def test_french_settings_use_french_style_and_comparable(self) -> None:
         self.assertEqual(read_aloud.settings(FRENCH)["style"], FRENCH.style)
         self.assertIn(read_aloud.settings(FRENCH), read_aloud.voice_settings(FRENCH))
         self.assertEqual(FRENCH.comparable("trois quarts"), FRENCH.comparable("3/4"))

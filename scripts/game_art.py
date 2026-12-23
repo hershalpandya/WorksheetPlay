@@ -566,12 +566,13 @@ def batch_submit(
     if not items:
         raise ArtError("Provide at least one picture to generate")
     active = model or MODEL
+    review.mkdir(parents=True, exist_ok=True)
+    state_path = review / "batch.json"
+    gemini_batch.ensure_no_pending_job(state_path, "use batch-collect", error_cls=ArtError)
     sizes = [IMAGE_SIZE or str(spec["imageSize"]) for spec in items.values()]
     est = estimate_image_usd(sizes, active, mode="batch")
     budget = BudgetTracker(max_budget_usd)
     budget.reserve(est, tier="paid", description=f"Image batch {active}")
-    review.mkdir(parents=True, exist_ok=True)
-    state_path = review / "batch.json"
     state = gemini_batch.submit_job(
         state_path,
         key=key,

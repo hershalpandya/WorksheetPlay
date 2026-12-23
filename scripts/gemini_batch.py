@@ -2,7 +2,7 @@
 
 import json
 import uuid
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Collection, Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass
 from http.client import HTTPResponse
@@ -128,6 +128,22 @@ def results(key: str, job: dict[str, Any]) -> Iterator[dict[str, Any]]:
                 yield json.loads(line)
 
 
+def ensure_no_pending_job(
+    state_path: Path,
+    collect_hint: str,
+    *,
+    label: str = "batch",
+    error_cls: type[Exception] = DataError,
+) -> None:
+    """Refuse starting a new job when an uncollected batch state file already exists."""
+    if state_path.exists():
+        saved = read_json(state_path)
+        raise error_cls(
+            f"{state_path.parent}: existing {label} {saved.get('job') or saved['display']}; "
+            f"{collect_hint}"
+        )
+
+
 def submit_job(
     state_path: Path,
     *,
@@ -138,6 +154,7 @@ def submit_job(
     metadata: Mapping[str, Any],
     collect_hint: str,
     summary: str | None = None,
+    job_label: str = "batch",
     error_cls: type[Exception] = DataError,
 ) -> dict[str, Any]:
     """Create a batch state file exclusively, upload rows, submit the job, and save its id.
@@ -145,11 +162,7 @@ def submit_job(
     Rolls back the state file when the upload fails so a transient network error does not lock the
     folder. Leaves the state file on submit failure so the caller can recover via ``--job``.
     """
-    if state_path.exists():
-        saved = read_json(state_path)
-        raise error_cls(
-            f"{state_path.parent}: existing {saved.get('job') or saved['display']}; {collect_hint}"
-        )
+    ensure_no_pending_job(state_path, collect_hint, label=job_label, error_cls=error_cls)
     display = f"{display_prefix}-{uuid.uuid4().hex[:12]}"
     state: dict[str, Any] = {"display": display, "model": model, **metadata}
     if summary is not None:
@@ -171,11 +184,11 @@ def collect_job(
     state_path: Path,
     *,
     key: str | Callable[[], str],
-    required_fields: set[str],
-    optional_fields: set[str] = frozenset(),  # type: ignore[assignment]
+    required_fields: Collection[str],
+    optional_fields: Collection[str] = (),
     label: str,
     job: str | None = None,
-    validate: Any | None = None,
+    validate: Callable[[dict[str, Any]], None] | None = None,
     error_cls: type[Exception] = DataError,
 ) -> CollectedBatch | None:
     """Check a saved Gemini Batch job and return its rows once completed, or ``None`` if pending."""
