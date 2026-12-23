@@ -39,7 +39,7 @@ Needed whenever the change can reach an APK or a device: anything under `app/`, 
 
    Run `installed_suites.py` when the change touches app code. For a narrower change, run the `scripts/*_suite.py`, `*_test.py` or `review_regression.py` that covers it. For new or changed games, use the [game player](../../../docs/quality-practices.md#game-player) [on GitHub Actions](../../../docs/quality-practices.md#on-github-actions): its emulators satisfy this gate for a change that adds only games, media and catalogue entries. When only games, media and catalogue entries changed, leave `installed_suites.py` to CI. Then exercise the changed behaviour through its normal entry point: tap through it, and read the screens with `uiautomator dump` and `screencap` (shrink screenshots with `sips -Z 1000`).
 
-Done when the suites exit 0 and you have seen the changed behaviour on the emulator's screen. Leave the emulator running and muted: the maintainer closes it when the laptop needs the memory.
+Done when the suites exit 0 and you have seen the changed behaviour on the emulator's screen, or in the screenshots of a run on Actions. Leave the emulator running and muted: the maintainer closes it when the laptop needs the memory.
 
 ## 3. The family tablet, only when needed
 

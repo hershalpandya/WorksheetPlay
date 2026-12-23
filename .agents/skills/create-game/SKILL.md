@@ -234,7 +234,7 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
 3. **PR and code review.** Merge the latest `origin/main`, commit through the hook, and open the PR
    with the pr skill and the `enhancement` label, so new games appear under **New features & games**
    in release notes. CI runs while you continue. Run code-review. When the PR adds only games, media
-   and catalogue entries, its Spec review is part of step 6: run the Standards review alone here.
+   and catalogue entries, its Spec review is part of _Approve_ below: run the Standards review alone here.
 4. **Play each game once,** when no text, clip or finding is waiting for a change. Push the
    commit and play every game in full
    [on GitHub Actions](../../../docs/quality-practices.md#on-github-actions), all in one run: each game
@@ -266,7 +266,7 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    Use a new private snapshot path and matching evidence for each revision. Record the playthrough,
    any replays and the exact fingerprint. Have a fresh reviewer approve the final fingerprint with the
    source review, answer key, layout report and media and emulator evidence, cover all forms, and,
-   when step 3 left it here, answer the Spec review's brief: what the agreed scope asks that is
+   when the code review left it here, answer the Spec review's brief: what the agreed scope asks that is
    missing, partial, wrong or extra. Record the reviewer and approve the frozen revision with
    `python3 scripts/release.py approve --app "$app_id" --store "$approval_store" --fingerprint "$fingerprint" "$snapshot_path"`.
    Keep the approval store private.

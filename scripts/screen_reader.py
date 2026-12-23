@@ -31,9 +31,11 @@ class ReaderError(Exception):
     """The helper cannot be built or started, or stopped answering."""
 
 
-def _run(*command: str) -> None:
+def _run(*command: str) -> str:
     try:
-        subprocess.run(command, capture_output=True, text=True, check=True, timeout=120)
+        return subprocess.run(
+            command, capture_output=True, text=True, check=True, timeout=120
+        ).stdout
     except subprocess.CalledProcessError as error:
         raise ReaderError(f"{Path(command[0]).name}: {error.stderr.strip()[:300]}") from error
     except (OSError, subprocess.TimeoutExpired) as error:
@@ -68,6 +70,8 @@ class ScreenReader:
         sdk = os.environ.get("ANDROID_HOME")
         if not sdk:
             raise ReaderError("ANDROID_HOME is not set")
+        if not _run("adb", "get-serialno").startswith("emulator-"):
+            raise ReaderError("the helper runs on emulators only")
         with tempfile.TemporaryDirectory() as folder:
             _run("adb", "push", str(build(Path(folder), Path(sdk))), DEVICE_JAR)
         command = (

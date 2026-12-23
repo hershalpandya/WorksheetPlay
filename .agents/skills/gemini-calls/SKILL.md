@@ -80,11 +80,10 @@ Follow this priority order on every job:
 - Keep live TTS batches at 600 characters (inner pauses like « … » or worked examples go alone),
   pack 8 clips per live STT request, and never resubmit a pending Batch folder.
 - Always run both `transcribe` and `language-check` on every TTS batch before bundling.
-- Use Batch for more than about 25 clips: live checks wait on the per-minute limit.
+- Use Batch for more than five clips: live checks wait on the per-minute limit.
 - Never call a clip bad on one hearing. Pass `--second-model` to `language-check` or
   `language-check-batch-collect`, so `gemini-3.8-flash` hears the failures again. With a Paid budget,
   more than five failures are queued as a second Batch job: run the same command again to collect it.
-  (Heard live on 23 December 2026, 42 clips took 3 h 48 to save $0.003.)
 - Run the apps side by side: every process shares one locked pace file.
 - Never pay to hear a recording twice: every speech-to-text answer is saved per clip in
   `app/src/<flavor>/heard-clips.json`, and the commands skip a recording found there. Commit that

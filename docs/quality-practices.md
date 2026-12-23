@@ -95,7 +95,7 @@ list with the one in the PR.
 
 ### On GitHub Actions
 
-A manual run of **Android APK smoke test** that names games only plays them, one machine per game in
+A manual run of **Android APK smoke test** that names games only plays them, one machine per Petits Pas game in
 parallel, with the branch's version of the games and the player
 ([play-games.yml](../.github/workflows/play-games.yml)). The other jobs, publishing included, skip it.
 
@@ -103,7 +103,7 @@ parallel, with the branch's version of the games and the player
 gh workflow run android-apk.yml --ref <branch> -f games="heure-4-et-demie heure-5-et-quart-moins-le-quart"
 # A replay takes one game: add -f questions=3,7 or -f forms=3b,7a.
 gh run watch <run-id> --exit-status
-gh run download <run-id> --pattern 'play-[!g]*' --dir "$evidence"
+gh run download <run-id> --pattern 'play-*' --dir "$evidence"
 ```
 
 Each game's artifact, kept for 7 days, holds `play.log` (the result, `timings:` and wall time),

@@ -73,7 +73,7 @@ class WorkflowTest(unittest.TestCase):
                 with self.subTest(job=name, command=command):
                     self.assertNotIn("${{", command)
         self.assertNotIn("secrets.", workflow)
-        self.assertNotIn("write", workflow)
+        self.assertNotRegex(workflow, r"(?m)^\s*[\w-]+: write")
 
 
 if __name__ == "__main__":

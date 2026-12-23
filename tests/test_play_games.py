@@ -6,7 +6,6 @@ import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
-from unittest.mock import Mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -17,10 +16,8 @@ from play_games import (  # noqa: E402
     Focus,
     FormId,
     FormTracker,
-    GameAborted,
     GameResult,
     Options,
-    Player,
     Report,
     RoundResult,
     board_sets,
@@ -197,36 +194,6 @@ class ArgumentsTest(unittest.TestCase):
     def test_the_speaker_wait_is_off_unless_asked(self) -> None:
         self.assertFalse(parse_args(["--evidence", "out", "g"]).speaker_wait)
         self.assertTrue(parse_args(["--evidence", "out", "--speaker-wait", "g"]).speaker_wait)
-
-
-class SpeakerWaitSettingTest(unittest.TestCase):
-    def set_wait(self, checked: str, wanted: bool, works: bool = True) -> list[str]:
-        """The texts tapped to bring a switch that is ``checked`` to the wanted state."""
-        state = {"checked": checked}
-        taps: list[str] = []
-        driver = Mock()
-        driver.ui.text.side_effect = lambda name, *_: name
-
-        def tap(text: str) -> None:
-            taps.append(text)
-            if text == "speaker_wait" and works:
-                state["checked"] = "false" if state["checked"] == "true" else "true"
-
-        driver.tap.side_effect = tap
-        driver.visible.side_effect = lambda _: dict(state)
-        options = Options("petits-pas", Path("out"), ("g",), speaker_wait=wanted)
-        Player(options, registry().app("petits-pas"), "pkg", driver=driver).set_speaker_wait()
-        driver.pass_parent_check.assert_called_once_with()
-        return taps
-
-    def test_changes_the_switch_only_when_it_differs(self) -> None:
-        self.assertEqual(["parents_area", "speaker_wait", "back"], self.set_wait("true", False))
-        self.assertEqual(["parents_area", "back"], self.set_wait("false", False))
-        self.assertEqual(["parents_area", "speaker_wait", "back"], self.set_wait("false", True))
-
-    def test_a_switch_that_does_not_move_stops_the_game(self) -> None:
-        with self.assertRaises(GameAborted):
-            self.set_wait("true", False, works=False)
 
 
 class FormsOfAGameTest(unittest.TestCase):

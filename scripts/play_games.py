@@ -622,6 +622,7 @@ class Player:
         self.silent: set[str] = set()
         self.last_line: str | None = None
         self.wait_is_set = False
+        self.wait_to_restore: bool | None = None
         self.display_height: int | None = None
         self.stream: LogStream | None = None
 
@@ -973,18 +974,25 @@ class Player:
             self.expect_clip(hint, f"{where}: hint read by itself")
             self.tap_and_hear([hint], f"{where} hint", snap)
 
-    def set_speaker_wait(self) -> None:
-        """Turn the parents' 15 second wait on or off as asked, once a run, from the chooser."""
-        driver, wanted = self.driver, str(self.options.speaker_wait).lower()
+    def set_speaker_wait(self, on: bool) -> None:
+        """Turn the parents' 15 second wait on or off from the chooser, noting how it was."""
+        driver, wanted = self.driver, str(on).lower()
         setting = self.ui.text("speaker_wait")
         driver.tap(self.ui.text("parents_area"))
         driver.pass_parent_check()
         if driver.visible(setting).get("checked") != wanted:
+            self.wait_to_restore = not on
             driver.tap(setting)
             if driver.visible(setting).get("checked") != wanted:
                 raise GameAborted(f"the parents' area did not turn {setting!r} to {wanted}")
         driver.tap(self.ui.text("back"))
         self.wait_is_set = True
+
+    def restore_speaker_wait(self) -> None:
+        """Leave the parents' wait as this run found it."""
+        if self.wait_to_restore is not None:
+            self.driver.restart_app()
+            self.set_speaker_wait(self.wait_to_restore)
 
     def open_game(self) -> float:
         """Restart the app, choose the test child, find the game and open its instructions.
@@ -996,7 +1004,7 @@ class Player:
         if CHILD not in driver.screen_labels():
             smoke_test.add_child(CHILD, driver)
         if not (self.options.silent or self.wait_is_set) and delayed_speakers(game["year"]):
-            self.set_speaker_wait()
+            self.set_speaker_wait(self.options.speaker_wait)
         driver.tap(CHILD)
         if game.get("classification"):
             smoke_test.show_only(game, driver)
@@ -1487,6 +1495,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             report.games.append(result)
             print(result.line(), flush=True)
             write_report(report, options.evidence)
+        try:
+            player.restore_speaker_wait()
+        except (AssertionError, GameAborted) as error:
+            print(f"The 🔊 wait in the parents' area was not restored: {error}", file=sys.stderr)
+            return 1
     if options.timings:
         questions = sum(len(played.forms) for game in report.games for played in game.rounds)
         summary = {"seconds": round(time.monotonic() - started), "slots": questions}

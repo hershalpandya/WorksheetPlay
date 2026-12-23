@@ -1578,7 +1578,7 @@ def _hear_again(
         print(f"Hearing {len(again)} clip(s) again with {model}", flush=True)
     if isinstance(engine, GeminiEngine) and len(again) > LIVE_SECOND_CLIPS:
         budget = budget or BudgetTracker(max_budget_usd)
-        if budget.max_budget_usd != 0:  # the free tier has no Batch
+        if budget.max_budget_usd:  # Batch is Paid: without a budget, free live calls hear them
             _queue_language_check(
                 target,
                 again,

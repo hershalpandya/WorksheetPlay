@@ -1837,9 +1837,9 @@ class SecondHearingTest(unittest.TestCase):
         self.assertEqual([keys[0]], flagged)
         self.assertFalse(state_path.exists())
 
-    def test_a_few_second_hearings_or_a_free_budget_stay_live(self) -> None:
+    def test_a_few_second_hearings_or_no_paid_budget_stay_live(self) -> None:
         few, many = read_aloud.LIVE_SECOND_CLIPS, read_aloud.LIVE_SECOND_CLIPS + 1
-        for count, budget in ((few, 1.0), (many, 0.0)):
+        for count, budget in ((few, 1.0), (many, 0.0), (many, None)):
             with self.subTest(count=count, budget=budget):
                 keys = self.write_misheard(count)
                 with (
