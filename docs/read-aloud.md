@@ -98,7 +98,8 @@ and review folder through generation, collection and transcription.
    It defaults to `gemini-3.5-flash-lite` (auto-stepping to `gemini-3.8-flash` on daily exhaustion),
    starts on Free tier and falls back to Paid Flex (50% off Standard), sends 8 clips per request,
    saves `transcripts.json` after each, and resumes from it if stopped. For large paid transcription
-   runs that can wait, use Paid Batch (50% off, separate quota):
+   runs that can wait, use Paid Batch (50% off, separate quota, one clip per row, so no answer can
+   shift to its neighbour):
    `read_aloud.py transcribe-batch-submit --app "$app" --max-budget-usd "$budget" "$review"` and
    `read_aloud.py transcribe-batch-collect --app "$app" "$review"`. It marks words
    that differ from the exact text with `≠` and exits 1 if any differ. Read each difference before
@@ -145,7 +146,8 @@ and review folder through generation, collection and transcription.
 
    Add `--second-model` to either check (`language-check` or `language-check-batch-collect`, with a
    budget): clips that fail, or get no answer, are heard once more by `gemini-3.8-flash`, whose
-   verdict counts. The cheap model fails some good clips
+   verdict counts. With a Paid budget, more than five of them go to a second Batch job: run the same
+   command again to collect it. Until then they stay flagged. The cheap model fails some good clips
    ([audit](read-aloud-audit.md)). « No verdict » means neither model could hear the clip.
 
    Every answer is saved in the app's `app/src/<flavor>/heard-clips.json`, one line per clip: the
@@ -164,7 +166,9 @@ and review folder through generation, collection and transcription.
    uv run python scripts/read_aloud.py audit --max-budget-usd 0.60 "$new_folder"
    ```
 
-   Failing keys print with the heard words; re-record exactly those. Apply the app's language review skill
+   Failing keys print with the heard words; re-record exactly those. For a review folder,
+   `python3 scripts/game_clips.py doubts "$review"` puts both hearings beside each text that needs
+   judgment, and `game_clips.py pick` gathers the best take of each clip from several folders. Apply the app's language review skill
    (_Read-aloud verification_ section) alongside `transcribe` and `language-check`.
 
 4. **Bundle the approved clips.** Use lowercase, hyphen-separated keys. This copies the MP3s into
@@ -297,7 +301,8 @@ For example, put this on a question of a game with ID `compter-les-etoiles`.
 Use a symbol from the app's set (`game`, `mathematics`, `language`, `finish` or `replay`) only
 where it helps the child recognise the task or understand its state. For clips, use lowercase
 hyphenated keys prefixed with `game-<id>-`, such as `game-<id>-prompt-1`. Keep each clip tied to
-the precise displayed text. A 🔊 appears only when the bundled manifest and MP3 match that text.
+the precise displayed text. `python3 scripts/game_clips.py bind --texts "$texts" game.json` writes
+the entries for every form and lists the texts still to record. A 🔊 appears only when the bundled manifest and MP3 match that text.
 Recheck any `choice-N` entries if the choice order changes.
 
 The worksheet format allows drafts without recordings. For an agent-led game run, follow the

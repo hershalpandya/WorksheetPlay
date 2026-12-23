@@ -13,6 +13,8 @@ Every device stays **silent**: the laptop is in a room where people must not be 
 
 Set up the worktree as in [developing](../../../docs/agents/developing.md#branches-and-commits) (`JAVA_HOME`, `ANDROID_HOME`, `uv sync`, `npm ci`), outside the Claude Code sandbox. Then run the full deterministic suite: `npm run lint:python`, `lint:java`, `typecheck`, `test` (the shuffled Python suites with coverage) and `lint:android` (all app flavors, Debug and Release). The pre-commit hook (`.husky/pre-commit`) runs fast checks scoped to staged files (`npm run test:fast`, staged Java formatting, single-flavor Debug lint). When the change touches what a screen shows, also run the [screenshot tests](../../../docs/quality-practices.md#screenshot-tests). When it adds or changes a game, run the [game layout check](../../../docs/quality-practices.md#game-layout-check).
 
+When only games, media, catalogue entries and prose changed, the hook and the layout check are enough here: pull request CI runs the full `test` and `lint:android` on the same commit, and it must be green before the merge.
+
 Done when every command exits 0. Fix a red check before going on: a device run on top of it proves nothing.
 
 ## 2. The emulator

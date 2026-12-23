@@ -814,7 +814,7 @@ class TranscribeTest(unittest.TestCase):
             calls,
         )
 
-    def test_transcribe_batch_submits_and_collects_groups(self) -> None:
+    def test_transcribe_batch_hears_each_clip_alone(self) -> None:
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         review = Path(directory.name)
@@ -833,32 +833,72 @@ class TranscribeTest(unittest.TestCase):
         ):
             read_aloud.transcribe_batch_submit(review, max_budget_usd=1.0)
         rows = list(upload.call_args.args[2])
-        self.assertEqual(1, len(rows))
-        self.assertEqual("group-0", rows[0]["key"])
+        # Rows of several clips can shift, giving clips their neighbours' words.
+        self.assertEqual(["group-0", "group-1"], [row["key"] for row in rows])
         self.assertEqual(gemini_speech.TRANSCRIBE_MODEL, submit.call_args.args[1])
 
         display = read_json(review / "transcribe-batch.json")["display"]
         done = {"done": True, "metadata": {"displayName": display}}
-        batch_row = {
-            "key": "group-0",
-            "response": {
-                "candidates": [{"content": {"parts": [{"text": json.dumps(["Oui !", "Faux !"])}]}}]
-            },
-        }
+        batch_rows = [
+            {
+                "key": f"group-{index}",
+                "response": {
+                    "candidates": [{"content": {"parts": [{"text": json.dumps([heard])}]}}]
+                },
+            }
+            for index, heard in enumerate(("Oui !", "Faux !"))
+        ]
         with (
             patch.object(read_aloud, "api_key", return_value="paid-key"),
             patch.object(gemini_batch, "status", return_value=done),
-            patch.object(gemini_batch, "results", return_value=[batch_row]),
+            patch.object(gemini_batch, "results", return_value=batch_rows),
         ):
             flagged = read_aloud.transcribe_batch_collect(review)
         self.assertEqual(["two"], flagged)
         self.assertEqual(
             {
-                "one": heard_record(MP3_FRAME * 2, "Oui !"),
-                "two": heard_record(MP3_FRAME * 2, "Faux !"),
+                "one": heard_record(MP3_FRAME * 2, "Oui !") | {"alone": "yes"},
+                "two": heard_record(MP3_FRAME * 2, "Faux !") | {"alone": "yes"},
             },
             {k: undated(r) for k, r in read_json(review / "transcripts.json").items()},
         )
+
+    def test_transcribe_batch_hears_a_differing_shared_answer_again(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        review = Path(directory.name)
+        for key in ("good", "shifted"):
+            (review / f"{key}.mp3").write_bytes(MP3_FRAME * 2)
+        (review / "review.json").write_text(
+            json.dumps({"good": {"text": "Oui !"}, "shifted": {"text": "Non !"}})
+        )
+        (review / "transcripts.json").write_text(
+            json.dumps({key: heard_record(MP3_FRAME * 2, "Oui !") for key in ("good", "shifted")})
+        )
+        with (
+            patch.object(read_aloud, "api_key", return_value="paid-key"),
+            patch.object(gemini_batch, "upload", return_value="files/t"),
+            patch.object(gemini_batch, "submit", return_value="batches/t"),
+            patch("sys.stdout", new_callable=io.StringIO),
+        ):
+            read_aloud.transcribe_batch_submit(review, max_budget_usd=1.0)
+        state = read_json(review / "transcribe-batch.json")
+        self.assertEqual({"group-0": ["shifted"]}, state["groups"])
+        row = {
+            "key": "group-0",
+            "response": {"candidates": [{"content": {"parts": [{"text": json.dumps(["Non !"])}]}}]},
+        }
+        with (
+            patch.object(read_aloud, "api_key", return_value="paid-key"),
+            patch.object(
+                gemini_batch,
+                "status",
+                return_value={"done": True, "metadata": {"displayName": state["display"]}},
+            ),
+            patch.object(gemini_batch, "results", return_value=[row]),
+            patch("sys.stdout", new_callable=io.StringIO),
+        ):
+            self.assertEqual([], read_aloud.transcribe_batch_collect(review))
 
 
 class FreeToPaidTtsFailoverTest(unittest.TestCase):
@@ -1716,6 +1756,99 @@ class SecondHearingTest(unittest.TestCase):
         self.assertEqual(["refused"], flagged)
         self.assertIn("1 of 1 clips passed", output.getvalue())
         self.assertIn("run again to resume", errors.getvalue())
+
+    def check_twice(self, keys: list[str], budget: float | None) -> tuple[list[str], str]:
+        """A Gemini check of clips whose first hearing, saved already, was wrong."""
+        output = io.StringIO()
+        with (
+            patch("sys.stdout", output),
+            patch("sys.stderr", output),
+            patch.object(read_aloud, "api_key", return_value="paid-key"),
+        ):
+            flagged = read_aloud.language_check(
+                self.review,
+                language=self.fr,
+                second_model="gemini-3.8-flash",
+                max_budget_usd=budget,
+            )
+        return flagged, output.getvalue()
+
+    def write_misheard(self, count: int) -> list[str]:
+        keys = [f"clip-{number}" for number in range(count)]
+        self.write_review(*keys)
+        wrong = read_aloud._result_record(
+            Heard(text="bone", language="en"),
+            "gemini",
+            "gemini-3.5-flash-lite",
+            hashlib.sha256(MP3_FRAME * 2).hexdigest(),
+        )
+        (self.review / "language-check.json").write_text(json.dumps(dict.fromkeys(keys, wrong)))
+        return keys
+
+    def test_many_second_hearings_are_queued_and_the_next_run_collects_them(self) -> None:
+        keys = self.write_misheard(read_aloud.LIVE_SECOND_CLIPS + 1)
+        with (
+            patch.object(read_aloud, "_hear_clips", wraps=read_aloud._hear_clips) as live,
+            patch.object(gemini_batch, "upload", return_value="files/s") as upload,
+            patch.object(gemini_batch, "submit", return_value="batches/s") as submit,
+        ):
+            flagged, output = self.check_twice(keys, 1.0)
+        self.assertEqual(keys, flagged)
+        self.assertEqual([[]], [call.args[1] for call in live.call_args_list])
+        self.assertEqual(keys, [row["key"] for row in upload.call_args.args[2]])
+        self.assertEqual("gemini-3.8-flash", submit.call_args.args[1])
+        self.assertIn("run the same command again", output)
+
+        state_path = self.review / "language-check-second-batch.json"
+        display = read_json(state_path)["display"]
+        job: dict[str, Any] = {"metadata": {"displayName": display}}
+        with patch.object(gemini_batch, "status", return_value=job):
+            flagged, output = self.check_twice(keys, 1.0)
+        self.assertEqual(keys, flagged)
+        self.assertIn("run the same command again", output)
+
+        failed = job | {"done": True, "error": {"message": "out of quota"}}
+        with patch.object(gemini_batch, "status", return_value=failed):
+            flagged, output = self.check_twice(keys, 1.0)
+        self.assertEqual(keys, flagged)
+        self.assertIn(f"delete {state_path} to queue it again", output)
+
+        answers = {key: ("bonjour", "fr") for key in keys} | {keys[0]: ("bone", "en")}
+        rows = [
+            {
+                "key": key,
+                "response": {
+                    "candidates": [
+                        {
+                            "content": {
+                                "parts": [{"text": json.dumps({"transcript": t, "language": code})}]
+                            }
+                        }
+                    ]
+                },
+            }
+            for key, (t, code) in answers.items()
+        ]
+        with (
+            patch.object(gemini_batch, "status", return_value=job | {"done": True}),
+            patch.object(gemini_batch, "results", return_value=rows),
+        ):
+            flagged, _ = self.check_twice(keys, 1.0)
+        self.assertEqual([keys[0]], flagged)
+        self.assertFalse(state_path.exists())
+
+    def test_a_few_second_hearings_or_a_free_budget_stay_live(self) -> None:
+        few, many = read_aloud.LIVE_SECOND_CLIPS, read_aloud.LIVE_SECOND_CLIPS + 1
+        for count, budget in ((few, 1.0), (many, 0.0)):
+            with self.subTest(count=count, budget=budget):
+                keys = self.write_misheard(count)
+                with (
+                    patch.object(read_aloud, "_hear_clips", return_value=[]) as live,
+                    patch.object(gemini_batch, "upload") as upload,
+                ):
+                    self.check_twice(keys, budget)
+                self.assertEqual(keys, live.call_args.args[1])
+                upload.assert_not_called()
 
     def test_a_batch_row_without_an_answer_does_not_stop_the_others(self) -> None:
         self.write_review("good", "refused")

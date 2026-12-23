@@ -18,6 +18,12 @@ running muted emulator. Before it starts:
 - Run `uv sync` once: `diagram.py` needs the locked Python environment.
 - Start the emulator with `ANDROID_SERIAL=$(scripts/test-devices.sh emulator)`.
 
+Let the scripts answer what they can, once for all games, and quote their output: `release.py
+validate` (A1, A31), `check_typography.py` (A26, F1), `read_aloud.py check` (A11, A14 to A16), and
+`game_clips.py bind` on a copy of the Game file with its silent forms named (A10, A12, A13: it finds
+nothing to record and leaves the copy's clips as they were). Then give each agent one game and the
+items left.
+
 Work in this order: sections 1 to 5 (text, audio, language, answers, spoken question) first, then
 sections 6 to 8 (navigation, scoring, layout) on the emulator, only once every text item is
 **yes**. The [game player](quality-practices.md#game-player) gathers the evidence for A22, A45, A46,
