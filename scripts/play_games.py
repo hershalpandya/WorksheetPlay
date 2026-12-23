@@ -29,6 +29,10 @@ until each requested form was shown (at most ``--rounds``) and checks those form
 never shown is a failure. Matching and sorting games have one board per round, so their forms are
 bare set letters (``--forms b``); ``--questions`` is not supported there.
 
+Screens are read by one helper that stays running (``screen_reader``) and the log by one running
+``logcat``; ``--plain-adb`` makes a new adb call for each read, and a helper that cannot be built or
+stops falls back to ``uiautomator dump`` by itself.
+
 The phone must be in airplane mode with media volume 0; the player refuses to run otherwise and
 never changes the volume. It writes screenshots and ``result.json`` to ``--evidence``, prints one
 line per game and exits 1 when any game has a problem.
@@ -42,6 +46,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from collections.abc import Callable, Collection, Iterable, Sequence
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from functools import partial
 from pathlib import Path
@@ -51,6 +56,7 @@ import smoke_test
 from app_registry import AppProfile, default_app_id, registry
 from game_format import completion_message
 from installed_app import InstalledApp, spaced
+from log_stream import LogStream
 
 # ---------------------------------------------------------------------------------------------
 # Pure logic: no adb, no device. Unit-tested in tests/test_play_games.py.
@@ -108,6 +114,7 @@ class Options:
     rounds: int | None = None
     silent: bool = False
     timings: bool = False
+    plain_adb: bool = False
 
 
 def parse_args(argv: Sequence[str] | None = None) -> Options:
@@ -127,6 +134,9 @@ def parse_args(argv: Sequence[str] | None = None) -> Options:
     parser.add_argument("--rounds", type=int, help="most rounds to play (default 1, or 30 --forms)")
     parser.add_argument("--silent", action="store_true", help="skip every 🔊 and clip check")
     parser.add_argument("--timings", action="store_true", help="count adb calls and waits")
+    parser.add_argument(
+        "--plain-adb", action="store_true", help="a new adb call for each screen and log read"
+    )
     parser.add_argument("games", nargs="+", metavar="GAME", help="a bundled game ID or a JSON path")
     args = parser.parse_args(argv)
     try:
@@ -149,6 +159,7 @@ def parse_args(argv: Sequence[str] | None = None) -> Options:
         rounds=args.rounds,
         silent=args.silent,
         timings=args.timings,
+        plain_adb=args.plain_adb,
     )
 
 
@@ -542,6 +553,8 @@ SPEAKER_WAIT_SECONDS = 24
 # Far more than any catalogue needs: only stops a list that never settles.
 MOST_SCROLLS = 60
 BOTTOM_BAR = "android:id/navigationBarBackground"
+# The read-aloud and app log.
+LOG_FILTER = ("-b", "main", "-s", "ReadAloud:I", "AppForKids:W", "AndroidRuntime:E")
 
 
 class GameAborted(Exception):
@@ -600,6 +613,7 @@ class Player:
         self.silent: set[str] = set()
         self.last_line: str | None = None
         self.display_height: int | None = None
+        self.stream: LogStream | None = None
 
     # --- bookkeeping -------------------------------------------------------------------------
 
@@ -762,20 +776,21 @@ class Player:
     # --- the read-aloud log ------------------------------------------------------------------
 
     def log_lines(self) -> list[str]:
-        """The read-aloud and app log; reading it leaves the screen reading valid."""
-        log = self.driver.adb(
-            "logcat",
-            "-d",
-            "-b",
-            "main",
-            "-s",
-            "ReadAloud:I",
-            "AppForKids:W",
-            "AndroidRuntime:E",
-            check=False,
-            preserve_hierarchy=True,
-        ).stdout
-        return [line for line in log.splitlines() if line.strip() and not line.startswith("---")]
+        """The read-aloud and app log; reading it leaves the screen reading valid.
+
+        From the running stream while there is one, else from a new ``logcat -d``."""
+        lines = None if self.stream is None else self.stream.lines()
+        if lines is None:
+            log = self.driver.adb(
+                "logcat", "-d", *LOG_FILTER, check=False, preserve_hierarchy=True
+            ).stdout
+            lines = log.splitlines()
+        return [line for line in lines if line.strip() and not line.startswith("---")]
+
+    def stop_stream(self) -> None:
+        if self.stream is not None:
+            self.stream.close()
+            self.stream = None
 
     def reset_log(self) -> None:
         """Forget the clips logged so far, keeping any playback or app error as a problem."""
@@ -1312,6 +1327,8 @@ class Player:
             return result
         self.driver.adb("logcat", "-c", check=False)
         self.last_line = None
+        if not self.options.plain_adb:
+            self.stream = LogStream(("adb", "logcat", *LOG_FILTER))
         tracker = FormTracker(self.focus.forms)
         try:
             self.play_rounds(tracker)
@@ -1319,6 +1336,8 @@ class Player:
             self.problem(f"stopped: {str(error)[:300]}")
             self.shot("PROBLEM-stopped")
         finally:
+            # The last look for errors reads the whole log at once: no line can still be on its way.
+            self.stop_stream()
             self.reset_log()
         for form in tracker.missing():
             self.problem(f"form {form.label} was never shown in {len(result.rounds)} rounds")
@@ -1433,15 +1452,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     player = Player(options, app, package, driver=driver)
     report = Report()
     started = time.monotonic()
-    for reference in options.games:
-        try:
-            result = player.play_game(reference)
-        except Exception as error:  # a game that fails must not stop the next one
-            result = player.result
-            result.problems.append(f"unexpected {type(error).__name__}: {error}")
-        report.games.append(result)
-        print(result.line(), flush=True)
-        write_report(report, options.evidence)
+    with nullcontext() if options.plain_adb else driver.persistent_reader():
+        for reference in options.games:
+            try:
+                result = player.play_game(reference)
+            except Exception as error:  # a game that fails must not stop the next one
+                result = player.result
+                result.problems.append(f"unexpected {type(error).__name__}: {error}")
+            report.games.append(result)
+            print(result.line(), flush=True)
+            write_report(report, options.evidence)
     if options.timings:
         questions = sum(len(played.forms) for game in report.games for played in game.rounds)
         summary = {"seconds": round(time.monotonic() - started), "slots": questions}
