@@ -128,6 +128,16 @@ public final class ReadAloudSpeakersTest {
     assertTrue(app.speaker("Touche un mot à gauche.").isEnabled());
   }
 
+  /** Redrawing more often holds up a software-rendered device; twice a second still fills. */
+  @Test
+  public void theWaitRingMovesTwiceASecond() {
+    app.addChild("Zoe").tap("Zoe").tap(P3_GAME);
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(499));
+    assertEquals(0, ringLevel("Jouer"));
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1));
+    assertEquals(333, ringLevel("Jouer"), 50);
+  }
+
   @Test
   public void p3SpeakersFreezeTheirWaitWhilePaused() {
     app.addChild("Zoe").tap("Zoe").tap(P3_GAME);

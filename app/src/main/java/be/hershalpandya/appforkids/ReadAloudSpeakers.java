@@ -30,7 +30,9 @@ import java.util.Map;
  */
 final class ReadAloudSpeakers {
   private static final long READING_DELAY_MS = 15_000;
-  private static final long RING_TICK_MS = 100;
+
+  /** Slow on purpose: redrawing ten times a second held up software-rendered devices. */
+  private static final long RING_TICK_MS = 500;
 
   /** How visible a waiting 🔊 stays, as a fraction and as an image alpha. */
   private static final float WAITING_OPACITY = 0.45f;
@@ -148,7 +150,7 @@ final class ReadAloudSpeakers {
     pausedRemaining = Map.of();
   }
 
-  /** Freezes waiting speaker deadlines and stops the 10 Hz ring timer while backgrounded. */
+  /** Freezes waiting speaker deadlines and stops the ring timer while backgrounded. */
   void pause() {
     if (paused) return;
     paused = true;
