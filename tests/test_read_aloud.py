@@ -2184,6 +2184,133 @@ class SavedHearingsTest(unittest.TestCase):
         read_aloud._check_saved_hearings(audio, clips)
 
 
+class BundleTest(unittest.TestCase):
+    """Approved clips reach the app only with hearings of exactly that recording."""
+
+    def setUp(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        folder = Path(directory.name)
+        self.fr = languages.speech_for_app("petits-pas")
+        self.store = HeardClips(folder / "app/heard-clips.json")
+        self.audio = folder / "app/assets/audio"
+        self.audio.mkdir(parents=True)
+        self.manifest = self.audio / "manifest.json"
+        self.manifest.write_text('{"required": {}, "clips": {}}', encoding="utf-8")
+        self.review = folder / "review"
+        self.review.mkdir()
+        self.texts = {"one": "Elles", "two": "Tu as 6 parts."}
+        self.clips = {"one": MP3_FRAME * 2, "two": MP3_FRAME * 3}
+        for key, audio in self.clips.items():
+            (self.review / f"{key}.mp3").write_bytes(audio)
+        self.write("review.json", {key: self.entry(key) for key in self.texts})
+        self.write("transcripts.json", {key: self.hearing(key, "text") for key in self.texts})
+        self.write(
+            "language-check.json", {key: self.hearing(key, "transcript") for key in self.texts}
+        )
+
+    def write(self, name: str, data: dict[str, Any]) -> None:
+        (self.review / name).write_text(json.dumps(data), encoding="utf-8")
+
+    def sha256(self, key: str) -> str:
+        return hashlib.sha256(self.clips[key]).hexdigest()
+
+    def entry(self, key: str) -> dict[str, Any]:
+        return {"text": self.texts[key], "settings": SETTINGS, "sha256": self.sha256(key)}
+
+    def hearing(self, key: str, words: str) -> dict[str, Any]:
+        record: dict[str, Any] = {
+            words: self.texts[key].replace("6", "six"),
+            "sha256": self.sha256(key),
+            "model": "gemini-3.5-flash-lite",
+            "date": "2026-12-22T10:00:00+00:00",
+        }
+        if words == "transcript":
+            spoken = [{"spoken": "six", "language": "fr"}] if key == "two" else []
+            record |= {
+                "language": "fr",
+                "engine": "gemini",
+                "check": SPOKEN_WORDS_CHECK,
+                "numbers": spoken,
+            }
+        return record
+
+    def bundle(self, *only: str) -> int:
+        return read_aloud.bundle(
+            self.review,
+            self.audio,
+            "Fixture Reviewer",
+            language=self.fr,
+            heard_store=self.store,
+            only=only,
+        )
+
+    def assert_refused(self, message: str) -> None:
+        before = self.manifest.read_bytes()
+        with self.assertRaisesRegex(DataError, message):
+            self.bundle()
+        self.assertEqual(before, self.manifest.read_bytes())
+        self.assertEqual([self.manifest], list(self.audio.iterdir()))
+
+    def test_bundled_clips_pass_the_check(self) -> None:
+        self.assertEqual(2, self.bundle())
+        read_aloud.check(self.audio, self.fr)
+        read_aloud._check_saved_hearings(self.audio, read_json(self.manifest)["clips"])
+        self.assertEqual(set(self.texts), set(self.store.load(TRANSCRIBE)))
+
+    def test_only_the_named_clip_is_bundled(self) -> None:
+        self.assertEqual(1, self.bundle("two"))
+        self.assertEqual(["two"], list(read_json(self.manifest)["clips"]))
+
+    def test_the_hearing_of_a_later_take_is_replaced_by_the_approved_one(self) -> None:
+        later = {**self.hearing("one", "transcript"), "sha256": "later"}
+        self.store.save(LANGUAGE_CHECK, {"one": later})
+        self.bundle()
+        self.assertEqual(self.sha256("one"), self.store.load(LANGUAGE_CHECK)["one"]["sha256"])
+
+    def test_one_unheard_clip_stops_the_whole_bundle(self) -> None:
+        self.write("transcripts.json", {"one": self.hearing("one", "text")})
+        self.assert_refused("two: run transcribe")
+
+    def test_a_clip_that_fails_the_language_check_is_refused(self) -> None:
+        wrong = {**self.hearing("one", "transcript"), "language": "en"}
+        self.write("language-check.json", {"one": wrong, "two": self.hearing("two", "transcript")})
+        self.assert_refused("one: language-check heard as en")
+
+    def test_a_recording_changed_after_review_is_refused(self) -> None:
+        (self.review / "one.mp3").write_bytes(MP3_FRAME * 4)
+        self.assert_refused("one: run transcribe")
+
+    def test_a_review_entry_of_another_recording_is_refused(self) -> None:
+        self.write("review.json", {"one": {**self.entry("one"), "sha256": self.sha256("two")}})
+        self.assert_refused("one: approval does not match")
+
+    def test_a_clip_name_that_the_check_refuses_is_refused(self) -> None:
+        for name, words in (
+            ("review.json", self.entry("one")),
+            ("transcripts.json", self.hearing("one", "text")),
+            ("language-check.json", self.hearing("one", "transcript")),
+        ):
+            self.write(name, {"../One": words})
+        (self.review.parent / "One.mp3").write_bytes(self.clips["one"])
+        self.assert_refused("invalid clip key")
+
+    def test_a_clip_for_other_required_words_is_refused(self) -> None:
+        self.manifest.write_text('{"required": {"one": "Ils"}, "clips": {}}', encoding="utf-8")
+        self.assert_refused("one: the app requires other words")
+
+    def test_prune_keeps_only_hearings_of_bundled_recordings(self) -> None:
+        self.bundle("one")
+        self.store.save(TRANSCRIBE, {"two": self.hearing("two", "text")})
+        self.store.save(
+            LANGUAGE_CHECK, {"one": {**self.hearing("one", "transcript"), "sha256": "rejected"}}
+        )
+        self.assertEqual(2, read_aloud.prune_heard(self.audio, self.store))
+        self.assertEqual(["one"], list(self.store.load(TRANSCRIBE)))
+        self.assertEqual({}, self.store.load(LANGUAGE_CHECK))
+        self.assertEqual(0, read_aloud.prune_heard(self.audio, self.store))
+
+
 class SpokenWordsCheckTest(unittest.TestCase):
     """Digits and maths symbols need the spoken-words check (#285)."""
 

@@ -377,6 +377,54 @@ def _accepted_settings_for_clip(
     return voice_settings(language)
 
 
+def _check_clip(
+    key: str,
+    clip: dict[str, Any],
+    path: Path,
+    language: SpeechLanguage,
+    *,
+    require_language_check: bool = True,
+) -> None:
+    """Whether the recording at `path` may ship under this manifest entry."""
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
+        raise DataError(f"{key!r}: invalid clip key")
+    fields(clip, {"text", "settings", "approval"}, set(), key)
+    nonempty(clip["text"], key)
+    if clip["settings"] not in _accepted_settings_for_clip(clip["settings"], language):
+        raise DataError(f"{key}: unsupported voice settings")
+    approval = clip["approval"]
+    required_approval = {"text", "settings", "by", "date", "sha256"}
+    optional_approval = set() if require_language_check else {"languageCheck"}
+    if require_language_check:
+        required_approval.add("languageCheck")
+    fields(approval, required_approval, optional_approval, key)
+    nonempty(approval["by"], key)
+    nonempty(approval["date"], key)
+    try:
+        date = datetime.date.fromisoformat(approval["date"])
+    except ValueError as error:
+        raise DataError(f"{key}: expected an approval date in YYYY-MM-DD form") from error
+    if date.isoformat() != approval["date"]:
+        raise DataError(f"{key}: expected an approval date in YYYY-MM-DD form")
+    if "languageCheck" in approval:
+        _validate_language_check_record(
+            key, clip["text"], clip["settings"], approval["languageCheck"], language
+        )
+    audio = path.read_bytes()
+    if (
+        approval["text"] != clip["text"]
+        or approval["settings"] != clip["settings"]
+        or approval["sha256"] != audio_digest(audio, path)
+    ):
+        raise DataError(f"{key}: approval does not match the text, settings and audio")
+    seconds = mp3_seconds(audio, path)
+    if too_long(clip["text"], seconds):
+        raise DataError(
+            f"{key}: {seconds:.1f} s is too long for its text; it may speak a style line or"
+            " another clip's words. Listen to it, then regenerate it."
+        )
+
+
 def check(
     audio_dir: Path,
     language: SpeechLanguage | None = None,
@@ -392,46 +440,14 @@ def check(
 
     expected = {"manifest.json"}
     for key, clip in clips.items():
-        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
-            raise DataError(f"{key!r}: invalid clip key")
-        filename = f"{key}.mp3"
-        expected.add(filename)
-        fields(clip, {"text", "settings", "approval"}, set(), key)
-        nonempty(clip["text"], key)
-        if clip["settings"] not in _accepted_settings_for_clip(clip["settings"], active_language):
-            raise DataError(f"{key}: unsupported voice settings")
-        approval = clip["approval"]
-        required_approval = {"text", "settings", "by", "date", "sha256"}
-        optional_approval = set() if require_language_check else {"languageCheck"}
-        if require_language_check:
-            required_approval.add("languageCheck")
-        fields(approval, required_approval, optional_approval, key)
-        nonempty(approval["by"], key)
-        nonempty(approval["date"], key)
-        try:
-            date = datetime.date.fromisoformat(approval["date"])
-        except ValueError as error:
-            raise DataError(f"{key}: expected an approval date in YYYY-MM-DD form") from error
-        if date.isoformat() != approval["date"]:
-            raise DataError(f"{key}: expected an approval date in YYYY-MM-DD form")
-        if "languageCheck" in approval:
-            _validate_language_check_record(
-                key, clip["text"], clip["settings"], approval["languageCheck"], active_language
-            )
-        path = audio_dir / filename
-        audio = path.read_bytes()
-        if (
-            approval["text"] != clip["text"]
-            or approval["settings"] != clip["settings"]
-            or approval["sha256"] != audio_digest(audio, path)
-        ):
-            raise DataError(f"{key}: approval does not match the text, settings and audio")
-        seconds = mp3_seconds(audio, path)
-        if too_long(clip["text"], seconds):
-            raise DataError(
-                f"{key}: {seconds:.1f} s is too long for its text; it may speak a style line or"
-                " another clip's words. Listen to it, then regenerate it."
-            )
+        expected.add(f"{key}.mp3")
+        _check_clip(
+            key,
+            clip,
+            audio_dir / f"{key}.mp3",
+            active_language,
+            require_language_check=require_language_check,
+        )
 
     if require_language_check and in_app_audio(audio_dir):
         _check_saved_hearings(audio_dir, clips)
@@ -1364,6 +1380,19 @@ def _flag_language_checks(
     return flagged
 
 
+def _approval_language_check(record: dict[str, Any]) -> dict[str, str]:
+    """The part of a language-check result that a clip's approval keeps."""
+    kept = {
+        "engine": record["engine"],
+        "model": record["model"],
+        "heard": record["language"],
+        "date": record["date"][:10],
+    }
+    if _heard_from_record(record).numbers is not None:
+        kept["check"] = SPOKEN_WORDS_CHECK
+    return kept
+
+
 def _stamp_manifest_language_checks(
     manifest_path: Path,
     results: dict[str, dict[str, Any]],
@@ -1386,17 +1415,86 @@ def _stamp_manifest_language_checks(
         heard = _heard_from_record(record)
         if evaluate_language_check(entry["text"], heard, language) is not None:
             continue
-        approval["languageCheck"] = {
-            "engine": record["engine"],
-            "model": record["model"],
-            "heard": record["language"],
-            "date": record["date"][:10],
-        }
-        if heard.numbers is not None:
-            approval["languageCheck"]["check"] = SPOKEN_WORDS_CHECK
+        approval["languageCheck"] = _approval_language_check(record)
         updated += 1
     save_review(manifest_path, manifest)
     return updated
+
+
+def bundle(
+    review: Path,
+    audio: Path,
+    approved_by: str,
+    *,
+    language: SpeechLanguage,
+    heard_store: HeardClips,
+    only: Iterable[str] = (),
+) -> int:
+    """Copy a review folder's approved clips into the app, with their approvals and hearings.
+
+    Nothing is written unless every clip is unchanged since it was recorded and both hearings,
+    `transcribe` and a passing `language-check`, heard exactly that recording.
+    """
+    nonempty(approved_by, "--by")
+    entries = _load_review_entries(review / "review.json")
+    keys = list(only) or list(entries)
+    unknown = [key for key in keys if key not in entries]
+    if unknown:
+        raise DataError(f"{review}: no clip {', '.join(unknown)}")
+    transcripts = _saved_transcripts(review, keys, heard_store)
+    checks = _saved_checks(review, keys, review / "language-check.json", heard_store)
+    manifest_path = audio / "manifest.json"
+    manifest = read_json(manifest_path)
+    today = datetime.date.today().isoformat()
+    bundled: dict[str, dict[str, Any]] = {}
+    problems = []
+    for key in keys:
+        if key not in transcripts:
+            problems.append(f"{key}: run transcribe on this recording first")
+            continue
+        if key not in checks:
+            problems.append(f"{key}: run language-check on this recording first")
+            continue
+        text = entries[key]["text"]
+        reason = evaluate_language_check(text, _heard_from_record(checks[key]), language)
+        if reason is not None:
+            problems.append(f"{key}: language-check {reason}")
+            continue
+        if manifest["required"].get(key, text) != text:
+            problems.append(f"{key}: the app requires other words for this clip")
+            continue
+        read = {name: entries[key].get(name) for name in ("text", "settings")}
+        bundled[key] = {
+            **read,
+            "approval": {
+                **read,
+                "by": approved_by,
+                "date": today,
+                "sha256": entries[key].get("sha256"),
+                "languageCheck": _approval_language_check(checks[key]),
+            },
+        }
+        try:
+            _check_clip(key, bundled[key], review / f"{key}.mp3", language)
+        except DataError as error:
+            problems.append(str(error))
+    if problems:
+        raise DataError("Nothing bundled:\n" + "\n".join(problems))
+
+    for key in keys:
+        (audio / f"{key}.mp3").write_bytes((review / f"{key}.mp3").read_bytes())
+    manifest["clips"].update(bundled)
+    save_review(manifest_path, manifest)
+    # A later take under the same key may have replaced the hearing of the approved one.
+    heard_store.save(TRANSCRIBE, {key: transcripts[key] for key in keys})
+    heard_store.save(LANGUAGE_CHECK, {key: checks[key] for key in keys})
+    return len(keys)
+
+
+def prune_heard(audio: Path, heard_store: HeardClips) -> int:
+    """Drop saved hearings of recordings the app does not bundle, such as rejected takes."""
+    clips = read_json(audio / "manifest.json")["clips"]
+    return heard_store.prune({key: clip["approval"]["sha256"] for key, clip in clips.items()})
 
 
 def _hear_clips(
@@ -2005,6 +2103,21 @@ def main() -> int:
     collection.add_argument("output", type=Path, help="the folder given to batch-submit")
     collection.add_argument("--job", help="batches/… name, if batch-submit lost the response")
 
+    bundling = commands.add_parser(
+        "bundle", help="copy a review folder's approved clips into the app with their approvals"
+    )
+    bundling.add_argument("review", type=Path, help="the folder of the approved clips")
+    bundling.add_argument("--by", required=True, help="who approved the clips")
+    bundling.add_argument(
+        "--only", action="append", default=[], metavar="KEY", help="bundle only this clip; repeat"
+    )
+
+    pruning = commands.add_parser(
+        "prune-heard", help="drop saved hearings of recordings the app does not bundle"
+    )
+    for command in (bundling, pruning):
+        command.add_argument("--app", default=default_app_id(), help="registered app ID")
+
     engines = available_engines()
     for command in (
         generation,
@@ -2038,8 +2151,22 @@ def main() -> int:
         if args.command == "check":
             check(args.audio_dir or audio_dir(args.app), active_language)
             return 0
-        active_engine = get_engine(args.engine)
         heard_store = heard_clips(args.app)
+        if args.command == "bundle":
+            count = bundle(
+                args.review,
+                audio_dir(args.app),
+                args.by,
+                language=active_language,
+                heard_store=heard_store,
+                only=args.only,
+            )
+            print(f"Bundled {count} clips")
+            return 0
+        if args.command == "prune-heard":
+            print(f"Dropped {prune_heard(audio_dir(args.app), heard_store)} saved hearings")
+            return 0
+        active_engine = get_engine(args.engine)
         if args.command == "batch-collect":
             batch_collect(args.output, args.job, language=active_language, engine=active_engine)
         elif args.command == "batch-submit":
