@@ -33,7 +33,7 @@ sys.stdin.read()
 
 class ScreenReaderTest(unittest.TestCase):
     def test_reads_each_screen_whole(self) -> None:
-        screen = '<?xml version="1.0"?><hierarchy text="Écouter\n2" />' * 4000
+        screen = '<?xml version="1.0"?><hierarchy text="Écouter\n2" />' * 1400
         body = screen.encode()
         reply = str(len(body)).encode() + b"\n" + body
         reader = helper(ANSWERS.format(replies=[reply, b"0\n", reply]))

@@ -39,7 +39,7 @@ media plan within the 2 USD Gemini cap for this game run.
 
 ## Orchestration
 
-You are the **orchestrator** for steps 2–6. Before dispatching the first subagent, read
+The **orchestrator** role covers sections 2–6. Before dispatching the first subagent, read
 [Orchestration in pickup-issue](../pickup-issue/SKILL.md#orchestration) and follow
 it: the models and effort for each tier, and how to delegate, escalate and assimilate. In a game run
 the tiers take:
@@ -59,8 +59,8 @@ the tiers take:
 - **Early CI.** Commit and push shared drawing code (`scripts/diagram*.py`, `clay.py`) and its
   pictures as soon as they pass locally, and open a draft PR so CI runs while you continue. Linux
   rounds differently from the Mac, so a picture can fail only there.
-- **Your window is the largest cost.** Over half of a run's price is you re-reading your own context
-  on every call. Let the subagent that needs a doc read it; read the verdicts and findings of a
+- **Your window is the largest cost.** Over half of a run's price is the orchestrator re-reading its
+  own context on every call, so each stage starts with an [empty one](#a-fresh-context-for-each-stage). Let the subagent that needs a doc read it; read the verdicts and findings of a
   report, not its evidence; send long command output to a file and read its last lines; and use the
   committed scripts instead of writing your own.
 - **Small briefs.** Give each low-tier agent one game: Haiku costs five times as much per token once
@@ -68,6 +68,33 @@ the tiers take:
   agent, rather than resuming one with a long history.
 - **Private material.** Brief subagents with private workspace paths, and have them write drafts and
   evidence there.
+
+### A fresh context for each stage
+
+No agent can compact itself, so compact by handing over. After Go, your session is the **conductor**:
+it answers the parent, starts one **stage lead** after another and keeps nothing else. A lead is a
+new orchestrator-tier subagent that owns its stage, dispatches the low and medium tiers itself, and
+ends with the stage.
+
+| Stage     | Sections                                         | Done when                                                    |
+| --------- | ------------------------------------------------ | ------------------------------------------------------------ |
+| 1 Content | 2, 3 and _Layout, before recording_ in section 4 | every text is approved and fits, and none waits for a change |
+| 2 Media   | the rest of section 4                            | every picture and clip is approved and bundled               |
+| 3 Finish  | 5                                                | the play is clean and the fingerprints are approved          |
+| 4 Merge   | 6                                                | the PR is merged, or ready when a merge hold applies         |
+
+The stages hand over through `run-state.md` in the run's private workspace. You write it at Go with the
+agreed scope, the parent's words and the delegation plan. Each lead reads it first and, before it
+ends, rewrites it to what the next lead needs: decisions and their reasons, game IDs with the paths of
+their drafts, sources and reviews, approvals with the approving agent and revision, open findings,
+Gemini spend so far, the branch, PR and commit, start and end time of each stage, and the next step.
+Keep it under 150 lines: point to files, leave evidence in them.
+
+Brief a lead with the worktree, the path of `run-state.md`, its stage, and the sections of this skill
+to follow. It returns under 150 words: done or blocked, and what the parent must know. When a stage
+is blocked or its lead stops early, start a new lead from the updated file. Run the stages in this one
+session only where subagents cannot start subagents; there, write the same file at each boundary and
+ask the parent to type `/compact`.
 
 ## 2. Research and draft for the selected mode
 
