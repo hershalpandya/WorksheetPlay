@@ -3359,6 +3359,31 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "21657ebd06c0f03966c6a79da50d5921ec40b46761a9c7d571c7d115495a8986"
   },
+  "games/genre-1-un-ou-une.webp": {
+    "prompt": "A picture for a children's learning game card: a clay garden path that splits in two, with a wooden signpost at the fork holding two large completely blank arrow boards, one pointing left and one pointing right. No letters, no numbers, no writing.. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "51edde4a8cfe448b3cbb0c8c7693c6f558663010de77cfdcd88166a8af04c261"
+  },
+  "games/genre-2-le-la-ou-l.webp": {
+    "prompt": "A picture for a children's learning game card: two round woven clay baskets side by side, one orange and one purple, with exactly three large clay toys in front of them waiting to be sorted: a building block, a ball and a toy car. No letters, no numbers, no writing.. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "30d7141726130b8ed3d6ba9b339bebed107b3e508d6c92fbbffe1a6a1e865503"
+  },
+  "games/genre-3-les-familles.webp": {
+    "prompt": "A picture for a children's learning game card: a colourful blue clay peacock with its tail feathers fanned out and a plain brown clay peahen, side by side, looking at each other kindly. No letters, no numbers, no writing.. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "15948ad2c3dfada2319d0cd4ad1d017e8384145f35d204152c37b79a406740db"
+  },
+  "games/genre-4-l-adjectif-s-accorde.webp": {
+    "prompt": "A picture for a children's learning game card: a clay woolly hat and a clay scarf side by side that match exactly, both green with large white dots. No letters, no numbers, no writing.. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "5afe2b18e4f1cdeba3451acb8346a6f3c926124c5b778f123e2d1181b1de20d3"
+  },
+  "games/genre-5-tout-au-feminin.webp": {
+    "prompt": "A picture for a children's learning game card: on the left a clay cube, a clay ball and a clay star, all three orange; on the right the same three shapes in the same order, all three purple; one plain curved clay arrow going from the left group to the right group. No letters, no numbers, no writing.. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "f01120eba77349c13e7cd51cdf3c351054bb0a486ea2253df6bc1cec2950d7ac"
+  },
   "games/heure-1-les-deux-aiguilles.webp": {
     "prompt": "A picture for a children's learning game card: a big round clock with a plain blank cream dial, twelve small plum clay pellets around its edge, one short thick purple hand and one long thin coral hand, a peach rim. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-nano-banana-3",

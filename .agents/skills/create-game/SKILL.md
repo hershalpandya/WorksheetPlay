@@ -145,6 +145,7 @@ the private workspace when you pass them on.
 - **Sound-alikes.** Read every text as the voice will say it and list each phrase a child could hear
   as another, such as « cette heure » as « sept heures ». Apply the _Read-aloud verification_
   section of the app's language review skill to the text now, while a rewrite costs no recording.
+  Reword a sentence that starts with a « … » blank: the voice may fill it in.
 - **Picture plan.** Check the proposed card and question pictures for teaching fit, age
   appropriateness, accessibility and accidental answer clues.
 
@@ -203,7 +204,9 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    Follow [read-aloud](../../../docs/read-aloud.md#generate-and-approve) for generation, word-for-word
    transcription (`transcribe`) and the unhinted spoken-language check (`language-check`). Give an
    independent reviewer the exact text, clips, transcripts, language-check results, any timing
-   flags, and the app's language review skill (_Read-aloud verification_ section). Collect every
+   flags, and the app's language review skill (_Read-aloud verification_ section). When the game teaches
+   endings or agreement, compare transcripts letter for letter: the tools read « petit » and
+   « petite » as the same word. Collect every
    failed clip of the run first, then record them again in one batch with the stronger voice model
    (`--model gemini-3.8-flash-tts`), two takes each, and keep the take that passes. Record the
    approving agent in the source review. Bundle the approved clips with `read_aloud.py bundle --by`,
