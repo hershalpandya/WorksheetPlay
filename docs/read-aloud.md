@@ -213,7 +213,7 @@ On the instructions, round and end screens of P3 and later games, each 🔊 stay
 and disabled for the first 15 seconds its text is shown, so the child tries to read first.
 A thin ring around the dimmed 🔊 fills clockwise from the top while it waits; when it is full,
 the ring goes and the 🔊 can be tapped. The ring has no numbers, and nothing plays when it fills
-(#191). New feedback gets its own wait. These games read nothing by themselves, whatever the
+(#191). A parent can turn the wait off in the parents’ area; it is on by default. New feedback gets its own wait. These games read nothing by themselves, whatever the
 parent’s automatic audio setting.
 
 While a clip plays, a ring is drawn around its button, or plain text gets a light highlighter tint

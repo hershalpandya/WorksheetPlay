@@ -332,12 +332,12 @@ public final class MainActivity extends Activity implements ScreenHost {
   }
 
   private void startSpeakerScreen() {
-    speakers.startScreen(readFirst());
+    speakers.startScreen(readFirst() && localData.speakerWaitEnabled());
   }
 
   /**
-   * P3 and later games ask the child to read first: each 🔊 waits before it can be tapped, and
-   * nothing is read by itself (#124, #191).
+   * P3 and later games ask the child to read first: each 🔊 waits before it can be tapped, unless a
+   * parent turned the wait off, and nothing is read by itself (#124, #191).
    */
   private boolean readFirst() {
     return screen.isGame()

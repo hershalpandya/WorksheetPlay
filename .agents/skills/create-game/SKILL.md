@@ -44,11 +44,11 @@ You are the **orchestrator** for steps 2–6. Before dispatching the first subag
 it: the models and effort for each tier, and how to delegate, escalate and assimilate. In a game run
 the tiers take:
 
-| Tier             | Game tasks                                                                                                                                                           |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Low**          | Inventory the displayed text and clip keys, find reusable art and clips, run the deterministic checks and the layout check, read logs and CI output                  |
-| **Medium**       | Gather sources, draft one game from a settled brief, every review in steps 3–5, generate pictures and recordings, play a game on the emulator against its answer key |
-| **Orchestrator** | Scope, the teaching sequence and split across parts, settling unsupported claims and review findings, the shared files, recording approvals, the merge               |
+| Tier             | Game tasks                                                                                                                                                                   |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Low**          | Inventory the displayed text and clip keys, find reusable art and clips, run the deterministic checks and the layout check, read logs and CI output                          |
+| **Medium**       | Gather sources, draft one game from a settled brief, every review in steps 3–5, generate pictures and recordings, check a game's playthrough evidence against its answer key |
+| **Orchestrator** | Scope, the teaching sequence and split across parts, settling unsupported claims and review findings, the shared files, recording approvals, the merge                       |
 
 - **Parallel by game.** Drafts and content reviews of separate games run in parallel. The files games
   share (catalogue, audio and art manifests, `starter-approvals.json`) have one writer: you.
@@ -165,7 +165,7 @@ pictures and recordings. Keep any later approvals tied to the exact assets and f
 
 Settle in this order: texts and layout, recordings, checklists and code review, then the emulator.
 A text changed after recording costs new clips and a new review; one changed after the play costs a
-replay too, often behind another session's turn on the emulator.
+replay too.
 
 Before any Gemini call for pictures, generation or transcription, follow the gemini-calls skill
 and estimate the spend. Prefer free options and reuse approved assets. Cap total Gemini spend at
@@ -235,19 +235,23 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    with the pr skill and the `enhancement` label, so new games appear under **New features & games**
    in release notes. CI runs while you continue. Run code-review. When the PR adds only games, media
    and catalogue entries, its Spec review is part of step 6: run the Standards review alone here.
-4. **Play each game once,** when no text, clip or finding is waiting for a change. Follow the testing
-   skill's emulator gate, inside `scripts/test-devices.sh locked -- …`, with airplane mode on. Build
-   the PR's commit and play every game in full with the
-   [game player](../../../docs/quality-practices.md#game-player) against the final answer key: still
-   muted, offline, every 🔊 tapped, a wrong try on every question, the story, the completion screen
-   and replay. Open the game through its normal entry point and look at the screenshots for picture
-   legibility, the title, card, year and classification. For moves, check the old and new year
-   filters and confirm every moved ID is still present exactly once. This pass is the proof that the
+4. **Play each game once,** when no text, clip or finding is waiting for a change. Push the
+   commit and play every game in full
+   [on GitHub Actions](../../../docs/quality-practices.md#on-github-actions), all in one run: each game
+   gets its own machine, so a series takes as long as its slowest game. The
+   [game player](../../../docs/quality-practices.md#game-player) opens each game through its normal
+   entry point, muted and offline, and taps every 🔊, with a wrong try on every question, the story,
+   the completion screen and replay. Wait for the run with one background command. Then have one
+   medium-tier agent per game check `result.json` against the final answer key and look at every
+   screenshot for picture legibility, the title, card, year and classification. For moves, check the
+   old and new year filters on the laptop's emulator and confirm every moved ID is still present
+   exactly once. When Actions is unavailable, play on the laptop's emulator inside
+   `scripts/test-devices.sh locked -- …`. This pass is the proof that the
    finished app opens each game, scores it and plays the right recordings. Answer the checklist's A22,
    A76 and sections 6 to 8 from its evidence.
 5. **After a late fix, replay what changed.** Collect every fix first. Save and review the new
-   revision, run the layout check, then replay only the changed questions and forms (`--questions`,
-   `--forms`), which also takes the game from start to finish. Play the whole game again only when the
+   revision, run the layout check, then replay only the changed questions and forms (`questions`,
+   `forms`; one game per run), which also takes the game from start to finish. Play the whole game again only when the
    fix touches every question. When `main` moves after the play, the play stands unless the merge
    changes app code (`app/src/main`, Gradle files) or these games' own files; then replay one form of
    each game.
@@ -271,7 +275,7 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
 
 Confirm every game has at least three forms per question, a card picture and approved read-aloud including
 choices (silent only as A10 allows); all review blockers are fixed and every review has approved; the layout check
-passes and the muted emulator playthrough is complete. Follow testing through green CI on the merge
+passes and the muted playthrough of every game is complete. Follow testing through green CI on the merge
 candidate. When the run adds only games, media and catalogue entries, leave `installed_suites.py`,
 the full two-seed `npm test` and `lint:android` to CI: beside an emulator they take up to an hour on
 the laptop. Test on the family tablet only if the parent asks. Main CI builds the signed

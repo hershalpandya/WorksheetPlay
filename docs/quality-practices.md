@@ -87,6 +87,9 @@ Use `--build preview` for the preview app. `--forms` starts new rounds until eac
 shown; matching and sorting games take the set letter alone (`--forms b`). It writes screenshots and
 `result.json`, and exits 1 when anything is wrong, so look at the screenshots too: it reads texts,
 not pictures.
+For P3 and later games it turns off the 15-second 🔊 wait in the parents’ area, since the app’s own
+tests cover it. Add `--speaker-wait` when the wait itself is what you are testing.
+
 Choices and tiles that are silent on purpose are listed under `texts_without_clip`: compare that
 list with the one in the PR.
 

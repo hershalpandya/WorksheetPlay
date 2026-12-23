@@ -161,8 +161,8 @@ Every key below is in `presentation` (`prompt`, `choice-1`…, `correctFeedback`
 - [ ] **A22** On the emulator, offline (airplane mode on), muted, does tapping each 🔊 log
       `Naming <key>` for the right key (`adb logcat -d | grep "Naming "`)?
 - [ ] **A23** Does every text with a clip show a 🔊 whose name is the app's `listen_to` plus that text in
-      the `uiautomator dump`, and does a text without a clip show none? For P3 and later games, is
-      the 🔊 disabled for the first 15 seconds and enabled after?
+      the `uiautomator dump`, and does a text without a clip show none? The 15-second
+      wait of P3 and later games belongs to the app: its own tests check it, not each game.
 
 ## 3. Language
 

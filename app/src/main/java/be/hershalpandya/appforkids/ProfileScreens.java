@@ -4,6 +4,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.view.Gravity;
 import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Switch;
@@ -81,15 +82,16 @@ final class ProfileScreens {
     if (!BuildConfig.PRIVACY_POLICY_URL.isEmpty())
       views.button(
           content, context.getString(R.string.privacy_policy), 20, false, host::openPrivacyPolicy);
-    Switch automaticAudio = new Switch(context);
-    automaticAudio.setText(R.string.automatic_audio);
-    automaticAudio.setTextSize(20);
-    automaticAudio.setMinHeight(views.dp(48));
-    automaticAudio.setSwitchPadding(views.dp(12));
-    automaticAudio.setChecked(host.localData().automaticAudioEnabled());
-    automaticAudio.setOnCheckedChangeListener(
+    addSwitch(
+        content,
+        R.string.automatic_audio,
+        host.localData().automaticAudioEnabled(),
         (button, enabled) -> host.localData().setAutomaticAudioEnabled(enabled));
-    views.add(content, automaticAudio, 12);
+    addSwitch(
+        content,
+        R.string.speaker_wait,
+        host.localData().speakerWaitEnabled(),
+        (button, enabled) -> host.localData().setSpeakerWaitEnabled(enabled));
     if (!host.localData().resultsReadable() || !host.localData().progressReadable())
       dialogs.recoveryButton(content, host.localData(), host::render);
     if (host.localData().children().isEmpty())
@@ -114,6 +116,21 @@ final class ProfileScreens {
     views.body(content, context.getString(R.string.symbols_credit));
     views.button(
         content, context.getString(R.string.back), 20, false, () -> host.show(Screen.CHOOSER));
+  }
+
+  private void addSwitch(
+      LinearLayout content,
+      int text,
+      boolean checked,
+      CompoundButton.OnCheckedChangeListener save) {
+    Switch setting = new Switch(context);
+    setting.setText(text);
+    setting.setTextSize(20);
+    setting.setMinHeight(views.dp(48));
+    setting.setSwitchPadding(views.dp(12));
+    setting.setChecked(checked);
+    setting.setOnCheckedChangeListener(save);
+    views.add(content, setting, 12);
   }
 
   /**

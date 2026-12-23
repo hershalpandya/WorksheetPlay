@@ -113,6 +113,7 @@ class Options:
     forms: frozenset[FormId] = frozenset()
     rounds: int | None = None
     silent: bool = False
+    speaker_wait: bool = False
     timings: bool = False
     plain_adb: bool = False
 
@@ -133,6 +134,12 @@ def parse_args(argv: Sequence[str] | None = None) -> Options:
     parser.add_argument("--forms", help="play rounds until these forms were shown: 3b,7a")
     parser.add_argument("--rounds", type=int, help="most rounds to play (default 1, or 30 --forms)")
     parser.add_argument("--silent", action="store_true", help="skip every 🔊 and clip check")
+    parser.add_argument(
+        "--speaker-wait",
+        action="store_true",
+        help="keep and check the 15 second wait of each 🔊 in P3 and later games (default: turn it "
+        "off in the parents' area, to play faster)",
+    )
     parser.add_argument("--timings", action="store_true", help="count adb calls and waits")
     parser.add_argument(
         "--plain-adb", action="store_true", help="a new adb call for each screen and log read"
@@ -158,6 +165,7 @@ def parse_args(argv: Sequence[str] | None = None) -> Options:
         forms=forms,
         rounds=args.rounds,
         silent=args.silent,
+        speaker_wait=args.speaker_wait,
         timings=args.timings,
         plain_adb=args.plain_adb,
     )
@@ -309,7 +317,8 @@ def maximum_score(count: int) -> int:
 
 
 def delayed_speakers(year: str) -> bool:
-    """P3 and later games dim each 🔊 for 15 seconds and read nothing by themselves."""
+    """P3 and later games read nothing by themselves and, unless a parent turns the wait off, dim
+    each 🔊 for 15 seconds."""
     return year not in AUTOMATIC_YEARS
 
 
@@ -612,6 +621,7 @@ class Player:
         self.scope: set[str] = set()
         self.silent: set[str] = set()
         self.last_line: str | None = None
+        self.wait_is_set = False
         self.display_height: int | None = None
         self.stream: LogStream | None = None
 
@@ -878,7 +888,7 @@ class Player:
         """
         if self.options.silent:
             return
-        delayed = delayed_speakers(self.game["year"])
+        delayed = self.options.speaker_wait and delayed_speakers(self.game["year"])
         for text in texts:
             if spaced(text) not in self.scope:
                 silent = text in self.silent
@@ -963,6 +973,19 @@ class Player:
             self.expect_clip(hint, f"{where}: hint read by itself")
             self.tap_and_hear([hint], f"{where} hint", snap)
 
+    def set_speaker_wait(self) -> None:
+        """Turn the parents' 15 second wait on or off as asked, once a run, from the chooser."""
+        driver, wanted = self.driver, str(self.options.speaker_wait).lower()
+        setting = self.ui.text("speaker_wait")
+        driver.tap(self.ui.text("parents_area"))
+        driver.pass_parent_check()
+        if driver.visible(setting).get("checked") != wanted:
+            driver.tap(setting)
+            if driver.visible(setting).get("checked") != wanted:
+                raise GameAborted(f"the parents' area did not turn {setting!r} to {wanted}")
+        driver.tap(self.ui.text("back"))
+        self.wait_is_set = True
+
     def open_game(self) -> float:
         """Restart the app, choose the test child, find the game and open its instructions.
 
@@ -972,6 +995,8 @@ class Player:
         driver.restart_app()
         if CHILD not in driver.screen_labels():
             smoke_test.add_child(CHILD, driver)
+        if not (self.options.silent or self.wait_is_set) and delayed_speakers(game["year"]):
+            self.set_speaker_wait()
         driver.tap(CHILD)
         if game.get("classification"):
             smoke_test.show_only(game, driver)

@@ -163,6 +163,20 @@ public final class ReadAloudSpeakersTest {
   }
 
   @Test
+  public void aParentCanTurnTheWaitOff() {
+    String setting = "Attendre 15 secondes avant d’écouter (à partir de la P3)";
+    app.addChild("Zoe").tap("Espace parents").passParentCheck().tap(setting).tap("Retour");
+    app.tap("Zoe").tap(P3_GAME);
+    assertTrue(app.speaker("Jouer").isEnabled());
+    assertNull(app.speaker("Jouer").getForeground());
+
+    app.tap("Retour au catalogue").tap("Changer d’enfant");
+    app.tap("Espace parents").passParentCheck().tap(setting).tap("Retour");
+    app.tap("Zoe").tap(P3_GAME);
+    assertFalse(app.speaker("Jouer").isEnabled());
+  }
+
+  @Test
   public void p1SpeakersNeverWait() {
     app.addChild("Zoe").tap("Zoe").tap(P1_GAME);
     assertTrue(app.speaker("Jouer").isEnabled());
