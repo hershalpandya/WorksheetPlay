@@ -363,6 +363,12 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.18.1'
     testImplementation 'io.github.takahirom.roborazzi:roborazzi:1.82.0'
+
+    // Android Lint resolves its own older libraries, outside the buildscript constraints above.
+    constraints {
+        androidLintTool('org.bouncycastle:bcprov-jdk18on:1.87') { because 'Dependabot alert 62' }
+        androidLintTool('org.bouncycastle:bcpkix-jdk18on:1.87') { because 'keep in step with bcprov' }
+    }
 }
 
 roborazzi {
