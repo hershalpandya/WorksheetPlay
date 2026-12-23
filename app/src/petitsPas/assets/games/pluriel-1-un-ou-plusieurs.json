@@ -1,0 +1,1836 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "pluriel-1-un-ou-plusieurs",
+  "revision": 3,
+  "year": "P1",
+  "type": "tap-to-choose",
+  "questionOrder": "shuffled",
+  "title": "Un ou plusieurs 1 : que vois-tu ?",
+  "objective": "Dis s’il y en a un seul ou plusieurs.",
+  "instructions": "Regarde l’image ou lis les mots. Touche la bonne réponse.",
+  "workedExample": "Exemple : « des chiens », c’est plusieurs chiens.",
+  "completionMessage": "Bravo, tu as compté les objets et lu les mots !",
+  "story": {
+    "intro": "Je trouve des images et des mots sur mon chemin. Regardons : un seul ou plusieurs ?",
+    "ending": "Nous avons regardé des images et lu des mots."
+  },
+  "vocabularyVersion": 8,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["singular-plural"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Que vois-tu ?",
+      "visualRows": [],
+      "choices": ["des lapins", "un lapin", "des canards"],
+      "answer": "des lapins",
+      "correctFeedback": "Oui, tu as compté trois lapins : des lapins.",
+      "retryFeedback": "Compte ce qu’il y a sur l’image : un seul lapin ou plusieurs lapins ?",
+      "picture": {
+        "art": "games/pl-lapin-3",
+        "description": "Une image avec un ou plusieurs animaux."
+      },
+      "variations": [
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["des vaches", "une vache", "une tortue"],
+          "answer": "une vache",
+          "correctFeedback": "Oui, tu as compté une seule vache : une vache.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : une seule vache ou plusieurs vaches ?",
+          "picture": {
+            "art": "games/pl-vache-1",
+            "description": "Une image avec un ou plusieurs animaux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-4972a5ba0c"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-127bd4ca88"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-41ef0c3e11"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-c34ae03ef3"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-2504854381"
+            }
+          }
+        },
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["une pomme", "des bananes", "des pommes"],
+          "answer": "des pommes",
+          "correctFeedback": "Oui, tu as compté trois pommes : des pommes.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : une seule pomme ou plusieurs pommes ?",
+          "picture": {
+            "art": "games/pl-pomme-3",
+            "description": "Une image avec un ou plusieurs aliments."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-e16a832809"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-eb88d46713"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d63e4fd8b8"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-e2a7296993"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-5eea9b67c2"
+            }
+          }
+        },
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["un vélo", "des vélos", "un livre"],
+          "answer": "un vélo",
+          "correctFeedback": "Oui, tu as compté un seul vélo : un vélo.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : un seul vélo ou plusieurs vélos ?",
+          "picture": {
+            "art": "games/pl-velo-1",
+            "description": "Une image avec un ou plusieurs objets."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b52289dbb"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-e813e3e5fc"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-dd22e0216f"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-790d912312"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-648042b11f"
+            }
+          }
+        },
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["une lune", "des étoiles", "des lunes"],
+          "answer": "des lunes",
+          "correctFeedback": "Oui, tu as compté deux lunes : des lunes.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : une seule lune ou plusieurs lunes ?",
+          "picture": {
+            "art": "games/pl-lune-2",
+            "description": "Une image avec un ou plusieurs dessins."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7eec541d36"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-2a22c60c2a"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-f23e11b56d"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-c74b3449cc"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-fbf7fb5ba0"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-f0749c80da"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-92b9f877f9"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-686e6a2f5c"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-4542e112f9"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-0260342351"
+        }
+      }
+    },
+    {
+      "prompt": "« … vaches » : quel petit mot va avec l’image ?",
+      "visualRows": [],
+      "choices": ["des", "une", "deux"],
+      "answer": "des",
+      "correctFeedback": "Oui, tu as compté trois vaches : des vaches.",
+      "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+      "picture": {
+        "art": "games/pl-vache-3",
+        "description": "Une image avec un ou plusieurs animaux."
+      },
+      "variations": [
+        {
+          "prompt": "« … lion » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["des", "deux", "un"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as compté un seul lion : un lion.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-lion-1",
+            "description": "Une image avec un ou plusieurs animaux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-8cd7fe42e6"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-863b94204b"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-68bca10eea"
+            }
+          }
+        },
+        {
+          "prompt": "« … carottes » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["deux", "des", "une"],
+          "answer": "des",
+          "correctFeedback": "Oui, tu as compté quatre carottes : des carottes.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-carotte-4",
+            "description": "Une image avec un ou plusieurs aliments."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-14149d1756"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-518a7e2633"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-52597892af"
+            }
+          }
+        },
+        {
+          "prompt": "« … balle » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["une", "des", "deux"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as compté une seule balle : une balle.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-balle-1",
+            "description": "Une image avec un ou plusieurs objets."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-54b9117726"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-dc226055ec"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-52597892af"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            }
+          }
+        },
+        {
+          "prompt": "« … étoiles » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["deux", "des", "une"],
+          "answer": "des",
+          "correctFeedback": "Oui, tu as compté quatre étoiles : des étoiles.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-etoile-4",
+            "description": "Une image avec un ou plusieurs dessins."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a049c92db2"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-685e6f4494"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-52597892af"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-48174300f5"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-4906fdfd57"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-52597892af"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+        }
+      }
+    },
+    {
+      "prompt": "Lis : « les vélos ». Il y en a combien ?",
+      "visualRows": [],
+      "choices": ["plusieurs", "un seul"],
+      "answer": "plusieurs",
+      "correctFeedback": "Oui, tu as lu « les vélos » : plusieurs vélos.",
+      "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+      "variations": [
+        {
+          "prompt": "Lis : « la porte ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["plusieurs", "une seule"],
+          "answer": "une seule",
+          "correctFeedback": "Oui, tu as lu « la porte » : une seule porte.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-ea1478e302"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-10d647f222"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a22b48347e"
+            }
+          }
+        },
+        {
+          "prompt": "Lis : « le stylo ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["plusieurs", "un seul"],
+          "answer": "un seul",
+          "correctFeedback": "Oui, tu as lu « le stylo » : un seul stylo.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-753dffb234"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-8247c3cc6f"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-3b560ff724"
+            }
+          }
+        },
+        {
+          "prompt": "Lis : « les gommes ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["plusieurs", "une seule"],
+          "answer": "plusieurs",
+          "correctFeedback": "Oui, tu as lu « les gommes » : plusieurs gommes.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-6aca796040"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-fd1865afcd"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a22b48347e"
+            }
+          }
+        },
+        {
+          "prompt": "Lis : « l’arbre ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["plusieurs", "un seul"],
+          "answer": "un seul",
+          "correctFeedback": "Oui, tu as lu « l’arbre » : un seul arbre.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-44ac9bb571"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-c4d59b958a"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-3b560ff724"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-3429d122a9"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-dd5716b55c"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-3b560ff724"
+        }
+      }
+    },
+    {
+      "prompt": "Que vois-tu ?",
+      "visualRows": [],
+      "choices": ["des canards", "un canard", "un lion"],
+      "answer": "un canard",
+      "correctFeedback": "Oui, tu as compté un seul canard : un canard.",
+      "retryFeedback": "Compte ce qu’il y a sur l’image : un seul canard ou plusieurs canards ?",
+      "picture": {
+        "art": "games/pl-canard-1",
+        "description": "Une image avec un ou plusieurs animaux."
+      },
+      "variations": [
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["une tortue", "des vaches", "des tortues"],
+          "answer": "des tortues",
+          "correctFeedback": "Oui, tu as compté trois tortues : des tortues.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : une seule tortue ou plusieurs tortues ?",
+          "picture": {
+            "art": "games/pl-tortue-3",
+            "description": "Une image avec un ou plusieurs animaux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-9411205758"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-6bb5d3d15a"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-2504854381"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-41ef0c3e11"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-5c29cc7b37"
+            }
+          }
+        },
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["des bananes", "une banane", "une tomate"],
+          "answer": "une banane",
+          "correctFeedback": "Oui, tu as compté une seule banane : une banane.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : une seule banane ou plusieurs bananes ?",
+          "picture": {
+            "art": "games/pl-banane-1",
+            "description": "Une image avec un ou plusieurs aliments."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-c4c78d99a7"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-3d2e62b084"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-e2a7296993"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-5c7254c1f2"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-ea82ef180f"
+            }
+          }
+        },
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["une robe", "des balles", "des robes"],
+          "answer": "des robes",
+          "correctFeedback": "Oui, tu as compté quatre robes : des robes.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : une seule robe ou plusieurs robes ?",
+          "picture": {
+            "art": "games/pl-robe-4",
+            "description": "Une image avec un ou plusieurs objets."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-2dd34b77b9"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-ad6b75586f"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-6e4303e488"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-f9bc74dc5b"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-e3f44fe759"
+            }
+          }
+        },
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["une étoile", "des étoiles", "des fleurs"],
+          "answer": "des étoiles",
+          "correctFeedback": "Oui, tu as compté trois étoiles : des étoiles.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : une seule étoile ou plusieurs étoiles ?",
+          "picture": {
+            "art": "games/pl-etoile-3",
+            "description": "Une image avec un ou plusieurs dessins."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-3dc124ffd4"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-1cb7ed5cb6"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-74b3e11a60"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-c74b3449cc"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-cb8c89bbd5"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-8559313162"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-4ae7d46c7e"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-0260342351"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-6c89d6aca3"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-b756a0205b"
+        }
+      }
+    },
+    {
+      "prompt": "« … lapin » : quel petit mot va avec l’image ?",
+      "visualRows": [],
+      "choices": ["des", "deux", "un"],
+      "answer": "un",
+      "correctFeedback": "Oui, tu as compté un seul lapin : un lapin.",
+      "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+      "picture": {
+        "art": "games/pl-lapin-1",
+        "description": "Une image avec un ou plusieurs animaux."
+      },
+      "variations": [
+        {
+          "prompt": "« … poissons » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["deux", "des", "un"],
+          "answer": "des",
+          "correctFeedback": "Oui, tu as compté trois poissons : des poissons.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-poisson-3",
+            "description": "Une image avec un ou plusieurs animaux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-5cc434a17d"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-6864e41cb1"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-68bca10eea"
+            }
+          }
+        },
+        {
+          "prompt": "« … tomates » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["des", "une", "deux"],
+          "answer": "des",
+          "correctFeedback": "Oui, tu as compté quatre tomates : des tomates.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-tomate-4",
+            "description": "Une image avec un ou plusieurs aliments."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-917f400f59"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a5f6b91019"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-52597892af"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            }
+          }
+        },
+        {
+          "prompt": "« … livres » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["deux", "des", "un"],
+          "answer": "des",
+          "correctFeedback": "Oui, tu as compté trois livres : des livres.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-livre-3",
+            "description": "Une image avec un ou plusieurs objets."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-5644c9f10a"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-5c166f50b5"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-68bca10eea"
+            }
+          }
+        },
+        {
+          "prompt": "« … lune » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["des", "deux", "une"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as compté une seule lune : une lune.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-lune-1",
+            "description": "Une image avec un ou plusieurs dessins."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a0294123e5"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-016b1f2961"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-52597892af"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-665723f0d6"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-48ea1a53d3"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-68bca10eea"
+        }
+      }
+    },
+    {
+      "prompt": "Lis : « mes robes ». Il y en a combien ?",
+      "visualRows": [],
+      "choices": ["une seule", "plusieurs"],
+      "answer": "plusieurs",
+      "correctFeedback": "Oui, tu as lu « mes robes » : plusieurs robes.",
+      "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+      "variations": [
+        {
+          "prompt": "Lis : « ton sac ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["un seul", "plusieurs"],
+          "answer": "un seul",
+          "correctFeedback": "Oui, tu as lu « ton sac » : un seul sac.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-9271d73c64"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a08a773bfa"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-3b560ff724"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            }
+          }
+        },
+        {
+          "prompt": "Lis : « ses billes ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["plusieurs", "une seule"],
+          "answer": "plusieurs",
+          "correctFeedback": "Oui, tu as lu « ses billes » : plusieurs billes.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-4ea1e04ac6"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-904f0ede5d"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a22b48347e"
+            }
+          }
+        },
+        {
+          "prompt": "Lis : « ma tente ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["plusieurs", "une seule"],
+          "answer": "une seule",
+          "correctFeedback": "Oui, tu as lu « ma tente » : une seule tente.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-92c7f761d0"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-b1fa2b73fb"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a22b48347e"
+            }
+          }
+        },
+        {
+          "prompt": "Lis : « son lit ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["plusieurs", "un seul"],
+          "answer": "un seul",
+          "correctFeedback": "Oui, tu as lu « son lit » : un seul lit.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-c419a1aea8"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-c3332db907"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-3b560ff724"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-4348fa85b7"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-1df57c5122"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-a22b48347e"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+        }
+      }
+    },
+    {
+      "prompt": "Que vois-tu ?",
+      "visualRows": [],
+      "choices": ["un lion", "des chats", "des lions"],
+      "answer": "des lions",
+      "correctFeedback": "Oui, tu as compté trois lions : des lions.",
+      "retryFeedback": "Compte ce qu’il y a sur l’image : un seul lion ou plusieurs lions ?",
+      "picture": {
+        "art": "games/pl-lion-3",
+        "description": "Une image avec un ou plusieurs animaux."
+      },
+      "variations": [
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["une tomate", "des tomates", "une carotte"],
+          "answer": "une tomate",
+          "correctFeedback": "Oui, tu as compté une seule tomate : une tomate.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : une seule tomate ou plusieurs tomates ?",
+          "picture": {
+            "art": "games/pl-tomate-1",
+            "description": "Une image avec un ou plusieurs aliments."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-3694795faa"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-5373c3e76f"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-ea82ef180f"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-5c2ec8562f"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-333f3dca6d"
+            }
+          }
+        },
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["une balle", "des balles", "des robes"],
+          "answer": "des balles",
+          "correctFeedback": "Oui, tu as compté trois balles : des balles.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : une seule balle ou plusieurs balles ?",
+          "picture": {
+            "art": "games/pl-balle-3",
+            "description": "Une image avec un ou plusieurs objets."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-6c6b569862"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-49ece36ae4"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-2d89fb8ce9"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-f9bc74dc5b"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-e3f44fe759"
+            }
+          }
+        },
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["des fleurs", "une fleur", "une lune"],
+          "answer": "une fleur",
+          "correctFeedback": "Oui, tu as compté une seule fleur : une fleur.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : une seule fleur ou plusieurs fleurs ?",
+          "picture": {
+            "art": "games/pl-fleur-1",
+            "description": "Une image avec un ou plusieurs dessins."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-41ef73d226"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7bd522a08b"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-cb8c89bbd5"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d28906c5ce"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-f23e11b56d"
+            }
+          }
+        },
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["des chats", "un chat", "des lapins"],
+          "answer": "des chats",
+          "correctFeedback": "Oui, tu as compté deux chats : des chats.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : un seul chat ou plusieurs chats ?",
+          "picture": {
+            "art": "games/pl-chat-2",
+            "description": "Une image avec un ou plusieurs animaux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-23ca513e76"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-056807c57c"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-e36077ed67"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-101ee78d09"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-686e6a2f5c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-87f7a8439b"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-35896940fc"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-b756a0205b"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-e36077ed67"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-99ccce79d8"
+        }
+      }
+    },
+    {
+      "prompt": "« … canards » : quel petit mot va avec l’image ?",
+      "visualRows": [],
+      "choices": ["des", "un", "deux"],
+      "answer": "des",
+      "correctFeedback": "Oui, tu as compté trois canards : des canards.",
+      "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+      "picture": {
+        "art": "games/pl-canard-3",
+        "description": "Une image avec un ou plusieurs animaux."
+      },
+      "variations": [
+        {
+          "prompt": "« … chat » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["des", "deux", "un"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as compté un seul chat : un chat.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-chat-1",
+            "description": "Une image avec un ou plusieurs animaux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-65a3c8b448"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-e84ab46c20"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-68bca10eea"
+            }
+          }
+        },
+        {
+          "prompt": "« … pomme » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["des", "deux", "une"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as compté une seule pomme : une pomme.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-pomme-1",
+            "description": "Une image avec un ou plusieurs aliments."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-f441eaa52f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-19851b24c6"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-52597892af"
+            }
+          }
+        },
+        {
+          "prompt": "« … robes » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["des", "une", "deux"],
+          "answer": "des",
+          "correctFeedback": "Oui, tu as compté trois robes : des robes.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-robe-3",
+            "description": "Une image avec un ou plusieurs objets."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-048f1d634b"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-423d0ab08a"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-52597892af"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            }
+          }
+        },
+        {
+          "prompt": "« … moto » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["des", "deux", "une"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as compté une seule moto : une moto.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-moto-1",
+            "description": "Une image avec un ou plusieurs objets."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-ce2088383e"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-77badb2880"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-52597892af"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-94f05c84e2"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-6782fa5329"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-68bca10eea"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+        }
+      }
+    },
+    {
+      "prompt": "Lis : « une rue ». Il y en a combien ?",
+      "visualRows": [],
+      "choices": ["une seule", "plusieurs"],
+      "answer": "une seule",
+      "correctFeedback": "Oui, tu as lu « une rue » : une seule rue.",
+      "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+      "variations": [
+        {
+          "prompt": "Lis : « des tables ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["une seule", "plusieurs"],
+          "answer": "plusieurs",
+          "correctFeedback": "Oui, tu as lu « des tables » : plusieurs tables.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-de1949e9f4"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-e6ae3e403e"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a22b48347e"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            }
+          }
+        },
+        {
+          "prompt": "Lis : « un livre ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["un seul", "plusieurs"],
+          "answer": "un seul",
+          "correctFeedback": "Oui, tu as lu « un livre » : un seul livre.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-9978ef9bea"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-50c457f658"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-3b560ff724"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            }
+          }
+        },
+        {
+          "prompt": "Lis : « des chaises ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["une seule", "plusieurs"],
+          "answer": "plusieurs",
+          "correctFeedback": "Oui, tu as lu « des chaises » : plusieurs chaises.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-aa9e523b17"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-f3addc1f80"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a22b48347e"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            }
+          }
+        },
+        {
+          "prompt": "Lis : « des bottes ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["plusieurs", "une seule"],
+          "answer": "plusieurs",
+          "correctFeedback": "Oui, tu as lu « des bottes » : plusieurs bottes.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-6a5a0ba505"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-522ffd2442"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a22b48347e"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-b930ec75e3"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-a305e0be3f"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-a22b48347e"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+        }
+      }
+    },
+    {
+      "prompt": "Que vois-tu ?",
+      "visualRows": [],
+      "choices": ["des poissons", "un poisson", "un canard"],
+      "answer": "un poisson",
+      "correctFeedback": "Oui, tu as compté un seul poisson : un poisson.",
+      "retryFeedback": "Compte ce qu’il y a sur l’image : un seul poisson ou plusieurs poissons ?",
+      "picture": {
+        "art": "games/pl-poisson-1",
+        "description": "Une image avec un ou plusieurs animaux."
+      },
+      "variations": [
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["des carottes", "une carotte", "des pommes"],
+          "answer": "des carottes",
+          "correctFeedback": "Oui, tu as compté trois carottes : des carottes.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : une seule carotte ou plusieurs carottes ?",
+          "picture": {
+            "art": "games/pl-carotte-3",
+            "description": "Une image avec un ou plusieurs aliments."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-8e60beec67"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-46022cca12"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7f5e48c040"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-333f3dca6d"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-5eea9b67c2"
+            }
+          }
+        },
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["des livres", "un vélo", "un livre"],
+          "answer": "un livre",
+          "correctFeedback": "Oui, tu as compté un seul livre : un livre.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : un seul livre ou plusieurs livres ?",
+          "picture": {
+            "art": "games/pl-livre-1",
+            "description": "Une image avec un ou plusieurs objets."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-3b0198cf0b"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7bb45afe27"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-1603968dc1"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-dd22e0216f"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-648042b11f"
+            }
+          }
+        },
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["des clés", "une clé", "des motos"],
+          "answer": "des clés",
+          "correctFeedback": "Oui, tu as compté trois clés : des clés.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : une seule clé ou plusieurs clés ?",
+          "picture": {
+            "art": "games/pl-cle-3",
+            "description": "Une image avec un ou plusieurs objets."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-872e4cab94"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-38e83faf83"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-35f10eda8f"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-2799ccda3e"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-4b5ec7612d"
+            }
+          }
+        },
+        {
+          "prompt": "Que vois-tu ?",
+          "visualRows": [],
+          "choices": ["une moto", "des clés", "des motos"],
+          "answer": "des motos",
+          "correctFeedback": "Oui, tu as compté trois motos : des motos.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image : une seule moto ou plusieurs motos ?",
+          "picture": {
+            "art": "games/pl-moto-3",
+            "description": "Une image avec un ou plusieurs objets."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-2d677b8bbe"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-ec3fe0962a"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-0283de2d3d"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-35f10eda8f"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-4b5ec7612d"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-03c40da68f"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-d774c9acf5"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-c9ab821949"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-999d1ff1ba"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-8ae3caac8b"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-6c89d6aca3"
+        }
+      }
+    },
+    {
+      "prompt": "« … tortue » : quel petit mot va avec l’image ?",
+      "visualRows": [],
+      "choices": ["deux", "une", "des"],
+      "answer": "une",
+      "correctFeedback": "Oui, tu as compté une seule tortue : une tortue.",
+      "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+      "picture": {
+        "art": "games/pl-tortue-1",
+        "description": "Une image avec un ou plusieurs animaux."
+      },
+      "variations": [
+        {
+          "prompt": "« … bananes » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["des", "une", "deux"],
+          "answer": "des",
+          "correctFeedback": "Oui, tu as compté trois bananes : des bananes.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-banane-3",
+            "description": "Une image avec un ou plusieurs aliments."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-df19230493"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-385767b953"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-52597892af"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            }
+          }
+        },
+        {
+          "prompt": "« … vélos » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["un", "deux", "des"],
+          "answer": "des",
+          "correctFeedback": "Oui, tu as compté trois vélos : des vélos.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-velo-3",
+            "description": "Une image avec un ou plusieurs objets."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-e021311765"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-babf6ef7dc"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-68bca10eea"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            }
+          }
+        },
+        {
+          "prompt": "« … fleurs » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["deux", "des", "une"],
+          "answer": "des",
+          "correctFeedback": "Oui, tu as compté trois fleurs : des fleurs.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-fleur-3",
+            "description": "Une image avec un ou plusieurs dessins."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-36975089b4"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-8fe103e61c"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-52597892af"
+            }
+          }
+        },
+        {
+          "prompt": "« … clé » : quel petit mot va avec l’image ?",
+          "visualRows": [],
+          "choices": ["une", "des", "deux"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as compté une seule clé : une clé.",
+          "retryFeedback": "Compte ce qu’il y a sur l’image, puis choisis le petit mot.",
+          "picture": {
+            "art": "games/pl-cle-1",
+            "description": "Une image avec un ou plusieurs objets."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-ecc0721109"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-191d030182"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-52597892af"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-43c9242c5d"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-0480217f6d"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4c04aea63"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-62007886b7"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-52597892af"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b24c1ad23"
+        }
+      }
+    },
+    {
+      "prompt": "Lis : « trois bols ». Il y en a combien ?",
+      "visualRows": [],
+      "choices": ["un seul", "plusieurs"],
+      "answer": "plusieurs",
+      "correctFeedback": "Oui, tu as lu « trois bols » : plusieurs bols.",
+      "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+      "variations": [
+        {
+          "prompt": "Lis : « un pot ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["un seul", "plusieurs"],
+          "answer": "un seul",
+          "correctFeedback": "Oui, tu as lu « un pot » : un seul pot.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-35668ed57d"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-07511649b4"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-3b560ff724"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            }
+          }
+        },
+        {
+          "prompt": "Lis : « deux nuages ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["un seul", "plusieurs"],
+          "answer": "plusieurs",
+          "correctFeedback": "Oui, tu as lu « deux nuages » : plusieurs nuages.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-093002e4af"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-af8c3593ce"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-3b560ff724"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            }
+          }
+        },
+        {
+          "prompt": "Lis : « une jupe ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["une seule", "plusieurs"],
+          "answer": "une seule",
+          "correctFeedback": "Oui, tu as lu « une jupe » : une seule jupe.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a4d3faf671"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-852c1ba2aa"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a22b48347e"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            }
+          }
+        },
+        {
+          "prompt": "Lis : « trois cartes ». Il y en a combien ?",
+          "visualRows": [],
+          "choices": ["plusieurs", "une seule"],
+          "answer": "plusieurs",
+          "correctFeedback": "Oui, tu as lu « trois cartes » : plusieurs cartes.",
+          "retryFeedback": "Lis le petit mot, puis regarde la fin du mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-7a434faae0"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-59df13138c"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-1-un-ou-plusieurs-clip-a22b48347e"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-7b2e915f60"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-73b8eee70a"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-a15fdf3cec"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-3b560ff724"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-1-un-ou-plusieurs-clip-d71e23f0ba"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-pluriel-1-un-ou-plusieurs-clip-1915aaff71"
+    }
+  }
+}

@@ -491,8 +491,8 @@ def validate_sorting(
     sets = [items]
     if "itemVariations" in game:
         variations = game["itemVariations"]
-        if not isinstance(variations, list) or not 1 <= len(variations) <= 2:
-            raise GameError(f"{source}.itemVariations: provide one or two sets of items")
+        if not isinstance(variations, list) or not 1 <= len(variations) <= MAX_VARIATIONS:
+            raise GameError(f"{source}.itemVariations: provide one to four sets of items")
         sets += variations
     contents = []
     for number, chosen in enumerate(sets, 1):

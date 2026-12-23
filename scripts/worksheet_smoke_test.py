@@ -267,6 +267,7 @@ def verify_release_isolation(apk: str) -> None:
             "assets/classification-v5.json",
             "assets/classification-v6.json",
             "assets/classification-v7.json",
+            "assets/classification-v8.json",
             catalogue,
             *(f"assets/games/{game}" for game in bundled_games),
             *ART_PROFILE_ASSETS,

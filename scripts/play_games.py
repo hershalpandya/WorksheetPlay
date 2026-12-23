@@ -362,6 +362,27 @@ def questions_shown(
     ]
 
 
+def silent_texts(game: dict[str, Any], form: dict[str, Any]) -> list[str]:
+    """The choices or tiles that are silent on purpose (item A10 of the pre-publication checklist).
+
+    Silence is allowed only together: every choice of the form, or every tile of the matching
+    game. One choice or tile without a clip among others that have one is a mistake."""
+
+    def voiced(part: dict[str, Any], roles: Iterable[str]) -> bool:
+        presentation = part.get("presentation") or {}
+        return any(presentation.get(role, {}).get("clip") for role in roles)
+
+    if game["type"] == "tap-to-choose":
+        roles = [f"choice-{number}" for number in range(1, len(form["choices"]) + 1)]
+        return [] if voiced(form, roles) else list(form["choices"])
+    if game["type"] == "matching":
+        sides = ("left", "right")
+        if any(voiced(pair, sides) for pairs in board_sets(game) for pair in pairs):
+            return []
+        return [form[side] for side in sides]
+    return []
+
+
 def sets_shown(game: dict[str, Any], labels: set[str]) -> list[int]:
     """Indexes of the board sets whose words are all on the screen, telling equal boards apart."""
     wanted = ("left", "right") if game["type"] == "matching" else ("text",)
@@ -575,6 +596,7 @@ class Player:
         self.game: dict[str, Any] = {}
         self.folder = options.evidence
         self.scope: set[str] = set()
+        self.silent: set[str] = set()
         self.last_line: str | None = None
         self.display_height: int | None = None
 
@@ -817,6 +839,8 @@ class Player:
     def use(self, *parts: dict[str, Any]) -> None:
         """The texts that should show a 🔊 now: the game's, plus those of the form on screen."""
         self.scope = {spaced(text) for text in self.base_scope() | self.book.presented(*parts)}
+        forms = [part for part in parts if "choices" in part or "left" in part]
+        self.silent = {text for form in forms for text in silent_texts(self.game, form)}
 
     def speakers_in(self, snap: Snap) -> dict[str, Speaker]:
         found: dict[str, Speaker] = {}
@@ -832,7 +856,8 @@ class Player:
         """Tap the 🔊 of each text on this screen and prove the clip that starts is its own.
 
         The one reading of the screen gives every 🔊's place, since a tap on a 🔊 moves nothing. A
-        text without an approved clip is a problem unless exempt. ``shown_at`` is when the first
+        text without an approved clip is a problem unless exempt or silent on purpose; a silent
+        text must show no 🔊. ``shown_at`` is when the first
         text appeared, for the 15 second wait of P3 and later screens.
         """
         if self.options.silent:
@@ -840,7 +865,10 @@ class Player:
         delayed = delayed_speakers(self.game["year"])
         for text in texts:
             if spaced(text) not in self.scope:
-                if self.book.exempt(text, self.exempt_texts()):
+                silent = text in self.silent
+                if silent and spaced(self.ui.text("listen_to", text)) in self.speakers_in(snap):
+                    self.problem(f"{where}: a 🔊 for the silent text {text!r}")
+                if silent or self.book.exempt(text, self.exempt_texts()):
                     if text not in self.result.exempt_texts:
                         self.result.exempt_texts.append(text)
                 else:
@@ -1090,7 +1118,12 @@ class Player:
                 self.tap_and_hear([pair["left"], pair["right"]], where, self.look())
             smoke.tap(pair["left"])
             chosen = ui.text("chosen_word", pair["left"])
-            self.verify(where, self.settle([chosen]), [chosen])
+            snap = self.settle([chosen])
+            if spaced(chosen) not in snap.texts:
+                # The line sits above the board: the last pairs scroll it off the screen.
+                self.scroll_top()
+                snap = self.look(fresh=True)
+            self.verify(where, snap, [chosen])
             if tries:
                 self.reset_log()
                 shown_at = time.monotonic()

@@ -41,6 +41,7 @@ from play_games import (  # noqa: E402
     questions_shown,
     resolve_game_path,
     sets_shown,
+    silent_texts,
     slot_points,
     validate_requests,
 )
@@ -423,6 +424,25 @@ class ScreenMatchingTest(unittest.TestCase):
                         self.assertEqual({number}, {question for question, _ in found})
                         checked += 1
         self.assertGreater(checked, 0)
+
+    def test_choices_are_silent_on_purpose_only_all_together(self) -> None:
+        game = choice_game()
+        form = question_forms(game, 1)[0]
+        self.assertEqual(["1", "2", "3"], silent_texts(game, form))
+        form["presentation"] = {"prompt": {"clip": "p"}}
+        self.assertEqual(["1", "2", "3"], silent_texts(game, form))
+        form["presentation"]["choice-2"] = {"clip": "c"}
+        self.assertEqual([], silent_texts(game, form))
+
+    def test_tiles_are_silent_on_purpose_only_in_the_whole_game(self) -> None:
+        game = matching_game()
+        self.assertEqual(["a", "b"], silent_texts(game, game["pairs"][0]))
+        game["pairVariations"][0][1]["presentation"] = {"right": {"clip": "h"}}
+        self.assertEqual([], silent_texts(game, game["pairs"][0]))
+
+    def test_a_sorting_card_is_never_silent_on_purpose(self) -> None:
+        game = sorting_game()
+        self.assertEqual([], silent_texts(game, game["items"][0]))
 
     def test_a_matching_board_is_the_set_whose_words_are_shown(self) -> None:
         game = matching_game()

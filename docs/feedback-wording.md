@@ -12,6 +12,7 @@ Feedback in a game helps the child learn how to succeed, not only whether they w
 
 - Give an action the child can do now: count, point, compare, reread the sentence, try the word in the sentence. « Compte la première ligne, puis continue sur la suivante. »
 - In a language exercise, put the word back in its context and ask about its meaning. « Le spectacle va commencer. Quel mot dit aussi qu’il va se mettre en route ? »
+- Make the hint clear to a child who only hears it once: it is about the choice they must make now, and a question in it has a useful answer, not « none of these » ([A74](pre-publication-checklist.md#5-a-question-that-makes-sense-read-aloud)).
 - Keep the hint short, encouraging and specific to the item, so a second wrong answer brings the same useful strategy.
 
 ## Praise

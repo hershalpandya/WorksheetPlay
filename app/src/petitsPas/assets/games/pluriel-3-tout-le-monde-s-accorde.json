@@ -1,0 +1,1709 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "pluriel-3-tout-le-monde-s-accorde",
+  "revision": 4,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "Le pluriel 3 : tout le monde s’accorde !",
+  "objective": "Accorder les noms, les petits mots et les adjectifs : un s pour plusieurs, un e pour le féminin.",
+  "instructions": "Lis bien chaque phrase. Quand il y en a plusieurs, le petit mot, le nom et l’adjectif disent tous plusieurs. Au féminin, l’adjectif prend un e. Touche la bonne réponse.",
+  "workedExample": "Exemple : « une tulipe jaune » devient « des tulipes jaunes ». Chaque mot dit plusieurs.",
+  "completionMessage": "Bravo, tu as accordé les mots dans chaque phrase !",
+  "questionOrder": "shuffled",
+  "vocabularyVersion": 8,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["singular-plural"]
+    }
+  ],
+  "story": {
+    "intro": "Je prépare un album de phrases, mais les mots ne vont plus ensemble. Cherchons ceux qui s’accordent.",
+    "ending": "Nous avons accordé les mots de chaque phrase. L’album est prêt."
+  },
+  "questions": [
+    {
+      "prompt": "« Dans la cour, trois … jouent au ballon. » Quel mot va à la place des points ?",
+      "visualRows": [],
+      "choices": ["enfant", "enfants", "arbres"],
+      "answer": "enfants",
+      "correctFeedback": "Oui ! « Dans la cour, trois enfants jouent au ballon. » Tu as lu « trois » : il y en a plusieurs, donc le nom prend un s.",
+      "retryFeedback": "Cherche « trois » dans la phrase : un seul ou plusieurs ? Essaie chaque mot dans la phrase.",
+      "variations": [
+        {
+          "prompt": "« Dans le pré, quatre … mangent de l’herbe. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["vache", "chaises", "vaches"],
+          "answer": "vaches",
+          "correctFeedback": "Oui ! « Dans le pré, quatre vaches mangent de l’herbe. » Tu as lu « quatre » : il y en a plusieurs, donc le nom prend un s.",
+          "retryFeedback": "Cherche « quatre » dans la phrase : un seul ou plusieurs ? Essaie chaque mot dans la phrase.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-4cbb1d36ff"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-3eda530577"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-4bd8ae245a"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6a2cc7ee93"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-585ba910b7"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-7c69bd1d16"
+            }
+          }
+        },
+        {
+          "prompt": "« Dans mon plumier, il y a deux … pour écrire. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["crayon", "crayons", "poules"],
+          "answer": "crayons",
+          "correctFeedback": "Oui ! « Dans mon plumier, il y a deux crayons pour écrire. » Tu as lu « deux » : il y en a plusieurs, donc le nom prend un s.",
+          "retryFeedback": "Cherche « deux » dans la phrase : un seul ou plusieurs ? Essaie chaque mot dans la phrase.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-8f81d06447"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-60b717388c"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-e99e3d6a7c"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d8b1858e24"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-e23ce146f7"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-44ca970893"
+            }
+          }
+        },
+        {
+          "prompt": "« Au marché, maman achète cinq … pour le dessert. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["pomme", "chaussures", "pommes"],
+          "answer": "pommes",
+          "correctFeedback": "Oui ! « Au marché, maman achète cinq pommes pour le dessert. » Tu as lu « cinq » : il y en a plusieurs, donc le nom prend un s.",
+          "retryFeedback": "Cherche « cinq » dans la phrase : un seul ou plusieurs ? Essaie chaque mot dans la phrase.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d5c5fedb89"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-77d2a3fc36"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-66c282e2fe"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-9169bf3e50"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-bf5761b6cf"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-fbdf8d52bd"
+            }
+          }
+        },
+        {
+          "prompt": "« Dans la rue, deux … roulent doucement. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["vélo", "maisons", "vélos"],
+          "answer": "vélos",
+          "correctFeedback": "Oui ! « Dans la rue, deux vélos roulent doucement. » Tu as lu « deux » : il y en a plusieurs, donc le nom prend un s.",
+          "retryFeedback": "Cherche « deux » dans la phrase : un seul ou plusieurs ? Essaie chaque mot dans la phrase.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-f2c7c92821"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-3e71d59754"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-e99e3d6a7c"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-e95f68f399"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-ee65f27fdb"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-de89825e9d"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-dbd43767aa"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-926c93d521"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a1eb11d66b"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d244f9e145"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a6488cd554"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-b08004b515"
+        }
+      }
+    },
+    {
+      "prompt": "« Sous l’arbre, un … dort. » Quel mot va à la place des points ?",
+      "visualRows": [],
+      "choices": ["chiens", "maison", "chien"],
+      "answer": "chien",
+      "correctFeedback": "Oui ! « Sous l’arbre, un chien dort. » Tu as lu « un » : il n’y en a qu’un seul, donc le nom reste sans s.",
+      "retryFeedback": "Cherche « un » dans la phrase : un seul ou plusieurs ? Essaie chaque mot dans la phrase.",
+      "variations": [
+        {
+          "prompt": "« Dans la classe, chaque … a un cahier. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["élève", "élèves", "pomme"],
+          "answer": "élève",
+          "correctFeedback": "Oui ! « Dans la classe, chaque élève a un cahier. » Tu as lu « chaque » : il n’y en a qu’un seul, donc le nom reste sans s.",
+          "retryFeedback": "Cherche « chaque » dans la phrase : un seul ou plusieurs ? Essaie chaque mot dans la phrase.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a02914e00e"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-5581ee2da0"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6c99909824"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a9991c64d5"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-f76624e787"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-9169bf3e50"
+            }
+          }
+        },
+        {
+          "prompt": "« Dans le panier, on a mis une … pour la collation. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["bananes", "voiture", "banane"],
+          "answer": "banane",
+          "correctFeedback": "Oui ! « Dans le panier, on a mis une banane pour la collation. » Tu as lu « une » : il n’y en a qu’une seule, donc le nom reste sans s.",
+          "retryFeedback": "Cherche « une » dans la phrase : un seul ou plusieurs ? Essaie chaque mot dans la phrase.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-dad7d20b91"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d2bd30d3eb"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-1fd40405a2"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-9216783518"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6ac56698cd"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-0df55addf2"
+            }
+          }
+        },
+        {
+          "prompt": "« Dans la rue, une … s’arrête devant la maison. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["voiture", "voitures", "fleur"],
+          "answer": "voiture",
+          "correctFeedback": "Oui ! « Dans la rue, une voiture s’arrête devant la maison. » Tu as lu « une » : il n’y en a qu’une seule, donc le nom reste sans s.",
+          "retryFeedback": "Cherche « une » dans la phrase : un seul ou plusieurs ? Essaie chaque mot dans la phrase.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-dc79f7cc86"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-617d6e5ac0"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-1fd40405a2"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6ac56698cd"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-5cebd64d86"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-773d0439dc"
+            }
+          }
+        },
+        {
+          "prompt": "« Au bord de l’étang, un … nage doucement. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["canard", "canards", "bonnet"],
+          "answer": "canard",
+          "correctFeedback": "Oui ! « Au bord de l’étang, un canard nage doucement. » Tu as lu « un » : il n’y en a qu’un seul, donc le nom reste sans s.",
+          "retryFeedback": "Cherche « un » dans la phrase : un seul ou plusieurs ? Essaie chaque mot dans la phrase.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-9f2687db1b"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-b61785a1b6"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-4f3c611e50"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-cacf82d532"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-be21d3ec7e"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d6dcaeadc1"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-320cfcfda9"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-c761ca7855"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-4f3c611e50"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-5d2acde741"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-ffd73d6bae"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-f0a34945f0"
+        }
+      }
+    },
+    {
+      "prompt": "« Cette robe … est à Léa. » Quel mot va à la place des points ?",
+      "visualRows": [],
+      "choices": ["verte", "vert", "vertes"],
+      "answer": "verte",
+      "correctFeedback": "Oui ! « Cette robe verte est à Léa. » Tu as regardé « cette robe » : c’est féminin et il n’y en a qu’une seule, donc le mot prend un e, sans s.",
+      "retryFeedback": "Regarde « cette robe » : un seul ou plusieurs ? Féminin ou masculin ? Accorde le mot avec ce nom.",
+      "variations": [
+        {
+          "prompt": "« Dans le jardin, une … fleur sent bon. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["petit", "petite", "petites"],
+          "answer": "petite",
+          "correctFeedback": "Oui ! « Dans le jardin, une petite fleur sent bon. » Tu as regardé « une fleur » : c’est féminin et il n’y en a qu’une seule, donc le mot prend un e, sans s.",
+          "retryFeedback": "Regarde « une fleur » : un seul ou plusieurs ? Féminin ou masculin ? Accorde le mot avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-de67ad54f9"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-67217c3489"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-3fd51dc400"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-8e3cefcb3c"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-9d11836c4f"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-8f514f8db1"
+            }
+          }
+        },
+        {
+          "prompt": "« La moto … roule sur la route. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["noir", "noire", "noires"],
+          "answer": "noire",
+          "correctFeedback": "Oui ! « La moto noire roule sur la route. » Tu as regardé « la moto » : c’est féminin et il n’y en a qu’une seule, donc le mot prend un e, sans s.",
+          "retryFeedback": "Regarde « la moto » : un seul ou plusieurs ? Féminin ou masculin ? Accorde le mot avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-04c7cd0a93"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-b23d31100a"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-84d58a9eb4"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-c203c6bcb3"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d6e77f4729"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-37e032a52c"
+            }
+          }
+        },
+        {
+          "prompt": "« Ma maman est … après la course. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["fatiguée", "fatigué", "fatiguées"],
+          "answer": "fatiguée",
+          "correctFeedback": "Oui ! « Ma maman est fatiguée après la course. » Tu as regardé « ma maman » : c’est féminin et il n’y en a qu’une seule, donc le mot prend un e, sans s.",
+          "retryFeedback": "Regarde « ma maman » : un seul ou plusieurs ? Féminin ou masculin ? Accorde le mot avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-9047b86ad3"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a0411fcfb0"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-21b9bf884a"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-c1c42b0a08"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-427309f784"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-c50cfd4d2d"
+            }
+          }
+        },
+        {
+          "prompt": "« La pluie … tombe sur le toit. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["froid", "froide", "froides"],
+          "answer": "froide",
+          "correctFeedback": "Oui ! « La pluie froide tombe sur le toit. » Tu as regardé « la pluie » : c’est féminin et il n’y en a qu’une seule, donc le mot prend un e, sans s.",
+          "retryFeedback": "Regarde « la pluie » : un seul ou plusieurs ? Féminin ou masculin ? Accorde le mot avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-b50f8ef5d9"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-4654a0fd3d"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-8347b53430"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-1cf63f8c9f"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-da5509c097"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a00e2d8026"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-b90003fffc"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-683a7349f9"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-65ce3905e7"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-bb9e122e93"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6a103aecbd"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a2654fc47f"
+        }
+      }
+    },
+    {
+      "prompt": "« Mes deux cousins sont … de venir. » Quel mot va à la place des points ?",
+      "visualRows": [],
+      "choices": ["content", "contentes", "contents"],
+      "answer": "contents",
+      "correctFeedback": "Oui ! « Mes deux cousins sont contents de venir. » Tu as regardé « mes deux cousins » : c’est masculin et il y en a plusieurs, donc le mot prend un s, sans e.",
+      "retryFeedback": "Regarde « mes deux cousins » : un seul ou plusieurs ? Féminin ou masculin ? Accorde le mot avec ce nom.",
+      "variations": [
+        {
+          "prompt": "« Les paniers … sont sur la table. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["lourd", "lourds", "lourdes"],
+          "answer": "lourds",
+          "correctFeedback": "Oui ! « Les paniers lourds sont sur la table. » Tu as regardé « les paniers » : c’est masculin et il y en a plusieurs, donc le mot prend un s, sans e.",
+          "retryFeedback": "Regarde « les paniers » : un seul ou plusieurs ? Féminin ou masculin ? Accorde le mot avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-3f5c1e970b"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-23c98166e2"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-4bc19a9ae6"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a01cfb943d"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-de294e4a0d"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-69c27631b6"
+            }
+          }
+        },
+        {
+          "prompt": "« Les lapins … dorment dans leur cage. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["brun", "bruns", "brunes"],
+          "answer": "bruns",
+          "correctFeedback": "Oui ! « Les lapins bruns dorment dans leur cage. » Tu as regardé « les lapins » : c’est masculin et il y en a plusieurs, donc le mot prend un s, sans e.",
+          "retryFeedback": "Regarde « les lapins » : un seul ou plusieurs ? Féminin ou masculin ? Accorde le mot avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-36b3cc2eb4"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-04a12baa1e"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-51d79f6c37"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-3fa8a7bba5"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-3add1cd3f3"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-e897222be8"
+            }
+          }
+        },
+        {
+          "prompt": "« Ces garçons sont … à la course. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["fort", "fortes", "forts"],
+          "answer": "forts",
+          "correctFeedback": "Oui ! « Ces garçons sont forts à la course. » Tu as regardé « ces garçons » : c’est masculin et il y en a plusieurs, donc le mot prend un s, sans e.",
+          "retryFeedback": "Regarde « ces garçons » : un seul ou plusieurs ? Féminin ou masculin ? Accorde le mot avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-2d0d8a94fc"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d93223cc00"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a9e5dd9f10"
+            }
+          }
+        },
+        {
+          "prompt": "« Les pantalons … sèchent au soleil. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["mouillé", "mouillés", "mouillées"],
+          "answer": "mouillés",
+          "correctFeedback": "Oui ! « Les pantalons mouillés sèchent au soleil. » Tu as regardé « les pantalons » : c’est masculin et il y en a plusieurs, donc le mot prend un s, sans e.",
+          "retryFeedback": "Regarde « les pantalons » : un seul ou plusieurs ? Féminin ou masculin ? Accorde le mot avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-15f0a2cb68"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a6536b9786"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-bca672dc1a"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-1464b7fc98"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-0f04a81982"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-851b7de563"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d65e00286b"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-170267890d"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-ff6ed2d668"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-ed7002b439"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-5d02c77ba8"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d1b2a59fbe"
+        }
+      }
+    },
+    {
+      "prompt": "« … fleurs sentent bon. » Quel petit mot va à la place des points ?",
+      "visualRows": [],
+      "choices": ["Ces", "Cette", "Ce"],
+      "answer": "Ces",
+      "correctFeedback": "Oui ! « Ces fleurs sentent bon. » Tu as vu le s de « fleurs » : le petit mot dit aussi qu’il y en a plusieurs.",
+      "retryFeedback": "Regarde « fleurs » dans la phrase : un seul ou plusieurs ? Cherche le petit mot qui va avec ce nom.",
+      "variations": [
+        {
+          "prompt": "« … chaussures sont sous le lit. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["Mon", "Ma", "Mes"],
+          "answer": "Mes",
+          "correctFeedback": "Oui ! « Mes chaussures sont sous le lit. » Tu as vu le s de « chaussures » : le petit mot dit aussi qu’il y en a plusieurs.",
+          "retryFeedback": "Regarde « chaussures » dans la phrase : un seul ou plusieurs ? Cherche le petit mot qui va avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a930491262"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-639bf5e2f6"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a26fe8da2c"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-f40d7f51f6"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-1bb657fb6e"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-024261f9bf"
+            }
+          }
+        },
+        {
+          "prompt": "« … veste est sale. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["Ce", "Cette", "Ces"],
+          "answer": "Cette",
+          "correctFeedback": "Oui ! « Cette veste est sale. » Tu as regardé « veste » : il n’y en a qu’une, et c’est féminin, donc le petit mot est « cette ».",
+          "retryFeedback": "Regarde « veste » dans la phrase : un seul ou plusieurs ? Féminin ou masculin ? Cherche le petit mot qui va avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-030d208b5e"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a98bf1d66d"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-20a3c3d125"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-870fb166b8"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-0d53dc20e1"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6e1b095cf7"
+            }
+          }
+        },
+        {
+          "prompt": "« … lapins mangent des carottes. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["Un", "Une", "Des"],
+          "answer": "Des",
+          "correctFeedback": "Oui ! « Des lapins mangent des carottes. » Tu as vu le s de « lapins » : le petit mot dit aussi qu’il y en a plusieurs.",
+          "retryFeedback": "Regarde « lapins » dans la phrase : un seul ou plusieurs ? Cherche le petit mot qui va avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-3c089d7dfd"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-612410d595"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-cde5d15f20"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d32a504100"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-3b49eace04"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-cec2bdf4f2"
+            }
+          }
+        },
+        {
+          "prompt": "« … vélo est dans le garage. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["Son", "Sa", "Ses"],
+          "answer": "Son",
+          "correctFeedback": "Oui ! « Son vélo est dans le garage. » Tu as regardé « vélo » : il n’y en a qu’un, et c’est masculin, donc le petit mot est « son ».",
+          "retryFeedback": "Regarde « vélo » dans la phrase : un seul ou plusieurs ? Féminin ou masculin ? Cherche le petit mot qui va avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-c4f87ba173"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-002c8e5973"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-ddf83f7961"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-c831ce1737"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-203b3bbbd0"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-976e186f89"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6e1b095cf7"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-0d53dc20e1"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-870fb166b8"
+        }
+      }
+    },
+    {
+      "prompt": "« … cahier est dans le sac. » Quel petit mot va à la place des points ?",
+      "visualRows": [],
+      "choices": ["Ma", "Mon", "Mes"],
+      "answer": "Mon",
+      "correctFeedback": "Oui ! « Mon cahier est dans le sac. » Tu as regardé « cahier » : il n’y en a qu’un, et c’est masculin, donc le petit mot est « mon ».",
+      "retryFeedback": "Regarde « cahier » dans la phrase : un seul ou plusieurs ? Féminin ou masculin ? Cherche le petit mot qui va avec ce nom.",
+      "variations": [
+        {
+          "prompt": "« … cartable est vide. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["Ton", "Ta", "Tes"],
+          "answer": "Ton",
+          "correctFeedback": "Oui ! « Ton cartable est vide. » Tu as regardé « cartable » : il n’y en a qu’un, et c’est masculin, donc le petit mot est « ton ».",
+          "retryFeedback": "Regarde « cartable » dans la phrase : un seul ou plusieurs ? Féminin ou masculin ? Cherche le petit mot qui va avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-3713ed8aed"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-f7209fe614"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-9218d75b33"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d7bb53dca2"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-518f962aec"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-47e8f094e1"
+            }
+          }
+        },
+        {
+          "prompt": "« … livres sont sur l’étagère. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["Les", "La", "Le"],
+          "answer": "Les",
+          "correctFeedback": "Oui ! « Les livres sont sur l’étagère. » Tu as vu le s de « livres » : le petit mot dit aussi qu’il y en a plusieurs.",
+          "retryFeedback": "Regarde « livres » dans la phrase : un seul ou plusieurs ? Cherche le petit mot qui va avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6b0a712fe3"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-2a64708cfd"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-37dfeb8742"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-133bbf943b"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-25cd026529"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a2fbc754b9"
+            }
+          }
+        },
+        {
+          "prompt": "« … poule dort dans la cour. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["La", "Le", "Les"],
+          "answer": "La",
+          "correctFeedback": "Oui ! « La poule dort dans la cour. » Tu as regardé « poule » : il n’y en a qu’une, et c’est féminin, donc le petit mot est « la ».",
+          "retryFeedback": "Regarde « poule » dans la phrase : un seul ou plusieurs ? Féminin ou masculin ? Cherche le petit mot qui va avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-9fd1c00c5f"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-f60226d4e3"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-4d030a11bf"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-25cd026529"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a2fbc754b9"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-133bbf943b"
+            }
+          }
+        },
+        {
+          "prompt": "« … chaises sont dans la cour. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["Ta", "Ton", "Tes"],
+          "answer": "Tes",
+          "correctFeedback": "Oui ! « Tes chaises sont dans la cour. » Tu as vu le s de « chaises » : le petit mot dit aussi qu’il y en a plusieurs.",
+          "retryFeedback": "Regarde « chaises » dans la phrase : un seul ou plusieurs ? Cherche le petit mot qui va avec ce nom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-4f87ffef02"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-303a37badf"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-234fe392f6"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-518f962aec"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d7bb53dca2"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-47e8f094e1"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-baf754c71c"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-3bfd4ef151"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-813088f5ae"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-1bb657fb6e"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-f40d7f51f6"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-024261f9bf"
+        }
+      }
+    },
+    {
+      "prompt": "« une fille polie » devient « des … ». Touche les mots qui vont à la place des points.",
+      "visualRows": [],
+      "choices": ["filles polis", "filles polies", "fille polies"],
+      "answer": "filles polies",
+      "correctFeedback": "Oui ! « une fille polie » devient « des filles polies » : tu as mis un s au nom et à l’adjectif, et tu as gardé le e du féminin.",
+      "retryFeedback": "Avec « des », chaque mot doit dire plusieurs et rester féminin. Compare la fin des mots.",
+      "variations": [
+        {
+          "prompt": "« une chaise haute » devient « des … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["chaises hauts", "chaise hautes", "chaises hautes"],
+          "answer": "chaises hautes",
+          "correctFeedback": "Oui ! « une chaise haute » devient « des chaises hautes » : tu as mis un s au nom et à l’adjectif, et tu as gardé le e du féminin.",
+          "retryFeedback": "Avec « des », chaque mot doit dire plusieurs et rester féminin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d578dcc57c"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-2d514b9c4b"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-05fb40b090"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-de0e6e2aa2"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-c5eb6e776a"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d007eb824f"
+            }
+          }
+        },
+        {
+          "prompt": "« une bougie ronde » devient « des … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["bougie rondes", "bougies ronds", "bougies rondes"],
+          "answer": "bougies rondes",
+          "correctFeedback": "Oui ! « une bougie ronde » devient « des bougies rondes » : tu as mis un s au nom et à l’adjectif, et tu as gardé le e du féminin.",
+          "retryFeedback": "Avec « des », chaque mot doit dire plusieurs et rester féminin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a2e6f34f2d"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-27ebb90814"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-05fb40b090"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-097faa9b6a"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-b33989eb1e"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-fd99489787"
+            }
+          }
+        },
+        {
+          "prompt": "« une jupe courte » devient « des … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["jupes courts", "jupes courtes", "jupe courtes"],
+          "answer": "jupes courtes",
+          "correctFeedback": "Oui ! « une jupe courte » devient « des jupes courtes » : tu as mis un s au nom et à l’adjectif, et tu as gardé le e du féminin.",
+          "retryFeedback": "Avec « des », chaque mot doit dire plusieurs et rester féminin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-7c4d1c0669"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a6aab9033a"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-05fb40b090"
+            }
+          }
+        },
+        {
+          "prompt": "« une assiette plate » devient « des … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["assiette plates", "assiettes plats", "assiettes plates"],
+          "answer": "assiettes plates",
+          "correctFeedback": "Oui ! « une assiette plate » devient « des assiettes plates » : tu as mis un s au nom et à l’adjectif, et tu as gardé le e du féminin.",
+          "retryFeedback": "Avec « des », chaque mot doit dire plusieurs et rester féminin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-57b1182f24"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-51e020f225"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-05fb40b090"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-2f3c3753c7"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-fc264175b0"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-177b30c9c3"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-c0d81c56fe"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-9bf26bb811"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-05fb40b090"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d0981d1cd0"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a4b1c59402"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-0d182c582e"
+        }
+      }
+    },
+    {
+      "prompt": "« un pot plein » devient « des … ». Touche les mots qui vont à la place des points.",
+      "visualRows": [],
+      "choices": ["pots pleines", "pot pleins", "pots pleins"],
+      "answer": "pots pleins",
+      "correctFeedback": "Oui ! « un pot plein » devient « des pots pleins » : tu as mis un s au nom et à l’adjectif.",
+      "retryFeedback": "Avec « des », chaque mot doit dire plusieurs et rester masculin. Compare la fin des mots.",
+      "variations": [
+        {
+          "prompt": "« un bonnet pointu » devient « des … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["bonnets pointus", "bonnets pointues", "bonnet pointus"],
+          "answer": "bonnets pointus",
+          "correctFeedback": "Oui ! « un bonnet pointu » devient « des bonnets pointus » : tu as mis un s au nom et à l’adjectif.",
+          "retryFeedback": "Avec « des », chaque mot doit dire plusieurs et rester masculin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-30519190da"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-622919a876"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-0d11cd03c9"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-7f2d3713b4"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-794a200d4a"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-73f3cb7856"
+            }
+          }
+        },
+        {
+          "prompt": "« un verre cassé » devient « des … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["verres cassés", "verre cassés", "verres cassées"],
+          "answer": "verres cassés",
+          "correctFeedback": "Oui ! « un verre cassé » devient « des verres cassés » : tu as mis un s au nom et à l’adjectif.",
+          "retryFeedback": "Avec « des », chaque mot doit dire plusieurs et rester masculin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-87dd991df5"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6935ce5df0"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-0d11cd03c9"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-28d9bd5754"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-bfb45cab78"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-c2328a18dc"
+            }
+          }
+        },
+        {
+          "prompt": "« un chat perdu » devient « des … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["chats perdues", "chat perdus", "chats perdus"],
+          "answer": "chats perdus",
+          "correctFeedback": "Oui ! « un chat perdu » devient « des chats perdus » : tu as mis un s au nom et à l’adjectif.",
+          "retryFeedback": "Avec « des », chaque mot doit dire plusieurs et rester masculin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-3e474b1a4d"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-4bb6d392f1"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-0d11cd03c9"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-2a32d72bc3"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-c6e8e14482"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-55b8e9fe33"
+            }
+          }
+        },
+        {
+          "prompt": "« un album ouvert » devient « des … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["albums ouverts", "album ouverts", "albums ouvertes"],
+          "answer": "albums ouverts",
+          "correctFeedback": "Oui ! « un album ouvert » devient « des albums ouverts » : tu as mis un s au nom et à l’adjectif.",
+          "retryFeedback": "Avec « des », chaque mot doit dire plusieurs et rester masculin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-3f7eadc12d"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-deac01ce68"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-0d11cd03c9"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-e22e1fdfd2"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-73ccf3974e"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-7e6e0faf3d"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-5069ba8627"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-f58b8574bd"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-0d11cd03c9"
+        }
+      }
+    },
+    {
+      "prompt": "« les trains lents » devient « le … ». Touche les mots qui vont à la place des points.",
+      "visualRows": [],
+      "choices": ["train lent", "train lente", "trains lent"],
+      "answer": "train lent",
+      "correctFeedback": "Oui ! « les trains lents » devient « le train lent » : tu as enlevé les s.",
+      "retryFeedback": "Avec « le », chaque mot doit dire un seul et rester masculin. Compare la fin des mots.",
+      "variations": [
+        {
+          "prompt": "« les stylos fins » devient « le … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["stylos fin", "stylo fin", "stylo fine"],
+          "answer": "stylo fin",
+          "correctFeedback": "Oui ! « les stylos fins » devient « le stylo fin » : tu as enlevé les s.",
+          "retryFeedback": "Avec « le », chaque mot doit dire un seul et rester masculin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-0f7e7d2d27"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-913473d95b"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-ce346dbc10"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-099a8492e0"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-87670b63e4"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-4b6de0b0a8"
+            }
+          }
+        },
+        {
+          "prompt": "« les bols chauds » devient « le … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["bol chaud", "bol chauds", "bol chaude"],
+          "answer": "bol chaud",
+          "correctFeedback": "Oui ! « les bols chauds » devient « le bol chaud » : tu as enlevé les s.",
+          "retryFeedback": "Avec « le », chaque mot doit dire un seul et rester masculin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-1e355f03ee"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-b14c543e05"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-ce346dbc10"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-e2b9274965"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d1fb565461"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-34304c4f89"
+            }
+          }
+        },
+        {
+          "prompt": "« les voisins bruyants » devient « le … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["voisin bruyante", "voisin bruyant", "voisins bruyant"],
+          "answer": "voisin bruyant",
+          "correctFeedback": "Oui ! « les voisins bruyants » devient « le voisin bruyant » : tu as enlevé les s.",
+          "retryFeedback": "Avec « le », chaque mot doit dire un seul et rester masculin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-e5ce9578ea"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-1f35d78f34"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-ce346dbc10"
+            }
+          }
+        },
+        {
+          "prompt": "« les sacs fermés » devient « le … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["sacs fermé", "sac fermé", "sac fermés"],
+          "answer": "sac fermé",
+          "correctFeedback": "Oui ! « les sacs fermés » devient « le sac fermé » : tu as enlevé les s.",
+          "retryFeedback": "Avec « le », chaque mot doit dire un seul et rester masculin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a263570d26"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-67b4d3947c"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-ce346dbc10"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a7769a6a52"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-af61745dcc"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-7150b28e99"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-edf8e523c2"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6a4f895346"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-ce346dbc10"
+        }
+      }
+    },
+    {
+      "prompt": "« les chaussettes trouées » devient « la … ». Touche les mots qui vont à la place des points.",
+      "visualRows": [],
+      "choices": [
+        "chaussette troué",
+        "chaussettes trouée",
+        "chaussette trouée"
+      ],
+      "answer": "chaussette trouée",
+      "correctFeedback": "Oui ! « les chaussettes trouées » devient « la chaussette trouée » : tu as enlevé les s et gardé le e du féminin.",
+      "retryFeedback": "Avec « la », chaque mot doit dire une seule et rester féminin. Compare la fin des mots.",
+      "variations": [
+        {
+          "prompt": "« les cartes pliées » devient « la … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["carte pliées", "carte pliée", "cartes pliée"],
+          "answer": "carte pliée",
+          "correctFeedback": "Oui ! « les cartes pliées » devient « la carte pliée » : tu as enlevé les s et gardé le e du féminin.",
+          "retryFeedback": "Avec « la », chaque mot doit dire une seule et rester féminin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6837584e49"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-755e664dc5"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-69275c1a3b"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-e1bd0a3eb9"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-85fc7f7893"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6d64fdd13e"
+            }
+          }
+        },
+        {
+          "prompt": "« les tortues vivantes » devient « la … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["tortue vivant", "tortues vivante", "tortue vivante"],
+          "answer": "tortue vivante",
+          "correctFeedback": "Oui ! « les tortues vivantes » devient « la tortue vivante » : tu as enlevé les s et gardé le e du féminin.",
+          "retryFeedback": "Avec « la », chaque mot doit dire une seule et rester féminin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-fbc1c08987"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-386ae5101c"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-69275c1a3b"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-962d721a58"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a755c2e1dc"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a408c679f5"
+            }
+          }
+        },
+        {
+          "prompt": "« les cuillères tordues » devient « la … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": [
+            "cuillère tordues",
+            "cuillère tordue",
+            "cuillères tordue"
+          ],
+          "answer": "cuillère tordue",
+          "correctFeedback": "Oui ! « les cuillères tordues » devient « la cuillère tordue » : tu as enlevé les s et gardé le e du féminin.",
+          "retryFeedback": "Avec « la », chaque mot doit dire une seule et rester féminin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-8cb36feacd"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-3ce1a1f833"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-69275c1a3b"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-b2bc82df85"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-fa79cf9a0b"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-dfaf09f5ab"
+            }
+          }
+        },
+        {
+          "prompt": "« les carottes crues » devient « la … ». Touche les mots qui vont à la place des points.",
+          "visualRows": [],
+          "choices": ["carotte cru", "carotte crue", "carottes crue"],
+          "answer": "carotte crue",
+          "correctFeedback": "Oui ! « les carottes crues » devient « la carotte crue » : tu as enlevé les s et gardé le e du féminin.",
+          "retryFeedback": "Avec « la », chaque mot doit dire une seule et rester féminin. Compare la fin des mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-fa5f95120d"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-9e6d1d90b0"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-69275c1a3b"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-163127a87d"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-bf98243f06"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-afcd04668b"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-4aef513aa9"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-a561b5424a"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-69275c1a3b"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6eb6cfb08b"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-4eaf693907"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-84f2ebcab3"
+        }
+      }
+    },
+    {
+      "prompt": "Quel groupe de mots est bien écrit ?",
+      "visualRows": [],
+      "choices": ["mes jolies images", "mes jolis images", "mes jolie images"],
+      "answer": "mes jolies images",
+      "correctFeedback": "Oui ! « mes jolies images » est bien écrit : tu as vérifié que chaque mot dit plusieurs.",
+      "retryFeedback": "Le mot « images » est féminin et il y en a plusieurs. Le mot qui les décrit doit dire les deux.",
+      "variations": [
+        {
+          "prompt": "Quel groupe de mots est bien écrit ?",
+          "visualRows": [],
+          "choices": ["des cadres doré", "des cadre doré", "des cadres dorés"],
+          "answer": "des cadres dorés",
+          "correctFeedback": "Oui ! « des cadres dorés » est bien écrit : tu as vérifié que chaque mot dit plusieurs.",
+          "retryFeedback": "Il y a plusieurs cadres. Relis chaque mot : tous doivent dire plusieurs.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-25599eaf68"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-4c92233255"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-01854cc856"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-50dfdcbf21"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-757b8fc591"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-5cc17977ec"
+            }
+          }
+        },
+        {
+          "prompt": "Quel groupe de mots est bien écrit ?",
+          "visualRows": [],
+          "choices": [
+            "ses frères blessées",
+            "ses frère blessées",
+            "ses frères blessés"
+          ],
+          "answer": "ses frères blessés",
+          "correctFeedback": "Oui ! « ses frères blessés » est bien écrit : tu as vérifié que chaque mot dit plusieurs.",
+          "retryFeedback": "Le mot « frères » est masculin et il y en a plusieurs. Relis chaque mot : il doit dire les deux.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-25599eaf68"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-0917323ef2"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-913cebe46f"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d0729ffdd5"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-66c6b67845"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-7883e4569c"
+            }
+          }
+        },
+        {
+          "prompt": "Quel groupe de mots est bien écrit ?",
+          "visualRows": [],
+          "choices": [
+            "des camions chargés",
+            "des camions chargées",
+            "un camions chargées"
+          ],
+          "answer": "des camions chargés",
+          "correctFeedback": "Oui ! « des camions chargés » est bien écrit : tu as vérifié que chaque mot dit plusieurs.",
+          "retryFeedback": "Le mot « camions » dit plusieurs et il est masculin. Relis chaque mot : il doit dire les deux.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-25599eaf68"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-0c3284bd38"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-1c785607e7"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-356eb65562"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-c0613d662b"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-83cd579a44"
+            }
+          }
+        },
+        {
+          "prompt": "Quel groupe de mots est bien écrit ?",
+          "visualRows": [],
+          "choices": [
+            "des tables peint",
+            "des table peint",
+            "des tables peintes"
+          ],
+          "answer": "des tables peintes",
+          "correctFeedback": "Oui ! « des tables peintes » est bien écrit : tu as vérifié que chaque mot dit plusieurs.",
+          "retryFeedback": "Une table est un mot féminin, et ici il y en a plusieurs. Relis chaque mot : il doit dire les deux.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-25599eaf68"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-27aba4e026"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6149b15726"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-fed369ff60"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-ae15246e38"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-5939d5e96e"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-25599eaf68"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-d4f769f91c"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-12bb3b0012"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-f4ba9ad14b"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-9fcf9a3989"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-06491cee54"
+        }
+      }
+    },
+    {
+      "prompt": "Quel groupe de mots est bien écrit ?",
+      "visualRows": [],
+      "choices": ["un poire coupée", "une poire coupée", "un poire coupé"],
+      "answer": "une poire coupée",
+      "correctFeedback": "Oui ! « une poire coupée » est bien écrit : tu as vérifié que chaque mot dit une seule et reste féminin.",
+      "retryFeedback": "Le mot « poire » est féminin et il n’y en a qu’une. Relis chaque mot : il doit dire les deux.",
+      "variations": [
+        {
+          "prompt": "Quel groupe de mots est bien écrit ?",
+          "visualRows": [],
+          "choices": [
+            "ma voisine endormie",
+            "mon voisine endormie",
+            "mon voisines endormie"
+          ],
+          "answer": "ma voisine endormie",
+          "correctFeedback": "Oui ! « ma voisine endormie » est bien écrit : tu as vérifié que chaque mot dit une seule et reste féminin.",
+          "retryFeedback": "Il n’y a qu’une seule voisine, et c’est une fille ou une femme. Relis chaque mot : il doit dire les deux.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-25599eaf68"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-e93ee72597"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-48c85a9721"
+            }
+          }
+        },
+        {
+          "prompt": "Quel groupe de mots est bien écrit ?",
+          "visualRows": [],
+          "choices": [
+            "cette lampe allumée",
+            "ce lampe allumée",
+            "ce lampes allumée"
+          ],
+          "answer": "cette lampe allumée",
+          "correctFeedback": "Oui ! « cette lampe allumée » est bien écrit : tu as vérifié que chaque mot dit une seule et reste féminin.",
+          "retryFeedback": "Le mot « lampe » est féminin et il n’y en a qu’une. Relis chaque mot : il doit dire les deux.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-25599eaf68"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-4fc46a2c27"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-b14270f30d"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-af1a126575"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-1afa1ffc9d"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-90bfa8ba1d"
+            }
+          }
+        },
+        {
+          "prompt": "Quel groupe de mots est bien écrit ?",
+          "visualRows": [],
+          "choices": [
+            "la tasse rempli",
+            "la tasse remplie",
+            "la tasses rempli"
+          ],
+          "answer": "la tasse remplie",
+          "correctFeedback": "Oui ! « la tasse remplie » est bien écrit : tu as vérifié que chaque mot dit une seule et reste féminin.",
+          "retryFeedback": "Une tasse est un mot féminin, et il n’y en a qu’une. Relis chaque mot : il doit dire les deux.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-25599eaf68"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-52b10a2696"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-6997491d2a"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-8abdf99925"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-f375ff4614"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-f9836e5e6e"
+            }
+          }
+        },
+        {
+          "prompt": "Quel groupe de mots est bien écrit ?",
+          "visualRows": [],
+          "choices": [
+            "une feuille tombée",
+            "un feuille tombée",
+            "un feuille tombé"
+          ],
+          "answer": "une feuille tombée",
+          "correctFeedback": "Oui ! « une feuille tombée » est bien écrit : tu as vérifié que chaque mot dit une seule et reste féminin.",
+          "retryFeedback": "Le mot « feuille » est féminin et il n’y en a qu’une. Relis chaque mot : il doit dire les deux.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-25599eaf68"
+            },
+            "correctFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-92dc431bfd"
+            },
+            "retryFeedback": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-635fa8e648"
+            },
+            "choice-1": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-408c2201fa"
+            },
+            "choice-2": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-08e7262e44"
+            },
+            "choice-3": {
+              "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-f585dece49"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-25599eaf68"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-ebdeda2863"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-8e10f106c6"
+        },
+        "choice-1": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-98e0767169"
+        },
+        "choice-2": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-e1ab9f6ae8"
+        },
+        "choice-3": {
+          "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-0180029644"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-pluriel-3-tout-le-monde-s-accorde-clip-947b280d22"
+    }
+  }
+}

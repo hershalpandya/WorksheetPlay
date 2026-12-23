@@ -1,0 +1,739 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "pluriel-2-le-s-qui-se-tait",
+  "revision": 4,
+  "year": "P2",
+  "type": "sorting",
+  "title": "Un ou plusieurs 2 : le s qui se tait",
+  "objective": "Regarde le petit mot ou le s au bout pour ranger chaque mot.",
+  "instructions": "Touche une carte, puis un panier. Lis le petit mot, comme « une » ou « les ». Sans petit mot, regarde la fin : un s dit qu’il y a plusieurs choses. Ce s ne s’entend pas.",
+  "workedExample": "Exemple : « des lampes » va dans le panier « plusieurs choses ». Le s au bout du mot « lampes » ne s’entend pas.",
+  "completionMessage": "Bravo, tu as rangé chaque mot dans le bon panier !",
+  "baskets": [
+    {
+      "label": "une seule chose",
+      "presentation": {
+        "label": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-b9cac11239"
+        }
+      }
+    },
+    {
+      "label": "plusieurs choses",
+      "presentation": {
+        "label": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-8e7b5575a5"
+        }
+      }
+    }
+  ],
+  "items": [
+    {
+      "text": "une robe",
+      "basket": "une seule chose",
+      "correctFeedback": "Oui ! Tu as lu le petit mot « une » : il y a une seule robe.",
+      "retryFeedback": "Que dit le petit mot « une » ? Une seule chose ou plusieurs ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-6e4303e488"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-f9356bbb48"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-bc765c4f62"
+        }
+      }
+    },
+    {
+      "text": "les tables",
+      "basket": "plusieurs choses",
+      "correctFeedback": "Oui ! Tu as lu le petit mot « les » : il y a plusieurs tables.",
+      "retryFeedback": "Que dit le petit mot « les » ? Une seule chose ou plusieurs ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-5269a4454e"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-4a0dce57c5"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-6794cbe241"
+        }
+      }
+    },
+    {
+      "text": "jardin",
+      "basket": "une seule chose",
+      "correctFeedback": "Oui ! Tu as regardé la fin du mot « jardin » : pas de s, donc un seul jardin.",
+      "retryFeedback": "Regarde la fin du mot « jardin ». Vois-tu un s au bout ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-44a8bb1d0a"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-a94bdea71b"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-8bc7bdfc22"
+        }
+      }
+    },
+    {
+      "text": "nuages",
+      "basket": "plusieurs choses",
+      "correctFeedback": "Oui ! Tu as vu le s au bout du mot « nuages » : il y a plusieurs nuages.",
+      "retryFeedback": "Regarde la fin du mot « nuages ». Vois-tu un s au bout ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-283b254069"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-cf1bc0e5d3"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-1e62e08954"
+        }
+      }
+    },
+    {
+      "text": "mon stylo",
+      "basket": "une seule chose",
+      "correctFeedback": "Oui ! Tu as lu le petit mot « mon » : il y a un seul stylo.",
+      "retryFeedback": "Que dit le petit mot « mon » ? Une seule chose ou plusieurs ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-a20d44d8b8"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-1e6b987555"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-384f07b397"
+        }
+      }
+    },
+    {
+      "text": "plumes",
+      "basket": "plusieurs choses",
+      "correctFeedback": "Oui ! Tu as vu le s au bout du mot « plumes » : il y a plusieurs plumes.",
+      "retryFeedback": "Regarde la fin du mot « plumes ». Vois-tu un s au bout ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-e97b3cf233"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-49014318c5"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-b7587d0602"
+        }
+      }
+    },
+    {
+      "text": "ses billes",
+      "basket": "plusieurs choses",
+      "correctFeedback": "Oui ! Tu as lu le petit mot « ses » : il y a plusieurs billes.",
+      "retryFeedback": "Que dit le petit mot « ses » ? Une seule chose ou plusieurs ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-c36fbe3d42"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-f3657bc64e"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-988f1a2ea7"
+        }
+      }
+    },
+    {
+      "text": "livre",
+      "basket": "une seule chose",
+      "correctFeedback": "Oui ! Tu as regardé la fin du mot « livre » : pas de s, donc un seul livre.",
+      "retryFeedback": "Regarde la fin du mot « livre ». Vois-tu un s au bout ?",
+      "presentation": {
+        "text": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-c8f071fcb4"
+        },
+        "correctFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-67cdce18bc"
+        },
+        "retryFeedback": {
+          "clip": "game-pluriel-2-le-s-qui-se-tait-clip-9357823082"
+        }
+      }
+    }
+  ],
+  "vocabularyVersion": 8,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["singular-plural"]
+    }
+  ],
+  "story": {
+    "intro": "Je trouve plein de choses sur mon chemin. Nous les rangeons dans deux paniers.",
+    "ending": "Nous avons rangé toutes les choses dans les bons paniers. Nous avons cherché le petit mot et le s au bout."
+  },
+  "itemVariations": [
+    [
+      {
+        "text": "deux fleurs",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « deux » : il y a plusieurs fleurs.",
+        "retryFeedback": "Que dit le petit mot « deux » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-65fae4b4bd"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-fb6955c745"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-8650b06a2b"
+          }
+        }
+      },
+      {
+        "text": "le vélo",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « le » : il y a un seul vélo.",
+        "retryFeedback": "Que dit le petit mot « le » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-5e85a3d6ff"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-5c9c70bb5e"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-7c333cfcff"
+          }
+        }
+      },
+      {
+        "text": "feuilles",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as vu le s au bout du mot « feuilles » : il y a plusieurs feuilles.",
+        "retryFeedback": "Regarde la fin du mot « feuilles ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-62a43c6b11"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-71015ef3a7"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-3d0a293cec"
+          }
+        }
+      },
+      {
+        "text": "cahier",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as regardé la fin du mot « cahier » : pas de s, donc un seul cahier.",
+        "retryFeedback": "Regarde la fin du mot « cahier ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-c567233f53"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-25e6c10e8d"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-cdcaf672ed"
+          }
+        }
+      },
+      {
+        "text": "gommes",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as vu le s au bout du mot « gommes » : il y a plusieurs gommes.",
+        "retryFeedback": "Regarde la fin du mot « gommes ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-27418f54ec"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-6bb2b5f4a7"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-e89a9901b8"
+          }
+        }
+      },
+      {
+        "text": "ta chaise",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « ta » : il y a une seule chaise.",
+        "retryFeedback": "Que dit le petit mot « ta » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-cbc821b885"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-750181a8f9"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-5fccdb8443"
+          }
+        }
+      },
+      {
+        "text": "cordes",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as vu le s au bout du mot « cordes » : il y a plusieurs cordes.",
+        "retryFeedback": "Regarde la fin du mot « cordes ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-5d7d1ca7c5"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-3cadc7f994"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-be51cf62c3"
+          }
+        }
+      },
+      {
+        "text": "un ballon",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « un » : il y a un seul ballon.",
+        "retryFeedback": "Que dit le petit mot « un » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-d832410470"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-9772a1b3e3"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-7b622c46ce"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "text": "sa clé",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « sa » : il y a une seule clé.",
+        "retryFeedback": "Que dit le petit mot « sa » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-ae54f99436"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-e41c2b285c"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-6515fddf1c"
+          }
+        }
+      },
+      {
+        "text": "chemises",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as vu le s au bout du mot « chemises » : il y a plusieurs chemises.",
+        "retryFeedback": "Regarde la fin du mot « chemises ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-9731949f23"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-71aa6e0105"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-22159c6cee"
+          }
+        }
+      },
+      {
+        "text": "des briques",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « des » : il y a plusieurs briques.",
+        "retryFeedback": "Que dit le petit mot « des » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-d3d1fa48f0"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-0cdf09bae9"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-a74c0d1a0b"
+          }
+        }
+      },
+      {
+        "text": "maison",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as regardé la fin du mot « maison » : pas de s, donc une seule maison.",
+        "retryFeedback": "Regarde la fin du mot « maison ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-ffd73d6bae"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-9ace539637"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-ce04402985"
+          }
+        }
+      },
+      {
+        "text": "la porte",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « la » : il y a une seule porte.",
+        "retryFeedback": "Que dit le petit mot « la » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-4393e16535"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-3ae457e91e"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-e7651841ef"
+          }
+        }
+      },
+      {
+        "text": "valises",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as vu le s au bout du mot « valises » : il y a plusieurs valises.",
+        "retryFeedback": "Regarde la fin du mot « valises ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-628157333b"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-20fb4e0fa9"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-78fd8eb309"
+          }
+        }
+      },
+      {
+        "text": "cartable",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as regardé la fin du mot « cartable » : pas de s, donc un seul cartable.",
+        "retryFeedback": "Regarde la fin du mot « cartable ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-622ffabe54"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-9676eacf15"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-48471efc59"
+          }
+        }
+      },
+      {
+        "text": "mes crayons",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « mes » : il y a plusieurs crayons.",
+        "retryFeedback": "Que dit le petit mot « mes » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-a3c956ce83"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-6ba2c35060"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-d2d09c1c1e"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "text": "pont",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as regardé la fin du mot « pont » : pas de s, donc un seul pont.",
+        "retryFeedback": "Regarde la fin du mot « pont ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-59e5c3319a"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-6505e49a11"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-d4a659025b"
+          }
+        }
+      },
+      {
+        "text": "des lits",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « des » : il y a plusieurs lits.",
+        "retryFeedback": "Que dit le petit mot « des » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-a9d494976a"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-10fcfbac1b"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-a74c0d1a0b"
+          }
+        }
+      },
+      {
+        "text": "une horloge",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « une » : il y a une seule horloge.",
+        "retryFeedback": "Que dit le petit mot « une » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-a305d54c4c"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-5dff6fbf47"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-bc765c4f62"
+          }
+        }
+      },
+      {
+        "text": "tasses",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as vu le s au bout du mot « tasses » : il y a plusieurs tasses.",
+        "retryFeedback": "Regarde la fin du mot « tasses ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-7c604ed617"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-1993818f04"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-c1c62c154a"
+          }
+        }
+      },
+      {
+        "text": "tes jouets",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « tes » : il y a plusieurs jouets.",
+        "retryFeedback": "Que dit le petit mot « tes » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-2634c48fb5"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-4d3a540074"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-d88eb629fd"
+          }
+        }
+      },
+      {
+        "text": "toit",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as regardé la fin du mot « toit » : pas de s, donc un seul toit.",
+        "retryFeedback": "Regarde la fin du mot « toit ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-8693a23084"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-17ecf4edf4"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-4af3204043"
+          }
+        }
+      },
+      {
+        "text": "mur",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as regardé la fin du mot « mur » : pas de s, donc un seul mur.",
+        "retryFeedback": "Regarde la fin du mot « mur ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-c8e5dba99f"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-1d938bbd77"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-4db45b15bb"
+          }
+        }
+      },
+      {
+        "text": "les pierres",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « les » : il y a plusieurs pierres.",
+        "retryFeedback": "Que dit le petit mot « les » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-275ab4aa92"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-4c39c053db"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-6794cbe241"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "text": "écoles",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as vu le s au bout du mot « écoles » : il y a plusieurs écoles.",
+        "retryFeedback": "Regarde la fin du mot « écoles ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-d86641d344"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-ba65b9b577"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-7cd1638f2c"
+          }
+        }
+      },
+      {
+        "text": "un tiroir",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « un » : il y a un seul tiroir.",
+        "retryFeedback": "Que dit le petit mot « un » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-039c8fcf30"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-b16c8d0d46"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-7b622c46ce"
+          }
+        }
+      },
+      {
+        "text": "images",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as vu le s au bout du mot « images » : il y a plusieurs images.",
+        "retryFeedback": "Regarde la fin du mot « images ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-21b2eed1e3"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-33242250bc"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-9d39ab3b83"
+          }
+        }
+      },
+      {
+        "text": "bol",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as regardé la fin du mot « bol » : pas de s, donc un seul bol.",
+        "retryFeedback": "Regarde la fin du mot « bol ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-cd8b78cd37"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-111ed95a5c"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-29c177226e"
+          }
+        }
+      },
+      {
+        "text": "deux verres",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « deux » : il y a plusieurs verres.",
+        "retryFeedback": "Que dit le petit mot « deux » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-4130b0c6e9"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-febccf9fc8"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-8650b06a2b"
+          }
+        }
+      },
+      {
+        "text": "son miroir",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « son » : il y a un seul miroir.",
+        "retryFeedback": "Que dit le petit mot « son » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-e50ab35163"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-28f4df62de"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-3e4f41cb6b"
+          }
+        }
+      },
+      {
+        "text": "ruban",
+        "basket": "une seule chose",
+        "correctFeedback": "Oui ! Tu as regardé la fin du mot « ruban » : pas de s, donc un seul ruban.",
+        "retryFeedback": "Regarde la fin du mot « ruban ». Vois-tu un s au bout ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-5e34d5179c"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-24475bbeec"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-c4f53c3800"
+          }
+        }
+      },
+      {
+        "text": "les assiettes",
+        "basket": "plusieurs choses",
+        "correctFeedback": "Oui ! Tu as lu le petit mot « les » : il y a plusieurs assiettes.",
+        "retryFeedback": "Que dit le petit mot « les » ? Une seule chose ou plusieurs ?",
+        "presentation": {
+          "text": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-47403ab63d"
+          },
+          "correctFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-be12bbf052"
+          },
+          "retryFeedback": {
+            "clip": "game-pluriel-2-le-s-qui-se-tait-clip-6794cbe241"
+          }
+        }
+      }
+    ]
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-pluriel-2-le-s-qui-se-tait-clip-84ff8deb46"
+    }
+  }
+}

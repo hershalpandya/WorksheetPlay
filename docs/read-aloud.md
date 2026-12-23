@@ -77,7 +77,9 @@ and review folder through generation, collection and transcription.
    ```
 
    Live generation combines up to 600 characters per call and cuts the pauses between texts.
-   Failed cuts split in halves; a text with a « … » blank, several sentences, a worked example, or a short `risky_alone`
+   An ending written with a hyphen is spelled for the voice: « -eau » is sent as « E, A, U », and the
+   saved text stays « -eau » ([`word_endings.py`](../scripts/word_endings.py)).
+   Failed cuts split in halves; a text with an ending, a « … » blank, several sentences, a worked example, or a short `risky_alone`
    word (such as a lone pronoun) is sent alone. When an isolated 1–2 word clip still drifts or fails
    `language-check`, pass `--carrier` (`read_aloud.py generate --carrier ...`) to anchor each word
    behind the pack's `carrier_prefix` (for example « Bonjour, les amis. ») in the same call and
@@ -300,7 +302,9 @@ Recheck any `choice-N` entries if the choice order changes.
 
 The worksheet format allows drafts without recordings. For an agent-led game run, follow the
 [create-game skill](../.agents/skills/create-game/SKILL.md) for required coverage and independent
-review. After clip approval, bundle the MP3 and manifest entry
+review. Item A10 of the
+[pre-publication checklist](pre-publication-checklist.md) says which choices and tiles may stay
+silent. After clip approval, bundle the MP3 and manifest entry
 using [Generate and approve](#generate-and-approve), then rebuild the preview. Approved worksheet
 feedback clips take precedence when automatic audio is enabled. Prompts, choices and completion audio
 play on tap. On narrow matching boards the 🔊 sits below its tile to leave room for the word.

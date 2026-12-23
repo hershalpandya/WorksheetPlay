@@ -76,7 +76,8 @@ evidence for what the screen _shows_. Compare the two.
       `$assets/game-archives/$id@<revision>.json` and listed in that folder's `index.json`
       ([developing](agents/developing.md#saved-places-across-releases))? Skip for a new game.
 - [ ] **A3** Does every question have at least three forms (itself plus two to four `variations`), every matching game
-      two `pairVariations` of equal size, every sorting game two `itemVariations` of equal size
+      two `pairVariations` of equal size, every sorting game two to four
+      `itemVariations` of equal size
       ([game mechanics](game-mechanics.md))?
 - [ ] **A4** Do the forms of one question test the same skill at the same difficulty? Read them all
       side by side; a form that is easier, harder or about another skill is a **no**.
@@ -87,6 +88,10 @@ evidence for what the screen _shows_. Compare the two.
       [story-line rules](feedback-wording.md#story-lines): no name for the snail, no hurry, no prize?
 - [ ] **A8** Is the game in `catalogue.json` once, with a card picture `app/src/main/assets/art/games/$id.webp`, and its
       definition digest in `starter-approvals.json`?
+- [ ] **A76** Did the reviews and the emulator playthrough cover the final revision? A text changed
+      after its review goes back to the language and answers reviewers, and a new recording to the
+      audio reviewer; replay what changed
+      ([game player](quality-practices.md#game-player), `--forms`).
 - [ ] **A9** Does the Key list the same texts, answers and feedback as the Game file, form by form?
       Regenerate it rather than compare by hand when they differ.
 
@@ -99,7 +104,14 @@ Every key below is in `presentation` (`prompt`, `choice-1`…, `correctFeedback`
 
 - [ ] **A10** Does every displayed text of the game have a clip key: title, instructions, worked
       example, story lines, completion message, and for each form the prompt, every choice (or tile,
-      basket and card), `correctFeedback` and `retryFeedback`?
+      basket and card), `correctFeedback` and `retryFeedback`? In a tap-to-choose
+      or matching game, a choice or tile may stay silent only when no recording can match it: the
+      voice says the whole word where the screen shows it cut (_journ…_ read as _journaux_), it
+      corrects a deliberate mistake in every take, or no take passes the checks after a second
+      recording with the stronger voice. Then every choice of that form, or every tile of
+      that game, is silent, so a missing 🔊 is no hint. The PR lists the silent texts, and they are
+      exactly the texts without a clip. Everything else, sorting cards and baskets included, has a
+      clip: replace a word the voice cannot say.
 - [ ] **A11** Is each key in the Audio manifest under `clips`, with `<key>.mp3` in the same folder?
 - [ ] **A12** Is `clips.<key>.text` identical, character for character (including U+00A0, U+202F
       and ’), to the Game file's text it is bound to? Look at forms 2 and 3: a clip reused from form
@@ -129,6 +141,17 @@ Every key below is in `presentation` (`prompt`, `choice-1`…, `correctFeedback`
       [Flemish Dutch](../.agents/skills/flemish-dutch-language-review/SKILL.md#read-aloud-verification),
       [Indian English](../.agents/skills/indian-english-language-review/SKILL.md#read-aloud-verification))?
       Lone short words need an extra look.
+- [ ] **A71** Is every word ending and every letter that the child must spell said letter by letter,
+      with a pause between two endings? « -eau » said « o » is a **no**: -eau, -au and -o sound the
+      same. `read_aloud.py generate` spells endings written « -eau », and `language-check` fails a
+      clip whose letters were not heard one by one. Between endings, repeat a word rather than run a
+      list together: « Après -eau, après -au et après -eu », not « -eau, -au ou -eu ».
+- [ ] **A72** Read the unhinted transcript (`language-check.json`) of every clip beside its text, also
+      when the check passed. Is each word there, or one with the same sound? A right language is not
+      enough: « canaux » heard as « cadeaux », or « ces » as « c’est », is a **no**. Record it again.
+- [ ] **A73** Has the PR a short list, with links, of the clips a person should hear first: lone short
+      words, spelled endings, and clips that two models heard differently? Transcripts cannot judge
+      pauses, rhythm or whether a sentence is clear.
 - [ ] **A22** On the emulator, offline (airplane mode on), muted, does tapping each 🔊 log
       `Naming <key>` for the right key (`adb logcat -d | grep "Naming "`)?
 - [ ] **A23** Does every text with a clip show a 🔊 whose name is the app's `listen_to` plus that text in
@@ -195,6 +218,13 @@ A child may only listen. Take the transcript of the prompt clip (and the text of
       [French list](pre-publication-checklist-french.md#a-question-that-makes-sense-read-aloud)); the prompt must then not depend on sound.
 - [ ] **A42** Does each `retryFeedback` and `correctFeedback` transcript avoid reading the answer
       before the child has answered (a hint after a wrong try may point; it may not state)?
+- [ ] **A74** Cover the screen and read each `retryFeedback` transcript once. Does the child know what
+      to do next: is it about the choice, basket or tile they must pick, with one question? A
+      question whose answer is « none of these » is a **no**. « Regarde la fin du mot « nid » : -d.
+      Est-ce une des fins -eau, -au ou -eu ? » is a **no**; « Le mot « nid » finit par la lettre d.
+      Quelle lettre faut-il ajouter au pluriel ? » is a **yes**.
+- [ ] **A75** After a **no** on one text or clip, was every other text built on the same sentence
+      checked and fixed too?
 - [ ] **A43** Does the picture `description` and each `cakeDiagrams` description say what is drawn
       without naming the answer?
 - [ ] **A44** Does the worked example (`workedExample`) show a different item from every question?
