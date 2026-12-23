@@ -3,7 +3,6 @@
 
 import json
 import os
-import re
 import sys
 import time
 import traceback
@@ -12,626 +11,33 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-import app_coverage
-from android_screen import (
-    adb,
-    airplane_mode_is_on,
-    display_size,
-    has_cached_screen,
-    read_hierarchy,
-    spaced,
-    status_bar_frames,
-    wait_out_other_app_hang,
-)
 from app_registry import default_app_id, registry
-from app_strings import AppStrings
 from game_format import completion_message
+from installed_app import InstalledApp, spaced
 
 # The app under test; its controls are found by the app's own strings and its starters by its
 # flavor's smoke-test.json, or by its own walk in DETAILED_WALKS below.
 APP = registry().app(default_app_id())
-UI = AppStrings.load(APP)
-# The coverage build type installs as be.hershalpandya.appforkids.coverage.
 PACKAGE = os.environ.get("APPFORKIDS_PACKAGE", APP.application_id)
-ACTIVITY = f"{PACKAGE}/be.hershalpandya.appforkids.MainActivity"
-# Startup profile that AGP packages from the AndroidX libraries' baseline profiles (ADR 0002).
-# The only release assets allowed besides the approved catalogue.
-ART_PROFILE_ASSETS = ("assets/dexopt/baseline.prof", "assets/dexopt/baseline.profm")
-# The approved read-aloud clips and their manifest (#70), as the build stages them.
-_AUDIO_MANIFEST = APP.assets / "audio/manifest.json"
-READ_ALOUD_ASSETS = (
-    "assets/audio/manifest.json",
-    *(f"assets/audio/{key}.mp3" for key in json.loads(_AUDIO_MANIFEST.read_text())["clips"]),
-)
-# The approved pictures of the looks and game cards (ADR 0005), as the build stages them: the
-# manifest itself stays out of the APK.
-_ART_MANIFEST = Path(__file__).resolve().parents[1] / "app/src/main/assets/art/manifest.json"
-LOOK_ART_ASSETS = tuple(f"assets/art/{path}" for path in json.loads(_ART_MANIFEST.read_text()))
-# Archived definitions kept so a child's saved round from an older release can finish (#238);
-# media-sha256.json is a build-time lock and stays out of the APK like art/manifest.json.
-_ARCHIVE_INDEX = APP.assets / "game-archives/index.json"
-GAME_ARCHIVE_ASSETS: tuple[str, ...] = (
-    (
-        "assets/game-archives/index.json",
-        *(
-            f"assets/game-archives/{name}"
-            for name in json.loads(_ARCHIVE_INDEX.read_text())["games"]
-        ),
-    )
-    if _ARCHIVE_INDEX.is_file()
-    else ()
-)
-# The header control; search upward first because earlier steps often scroll down.
-SWITCH_CHILD = UI.text("change_child")
-
-
-def stop_app(package: str = PACKAGE) -> None:
-    app_coverage.save(package)
-    adb("shell", "am", "force-stop", package)
-
-
-def restart_app() -> None:
-    stop_app()
-    launched = adb("shell", "am", "start", "-W", "-n", ACTIVITY)
-    if "Status: ok" not in launched.stdout:
-        raise AssertionError(launched.stdout + launched.stderr)
-
-
-def press_back() -> None:
-    """The system Back key, which Android 16 delivers only to a back callback (#205)."""
-    adb("shell", "input", "keyevent", "KEYCODE_BACK")
-    time.sleep(1)
-
-
-def app_left() -> None:
-    """Back from the first screen leaves the app instead of staying on it."""
-    focus: list[str] = []
-    for _ in range(10):
-        window = adb("shell", "dumpsys", "window").stdout
-        focus = [line.strip() for line in window.splitlines() if "mCurrentFocus" in line]
-        if focus and not any(f"{PACKAGE}/" in line for line in focus):
-            return
-        time.sleep(0.5)
-    raise AssertionError(f"Back from the first screen did not leave the app: {focus}")
-
-
-def visible_matches(
-    text: str,
-    package: str = PACKAGE,
-    *,
-    absent: tuple[str, ...] = (),
-    rotation: int | None = None,
-    scroll_up_first: bool = False,
-    for_tap: bool = False,
-) -> list[ET.Element]:
-    deadline = time.monotonic() + 20
-    last_labels = []
-    attempts = 0
-    reuse = has_cached_screen()
-    while time.monotonic() < deadline:
-        hierarchy = read_hierarchy(fresh=not reuse)
-        nodes = (
-            [node for node in hierarchy.iter("node") if node.get("package") == package]
-            if hierarchy is not None
-            else []
-        )
-        if hierarchy is not None:
-            matches = [
-                node
-                for node in nodes
-                if spaced(node.get("text")) == spaced(text) and node.get("enabled") == "true"
-            ]
-            if not matches:
-                matches = [
-                    node
-                    for node in nodes
-                    if spaced(node.get("text")).casefold() == spaced(text).casefold()
-                    and node.get("enabled") == "true"
-                ]
-                if len({node.get("text") for node in matches}) > 1:
-                    raise AssertionError(f"Ambiguous capitalization for {text!r}")
-            if not matches:
-                # A control that shows its current value after its label, such as the filters
-                # button once a filter is chosen: « Filtres : P1 » (#238).
-                matches = [
-                    node
-                    for node in nodes
-                    if re.match(re.escape(spaced(text)) + r" ?: ", spaced(node.get("text")))
-                    and node.get("enabled") == "true"
-                ]
-            if matches and (rotation is None or hierarchy.get("rotation") == str(rotation)):
-                parents = {child: parent for parent in hierarchy.iter() for child in parent}
-                targets = []
-                for match in matches:
-                    target = match
-                    while target.get("clickable") != "true" and target in parents:
-                        parent = parents[target]
-                        if parent.get("class") == "android.widget.ListView":
-                            # Dialog list rows are selectable even when Android 35
-                            # does not expose the click action in accessibility.
-                            match.set("test-selectable", "true")
-                            target = match
-                            break
-                        target = parent
-                    targets.append(target if target.get("clickable") == "true" else match)
-                if for_tap:
-                    left, top, right, bottom = map(
-                        int, re.findall(r"\d+", targets[0].attrib["bounds"])
-                    )
-                    x, y = (left + right) // 2, (top + bottom) // 2
-                    navigation = [
-                        node
-                        for node in hierarchy.iter("node")
-                        if node.get("resource-id") == "android:id/navigationBarBackground"
-                    ]
-                    bottom_obscured = any(
-                        nl <= x < nr and nt <= y < nb
-                        for nl, nt, nr, nb in (
-                            map(int, re.findall(r"\d+", bar.attrib["bounds"])) for bar in navigation
-                        )
-                    )
-                    top_obscured = any(
-                        sl <= x < sr and st <= y < sb
-                        for sl, st, sr, sb in status_bar_frames(hierarchy.attrib["rotation"])
-                    )
-                    if top_obscured or bottom_obscured:
-                        ancestor = targets[0]
-                        while ancestor.get("scrollable") != "true" and ancestor in parents:
-                            ancestor = parents[ancestor]
-                        if ancestor.get("scrollable") != "true":
-                            raise AssertionError(
-                                f"Touch control {text!r} is obscured by a system bar"
-                            )
-                        left, top, right, bottom = map(
-                            int, re.findall(r"\d+", ancestor.attrib["bounds"])
-                        )
-                        height = bottom - top
-                        start, end = (
-                            (top + height // 4, top + 3 * height // 4)
-                            if top_obscured
-                            else (top + 3 * height // 4, top + height // 4)
-                        )
-                        adb(
-                            "shell",
-                            "input",
-                            "swipe",
-                            str((left + right) // 2),
-                            str(start),
-                            str((left + right) // 2),
-                            str(end),
-                            "300",
-                        )
-                        reuse = False
-                        continue
-                labels = {node.get("text", "") for node in nodes}
-                if unexpected := labels.intersection(absent):
-                    raise AssertionError(f"Unexpected visible labels: {sorted(unexpected)!r}")
-                return targets
-            last_labels = [node.get("text") for node in nodes if node.get("text")]
-            if wait_out_other_app_hang(hierarchy, package):
-                reuse = False
-                time.sleep(1)
-                continue
-        if reuse:
-            # A cached miss may be a late UI update. Refresh before attempting to scroll.
-            reuse = False
-            continue
-        # Only scroll an actual scroll container. Swiping outside an open dialog
-        # dismisses it, hiding the very control we are waiting for.
-        scrollable = next((node for node in nodes if node.get("scrollable") == "true"), None)
-        if scrollable is not None:
-            left, top, right, bottom = map(int, re.findall(r"\d+", scrollable.attrib["bounds"]))
-            height = bottom - top
-            scroll_down = (attempts % 8 < 4) != scroll_up_first
-            start, end = (
-                (top + 3 * height // 4, top + height // 4)
-                if scroll_down
-                else (top + height // 4, top + 3 * height // 4)
-            )
-            adb(
-                "shell",
-                "input",
-                "swipe",
-                str((left + right) // 2),
-                str(start),
-                str((left + right) // 2),
-                str(end),
-                "300",
-            )
-        attempts += 1
-        time.sleep(0.2)
-    raise AssertionError(f"Expected visible text {text!r}. Last app labels: {last_labels!r}")
-
-
-def visible(
-    text: str,
-    package: str = PACKAGE,
-    *,
-    absent: tuple[str, ...] = (),
-    rotation: int | None = None,
-    scroll_up_first: bool = False,
-    for_tap: bool = False,
-) -> ET.Element:
-    return visible_matches(
-        text,
-        package,
-        absent=absent,
-        rotation=rotation,
-        scroll_up_first=scroll_up_first,
-        for_tap=for_tap,
-    )[0]
-
-
-def described(description: str, package: str = PACKAGE) -> None:
-    """Wait for a view whose accessible description is `description`, like the points card."""
-    deadline = time.monotonic() + 20
-    seen: set[str] = set()
-    while time.monotonic() < deadline:
-        hierarchy = read_hierarchy(fresh=True)
-        if hierarchy is not None:
-            seen = {
-                node.get("content-desc", "")
-                for node in hierarchy.iter("node")
-                if node.get("package") == package
-            }
-            if spaced(description) in {spaced(text) for text in seen}:
-                return
-        time.sleep(0.2)
-    raise AssertionError(f"Expected description {description!r}. Last descriptions: {seen!r}")
-
-
-def tap(text: str, package: str = PACKAGE, *, scroll_up_first: bool = False) -> None:
-    node = visible(text, package, scroll_up_first=scroll_up_first, for_tap=True)
-    if node.get("clickable") != "true" and node.get("test-selectable") != "true":
-        raise AssertionError(f"Expected a touch control for {text!r}")
-    left, top, right, bottom = map(int, re.findall(r"\d+", node.attrib["bounds"]))
-    adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
-
-
-def choose_filter(label: str, choice: str, package: str = PACKAGE) -> None:
-    tap(UI.text("filters"), package, scroll_up_first=True)
-    tap(label, package)
-    tap(choice, package)
-
-
-def find_text_field(package: str, *, fresh: bool = False) -> ET.Element | None:
-    """Read the open dialog's single enabled text field, if available."""
-    hierarchy = read_hierarchy(fresh=fresh)
-    if hierarchy is None:
-        return None
-    editors = [
-        node
-        for node in hierarchy.iter("node")
-        if node.get("package") == package
-        and node.get("class") == "android.widget.EditText"
-        and node.get("enabled") == "true"
-    ]
-    if len(editors) > 1:
-        raise AssertionError("Expected a single visible text field")
-    return editors[0] if editors else None
-
-
-def text_field() -> ET.Element:
-    deadline = time.monotonic() + 20
-    editor = find_text_field(PACKAGE)
-    while editor is None and time.monotonic() < deadline:
-        editor = find_text_field(PACKAGE, fresh=True)
-        if editor is None:
-            time.sleep(0.2)
-    if editor is not None:
-        return editor
-    raise AssertionError("Expected a visible text field")
-
-
-def dialog_opens_ready_to_type() -> None:
-    """The dialog's field is focused with the keyboard up, without tapping it."""
-    deadline = time.monotonic() + 10
-    focused = keyboard = False
-    fresh = False
-    while time.monotonic() < deadline:
-        editor = find_text_field(PACKAGE, fresh=fresh)
-        focused = editor is not None and editor.get("focused") == "true"
-        keyboard = (
-            "mInputShown=true"
-            in adb("shell", "dumpsys", "input_method", preserve_hierarchy=True).stdout
-        )
-        if focused and keyboard:
-            return
-        fresh = True
-        time.sleep(0.3)
-    raise AssertionError(
-        f"Expected a focused field and a visible keyboard (focused={focused}, keyboard={keyboard})"
-    )
-
-
-def dialog_in_top_half() -> None:
-    """Keep the field clear of a docked or low floating keyboard."""
-    _, height = display_size()
-    bottom = int(re.findall(r"\d+", text_field().attrib["bounds"])[3])
-    if bottom > height // 2:
-        raise AssertionError(f"Text field ends at {bottom}px, below half of {height}px")
-
-
-def answer_is_cleared() -> None:
-    """A wrong parent-check answer must not have to be deleted before retrying."""
-    visible(UI.text("try_again"))
-    if text_field().get("text"):
-        raise AssertionError("A wrong answer must leave the parent-check field empty")
-
-
-# The parent check's question, with its two numbers and operator captured.
-PARENT_QUESTION = UI.pattern("parent_question", r"(\d+)", r"([+×])", r"(\d+)")
-
-
-def parent_question(package: str = PACKAGE) -> int:
-    """Wait for the parent check and return the answer to the question it asks."""
-    deadline = time.monotonic() + 20
-    fresh = False
-    while time.monotonic() < deadline:
-        hierarchy = read_hierarchy(fresh=fresh)
-        if hierarchy is not None:
-            for node in hierarchy.iter("node"):
-                asked = PARENT_QUESTION.fullmatch(node.get("text") or "")
-                if node.get("package") == package and asked:
-                    left, operator, right = int(asked[1]), asked[2], int(asked[3])
-                    answer = left * right if operator == "×" else left + right
-                    if answer < 10:
-                        raise AssertionError(f"Parent check answer {answer} has one digit")
-                    return answer
-        fresh = True
-        time.sleep(0.2)
-    raise AssertionError("Expected the parent check question")
-
-
-def pass_parent_check(package: str = PACKAGE) -> None:
-    enter_text(str(parent_question(package)), package)
-    tap(UI.text("check"), package)
-
-
-def enter_text(value: str, package: str = PACKAGE) -> None:
-    """Focus the visible editor and verify input before submitting its dialog."""
-    deadline = time.monotonic() + 20
-    tapped = fresh = False
-    while time.monotonic() < deadline:
-        editor = find_text_field(package, fresh=fresh)
-        if editor is not None:
-            if editor.get("focused") == "true" and tapped:
-                adb("shell", "input", "text", value)
-                visible(value, package)
-                return
-            left, top, right, bottom = map(int, re.findall(r"\d+", editor.attrib["bounds"]))
-            adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
-            tapped = True
-        fresh = True
-        time.sleep(0.2)
-    raise AssertionError("Text field did not become focused")
-
+DRIVER = InstalledApp(APP, PACKAGE)
+UI = DRIVER.ui
 
 # The Petits Pas walk plays these two bundled starters: a counting game and a matching game.
 PETITS_PAS_STARTERS = ("compter-les-etoiles", "les-mots-de-meme-sens")
 
 
-def answer_every_question(game: dict[str, Any]) -> None:
-    """Answer each question of the forms on screen right first time, then finish."""
-    count = len(game["questions"])
-    for number in range(1, count + 1):
-        visible(UI.text("question_progress", number, count))
-        question = shown_question(game)
-        tap(question["answer"])
-        visible(question["correctFeedback"])
-        tap(UI.text("next" if number < count else "finish"))
-    visible(UI.text("game_over"))
-
-
-def show_only(game: dict[str, Any]) -> None:
-    """Narrow cleared filters to the game's year, subject and first topic.
-
-    The bundled catalogue lists more games than fit on screen, further down than the walk's
-    scrolling reaches, while the starter fixture CI packages lists only the two starters."""
-    [classification, *_] = game["classification"]
-    subject = classification["subject"]
-    choose_filter(UI.text("year_filter", UI.text("all_years_short")), game["year"])
-    choose_filter(
-        UI.text("subject_filter", UI.text("all_subjects_short")),
-        classification_label(game, subject),
-    )
-    choose_filter(
-        UI.text("topic_filter", UI.text("all_topics_short")),
-        classification_label(game, subject, classification["topics"][0]),
-    )
-
-
-def play_starter() -> None:
-    stars, synonyms = (bundled_game(game_id) for game_id in PETITS_PAS_STARTERS)
-    airplane_mode_is_on()
-    restart_app()
-    visible(UI.text("who_plays"))
-    tap(UI.text("add_child"))
-    answer = parent_question()
-    dialog_opens_ready_to_type()
-    dialog_in_top_half()
-    enter_text(str(answer + 1))
-    tap(UI.text("check"))
-    answer_is_cleared()
-    enter_text(str(answer))
-    visible(str(answer), absent=(UI.text("try_again"),))
-    tap(UI.text("check"))
-    visible(UI.text("child_name_hint"))
-    dialog_opens_ready_to_type()
-    dialog_in_top_half()
-    enter_text("Alice")
-    tap(UI.text("add"))
-    tap(UI.text("add_child"))
-    pass_parent_check()
-    enter_text("Alice")
-    tap(UI.text("add"))
-    visible(UI.text("child_name_duplicate"))
-    adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
-    for _ in range(5):
-        adb("shell", "input", "keyevent", "KEYCODE_DEL")
-    enter_text("Bob")
-    visible("Bob", absent=(UI.text("child_name_duplicate"),))
-    tap(UI.text("add"))
-    tap("Alice")
-    visible(UI.text("games"))
-    visible(stars["title"])
-    choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1")
-    choose_filter(UI.text("subject_filter", UI.text("all_subjects_short")), "Mathématiques")
-    choose_filter(UI.text("topic_filter", UI.text("all_topics_short")), "Compter")
-    visible(
-        stars["objective"],
-        absent=(synonyms["title"], UI.text("game_done")),
-    )
-    tap(stars["title"])
-    visible(stars["workedExample"])
-    press_back()
-    visible(stars["objective"], absent=(synonyms["title"], stars["workedExample"]))
-    tap(stars["title"])
-    visible(stars["workedExample"])
-    tap(UI.text("play"))
-    play_choices(stars)
-    tap(UI.text("replay"))
-    visible(UI.text("question_progress", 1, 3))
-    tap(UI.text("back_to_catalogue"))
-    visible(UI.text("game_done"))
-    visible(UI.text("best_score", 5, 6))
-    visible(stars["objective"])
-    tap(UI.text("filters"), scroll_up_first=True)
-    visible(UI.text("year_filter", "P1"))
-    visible(UI.text("subject_filter", "Mathématiques"))
-    visible(UI.text("topic_filter", "Compter"))
-    # The year choices offer only years that keep a game, so P3 (no counting game) is not there.
-    tap(UI.text("year_filter", "P1"))
-    visible(UI.text("back_to_filters"), absent=("P3",))
-    tap(UI.text("back_to_filters"))
-    tap(UI.text("clear_filters"))
-    show_only(synonyms)
-    visible(synonyms["title"], absent=(stars["title"],))
-    tap(synonyms["title"])
-    visible(synonyms["workedExample"])
-    tap(UI.text("play"))
-    play_pairs(synonyms)
-    tap(UI.text("replay"))
-    visible(UI.text("pair_progress", 0, 3))
-    tap(UI.text("back_to_catalogue"))
-    visible(UI.text("game_done"))
-    visible(UI.text("best_score", 5, 6))
-    tap(UI.text("filters"), scroll_up_first=True)
-    tap(UI.text("clear_filters"))
-    choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1")
-    # « Rejouer » without an answer saved no place, so the game starts from its instructions (#285).
-    tap(stars["title"])
-    tap(UI.text("play"))
-    visible(UI.text("question_progress", 1, 3))
-    first = shown_question(stars)
-    tap(first["answer"])
-    visible(first["correctFeedback"], absent=(SWITCH_CHILD,))
-    tap(UI.text("back_to_catalogue"))
-    press_back()
-    visible(UI.text("who_plays"))
-    tap("Bob")
-    visible(stars["title"], absent=(UI.text("game_done"),))
-    tap(stars["title"])
-    tap(UI.text("play"))
-    visible(UI.text("question_progress", 1, 3), absent=(first["correctFeedback"],))
-    answer_every_question(stars)
-    tap(UI.text("back_to_catalogue"))
-    visible(UI.text("game_done"))
-    visible(UI.text("best_score", 6, 6))
-    visible(UI.text("playing_for", "Bob"), scroll_up_first=True)
-    tap(SWITCH_CHILD, scroll_up_first=True)
-    tap("Alice")
-    tap(UI.text("filters"))
-    tap(UI.text("clear_filters"))
-    show_only(synonyms)
-    tap(synonyms["title"])
-    tap(UI.text("play"))
-    visible(UI.text("pair_progress", 0, 3))
-    restart_app()
-    visible(UI.text("who_plays"))
-    visible("Alice")
-    visible("Bob")
-    tap("Alice")
-    choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1")
-    visible(UI.text("game_done"), absent=("Réinitialiser les résultats",))
-    visible(UI.text("best_score", 5, 6))
-    tap(SWITCH_CHILD, scroll_up_first=True)
-    visible("Alice", absent=(UI.text("delete_child", "Alice"), UI.text("delete_child", "Bob")))
-    tap(UI.text("parents_area"))
-    pass_parent_check()
-    tap(UI.text("reset_child", UI.text("of_name_elided", "Alice")))
-    tap(UI.text("cancel"))
-    tap(UI.text("back"))
-    tap("Alice")
-    visible(UI.text("game_done"))
-    visible(UI.text("best_score", 5, 6))
-    tap(SWITCH_CHILD, scroll_up_first=True)
-    tap(UI.text("parents_area"))
-    pass_parent_check()
-    tap(UI.text("reset_child", UI.text("of_name_elided", "Alice")))
-    tap(UI.text("reset"))
-    tap(UI.text("back"))
-    tap("Alice")
-    visible(stars["title"], absent=(UI.text("game_done"),))
-    tap(stars["title"])
-    tap(UI.text("play"))
-    answer_every_question(stars)
-    tap(UI.text("back_to_catalogue"))
-    tap(SWITCH_CHILD, scroll_up_first=True)
-    tap(UI.text("parents_area"))
-    answer = parent_question()
-    enter_text(str(answer + 1))
-    tap(UI.text("check"))
-    answer_is_cleared()
-    enter_text(str(answer))
-    tap(UI.text("check"))
-    visible(UI.text("parents_area"))
-    tap(UI.text("delete_child", "Bob"))
-    visible("Supprimer Bob\u202f?")
-    tap(UI.text("cancel"))
-    visible(UI.text("delete_child", "Bob"))
-    tap(UI.text("delete_child", "Bob"))
-    tap(UI.text("delete"))
-    visible(UI.text("delete_child", "Alice"), absent=(UI.text("delete_child", "Bob"),))
-    tap(UI.text("back"))
-    visible("Alice", absent=("Bob",))
-    tap(UI.text("add_child"))
-    pass_parent_check()
-    enter_text("Bob")
-    tap(UI.text("add"))
-    tap("Bob")
-    visible(stars["title"], absent=(UI.text("game_done"),))
-    tap(UI.text("filters"))
-    tap(UI.text("clear_filters"))
-    show_only(synonyms)
-    tap(synonyms["title"])
-    tap(UI.text("play"))
-    visible(UI.text("pair_progress", 0, 3))
-    press_back()
-    visible(synonyms["title"], absent=(UI.text("pair_progress", 0, 3),))
-    press_back()
-    visible(UI.text("who_plays"))
-    press_back()
-    app_left()
-    airplane_mode_is_on()
-
-
-def add_child(name: str) -> None:
-    tap(UI.text("add_child"))
-    pass_parent_check()
-    enter_text(name)
-    tap(UI.text("add"))
-
-
-def bundled_game(game_id: str) -> dict[str, Any]:
-    game: dict[str, Any] = json.loads((APP.assets / f"games/{game_id}.json").read_text())
+def bundled_game(game_id: str, app: Any = None) -> dict[str, Any]:
+    game: dict[str, Any] = json.loads(((app or APP).assets / f"games/{game_id}.json").read_text())
     return game
 
 
-def classification_label(game: dict[str, Any], subject: str, topic: str | None = None) -> str:
+def classification_label(
+    game: dict[str, Any], subject: str, topic: str | None = None, app: Any = None
+) -> str:
     """The label a game's own classification vocabulary gives a subject or one of its topics."""
     version = game.get("vocabularyVersion", 1)
-    vocabulary = json.loads((APP.assets / f"classification-v{version}.json").read_text())
+    target = app or APP
+    vocabulary = json.loads((target.assets / f"classification-v{version}.json").read_text())
     entry = vocabulary["subjects"][subject]
     return str(entry["label"] if topic is None else entry["topics"][topic])
 
@@ -659,28 +65,9 @@ def forms_on_screen(game: dict[str, Any], labels: set[str]) -> list[dict[str, An
     ]
 
 
-def screen_labels() -> set[str]:
-    """Every text on screen through spaced(), or none while the screen cannot be read."""
-    hierarchy = read_hierarchy(fresh=True)
-    if hierarchy is None:
-        return set()
-    return {spaced(node.get("text")) for node in hierarchy.iter("node")}
-
-
-def only_one_on_screen(matching: Callable[[set[str]], list[Any]], what: str) -> Any:
-    """Wait until exactly one candidate matches the screen's labels, and return it."""
-    deadline = time.monotonic() + 20
-    while time.monotonic() < deadline:
-        shown = matching(screen_labels())
-        if len(shown) == 1:
-            return shown[0]
-        time.sleep(0.2)
-    raise AssertionError(f"Expected exactly one {what} on screen")
-
-
-def shown_question(game: dict[str, Any]) -> dict[str, Any]:
+def shown_question(game: dict[str, Any], driver: InstalledApp = DRIVER) -> dict[str, Any]:
     """The question or variation on screen, told apart by its prompt, choices and text rows."""
-    form: dict[str, Any] = only_one_on_screen(
+    form: dict[str, Any] = driver.only_one_on_screen(
         lambda labels: forms_on_screen(game, labels), f"question of {game['id']}"
     )
     return form
@@ -699,195 +86,396 @@ def pair_sets_on_screen(game: dict[str, Any], labels: set[str]) -> list[list[dic
     ]
 
 
-def shown_pairs(game: dict[str, Any]) -> list[dict[str, Any]]:
+def shown_pairs(game: dict[str, Any], driver: InstalledApp = DRIVER) -> list[dict[str, Any]]:
     """The set of pairs on screen at the start of a round, told apart by its words."""
-    pairs: list[dict[str, Any]] = only_one_on_screen(
+    pairs: list[dict[str, Any]] = driver.only_one_on_screen(
         lambda labels: pair_sets_on_screen(game, labels), f"set of pairs of {game['id']}"
     )
     return pairs
 
 
-def play_choices(game: dict[str, Any]) -> None:
+def answer_every_question(game: dict[str, Any], driver: InstalledApp = DRIVER) -> None:
+    """Answer each question of the forms on screen right first time, then finish."""
+    count = len(game["questions"])
+    for number in range(1, count + 1):
+        driver.visible(driver.ui.text("question_progress", number, count))
+        question = shown_question(game, driver)
+        driver.tap(question["answer"])
+        driver.visible(question["correctFeedback"])
+        driver.tap(driver.ui.text("next" if number < count else "finish"))
+    driver.visible(driver.ui.text("game_over"))
+
+
+def show_only(game: dict[str, Any], driver: InstalledApp = DRIVER) -> None:
+    """Narrow cleared filters to the game's year, subject and first topic.
+
+    The bundled catalogue lists more games than fit on screen, further down than the walk's
+    scrolling reaches, while the starter fixture CI packages lists only the two starters."""
+    [classification, *_] = game["classification"]
+    subject = classification["subject"]
+    driver.choose_filter(
+        driver.ui.text("year_filter", driver.ui.text("all_years_short")), game["year"]
+    )
+    driver.choose_filter(
+        driver.ui.text("subject_filter", driver.ui.text("all_subjects_short")),
+        classification_label(game, subject, app=driver.app),
+    )
+    driver.choose_filter(
+        driver.ui.text("topic_filter", driver.ui.text("all_topics_short")),
+        classification_label(game, subject, classification["topics"][0], app=driver.app),
+    )
+
+
+def add_child(name: str, driver: InstalledApp = DRIVER) -> None:
+    driver.tap(driver.ui.text("add_child"))
+    driver.pass_parent_check()
+    driver.enter_text(name)
+    driver.tap(driver.ui.text("add"))
+
+
+def look_back(
+    earlier: dict[str, Any], number: int, count: int, driver: InstalledApp = DRIVER
+) -> None:
+    """Look at the question before this one, view only, and come back to the one in play."""
+    driver.tap(driver.ui.text("previous_question"))
+    driver.visible(driver.ui.text("question_progress", number - 1, count))
+    driver.visible(earlier["prompt"])
+    driver.visible(driver.ui.text("right_answer", earlier["answer"]))
+    driver.tap(driver.ui.text("back_to_question"))
+    driver.visible(driver.ui.text("question_progress", number, count))
+
+
+def play_choices(game: dict[str, Any], driver: InstalledApp = DRIVER) -> None:
     """Answer each question from the bundled answers, the first one wrong once."""
     count = len(game["questions"])
     maximum, score = 2 * count, 0
     reviewed: dict[str, Any] = {}
     for number in range(1, count + 1):
-        visible(UI.text("question_progress", number, count))
-        question = shown_question(game)
+        driver.visible(driver.ui.text("question_progress", number, count))
+        question = shown_question(game, driver)
         # The score shows from the start of each question (#285).
-        described(UI.quantity("question_points", 2, 2, score, maximum))
+        driver.described(driver.ui.quantity("question_points", 2, 2, score, maximum))
         if number == 2:
-            look_back(reviewed, number, count)
+            look_back(reviewed, number, count, driver)
         won = 2
         if number == 1:
-            tap(next(choice for choice in question["choices"] if choice != question["answer"]))
-            visible(question["retryFeedback"])
-            described(UI.quantity("question_points", 1, 1, score, maximum))
+            driver.tap(
+                next(choice for choice in question["choices"] if choice != question["answer"])
+            )
+            driver.visible(question["retryFeedback"])
+            driver.described(driver.ui.quantity("question_points", 1, 1, score, maximum))
             won = 1
-        tap(question["answer"])
-        visible(question["correctFeedback"])
+        driver.tap(question["answer"])
+        driver.visible(question["correctFeedback"])
         score += won
-        described(UI.quantity("points_won", won, won, score, maximum))
+        driver.described(driver.ui.quantity("points_won", won, won, score, maximum))
         reviewed = question
-        tap(UI.text("next" if number < count else "finish"))
-    visible(UI.text("game_over"))
-    visible(completion_message(game, UI))
+        driver.tap(driver.ui.text("next" if number < count else "finish"))
+    driver.visible(driver.ui.text("game_over"))
+    driver.visible(completion_message(game, driver.ui))
 
 
-def look_back(earlier: dict[str, Any], number: int, count: int) -> None:
-    """Look at the question before this one, view only, and come back to the one in play."""
-    tap(UI.text("previous_question"))
-    visible(UI.text("question_progress", number - 1, count))
-    visible(earlier["prompt"])
-    visible(UI.text("right_answer", earlier["answer"]))
-    tap(UI.text("back_to_question"))
-    visible(UI.text("question_progress", number, count))
-
-
-def play_pairs(game: dict[str, Any]) -> None:
+def play_pairs(game: dict[str, Any], driver: InstalledApp = DRIVER) -> None:
     """Match each pair of the set on screen, after one wrong pair and its retry hint."""
-    pairs = shown_pairs(game)
+    pairs = shown_pairs(game, driver)
     maximum, score = 2 * len(pairs), 0
-    visible(UI.text("pair_progress", 0, len(pairs)))
-    described(UI.text("score_so_far", 0, maximum))
-    tap(pairs[0]["left"])
-    visible(UI.text("chosen_word", pairs[0]["left"]))
-    tap(pairs[1]["right"])
-    visible(pairs[0]["retryFeedback"])
-    visible(UI.text("pair_progress", 0, len(pairs)))
-    described(UI.quantity("pair_points", 1, 1, 0, maximum))
+    driver.visible(driver.ui.text("pair_progress", 0, len(pairs)))
+    driver.described(driver.ui.text("score_so_far", 0, maximum))
+    driver.tap(pairs[0]["left"])
+    driver.visible(driver.ui.text("chosen_word", pairs[0]["left"]))
+    driver.tap(pairs[1]["right"])
+    driver.visible(pairs[0]["retryFeedback"])
+    driver.visible(driver.ui.text("pair_progress", 0, len(pairs)))
+    driver.described(driver.ui.quantity("pair_points", 1, 1, 0, maximum))
     for matched, pair in enumerate(pairs, start=1):
         # A wrong pair keeps its left tile chosen, so the retry taps only the right one.
         if matched > 1:
-            tap(pair["left"])
-        tap(pair["right"])
-        visible(pair["correctFeedback"])
-        visible(UI.text("pair_progress", matched, len(pairs)))
+            driver.tap(pair["left"])
+        driver.tap(pair["right"])
+        driver.visible(pair["correctFeedback"])
+        driver.visible(driver.ui.text("pair_progress", matched, len(pairs)))
         won = 1 if matched == 1 else 2
         score += won
-        described(UI.quantity("points_won", won, won, score, maximum))
-    tap(UI.text("finish"))
-    visible(UI.text("game_over"))
-    visible(completion_message(game, UI))
+        driver.described(driver.ui.quantity("points_won", won, won, score, maximum))
+    driver.tap(driver.ui.text("finish"))
+    driver.visible(driver.ui.text("game_over"))
+    driver.visible(completion_message(game, driver.ui))
 
 
-def open_child_chooser() -> None:
-    """Scroll the header fully into view and tap it until the chooser opens.
+def play_starter(driver: InstalledApp = DRIVER) -> None:
+    stars, synonyms = (bundled_game(game_id, driver.app) for game_id in PETITS_PAS_STARTERS)
+    driver.airplane_mode_is_on()
+    driver.restart_app()
+    driver.visible(driver.ui.text("who_plays"))
+    driver.tap(driver.ui.text("add_child"))
+    answer = driver.parent_question()
+    driver.dialog_opens_ready_to_type()
+    driver.dialog_in_top_half()
+    driver.enter_text(str(answer + 1))
+    driver.tap(driver.ui.text("check"))
+    driver.answer_is_cleared()
+    driver.enter_text(str(answer))
+    driver.visible(str(answer), absent=(driver.ui.text("try_again"),))
+    driver.tap(driver.ui.text("check"))
+    driver.visible(driver.ui.text("child_name_hint"))
+    driver.dialog_opens_ready_to_type()
+    driver.dialog_in_top_half()
+    driver.enter_text("Alice")
+    driver.tap(driver.ui.text("add"))
+    driver.tap(driver.ui.text("add_child"))
+    driver.pass_parent_check()
+    driver.enter_text("Alice")
+    driver.tap(driver.ui.text("add"))
+    driver.visible(driver.ui.text("child_name_duplicate"))
+    driver.adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
+    for _ in range(5):
+        driver.adb("shell", "input", "keyevent", "KEYCODE_DEL")
+    driver.enter_text("Bob")
+    driver.visible("Bob", absent=(driver.ui.text("child_name_duplicate"),))
+    driver.tap(driver.ui.text("add"))
+    driver.tap("Alice")
+    driver.visible(driver.ui.text("games"))
+    driver.visible(stars["title"])
+    driver.choose_filter(driver.ui.text("year_filter", driver.ui.text("all_years_short")), "P1")
+    driver.choose_filter(
+        driver.ui.text("subject_filter", driver.ui.text("all_subjects_short")), "Mathématiques"
+    )
+    driver.choose_filter(
+        driver.ui.text("topic_filter", driver.ui.text("all_topics_short")), "Compter"
+    )
+    driver.visible(
+        stars["objective"],
+        absent=(synonyms["title"], driver.ui.text("game_done")),
+    )
+    driver.tap(stars["title"])
+    driver.visible(stars["workedExample"])
+    driver.press_back()
+    driver.visible(stars["objective"], absent=(synonyms["title"], stars["workedExample"]))
+    driver.tap(stars["title"])
+    driver.visible(stars["workedExample"])
+    driver.tap(driver.ui.text("play"))
+    play_choices(stars, driver)
+    driver.tap(driver.ui.text("replay"))
+    driver.visible(driver.ui.text("question_progress", 1, 3))
+    driver.tap(driver.ui.text("back_to_catalogue"))
+    driver.visible(driver.ui.text("game_done"))
+    driver.visible(driver.ui.text("best_score", 5, 6))
+    driver.visible(stars["objective"])
+    driver.tap(driver.ui.text("filters"), scroll_up_first=True)
+    driver.visible(driver.ui.text("year_filter", "P1"))
+    driver.visible(driver.ui.text("subject_filter", "Mathématiques"))
+    driver.visible(driver.ui.text("topic_filter", "Compter"))
+    # The year choices offer only years that keep a game, so P3 (no counting game) is not there.
+    driver.tap(driver.ui.text("year_filter", "P1"))
+    driver.visible(driver.ui.text("back_to_filters"), absent=("P3",))
+    driver.tap(driver.ui.text("back_to_filters"))
+    driver.tap(driver.ui.text("clear_filters"))
+    show_only(synonyms, driver)
+    driver.visible(synonyms["title"], absent=(stars["title"],))
+    driver.tap(synonyms["title"])
+    driver.visible(synonyms["workedExample"])
+    driver.tap(driver.ui.text("play"))
+    play_pairs(synonyms, driver)
+    driver.tap(driver.ui.text("replay"))
+    driver.visible(driver.ui.text("pair_progress", 0, 3))
+    driver.tap(driver.ui.text("back_to_catalogue"))
+    driver.visible(driver.ui.text("game_done"))
+    driver.visible(driver.ui.text("best_score", 5, 6))
+    driver.tap(driver.ui.text("filters"), scroll_up_first=True)
+    driver.tap(driver.ui.text("clear_filters"))
+    driver.choose_filter(driver.ui.text("year_filter", driver.ui.text("all_years_short")), "P1")
+    # « Rejouer » without an answer saved no place, so the game starts from its instructions (#285).
+    driver.tap(stars["title"])
+    driver.tap(driver.ui.text("play"))
+    driver.visible(driver.ui.text("question_progress", 1, 3))
+    first = shown_question(stars, driver)
+    driver.tap(first["answer"])
+    driver.visible(first["correctFeedback"], absent=(driver.switch_child,))
+    driver.tap(driver.ui.text("back_to_catalogue"))
+    driver.press_back()
+    driver.visible(driver.ui.text("who_plays"))
+    driver.tap("Bob")
+    driver.visible(stars["title"], absent=(driver.ui.text("game_done"),))
+    driver.tap(stars["title"])
+    driver.tap(driver.ui.text("play"))
+    driver.visible(driver.ui.text("question_progress", 1, 3), absent=(first["correctFeedback"],))
+    answer_every_question(stars, driver)
+    driver.tap(driver.ui.text("back_to_catalogue"))
+    driver.visible(driver.ui.text("game_done"))
+    driver.visible(driver.ui.text("best_score", 6, 6))
+    driver.visible(driver.ui.text("playing_for", "Bob"), scroll_up_first=True)
+    driver.tap(driver.switch_child, scroll_up_first=True)
+    driver.tap("Alice")
+    driver.tap(driver.ui.text("filters"))
+    driver.tap(driver.ui.text("clear_filters"))
+    show_only(synonyms, driver)
+    driver.tap(synonyms["title"])
+    driver.tap(driver.ui.text("play"))
+    driver.visible(driver.ui.text("pair_progress", 0, 3))
+    driver.restart_app()
+    driver.visible(driver.ui.text("who_plays"))
+    driver.visible("Alice")
+    driver.visible("Bob")
+    driver.tap("Alice")
+    driver.choose_filter(driver.ui.text("year_filter", driver.ui.text("all_years_short")), "P1")
+    driver.visible(driver.ui.text("game_done"), absent=("Réinitialiser les résultats",))
+    driver.visible(driver.ui.text("best_score", 5, 6))
+    driver.tap(driver.switch_child, scroll_up_first=True)
+    driver.visible(
+        "Alice",
+        absent=(driver.ui.text("delete_child", "Alice"), driver.ui.text("delete_child", "Bob")),
+    )
+    driver.tap(driver.ui.text("parents_area"))
+    driver.pass_parent_check()
+    driver.tap(driver.ui.text("reset_child", driver.ui.text("of_name_elided", "Alice")))
+    driver.tap(driver.ui.text("cancel"))
+    driver.tap(driver.ui.text("back"))
+    driver.tap("Alice")
+    driver.visible(driver.ui.text("game_done"))
+    driver.visible(driver.ui.text("best_score", 5, 6))
+    driver.tap(driver.switch_child, scroll_up_first=True)
+    driver.tap(driver.ui.text("parents_area"))
+    driver.pass_parent_check()
+    driver.tap(driver.ui.text("reset_child", driver.ui.text("of_name_elided", "Alice")))
+    driver.tap(driver.ui.text("reset"))
+    driver.tap(driver.ui.text("back"))
+    driver.tap("Alice")
+    driver.visible(stars["title"], absent=(driver.ui.text("game_done"),))
+    driver.tap(stars["title"])
+    driver.tap(driver.ui.text("play"))
+    answer_every_question(stars, driver)
+    driver.tap(driver.ui.text("back_to_catalogue"))
+    driver.tap(driver.switch_child, scroll_up_first=True)
+    driver.tap(driver.ui.text("parents_area"))
+    answer = driver.parent_question()
+    driver.enter_text(str(answer + 1))
+    driver.tap(driver.ui.text("check"))
+    driver.answer_is_cleared()
+    driver.enter_text(str(answer))
+    driver.tap(driver.ui.text("check"))
+    driver.visible(driver.ui.text("parents_area"))
+    driver.tap(driver.ui.text("delete_child", "Bob"))
+    driver.visible("Supprimer Bob\u202f?")
+    driver.tap(driver.ui.text("cancel"))
+    driver.visible(driver.ui.text("delete_child", "Bob"))
+    driver.tap(driver.ui.text("delete_child", "Bob"))
+    driver.tap(driver.ui.text("delete"))
+    driver.visible(
+        driver.ui.text("delete_child", "Alice"), absent=(driver.ui.text("delete_child", "Bob"),)
+    )
+    driver.tap(driver.ui.text("back"))
+    driver.visible("Alice", absent=("Bob",))
+    driver.tap(driver.ui.text("add_child"))
+    driver.pass_parent_check()
+    driver.enter_text("Bob")
+    driver.tap(driver.ui.text("add"))
+    driver.tap("Bob")
+    driver.visible(stars["title"], absent=(driver.ui.text("game_done"),))
+    driver.tap(driver.ui.text("filters"))
+    driver.tap(driver.ui.text("clear_filters"))
+    show_only(synonyms, driver)
+    driver.tap(synonyms["title"])
+    driver.tap(driver.ui.text("play"))
+    driver.visible(driver.ui.text("pair_progress", 0, 3))
+    driver.press_back()
+    driver.visible(synonyms["title"], absent=(driver.ui.text("pair_progress", 0, 3),))
+    driver.press_back()
+    driver.visible(driver.ui.text("who_plays"))
+    driver.press_back()
+    driver.app_left()
+    driver.airplane_mode_is_on()
 
-    A header scrolled up under the status bar can still read as visible, and a tap there lands on
-    the status bar.
-    """
-    width, height = display_size()
-    for _ in range(3):
-        adb(
-            "shell",
-            "input",
-            "swipe",
-            str(width // 2),
-            str(height // 3),
-            str(width // 2),
-            str(height * 5 // 6),
-            "300",
-        )
-        time.sleep(0.5)
-        tap(SWITCH_CHILD, scroll_up_first=True)
-        time.sleep(1)
-        hierarchy = read_hierarchy(fresh=True)
-        if hierarchy is not None and any(
-            spaced(node.get("text")) == spaced(UI.text("who_plays"))
-            for node in hierarchy.iter("node")
-        ):
-            return
-    raise AssertionError("The child chooser did not open")
 
-
-def play_two_starters(choices_id: str, pairs_id: str, empty_year: str) -> None:
+def play_two_starters(
+    choices_id: str, pairs_id: str, empty_year: str, driver: InstalledApp = DRIVER
+) -> None:
     """A tap-to-choose and a matching starter, offline, for two children whose results stay apart."""
-    choices = bundled_game(choices_id)
-    pairs = bundled_game(pairs_id)
+    choices = bundled_game(choices_id, driver.app)
+    pairs = bundled_game(pairs_id, driver.app)
     [chosen] = choices["classification"]
     [matched] = pairs["classification"]
-    choices_best = UI.text(
+    choices_best = driver.ui.text(
         "best_score", 2 * len(choices["questions"]) - 1, 2 * len(choices["questions"])
     )
-    pairs_best = UI.text("best_score", 2 * len(pairs["pairs"]) - 1, 2 * len(pairs["pairs"]))
-    all_years = UI.text("year_filter", UI.text("all_years_short"))
-    airplane_mode_is_on()
-    restart_app()
-    visible(UI.text("who_plays"))
-    add_child("Alice")
-    add_child("Bob")
-    tap("Alice")
-    visible(UI.text("games"))
-    visible(choices["title"])
-    visible(pairs["title"])
+    pairs_best = driver.ui.text("best_score", 2 * len(pairs["pairs"]) - 1, 2 * len(pairs["pairs"]))
+    all_years = driver.ui.text("year_filter", driver.ui.text("all_years_short"))
+    driver.airplane_mode_is_on()
+    driver.restart_app()
+    driver.visible(driver.ui.text("who_plays"))
+    add_child("Alice", driver)
+    add_child("Bob", driver)
+    driver.tap("Alice")
+    driver.visible(driver.ui.text("games"))
+    driver.visible(choices["title"])
+    driver.visible(pairs["title"])
 
-    choose_filter(all_years, choices["year"])
-    choose_filter(
-        UI.text("subject_filter", UI.text("all_subjects_short")),
-        classification_label(choices, chosen["subject"]),
+    driver.choose_filter(all_years, choices["year"])
+    driver.choose_filter(
+        driver.ui.text("subject_filter", driver.ui.text("all_subjects_short")),
+        classification_label(choices, chosen["subject"], app=driver.app),
     )
-    choose_filter(
-        UI.text("topic_filter", UI.text("all_topics_short")),
-        classification_label(choices, chosen["subject"], chosen["topics"][0]),
+    driver.choose_filter(
+        driver.ui.text("topic_filter", driver.ui.text("all_topics_short")),
+        classification_label(choices, chosen["subject"], chosen["topics"][0], app=driver.app),
     )
-    visible(choices["objective"], absent=(pairs["title"],))
-    tap(choices["title"])
-    visible(choices["workedExample"])
-    press_back()
-    visible(choices["objective"], absent=(choices["workedExample"],))
-    tap(choices["title"])
-    visible(choices["workedExample"])
-    tap(UI.text("play"))
-    play_choices(choices)
-    tap(UI.text("back_to_catalogue"))
-    visible(UI.text("game_done"))
-    visible(choices_best)
+    driver.visible(choices["objective"], absent=(pairs["title"],))
+    driver.tap(choices["title"])
+    driver.visible(choices["workedExample"])
+    driver.press_back()
+    driver.visible(choices["objective"], absent=(choices["workedExample"],))
+    driver.tap(choices["title"])
+    driver.visible(choices["workedExample"])
+    driver.tap(driver.ui.text("play"))
+    play_choices(choices, driver)
+    driver.tap(driver.ui.text("back_to_catalogue"))
+    driver.visible(driver.ui.text("game_done"))
+    driver.visible(choices_best)
 
-    tap(UI.text("filters"), scroll_up_first=True)
+    driver.tap(driver.ui.text("filters"), scroll_up_first=True)
     # The year choices offer only years that keep a game, never the empty one.
-    tap(UI.text("year_filter", choices["year"]))
-    visible(UI.text("back_to_filters"), absent=(empty_year,))
-    tap(UI.text("back_to_filters"))
-    tap(UI.text("clear_filters"))
-    choose_filter(
-        UI.text("topic_filter", UI.text("all_topics_short")),
-        classification_label(pairs, matched["subject"], matched["topics"][0]),
+    driver.tap(driver.ui.text("year_filter", choices["year"]))
+    driver.visible(driver.ui.text("back_to_filters"), absent=(empty_year,))
+    driver.tap(driver.ui.text("back_to_filters"))
+    driver.tap(driver.ui.text("clear_filters"))
+    driver.choose_filter(
+        driver.ui.text("topic_filter", driver.ui.text("all_topics_short")),
+        classification_label(pairs, matched["subject"], matched["topics"][0], app=driver.app),
     )
-    visible(pairs["objective"], absent=(choices["title"],))
-    tap(pairs["title"])
-    visible(pairs["workedExample"])
-    tap(UI.text("play"))
-    play_pairs(pairs)
-    tap(UI.text("back_to_catalogue"))
-    visible(pairs_best)
+    driver.visible(pairs["objective"], absent=(choices["title"],))
+    driver.tap(pairs["title"])
+    driver.visible(pairs["workedExample"])
+    driver.tap(driver.ui.text("play"))
+    play_pairs(pairs, driver)
+    driver.tap(driver.ui.text("back_to_catalogue"))
+    driver.visible(pairs_best)
 
-    open_child_chooser()
-    tap("Bob")
-    tap(UI.text("filters"))
-    tap(UI.text("clear_filters"))
-    visible(choices["title"], absent=(UI.text("game_done"),))
-    visible(UI.text("playing_for", "Bob"), scroll_up_first=True)
+    driver.open_child_chooser()
+    driver.tap("Bob")
+    driver.tap(driver.ui.text("filters"))
+    driver.tap(driver.ui.text("clear_filters"))
+    driver.visible(choices["title"], absent=(driver.ui.text("game_done"),))
+    driver.visible(driver.ui.text("playing_for", "Bob"), scroll_up_first=True)
 
-    restart_app()
-    visible(UI.text("who_plays"))
-    visible("Bob")
-    tap("Alice")
-    visible(UI.text("game_done"))
-    visible(pairs_best)
-    open_child_chooser()
-    tap(UI.text("parents_area"))
-    pass_parent_check()
-    tap(UI.text("delete_child", "Bob"))
-    visible(UI.text("delete_child_title", "Bob"))
-    tap(UI.text("delete"))
-    visible(UI.text("delete_child", "Alice"), absent=(UI.text("delete_child", "Bob"),))
-    tap(UI.text("back"))
-    visible("Alice", absent=("Bob",))
-    press_back()
-    app_left()
-    airplane_mode_is_on()
+    driver.restart_app()
+    driver.visible(driver.ui.text("who_plays"))
+    driver.visible("Bob")
+    driver.tap("Alice")
+    driver.visible(driver.ui.text("game_done"))
+    driver.visible(pairs_best)
+    driver.open_child_chooser()
+    driver.tap(driver.ui.text("parents_area"))
+    driver.pass_parent_check()
+    driver.tap(driver.ui.text("delete_child", "Bob"))
+    driver.visible(driver.ui.text("delete_child_title", "Bob"))
+    driver.tap(driver.ui.text("delete"))
+    driver.visible(
+        driver.ui.text("delete_child", "Alice"), absent=(driver.ui.text("delete_child", "Bob"),)
+    )
+    driver.tap(driver.ui.text("back"))
+    driver.visible("Alice", absent=("Bob",))
+    driver.press_back()
+    driver.app_left()
+    driver.airplane_mode_is_on()
 
 
 # Petits Pas keeps its own detailed walk, written before apps had their own folders.

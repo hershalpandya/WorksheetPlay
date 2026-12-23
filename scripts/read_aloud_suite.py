@@ -6,26 +6,18 @@ Starts from cleared app data, so the chooser shows « Demande à un parent… »
 root, so it also runs on the family tablet with the coverage build.
 """
 
+import os
 import re
 import sys
 import time
 from collections.abc import Callable
 
-from android_screen import (
-    adb,
-    airplane_mode_is_on,
-    display_size,
-    read_hierarchy,
-)
-from smoke_test import (
-    PACKAGE,
-    UI,
-    enter_text,
-    pass_parent_check,
-    restart_app,
-    tap,
-    visible,
-)
+from app_registry import default_app_id, registry
+from installed_app import InstalledApp, parse_bounds
+
+APP = registry().app(default_app_id())
+DRIVER = InstalledApp(APP, os.environ.get("APPFORKIDS_PACKAGE", APP.application_id))
+UI = DRIVER.ui
 
 # Each 🔊 is named « Écouter : » and what it reads.
 SPEAKER = UI.text("listen_to", "")
@@ -42,17 +34,17 @@ INSTRUCTIONS = "Compte les étoiles. Touche le bon nombre."
 
 
 def clear_log() -> None:
-    adb("logcat", "-c")
+    DRIVER.adb("logcat", "-c")
 
 
 def named() -> list[str]:
-    log = adb("logcat", "-d", "-s", "ReadAloud:I").stdout
+    log = DRIVER.adb("logcat", "-d", "-s", "ReadAloud:I").stdout
     return re.findall(r"Naming ([a-z0-9-]+)", log)
 
 
 def speaking() -> int:
     """Players of spoken media running now, in any app on the device."""
-    audio = adb("shell", "dumpsys", "audio").stdout
+    audio = DRIVER.adb("shell", "dumpsys", "audio").stdout
     players = audio.split("players:", 1)[-1].split("ducked players", 1)[0]
     return sum(
         "state:started" in line and "CONTENT_TYPE_SPEECH" in line and "USAGE_MEDIA" in line
@@ -83,17 +75,16 @@ def assert_silent_for(seconds: float) -> None:
 
 def speakers() -> dict[str, tuple[int, int, int, int]]:
     """Each 🔊 on screen: what it reads and its bounds."""
-    hierarchy = read_hierarchy(fresh=True)
+    hierarchy = DRIVER.read_hierarchy(fresh=True)
     if hierarchy is None:
         raise AssertionError("Could not read the screen")
     found = {}
     for node in hierarchy.iter("node"):
         name = node.get("content-desc") or ""
-        if node.get("package") == PACKAGE and name.startswith(SPEAKER):
+        if node.get("package") == DRIVER.package and name.startswith(SPEAKER):
             if node.get("clickable") != "true":
                 raise AssertionError(f"The 🔊 {name!r} is not a touch control")
-            left, top, right, bottom = map(int, re.findall(r"\d+", node.attrib["bounds"]))
-            found[name.removeprefix(SPEAKER)] = (left, top, right, bottom)
+            found[name.removeprefix(SPEAKER)] = parse_bounds(node)
     return found
 
 
@@ -101,11 +92,11 @@ def tap_speaker(label: str, *, at_inner_edge: bool = False) -> None:
     """Taps the 🔊 for {label}: its centre, or just inside the edge facing what it reads."""
     left, top, right, bottom = speakers()[label]
     x = left + 4 if at_inner_edge else (left + right) // 2
-    adb("shell", "input", "tap", str(x), str((top + bottom) // 2))
+    DRIVER.adb("shell", "input", "tap", str(x), str((top + bottom) // 2))
 
 
 def no_parent_check() -> None:
-    hierarchy = read_hierarchy(fresh=True)
+    hierarchy = DRIVER.read_hierarchy(fresh=True)
     texts = (
         {node.get("text") for node in hierarchy.iter("node")} if hierarchy is not None else set()
     )
@@ -141,7 +132,7 @@ def speaker_never_presses_its_button() -> None:
         tap_speaker(UI.text("add_child"), at_inner_edge=at_inner_edge)
         wait_for(lambda: named() == ["add-child"], "« Ajouter un enfant »")
         no_parent_check()
-        visible(UI.text("who_plays"))
+        DRIVER.visible(UI.text("who_plays"))
 
 
 def another_speaker_replaces_the_clip() -> None:
@@ -170,49 +161,51 @@ def start_long_clip() -> None:
 
 def other_tap_stops() -> None:
     start_long_clip()
-    # Blank page below the controls: a tap that reaches no button still stops the reading.
-    width, height = display_size()
-    adb("shell", "input", "tap", str(width // 10), str(height * 4 // 5))
+    width, height = DRIVER.display_size()
+    DRIVER.adb("shell", "input", "tap", str(width // 10), str(height * 4 // 5))
     assert_silent_for(2)
 
 
 def rotation_stops() -> None:
     start_long_clip()
-    rotation = adb("shell", "settings", "get", "system", "user_rotation").stdout.strip()
-    automatic = adb("shell", "settings", "get", "system", "accelerometer_rotation").stdout.strip()
+    rotation = DRIVER.adb("shell", "settings", "get", "system", "user_rotation").stdout.strip()
+    automatic = DRIVER.adb(
+        "shell", "settings", "get", "system", "accelerometer_rotation"
+    ).stdout.strip()
     try:
-        adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
-        before = display_size()
-        adb("shell", "settings", "put", "system", "user_rotation", "0" if rotation != "0" else "1")
-        wait_for(lambda: display_size() != before, "the tablet to turn")
-        time.sleep(0.5)  # The activity is recreated after the display turns.
+        DRIVER.adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
+        before = DRIVER.display_size()
+        DRIVER.adb(
+            "shell", "settings", "put", "system", "user_rotation", "0" if rotation != "0" else "1"
+        )
+        wait_for(lambda: DRIVER.display_size() != before, "the tablet to turn")
+        time.sleep(0.5)
         assert_silent_for(2)
     finally:
-        adb("shell", "settings", "put", "system", "user_rotation", rotation)
-        adb("shell", "settings", "put", "system", "accelerometer_rotation", automatic)
-    visible(UI.text("who_plays"))
+        DRIVER.adb("shell", "settings", "put", "system", "user_rotation", rotation)
+        DRIVER.adb("shell", "settings", "put", "system", "accelerometer_rotation", automatic)
+    DRIVER.visible(UI.text("who_plays"))
 
 
 def play_loop_speakers_never_press_their_buttons() -> None:
     """The 🔊 beside a game card and beside « Jouer » read without opening anything."""
-    tap(UI.text("add_child"))
-    pass_parent_check()
-    enter_text("Zoe")
-    tap(UI.text("add"))
-    tap("Zoe")
-    visible(UI.text("filters"))
+    DRIVER.tap(UI.text("add_child"))
+    DRIVER.pass_parent_check()
+    DRIVER.enter_text("Zoe")
+    DRIVER.tap(UI.text("add"))
+    DRIVER.tap("Zoe")
+    DRIVER.visible(UI.text("filters"))
     clear_log()
     tap_speaker(GAME, at_inner_edge=True)
     heard_alone("game-compter-les-etoiles-title", GAME)
-    visible(UI.text("filters"))
-    # Opening a game reads its instructions by itself (#76); let that finish first.
+    DRIVER.visible(UI.text("filters"))
     clear_log()
-    tap(GAME)
+    DRIVER.tap(GAME)
     heard_alone("game-compter-les-etoiles-instructions", INSTRUCTIONS)
     clear_log()
     tap_speaker(UI.text("play"), at_inner_edge=True)
     heard_alone("play", UI.text("play"))
-    visible(INSTRUCTIONS)
+    DRIVER.visible(INSTRUCTIONS)
 
 
 def quick_taps_never_overlap() -> None:
@@ -221,7 +214,7 @@ def quick_taps_never_overlap() -> None:
     clear_log()
     for label in (INSTRUCTIONS, UI.text("play")):
         left, top, right, bottom = bounds[label]
-        adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+        DRIVER.adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
     overlapping = 0
     deadline = time.monotonic() + 20
     while named()[-1:] != ["play"] or speaking():
@@ -237,14 +230,14 @@ def leaving_stops() -> None:
     clear_log()
     tap_speaker(INSTRUCTIONS)
     wait_for(lambda: speaking() == 1, "the clip to play")
-    adb("shell", "input", "keyevent", "KEYCODE_HOME")
+    DRIVER.adb("shell", "input", "keyevent", "KEYCODE_HOME")
     assert_silent_for(2)
 
 
 def main() -> int:
-    airplane_mode_is_on()
-    restart_app()
-    visible(UI.text("who_plays"))
+    DRIVER.airplane_mode_is_on()
+    DRIVER.restart_app()
+    DRIVER.visible(UI.text("who_plays"))
     if speaking():
         raise AssertionError("Audio played before anyone tapped 🔊")
     for check in (

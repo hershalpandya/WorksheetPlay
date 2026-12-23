@@ -1,15 +1,18 @@
 """Submit and retrieve file-backed Gemini Batch API jobs."""
 
 import json
-from collections.abc import Iterator, Mapping
+import uuid
+from collections.abc import Callable, Collection, Iterator, Mapping
 from contextlib import contextmanager
+from dataclasses import dataclass
 from http.client import HTTPResponse
+from pathlib import Path
 from typing import Any, cast
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-from jsonio import DataError
+from jsonio import DataError, fields, read_json
 
 HOST = "https://generativelanguage.googleapis.com"
 
@@ -18,6 +21,14 @@ class BatchRequestError(DataError):
     def __init__(self, status: int, message: str) -> None:
         super().__init__(f"Gemini Batch HTTP {status}: {message}")
         self.status = status
+
+
+@dataclass(frozen=True)
+class CollectedBatch:
+    """A completed Gemini Batch job's saved state and iterator over its successful output rows."""
+
+    state: dict[str, Any]
+    rows: Iterator[dict[str, Any]]
 
 
 @contextmanager
@@ -47,6 +58,12 @@ def request(
 
 def json_body(value: object) -> bytes:
     return json.dumps(value, ensure_ascii=False).encode()
+
+
+def _save_state(path: Path, state: dict[str, Any]) -> None:
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
 
 
 def upload(key: str, display: str, rows: Iterator[dict[str, Any]]) -> str:
@@ -109,3 +126,94 @@ def results(key: str, job: dict[str, Any]) -> Iterator[dict[str, Any]]:
         for line in download:
             if line.strip():
                 yield json.loads(line)
+
+
+def ensure_no_pending_job(
+    state_path: Path,
+    collect_hint: str,
+    *,
+    label: str = "batch",
+    error_cls: type[Exception] = DataError,
+) -> None:
+    """Refuse starting a new job when an uncollected batch state file already exists."""
+    if state_path.exists():
+        saved = read_json(state_path)
+        raise error_cls(
+            f"{state_path.parent}: existing {label} {saved.get('job') or saved['display']}; "
+            f"{collect_hint}"
+        )
+
+
+def submit_job(
+    state_path: Path,
+    *,
+    key: str,
+    model: str,
+    display_prefix: str,
+    rows: Iterator[dict[str, Any]],
+    metadata: Mapping[str, Any],
+    collect_hint: str,
+    summary: str | None = None,
+    job_label: str = "batch",
+    error_cls: type[Exception] = DataError,
+) -> dict[str, Any]:
+    """Create a batch state file exclusively, upload rows, submit the job, and save its id.
+
+    Rolls back the state file when the upload fails so a transient network error does not lock the
+    folder. Leaves the state file on submit failure so the caller can recover via ``--job``.
+    """
+    ensure_no_pending_job(state_path, collect_hint, label=job_label, error_cls=error_cls)
+    display = f"{display_prefix}-{uuid.uuid4().hex[:12]}"
+    state: dict[str, Any] = {"display": display, "model": model, **metadata}
+    if summary is not None:
+        print(summary.format(display=display), flush=True)
+    with state_path.open("x", encoding="utf-8") as file:
+        json.dump(state, file, ensure_ascii=False, indent=2)
+    try:
+        source = upload(key, display, rows)
+    except (OSError, DataError) as error:
+        del error
+        state_path.unlink()
+        raise
+    state["job"] = submit(key, model, display, source)
+    _save_state(state_path, state)
+    return state
+
+
+def collect_job(
+    state_path: Path,
+    *,
+    key: str | Callable[[], str],
+    required_fields: Collection[str],
+    optional_fields: Collection[str] = (),
+    label: str,
+    job: str | None = None,
+    validate: Callable[[dict[str, Any]], None] | None = None,
+    error_cls: type[Exception] = DataError,
+) -> CollectedBatch | None:
+    """Check a saved Gemini Batch job and return its rows once completed, or ``None`` if pending."""
+    state = read_json(state_path)
+    fields(state, {"display", "model", *required_fields}, {"job", *optional_fields}, label)
+    if not isinstance(state["display"], str) or not isinstance(state["model"], str):
+        raise error_cls(f"{state_path}: invalid {label} types")
+    if validate is not None:
+        validate(state)
+    name = state.get("job") or job
+    if not name or (job and job != name):
+        raise error_cls(f"Find the job named {state['display']} and pass its name with --job")
+    api_key = key() if callable(key) else key
+    job_status = status(api_key, name)
+    if job_status.get("metadata", {}).get("displayName") != state["display"]:
+        raise error_cls(f"{name} does not match the saved Batch display name")
+    if "job" not in state:
+        state["job"] = name
+        _save_state(state_path, state)
+    print(f"{name}: {job_status.get('metadata', {}).get('state', 'unknown')}", flush=True)
+    if not job_status.get("done"):
+        return None
+    if job_status.get("error"):
+        raise error_cls(f"{name}: {job_status['error'].get('message', 'batch failed')}")
+    return CollectedBatch(
+        state=state,
+        rows=(row for row in results(api_key, job_status) if "error" not in row),
+    )

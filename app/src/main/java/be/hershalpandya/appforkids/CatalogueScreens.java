@@ -19,8 +19,7 @@ final class CatalogueScreens {
   private final Context context;
   private final ScreenHost host;
   private final Views views;
-  private final ProfileScreens profileScreens;
-  private final GameScreens gameScreens;
+  private final Dialogs dialogs;
   private final Look.Palette c = Look.COLORS;
   private CatalogueFilter filter = CatalogueFilter.ALL;
 
@@ -33,24 +32,18 @@ final class CatalogueScreens {
     this.filter = filter;
   }
 
-  CatalogueScreens(
-      Context context,
-      ScreenHost host,
-      Views views,
-      ProfileScreens profileScreens,
-      GameScreens gameScreens) {
+  CatalogueScreens(Context context, ScreenHost host, Views views, Dialogs dialogs) {
     this.context = context;
     this.host = host;
     this.views = views;
-    this.profileScreens = profileScreens;
-    this.gameScreens = gameScreens;
+    this.dialogs = dialogs;
   }
 
   void renderCatalogue(LinearLayout content) {
     host.speakers().add(views.heading(content, context.getString(R.string.games), 38), "games");
     if (host.selectedChild() != null) {
       if (!host.localData().resultsReadable() || !host.localData().progressReadable())
-        profileScreens.recoveryButton(content);
+        dialogs.recoveryButton(content, host.localData(), host::render);
     }
     // The active filters show in the button itself (#238), so the first games stay on screen.
     List<String> active = new ArrayList<>();
@@ -197,7 +190,7 @@ final class CatalogueScreens {
                       this::clearFilters),
                   "clear-filters");
         }
-        gameScreens.catalogueButton(content);
+        BoardChrome.addCatalogueButton(context, host, views, content);
         break;
       case FILTER_YEAR:
         host.speakers().add(views.heading(content, context.getString(R.string.year), 38), "year");

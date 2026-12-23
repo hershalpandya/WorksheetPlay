@@ -132,8 +132,7 @@ final class GameScreens {
     renderQuestionVisuals(task, question);
 
     // Before a try it shows what the question is worth, after one what it is worth or won.
-    new PointsCard(context, views, this, answers)
-        .show(round.pointsLine(), R.plurals.question_points);
+    new PointsCard(context, views, answers).show(round.pointsLine(), R.plurals.question_points);
 
     if (!round.isAnswered()) {
       boolean stacked = stackedChoices(question);
@@ -149,8 +148,7 @@ final class GameScreens {
                   if (host.screen() != Screen.ROUND || host.round() != round || round.isAnswered())
                     return;
                   // A wrong choice tried before costs nothing: the child may have tapped twice.
-                  if (!round.answer(choice)) return;
-                  host.recordMove();
+                  if (!host.answer(choice)) return;
                   host.render(true);
                   host.readAnswer(
                       round.isAnswered(),
@@ -185,10 +183,8 @@ final class GameScreens {
                     if (host.screen() != Screen.ROUND
                         || host.round() != round
                         || !round.isAnswered()) return;
-                    if (round.advanceToNextQuestion()) {
-                      host.recordMove();
-                      host.show(Screen.ROUND);
-                    } else host.showEnd();
+                    if (host.advance()) host.show(Screen.ROUND);
+                    else host.showEnd();
                   }),
               last ? "finish" : "next");
     }
@@ -201,7 +197,7 @@ final class GameScreens {
       GamePresentation presentation = question.choicePresentation(i);
       if (question.choices.get(i).length() > 4
           || presentation.symbol() != 0
-          || hasApprovedClip(presentation, question.choices.get(i))) {
+          || host.readAloud().hasApprovedClip(presentation, question.choices.get(i))) {
         return true;
       }
     }
@@ -239,7 +235,7 @@ final class GameScreens {
         views.withSymbol(
             views.makeButton(
                 context.getString(R.string.previous_question),
-                navigationSize(),
+                BoardChrome.navigationSize(context),
                 false,
                 () -> {
                   if (host.screen() == Screen.ROUND) host.review(previous);
@@ -261,17 +257,10 @@ final class GameScreens {
     LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
     params.setMarginEnd(views.dp(12));
     row.addView(back, params);
-    Button catalogue = catalogue();
+    Button catalogue = BoardChrome.catalogueButton(context, host, views);
     row.addView(catalogue, new LinearLayout.LayoutParams(0, -2, 1));
     host.speakers().add(back, "previous-question");
     host.speakers().add(catalogue, "back-to-catalogue");
-  }
-
-  private int navigationSize() {
-    return context.getResources().getConfiguration().screenWidthDp <= 1000
-            && context.getResources().getConfiguration().fontScale >= 1.5f
-        ? 16
-        : 20;
   }
 
   /**
@@ -290,7 +279,7 @@ final class GameScreens {
     present(views.heading(task, question.prompt, 34), question.presentation("prompt"));
     renderQuestionVisuals(task, question);
 
-    new PointsCard(context, views, this, answers)
+    new PointsCard(context, views, answers)
         .show(round.reviewedPointsLine(position), R.plurals.question_points);
     boolean stacked = stackedChoices(question);
     LinearLayout choices = choiceList(answers, stacked);
@@ -333,27 +322,6 @@ final class GameScreens {
   }
 
   /**
-   * The points card's words (#125), with {@code atStakePlural} naming the question's or pair's
-   * value.
-   */
-  String pointsText(PointsLine line, int atStakePlural) {
-    switch (line.kind()) {
-      case AT_STAKE:
-        return context
-            .getResources()
-            .getQuantityString(
-                atStakePlural, line.points(), line.points(), line.score(), line.maximum());
-      case WON:
-        return context
-            .getResources()
-            .getQuantityString(
-                R.plurals.points_won, line.points(), line.points(), line.score(), line.maximum());
-      default:
-        return context.getString(R.string.score_so_far, line.score(), line.maximum());
-    }
-  }
-
-  /**
    * Shrinks every tile together, a step at a time, while a word would break across two lines («
    * commence-r » on a phone). It checks after every layout of the board, so the « ● » on a chosen
    * word is fitted too. The text stays at least 16sp.
@@ -377,11 +345,6 @@ final class GameScreens {
 
   private static String feedbackRole(boolean correct) {
     return correct ? "correctFeedback" : "retryFeedback";
-  }
-
-  boolean hasApprovedClip(GamePresentation presentation, String text) {
-    return presentation.clip() != null
-        && host.readAloud().canPlay(List.of(new ReadAloudPlayer.Clip(presentation.clip(), text)));
   }
 
   void present(TextView text, GamePresentation presentation) {
@@ -418,20 +381,8 @@ final class GameScreens {
   }
 
   /** The way out of a game, set well apart from the answers above it (R5). */
-  void catalogueButton(LinearLayout content) {
-    Button back = catalogue();
-    views.add(content, back, 40);
-    host.speakers().add(back, "back-to-catalogue");
-  }
-
-  private Button catalogue() {
-    return views.withSymbol(
-        views.makeButton(
-            context.getString(R.string.back_to_catalogue),
-            navigationSize(),
-            false,
-            () -> host.show(Screen.CATALOGUE)),
-        R.drawable.symbol_back);
+  private void catalogueButton(LinearLayout content) {
+    BoardChrome.addCatalogueButton(context, host, views, content);
   }
 
   /**

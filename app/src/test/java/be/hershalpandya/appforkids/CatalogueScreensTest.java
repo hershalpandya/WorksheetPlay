@@ -27,9 +27,7 @@ public final class CatalogueScreensTest {
   @Rule public final TestHooks hooks = new TestHooks();
 
   private static CatalogueScreens screens(ScreenRig rig) {
-    ProfileScreens profile = new ProfileScreens(rig.activity, rig.host, rig.views, rig.dialogs);
-    GameScreens game = new GameScreens(rig.activity, rig.host, rig.views, rig.pictures);
-    return new CatalogueScreens(rig.activity, rig.host, rig.views, profile, game);
+    return new CatalogueScreens(rig.activity, rig.host, rig.views, rig.dialogs);
   }
 
   @Test

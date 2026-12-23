@@ -9,8 +9,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from android_screen import spaced  # noqa: E402
 from app_registry import registry  # noqa: E402
+from installed_app import spaced  # noqa: E402
 from play_games import (  # noqa: E402
     ClipBook,
     Focus,

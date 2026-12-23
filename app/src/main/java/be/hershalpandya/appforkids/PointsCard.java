@@ -18,17 +18,15 @@ import android.widget.TextView;
 final class PointsCard {
   private final Context context;
   private final Views views;
-  private final GameScreens gameScreens;
   private final Look.Palette c = Look.COLORS;
   final LinearLayout card;
   private final TextView won;
   private final ImageView[] tokens = new ImageView[2];
   private final TextView score;
 
-  PointsCard(Context context, Views views, GameScreens gameScreens, LinearLayout parent) {
+  PointsCard(Context context, Views views, LinearLayout parent) {
     this.context = context;
     this.views = views;
-    this.gameScreens = gameScreens;
     card = views.card(parent, c.surface());
     // It shows on every round screen, so on a short one, such as a zoomed tablet, it is lower to
     // keep the last row of words on the first screen (#285).
@@ -96,6 +94,27 @@ final class PointsCard {
             ? context.getString(R.string.points_gain, line.points())
             : context.getString(R.string.points_none));
     score.setText(context.getString(R.string.points_score, line.score(), line.maximum()));
-    card.setContentDescription(gameScreens.pointsText(line, atStakePlural));
+    card.setContentDescription(pointsText(line, atStakePlural));
+  }
+
+  /**
+   * The points card's words (#125), with {@code atStakePlural} naming the question's or pair's
+   * value.
+   */
+  private String pointsText(PointsLine line, int atStakePlural) {
+    switch (line.kind()) {
+      case AT_STAKE:
+        return context
+            .getResources()
+            .getQuantityString(
+                atStakePlural, line.points(), line.points(), line.score(), line.maximum());
+      case WON:
+        return context
+            .getResources()
+            .getQuantityString(
+                R.plurals.points_won, line.points(), line.points(), line.score(), line.maximum());
+      default:
+        return context.getString(R.string.score_so_far, line.score(), line.maximum());
+    }
   }
 }
