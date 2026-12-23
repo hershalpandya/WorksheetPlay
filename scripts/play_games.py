@@ -351,6 +351,17 @@ def choices_shown(
     return shown
 
 
+def questions_shown(
+    game: dict[str, Any], questions: Iterable[int], labels: set[str], descriptions: set[str]
+) -> list[tuple[int, int]]:
+    """The (question, form index) pairs on the screen, out of the questions it can be."""
+    return [
+        (question, index)
+        for question in questions
+        for index in choices_shown(question_forms(game, question), labels, descriptions)
+    ]
+
+
 def sets_shown(game: dict[str, Any], labels: set[str]) -> list[int]:
     """Indexes of the board sets whose words are all on the screen, telling equal boards apart."""
     wanted = ("left", "right") if game["type"] == "matching" else ("text",)
@@ -971,12 +982,13 @@ class Player:
 
     # --- one round of each kind --------------------------------------------------------------
 
-    def shown_form(self, question: int, snap: Snap) -> tuple[int, Snap]:
-        """Which form of the question is on the screen, scrolling to see all of it if needed."""
-        forms = question_forms(self.game, question)
+    def shown_form(
+        self, position: int, questions: Sequence[int], snap: Snap
+    ) -> tuple[FormId, Snap]:
+        """Which form of these questions is on the screen, scrolling to see all of it if needed."""
         deadline = time.monotonic() + 25
         attempt = 0
-        shown = choices_shown(forms, snap.texts, snap.descriptions)
+        shown = questions_shown(self.game, questions, snap.texts, snap.descriptions)
         while len(shown) != 1 and time.monotonic() < deadline:
             attempt += 1
             if attempt % 4 == 0:
@@ -985,23 +997,27 @@ class Player:
                 time.sleep(0.3)
                 snap = self.look(fresh=True)
                 texts, descriptions = snap.texts, snap.descriptions
-            shown = choices_shown(forms, texts, descriptions)
+            shown = questions_shown(self.game, questions, texts, descriptions)
         if len(shown) != 1:
-            self.shot(f"PROBLEM-question-{question}")
-            raise GameAborted(f"question {question}: {len(shown)} forms match the screen")
-        return shown[0], snap
+            self.shot(f"PROBLEM-question-{position}")
+            raise GameAborted(f"question {position}: {len(shown)} forms match the screen")
+        return FormId(*shown[0]), snap
 
     def play_choices(self, number: int) -> RoundResult:
         game, ui, smoke = self.game, self.ui, self.smoke
         count = len(game["questions"])
         maximum, score = maximum_score(count), 0
         seen: list[str] = []
-        for question in range(1, count + 1):
-            snap = self.settle([ui.text("question_progress", question, count)], seconds=20)
-            self.verify("progress", snap, [ui.text("question_progress", question, count)])
-            index, snap = self.shown_form(question, snap)
+        left = list(range(1, count + 1))
+        for position in range(1, count + 1):
+            snap = self.settle([ui.text("question_progress", position, count)], seconds=20)
+            self.verify("progress", snap, [ui.text("question_progress", position, count)])
+            # A shuffled game asks its questions in any order, each once a round.
+            possible = left if game.get("questionOrder") == "shuffled" else left[:1]
+            shown, snap = self.shown_form(position, possible, snap)
+            question, index, label = shown.question, shown.index, shown.label
+            left.remove(question)
             form = question_forms(game, question)[index]
-            label = FormId(question, index).label
             seen.append(label)
             thorough = self.focus.thorough(question, index)
             self.use(form)
@@ -1034,7 +1050,7 @@ class Player:
                 self.shot(f"{name}-3right")
                 self.expect_silence(f"{label} correct answer", seconds=1.0)
                 self.tap_and_hear([form["correctFeedback"]], f"{label} correct feedback", snap)
-            smoke.tap(ui.text("next" if question < count else "finish"))
+            smoke.tap(ui.text("next" if position < count else "finish"))
         return RoundResult(seen, score, maximum)
 
     def shown_set(self) -> int:

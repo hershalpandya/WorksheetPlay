@@ -12,7 +12,7 @@ hashes in `media-sha256.json`. Release staging checks both source and packaged m
 hashes. Removing an archived definition
 can discard a child's saved place, including when a family skips intermediate updates. The one exception: when a game is
 rewritten because its text matches a third-party source, its archived revisions are removed and the
-replaced revision is not archived ([content provenance](../content-provenance.md#open-items)).
+replaced revision is not archived ([content provenance](../content-provenance.md#later-rewrites)).
 
 ## Branches and commits
 

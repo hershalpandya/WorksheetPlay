@@ -38,6 +38,7 @@ from play_games import (  # noqa: E402
     plain,
     proves_clip,
     question_forms,
+    questions_shown,
     resolve_game_path,
     sets_shown,
     slot_points,
@@ -400,6 +401,26 @@ class ScreenMatchingTest(unittest.TestCase):
                     descriptions = {picture["description"]} if picture else set()
                     with self.subTest(game=game["id"], form=FormId(number, index).label):
                         self.assertIn(index, choices_shown(forms, labels, descriptions))
+                        checked += 1
+        self.assertGreater(checked, 0)
+
+    def test_a_shuffled_question_is_told_apart_from_all_the_others(self) -> None:
+        checked = 0
+        for path in sorted((PETITS_PAS.assets / "games").glob("*.json")):
+            game = json.loads(path.read_text(encoding="utf-8"))
+            if game.get("questionOrder") != "shuffled" or game["type"] != "tap-to-choose":
+                continue
+            numbers = range(1, len(game["questions"]) + 1)
+            for number in numbers:
+                for index, form in enumerate(question_forms(game, number)):
+                    labels = {
+                        spaced(t) for t in (form["prompt"], *form["choices"], *form["visualRows"])
+                    }
+                    picture = form.get("picture")
+                    descriptions = {picture["description"]} if picture else set()
+                    found = questions_shown(game, numbers, labels, descriptions)
+                    with self.subTest(game=game["id"], form=FormId(number, index).label):
+                        self.assertEqual({number}, {question for question, _ in found})
                         checked += 1
         self.assertGreater(checked, 0)
 
