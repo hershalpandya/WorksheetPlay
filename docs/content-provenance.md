@@ -16,7 +16,7 @@ Read-aloud audio is Gemini-generated. Game text was written with Gemini, Codex a
 
 | Content                                                                                                                                           | Where it comes from                                                                                                                                                   | Status                                                                                                                                                         |
 | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Petits Pas `sens-figure-mots`, `sens-figure-decouvrir`, `sens-figure-expressions-1`, `sens-figure-expressions-2`, `sens-figure-je-me-teste`       | A workbook page plus web lessons (pull request 196). Several sentences and exercise items match the page.                                                             | **Open.** To be rewritten; archived revisions to be removed.                                                                                                   |
+| Petits Pas `sens-figure-mots`, `sens-figure-decouvrir`, `sens-figure-expressions-1`, `sens-figure-expressions-2`, `sens-figure-je-me-teste`       | A workbook page plus web lessons (pull request 196). Several sentences and exercise items match the page.                                                             | Rewritten (issue 190); archived revisions removed. The common idioms stay (see below).                                                                         |
 | Petits Pas `ecrire-et-decouper-les-fractions`, `partager-et-comparer-les-parts`                                                                   | Photographed worksheet pages (pull request 86). Several questions followed the pages, such as the halving chain.                                                      | Rewritten (issue 190); archived revisions removed. The ports in Kleine Stapjes and Little Steps were removed ([ADR 0015](adr/0015-keep-two-apps-as-stubs.md)). |
 | Little Steps `opposite-words`                                                                                                                     | Starter game. Its hints reused example sentences from an NCERT textbook.                                                                                              | Rewritten. Hints rewritten (issue 190); archived revisions removed.                                                                                            |
 | `les-fractions-autour-de-moi`, `l-atelier-des-fractions` in all three apps                                                                        | Photographed worksheet pages (pull request 86). Those pages are no longer on disk, so they cannot be compared. The questions read as original.                        | Kept. Unverifiable.                                                                                                                                            |
@@ -27,11 +27,20 @@ Read-aloud audio is Gemini-generated. Game text was written with Gemini, Codex a
 | Petits Pas `heure-1-les-deux-aiguilles` to `heure-8-l-heure-dans-la-journee`                                                                      | Researched topic: the FWB mathematics référentiel and the French cycle 2 programme, plus didactics papers. No worksheet was used. The clocks are code-drawn diagrams. | Original.                                                                                                                                                      |
 | Kleine Stapjes `splitsen-en-optellen-tot-10`, `tel-en-koppel`; Little Steps `tens-and-ones`                                                       | Starter games, researched or drawn from an original family worksheet.                                                                                                 | Original.                                                                                                                                                      |
 
+## Idioms
+
+An idiom such as « avoir la tête dans les nuages » is common language, not a page's own text. The
+maintainer decided on 22 December 2026 that games may teach the same idioms as a source page. The
+sentences around them, the way they are tested and the way they are presented must be original.
+
+## Later rewrites
+
+Rewrite any game found to match a source through the create-game skill (_Rewrite from photos_), and
+remove its archived revisions from the app's `game-archives` folder in the same change. A child who
+is partway through that game restarts it, and no matching text stays in the APK.
+
 ## Open items
 
-- Rewrite the open games above through the create-game skill (_Rewrite from photos_). When each
-  rewrite lands, remove that game's archived revisions from the app's `game-archives` folder. A child
-  who is partway through one of those games restarts it, and no matching text stays in the APK.
 - Get a short lawyer review before the first public release.
 
 ## Keeping it clean
