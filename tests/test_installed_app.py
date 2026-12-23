@@ -1,5 +1,6 @@
 """Tests for InstalledApp through its interface with an injected fake adb runner."""
 
+import io
 import json
 import subprocess
 import sys
@@ -8,7 +9,9 @@ import time
 import unittest
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -20,6 +23,7 @@ from installed_app import (  # noqa: E402
     spaced,
     verify_apk_assets,
 )
+from screen_reader import ReaderError, ScreenReader  # noqa: E402
 
 DIALOG = ET.fromstring(
     '<hierarchy rotation="0"><node text="System UI isn\'t responding" package="android" />'
@@ -27,6 +31,23 @@ DIALOG = ET.fromstring(
     ' clickable="true" bounds="[736,820][1824,916]" /></hierarchy>'
 )
 APP_XML = '<?xml version="1.0"?><hierarchy rotation="0"><node text="Petits Pas" package="app" /></hierarchy>'
+
+
+class FakeReader(ScreenReader):
+    """A running helper that answers from a list instead of a device."""
+
+    def __init__(self, answers: list[str | None | ReaderError]) -> None:
+        self.answers = answers
+        self.closed = False
+
+    def read(self) -> str | None:
+        answer = self.answers.pop(0)
+        if isinstance(answer, ReaderError):
+            raise answer
+        return answer
+
+    def close(self) -> None:
+        self.closed = True
 
 
 def focus_on(package: str) -> str:
@@ -89,6 +110,42 @@ class InstalledAppTest(unittest.TestCase):
         before = time.monotonic()
         driver.tap("Jouer")
         self.assertGreaterEqual(driver.tapped_at or 0.0, before)
+
+    def test_screens_come_from_the_running_reader(self) -> None:
+        driver, calls = make_driver()
+        reader = FakeReader([APP_XML, None])
+        with (
+            mock.patch.object(ScreenReader, "start", return_value=reader),
+            driver.persistent_reader(),
+        ):
+            self.assertIsNotNone(driver.read_hierarchy(fresh=True))
+            self.assertIsNone(driver.read_hierarchy(fresh=True))
+        self.assertEqual([], calls)
+        self.assertTrue(reader.closed)
+
+    def test_a_reader_that_stops_gives_way_to_uiautomator_dump(self) -> None:
+        driver, calls = make_driver(lambda args: APP_XML)
+        reader = FakeReader([ReaderError("gone")])
+        with (
+            mock.patch.object(ScreenReader, "start", return_value=reader),
+            driver.persistent_reader(),
+            redirect_stdout(io.StringIO()) as said,
+        ):
+            self.assertIsNotNone(driver.read_hierarchy(fresh=True))
+            self.assertTrue(reader.closed)
+            driver.read_hierarchy(fresh=True)
+        self.assertEqual(2, len(calls))
+        self.assertIn("gone", said.getvalue())
+
+    def test_a_reader_that_cannot_start_leaves_uiautomator_dump(self) -> None:
+        driver, calls = make_driver(lambda args: APP_XML)
+        with (
+            mock.patch.object(ScreenReader, "start", side_effect=ReaderError("no d8")),
+            redirect_stdout(io.StringIO()),
+            driver.persistent_reader(),
+        ):
+            self.assertIsNotNone(driver.read_hierarchy(fresh=True))
+        self.assertEqual(1, len(calls))
 
     def test_spaced_and_parse_bounds(self) -> None:
         self.assertEqual(spaced("a\u00a0b\u202fc"), "a b c")
