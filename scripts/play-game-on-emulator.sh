@@ -31,9 +31,17 @@ python3 -u scripts/play_games.py "${options[@]}" -- "$PLAY_GAME" 2>&1 | tee "$re
 echo "Wall time: emulator ready after $((booted - started)) s, play $((SECONDS - booted)) s" |
     tee -a "$reports/play.log"
 
-# Full-size screenshots are slow to download and too large to read.
-if command -v mogrify > /dev/null; then
-    find "$reports/play" -name '*.png' -exec mogrify -resize '1000x1000>' {} + ||
-        echo 'Some screenshots stayed at full size.' >&2
-fi
+# Full-size screenshots are slow to download and too large to read. Pillow is in the locked tools.
+uv run --locked python - "$reports/play" <<'PYTHON' || echo 'Some screenshots stayed at full size.' >&2
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+for path in Path(sys.argv[1]).rglob("*.png"):
+    with Image.open(path) as image:
+        small = image.convert("RGB")
+    small.thumbnail((1000, 1000))
+    small.save(path, optimize=True)
+PYTHON
 exit "$result"
