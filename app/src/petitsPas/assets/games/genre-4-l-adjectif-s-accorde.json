@@ -1,0 +1,1736 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "genre-4-l-adjectif-s-accorde",
+  "revision": 1,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "Masculin ou féminin 4 : l’adjectif s’accorde",
+  "objective": "Accorder l’adjectif avec le nom, au masculin et au féminin.",
+  "instructions": "Un nom est masculin, comme « un tapis », ou féminin, comme « une table ». L’adjectif s’accorde avec le nom. Lis bien, puis touche la bonne réponse.",
+  "workedExample": "Exemple : « un tapis rond », mais « une table ronde ». À la fin de « ronde », on entend le d.",
+  "completionMessage": "Bravo, tu as accordé les adjectifs avec les noms !",
+  "questionOrder": "shuffled",
+  "vocabularyVersion": 9,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["masculine-feminine"]
+    }
+  ],
+  "story": {
+    "intro": "Je prépare des étiquettes, mais les adjectifs sont mélangés. Cherchons ceux qui vont avec les noms.",
+    "ending": "Nous avons accordé les adjectifs avec les noms. Les étiquettes sont prêtes."
+  },
+  "questions": [
+    {
+      "prompt": "« La valise est … . » Quel adjectif va à la place des points ?",
+      "visualRows": [],
+      "choices": ["lourd", "lourde", "petit"],
+      "answer": "lourde",
+      "correctFeedback": "Oui ! « La valise est lourde. » Tu as accordé l’adjectif au féminin.",
+      "retryFeedback": "Dis « la valise est » avec chaque adjectif et écoute la fin.",
+      "variations": [
+        {
+          "prompt": "« La grenouille est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["vert", "gris", "verte"],
+          "answer": "verte",
+          "correctFeedback": "Oui ! « La grenouille est verte. » Tu as accordé l’adjectif au féminin.",
+          "retryFeedback": "Dis « la grenouille est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7e29bb365d"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-6db985cef2"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7078bc6047"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-6a103aecbd"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-d1637253d0"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-bb9e122e93"
+            }
+          }
+        },
+        {
+          "prompt": "« La souris est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["gris", "grise", "grand"],
+          "answer": "grise",
+          "correctFeedback": "Oui ! « La souris est grise. » Tu as accordé l’adjectif au féminin.",
+          "retryFeedback": "Dis « la souris est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-393a0fa526"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-30fb7c7229"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-999b8cca4a"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-d1637253d0"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-059a3a3094"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4361cc01e6"
+            }
+          }
+        },
+        {
+          "prompt": "« La fenêtre est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["grand", "content", "grande"],
+          "answer": "grande",
+          "correctFeedback": "Oui ! « La fenêtre est grande. » Tu as accordé l’adjectif au féminin.",
+          "retryFeedback": "Dis « la fenêtre est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-2c7889e2de"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-326307ee97"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-24d638e749"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4361cc01e6"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-ed7002b439"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-34ca6bb103"
+            }
+          }
+        },
+        {
+          "prompt": "« La fille est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["content", "contente", "vert"],
+          "answer": "contente",
+          "correctFeedback": "Oui ! « La fille est contente. » Tu as accordé l’adjectif au féminin.",
+          "retryFeedback": "Dis « la fille est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-8173fe82f6"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-0430b1ad74"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-183e9e859a"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-ed7002b439"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-636af6a01f"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-6a103aecbd"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-8279ff6ec4"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-8296f1f1be"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-f7248b0e8f"
+        },
+        "choice-1": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-a01cfb943d"
+        },
+        "choice-2": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-630679245e"
+        },
+        "choice-3": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-8e3cefcb3c"
+        }
+      }
+    },
+    {
+      "prompt": "« Le sac est … . » Quel adjectif va à la place des points ?",
+      "visualRows": [],
+      "choices": ["lourde", "verte", "lourd"],
+      "answer": "lourd",
+      "correctFeedback": "Oui ! « Le sac est lourd. » Tu as accordé l’adjectif au masculin.",
+      "retryFeedback": "Dis « le sac est » avec chaque adjectif et écoute la fin.",
+      "variations": [
+        {
+          "prompt": "« Le crayon est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["vert", "verte", "petite"],
+          "answer": "vert",
+          "correctFeedback": "Oui ! « Le crayon est vert. » Tu as accordé l’adjectif au masculin.",
+          "retryFeedback": "Dis « le crayon est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a75ce3192d"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-73389dcd2b"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-66ccfdb7d4"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-6a103aecbd"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-bb9e122e93"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-9d11836c4f"
+            }
+          }
+        },
+        {
+          "prompt": "« Le chat est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["grise", "grande", "gris"],
+          "answer": "gris",
+          "correctFeedback": "Oui ! « Le chat est gris. » Tu as accordé l’adjectif au masculin.",
+          "retryFeedback": "Dis « le chat est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7b26bb7db6"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-af4f8ecbf4"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-ebb062e2fa"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-059a3a3094"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-34ca6bb103"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-d1637253d0"
+            }
+          }
+        },
+        {
+          "prompt": "« Le camion est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["grand", "grande", "lourde"],
+          "answer": "grand",
+          "correctFeedback": "Oui ! « Le camion est grand. » Tu as accordé l’adjectif au masculin.",
+          "retryFeedback": "Dis « le camion est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-56fad94c61"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-077aab6c64"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-eeb24ad643"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4361cc01e6"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-34ca6bb103"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-630679245e"
+            }
+          }
+        },
+        {
+          "prompt": "« Le garçon est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["contente", "grise", "content"],
+          "answer": "content",
+          "correctFeedback": "Oui ! « Le garçon est content. » Tu as accordé l’adjectif au masculin.",
+          "retryFeedback": "Dis « le garçon est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-c0b198d734"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-582d049d6d"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-2b70c1996d"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-636af6a01f"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-059a3a3094"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-ed7002b439"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-9be6ca8883"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-a844c09218"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-ccd13ac3f7"
+        },
+        "choice-1": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-630679245e"
+        },
+        "choice-2": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-bb9e122e93"
+        },
+        "choice-3": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-a01cfb943d"
+        }
+      }
+    },
+    {
+      "prompt": "« un renard peureux » devient « une renarde … ». Quel adjectif va à la place des points ?",
+      "visualRows": [],
+      "choices": ["peureuse", "peureux", "joyeuse"],
+      "answer": "peureuse",
+      "correctFeedback": "Oui ! On dit « une renarde peureuse ». Tu as mis l’adjectif au féminin.",
+      "retryFeedback": "Garde le même adjectif que dans « un renard peureux » et mets-le au féminin.",
+      "variations": [
+        {
+          "prompt": "« un tigre paresseux » devient « une tigresse … ». Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["paresseux", "paresseuse", "curieuse"],
+          "answer": "paresseuse",
+          "correctFeedback": "Oui ! On dit « une tigresse paresseuse ». Tu as mis l’adjectif au féminin.",
+          "retryFeedback": "Garde le même adjectif que dans « un tigre paresseux » et mets-le au féminin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-45064d4cde"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-559315c3ca"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-c375693721"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-fbc68c9a8f"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-1bbdcdbde8"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-08c2ded63f"
+            }
+          }
+        },
+        {
+          "prompt": "« un lapin curieux » devient « une lapine … ». Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["curieuse", "curieux", "peureuse"],
+          "answer": "curieuse",
+          "correctFeedback": "Oui ! On dit « une lapine curieuse ». Tu as mis l’adjectif au féminin.",
+          "retryFeedback": "Garde le même adjectif que dans « un lapin curieux » et mets-le au féminin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-e7fa996651"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-390ef81884"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7d6df94a9c"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-08c2ded63f"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-629b03a4d8"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-b07b3dcd1e"
+            }
+          }
+        },
+        {
+          "prompt": "« un prince généreux » devient « une princesse … ». Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["généreux", "généreuse", "courageuse"],
+          "answer": "généreuse",
+          "correctFeedback": "Oui ! On dit « une princesse généreuse ». Tu as mis l’adjectif au féminin.",
+          "retryFeedback": "Garde le même adjectif que dans « un prince généreux » et mets-le au féminin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-952633afa3"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-c49497c5fe"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-e5e236a64b"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a73abedfe7"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-61b14b3fc9"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-64ec48445e"
+            }
+          }
+        },
+        {
+          "prompt": "« un roi heureux » devient « une reine … ». Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["heureuse", "heureux", "généreuse"],
+          "answer": "heureuse",
+          "correctFeedback": "Oui ! On dit « une reine heureuse ». Tu as mis l’adjectif au féminin.",
+          "retryFeedback": "Garde le même adjectif que dans « un roi heureux » et mets-le au féminin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-3f83b9c288"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-3bb0cd8e2d"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-1799215216"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-c6784887df"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a42d3e322b"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-61b14b3fc9"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-bb02ff7c2a"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-f85ee5dba6"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-7da82ee8a7"
+        },
+        "choice-1": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-b07b3dcd1e"
+        },
+        "choice-2": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-a53763b884"
+        },
+        "choice-3": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-9c16d36637"
+        }
+      }
+    },
+    {
+      "prompt": "« une … verte ». Quel nom va à la place des points ?",
+      "visualRows": [],
+      "choices": ["pomme", "ballon", "cartable"],
+      "answer": "pomme",
+      "correctFeedback": "Oui ! On dit « une pomme verte ». Tu as trouvé le nom féminin.",
+      "retryFeedback": "Dis chaque nom avec « un », puis avec « une ».",
+      "variations": [
+        {
+          "prompt": "« une … grise ». Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["chat", "souris", "nuage"],
+          "answer": "souris",
+          "correctFeedback": "Oui ! On dit « une souris grise ». Tu as trouvé le nom féminin.",
+          "retryFeedback": "Dis chaque nom avec « un », puis avec « une ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-02ea92ce9f"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-fbf0bc7886"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-60bbb241d0"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-31e06f7d89"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-314b005120"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-79947181bf"
+            }
+          }
+        },
+        {
+          "prompt": "« une … lourde ». Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["sac", "carton", "valise"],
+          "answer": "valise",
+          "correctFeedback": "Oui ! On dit « une valise lourde ». Tu as trouvé le nom féminin.",
+          "retryFeedback": "Dis chaque nom avec « un », puis avec « une ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-2a625cdc71"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-cabae7b60f"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-60bbb241d0"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-162bd1e67d"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-94741ea49e"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-e00f4b8b12"
+            }
+          }
+        },
+        {
+          "prompt": "« une … contente ». Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["fille", "garçon", "papa"],
+          "answer": "fille",
+          "correctFeedback": "Oui ! On dit « une fille contente ». Tu as trouvé le nom féminin.",
+          "retryFeedback": "Dis chaque nom avec « un », puis avec « une ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-c140ee8300"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-52bb99af9d"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-60bbb241d0"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-23588f8327"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-9da7acd3f8"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-58cc618151"
+            }
+          }
+        },
+        {
+          "prompt": "« une … méchante ». Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["loup", "sorcière", "dragon"],
+          "answer": "sorcière",
+          "correctFeedback": "Oui ! On dit « une sorcière méchante ». Tu as trouvé le nom féminin.",
+          "retryFeedback": "Dis chaque nom avec « un », puis avec « une ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-f7f7db02a7"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-135ca25ee9"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-60bbb241d0"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-16f5551f70"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-ddf613e182"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a9c43be948"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-4f92e1c437"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-b4c265b08c"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-60bbb241d0"
+        },
+        "choice-1": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-9169bf3e50"
+        },
+        "choice-2": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-371be57697"
+        },
+        "choice-3": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-622ffabe54"
+        }
+      }
+    },
+    {
+      "prompt": "Quel adjectif ne change pas au féminin ?",
+      "visualRows": [],
+      "choices": ["vert", "rouge", "petit"],
+      "answer": "rouge",
+      "correctFeedback": "Oui ! Il est rouge, elle est rouge. Tu as trouvé l’adjectif qui ne change pas.",
+      "retryFeedback": "Avec chaque adjectif, dis « il est », puis « elle est ». Lequel reste pareil ?",
+      "variations": [
+        {
+          "prompt": "Quel adjectif ne change pas au féminin ?",
+          "visualRows": [],
+          "choices": ["gris", "grand", "jaune"],
+          "answer": "jaune",
+          "correctFeedback": "Oui ! Il est jaune, elle est jaune. Tu as trouvé l’adjectif qui ne change pas.",
+          "retryFeedback": "Avec chaque adjectif, dis « il est », puis « elle est ». Lequel reste pareil ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4da52e6c46"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-9b9ac50e74"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7006659948"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-d1637253d0"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4361cc01e6"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-d0a127e3c2"
+            }
+          }
+        },
+        {
+          "prompt": "Quel adjectif ne change pas au féminin ?",
+          "visualRows": [],
+          "choices": ["triste", "content", "heureux"],
+          "answer": "triste",
+          "correctFeedback": "Oui ! Il est triste, elle est triste. Tu as trouvé l’adjectif qui ne change pas.",
+          "retryFeedback": "Avec chaque adjectif, dis « il est », puis « elle est ». Lequel reste pareil ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4da52e6c46"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-51d2727b88"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7006659948"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a3a9ad788c"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-ed7002b439"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a42d3e322b"
+            }
+          }
+        },
+        {
+          "prompt": "Quel adjectif ne change pas au féminin ?",
+          "visualRows": [],
+          "choices": ["lourd", "calme", "léger"],
+          "answer": "calme",
+          "correctFeedback": "Oui ! Il est calme, elle est calme. Tu as trouvé l’adjectif qui ne change pas.",
+          "retryFeedback": "Avec chaque adjectif, dis « il est », puis « elle est ». Lequel reste pareil ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4da52e6c46"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-e6e9aa2fa5"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7006659948"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a01cfb943d"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-d547547dee"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-d46861d253"
+            }
+          }
+        },
+        {
+          "prompt": "Quel adjectif ne change pas au féminin ?",
+          "visualRows": [],
+          "choices": ["doux", "long", "propre"],
+          "answer": "propre",
+          "correctFeedback": "Oui ! Il est propre, elle est propre. Tu as trouvé l’adjectif qui ne change pas.",
+          "retryFeedback": "Avec chaque adjectif, dis « il est », puis « elle est ». Lequel reste pareil ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4da52e6c46"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-1c250b618b"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7006659948"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-1b562db71e"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-fc66f021c6"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-889c89b25c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-4da52e6c46"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-a99882f4c2"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-7006659948"
+        },
+        "choice-1": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-6a103aecbd"
+        },
+        "choice-2": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-36d8324d1b"
+        },
+        "choice-3": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-8e3cefcb3c"
+        }
+      }
+    },
+    {
+      "prompt": "Quel est le féminin de l’adjectif « beau » ?",
+      "visualRows": [],
+      "choices": ["bonne", "basse", "belle"],
+      "answer": "belle",
+      "correctFeedback": "Oui ! « beau » devient « belle » au féminin. Tu as trouvé le bon féminin.",
+      "retryFeedback": "Essaie chaque mot avec « une fleur » : lequel veut dire « beau » ?",
+      "variations": [
+        {
+          "prompt": "Quel est le féminin de l’adjectif « vieux » ?",
+          "visualRows": [],
+          "choices": ["vieille", "vive", "verte"],
+          "answer": "vieille",
+          "correctFeedback": "Oui ! « vieux » devient « vieille » au féminin. Tu as trouvé le bon féminin.",
+          "retryFeedback": "Essaie chaque mot avec « une maison » : lequel veut dire « vieux » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-68eefd4279"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-52087d08c7"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7cd8671b45"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-c2d5f0584a"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-46fb981cfa"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-bb9e122e93"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le féminin de l’adjectif « gros » ?",
+          "visualRows": [],
+          "choices": ["grise", "grosse", "grande"],
+          "answer": "grosse",
+          "correctFeedback": "Oui ! « gros » devient « grosse » au féminin. Tu as trouvé le bon féminin.",
+          "retryFeedback": "Écoute bien chaque mot : lequel ressemble le plus à « gros » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-6b79142e3e"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-629e33d735"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-1d1bc1f8a1"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-059a3a3094"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-6629f0f7bd"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-34ca6bb103"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le féminin de l’adjectif « long » ?",
+          "visualRows": [],
+          "choices": ["lourde", "lente", "longue"],
+          "answer": "longue",
+          "correctFeedback": "Oui ! « long » devient « longue » au féminin. Tu as trouvé le bon féminin.",
+          "retryFeedback": "Essaie chaque mot avec « une corde » : lequel veut dire « long » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-63a2abc776"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-00abbd5194"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-3f5ad7e96b"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-630679245e"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-fd911bc981"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-95be775656"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le féminin de l’adjectif « doux » ?",
+          "visualRows": [],
+          "choices": ["douce", "rousse", "grosse"],
+          "answer": "douce",
+          "correctFeedback": "Oui ! « doux » devient « douce » au féminin. Tu as trouvé le bon féminin.",
+          "retryFeedback": "Essaie chaque mot avec « une écharpe » : lequel veut dire « doux » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-980e1f5428"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4239621035"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-77bf0e226a"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-9ad49d42b7"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-f4561cc1d4"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-6629f0f7bd"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-37c8af1966"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-0f7c9920a7"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-05b7b4275e"
+        },
+        "choice-1": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-9cbf0bf2ae"
+        },
+        "choice-2": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-9f18fd2fa0"
+        },
+        "choice-3": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-0fe7c9ef96"
+        }
+      }
+    },
+    {
+      "prompt": "« La poule est … . » Quel adjectif va à la place des points ?",
+      "visualRows": [],
+      "choices": ["peureuse", "peureux", "joyeux"],
+      "answer": "peureuse",
+      "correctFeedback": "Oui ! « La poule est peureuse. » Tu as accordé l’adjectif au féminin.",
+      "retryFeedback": "Dis « la poule est » avec chaque adjectif et écoute la fin.",
+      "variations": [
+        {
+          "prompt": "« Ma tante est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["joyeux", "joyeuse", "curieux"],
+          "answer": "joyeuse",
+          "correctFeedback": "Oui ! « Ma tante est joyeuse. » Tu as accordé l’adjectif au féminin.",
+          "retryFeedback": "Dis « ma tante est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-8236e1977b"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-0d8cb377e9"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-391587f4b5"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a4990bfdb3"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-9c16d36637"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-629b03a4d8"
+            }
+          }
+        },
+        {
+          "prompt": "« La girafe est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["curieux", "paresseux", "curieuse"],
+          "answer": "curieuse",
+          "correctFeedback": "Oui ! « La girafe est curieuse. » Tu as accordé l’adjectif au féminin.",
+          "retryFeedback": "Dis « la girafe est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-ae0c104595"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-3a109f5642"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-f95ee2d11c"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-629b03a4d8"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-fbc68c9a8f"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-08c2ded63f"
+            }
+          }
+        },
+        {
+          "prompt": "« Ma sœur est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["courageuse", "courageux", "généreux"],
+          "answer": "courageuse",
+          "correctFeedback": "Oui ! « Ma sœur est courageuse. » Tu as accordé l’adjectif au féminin.",
+          "retryFeedback": "Dis « ma sœur est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-472d4c24b3"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7a70412c8f"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-fa01d2758e"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-64ec48445e"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-dbc8018f09"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a73abedfe7"
+            }
+          }
+        },
+        {
+          "prompt": "« La tortue est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["paresseux", "paresseuse", "heureux"],
+          "answer": "paresseuse",
+          "correctFeedback": "Oui ! « La tortue est paresseuse. » Tu as accordé l’adjectif au féminin.",
+          "retryFeedback": "Dis « la tortue est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-cf55cdbb5a"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-5e9e21bce9"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-6e294d9910"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-fbc68c9a8f"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-1bbdcdbde8"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a42d3e322b"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-c30295b1f3"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-15c72391c2"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-89b2eec538"
+        },
+        "choice-1": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-b07b3dcd1e"
+        },
+        "choice-2": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-a53763b884"
+        },
+        "choice-3": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-a4990bfdb3"
+        }
+      }
+    },
+    {
+      "prompt": "« Le chapeau est … . » Quel adjectif va à la place des points ?",
+      "visualRows": [],
+      "choices": ["belle", "beau", "grosse"],
+      "answer": "beau",
+      "correctFeedback": "Oui ! « Le chapeau est beau. » Tu as accordé l’adjectif au masculin.",
+      "retryFeedback": "Dis « le chapeau est » avec chaque adjectif et écoute la fin.",
+      "variations": [
+        {
+          "prompt": "« Le banc est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["vieille", "longue", "vieux"],
+          "answer": "vieux",
+          "correctFeedback": "Oui ! « Le banc est vieux. » Tu as accordé l’adjectif au masculin.",
+          "retryFeedback": "Dis « le banc est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-e359eac34d"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-1549faf60c"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-d49c72a6b4"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-c2d5f0584a"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-95be775656"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-652b49a42f"
+            }
+          }
+        },
+        {
+          "prompt": "« Le ballon est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["gros", "grosse", "nouvelle"],
+          "answer": "gros",
+          "correctFeedback": "Oui ! « Le ballon est gros. » Tu as accordé l’adjectif au masculin.",
+          "retryFeedback": "Dis « le ballon est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-f86a8f7d55"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-424f8bfab0"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-e0db45bcdf"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-59208daf46"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-6629f0f7bd"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-828b8445a5"
+            }
+          }
+        },
+        {
+          "prompt": "« Le chemin est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["longue", "long", "douce"],
+          "answer": "long",
+          "correctFeedback": "Oui ! « Le chemin est long. » Tu as accordé l’adjectif au masculin.",
+          "retryFeedback": "Dis « le chemin est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-5b25b17bf2"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-d64d8eb543"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-dbc2f1b88b"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-95be775656"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-fc66f021c6"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-9ad49d42b7"
+            }
+          }
+        },
+        {
+          "prompt": "« Le coussin est … . » Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["douce", "vieille", "doux"],
+          "answer": "doux",
+          "correctFeedback": "Oui ! « Le coussin est doux. » Tu as accordé l’adjectif au masculin.",
+          "retryFeedback": "Dis « le coussin est » avec chaque adjectif et écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-6bff5c0a93"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-e92b5722bf"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-81c0130bd8"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-9ad49d42b7"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-c2d5f0584a"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-1b562db71e"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-6341f9dd18"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-dece268009"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-e60cc0c401"
+        },
+        "choice-1": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-0fe7c9ef96"
+        },
+        "choice-2": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-a6ac558e3c"
+        },
+        "choice-3": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-6629f0f7bd"
+        }
+      }
+    },
+    {
+      "prompt": "« un lapin léger » devient « une lapine … ». Quel adjectif va à la place des points ?",
+      "visualRows": [],
+      "choices": ["léger", "vive", "légère"],
+      "answer": "légère",
+      "correctFeedback": "Oui ! On dit « une lapine légère ». Tu as mis l’adjectif au féminin.",
+      "retryFeedback": "Garde le même adjectif que dans « un lapin léger » et mets-le au féminin.",
+      "variations": [
+        {
+          "prompt": "« un loup vif » devient « une louve … ». Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["vive", "vif", "légère"],
+          "answer": "vive",
+          "correctFeedback": "Oui ! On dit « une louve vive ». Tu as mis l’adjectif au féminin.",
+          "retryFeedback": "Garde le même adjectif que dans « un loup vif » et mets-le au féminin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-9185f05025"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-797d9f1937"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-066140ff54"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-46fb981cfa"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-835baa0162"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-145b2cf330"
+            }
+          }
+        },
+        {
+          "prompt": "« un garçon sportif » devient « une fille … ». Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["sportif", "sportive", "dernière"],
+          "answer": "sportive",
+          "correctFeedback": "Oui ! On dit « une fille sportive ». Tu as mis l’adjectif au féminin.",
+          "retryFeedback": "Garde le même adjectif que dans « un garçon sportif » et mets-le au féminin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-1013be52e4"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-478674a6e3"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7ba3d5887b"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-ee6a0604e2"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-466edef06f"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-6024952b6e"
+            }
+          }
+        },
+        {
+          "prompt": "« un roi actif » devient « une reine … ». Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["actif", "légère", "active"],
+          "answer": "active",
+          "correctFeedback": "Oui ! On dit « une reine active ». Tu as mis l’adjectif au féminin.",
+          "retryFeedback": "Garde le même adjectif que dans « un roi actif » et mets-le au féminin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-c8d698405a"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-5fb92ae4b3"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-9cd0feaf9b"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-92b2bce8d3"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-145b2cf330"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-9687961165"
+            }
+          }
+        },
+        {
+          "prompt": "« le dernier prince » devient « la … princesse ». Quel adjectif va à la place des points ?",
+          "visualRows": [],
+          "choices": ["dernière", "dernier", "sportive"],
+          "answer": "dernière",
+          "correctFeedback": "Oui ! On dit « la dernière princesse ». Tu as mis l’adjectif au féminin.",
+          "retryFeedback": "Garde le même adjectif que dans « le dernier prince » et mets-le au féminin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-e9c7c6321e"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-342cfb5bca"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-55b6f319a5"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-6024952b6e"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-fe23d0ab0c"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-466edef06f"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-6920f3de32"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-10c0b0a726"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-1b99aa3595"
+        },
+        "choice-1": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-d46861d253"
+        },
+        "choice-2": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-46fb981cfa"
+        },
+        "choice-3": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-145b2cf330"
+        }
+      }
+    },
+    {
+      "prompt": "« une … blanche ». Quel nom va à la place des points ?",
+      "visualRows": [],
+      "choices": ["chemise", "pull", "mur"],
+      "answer": "chemise",
+      "correctFeedback": "Oui ! On dit « une chemise blanche ». Tu as trouvé le nom féminin.",
+      "retryFeedback": "Dis chaque nom avec « un », puis avec « une ».",
+      "variations": [
+        {
+          "prompt": "« une … sèche ». Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["torchon", "serviette", "maillot"],
+          "answer": "serviette",
+          "correctFeedback": "Oui ! On dit « une serviette sèche ». Tu as trouvé le nom féminin.",
+          "retryFeedback": "Dis chaque nom avec « un », puis avec « une ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-22b23a46ed"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-fef5ecf138"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-60bbb241d0"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-949ab00d7b"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-46c0b681cd"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-c247b44c21"
+            }
+          }
+        },
+        {
+          "prompt": "« une … neuve ». Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["vélo", "cartable", "trottinette"],
+          "answer": "trottinette",
+          "correctFeedback": "Oui ! On dit « une trottinette neuve ». Tu as trouvé le nom féminin.",
+          "retryFeedback": "Dis chaque nom avec « un », puis avec « une ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-ce5a3f8fff"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-8de232fc70"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-60bbb241d0"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-e95f68f399"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-622ffabe54"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-12c2c21907"
+            }
+          }
+        },
+        {
+          "prompt": "« une longue … ». Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["corde", "ruban", "chemin"],
+          "answer": "corde",
+          "correctFeedback": "Oui ! On dit « une longue corde ». Tu as trouvé le nom féminin.",
+          "retryFeedback": "Dis chaque nom avec « un », puis avec « une ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-202e0a44d1"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-2a9315d290"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-60bbb241d0"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-fe9c05f067"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-5e34d5179c"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-554b653c59"
+            }
+          }
+        },
+        {
+          "prompt": "« une vieille … ». Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["fauteuil", "montre", "camion"],
+          "answer": "montre",
+          "correctFeedback": "Oui ! On dit « une vieille montre ». Tu as trouvé le nom féminin.",
+          "retryFeedback": "Dis chaque nom avec « un », puis avec « une ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-f7bd37346b"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-14610dfa8b"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-60bbb241d0"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-8e0fb2e64b"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-d22d6cfa86"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a46104d5a0"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-3128fa1a9d"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-c631fabb3e"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-60bbb241d0"
+        },
+        "choice-1": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-2e2899732c"
+        },
+        "choice-2": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-c5f5571c2c"
+        },
+        "choice-3": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-c8e5dba99f"
+        }
+      }
+    },
+    {
+      "prompt": "Quel adjectif ne change pas au féminin ?",
+      "visualRows": [],
+      "choices": ["gros", "sage", "vif"],
+      "answer": "sage",
+      "correctFeedback": "Oui ! Il est sage, elle est sage. Tu as trouvé l’adjectif qui ne change pas.",
+      "retryFeedback": "Avec chaque adjectif, dis « il est », puis « elle est ». Lequel reste pareil ?",
+      "variations": [
+        {
+          "prompt": "Quel adjectif ne change pas au féminin ?",
+          "visualRows": [],
+          "choices": ["petit", "content", "drôle"],
+          "answer": "drôle",
+          "correctFeedback": "Oui ! Il est drôle, elle est drôle. Tu as trouvé l’adjectif qui ne change pas.",
+          "retryFeedback": "Avec chaque adjectif, dis « il est », puis « elle est ». Lequel reste pareil ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4da52e6c46"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-274034a2fd"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7006659948"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-8e3cefcb3c"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-ed7002b439"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-cfa5fce95f"
+            }
+          }
+        },
+        {
+          "prompt": "Quel adjectif ne change pas au féminin ?",
+          "visualRows": [],
+          "choices": ["timide", "grand", "heureux"],
+          "answer": "timide",
+          "correctFeedback": "Oui ! Il est timide, elle est timide. Tu as trouvé l’adjectif qui ne change pas.",
+          "retryFeedback": "Avec chaque adjectif, dis « il est », puis « elle est ». Lequel reste pareil ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4da52e6c46"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-f6b6b6e049"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7006659948"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-1cc207566d"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4361cc01e6"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a42d3e322b"
+            }
+          }
+        },
+        {
+          "prompt": "Quel adjectif ne change pas au féminin ?",
+          "visualRows": [],
+          "choices": ["lourd", "rapide", "vert"],
+          "answer": "rapide",
+          "correctFeedback": "Oui ! Il est rapide, elle est rapide. Tu as trouvé l’adjectif qui ne change pas.",
+          "retryFeedback": "Avec chaque adjectif, dis « il est », puis « elle est ». Lequel reste pareil ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4da52e6c46"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-3b21859360"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7006659948"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a01cfb943d"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-8cbfb6f180"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-6a103aecbd"
+            }
+          }
+        },
+        {
+          "prompt": "Quel adjectif ne change pas au féminin ?",
+          "visualRows": [],
+          "choices": ["long", "léger", "facile"],
+          "answer": "facile",
+          "correctFeedback": "Oui ! Il est facile, elle est facile. Tu as trouvé l’adjectif qui ne change pas.",
+          "retryFeedback": "Avec chaque adjectif, dis « il est », puis « elle est ». Lequel reste pareil ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4da52e6c46"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4c32070c33"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7006659948"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-fc66f021c6"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-d46861d253"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-815a37fbc4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-4da52e6c46"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-4a795d8ce8"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-7006659948"
+        },
+        "choice-1": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-59208daf46"
+        },
+        "choice-2": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-7e5d4325a4"
+        },
+        "choice-3": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-835baa0162"
+        }
+      }
+    },
+    {
+      "prompt": "Quel est le féminin de l’adjectif « nouveau » ?",
+      "visualRows": [],
+      "choices": ["noire", "bonne", "nouvelle"],
+      "answer": "nouvelle",
+      "correctFeedback": "Oui ! « nouveau » devient « nouvelle » au féminin. Tu as trouvé le bon féminin.",
+      "retryFeedback": "Essaie chaque mot avec « une trottinette » : lequel veut dire « nouveau » ?",
+      "variations": [
+        {
+          "prompt": "Quel est le féminin de l’adjectif « gentil » ?",
+          "visualRows": [],
+          "choices": ["gentille", "grande", "grise"],
+          "answer": "gentille",
+          "correctFeedback": "Oui ! « gentil » devient « gentille » au féminin. Tu as trouvé le bon féminin.",
+          "retryFeedback": "Cherche le mot qui veut dire « aimable ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-f872c7ae32"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-eb2a35bcec"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-76430a2547"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-d5d83ec814"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-34ca6bb103"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-059a3a3094"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le féminin de l’adjectif « blanc » ?",
+          "visualRows": [],
+          "choices": ["blonde", "blanche", "brune"],
+          "answer": "blanche",
+          "correctFeedback": "Oui ! « blanc » devient « blanche » au féminin. Tu as trouvé le bon féminin.",
+          "retryFeedback": "Essaie chaque mot avec « une chemise » : lequel veut dire « blanc » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-30d3f9574f"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-bf176c0c98"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-ef0d7b1032"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-7aa4f5c396"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-446acc36bc"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-3c4146e5d3"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le féminin de l’adjectif « sec » ?",
+          "visualRows": [],
+          "choices": ["seule", "salée", "sèche"],
+          "answer": "sèche",
+          "correctFeedback": "Oui ! « sec » devient « sèche » au féminin. Tu as trouvé le bon féminin.",
+          "retryFeedback": "Dis « une serviette » avec chaque mot : lequel veut dire « sec » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-3615a50d37"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-15fba268e2"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a3ab0d5e65"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-697507606b"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-8d4f283206"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-1c064e10a1"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le féminin de l’adjectif « fou » ?",
+          "visualRows": [],
+          "choices": ["folle", "fausse", "forte"],
+          "answer": "folle",
+          "correctFeedback": "Oui ! « fou » devient « folle » au féminin. Tu as trouvé le bon féminin.",
+          "retryFeedback": "Essaie chaque mot avec « une idée » : lequel veut dire « fou » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-d5afccd3f6"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-4c3d69e415"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-a9e762d204"
+            },
+            "choice-1": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-55636ccae0"
+            },
+            "choice-2": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-0c28e080bc"
+            },
+            "choice-3": {
+              "clip": "game-genre-4-l-adjectif-s-accorde-clip-d3c2183f8b"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-4d360882d4"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-c7a1d25274"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-8873292e80"
+        },
+        "choice-1": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-d6e77f4729"
+        },
+        "choice-2": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-9cbf0bf2ae"
+        },
+        "choice-3": {
+          "clip": "game-genre-4-l-adjectif-s-accorde-clip-828b8445a5"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-genre-4-l-adjectif-s-accorde-clip-8936987f6f"
+    }
+  }
+}

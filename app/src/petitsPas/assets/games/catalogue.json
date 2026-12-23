@@ -1,6 +1,11 @@
 {
   "games": [
     "compter-les-etoiles.json",
+    "genre-1-un-ou-une.json",
+    "genre-2-le-la-ou-l.json",
+    "genre-3-les-familles.json",
+    "genre-4-l-adjectif-s-accorde.json",
+    "genre-5-tout-au-feminin.json",
     "les-nombres-a-ranger.json",
     "le-present-1-qui-parle.json",
     "le-present-2-etre-et-avoir.json",
