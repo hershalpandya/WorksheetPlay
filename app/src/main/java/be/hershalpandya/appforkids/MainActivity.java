@@ -53,7 +53,6 @@ public final class MainActivity extends Activity implements ScreenHost {
   private Views views;
 
   private List<GameDefinition> games;
-  private GameDefinition.Archives archives;
   private String previewMessage;
   private Screen screen = Screen.CATALOGUE;
   private PlaySession session;
@@ -61,7 +60,6 @@ public final class MainActivity extends Activity implements ScreenHost {
   private LocalData localData;
   private ReadAloudPlayer readAloud;
   private ReadAloudSpeakers speakers;
-  private LocalData.Child selectedChild;
 
   /**
    * True only while a screen is drawn right after the child's own answer or finish, so the snail
@@ -71,6 +69,14 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   /** Replaced by tests to simulate a preferences write failure. */
   static Function<MainActivity, LocalData> localDataFactory = LocalData::open;
+
+  @FunctionalInterface
+  interface CatalogueLoader {
+    List<GameDefinition> load(Context context) throws IOException, JSONException;
+  }
+
+  /** Replaced by tests to simulate an unreadable bundled catalogue. */
+  static CatalogueLoader catalogueLoader = GameDefinition::loadCatalogue;
 
   /** The registered back callback on Android 13 and later; null while Back leaves the app. */
   private Object backCallback;
@@ -101,7 +107,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     dialogs = new Dialogs(this, views);
     profileScreens = new ProfileScreens(this, this, views, dialogs);
     gameScreens = new GameScreens(this, this, views, pictures);
-    catalogueScreens = new CatalogueScreens(this, this, views, profileScreens, gameScreens);
+    catalogueScreens = new CatalogueScreens(this, this, views, dialogs);
     speakers =
         new ReadAloudSpeakers(
             readAloud,
@@ -110,11 +116,12 @@ public final class MainActivity extends Activity implements ScreenHost {
             views::placeSpeaker,
             views.dp(4));
     localData = localDataFactory.apply(this);
-    session = new PlaySession(localData, SystemClock::elapsedRealtime);
     configureSystemBars();
+    GameDefinition.Archives archives = GameDefinition.loadArchives(this);
+    session =
+        new PlaySession(localData, archives, BuildConfig.PREVIEW, SystemClock::elapsedRealtime);
     try {
-      games = GameDefinition.loadCatalogue(this);
-      archives = GameDefinition.loadArchives(this);
+      games = catalogueLoader.load(this);
     } catch (IOException | JSONException error) {
       Log.e("AppForKids", "Could not open the bundled catalogue", error);
       views.heading(page(Width.READING), getString(R.string.games_unavailable), 28);
@@ -134,17 +141,16 @@ public final class MainActivity extends Activity implements ScreenHost {
       } else if (getLastNonConfigurationInstance() != null) {
         String childId = savedState.getString("childId");
         for (LocalData.Child child : localData.children()) {
-          if (child.id.equals(childId)) selectedChild = child;
+          if (child.id.equals(childId)) session.setChild(child);
         }
         if (!localData.profilesDamaged()
-            && (selectedChild != null
+            && (session.child() != null
                 || Screen.CHOOSER.name().equals(savedState.getString("screen"))
                 || Screen.PARENTS.name().equals(savedState.getString("screen")))) {
           restoreScreen(savedState);
         }
       }
     }
-    session.setChild(selectedChild);
     startSpeakerScreen();
     render();
   }
@@ -160,15 +166,9 @@ public final class MainActivity extends Activity implements ScreenHost {
     return null;
   }
 
-  private GameDefinition roundDefinition(GameDefinition current, ExerciseProgress saved) {
-    if (saved == null || saved.revision == current.revision || BuildConfig.PREVIEW) return current;
-    return archives.get(current.id, saved.revision);
-  }
-
   @Override
   public Round resumeRound(GameDefinition current, ExerciseProgress saved) {
-    GameDefinition definition = roundDefinition(current, saved);
-    return definition == null ? null : Round.resume(definition, saved);
+    return session.resumeRound(current, saved);
   }
 
   @Override
@@ -196,21 +196,15 @@ public final class MainActivity extends Activity implements ScreenHost {
       screen = Screen.CATALOGUE;
       return;
     }
-    session.open(current);
-    if (screen == Screen.INSTRUCTIONS) return;
+    if (screen == Screen.INSTRUCTIONS) {
+      session.open(current);
+      return;
+    }
 
     // The round comes back from the same saved place a child resumes from the catalogue.
     ExerciseProgress saved = savedRound(state.getString("round"));
-    GameDefinition definition = roundDefinition(current, saved);
-    Round restored = definition == null ? null : Round.resume(definition, saved);
-    if (restored == null || (screen == Screen.COMPLETE && !restored.isComplete())) {
+    if (!session.restoreRound(current, saved, screen == Screen.COMPLETE)) {
       screen = Screen.INSTRUCTIONS;
-    } else {
-      // Its time comes from the child's saved place, as after leaving and coming back.
-      ExerciseProgress stored =
-          selectedChild == null ? null : localData.progress(selectedChild, current.id);
-      int seconds = stored != null && stored.revision == definition.revision ? stored.seconds : 0;
-      session.attach(definition, restored, seconds, stored != null);
     }
   }
 
@@ -227,7 +221,7 @@ public final class MainActivity extends Activity implements ScreenHost {
   protected void onSaveInstanceState(Bundle state) {
     super.onSaveInstanceState(state);
     state.putString("screen", screen.name());
-    if (selectedChild != null) state.putString("childId", selectedChild.id);
+    if (session.child() != null) state.putString("childId", session.child().id);
     for (Map.Entry<String, String> choice : catalogueScreens.filter().saved().entrySet()) {
       state.putString(choice.getKey(), choice.getValue());
     }
@@ -244,6 +238,7 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   /** Where Back goes from the current screen; null leaves the app. */
   private Screen backTarget() {
+    if (games == null) return null;
     // The preview has no children, so its catalogue is the first screen.
     return BuildConfig.PREVIEW && screen == Screen.CATALOGUE ? null : screen.back();
   }
@@ -383,7 +378,7 @@ public final class MainActivity extends Activity implements ScreenHost {
   public void readAnswer(
       boolean correct, int itemIndex, String feedback, GamePresentation presentation) {
     if (correct) return;
-    if (gameScreens.hasApprovedClip(presentation, feedback)) {
+    if (readAloud.hasApprovedClip(presentation, feedback)) {
       playAutomatically(presentation.clip(), feedback);
     } else {
       playAutomatically(ClipKeys.retry(session.game().id, itemIndex + 1), feedback);
@@ -414,9 +409,9 @@ public final class MainActivity extends Activity implements ScreenHost {
     LinearLayout content = screen.isGame() ? page(Width.GAME) : page(Width.READING);
     // Only on the game list: during a game, a stray tap here would lose the round.
     if (!BuildConfig.PREVIEW
-        && selectedChild != null
+        && session.child() != null
         && (screen == Screen.HOME || screen == Screen.CATALOGUE)) {
-      views.body(content, getString(R.string.playing_for, selectedChild.name));
+      views.body(content, getString(R.string.playing_for, session.child().name));
       speakers.add(
           views.button(
               content,
@@ -459,7 +454,6 @@ public final class MainActivity extends Activity implements ScreenHost {
   }
 
   private void changeChild() {
-    selectedChild = null;
     session.setChild(null);
     session.close();
     show(Screen.CHOOSER);
@@ -485,18 +479,7 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   @Override
   public void openGame(GameDefinition entry) {
-    session.open(entry);
-    if (selectedChild != null) {
-      ExerciseProgress saved = localData.progress(selectedChild, entry.id);
-      GameDefinition definition = roundDefinition(entry, saved);
-      Round resumed = definition == null ? null : Round.resume(definition, saved);
-      if (resumed != null) {
-        session.attach(definition, resumed, saved.seconds, true);
-        show(Screen.ROUND);
-        return;
-      }
-    }
-    show(Screen.INSTRUCTIONS);
+    show(session.openGame(entry) ? Screen.ROUND : Screen.INSTRUCTIONS);
   }
 
   /** Tells the child when a write failed; while the app is paused, when it comes back. */
@@ -517,8 +500,29 @@ public final class MainActivity extends Activity implements ScreenHost {
   }
 
   @Override
-  public void recordMove() {
-    reportSave(session.recordMove());
+  public boolean answer(String choice) {
+    PlaySession.MoveOutcome outcome = session.answer(choice);
+    reportSave(outcome.save());
+    return outcome.accepted();
+  }
+
+  @Override
+  public boolean advance() {
+    PlaySession.AdvanceOutcome outcome = session.advance();
+    reportSave(outcome.save());
+    return outcome.moved();
+  }
+
+  @Override
+  public void selectTile(int tile) {
+    reportSave(session.selectTile(tile));
+  }
+
+  @Override
+  public boolean attemptTarget(int target) {
+    PlaySession.MoveOutcome outcome = session.attemptTarget(target);
+    reportSave(outcome.save());
+    return outcome.accepted();
   }
 
   @Override
@@ -586,7 +590,7 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   @Override
   public LocalData.Child selectedChild() {
-    return selectedChild;
+    return session.child();
   }
 
   @Override
@@ -611,7 +615,6 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   @Override
   public void chooseChild(LocalData.Child child) {
-    selectedChild = child;
     session.setChild(child);
     show(Screen.CATALOGUE);
   }

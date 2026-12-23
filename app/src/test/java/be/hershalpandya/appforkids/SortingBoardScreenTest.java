@@ -33,7 +33,7 @@ public final class SortingBoardScreenTest {
   @Rule public final TestHooks hooks = new TestHooks();
 
   private ScreenRig rig;
-  private SortingRound round;
+  private BoardRound round;
   private GameDefinition game;
 
   @Before
@@ -46,7 +46,7 @@ public final class SortingBoardScreenTest {
     rig.host.game = game;
     rig.host.round = Round.start(game);
     rig.host.screen = Screen.ROUND;
-    round = (SortingRound) rig.host.round;
+    round = (BoardRound) rig.host.round;
     GameScreens gameScreens = new GameScreens(rig.activity, rig.host, rig.views, rig.pictures);
     new SortingBoard(rig.activity, rig.host, rig.views, gameScreens, rig.content);
   }
@@ -98,16 +98,16 @@ public final class SortingBoardScreenTest {
         };
     Random before = GameRound.shuffler;
     GameRound.shuffler = chosen;
-    SortingRound started;
+    BoardRound started;
     try {
-      started = (SortingRound) Round.start(five);
+      started = (BoardRound) Round.start(five);
     } finally {
       GameRound.shuffler = before;
     }
     assertEquals(4, started.variant());
 
     ExerciseProgress saved = ExerciseProgress.fromJson(started.progress().toJson());
-    SortingRound restored = (SortingRound) Round.resume(five, saved);
+    BoardRound restored = (BoardRound) Round.resume(five, saved);
 
     assertNotNull(restored);
     assertEquals(4, restored.variant());
@@ -135,7 +135,7 @@ public final class SortingBoardScreenTest {
     rig.tap(wrong);
 
     assertEquals(List.of(false), rig.host.answersRead);
-    assertFalse(round.isSorted(0));
+    assertFalse(round.isDone(0));
     assertEquals(0, round.selected());
     assertTrue(rig.hasText(item.retryFeedback));
     assertTrue(rig.hasText(progress(0)));
@@ -152,7 +152,7 @@ public final class SortingBoardScreenTest {
 
     assertEquals(savedAfterSelect + 1, rig.host.saves);
     assertEquals(List.of(true), rig.host.answersRead);
-    assertTrue(round.isSorted(0));
+    assertTrue(round.isDone(0));
     assertTrue(rig.hasText(progress(1)));
     assertTrue(rig.hasText("✓ " + item.text));
     assertTrue(rig.hasText(item.correctFeedback));
@@ -188,12 +188,12 @@ public final class SortingBoardScreenTest {
     assertTrue(round.isTried(wrongBasket));
     ExerciseProgress saved = ExerciseProgress.fromJson(round.progress().toJson());
     assertEquals(List.of(wrongBasket), saved.tried);
-    SortingRound restored = (SortingRound) Round.resume(game, saved);
+    BoardRound restored = (BoardRound) Round.resume(game, saved);
     assertNotNull(restored);
-    assertFalse(restored.sort(wrongBasket));
+    assertFalse(restored.attempt(wrongBasket));
     // The right basket still counts, and clears what was tried.
     rig.tap(game.baskets.get(item.basket).label);
-    assertTrue(round.isSorted(0));
+    assertTrue(round.isDone(0));
     assertFalse(round.isTried(wrongBasket));
     assertEquals(2, (int) round.progress().attempts.get(0));
   }
@@ -202,7 +202,7 @@ public final class SortingBoardScreenTest {
   public void triedBasketsThatDoNotFitAreRejected() {
     GameDefinition.Item item = round.items().get(0);
     round.select(0);
-    round.sort((item.basket + 1) % game.baskets.size());
+    round.attempt((item.basket + 1) % game.baskets.size());
     ExerciseProgress place = round.progress();
 
     assertNull(Round.resume(game, place.withTried(List.of(item.basket))));

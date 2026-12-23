@@ -106,6 +106,37 @@ final class Dialogs {
     showDialog(dialog);
   }
 
+  void recoveryButton(LinearLayout content, LocalData localData, Runnable onRecovered) {
+    views.button(
+        content,
+        activity.getString(R.string.repair_damaged_data),
+        20,
+        false,
+        () -> parentCheck(() -> confirmResultsRecovery(localData, onRecovered)));
+  }
+
+  private void confirmResultsRecovery(LocalData localData, Runnable onRecovered) {
+    LocalData.Recovery recovery = localData.prepareRecovery();
+    String message =
+        recovery.unreadable || recovery.progressUnreadable
+            ? activity.getString(R.string.repair_loses_unreadable)
+            : activity.getString(R.string.repair_keeps_readable);
+    showDialog(
+        new AlertDialog.Builder(activity)
+            .setTitle(R.string.repair_title)
+            .setMessage(message)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(
+                R.string.repair,
+                (dialog, which) -> {
+                  if (localData.recoverResults(recovery)) {
+                    onRecovered.run();
+                  } else {
+                    showMessageDialog(R.string.repair_failed);
+                  }
+                }));
+  }
+
   void parentCheck(Runnable passed) {
     ParentQuestion question = ParentQuestion.next(parentQuestions, parentQuestion);
     parentQuestion = question;

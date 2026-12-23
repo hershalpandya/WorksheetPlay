@@ -116,6 +116,10 @@ final class ReadAloudPlayer {
     return false;
   }
 
+  boolean hasApprovedClip(GamePresentation presentation, String text) {
+    return presentation.clip() != null && canPlay(List.of(new Clip(presentation.clip(), text)));
+  }
+
   /** Plays one automatic clip without marking a view. */
   void play(Clip clip) {
     play(List.of(clip), null);

@@ -9,8 +9,10 @@ import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
+import java.io.IOException;
 import java.lang.reflect.Proxy;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.After;
@@ -32,6 +34,7 @@ public final class PlayLoopLifecycleTest {
   @After
   public void resetTestHooks() {
     MainActivity.localDataFactory = LocalData::open;
+    MainActivity.catalogueLoader = GameDefinition::loadCatalogue;
   }
 
   @Test
@@ -96,6 +99,26 @@ public final class PlayLoopLifecycleTest {
     failCommit.set(true);
     app.controller().pause().stop().destroy();
     app.noDialogOpen();
+  }
+
+  @Test
+  public void gamesUnavailableScreenSurvivesSaveStateRotationAndBack() {
+    MainActivity.catalogueLoader =
+        context -> {
+          throw new IOException("corrupt catalogue");
+        };
+    AppScreens app = new AppScreens(Device.TABLET_100).launch();
+    String unavailable = app.activity().getString(R.string.games_unavailable);
+    assertTrue(app.hasText(unavailable));
+
+    app.controller().pause();
+    app.controller().saveInstanceState(new Bundle());
+    app.controller().resume();
+    app.rotate();
+    assertTrue(app.hasText(unavailable));
+
+    app.activity().onBackPressed();
+    assertTrue(app.activity().isFinishing());
   }
 
   private static AppScreens launchRoundWithFailingPreferences(AtomicBoolean failCommit) {

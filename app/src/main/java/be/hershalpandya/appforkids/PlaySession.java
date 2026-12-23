@@ -1,9 +1,10 @@
 package be.hershalpandya.appforkids;
 
 /**
- * One child's play of one game: the game, its {@link Round}, the {@link PlayTimer} for that round
- * and the position of the question being reviewed. It is the one place that writes a saved place or
- * a result to {@link LocalData}, so the rules live here and not in the screens (#285):
+ * One child's play of one game: the child, the game, its {@link Round}, the {@link PlayTimer} for
+ * that round and the position of the question being reviewed. It is the one place that resolves
+ * archived revisions, performs round moves, and writes a saved place or a result to {@link
+ * LocalData}, so the rules live here and not in the screens (#285):
  *
  * <ul>
  *   <li>A new round writes nothing. A saved place is first written after the child's first move.
@@ -28,10 +29,18 @@ final class PlaySession {
     RESULT_FAILED
   }
 
+  /** The outcome of trying an answer or a board target, with its save status. */
+  record MoveOutcome(boolean accepted, Save save) {}
+
+  /** The outcome of moving to the next question, with its save status. */
+  record AdvanceOutcome(boolean moved, Save save) {}
+
   /** The review position while no earlier question is shown. */
   static final int NOT_REVIEWING = -1;
 
   private final LocalData data;
+  private final GameDefinition.Archives archives;
+  private final boolean preview;
   private final Clock clock;
   private final PlayTimer timer = new PlayTimer();
   private LocalData.Child child;
@@ -46,9 +55,15 @@ final class PlaySession {
 
   private int reviewPosition = NOT_REVIEWING;
 
-  PlaySession(LocalData data, Clock clock) {
+  PlaySession(LocalData data, GameDefinition.Archives archives, boolean preview, Clock clock) {
     this.data = data;
+    this.archives = archives;
+    this.preview = preview;
     this.clock = clock;
+  }
+
+  LocalData.Child child() {
+    return child;
   }
 
   void setChild(LocalData.Child child) {
@@ -67,6 +82,53 @@ final class PlaySession {
   void open(GameDefinition game) {
     this.game = game;
     clearRound();
+  }
+
+  /**
+   * Opens {@code entry} for the active child, resuming a saved place (from its archived revision if
+   * needed) when one exists. Returns true when a round was resumed, false when instructions should
+   * show.
+   */
+  boolean openGame(GameDefinition entry) {
+    open(entry);
+    if (child != null) {
+      ExerciseProgress saved = data.progress(child, entry.id);
+      GameDefinition definition = roundDefinition(entry, saved);
+      Round resumed = definition == null ? null : Round.resume(definition, saved);
+      if (resumed != null) {
+        attach(definition, resumed, saved.seconds, true);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Restores a round saved across a configuration change against {@code current} (or its archived
+   * revision). Returns true when restored and attached, false when instructions should show.
+   */
+  boolean restoreRound(GameDefinition current, ExerciseProgress saved, boolean expectComplete) {
+    open(current);
+    GameDefinition definition = roundDefinition(current, saved);
+    Round restored = definition == null ? null : Round.resume(definition, saved);
+    if (restored == null || (expectComplete && !restored.isComplete())) return false;
+    ExerciseProgress stored = child == null ? null : data.progress(child, current.id);
+    int seconds = stored != null && stored.revision == definition.revision ? stored.seconds : 0;
+    attach(definition, restored, seconds, stored != null);
+    return true;
+  }
+
+  /** The round {@code saved} resumes, from its archived revision when needed. */
+  Round resumeRound(GameDefinition current, ExerciseProgress saved) {
+    GameDefinition definition = roundDefinition(current, saved);
+    return definition == null ? null : Round.resume(definition, saved);
+  }
+
+  private GameDefinition roundDefinition(GameDefinition current, ExerciseProgress saved) {
+    if (saved == null || saved.revision == current.revision || preview || archives == null) {
+      return current;
+    }
+    return archives.get(current.id, saved.revision);
   }
 
   /** Starts a new round of {@code game}. Nothing is saved until the child's first move. */
@@ -129,11 +191,43 @@ final class PlaySession {
 
   // The child's moves.
 
+  /** Answers the current question and records the move atomically. */
+  MoveOutcome answer(String choice) {
+    if (!(round instanceof GameRound questions) || questions.isAnswered()) {
+      return new MoveOutcome(false, Save.OK);
+    }
+    if (!questions.answer(choice)) return new MoveOutcome(false, Save.OK);
+    return new MoveOutcome(true, recordMove());
+  }
+
+  /** Moves to the next question and records the move atomically. */
+  AdvanceOutcome advance() {
+    if (!(round instanceof GameRound questions) || !questions.isAnswered()) {
+      return new AdvanceOutcome(false, Save.OK);
+    }
+    if (!questions.advanceToNextQuestion()) return new AdvanceOutcome(false, Save.OK);
+    return new AdvanceOutcome(true, recordMove());
+  }
+
+  /** Selects a waiting tile on a board round and records the move atomically. */
+  Save selectTile(int tile) {
+    if (!(round instanceof BoardRound board)) return Save.OK;
+    board.select(tile);
+    return recordMove();
+  }
+
+  /** Attempts {@code target} for the chosen tile on a board round and records it atomically. */
+  MoveOutcome attemptTarget(int target) {
+    if (!(round instanceof BoardRound board)) return new MoveOutcome(false, Save.OK);
+    if (!board.attempt(target)) return new MoveOutcome(false, Save.OK);
+    return new MoveOutcome(true, recordMove());
+  }
+
   /**
    * Records the child's move (an answer, a match, a sort). The move that completes the round stores
    * the result and clears the saved place; any other saves the place.
    */
-  Save recordMove() {
+  private Save recordMove() {
     if (round == null) return Save.OK;
     moved = true;
     if (round.isComplete()) return finish();

@@ -36,7 +36,6 @@ line per game and exits 1 when any game has a problem.
 
 import argparse
 import json
-import os
 import re
 import subprocess
 import sys
@@ -46,20 +45,12 @@ from collections.abc import Callable, Collection, Iterable, Sequence
 from dataclasses import dataclass, field
 from functools import partial
 from pathlib import Path
-from types import ModuleType
 from typing import Any
 
-from android_screen import (
-    adb,
-    airplane_mode_is_on,
-    display_size,
-    has_cached_screen,
-    read_hierarchy,
-    spaced,
-)
+import smoke_test
 from app_registry import AppProfile, default_app_id, registry
-from app_strings import AppStrings
 from game_format import completion_message
+from installed_app import InstalledApp, spaced
 
 # ---------------------------------------------------------------------------------------------
 # Pure logic: no adb, no device. Unit-tested in tests/test_play_games.py.
@@ -579,17 +570,18 @@ class Snap:
 class Player:
     """Plays games on the installed app, recording problems rather than raising on them."""
 
-    def __init__(self, options: Options, app: AppProfile, package: str) -> None:
-        # smoke_test reads its app and package when imported, so choose them first.
-        os.environ["APPFORKIDS_APP"] = app.id
-        os.environ["APPFORKIDS_PACKAGE"] = package
-        import smoke_test
-
-        self.smoke: ModuleType = smoke_test
+    def __init__(
+        self,
+        options: Options,
+        app: AppProfile,
+        package: str,
+        driver: InstalledApp | None = None,
+    ) -> None:
+        self.driver = driver or InstalledApp(app, package)
         self.options = options
         self.app = app
         self.package = package
-        self.ui = AppStrings.load(app)
+        self.ui = self.driver.ui
         self.book = ClipBook.load(app.assets / "audio/manifest.json")
         self.focus = Focus(options.questions, options.forms)
         self.result = GameResult("")
@@ -634,12 +626,12 @@ class Player:
         A tile's text is kept as shown and also without its « ● » or « ✓ », so a chosen card or a
         visual row that starts with « ● » is found either way. A save-failure dialog ends the game
         by name instead of leaving a string of follow-on failures."""
-        hierarchy = read_hierarchy(fresh=fresh)
+        hierarchy = self.driver.read_hierarchy(fresh=fresh)
         for _ in range(3):
             if hierarchy is not None:
                 break
             time.sleep(0.5)
-            hierarchy = read_hierarchy(fresh=True)
+            hierarchy = self.driver.read_hierarchy(fresh=True)
         if hierarchy is None:
             raise GameAborted("the screen could not be read")
         limit = next(
@@ -652,7 +644,7 @@ class Player:
         )
         if limit is None:
             if self.display_height is None:
-                self.display_height = display_size()[1]
+                self.display_height = self.driver.display_size()[1]
             limit = self.display_height
         nodes = [node for node in hierarchy.iter("node") if node.get("package") == self.package]
         snap = Snap(
@@ -676,7 +668,7 @@ class Player:
         wanted = {spaced(text) for text in texts}
         described = {spaced(text) for text in descriptions}
         deadline = time.monotonic() + seconds
-        if not has_cached_screen():
+        if not self.driver.has_cached_screen():
             # Right after a tap the first reading often still shows the old screen.
             time.sleep(0.4)
         snap = self.look()
@@ -697,7 +689,7 @@ class Player:
         """Texts and descriptions that the screen reading must show; a text may be scrolled to."""
         for text in texts:
             if spaced(text) not in snap.texts:
-                self.check(what, partial(self.smoke.visible, text))
+                self.check(what, partial(self.driver.visible, text))
         for description in descriptions:
             if spaced(description) not in snap.descriptions:
                 self.problem(f"{what}: expected the description {description!r}")
@@ -714,7 +706,7 @@ class Player:
         start, end = (
             (bottom - quarter, top + quarter) if down else (top + quarter, bottom - quarter)
         )
-        adb("shell", "input", "swipe", str(x), str(start), str(x), str(end), "300")
+        self.driver.adb("shell", "input", "swipe", str(x), str(start), str(x), str(end), "300")
         time.sleep(0.4)
 
     def scroll_top(self) -> None:
@@ -762,7 +754,7 @@ class Player:
 
     def log_lines(self) -> list[str]:
         """The read-aloud and app log; reading it leaves the screen reading valid."""
-        log = adb(
+        log = self.driver.adb(
             "logcat",
             "-d",
             "-b",
@@ -880,7 +872,7 @@ class Player:
                 continue
             self.reset_log()
             left, top, right, bottom = found.bounds
-            adb(
+            self.driver.adb(
                 "shell",
                 "input",
                 "tap",
@@ -911,7 +903,7 @@ class Player:
                 absent += 1
                 if absent == 2:
                     # Scroll to the text; its 🔊 shows beside it.
-                    self.check(f"{where}: reveal {text!r}", partial(self.smoke.visible, text))
+                    self.check(f"{where}: reveal {text!r}", partial(self.driver.visible, text))
                 elif absent >= 4:
                     self.problem(f"{where}: no 🔊 for {text!r}, which has an approved clip")
                     return None, snap
@@ -928,7 +920,7 @@ class Player:
         """The hint is whole above the navigation bar, and read as the year requires."""
         bounds = snap.bounds_of(hint)
         if bounds is None:
-            self.check(f"{where}: hint", partial(self.smoke.visible, hint))
+            self.check(f"{where}: hint", partial(self.driver.visible, hint))
             snap = self.look(fresh=True)
             bounds = snap.bounds_of(hint)
         if bounds is not None and hint_cut(bounds[3], snap.limit):
@@ -949,15 +941,15 @@ class Player:
 
         Returns when the instructions appeared, for the 15 second wait of P3 and later years.
         """
-        game, smoke = self.game, self.smoke
-        smoke.restart_app()
-        if CHILD not in smoke.screen_labels():
-            smoke.add_child(CHILD)
-        smoke.tap(CHILD)
+        game, driver = self.game, self.driver
+        driver.restart_app()
+        if CHILD not in driver.screen_labels():
+            smoke_test.add_child(CHILD, driver)
+        driver.tap(CHILD)
         if game.get("classification"):
-            smoke.show_only(game)
+            smoke_test.show_only(game, driver)
         else:
-            smoke.choose_filter(
+            driver.choose_filter(
                 self.ui.text("year_filter", self.ui.text("all_years_short")), game["year"]
             )
         if not self.reach(game["title"]):
@@ -968,7 +960,7 @@ class Player:
             self.tap_and_hear([game["title"]], "catalogue", self.look())
         self.reset_log()
         shown_at = time.monotonic()
-        smoke.tap(game["title"])
+        driver.tap(game["title"])
         return shown_at
 
     def instructions(self, shown_at: float) -> None:
@@ -987,7 +979,7 @@ class Player:
                 self.expect_clip(game["instructions"], "instructions read on opening")
         if not self.focus.subset:
             self.tap_and_hear([*texts, self.ui.text("play")], "instructions screen", snap, shown_at)
-        self.smoke.tap(self.ui.text("play"))
+        self.driver.tap(self.ui.text("play"))
 
     def end_of_round(self, score: int, maximum: int, number: int) -> None:
         game, ui = self.game, self.ui
@@ -1032,7 +1024,7 @@ class Player:
         return FormId(*shown[0]), snap
 
     def play_choices(self, number: int) -> RoundResult:
-        game, ui, smoke = self.game, self.ui, self.smoke
+        game, ui, smoke = self.game, self.ui, self.driver
         count = len(game["questions"])
         maximum, score = maximum_score(count), 0
         seen: list[str] = []
@@ -1095,7 +1087,7 @@ class Player:
         return shown[0]
 
     def play_pairs(self, number: int) -> RoundResult:
-        game, ui, smoke = self.game, self.ui, self.smoke
+        game, ui, smoke = self.game, self.ui, self.driver
         self.settle([ui.text("pair_progress", 0, len(board_sets(game)[0]))], seconds=20)
         index = self.shown_set()
         pairs = board_sets(game)[index]
@@ -1152,7 +1144,7 @@ class Player:
         return RoundResult([label], score, maximum)
 
     def play_sorting(self, number: int) -> RoundResult:
-        game, ui, smoke = self.game, self.ui, self.smoke
+        game, ui, smoke = self.game, self.ui, self.driver
         self.settle([ui.text("sort_progress", 0, len(board_sets(game)[0]))], seconds=20)
         index = self.shown_set()
         items = board_sets(game)[index]
@@ -1233,9 +1225,9 @@ class Player:
         smallest container of the title that also holds the year tag; a container with several
         year tags is the list, not a card, and then the card cannot be told apart."""
         title = spaced(self.game["title"])
-        height = self.display_height or display_size()[1]
+        height = self.display_height or self.driver.display_size()[1]
         for attempt in range(6):
-            hierarchy = read_hierarchy(fresh=True)
+            hierarchy = self.driver.read_hierarchy(fresh=True)
             if hierarchy is None:
                 continue
             parents = {child: parent for parent in hierarchy.iter() for child in parent}
@@ -1306,7 +1298,7 @@ class Player:
             for message in wrong:
                 self.problem(message)
             return result
-        adb("logcat", "-c", check=False)
+        self.driver.adb("logcat", "-c", check=False)
         self.last_line = None
         tracker = FormTracker(self.focus.forms)
         try:
@@ -1318,7 +1310,7 @@ class Player:
             self.reset_log()
         for form in tracker.missing():
             self.problem(f"form {form.label} was never shown in {len(result.rounds)} rounds")
-        crash = adb("logcat", "-d", "-b", "crash", check=False).stdout
+        crash = self.driver.adb("logcat", "-d", "-b", "crash", check=False).stdout
         if any(self.package in line for line in crash.splitlines()):
             self.problem("the app crashed (see the crash log)")
         return result
@@ -1333,27 +1325,27 @@ class Player:
             result.rounds.append(round_result)
             tracker.record(parse_form(label) for label in round_result.forms)
             self.end_of_round(round_result.score, round_result.maximum, len(result.rounds))
-            self.smoke.tap(self.ui.text("replay"))
+            self.driver.tap(self.ui.text("replay"))
             # « Rejouer » starts at zero: the first question, or an empty board, with no points.
             self.starts_at_zero()
             if not tracker.another_round(len(result.rounds), limit):
                 break
-        self.smoke.tap(self.ui.text("back_to_catalogue"))
+        self.driver.tap(self.ui.text("back_to_catalogue"))
         best = result.best
         if best is not None:
             self.best_on_card(best)
 
 
-def prerequisites(package: str) -> None:
+def prerequisites(driver: InstalledApp) -> None:
     """Refuse to run unless the phone is offline and muted; never change either."""
-    airplane_mode_is_on()
+    driver.airplane_mode_is_on()
     volume = parse_volume(
-        adb("shell", "cmd", "media_session", "volume", "--stream", "3", "--get").stdout
+        driver.adb("shell", "cmd", "media_session", "volume", "--stream", "3", "--get").stdout
     )
     if volume != 0:
         raise AssertionError(f"Media volume must be 0, it is {volume}; mute it before playing")
-    if "package:" not in adb("shell", "pm", "path", package, check=False).stdout:
-        raise AssertionError(f"{package} is not installed")
+    if "package:" not in driver.adb("shell", "pm", "path", driver.package, check=False).stdout:
+        raise AssertionError(f"{driver.package} is not installed")
 
 
 class Timings:
@@ -1417,15 +1409,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         raise SystemExit(str(error)) from error
     package = package_for(app, options.build, options.package)
     options.evidence.mkdir(parents=True, exist_ok=True)
+    driver = InstalledApp(app, package)
     try:
-        prerequisites(package)
+        prerequisites(driver)
     except AssertionError as error:
         print(f"Not playing: {error}", file=sys.stderr)
         return 2
     timings = Timings()
     if options.timings:
         timings.install()
-    player = Player(options, app, package)
+    player = Player(options, app, package, driver=driver)
     report = Report()
     started = time.monotonic()
     for reference in options.games:

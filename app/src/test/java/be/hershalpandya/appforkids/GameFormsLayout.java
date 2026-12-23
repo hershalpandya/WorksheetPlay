@@ -413,7 +413,7 @@ final class GameFormsLayout {
   private void playMatching(GameDefinition game, int f) {
     GameRound.shuffler = new Scripted(game.pairForms.size() > 1 ? List.of(f) : List.of());
     activity.startRound();
-    MatchingRound round = (MatchingRound) activity.round();
+    BoardRound round = (BoardRound) activity.round();
     if (round.variant() != f) throw new AssertionError("Round asked set " + round.variant());
     List<GameDefinition.Pair> pairs = round.pairs();
     // Every pair's hint, each with a wrong word chosen, before anything is matched.
@@ -446,7 +446,7 @@ final class GameFormsLayout {
   private void playSorting(GameDefinition game, int f) {
     GameRound.shuffler = new Scripted(game.itemForms.size() > 1 ? List.of(f) : List.of());
     activity.startRound();
-    SortingRound round = (SortingRound) activity.round();
+    BoardRound round = (BoardRound) activity.round();
     if (round.variant() != f) throw new AssertionError("Round asked set " + round.variant());
     List<GameDefinition.Item> items = round.items();
     for (int i = 0; i < items.size(); i++) {

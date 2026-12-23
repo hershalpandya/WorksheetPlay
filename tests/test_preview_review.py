@@ -83,6 +83,18 @@ class PreviewReviewTest(unittest.TestCase):
             )
         check(self.draft, self.review, "petits-pas", apk)
 
+    def test_appless_fixtures_do_not_add_implicit_audio_lenses(self) -> None:
+        for fixture in (
+            "tests/fixtures/les-mots-classifies-preview.json",
+            "tests/fixtures/les-nombres-a-ranger.json",
+        ):
+            with self.subTest(fixture=fixture):
+                evidence = self.root / (Path(fixture).stem + "-review.json")
+                prepare(REPO / fixture, evidence)
+                data = json.loads(evidence.read_text(encoding="utf-8"))
+                self.assertNotIn("pronunciation", data["reviews"])
+                self.assertFalse(any(key.startswith("audio/") for key in data["assets"]))
+
     def test_missing_or_mismatched_audio_is_rejected(self) -> None:
         game = json.loads(self.draft.read_text(encoding="utf-8"))
         game["questions"][0]["presentation"] = {"prompt": {"clip": "game-les-mots-amis-missing"}}
@@ -114,6 +126,7 @@ class KleineStapjesPreviewReviewTest(unittest.TestCase):
             with self.assertRaisesRegex(ReleaseError, "different app"):
                 check(draft, review, "petits-pas")
             with ZipFile(root / "preview.apk", "w") as archive:
+                archive.writestr("assets/audio/manifest.json", json.dumps({"clips": {}}))
                 # A Petits Pas preview APK: same file name, another app's vocabulary.
                 archive.write(
                     REPO / "app/src/petitsPas/assets/classification-v1.json",
@@ -123,7 +136,9 @@ class KleineStapjesPreviewReviewTest(unittest.TestCase):
                     REPO / "app/src/main/assets/art/argile/star.webp",
                     "assets/art/argile/star.webp",
                 )
-            with self.assertRaisesRegex(DraftError, "outdated classification-v1.json"):
+            with self.assertRaisesRegex(
+                DraftError, "different asset bytes: classification-v1.json"
+            ):
                 check(draft, review, "kleine-stapjes", root / "preview.apk")
 
 

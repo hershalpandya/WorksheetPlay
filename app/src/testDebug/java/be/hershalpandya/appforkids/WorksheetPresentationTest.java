@@ -203,26 +203,26 @@ public final class WorksheetPresentationTest {
     assertEquals(2, game.pairForms.size());
 
     java.util.Set<String> firsts = new java.util.HashSet<>();
-    MatchingRound round = null;
+    BoardRound round = null;
     GameRound.shuffler = new java.util.Random(7);
     for (int i = 0; i < 30; i++) {
-      round = MatchingRound.start(game);
+      round = BoardRound.start(game);
       firsts.add(round.pairs().get(0).left);
     }
     assertEquals(2, firsts.size());
 
     GameRound.shuffler = new java.util.Random(1);
-    round = MatchingRound.start(game);
+    round = BoardRound.start(game);
     ExerciseProgress saved =
         ExerciseProgress.matching(
             game.revision,
             java.util.List.of(),
             round.attemptCounts(),
-            MatchingRound.NO_SELECTION,
+            BoardRound.NO_SELECTION,
             null,
             round.variant());
     saved = ExerciseProgress.fromJson(saved.toJson());
-    MatchingRound resumed = MatchingRound.restore(game, saved);
+    BoardRound resumed = BoardRound.restore(game, saved);
     assertEquals(round.pairs().get(0).left, resumed.pairs().get(0).left);
 
     ExerciseProgress outOfRange =
@@ -230,10 +230,10 @@ public final class WorksheetPresentationTest {
             game.revision,
             java.util.List.of(),
             round.attemptCounts(),
-            MatchingRound.NO_SELECTION,
+            BoardRound.NO_SELECTION,
             null,
             2);
-    assertNull(MatchingRound.restore(game, outOfRange));
+    assertNull(BoardRound.restore(game, outOfRange));
   }
 
   @Test

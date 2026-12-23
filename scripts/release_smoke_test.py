@@ -2,38 +2,21 @@
 """Verify the signed update in place on a tablet with the starter installed."""
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
 from zipfile import ZipFile
 
-from android_screen import (
-    adb,
-    airplane_mode_is_on,
-    display_size,
-    emulator_viewport,
-    read_hierarchy,
-    status_bar_frames,
-)
+from app_registry import default_app_id, registry
+from installed_app import InstalledApp, parse_bounds, verify_apk_assets
 from jsonio import encoded, read_json, unique_fields
-from smoke_test import (
-    ART_PROFILE_ASSETS,
-    GAME_ARCHIVE_ASSETS,
-    LOOK_ART_ASSETS,
-    PACKAGE,
-    READ_ALOUD_ASSETS,
-    UI,
-    choose_filter,
-    enter_text,
-    pass_parent_check,
-    restart_app,
-    tap,
-    visible,
-    visible_matches,
-)
 
 REPO = Path(__file__).resolve().parents[1]
 FIXTURES = REPO / "tests/fixtures"
+APP = registry().app(default_app_id())
+DRIVER = InstalledApp(APP, os.environ.get("APPFORKIDS_PACKAGE", APP.application_id))
+UI = DRIVER.ui
 
 
 def verify_catalogue(apk: Path) -> None:
@@ -42,37 +25,10 @@ def verify_catalogue(apk: Path) -> None:
         "les-jetons-a-reunir.json": FIXTURES / "les-jetons-a-reunir.json",
         "les-mots-de-meme-sens.json": FIXTURES / "les-mots-de-meme-sens-corrige.json",
     }
-    catalogue = "assets/games/catalogue.json"
+    verify_apk_assets(apk, APP, expected_games=approved)
     with ZipFile(apk) as archive:
-        entries = json.loads(archive.read(catalogue), object_pairs_hook=unique_fields)["games"]
-        if not isinstance(entries, list) or sorted(entries) != sorted(approved):
-            raise AssertionError(
-                f"Expected one entry per approved game {sorted(approved)}, got {entries}"
-            )
-
-        actual_assets = {entry for entry in archive.namelist() if entry.startswith("assets/")}
-        expected_assets = {
-            "assets/classification-v1.json",
-            "assets/classification-v2.json",
-            "assets/classification-v3.json",
-            "assets/classification-v4.json",
-            "assets/classification-v5.json",
-            "assets/classification-v6.json",
-            "assets/classification-v7.json",
-            "assets/classification-v8.json",
-            "assets/classification-v9.json",
-            catalogue,
-            *(f"assets/games/{entry}" for entry in approved),
-            *ART_PROFILE_ASSETS,
-            *READ_ALOUD_ASSETS,
-            *LOOK_ART_ASSETS,
-            *GAME_ARCHIVE_ASSETS,
-        }
-        extra = sorted(actual_assets - expected_assets)
-        missing = sorted(expected_assets - actual_assets)
-        if extra or missing:
-            raise AssertionError(f"Unexpected APK assets (extra={extra}, missing={missing})")
-
+        # Ensure catalogue.json has no duplicate JSON keys.
+        json.loads(archive.read("assets/games/catalogue.json"), object_pairs_hook=unique_fields)
         for name, fixture in approved.items():
             game = json.loads(archive.read(f"assets/games/{name}"), object_pairs_hook=unique_fields)
             if encoded(game) != encoded(read_json(fixture)):
@@ -80,7 +36,7 @@ def verify_catalogue(apk: Path) -> None:
 
 
 def installed_version() -> tuple[int, str]:
-    package = adb("shell", "dumpsys", "package", PACKAGE).stdout
+    package = DRIVER.adb("shell", "dumpsys", "package", DRIVER.package).stdout
     version = re.search(r"versionCode=(\d+)", package)
     installed = re.search(r"firstInstallTime=(.+)", package)
     if not version or not installed:
@@ -90,105 +46,107 @@ def installed_version() -> tuple[int, str]:
 
 def complete_starter_game() -> None:
     """Create progress through the signed starter's UI before updating it."""
-    restart_app()
-    tap(UI.text("add_child"))
-    pass_parent_check()
-    enter_text("Alice")
-    tap(UI.text("add"))
-    tap("Alice")
-    tap("Les étoiles à compter")
-    tap(UI.text("play"))
+    DRIVER.restart_app()
+    DRIVER.tap(UI.text("add_child"))
+    DRIVER.pass_parent_check()
+    DRIVER.enter_text("Alice")
+    DRIVER.tap(UI.text("add"))
+    DRIVER.tap("Alice")
+    DRIVER.tap("Les étoiles à compter")
+    DRIVER.tap(UI.text("play"))
     for answer in ("4", "6", "8"):
-        tap(answer)
-        tap(UI.text("finish") if answer == "8" else UI.text("next"))
-    tap(UI.text("back_to_catalogue"))
-    visible(UI.text("game_done"))
-    visible(UI.text("best_score", 6, 6))
+        DRIVER.tap(answer)
+        DRIVER.tap(UI.text("finish") if answer == "8" else UI.text("next"))
+    DRIVER.tap(UI.text("back_to_catalogue"))
+    DRIVER.visible(UI.text("game_done"))
+    DRIVER.visible(UI.text("best_score", 6, 6))
 
 
 def verify_installed_update(apk: Path) -> None:
-    airplane_mode_is_on()
+    DRIVER.airplane_mode_is_on()
     baseline_version, first_install = installed_version()
     if baseline_version != 1:
         raise AssertionError(f"Expected the installed starter v1, got v{baseline_version}")
     complete_starter_game()
-    installed = adb("install", "-r", apk)
+    installed = DRIVER.adb("install", "-r", apk)
     if "Success" not in installed.stdout:
         raise AssertionError(installed.stdout + installed.stderr)
     if installed_version() != (2, first_install):
         raise AssertionError("Expected an in-place update to version 2")
-    restart_app()
+    DRIVER.restart_app()
 
-    tap("Alice")
-    choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1")
-    if len(visible_matches("Les étoiles à compter (corrigé)")) != 1:
+    DRIVER.tap("Alice")
+    DRIVER.choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1")
+    if len(DRIVER.visible_matches("Les étoiles à compter (corrigé)")) != 1:
         raise AssertionError("The corrected stars game must appear once in the P1 catalogue")
-    visible(UI.text("previous_version_done"))
-    tap("Les étoiles à compter (corrigé)")
-    visible("Exemple corrigé : ★ ★ = 2")
-    tap(UI.text("play"))
-    tap("4")
-    visible("Bravo, il y a 4 étoiles !")
-    tap(UI.text("back_to_catalogue"))
-    visible(UI.text("previous_version_done"))
-    tap("Les étoiles à compter (corrigé)")
-    visible(UI.text("question_progress", 1, 3))
-    visible("Bravo, il y a 4 étoiles !")
-    tap(UI.text("next"))
-    visible(UI.text("question_progress", 2, 3))
-    tap("6")
-    tap(UI.text("next"))
-    tap("8")
-    tap(UI.text("finish"))
-    tap(UI.text("back_to_catalogue"))
-    visible(UI.text("game_done"), absent=(UI.text("previous_version_done"),))
-    visible(UI.text("best_score", 6, 6))
+    DRIVER.visible(UI.text("previous_version_done"))
+    DRIVER.tap("Les étoiles à compter (corrigé)")
+    DRIVER.visible("Exemple corrigé : ★ ★ = 2")
+    DRIVER.tap(UI.text("play"))
+    DRIVER.tap("4")
+    DRIVER.visible("Bravo, il y a 4 étoiles !")
+    DRIVER.tap(UI.text("back_to_catalogue"))
+    DRIVER.visible(UI.text("previous_version_done"))
+    DRIVER.tap("Les étoiles à compter (corrigé)")
+    DRIVER.visible(UI.text("question_progress", 1, 3))
+    DRIVER.visible("Bravo, il y a 4 étoiles !")
+    DRIVER.tap(UI.text("next"))
+    DRIVER.visible(UI.text("question_progress", 2, 3))
+    DRIVER.tap("6")
+    DRIVER.tap(UI.text("next"))
+    DRIVER.tap("8")
+    DRIVER.tap(UI.text("finish"))
+    DRIVER.tap(UI.text("back_to_catalogue"))
+    DRIVER.visible(UI.text("game_done"), absent=(UI.text("previous_version_done"),))
+    DRIVER.visible(UI.text("best_score", 6, 6))
 
-    tap("Les jetons à réunir")
-    tap(UI.text("play"))
-    visible("Combien de jetons en tout ?")
-    tap("5")
-    visible("Bravo, 3 et 2 font 5 jetons !")
-    tap(UI.text("back_to_catalogue"))
-    visible("Les étoiles à compter (corrigé)")
+    DRIVER.tap("Les jetons à réunir")
+    DRIVER.tap(UI.text("play"))
+    DRIVER.visible("Combien de jetons en tout ?")
+    DRIVER.tap("5")
+    DRIVER.visible("Bravo, 3 et 2 font 5 jetons !")
+    DRIVER.tap(UI.text("back_to_catalogue"))
+    DRIVER.visible("Les étoiles à compter (corrigé)")
     # Use a shorter viewport so the compact catalogue can scroll the filter under the bar.
-    with emulator_viewport(50):
+    with DRIVER.emulator_viewport(50):
         for _ in range(5):
-            target = visible(UI.text("filters"))
-            left, top, right, bottom = map(int, re.findall(r"\d+", target.attrib["bounds"]))
+            target = DRIVER.visible(UI.text("filters"))
+            left, top, right, bottom = parse_bounds(target)
             x, y = (left + right) // 2, (top + bottom) // 2
-            hierarchy = read_hierarchy()
-            if hierarchy is None or not (bars := status_bar_frames(hierarchy.attrib["rotation"])):
+            hierarchy = DRIVER.read_hierarchy()
+            if hierarchy is None or not (
+                bars := DRIVER.status_bar_frames(hierarchy.attrib["rotation"])
+            ):
                 raise AssertionError("Could not determine the Android status-bar bounds")
             sl, st, sr, sb = bars[0]
             if sl <= x < sr and st <= y < sb:
                 break
-            _, height = display_size()
+            _, height = DRIVER.display_size()
             start = 3 * height // 4
             # A swipe near the inset still has to travel past Android's touch slop.
             distance = max(48, y - sb + 32)
             end = max(height // 4, start - distance)
-            adb("shell", "input", "swipe", str(x), str(start), str(x), str(end), "500")
+            DRIVER.adb("shell", "input", "swipe", str(x), str(start), str(x), str(end), "500")
         else:
             raise AssertionError(
                 f"Could not position the filter button under the status bar: {target.attrib['bounds']}"
             )
-        tap(UI.text("filters"))
-    tap(UI.text("year_filter", "P1"))
-    tap("P3")
-    if len(visible_matches("Les mots de même sens")) != 1:
+        DRIVER.tap(UI.text("filters"))
+    DRIVER.tap(UI.text("year_filter", "P1"))
+    DRIVER.tap("P3")
+    if len(DRIVER.visible_matches("Les mots de même sens")) != 1:
         raise AssertionError("The corrected synonyms game must appear once in the P3 catalogue")
-    tap("Les mots de même sens")
-    tap(UI.text("play"))
-    tap("commencer")
-    tap("beau")
-    visible("Les acteurs entrent en scène. Quel mot peut remplacer « commencer » ?")
-    tap("débuter")
-    visible("Oui ! Le spectacle va commencer, il va débuter.")
-    tap("content")
-    tap("heureux")
-    visible("Oui ! Sami est content : il est heureux.")
-    airplane_mode_is_on()
+    DRIVER.tap("Les mots de même sens")
+    DRIVER.tap(UI.text("play"))
+    DRIVER.tap("commencer")
+    DRIVER.tap("beau")
+    DRIVER.visible("Les acteurs entrent en scène. Quel mot peut remplacer « commencer » ?")
+    DRIVER.tap("débuter")
+    DRIVER.visible("Oui ! Le spectacle va commencer, il va débuter.")
+    DRIVER.tap("content")
+    DRIVER.tap("heureux")
+    DRIVER.visible("Oui ! Sami est content : il est heureux.")
+    DRIVER.airplane_mode_is_on()
 
 
 if __name__ == "__main__":

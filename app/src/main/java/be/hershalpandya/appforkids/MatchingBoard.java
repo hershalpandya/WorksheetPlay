@@ -14,7 +14,7 @@ final class MatchingBoard {
   private final Views views;
   private final GameScreens gameScreens;
   private final Look.Palette c = Look.COLORS;
-  private final MatchingRound matchingRound;
+  private final BoardRound boardRound;
   private final TextView progress;
   private final PointsCard points;
   private final TextView selection;
@@ -34,7 +34,7 @@ final class MatchingBoard {
     this.host = host;
     this.views = views;
     this.gameScreens = gameScreens;
-    matchingRound = (MatchingRound) host.round();
+    boardRound = (BoardRound) host.round();
     leftTiles = new Button[host.game().pairs.size()];
     rightTiles = new Button[host.game().pairs.size()];
     // The words on one side; what the child chose, feedback and the way out on the other.
@@ -48,7 +48,7 @@ final class MatchingBoard {
 
     // Above the words, apart from the instructions: the left column would push « Terminer » off
     // the first screen at 200% text.
-    points = new PointsCard(context, views, gameScreens, panes.end);
+    points = new PointsCard(context, views, panes.end);
     LinearLayout board = new LinearLayout(context);
     board.setOrientation(LinearLayout.HORIZONTAL);
     // The French instructions refer to the physical left and right columns.
@@ -64,14 +64,14 @@ final class MatchingBoard {
     LinearLayout right = column(board, context.getString(R.string.right_column), 0);
     for (int i = 0; i < leftTiles.length; i++) {
       int leftIndex = i;
-      GameDefinition.Pair leftPair = matchingRound.pairs().get(leftIndex);
+      GameDefinition.Pair leftPair = boardRound.pairs().get(leftIndex);
       leftTiles[leftIndex] = views.makeButton(leftPair.left, 28, false, () -> select(leftIndex));
       views.add(left, leftTiles[leftIndex], 8);
       gameScreens.presentTile(leftTiles[leftIndex], leftPair.left, leftPair.presentation("left"));
 
       // Offset the answers so the halves of a pair start on different rows.
       int rightIndex = (i + 1) % rightTiles.length;
-      GameDefinition.Pair rightPair = matchingRound.pairs().get(rightIndex);
+      GameDefinition.Pair rightPair = boardRound.pairs().get(rightIndex);
       rightTiles[rightIndex] =
           views.makeButton(rightPair.right, 28, false, () -> match(rightIndex));
       views.add(right, rightTiles[rightIndex], 8);
@@ -83,22 +83,9 @@ final class MatchingBoard {
     gameScreens.keepWordsWhole(board, tiles);
     feedbackCard = views.card(status, c.surface());
     feedback = views.body(feedbackCard, "");
-    host.speakers()
-        .add(
-            feedback,
-            () -> {
-              String clip = matchingRound.feedbackPresentation().clip();
-              return clip == null
-                  ? null
-                  : new ReadAloudPlayer.Clip(clip, feedback.getText().toString());
-            });
-    finish =
-        views.withSymbol(
-            views.makeButton(context.getString(R.string.finish), 26, true, host::showEnd),
-            R.drawable.symbol_finish);
-    views.add(status, finish, 12);
-    host.speakers().add(finish, "finish");
-    gameScreens.catalogueButton(status);
+    BoardChrome.registerFeedbackSpeaker(host, boardRound, feedback);
+    finish = BoardChrome.addFinishButton(context, host, views, status);
+    BoardChrome.addCatalogueButton(context, host, views, status);
     refresh();
   }
 
@@ -113,70 +100,56 @@ final class MatchingBoard {
   }
 
   private void select(int index) {
-    matchingRound.select(index);
-    host.recordMove();
+    host.selectTile(index);
     refresh();
     selection.announceForAccessibility(selection.getText());
   }
 
   private void match(int index) {
     boolean hadKeyboardFocus = rightTiles[index].hasFocus();
-    int selected = matchingRound.selected();
+    int selected = boardRound.selected();
     // A wrong word tried before costs nothing again, so a double tap changes nothing.
-    if (!matchingRound.match(index)) return;
-    host.recordMove();
-    boolean correct = matchingRound.isMatched(index);
+    if (!host.attemptTarget(index)) return;
+    boolean correct = boardRound.isDone(index);
     refresh();
     if (hadKeyboardFocus && correct) {
-      moveKeyboardFocus();
+      BoardChrome.moveKeyboardFocus(boardRound, finish, leftTiles);
     }
     feedback.announceForAccessibility(feedback.getText());
     host.readAnswer(
-        correct, selected, matchingRound.feedbackMessage(), matchingRound.feedbackPresentation());
-  }
-
-  private void moveKeyboardFocus() {
-    if (matchingRound.isComplete()) {
-      finish.requestFocus();
-      return;
-    }
-    for (Button tile : leftTiles) {
-      if (tile.isEnabled() && tile.requestFocus()) {
-        return;
-      }
-    }
+        correct, selected, boardRound.feedbackMessage(), boardRound.feedbackPresentation());
   }
 
   private void refresh() {
-    int selected = matchingRound.selected();
-    boolean complete = matchingRound.isComplete();
+    int selected = boardRound.selected();
+    boolean complete = boardRound.isComplete();
     progress.setText(
-        context.getString(R.string.pair_progress, matchingRound.matchedCount(), leftTiles.length));
-    points.show(matchingRound.pointsLine(), R.plurals.pair_points);
+        context.getString(R.string.pair_progress, boardRound.answeredCount(), leftTiles.length));
+    points.show(boardRound.pointsLine(), R.plurals.pair_points);
     selection.setText(
-        selected == MatchingRound.NO_SELECTION
+        selected == BoardRound.NO_SELECTION
             ? context.getString(R.string.pick_left_word)
-            : context.getString(R.string.chosen_word, matchingRound.pairs().get(selected).left));
+            : context.getString(R.string.chosen_word, boardRound.pairs().get(selected).left));
     selection.setVisibility(complete ? View.GONE : View.VISIBLE);
     for (int i = 0; i < leftTiles.length; i++) {
-      boolean matched = matchingRound.isMatched(i);
+      boolean matched = boardRound.isDone(i);
       refreshTile(
-          leftTiles[i], matchingRound.pairs().get(i).left, matched, i == selected, true, false);
+          leftTiles[i], boardRound.pairs().get(i).left, matched, i == selected, true, false);
       refreshTile(
           rightTiles[i],
-          matchingRound.pairs().get(i).right,
+          boardRound.pairs().get(i).right,
           matched,
           false,
-          selected != MatchingRound.NO_SELECTION && !matchingRound.isTried(i),
+          selected != BoardRound.NO_SELECTION && !boardRound.isTried(i),
           true);
     }
-    String message = matchingRound.feedbackMessage();
+    String message = boardRound.feedbackMessage();
     feedback.setText(message);
-    views.setSymbol(feedback, matchingRound.feedbackPresentation().symbol());
+    views.setSymbol(feedback, boardRound.feedbackPresentation().symbol());
     feedbackCard.setVisibility(message == null ? View.GONE : View.VISIBLE);
     if (message != null) {
       // A retry hint keeps the word chosen; a right pair clears it. A rebuilt screen reads it so.
-      boolean correct = selected == MatchingRound.NO_SELECTION;
+      boolean correct = selected == BoardRound.NO_SELECTION;
       feedbackCard.setBackground(gameScreens.feedbackBackground(correct));
     }
     finish.setVisibility(complete ? View.VISIBLE : View.GONE);
@@ -197,13 +170,7 @@ final class MatchingBoard {
         matched
             ? Views.Tile.MATCHED
             : selected ? Views.Tile.CHOSEN : right ? Views.Tile.RIGHT : Views.Tile.LEFT);
-    if (tile.isSelected() != selected) {
-      tile.setSelected(selected);
-      // A shape as well as the colour shows the chosen word. Its accessible name stays the word,
-      // and the selected state carries the choice.
-      tile.setText(selected ? context.getString(R.string.selected_tile, label) : label);
-      tile.setContentDescription(selected ? label : null);
-    }
+    BoardChrome.updateSelectedTile(context, tile, label, selected);
     if (matched && tile.getContentDescription() == null) {
       tile.setText(context.getString(R.string.matched_tile, label));
       tile.setContentDescription(context.getString(R.string.matched_word, label));

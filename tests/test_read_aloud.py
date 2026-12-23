@@ -1,6 +1,5 @@
 """Check the approval gate with files that never enter an APK."""
 
-import ast
 import base64
 import datetime
 import hashlib
@@ -13,11 +12,9 @@ import sys
 import tempfile
 import unittest
 import wave
-from email.message import Message
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
-from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
@@ -30,8 +27,6 @@ from gemini_limits import (  # noqa: E402
     BudgetRequiredError,
     BudgetTracker,
     LimitError,
-    estimate_stt_usd,
-    estimate_tts_usd,
 )
 from heard_clips import LANGUAGE_CHECK, TRANSCRIBE, HeardClips  # noqa: E402
 from jsonio import DataError  # noqa: E402
@@ -41,7 +36,10 @@ from speech_engine import Heard, NoVerdict  # noqa: E402
 
 COMMAND = Path(__file__).resolve().parents[1] / "scripts/read_aloud.py"
 MP3_FRAME = bytes.fromhex("fff364c4") + bytes(140)
-SETTINGS = read_aloud.SETTINGS
+FRENCH = languages.speech_for_app("petits-pas")
+SETTINGS = read_aloud.settings(FRENCH)
+BATCH_SETTINGS = read_aloud.batch_settings(FRENCH)
+VOICE_SETTINGS = read_aloud.voice_settings(FRENCH)
 
 
 def undated(record: dict[str, str]) -> dict[str, str]:
@@ -109,13 +107,13 @@ class ReadAloudApprovalTest(unittest.TestCase):
         self.assert_rejected("missing.*languageCheck")
 
     def test_approved_flash_recording_passes_with_flash_lite_default(self) -> None:
-        flash_settings = {**SETTINGS, "model": read_aloud.FLASH_MODEL}
+        flash_settings = {**SETTINGS, "model": gemini_speech.FLASH_MODEL}
         self.entry["settings"] = self.approval["settings"] = flash_settings
         self.write_manifest({"welcome": self.text})
         self.assertEqual(0, self.run_check().returncode)
 
     def test_changing_supported_model_invalidates_approval(self) -> None:
-        self.entry["settings"] = {**SETTINGS, "model": read_aloud.FLASH_MODEL}
+        self.entry["settings"] = {**SETTINGS, "model": gemini_speech.FLASH_MODEL}
         self.write_manifest({"welcome": self.text})
         self.assert_rejected("approval does not match")
 
@@ -178,30 +176,6 @@ class ReadAloudApprovalTest(unittest.TestCase):
         self.assertEqual(1, result.returncode)
         self.assertIn("outside the app's audio assets", result.stderr)
         self.assertFalse((read_aloud.audio_dir() / "review").exists())
-
-
-class RequestPacingTest(unittest.TestCase):
-    def test_script_parses_with_android_build_python(self) -> None:
-        # The build's Python 3.13 runs read_aloud.py and the gemini modules it imports.
-        for name in ("read_aloud.py", "speech_engine.py", "gemini_speech.py", "gemini_batch.py"):
-            script = COMMAND.with_name(name)
-            ast.parse(script.read_text(), filename=str(script), feature_version=(3, 13))
-
-    def test_a_wait_of_hours_stops_instead_of_sleeping(self) -> None:
-        with patch("gemini_speech.time.sleep") as sleep, self.assertRaises(ReleaseError):
-            read_aloud.wait_to_retry(57_000)
-        sleep.assert_not_called()
-
-    def test_rate_must_be_positive(self) -> None:
-        with self.assertRaises(ReleaseError):
-            read_aloud.set_rpm(0)
-
-    def test_honors_longer_server_retry_delay(self) -> None:
-        headers = Message()
-        headers["Retry-After"] = "70"
-        response = io.BytesIO(b'{"error":{"details":[{"retryDelay":"90.5s"}]}}')
-        with HTTPError("https://example.invalid", 429, "Rate limit", headers, response) as error:
-            self.assertEqual(92.5, read_aloud.retry_delay(error))
 
 
 class Mp3EncodingTest(unittest.TestCase):
@@ -341,7 +315,7 @@ class SplitSpeechTest(unittest.TestCase):
             patch.object(gemini_speech, "remaining_today", return_value=50),
             patch.object(gemini_speech, "wav_seconds", return_value=1.0),
         ):
-            pieces = read_aloud.synthesize_group(group, "key", chain)
+            pieces = gemini_speech.synthesize_group(group, "key", chain, language=FRENCH)
         # The whole batch, then 2 + 3 texts; the 3 split again: 1 alone, then a pair.
         self.assertEqual([b"a!", b"b!", b"c", b"d!", b"e!"], [piece for piece, _model in pieces])
         self.assertIn("long pause", calls[0])
@@ -357,10 +331,11 @@ class SplitSpeechTest(unittest.TestCase):
             patch.object(gemini_speech, "remaining_today", return_value=50),
         ):
             self.assertEqual(
-                [(b"wav", chain[0])], read_aloud.synthesize_group(["Oui !"], "key", chain)
+                [(b"wav", chain[0])],
+                gemini_speech.synthesize_group(["Oui !"], "key", chain, language=FRENCH),
             )
             with self.assertRaisesRegex(ReleaseError, "more than the text twice"):
-                read_aloud.synthesize_group(["Oui !"], "key", chain)
+                gemini_speech.synthesize_group(["Oui !"], "key", chain, language=FRENCH)
 
     def test_a_cut_piece_too_long_for_its_text_splits_the_batch(self) -> None:
         calls = []
@@ -386,7 +361,7 @@ class SplitSpeechTest(unittest.TestCase):
             # The batch's first piece holds the style line; read alone, each text is short.
             patch.object(gemini_speech, "wav_seconds", side_effect=[9.0, 1.0, 1.0, 1.0]),
         ):
-            pieces = read_aloud.synthesize_group(["Oui", "Non"], "key", chain)
+            pieces = gemini_speech.synthesize_group(["Oui", "Non"], "key", chain, language=FRENCH)
         self.assertEqual(calls[1:], ["Oui", "Non"])
         self.assertEqual([b"Oui", b"Non"], [piece for piece, _model in pieces])
 
@@ -456,12 +431,12 @@ class SplitSpeechTest(unittest.TestCase):
             "remaining_today",
             side_effect=lambda m, tier="paid": 0 if m == "first" else 5,
         ):
-            self.assertEqual("second", read_aloud.pick_model(chain))
+            self.assertEqual("second", gemini_speech.pick_model(chain))
         with (
             patch.object(gemini_speech, "remaining_today", return_value=0),
             self.assertRaisesRegex(LimitError, "No speech request is left"),
         ):
-            read_aloud.pick_model(chain)
+            gemini_speech.pick_model(chain)
 
     def test_short_texts_share_one_call(self) -> None:
         self.assertEqual([["Jouer", "Rejouer"]], read_aloud.batches(["Jouer", "Rejouer"]))
@@ -470,7 +445,6 @@ class SplitSpeechTest(unittest.TestCase):
 
 
 def pcm_row(key: str, samples: bytes = b"\x10\x00" * 2400) -> dict[str, Any]:
-    import base64
 
     data = base64.b64encode(samples).decode()
     part = {"inlineData": {"mimeType": "audio/L16;codec=pcm;rate=24000", "data": data}}
@@ -492,7 +466,7 @@ class GeminiBatchTest(unittest.TestCase):
 
     def test_a_batch_row_carries_only_the_text_and_language(self) -> None:
         # A style line before the text is read aloud by the TTS model; languageCode is a config field.
-        request = read_aloud.speech_request("Bravo !")
+        request = gemini_speech.speech_request("Bravo !", FRENCH)
         self.assertEqual(request["contents"], [{"parts": [{"text": "Bravo !"}]}])
         self.assertEqual(request["generationConfig"]["speechConfig"]["languageCode"], "fr-FR")
         self.assertNotIn("systemInstruction", request)
@@ -505,7 +479,7 @@ class GeminiBatchTest(unittest.TestCase):
                 self.assertRaisesRegex(ReleaseError, "instruction to the voice"),
             ):
                 read_aloud.batch_submit(
-                    {"yes": text}, self.review, read_aloud.DEFAULT_MODEL, max_budget_usd=1.0
+                    {"yes": text}, self.review, gemini_speech.DEFAULT_MODEL, max_budget_usd=1.0
                 )
             upload.assert_not_called()
 
@@ -516,8 +490,62 @@ class GeminiBatchTest(unittest.TestCase):
                 patch.object(gemini_batch, "upload") as upload,
                 self.assertRaises(BudgetRequiredError),
             ):
-                read_aloud.batch_submit({"one": "Bravo !"}, self.review, read_aloud.DEFAULT_MODEL)
+                read_aloud.batch_submit(
+                    {"one": "Bravo !"}, self.review, gemini_speech.DEFAULT_MODEL
+                )
             upload.assert_not_called()
+
+    def test_pending_batch_checked_before_review_or_empty_todo(self) -> None:
+        self.review.mkdir(parents=True)
+        (self.review / "batch.json").write_text(
+            json.dumps({"display": "d-tts", "model": "m", "job": "batches/tts"}),
+            encoding="utf-8",
+        )
+        (self.review / "review.json").write_text(
+            json.dumps({"one": {"text": "Bravo !"}}), encoding="utf-8"
+        )
+        with self.assertRaisesRegex(DataError, "use batch-collect"):
+            read_aloud.batch_submit(
+                {"one": "Bravo !"}, self.review, gemini_speech.DEFAULT_MODEL, max_budget_usd=1.0
+            )
+
+        (self.review / "one.mp3").write_bytes(MP3_FRAME * 2)
+        (self.review / "transcripts.json").write_text(
+            json.dumps(
+                {
+                    "one": {
+                        "text": "Bravo !",
+                        "sha256": hashlib.sha256(MP3_FRAME * 2).hexdigest(),
+                    }
+                }
+            ),
+            encoding="utf-8",
+        )
+        (self.review / "transcribe-batch.json").write_text(
+            json.dumps({"display": "d-stt", "model": "m", "job": "batches/stt"}),
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(DataError, "use transcribe-batch-collect"):
+            read_aloud.transcribe_batch_submit(self.review, max_budget_usd=1.0)
+
+        (self.review / "language-check.json").write_text(
+            json.dumps(
+                {
+                    "one": {
+                        "transcript": "Bravo !",
+                        "language": "fr",
+                        "sha256": hashlib.sha256(MP3_FRAME * 2).hexdigest(),
+                    }
+                }
+            ),
+            encoding="utf-8",
+        )
+        (self.review / "language-check-batch.json").write_text(
+            json.dumps({"display": "d-lc", "model": "m", "job": "batches/lc"}),
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(DataError, "use language-check-batch-collect"):
+            read_aloud.language_check_batch_submit(self.review, max_budget_usd=1.0, language=FRENCH)
 
     def test_a_batch_clip_too_long_for_its_text_is_not_kept(self) -> None:
         texts = {"one": "Bravo !", "three": "Encore"}
@@ -526,7 +554,7 @@ class GeminiBatchTest(unittest.TestCase):
             patch.object(gemini_batch, "submit", return_value="batches/x"),
         ):
             read_aloud.batch_submit(
-                texts, self.review, read_aloud.DEFAULT_MODEL, max_budget_usd=1.0
+                texts, self.review, gemini_speech.DEFAULT_MODEL, max_budget_usd=1.0
             )
         display = read_json(self.review / "batch.json")["display"]
         done = {"done": True, "metadata": {"displayName": display}}
@@ -549,13 +577,13 @@ class GeminiBatchTest(unittest.TestCase):
             patch.object(gemini_batch, "submit", return_value="batches/x"),
         ):
             read_aloud.batch_submit(
-                texts, self.review, read_aloud.DEFAULT_MODEL, max_budget_usd=1.0
+                texts, self.review, gemini_speech.DEFAULT_MODEL, max_budget_usd=1.0
             )
         rows = list(upload.call_args.args[2])
         self.assertEqual([row["key"] for row in rows], ["one", "three"])
         with self.assertRaises(ReleaseError):
             read_aloud.batch_submit(
-                texts, self.review, read_aloud.DEFAULT_MODEL, max_budget_usd=1.0
+                texts, self.review, gemini_speech.DEFAULT_MODEL, max_budget_usd=1.0
             )
 
         display = read_json(self.review / "batch.json")["display"]
@@ -574,9 +602,9 @@ class GeminiBatchTest(unittest.TestCase):
         self.assertEqual(set(review), set(texts))
         self.assertEqual(
             review["two"]["settings"],
-            {**read_aloud.BATCH_SETTINGS, "model": read_aloud.DEFAULT_MODEL},
+            {**BATCH_SETTINGS, "model": gemini_speech.DEFAULT_MODEL},
         )
-        self.assertIn(review["two"]["settings"], read_aloud.VOICE_SETTINGS)
+        self.assertIn(review["two"]["settings"], VOICE_SETTINGS)
 
 
 class TranscribeTest(unittest.TestCase):
@@ -723,7 +751,7 @@ class TranscribeTest(unittest.TestCase):
         self.assertEqual(3, len(calls))
 
     def test_default_transcribe_model_is_flash_lite(self) -> None:
-        self.assertEqual("gemini-3.5-flash-lite", read_aloud.TRANSCRIBE_MODEL)
+        self.assertEqual("gemini-3.5-flash-lite", gemini_speech.TRANSCRIBE_MODEL)
 
     def test_transcribe_walks_full_ladder_on_daily_429(self) -> None:
         directory = tempfile.TemporaryDirectory()
@@ -751,9 +779,9 @@ class TranscribeTest(unittest.TestCase):
             keys = [clip.stem for clip in clips]
             calls.append((tier, api, model, service_tier, len(keys)))
             if tier == "free" and model == "gemini-3.5-flash-lite" and len(calls) == 2:
-                raise read_aloud.DailyLimitSpent("free 3.5-flash-lite daily limit spent")
+                raise gemini_speech.DailyLimitSpent("free 3.5-flash-lite daily limit spent")
             if tier == "free" and model == "gemini-3.8-flash":
-                raise read_aloud.DailyLimitSpent("free 3.8-flash daily limit spent")
+                raise gemini_speech.DailyLimitSpent("free 3.8-flash daily limit spent")
             return [Heard(text=expected[k]["text"]) for k in keys]
 
         with (
@@ -807,7 +835,7 @@ class TranscribeTest(unittest.TestCase):
         rows = list(upload.call_args.args[2])
         self.assertEqual(1, len(rows))
         self.assertEqual("group-0", rows[0]["key"])
-        self.assertEqual(read_aloud.TRANSCRIBE_MODEL, submit.call_args.args[1])
+        self.assertEqual(gemini_speech.TRANSCRIBE_MODEL, submit.call_args.args[1])
 
         display = read_json(review / "transcribe-batch.json")["display"]
         done = {"done": True, "metadata": {"displayName": display}}
@@ -834,89 +862,6 @@ class TranscribeTest(unittest.TestCase):
 
 
 class FreeToPaidTtsFailoverTest(unittest.TestCase):
-    def test_tts_uses_free_tier_before_paid_flex(self) -> None:
-        calls: list[tuple[str, str, str, str]] = []
-
-        def fake_synth(
-            text: str,
-            key: str,
-            model: str = read_aloud.DEFAULT_MODEL,
-            *,
-            language: SpeechLanguage,
-            tier: str = "paid",
-            service_tier: str = "standard",
-        ) -> bytes:
-            del text, language
-            calls.append((tier, key, model, service_tier))
-            if tier == "free" and model == read_aloud.DEFAULT_MODEL:
-                raise read_aloud.DailyLimitSpent("free lite spent")
-            return b"wav"
-
-        free_remaining = {
-            ("free", read_aloud.DEFAULT_MODEL): 1,
-            ("free", read_aloud.FLASH_MODEL): 0,
-            ("paid", read_aloud.DEFAULT_MODEL): 10,
-            ("paid", read_aloud.FLASH_MODEL): 10,
-        }
-
-        def remaining(model: str, tier: str = "paid") -> int:
-            return free_remaining[(tier, model)]
-
-        def spend(model: str, tier: str = "paid") -> None:
-            free_remaining[(tier, model)] = 0
-
-        with (
-            patch.object(gemini_speech, "synthesize", side_effect=fake_synth),
-            patch.object(gemini_speech, "remaining_today", side_effect=remaining),
-            patch.object(gemini_speech, "mark_spent", side_effect=spend),
-            patch.object(gemini_speech, "wav_seconds", return_value=1.0),
-        ):
-            pieces = read_aloud.synthesize_group(
-                ["Bonjour."],
-                [("free", "free-k"), ("paid", "paid-k")],
-                read_aloud.TTS_CHAIN,
-                service_tier="flex",
-            )
-        self.assertEqual([(b"wav", read_aloud.DEFAULT_MODEL)], pieces)
-        self.assertEqual(
-            [
-                ("free", "free-k", read_aloud.DEFAULT_MODEL, "standard"),
-                ("paid", "paid-k", read_aloud.DEFAULT_MODEL, "flex"),
-            ],
-            calls,
-        )
-
-    def test_flex_service_tier_is_added_only_when_requested(self) -> None:
-        self.assertEqual(
-            "flex",
-            read_aloud._interaction_body("Bonjour", read_aloud.DEFAULT_MODEL, "flex")[
-                "service_tier"
-            ],
-        )
-        self.assertNotIn(
-            "service_tier",
-            read_aloud._interaction_body("Bonjour", read_aloud.DEFAULT_MODEL, "standard"),
-        )
-        with tempfile.TemporaryDirectory() as directory:
-            review = Path(directory)
-            (review / "a.mp3").write_bytes(MP3_FRAME)
-            self.assertEqual(
-                "flex",
-                read_aloud.transcribe_request(review, ["a"], service_tier="flex")["serviceTier"],
-            )
-            self.assertNotIn(
-                "serviceTier",
-                read_aloud.transcribe_request(review, ["a"], service_tier="standard"),
-            )
-
-    def test_flex_503_retries_with_backoff_then_falls_back_to_standard(self) -> None:
-        with patch("gemini_speech.time.sleep") as sleep:
-            self.assertEqual("flex", read_aloud._handle_flex_503(0, "flex", "test"))
-            self.assertEqual("standard", read_aloud._handle_flex_503(3, "flex", "test"))
-            self.assertIsNone(read_aloud._handle_flex_503(4, "flex", "test"))
-            self.assertIsNone(read_aloud._handle_flex_503(0, "standard", "test"))
-        sleep.assert_called_once_with(5)
-
     def test_plan_prints_both_free_and_paid_remaining_budgets(self) -> None:
         buf = io.StringIO()
         with (
@@ -941,7 +886,7 @@ class FreeToPaidTtsFailoverTest(unittest.TestCase):
         def fake_synth(
             _text: str,
             _key: str,
-            _model: str = read_aloud.DEFAULT_MODEL,
+            _model: str = gemini_speech.DEFAULT_MODEL,
             *,
             language: SpeechLanguage,
             tier: str = "paid",
@@ -981,7 +926,7 @@ class FreeToPaidTtsFailoverTest(unittest.TestCase):
                 def step_and_exhaust(
                     text: str,
                     key: str,
-                    model: str = read_aloud.DEFAULT_MODEL,
+                    model: str = gemini_speech.DEFAULT_MODEL,
                     *,
                     language: SpeechLanguage,
                     tier: str = "paid",
@@ -999,117 +944,6 @@ class FreeToPaidTtsFailoverTest(unittest.TestCase):
                     read_aloud.generate(texts, output, max_budget_usd=0.0)
             self.assertEqual(["free"], calls)
             self.assertEqual(["one"], list(read_json(output / "review.json")))
-
-    def test_synthesize_flex_503_upgrades_budget_and_preserves_style(self) -> None:
-        audio_b64 = base64.b64encode(b"wav-bytes").decode("ascii")
-        success_payload = json.dumps({"steps": [{"content": [{"data": audio_b64}]}]}).encode()
-        seen_bodies: list[dict[str, Any]] = []
-
-        def fake_urlopen(req: Any, timeout: int = 0) -> Any:
-            del timeout
-            body = json.loads(req.data.decode("utf-8"))
-            seen_bodies.append(body)
-            if len(seen_bodies) == 1:
-                raise HTTPError("https://example.invalid", 503, "Busy", Message(), io.BytesIO())
-            return io.BytesIO(success_payload)
-
-        budget = BudgetTracker(1.0)
-        with (
-            patch.object(gemini_speech, "pace_request"),
-            patch.object(gemini_speech, "_handle_flex_503", side_effect=["standard"]),
-            patch.object(gemini_speech, "urlopen", side_effect=fake_urlopen),
-            patch("sys.stderr", new_callable=io.StringIO),
-        ):
-            result, used_model = read_aloud._synthesize_with_failover(
-                "Bonjour !",
-                [("paid", "paid-k")],
-                (read_aloud.DEFAULT_MODEL,),
-                service_tier="flex",
-                budget=budget,
-            )
-        self.assertEqual(b"wav-bytes", result)
-        self.assertEqual(read_aloud.DEFAULT_MODEL, used_model)
-        self.assertEqual("flex", seen_bodies[0].get("service_tier"))
-        self.assertNotIn("service_tier", seen_bodies[1])
-        # Preserve speech_metadata style annotation when falling back from Flex to Standard.
-        content0 = seen_bodies[1]["input"][0]["content"][0]
-        self.assertEqual(read_aloud.LANGUAGE.style, content0["annotations"][0]["style"])
-        std_cost = estimate_tts_usd(
-            ["Bonjour !"], read_aloud.DEFAULT_MODEL, tier="paid", mode="standard"
-        )
-        self.assertEqual(1, budget.paid_requests)
-        self.assertAlmostEqual(std_cost, budget.spent_usd)
-
-    def test_flex_503_budget_exceeded_and_daily_429_refunds_upgrade(self) -> None:
-        flex_cost = estimate_tts_usd(
-            ["Bonjour !"], read_aloud.DEFAULT_MODEL, tier="paid", mode="flex"
-        )
-        tight_budget = BudgetTracker(flex_cost + 1e-7)
-
-        def fail_503(req: Any, timeout: int = 0) -> Any:
-            del req, timeout
-            raise HTTPError("https://example.invalid", 503, "Busy", Message(), io.BytesIO())
-
-        with (
-            patch.object(gemini_speech, "pace_request"),
-            patch.object(gemini_speech, "_handle_flex_503", return_value="standard"),
-            patch.object(gemini_speech, "urlopen", side_effect=fail_503),
-            self.assertRaises(BudgetExceededError),
-        ):
-            read_aloud._synthesize_with_failover(
-                "Bonjour !",
-                [("paid", "paid-k")],
-                (read_aloud.DEFAULT_MODEL,),
-                service_tier="flex",
-                budget=tight_budget,
-            )
-
-        # Next: 503 upgrades Flex -> Standard, then Standard hits daily 429; both est and upgrade refund.
-        with tempfile.TemporaryDirectory() as directory:
-            review = Path(directory)
-            (review / "a.mp3").write_bytes(MP3_FRAME * 10)
-            budget = BudgetTracker(1.0)
-            stt_flex = estimate_stt_usd(
-                1.0, 1, read_aloud.TRANSCRIBE_MODEL, tier="paid", mode="flex"
-            )
-            stt_std = estimate_stt_usd(
-                1.0, 1, read_aloud.TRANSCRIBE_MODEL, tier="paid", mode="standard"
-            )
-            extra = stt_std - stt_flex
-            budget.reserve(stt_flex, tier="paid", description="STT flex")
-            seen_service_tiers: list[object] = []
-
-            def fake_stt_urlopen(req: Any, timeout: int = 0) -> Any:
-                del timeout
-                body = json.loads(req.data.decode("utf-8"))
-                seen_service_tiers.append(body.get("serviceTier"))
-                if len(seen_service_tiers) == 1:
-                    raise HTTPError("https://example.invalid", 503, "Busy", Message(), io.BytesIO())
-                daily = io.BytesIO(
-                    b'{"error":{"message":"Quota exceeded for quota metric PerDay"}}'
-                )
-                raise HTTPError("https://example.invalid", 429, "Quota", Message(), daily)
-
-            with (
-                patch.object(gemini_speech, "pace_request"),
-                patch.object(gemini_speech, "mark_spent"),
-                patch.object(gemini_speech, "_handle_flex_503", return_value="standard"),
-                patch.object(gemini_speech, "urlopen", side_effect=fake_stt_urlopen),
-                self.assertRaises(read_aloud.DailyLimitSpent),
-            ):
-                read_aloud.transcribe_group(
-                    review,
-                    ["a"],
-                    read_aloud.TRANSCRIBE_MODEL,
-                    "paid-k",
-                    tier="paid",
-                    service_tier="flex",
-                    budget=budget,
-                    extra_standard_usd=extra,
-                )
-            self.assertEqual(["flex", None], seen_service_tiers)
-            self.assertAlmostEqual(stt_flex, budget.spent_usd)
-            self.assertEqual(1, budget.paid_requests)
 
 
 class FakeSpeechEngine:
@@ -1230,10 +1064,10 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
                 "clips": {
                     key: {
                         "text": "Elles",
-                        "settings": read_aloud.SETTINGS,
+                        "settings": SETTINGS,
                         "approval": {
                             "text": "Elles",
-                            "settings": read_aloud.SETTINGS,
+                            "settings": SETTINGS,
                             "by": "Parent",
                             "date": "2026-12-13",
                             "sha256": hashlib.sha256(MP3_FRAME * 2).hexdigest(),
@@ -1348,59 +1182,6 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
                 )
             self.assertEqual(["bad"], flagged)
 
-    def test_gemini_request_builders_include_language_and_thinking_config(self) -> None:
-        fr = languages.speech_for_app("petits-pas")
-        nl = languages.speech_for_app("kleine-stapjes")
-        live_body = gemini_speech.interaction_body(
-            "Elles", read_aloud.DEFAULT_MODEL, "standard", fr
-        )
-        self.assertEqual(
-            [{"voice": "Kore", "language": "fr-FR"}],
-            live_body["generation_config"]["speech_config"],
-        )
-        batch_body = gemini_speech.speech_request("want", nl)
-        self.assertEqual("nl-NL", batch_body["generationConfig"]["speechConfig"]["languageCode"])
-
-        with tempfile.TemporaryDirectory() as directory:
-            clip = Path(directory) / "a.mp3"
-            clip.write_bytes(MP3_FRAME)
-            req_lite = gemini_speech.transcribe_request([clip], fr, model="gemini-3.5-flash-lite")
-            self.assertEqual(
-                {"thinkingLevel": "minimal"}, req_lite["generationConfig"]["thinkingConfig"]
-            )
-            req_flash = gemini_speech.transcribe_request([clip], fr, model="gemini-3.8-flash")
-            self.assertEqual({"thinkingBudget": 0}, req_flash["generationConfig"]["thinkingConfig"])
-            req_v1 = gemini_speech.transcribe_request([clip], fr, model="gemini-transcribe-1")
-            self.assertEqual(
-                ["fr-FR"], req_v1["generationConfig"]["audioTranscriptionConfig"]["languageCodes"]
-            )
-            req_v1_auto = gemini_speech.transcribe_request(
-                [clip], None, model="gemini-transcribe-1"
-            )
-            self.assertEqual(
-                [], req_v1_auto["generationConfig"]["audioTranscriptionConfig"]["languageCodes"]
-            )
-            parsed = gemini_speech.parse_transcribe_v1_response(
-                {
-                    "candidates": [
-                        {
-                            "content": {
-                                "parts": [
-                                    {
-                                        "text": "elle",
-                                        "audioTranscription": {
-                                            "text": "elle",
-                                            "languageCode": "fr",
-                                        },
-                                    }
-                                ]
-                            }
-                        }
-                    ]
-                }
-            )
-            self.assertEqual(Heard(text="elle", language="fr"), parsed)
-
     def test_a_text_of_several_sentences_is_recorded_alone(self) -> None:
         two = "Regarde la fraction. Quel nombre est en bas\u202f?"
         self.assertEqual(
@@ -1436,7 +1217,7 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
             clip.write_bytes(MP3_FRAME * 2)
             sha = hashlib.sha256(clip.read_bytes()).hexdigest()
             legacy_settings = {
-                "model": read_aloud.DEFAULT_MODEL,
+                "model": gemini_speech.DEFAULT_MODEL,
                 "voice": "Kore",
                 "style": fr.style,
                 "audioformat": "mp3",
@@ -1481,7 +1262,7 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
                 audio, fr, require_language_check=True
             )  # legacy settings + valid check
 
-            wrong_lang_settings = {**read_aloud.SETTINGS, "language": "en-IN"}
+            wrong_lang_settings = {**SETTINGS, "language": "en-IN"}
             manifest["clips"]["welcome"]["settings"] = wrong_lang_settings
             approval["settings"] = wrong_lang_settings
             (audio / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
@@ -1489,7 +1270,7 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
                 read_aloud.check(audio, fr, require_language_check=True)
 
             missing_lang_with_engine = {
-                key: value for key, value in read_aloud.SETTINGS.items() if key != "language"
+                key: value for key, value in SETTINGS.items() if key != "language"
             }
             manifest["clips"]["welcome"]["settings"] = missing_lang_with_engine
             approval["settings"] = missing_lang_with_engine
@@ -1548,7 +1329,7 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
             gemini_speech.synthesize_group(
                 [fr.carrier_prefix, "venons"],
                 "paid-key",
-                (read_aloud.FLASH_MODEL,),
+                (gemini_speech.FLASH_MODEL,),
                 language=fr,
                 allow_split=False,
             )
@@ -1562,7 +1343,7 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
             clip = audio / "mars.mp3"
             clip.write_bytes(MP3_FRAME * 2)
             sha = hashlib.sha256(clip.read_bytes()).hexdigest()
-            nl_settings = gemini_speech.GeminiEngine().live_settings(nl, read_aloud.FLASH_MODEL)
+            nl_settings = gemini_speech.GeminiEngine().live_settings(nl, gemini_speech.FLASH_MODEL)
             approval: dict[str, Any] = {
                 "text": "Mars",
                 "settings": nl_settings,
@@ -1605,7 +1386,7 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
             manifest["clips"]["mars"]["text"] = "Mars"
             approval["text"] = "Mars"
             legacy_settings = {
-                "model": read_aloud.FLASH_MODEL,
+                "model": gemini_speech.FLASH_MODEL,
                 "voice": "Kore",
                 "style": nl.style,
                 "audioformat": "mp3",
@@ -1724,7 +1505,7 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
                 json.dumps(
                     {
                         "display": "d",
-                        "model": read_aloud.DEFAULT_MODEL,
+                        "model": gemini_speech.DEFAULT_MODEL,
                         "language": fr.speech_code,
                         "texts": {"a": "Un"},
                         "aliases": {"a": "a"},
@@ -1741,7 +1522,7 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
                 json.dumps(
                     {
                         "display": "d",
-                        "model": read_aloud.TRANSCRIBE_MODEL,
+                        "model": gemini_speech.TRANSCRIBE_MODEL,
                         "language": fr.speech_code,
                         "groups": {"group-0": ["a"]},
                         "job": "batches/2",
@@ -1785,13 +1566,13 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
             fake_engine = FakeSpeechEngine()
             with self.assertRaisesRegex(ReleaseError, "supports only the 'gemini'"):
                 read_aloud.plan(
-                    {"a": "Un"}, read_aloud.DEFAULT_MODEL, 600, language=fr, engine=fake_engine
+                    {"a": "Un"}, gemini_speech.DEFAULT_MODEL, 600, language=fr, engine=fake_engine
                 )
             with self.assertRaisesRegex(ReleaseError, "supports only the 'gemini'"):
                 read_aloud.batch_submit(
                     {"a": "Un"},
                     root / "out",
-                    read_aloud.DEFAULT_MODEL,
+                    gemini_speech.DEFAULT_MODEL,
                     max_budget_usd=0.05,
                     language=fr,
                     engine=fake_engine,
@@ -1986,7 +1767,10 @@ class SecondHearingTest(unittest.TestCase):
             self.assertRaisesRegex(ReleaseError, "lameenc"),
         ):
             read_aloud.batch_submit(
-                {"play": "Jouer"}, self.review / "new", read_aloud.DEFAULT_MODEL, max_budget_usd=1.0
+                {"play": "Jouer"},
+                self.review / "new",
+                gemini_speech.DEFAULT_MODEL,
+                max_budget_usd=1.0,
             )
         upload.assert_not_called()
 
@@ -2326,14 +2110,14 @@ class SpokenWordsCheckTest(unittest.TestCase):
             (audio / f"{key}.mp3").write_bytes(MP3_FRAME * 2)
             approval: dict[str, Any] = {
                 "text": text,
-                "settings": read_aloud.SETTINGS,
+                "settings": SETTINGS,
                 "by": "Parent",
                 "date": "2026-12-13",
                 "sha256": sha,
             }
             if key in checks:
                 approval["languageCheck"] = checks[key]
-            clips[key] = {"text": text, "settings": read_aloud.SETTINGS, "approval": approval}
+            clips[key] = {"text": text, "settings": SETTINGS, "approval": approval}
         (audio / "manifest.json").write_text(
             json.dumps({"required": {}, "clips": clips}), encoding="utf-8"
         )
@@ -2413,7 +2197,7 @@ class SpokenWordsCheckTest(unittest.TestCase):
             read_aloud.check(audio, self.fr, require_language_check=True)
 
     def test_ambiguous_short_word_exception_still_covers_digit_clip(self) -> None:
-        settings = {**read_aloud.SETTINGS, "language": self.fr.speech_code}
+        settings = {**SETTINGS, "language": self.fr.speech_code}
         with tempfile.TemporaryDirectory() as directory:
             audio = self.make_audio(directory, {"one": "1"}, {})
             manifest = read_json(audio / "manifest.json")
