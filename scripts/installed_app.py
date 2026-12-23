@@ -128,6 +128,8 @@ class InstalledApp:
         )
         self._adb_runner = adb_runner or _default_adb_runner
         self._hierarchy: ET.Element | None = None
+        # When the last tap on a text was sent: what it shows cannot have appeared before.
+        self.tapped_at: float | None = None
         self._status_bar_rotation: str | None = None
         self._status_bar_frames: list[tuple[int, int, int, int]] = []
 
@@ -422,6 +424,7 @@ class InstalledApp:
         if node.get("clickable") != "true" and node.get("test-selectable") != "true":
             raise AssertionError(f"Expected a touch control for {text!r}")
         left, top, right, bottom = parse_bounds(node)
+        self.tapped_at = time.monotonic()
         self.adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
 
     def choose_filter(self, label: str, choice: str) -> None:

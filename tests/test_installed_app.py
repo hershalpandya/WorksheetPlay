@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
@@ -77,6 +78,17 @@ class InstalledAppTest(unittest.TestCase):
         self.assertTrue(driver.has_cached_screen())
         driver.adb("shell", "input", "tap", "1", "2")
         self.assertFalse(driver.has_cached_screen())
+
+    def test_a_tap_on_a_text_is_timed(self) -> None:
+        xml = (
+            '<?xml version="1.0"?><hierarchy rotation="0"><node text="Jouer" package="app"'
+            ' enabled="true" clickable="true" bounds="[0,100][100,150]" /></hierarchy>'
+        )
+        driver, _ = make_driver(lambda args: xml if "uiautomator" in str(args) else "")
+        self.assertIsNone(driver.tapped_at)
+        before = time.monotonic()
+        driver.tap("Jouer")
+        self.assertGreaterEqual(driver.tapped_at or 0.0, before)
 
     def test_spaced_and_parse_bounds(self) -> None:
         self.assertEqual(spaced("a\u00a0b\u202fc"), "a b c")

@@ -43,6 +43,7 @@ from play_games import (  # noqa: E402
     sets_shown,
     silent_texts,
     slot_points,
+    unlock_wait,
     validate_requests,
 )
 
@@ -307,6 +308,12 @@ class SpeakerTest(unittest.TestCase):
         self.assertIsNone(delay_problem(True, False, 2))
         self.assertIsNone(delay_problem(True, True, 12))
         self.assertIsNone(delay_problem(False, True, 1))
+
+    def test_a_dimmed_speaker_is_not_read_before_its_wait_can_be_over(self) -> None:
+        self.assertEqual(12.0, unlock_wait(100.0, 103.0))
+        self.assertEqual(0.0, unlock_wait(100.0, 115.0))
+        self.assertEqual(0.0, unlock_wait(100.0, 140.0))
+        self.assertEqual(0.0, unlock_wait(None, 140.0))
 
     def test_a_hint_under_the_bar_is_cut(self) -> None:
         self.assertTrue(hint_cut(1120, 1115))

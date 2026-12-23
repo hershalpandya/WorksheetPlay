@@ -312,6 +312,15 @@ def delay_problem(delayed: bool, enabled_at_first_look: bool, seconds_shown: flo
     return None
 
 
+def unlock_wait(tapped_at: float | None, now: float) -> float:
+    """How long a dimmed 🔊 is certainly still dimmed: until 15 s after the tap that showed it.
+
+    Its text appeared after that tap, so reading the screen before then tells nothing new."""
+    if tapped_at is None:
+        return 0.0
+    return max(0.0, tapped_at + SPEAKER_DELAY_SECONDS - now)
+
+
 def hint_cut(bottom: int, limit: int) -> bool:
     """A hint whose lower edge is under the navigation bar."""
     return bottom > limit
@@ -899,6 +908,9 @@ class Player:
                 first = False
                 if found.enabled:
                     return found, snap
+                if delayed:
+                    # Sleep the known part of the wait instead of reading the screen through it.
+                    time.sleep(unlock_wait(self.driver.tapped_at, time.monotonic()))
             else:
                 absent += 1
                 if absent == 2:
