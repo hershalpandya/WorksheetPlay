@@ -56,13 +56,13 @@ public final class RoundTest {
 
   @Test
   public void aMatchingRoundResumesWithItsChosenWordAndFeedback() throws Exception {
-    MatchingRound round = (MatchingRound) Round.start(pairs);
+    BoardRound round = (BoardRound) Round.start(pairs);
     round.select(0);
-    round.match(0);
+    round.attempt(0);
     round.select(1);
-    round.match(2);
+    round.attempt(2);
 
-    MatchingRound resumed = (MatchingRound) Round.resume(pairs, saved(round));
+    BoardRound resumed = (BoardRound) Round.resume(pairs, saved(round));
 
     assertEquals(1, resumed.answeredCount());
     assertEquals(2, resumed.score());
@@ -81,10 +81,10 @@ public final class RoundTest {
     assertTrue(round.isComplete());
     assertEquals(GameRound.maximum(3), round.score());
 
-    MatchingRound board = (MatchingRound) Round.start(pairs);
+    BoardRound board = (BoardRound) Round.start(pairs);
     for (int i = 0; i < board.itemCount(); i++) {
       board.select(i);
-      board.match(i);
+      board.attempt(i);
     }
     assertTrue(board.isComplete());
   }
@@ -108,7 +108,7 @@ public final class RoundTest {
 
     ExerciseProgress matchedUntried =
         ExerciseProgress.matching(
-            pairs.revision, List.of(0), List.of(0, 0, 0), MatchingRound.NO_SELECTION, null);
+            pairs.revision, List.of(0), List.of(0, 0, 0), BoardRound.NO_SELECTION, null);
     assertNull("a matched pair needs a try", Round.resume(pairs, matchedUntried));
   }
 

@@ -75,9 +75,8 @@ class SpeechLanguageTest(unittest.TestCase):
         self.assertIn("want", DUTCH.risky_alone)
 
     def test_french_adapter_keeps_the_read_aloud_names(self) -> None:
-        self.assertIs(read_aloud.LANGUAGE, FRENCH)
-        self.assertEqual(read_aloud.SETTINGS["style"], FRENCH.style)
-        self.assertEqual(read_aloud.VOICE_SETTINGS, read_aloud.voice_settings(FRENCH))
+        self.assertEqual(read_aloud.settings(FRENCH)["style"], FRENCH.style)
+        self.assertIn(read_aloud.settings(FRENCH), read_aloud.voice_settings(FRENCH))
         self.assertEqual(FRENCH.comparable("trois quarts"), FRENCH.comparable("3/4"))
 
     def test_dutch_transcripts_match_spellings_that_sound_alike(self) -> None:
@@ -135,33 +134,25 @@ class SpeechLanguageTest(unittest.TestCase):
         self.assertTrue(FRENCH.voice_instruction.search("Parle doucement."))
         with tempfile.TemporaryDirectory() as directory:
             texts = {"hint": "Spreek duidelijk: tel verder."}
-            try:
-                read_aloud.use_language(DUTCH)
-                with self.assertRaisesRegex(ReleaseError, "instruction to the voice"):
-                    read_aloud.validate_request(texts, Path(directory) / "review")
-            finally:
-                read_aloud.use_language(FRENCH)
+            with self.assertRaisesRegex(ReleaseError, "instruction to the voice"):
+                read_aloud.validate_request(texts, Path(directory) / "review", language=DUTCH)
 
     def test_dutch_clips_are_generated_and_checked_with_the_dutch_style(self) -> None:
         self.assertEqual(read_aloud.settings(DUTCH)["style"], DUTCH.style)
         self.assertNotIn(read_aloud.settings(DUTCH), read_aloud.voice_settings(FRENCH))
         self.assertIn(read_aloud.settings(DUTCH), read_aloud.voice_settings(DUTCH))
-        try:
-            read_aloud.use_language(DUTCH)
-            self.assertTrue(read_aloud.has_inner_pause("Voorbeeld: 3 en 2 is 5."))
-            with tempfile.TemporaryDirectory() as directory:
-                review = Path(directory)
-                expected = {"sum": {"text": "3 + 4 = 7"}, "noise": {"text": "Tel verder."}}
-                heard = {"sum": "Drie plus vier is zeven.", "noise": "Tel verder. [PROBLEEM: ruis]"}
-                for key in expected:
-                    (review / f"{key}.mp3").write_bytes(MP3_FRAME * 40)
-                (review / "review.json").write_text(json.dumps(expected), encoding="utf-8")
-                (review / "transcripts.json").write_text(
-                    json.dumps(heard_records(heard)), encoding="utf-8"
-                )
-                self.assertEqual(read_aloud.transcribe(review), ["noise"])
-        finally:
-            read_aloud.use_language(FRENCH)
+        self.assertTrue(read_aloud.has_inner_pause("Voorbeeld: 3 en 2 is 5.", language=DUTCH))
+        with tempfile.TemporaryDirectory() as directory:
+            review = Path(directory)
+            expected = {"sum": {"text": "3 + 4 = 7"}, "noise": {"text": "Tel verder."}}
+            heard = {"sum": "Drie plus vier is zeven.", "noise": "Tel verder. [PROBLEEM: ruis]"}
+            for key in expected:
+                (review / f"{key}.mp3").write_bytes(MP3_FRAME * 40)
+            (review / "review.json").write_text(json.dumps(expected), encoding="utf-8")
+            (review / "transcripts.json").write_text(
+                json.dumps(heard_records(heard)), encoding="utf-8"
+            )
+            self.assertEqual(read_aloud.transcribe(review, language=DUTCH), ["noise"])
 
     def test_english_transcript_flags_only_the_problem_tag(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -177,11 +168,7 @@ class SpeechLanguageTest(unittest.TestCase):
                 json.dumps(heard_records({"clean": text, "noisy": text + " [PROBLEM: music]"})),
                 encoding="utf-8",
             )
-            try:
-                read_aloud.use_language(INDIAN_ENGLISH)
-                self.assertEqual(read_aloud.transcribe(review), ["noisy"])
-            finally:
-                read_aloud.use_language(FRENCH)
+            self.assertEqual(read_aloud.transcribe(review, language=INDIAN_ENGLISH), ["noisy"])
 
     @unittest.skipIf(
         os.environ.get("APPFORKIDS_FAST_TESTS") == "1",

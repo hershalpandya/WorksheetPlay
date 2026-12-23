@@ -127,7 +127,7 @@ final class ExerciseProgress {
         feedback,
         attempts,
         List.of(),
-        MatchingRound.NO_SELECTION,
+        BoardRound.NO_SELECTION,
         null,
         order,
         variants,
@@ -254,14 +254,14 @@ final class ExerciseProgress {
         && (questionIndex < 0
             || questionIndex >= attempts.size()
             || !matched.isEmpty()
-            || selected != MatchingRound.NO_SELECTION
+            || selected != BoardRound.NO_SELECTION
             || matchingFeedback != null)) {
       throw new JSONException("Invalid question progress");
     }
     if (isBoard(type)
         && (questionIndex != 0
             || feedback != GameRound.Feedback.NONE
-            || selected < MatchingRound.NO_SELECTION
+            || selected < BoardRound.NO_SELECTION
             || selected >= attempts.size())) {
       throw new JSONException("Invalid matching progress");
     }

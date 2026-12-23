@@ -54,11 +54,19 @@ interface ScreenHost {
 
   void startRound();
 
+  /** Answers the current question and records the move; false when ignored. */
+  boolean answer(String choice);
+
+  /** Moves to the next question and records the move; false when the round is on its last. */
+  boolean advance();
+
+  /** Selects a waiting tile on a board round and records the move. */
+  void selectTile(int tile);
+
   /**
-   * Records the child's move, an answer, a match or a sort: the saved place, or the result when the
-   * move completed the round. Every screen calls it after the move, before drawing the outcome.
+   * Attempts {@code target} for the chosen tile on a board round and records it; false if ignored.
    */
-  void recordMove();
+  boolean attemptTarget(int target);
 
   /** Shows the end screen of a complete round, after retrying its result if that was not stored. */
   void showEnd();

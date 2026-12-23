@@ -2,93 +2,68 @@
 """Check private, revision-bound review evidence before an app's worksheet preview."""
 
 import argparse
-import base64
 import hashlib
 import json
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
-from zipfile import ZipFile
 
 from app_registry import app_of, default_app_id, registry
-from app_strings import AppStrings
-from game_format import AppVocabulary, completion_message
+from game_format import AppVocabulary
 from jsonio import DataError, encoded, fields, nonempty, read_json
-from release_snapshot import capture, opened, verify_preview_apk
+from release_snapshot import asset_hashes, capture, opened, verify_preview_apk
 from worksheet_drafts import DraftError, check_preview, checked_draft, drafting_app, private
-
-REPO = Path(__file__).resolve().parents[1]
 
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def asset_inputs(game: Any) -> dict[str, str]:
-    """Resolve referenced art and audio against assets packaged for this app."""
-    app = registry().app(app_of(game))
-    assets: dict[str, str] = {}
+def _check_presentations(app_id: str, game: dict[str, Any]) -> None:
+    app = registry().app(app_id)
     audio_manifest = read_json(app.assets / "audio/manifest.json")
-    art_manifest = read_json(REPO / "app/src/main/assets/art/manifest.json")
-    version = 1 if game["schemaVersion"] == 1 else game["vocabularyVersion"]
-    vocabulary = app.assets / f"classification-v{version}.json"
-    assets[vocabulary.name] = sha(vocabulary)
+    clips = audio_manifest.get("clips", {})
 
-    def visit(value: Any) -> None:
+    def _visit(value: Any) -> None:
         if isinstance(value, list):
             for item in value:
-                visit(item)
+                _visit(item)
         elif isinstance(value, dict):
             for role, entry in value.get("presentation", {}).items():
                 if "clip" not in entry:
                     continue
-                clip = audio_manifest.get("clips", {}).get(entry["clip"], {})
+                clip = clips.get(entry["clip"], {})
                 text = (
                     value["choices"][int(role[7:]) - 1]
                     if role.startswith("choice-")
                     else value.get(role)
                 )
                 approval = clip.get("approval", {})
-                path = app.assets / "audio" / f"{entry['clip']}.mp3"
                 if (
                     clip.get("text") != text
                     or approval.get("text") != text
                     or approval.get("settings") != clip.get("settings")
-                    or not path.is_file()
-                    or approval.get("sha256") != sha(path)
                 ):
                     raise DraftError(
                         f"Audio does not match approved text and recording: {entry['clip']}"
                     )
-            if "art" in value:
-                key = value["art"] + ".webp"
-                path = REPO / "app/src/main/assets/art" / key
-                if (
-                    key not in art_manifest
-                    or not path.is_file()
-                    or art_manifest[key].get("sha256") != sha(path)
-                ):
-                    raise DraftError(f"Missing approved shared art: {key}")
-                assets[f"art/{key}"] = sha(path)
-            if "clip" in value:
-                key = value["clip"]
-                path = app.assets / "audio" / f"{key}.mp3"
-                clips = audio_manifest.get("clips", {})
-                if key not in clips or not path.is_file():
-                    raise DraftError(f"Missing app audio: {key}")
-                assets[f"audio/{key}.mp3"] = sha(path)
             for item in value.values():
-                visit(item)
+                _visit(item)
 
-    # A completion clip records the message the app shows, its default when the game has none.
-    visit({**game, "completionMessage": completion_message(game, AppStrings.load(app))})
-    if "app" in game:
-        payload = capture(game, AppVocabulary.for_app(game["app"]))["snapshot"]
-        for name, value in payload["assets"].items():
-            if value is not None:
-                assets[name] = hashlib.sha256(base64.b64decode(value)).hexdigest()
-    return dict(sorted(assets.items()))
+    _visit(game)
+
+
+def asset_inputs(game: Any) -> dict[str, str]:
+    """Resolve referenced art, audio and vocabulary digests via release_snapshot.capture."""
+    app_id = app_of(game)
+    vocabulary = AppVocabulary.for_app(app_id)
+    try:
+        payload = capture(game, vocabulary)["snapshot"]
+    except DataError as error:
+        raise DraftError(str(error)) from error
+    _check_presentations(app_id, payload["game"])
+    return asset_hashes(payload)
 
 
 def prepare(draft: Path, evidence: Path, app: str | None = None) -> None:
@@ -134,18 +109,18 @@ def check(draft: Path, evidence: Path, app: str, apk: Path | None = None) -> Non
         review["draftSha256"],
     ) != (app, game["id"], game["revision"], game["year"], sha(draft)):
         raise DraftError("Review evidence does not match this app and exact draft revision.")
-    assets = asset_inputs(game)
+    vocabulary = AppVocabulary.for_app(app)
+    snapshot = capture(game, vocabulary)
+    payload = snapshot["snapshot"]
+    _check_presentations(app, payload["game"])
+    assets = asset_hashes(payload)
     if review["assets"] != assets:
         raise DraftError("Review evidence does not match the current referenced assets.")
     if apk is not None:
-        with ZipFile(apk) as archive:
-            for name, expected in assets.items():
-                try:
-                    actual = hashlib.sha256(archive.read(f"assets/{name}")).hexdigest()
-                except KeyError as error:
-                    raise DraftError(f"Installed preview is missing {name}; rebuild it.") from error
-                if actual != expected:
-                    raise DraftError(f"Installed preview has outdated {name}; rebuild it.")
+        try:
+            verify_preview_apk(snapshot, vocabulary, apk)
+        except DataError as error:
+            raise DraftError(str(error)) from error
     required = {"answers", "gradeFit", "regionalWording", "language"}
     if any(key.startswith("audio/") for key in assets):
         required.add("pronunciation")
@@ -204,12 +179,7 @@ def main() -> int:
                     raise DraftError("Draft changed during preview preparation")
                 snapshot = capture(json.loads(draft_bytes), vocabulary)
                 payload = opened(snapshot, vocabulary)
-                hashes = {
-                    name: hashlib.sha256(base64.b64decode(value)).hexdigest()
-                    for name, value in payload["assets"].items()
-                    if value is not None
-                }
-                if hashes != evidence["assets"]:
+                if asset_hashes(payload) != evidence["assets"]:
                     raise DraftError("Referenced assets changed during preview preparation")
                 verify_preview_apk(snapshot, vocabulary, args.apk, aapt2=args.aapt2)
                 args.game_output.write_bytes(encoded(payload["game"]))

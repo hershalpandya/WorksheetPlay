@@ -25,7 +25,7 @@ public final class MatchingBoardScreenTest {
   @Rule public final TestHooks hooks = new TestHooks();
 
   private ScreenRig rig;
-  private MatchingRound round;
+  private BoardRound round;
 
   @Before
   public void openBoard() throws Exception {
@@ -38,7 +38,7 @@ public final class MatchingBoardScreenTest {
     rig.host.game = game;
     rig.host.round = Round.start(game);
     rig.host.screen = Screen.ROUND;
-    round = (MatchingRound) rig.host.round;
+    round = (BoardRound) rig.host.round;
     GameScreens gameScreens = new GameScreens(rig.activity, rig.host, rig.views, rig.pictures);
     new MatchingBoard(rig.activity, rig.host, rig.views, gameScreens, rig.content);
   }
@@ -55,7 +55,7 @@ public final class MatchingBoardScreenTest {
 
     assertEquals(2, rig.host.saves);
     assertEquals(List.of(true), rig.host.answersRead);
-    assertTrue(round.isMatched(0));
+    assertTrue(round.isDone(0));
     assertTrue(rig.hasText(rig.activity.getString(R.string.pair_progress, 1, pairs.size())));
   }
 
@@ -66,9 +66,9 @@ public final class MatchingBoardScreenTest {
     rig.tap(pairs.get(1).right);
 
     assertEquals(List.of(false), rig.host.answersRead);
-    assertFalse(round.isMatched(0));
-    assertFalse(round.isMatched(1));
-    assertEquals(0, round.matchedCount());
+    assertFalse(round.isDone(0));
+    assertFalse(round.isDone(1));
+    assertEquals(0, round.answeredCount());
     assertTrue(rig.hasText(round.feedbackMessage()));
   }
 
@@ -102,10 +102,10 @@ public final class MatchingBoardScreenTest {
     // Saved, restored, and cleared again when another word is chosen.
     ExerciseProgress saved = ExerciseProgress.fromJson(round.progress().toJson());
     assertEquals(List.of(1), saved.tried);
-    MatchingRound restored = (MatchingRound) Round.resume(rig.host.game, saved);
+    BoardRound restored = (BoardRound) Round.resume(rig.host.game, saved);
     assertNotNull(restored);
     assertTrue(restored.isTried(1));
-    assertFalse(restored.match(1));
+    assertFalse(restored.attempt(1));
     rig.tap(pairs.get(2).left);
     assertFalse(round.isTried(1));
     rig.tap(pairs.get(1).right);
@@ -116,7 +116,7 @@ public final class MatchingBoardScreenTest {
   public void triedWordsThatDoNotFitAreRejected() {
     List<GameDefinition.Pair> pairs = round.pairs();
     round.select(0);
-    round.match(1);
+    round.attempt(1);
     ExerciseProgress place = round.progress();
 
     assertNull(Round.resume(rig.host.game, place.withTried(List.of(0))));

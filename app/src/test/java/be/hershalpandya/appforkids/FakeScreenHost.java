@@ -133,8 +133,33 @@ final class FakeScreenHost implements ScreenHost {
   }
 
   @Override
-  public void recordMove() {
+  public boolean answer(String choice) {
+    if (!(round instanceof GameRound questions) || questions.isAnswered()) return false;
+    if (!questions.answer(choice)) return false;
     saves++;
+    return true;
+  }
+
+  @Override
+  public boolean advance() {
+    if (!(round instanceof GameRound questions) || !questions.isAnswered()) return false;
+    if (!questions.advanceToNextQuestion()) return false;
+    saves++;
+    return true;
+  }
+
+  @Override
+  public void selectTile(int tile) {
+    if (!(round instanceof BoardRound board)) return;
+    board.select(tile);
+    saves++;
+  }
+
+  @Override
+  public boolean attemptTarget(int target) {
+    if (!(round instanceof BoardRound board) || !board.attempt(target)) return false;
+    saves++;
+    return true;
   }
 
   @Override

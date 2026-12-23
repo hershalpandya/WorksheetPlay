@@ -902,4 +902,27 @@ def _safe_mp3_seconds(path: Path) -> float:
     return mp3_seconds(path.read_bytes(), path)
 
 
+def batch_group_size(model: str) -> int:
+    """How many clips fit in one batch transcription row for ``model``."""
+    return 1 if model == TRANSCRIBE_DEDICATED_MODEL else TRANSCRIBE_GROUP
+
+
+def parse_batch_transcript_row(
+    model: str, row_key: str, response: dict[str, Any], count: int
+) -> list[str]:
+    """Decode one batch transcription row for either the dedicated STT model or Gemini Flash."""
+    if model == TRANSCRIBE_DEDICATED_MODEL:
+        if count != 1:
+            raise DataError(f"{row_key}: {TRANSCRIBE_DEDICATED_MODEL} expects 1 clip per row")
+        return [parse_transcribe_v1_response(response).text]
+    return parse_transcript_response(response, count)
+
+
+def parse_batch_language_check_row(model: str, response: dict[str, Any]) -> Heard:
+    """Decode one batch language-check row for either the dedicated STT model or Gemini Flash."""
+    if model == TRANSCRIBE_DEDICATED_MODEL:
+        return parse_transcribe_v1_response(response)
+    return parse_language_check_response(response)
+
+
 register_engine("gemini", GeminiEngine)

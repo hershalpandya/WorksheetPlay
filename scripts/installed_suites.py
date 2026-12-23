@@ -7,6 +7,7 @@ offline emulator prepared by test-apk-on-emulator.sh.
 """
 
 import argparse
+import os
 import random
 import sys
 import time
@@ -17,18 +18,16 @@ import automatic_audio_suite
 import read_aloud_suite
 import review_regression
 import smoke_test
-from android_screen import (
-    adb,
-)
-from smoke_test import (
-    PACKAGE,
-    stop_app,
-)
+from app_registry import default_app_id, registry
+from installed_app import InstalledApp
+
+APP = registry().app(default_app_id())
+DRIVER = InstalledApp(APP, os.environ.get("APPFORKIDS_PACKAGE", APP.application_id))
 
 
 def clear_app() -> None:
-    stop_app()
-    cleared = adb("shell", "pm", "clear", PACKAGE)
+    DRIVER.stop_app()
+    cleared = DRIVER.adb("shell", "pm", "clear", DRIVER.package)
     if "Success" not in cleared.stdout:
         raise AssertionError(cleared.stdout + cleared.stderr)
 
@@ -55,7 +54,7 @@ def main() -> int:
                 return 1
         finally:
             print(f"{name} elapsed: {time.monotonic() - started:.2f}s", flush=True)
-    stop_app()
+    DRIVER.stop_app()
     return 0
 
 

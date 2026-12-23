@@ -15,7 +15,6 @@ import re
 import shutil
 import sys
 import time
-import uuid
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -33,7 +32,7 @@ from gemini_limits import (
     record_request,
     wait_for_slot,
 )
-from jsonio import DataError, fields, read_json
+from jsonio import DataError, read_json
 
 REPO = Path(__file__).resolve().parents[1]
 ART = REPO / "app/src/main/assets/art"
@@ -573,85 +572,61 @@ def batch_submit(
     budget.reserve(est, tier="paid", description=f"Image batch {active}")
     review.mkdir(parents=True, exist_ok=True)
     state_path = review / "batch.json"
-    if state_path.exists():
-        saved = read_json(state_path)
-        raise ArtError(
-            f"{review}: existing batch {saved.get('job') or saved['display']}; use batch-collect"
-        )
-    display = f"appforkids-game-art-{uuid.uuid4().hex[:12]}"
-    state: dict[str, Any] = {"display": display, "model": active, "items": items}
-    print(
-        f"Submitting {len(items)} picture(s) to {active} Batch as {display} (est. ${est:.4f})",
-        flush=True,
+    state = gemini_batch.submit_job(
+        state_path,
+        key=key,
+        model=active,
+        display_prefix="appforkids-game-art",
+        rows=(
+            {
+                "key": path,
+                "request": image_request(
+                    spec["prompt"],
+                    spec["aspect"],
+                    transparent=bool(spec["transparent"]),
+                    size=str(spec["imageSize"]),
+                    model=active,
+                ),
+            }
+            for path, spec in items.items()
+        ),
+        metadata={"items": items},
+        collect_hint="use batch-collect",
+        summary=f"Submitting {len(items)} picture(s) to {active} Batch as {{display}} (est. ${est:.4f})",
+        error_cls=ArtError,
     )
-    with state_path.open("x", encoding="utf-8") as file:
-        json.dump(state, file, ensure_ascii=False, indent=2)
-    try:
-        source = gemini_batch.upload(
-            key,
-            display,
-            (
-                {
-                    "key": path,
-                    "request": image_request(
-                        spec["prompt"],
-                        spec["aspect"],
-                        transparent=bool(spec["transparent"]),
-                        size=str(spec["imageSize"]),
-                        model=active,
-                    ),
-                }
-                for path, spec in items.items()
-            ),
-        )
-    except (OSError, DataError) as error:
-        del error
-        state_path.unlink()
-        raise
-    state["job"] = gemini_batch.submit(key, active, display, source)
-    tmp = state_path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(state_path)
     print(f"{state['job']} queued. Use batch-collect {review} to check or collect it.")
 
 
 def batch_collect(review: Path, key: str, job: str | None = None) -> None:
     """Check a queued image Batch job; once done, save processed WebP files into `review`."""
     state_path = review / "batch.json"
-    state = read_json(state_path)
-    fields(state, {"display", "model", "items"}, {"job"}, "art batch state")
-    if (
-        not isinstance(state["display"], str)
-        or not isinstance(state["model"], str)
-        or not isinstance(state["items"], dict)
-    ):
-        raise ArtError(f"{state_path}: invalid art batch state types")
-    name = state.get("job") or job
-    if not name or (job and job != name):
-        raise ArtError(f"Find the job named {state['display']} and pass its name with --job")
-    status = gemini_batch.status(key, name)
-    if status.get("metadata", {}).get("displayName") != state["display"]:
-        raise ArtError(f"{name} does not match the saved Batch display name")
-    if "job" not in state:
-        state["job"] = name
-        tmp = state_path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        tmp.replace(state_path)
-    print(f"{name}: {status.get('metadata', {}).get('state', 'unknown')}", flush=True)
-    if not status.get("done"):
-        return
-    if status.get("error"):
-        raise ArtError(f"{name}: {status['error'].get('message', 'batch failed')}")
 
+    def _validate(state: dict[str, Any]) -> None:
+        if not isinstance(state["items"], dict):
+            raise ArtError(f"{state_path}: invalid art batch state types")
+
+    collected = gemini_batch.collect_job(
+        state_path,
+        key=key,
+        required_fields={"items"},
+        label="art batch state",
+        job=job,
+        validate=_validate,
+        error_cls=ArtError,
+    )
+    if collected is None:
+        return
+    state = collected.state
     items: dict[str, dict[str, Any]] = state["items"]
     model = str(state["model"])
     missing = {path for path in items if not (review / path).is_file()}
     if not missing:
         print(f"{len(items)} picture(s) are ready for review.")
         return
-    for row in gemini_batch.results(key, status):
+    for row in collected.rows:
         path = row.get("key")
-        if path not in missing or "error" in row:
+        if path not in missing:
             continue
         try:
             raw = _extract_image_bytes(row["response"])

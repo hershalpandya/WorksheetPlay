@@ -73,10 +73,12 @@ class PreviewReviewTest(unittest.TestCase):
     def test_installed_apk_must_have_reviewed_vocabulary(self) -> None:
         apk = self.root / "preview.apk"
         with ZipFile(apk, "w") as archive:
+            archive.writestr("assets/audio/manifest.json", json.dumps({"clips": {}}))
             archive.writestr("assets/classification-v1.json", b"old vocabulary")
-        with self.assertRaisesRegex(DraftError, "outdated"):
+        with self.assertRaisesRegex(DraftError, "different asset bytes: classification-v1.json"):
             check(self.draft, self.review, "petits-pas", apk)
         with ZipFile(apk, "w") as archive:
+            archive.writestr("assets/audio/manifest.json", json.dumps({"clips": {}}))
             archive.write(
                 REPO / "app/src/petitsPas/assets/classification-v1.json",
                 "assets/classification-v1.json",
@@ -114,6 +116,7 @@ class KleineStapjesPreviewReviewTest(unittest.TestCase):
             with self.assertRaisesRegex(ReleaseError, "different app"):
                 check(draft, review, "petits-pas")
             with ZipFile(root / "preview.apk", "w") as archive:
+                archive.writestr("assets/audio/manifest.json", json.dumps({"clips": {}}))
                 # A Petits Pas preview APK: same file name, another app's vocabulary.
                 archive.write(
                     REPO / "app/src/petitsPas/assets/classification-v1.json",
@@ -123,7 +126,9 @@ class KleineStapjesPreviewReviewTest(unittest.TestCase):
                     REPO / "app/src/main/assets/art/argile/star.webp",
                     "assets/art/argile/star.webp",
                 )
-            with self.assertRaisesRegex(DraftError, "outdated classification-v1.json"):
+            with self.assertRaisesRegex(
+                DraftError, "different asset bytes: classification-v1.json"
+            ):
                 check(draft, review, "kleine-stapjes", root / "preview.apk")
 
 

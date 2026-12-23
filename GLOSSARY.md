@@ -36,9 +36,9 @@ depends on.
   Mechanics belong to the shared engine; games belong to an app.
 - **Sorting** — the mechanic where the child taps an item, then the _basket_ it belongs in (two or
   three baskets, such as « moins de 5 » and « 5 ou plus »). A wrong basket keeps the item chosen.
-- **Round** — one play of one game, whatever its mechanic: questions (`GameRound`), pairs
-  (`MatchingRound`) or items to sort (`SortingRound`). A round scores itself and turns into the _saved place_ (`ExerciseProgress`)
-  a child resumes from, after a rotation or from the catalogue.
+- **Round** — one play of one game, whatever its mechanic: questions (`GameRound`), or a board of
+  pairs or items to sort (`BoardRound`). A round scores itself and turns into the _saved place_
+  (`ExerciseProgress`) a child resumes from, after a rotation or from the catalogue.
 - **Play session** — one child's play of one game (`PlaySession`): the _round_, its play time and
   the question being reviewed. The only writer of saved places and results; a game finishes on its
   last answer ([ADR 0014](docs/adr/0014-play-session-owns-saving.md)).
