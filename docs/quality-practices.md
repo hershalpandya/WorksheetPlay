@@ -90,8 +90,24 @@ not pictures.
 Choices and tiles that are silent on purpose are listed under `texts_without_clip`: compare that
 list with the one in the PR.
 
+### On GitHub Actions
+
+A manual run of **Android APK smoke test** that names games only plays them, one machine per game in
+parallel, with the branch's version of the games and the player
+([play-games.yml](../.github/workflows/play-games.yml)). The other jobs, publishing included, skip it.
+
+```bash
+gh workflow run android-apk.yml --ref <branch> -f games="heure-4-et-demie heure-5-et-quart-moins-le-quart"
+# A replay takes one game: add -f questions=3,7 or -f forms=3b,7a.
+gh run watch <run-id> --exit-status
+gh run download <run-id> --pattern 'play-[!g]*' --dir "$evidence"
+```
+
+Each game's artifact, kept for 7 days, holds `play.log` (the result, `timings:` and wall time),
+`play/result.json` and the screenshots, shrunk to 1000 px. Only bundled games can be named.
+
 ## Verification by change
 
 Check a new or changed game with the [pre-publication checklist](pre-publication-checklist.md) before preview and publication.
 
-The commit hook runs staged formatting first. Changes confined to recognized prose (`README.md`, `SECURITY.md`, `AGENTS.md`, and Markdown/HTML/CSS under `docs/`) can then finish locally; other commits run only the fast checks scoped to staged files via `scripts/pre-commit.sh` (`npm run test:fast`, staged Java formatting, single-flavor Debug lint, or targeted asset checks). The pull request gate runs change-scope, quality (including two-seed `npm test` with 70% coverage), Grype, SkillSpector, multi-flavor Android lint (`:app:lintDebug :app:lintRelease`), and JVM screenshots, with quality, Android lint, and screenshots skipped for prose-only pull requests. SkillSpector scans each agent skill statically with `scripts/scan-skills.sh` and fails a skill scored above 50 (DO NOT INSTALL); findings reviewed as intended sit in that skill's baseline under `.github/skillspector/`, with the reason. A new commit cancels the older run for the same pull request. Every push to `main`, the nightly schedule and manual dispatch run the screenshot and emulator jobs, including the 70% installed-app line-coverage gate. Each of these runs has its own concurrency group so it can finish independently. See the [compatibility research and device-check triggers](android-compatibility-research.md). Agents test each change with the `testing` skill.
+The commit hook runs staged formatting first. Changes confined to recognized prose (`README.md`, `SECURITY.md`, `AGENTS.md`, and Markdown/HTML/CSS under `docs/`) can then finish locally; other commits run only the fast checks scoped to staged files via `scripts/pre-commit.sh` (`npm run test:fast`, staged Java formatting, single-flavor Debug lint, or targeted asset checks). The pull request gate runs change-scope, quality (including two-seed `npm test` with 70% coverage), Grype, SkillSpector, multi-flavor Android lint (`:app:lintDebug :app:lintRelease`), and JVM screenshots, with quality, Android lint, and screenshots skipped for prose-only pull requests. SkillSpector scans each agent skill statically with `scripts/scan-skills.sh` and fails a skill scored above 50 (DO NOT INSTALL); findings reviewed as intended sit in that skill's baseline under `.github/skillspector/`, with the reason. A new commit cancels the older run for the same pull request. Every push to `main`, the nightly schedule and manual dispatch without `games` run the screenshot and emulator jobs, including the 70% installed-app line-coverage gate. Each of these runs has its own concurrency group so it can finish independently. See the [compatibility research and device-check triggers](android-compatibility-research.md). Agents test each change with the `testing` skill.
