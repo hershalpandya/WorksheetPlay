@@ -205,8 +205,8 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    transcription (`transcribe`) and the unhinted spoken-language check (`language-check`). Give an
    independent reviewer the exact text, clips, transcripts, language-check results, any timing
    flags, and the app's language review skill (_Read-aloud verification_ section). When the game teaches
-   endings or agreement, compare transcripts letter for letter: the tools treat « gentil » and
-   « gentille » as the same sound. Collect every
+   endings or agreement, compare transcripts letter for letter: the tools read « petit » and
+   « petite » as the same word. Collect every
    failed clip of the run first, then record them again in one batch with the stronger voice model
    (`--model gemini-3.8-flash-tts`), two takes each, and keep the take that passes. Record the
    approving agent in the source review. Bundle the approved clips with `read_aloud.py bundle --by`,
