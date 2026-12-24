@@ -23,6 +23,7 @@ import app_coverage
 from app_registry import AppProfile
 from app_strings import AppStrings
 from game_format import AppVocabulary
+from screen_reader import ReaderError, ScreenReader
 
 REPO = Path(__file__).resolve().parents[1]
 HIERARCHY = "/sdcard/appforkids-window.xml"
@@ -130,6 +131,9 @@ class InstalledApp:
         )
         self._adb_runner = adb_runner or _default_adb_runner
         self._hierarchy: ET.Element | None = None
+        self._reader: ScreenReader | None = None
+        # When the last tap on a text was sent: what it shows cannot have appeared before.
+        self.tapped_at: float | None = None
         self._status_bar_rotation: str | None = None
         self._status_bar_frames: list[tuple[int, int, int, int]] = []
 
@@ -140,22 +144,51 @@ class InstalledApp:
             self._hierarchy = None
         return self._adb_runner(arguments, check=check)
 
+    @contextmanager
+    def persistent_reader(self) -> Iterator[None]:
+        """Read screens through one running helper (emulators only), else one dump each time.
+
+        Meanwhile no other UiAutomation can connect, ``uiautomator dump`` included.
+        """
+        try:
+            self._reader = ScreenReader.start()
+        except ReaderError as error:
+            print(f"Reading screens with uiautomator dump: {error}", flush=True)
+        try:
+            yield
+        finally:
+            self._close_reader()
+
+    def _close_reader(self) -> None:
+        if self._reader is not None:
+            self._reader.close()
+            self._reader = None
+
     def read_hierarchy(self, *, fresh: bool = False) -> ET.Element | None:
         """Reuse a screen until input changes it or a lookup needs a fresh sample."""
         if fresh or self._hierarchy is None:
-            # Delete the old file because uiautomator can exit zero without writing one.
-            result = self.adb(
-                "shell",
-                f"rm -f {HIERARCHY} && uiautomator dump {HIERARCHY} >/dev/null && cat {HIERARCHY}",
-                check=False,
-                preserve_hierarchy=True,
-            )
+            text = self._read_screen()
             self._hierarchy = (
-                ET.fromstring(result.stdout)
-                if result.returncode == 0 and result.stdout.lstrip().startswith("<?xml")
-                else None
+                ET.fromstring(text) if text and text.lstrip().startswith("<?xml") else None
             )
         return self._hierarchy
+
+    def _read_screen(self) -> str | None:
+        """The screen's XML from the running helper, else from ``uiautomator dump``."""
+        if self._reader is not None:
+            try:
+                return self._reader.read()
+            except ReaderError as error:
+                print(f"Reading screens with uiautomator dump from now on: {error}", flush=True)
+                self._close_reader()
+        # Delete the old file because uiautomator can exit zero without writing one.
+        result = self.adb(
+            "shell",
+            f"rm -f {HIERARCHY} && uiautomator dump {HIERARCHY} >/dev/null && cat {HIERARCHY}",
+            check=False,
+            preserve_hierarchy=True,
+        )
+        return result.stdout if result.returncode == 0 else None
 
     def has_cached_screen(self) -> bool:
         """Whether ``read_hierarchy`` would return the last screen without reading a new one."""
@@ -424,6 +457,7 @@ class InstalledApp:
         if node.get("clickable") != "true" and node.get("test-selectable") != "true":
             raise AssertionError(f"Expected a touch control for {text!r}")
         left, top, right, bottom = parse_bounds(node)
+        self.tapped_at = time.monotonic()
         self.adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
 
     def choose_filter(self, label: str, choice: str) -> None:

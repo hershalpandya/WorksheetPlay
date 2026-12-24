@@ -47,7 +47,7 @@ Follow this priority order on every job:
    its own separate quota (24 h target SLO, often ~10 minutes):
    - TTS: `read_aloud.py batch-submit --max-budget-usd <USD>` / `batch-collect` (bare text only).
    - STT: `read_aloud.py transcribe-batch-submit --max-budget-usd <USD>` /
-     `transcribe-batch-collect` (8 clips per row, target-language hint).
+     `transcribe-batch-collect` (1 clip per row, target-language hint).
    - Spoken-language check: `read_aloud.py language-check-batch-submit --max-budget-usd <USD>` /
      `language-check-batch-collect` (1 clip per row, unhinted `{transcript, language}`).
    - Images: `game_art.py batch-submit --max-budget-usd <USD>` / `batch-collect` (always Paid).
@@ -66,7 +66,7 @@ Follow this priority order on every job:
   text / $3.00 audio per 1M tokens through 31 Dec 2026, $0.50 / $6.00 from 1 Jan 2027).
 - **STT (transcription & language check):** `gemini-3.5-flash-lite` → `gemini-3.8-flash` (Free $0;
   Paid Batch & Flex: $0.15 in / $1.25 out per 1M tokens on `3.5-flash-lite` — up to 10× cheaper
-  than `3.8-flash` after 1 Jan 2027). `transcribe` packs 8 clips per request; `language-check`
+  than `3.8-flash` after 1 Jan 2027). Live `transcribe` packs 8 clips per request; `language-check`
   sends 1 clip per request (with `thinkingLevel: "minimal"` on `3.5-flash-lite`). `gemini-transcribe-1`
   is available as a 1-clip dedicated ASR option (`audioTranscriptionConfig.languageCodes`).
 - **Image generation:** `gemini-nano-banana-3` (Paid Tier only; $0.0336 live / **$0.0168 Batch**
@@ -78,11 +78,12 @@ Follow this priority order on every job:
 - Run `read_aloud.py plan` before a live speech run to see Free/Paid remaining requests and
   estimated Paid Flex / Batch USD cost.
 - Keep live TTS batches at 600 characters (inner pauses like « … » or worked examples go alone),
-  pack 8 clips per STT request, and never resubmit a pending Batch folder.
+  pack 8 clips per live STT request, and never resubmit a pending Batch folder.
 - Always run both `transcribe` and `language-check` on every TTS batch before bundling.
-- Use Batch for more than about 25 clips: live checks wait on the per-minute limit.
+- Use Batch for more than five clips: live checks wait on the per-minute limit.
 - Never call a clip bad on one hearing. Pass `--second-model` to `language-check` or
-  `language-check-batch-collect`, so `gemini-3.8-flash` hears the failures again.
+  `language-check-batch-collect`, so `gemini-3.8-flash` hears the failures again. With a Paid budget,
+  more than five failures are queued as a second Batch job: run the same command again to collect it.
 - Run the apps side by side: every process shares one locked pace file.
 - Never pay to hear a recording twice: every speech-to-text answer is saved per clip in
   `app/src/<flavor>/heard-clips.json`, and the commands skip a recording found there. Commit that

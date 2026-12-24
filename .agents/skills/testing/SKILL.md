@@ -13,6 +13,8 @@ Every device stays **silent**: the laptop is in a room where people must not be 
 
 Set up the worktree as in [developing](../../../docs/agents/developing.md#branches-and-commits) (`JAVA_HOME`, `ANDROID_HOME`, `uv sync`, `npm ci`), outside the Claude Code sandbox. Then run the full deterministic suite: `npm run lint:python`, `lint:java`, `typecheck`, `test` (the shuffled Python suites with coverage) and `lint:android` (all app flavors, Debug and Release). The pre-commit hook (`.husky/pre-commit`) runs fast checks scoped to staged files (`npm run test:fast`, staged Java formatting, single-flavor Debug lint). When the change touches what a screen shows, also run the [screenshot tests](../../../docs/quality-practices.md#screenshot-tests). When it adds or changes a game, run the [game layout check](../../../docs/quality-practices.md#game-layout-check).
 
+When only games, media, catalogue entries and prose changed, the hook and the layout check are enough here: pull request CI runs the full `test` and `lint:android` on the same commit, and it must be green before the merge.
+
 Done when every command exits 0. Fix a red check before going on: a device run on top of it proves nothing.
 
 ## 2. The emulator
@@ -35,9 +37,9 @@ Needed whenever the change can reach an APK or a device: anything under `app/`, 
    scripts/test-devices.sh locked -- bash -c 'adb install -r app/build/outputs/apk/petitsPas/coverage/app-petitsPas-coverage.apk && adb root && adb wait-for-device && APPFORKIDS_APP=petits-pas APPFORKIDS_PACKAGE=be.hershalpandya.appforkids.coverage python3 scripts/installed_suites.py --seed 11 build/emulator-reports'
    ```
 
-   Run `installed_suites.py` when the change touches app code. For a narrower change, run the `scripts/*_suite.py`, `*_test.py` or `review_regression.py` that covers it. For new or changed games, use the [game player](../../../docs/quality-practices.md#game-player). When only games, media and catalogue entries changed, leave `installed_suites.py` to CI. Then exercise the changed behaviour through its normal entry point: tap through it, and read the screens with `uiautomator dump` and `screencap` (shrink screenshots with `sips -Z 1000`).
+   Run `installed_suites.py` when the change touches app code. For a narrower change, run the `scripts/*_suite.py`, `*_test.py` or `review_regression.py` that covers it. For new or changed games, use the [game player](../../../docs/quality-practices.md#game-player) [on GitHub Actions](../../../docs/quality-practices.md#on-github-actions): its emulators satisfy this gate for a change that adds only games, media and catalogue entries. When only games, media and catalogue entries changed, leave `installed_suites.py` to CI. Then exercise the changed behaviour through its normal entry point: tap through it, and read the screens with `uiautomator dump` and `screencap` (shrink screenshots with `sips -Z 1000`).
 
-Done when the suites exit 0 and you have seen the changed behaviour on the emulator's screen. Leave the emulator running and muted: the maintainer closes it when the laptop needs the memory.
+Done when the suites exit 0 and you have seen the changed behaviour on the emulator's screen, or in the screenshots of a run on Actions. Leave the emulator running and muted: the maintainer closes it when the laptop needs the memory.
 
 ## 3. The family tablet, only when needed
 

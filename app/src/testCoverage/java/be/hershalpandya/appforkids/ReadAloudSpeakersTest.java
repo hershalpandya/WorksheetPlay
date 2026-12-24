@@ -128,6 +128,16 @@ public final class ReadAloudSpeakersTest {
     assertTrue(app.speaker("Touche un mot à gauche.").isEnabled());
   }
 
+  /** Redrawing more often holds up a software-rendered device; twice a second still fills. */
+  @Test
+  public void theWaitRingMovesTwiceASecond() {
+    app.addChild("Zoe").tap("Zoe").tap(P3_GAME);
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(499));
+    assertEquals(0, ringLevel("Jouer"));
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1));
+    assertEquals(333, ringLevel("Jouer"), 50);
+  }
+
   @Test
   public void p3SpeakersFreezeTheirWaitWhilePaused() {
     app.addChild("Zoe").tap("Zoe").tap(P3_GAME);
@@ -150,6 +160,20 @@ public final class ReadAloudSpeakersTest {
     shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100));
     assertTrue(app.speaker("Jouer").isEnabled());
     assertNull(app.speaker("Jouer").getForeground());
+  }
+
+  @Test
+  public void aParentCanTurnTheWaitOff() {
+    String setting = "Attendre 15 secondes avant d’écouter (à partir de la P3)";
+    app.addChild("Zoe").tap("Espace parents").passParentCheck().tap(setting).tap("Retour");
+    app.tap("Zoe").tap(P3_GAME);
+    assertTrue(app.speaker("Jouer").isEnabled());
+    assertNull(app.speaker("Jouer").getForeground());
+
+    app.tap("Retour au catalogue").tap("Changer d’enfant");
+    app.tap("Espace parents").passParentCheck().tap(setting).tap("Retour");
+    app.tap("Zoe").tap(P3_GAME);
+    assertFalse(app.speaker("Jouer").isEnabled());
   }
 
   @Test
