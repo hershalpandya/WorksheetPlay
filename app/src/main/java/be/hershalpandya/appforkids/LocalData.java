@@ -33,11 +33,16 @@ final class LocalData {
   private final SnapshotCache<ProgressSnapshot> progressCache = new SnapshotCache<>();
 
   static final class Child {
-    final String id, name;
+    final String id, name, avatar;
 
     Child(String id, String name) {
+      this(id, name, null);
+    }
+
+    Child(String id, String name, String avatar) {
       this.id = id;
       this.name = name;
+      this.avatar = avatar;
     }
   }
 
@@ -169,6 +174,14 @@ final class LocalData {
     return Collections.unmodifiableList(children);
   }
 
+  Child childById(String id) {
+    if (id == null) return null;
+    for (Child child : children) {
+      if (child.id.equals(id)) return child;
+    }
+    return null;
+  }
+
   boolean profilesDamaged() {
     return profilesDamaged;
   }
@@ -187,7 +200,9 @@ final class LocalData {
           if (existing.id.equals(id) || sameName(existing.name, name))
             throw new JSONException("Duplicate profile");
         }
-        children.add(new Child(id, name));
+        String rawAvatar = item.optString("avatar", "");
+        String avatar = Avatars.byId(rawAvatar) != null ? rawAvatar : null;
+        children.add(new Child(id, name, avatar));
       }
     } catch (JSONException | ClassCastException error) {
       children.clear();
@@ -208,6 +223,20 @@ final class LocalData {
     List<Child> updated = new ArrayList<>(children);
     updated.add(new Child(UUID.randomUUID().toString(), value));
     return saveChildren(updated, null, null) ? AddResult.ADDED : AddResult.FAILED;
+  }
+
+  boolean setChildAvatar(Child child, String avatarId) {
+    if (child == null) return false;
+    if (avatarId != null && Avatars.byId(avatarId) == null) return false;
+    List<Child> updated = new ArrayList<>(children);
+    for (int i = 0; i < updated.size(); i++) {
+      Child existing = updated.get(i);
+      if (existing.id.equals(child.id)) {
+        updated.set(i, new Child(existing.id, existing.name, avatarId));
+        return saveChildren(updated, null, null);
+      }
+    }
+    return false;
   }
 
   boolean eraseDamagedProfiles() {
@@ -234,6 +263,7 @@ final class LocalData {
         JSONObject item = new JSONObject();
         item.put("id", child.id);
         item.put("name", child.name);
+        if (child.avatar != null) item.put("avatar", child.avatar);
         list.put(item);
       }
     } catch (JSONException error) {

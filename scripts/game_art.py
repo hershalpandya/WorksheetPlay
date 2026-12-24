@@ -71,6 +71,7 @@ SPRITE_SIZES = {
     "card": 560,
     "planet": 640,
     "diagram": 1600,
+    "avatar": 512,
 }
 
 ON_WHITE = (
@@ -156,6 +157,31 @@ LOOKS: dict[str, dict[str, str]] = {
     },
 }
 ASSETS = ("backdrop", "mascot", "mascot-cheer", "star")
+AVATAR = (
+    "A cute children's profile avatar of {picture}. Soft 3D pâte à modeler illustration,"
+    " handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints,"
+    " gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky"
+    " blue, coral). Friendly smiling face, centred character portrait recognisable at small"
+    " icon size to a six-year-old. No dark outline, no text, no letters, no numerals, no frame."
+)
+AVATAR_PICTURES: dict[str, str] = {
+    "fox": "a cheerful little orange clay fox with cream cheeks and fluffy ears",
+    "owl": "a friendly round lavender-and-cream clay owl with big warm eyes",
+    "cat": "a happy peach-striped clay kitten with tiny whiskers and a pink nose",
+    "panda": "a chubby smiling clay panda with soft charcoal ears and rosy cheeks",
+    "frog": "a cheerful mint-green clay frog with big gentle eyes and a wide smile",
+    "bunny": "a sweet cream clay bunny with floppy pastel-pink ears",
+    "penguin": "a plump clay baby penguin with a soft blue-grey coat and butter-yellow beak",
+    "lion": "a friendly little golden clay lion cub with a fluffy coral-orange mane",
+    "dino": "a cute baby mint-and-butter-yellow clay dinosaur with tiny rounded back plates",
+    "unicorn": "a gentle pastel clay unicorn with a soft lavender mane and golden horn",
+    "rocket": (
+        "a playful plump clay space rocket in coral red and cream with a tiny smiling round"
+        " porthole window, smooth rounded side fins, and a single small butter-yellow teardrop"
+        " flame underneath (no legs, no feet, no smoke clouds)"
+    ),
+    "starfish": "a happy pastel-peach clay starfish with rounded arms and a gentle smile",
+}
 GAME_CARD_PICTURES = {
     "compter-les-etoiles": "three friendly golden clay stars in a row, ready to be counted",
     "ecrire-et-decouper-les-fractions": (
@@ -430,6 +456,21 @@ def card_item(picture: str, model: str | None = None) -> dict[str, Any]:
     }
 
 
+def avatar_item(picture: str, model: str | None = None) -> dict[str, Any]:
+    return {
+        "prompt": AVATAR.format(picture=picture) + sprite_suffix(model),
+        "aspect": "1:1",
+        "kind": "avatar",
+        "size": SPRITE_SIZES["avatar"],
+        "transparent": True,
+        "imageSize": "1K",
+    }
+
+
+def avatar_items(names: list[str], model: str | None = None) -> dict[str, dict[str, Any]]:
+    return {f"avatars/{name}.webp": avatar_item(AVATAR_PICTURES[name], model) for name in names}
+
+
 def look_items(look: str, assets: list[str], model: str | None = None) -> dict[str, dict[str, Any]]:
     if look not in LOOKS:
         raise ArtError(f"Unknown look {look!r}; choose from {', '.join(LOOKS)}")
@@ -537,6 +578,17 @@ def generate_planets(
 ) -> None:
     """Draw the Sun, the eight planets and the solar system, in series."""
     _generate_items(planet_items(names), review, key, max_budget_usd=max_budget_usd)
+
+
+def generate_avatars(
+    review: Path,
+    key: str,
+    names: list[str],
+    *,
+    max_budget_usd: float | None = None,
+) -> None:
+    """Draw the child profile avatars in series."""
+    _generate_items(avatar_items(names), review, key, max_budget_usd=max_budget_usd)
 
 
 def generate_cards(
@@ -727,6 +779,11 @@ def check(art_dir: Path = ART, programs: Path | None = None) -> None:
     problems += [
         f"Missing: argile/{asset}.webp" for asset in ASSETS if f"argile/{asset}.webp" not in bundled
     ]
+    problems += [
+        f"Missing: avatars/{name}.webp"
+        for name in AVATAR_PICTURES
+        if f"avatars/{name}.webp" not in bundled
+    ]
     if programs is not None:
         problems += program_problems(manifest, programs)
     if problems:
@@ -781,6 +838,11 @@ def main() -> int:
     planets.add_argument("--out", type=Path, required=True)
     planets.add_argument("--rpm", type=float, help=RPM_HELP)
     planets.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
+    avatars = commands.add_parser("avatars", help="draw child profile avatars for review")
+    avatars.add_argument("--only", action="append", choices=list(AVATAR_PICTURES), default=None)
+    avatars.add_argument("--out", type=Path, required=True)
+    avatars.add_argument("--rpm", type=float, help=RPM_HELP)
+    avatars.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
     approving = commands.add_parser("approve", help="bundle reviewed pictures in the APK")
     approving.add_argument("review", type=Path)
     approving.add_argument("paths", nargs="*", help="only these, such as games/mon-jeu.webp")
@@ -792,6 +854,7 @@ def main() -> int:
     source_group = bsub.add_mutually_exclusive_group(required=True)
     source_group.add_argument("--cards", action="store_true", help="all shared game cards")
     source_group.add_argument("--planets", action="store_true", help="all solar-system pictures")
+    source_group.add_argument("--avatars", action="store_true", help="all child profile avatars")
     source_group.add_argument("--look", choices=sorted(LOOKS), help="a look's shared pictures")
     source_group.add_argument(
         "--spec", type=Path, help='JSON file: {"games/<id>.webp": "picture description"}'
@@ -827,6 +890,11 @@ def main() -> int:
             generate_planets(
                 arguments.out, api_key("paid"), names, max_budget_usd=arguments.max_budget_usd
             )
+        elif arguments.command == "avatars":
+            names = arguments.only or list(AVATAR_PICTURES)
+            generate_avatars(
+                arguments.out, api_key("paid"), names, max_budget_usd=arguments.max_budget_usd
+            )
         elif arguments.command == "cards":
             generate_cards(arguments.out, api_key("paid"), max_budget_usd=arguments.max_budget_usd)
         elif arguments.command == "batch-submit":
@@ -837,6 +905,8 @@ def main() -> int:
                 }
             elif arguments.planets:
                 items = planet_items([*PLANET_PICTURES, "systeme-solaire"])
+            elif arguments.avatars:
+                items = avatar_items(list(AVATAR_PICTURES))
             elif arguments.look:
                 items = look_items(arguments.look, list(ASSETS))
             else:

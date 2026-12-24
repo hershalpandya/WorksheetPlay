@@ -19,6 +19,66 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "0c197da885b501ea28480c59e40ab829f215330b8c3263af4699caa8a64074ea"
   },
+  "avatars/bunny.webp": {
+    "prompt": "A cute children's profile avatar of a sweet cream clay bunny with floppy pastel-pink ears. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Friendly smiling face, centred character portrait recognisable at small icon size to a six-year-old. No dark outline, no text, no letters, no numerals, no frame. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "57439eb84a08d3f96b14a19732dcc8a6e056e30dc8464be0078666b6e4092497"
+  },
+  "avatars/cat.webp": {
+    "prompt": "A cute children's profile avatar of a happy peach-striped clay kitten with tiny whiskers and a pink nose. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Friendly smiling face, centred character portrait recognisable at small icon size to a six-year-old. No dark outline, no text, no letters, no numerals, no frame. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "f1a2908243c226c381a20d744170fd5e2975f0a22834ec688b3ff75f472dab60"
+  },
+  "avatars/dino.webp": {
+    "prompt": "A cute children's profile avatar of a cute baby mint-and-butter-yellow clay dinosaur with tiny rounded back plates. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Friendly smiling face, centred character portrait recognisable at small icon size to a six-year-old. No dark outline, no text, no letters, no numerals, no frame. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "5c42a05bdfc3ec4c790c82bab89be060bb34bf06717c09276aaf62a075fd3998"
+  },
+  "avatars/fox.webp": {
+    "prompt": "A cute children's profile avatar of a cheerful little orange clay fox with cream cheeks and fluffy ears. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Friendly smiling face, centred character portrait recognisable at small icon size to a six-year-old. No dark outline, no text, no letters, no numerals, no frame. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "4de243d360c5063e4f58019227ae3cdff9a1435d3f9a430d0125ee5a2f2c0c33"
+  },
+  "avatars/frog.webp": {
+    "prompt": "A cute children's profile avatar of a cheerful mint-green clay frog with big gentle eyes and a wide smile. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Friendly smiling face, centred character portrait recognisable at small icon size to a six-year-old. No dark outline, no text, no letters, no numerals, no frame. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "0a19395ae92495c0795e08d51e9bdfadc2474ece17f115e7cc471ea8806a723e"
+  },
+  "avatars/lion.webp": {
+    "prompt": "A cute children's profile avatar of a friendly little golden clay lion cub with a fluffy coral-orange mane. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Friendly smiling face, centred character portrait recognisable at small icon size to a six-year-old. No dark outline, no text, no letters, no numerals, no frame. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "92afc2f0805e0a11f7d4447c0c5c8129ecb3eeeab0487fbe08dc14fcb6ced777"
+  },
+  "avatars/owl.webp": {
+    "prompt": "A cute children's profile avatar of a friendly round lavender-and-cream clay owl with big warm eyes. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Friendly smiling face, centred character portrait recognisable at small icon size to a six-year-old. No dark outline, no text, no letters, no numerals, no frame. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "a9f464e8d7c4cecd627b2a6966e0957fd6036edc05dd44f94d9be292341d513a"
+  },
+  "avatars/panda.webp": {
+    "prompt": "A cute children's profile avatar of a chubby smiling clay panda with soft charcoal ears and rosy cheeks. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Friendly smiling face, centred character portrait recognisable at small icon size to a six-year-old. No dark outline, no text, no letters, no numerals, no frame. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "e9b8a870854f6a41c73fa1afd78eac9fb18471d3bef169fc572a7b3d03b6dd8d"
+  },
+  "avatars/penguin.webp": {
+    "prompt": "A cute children's profile avatar of a plump clay baby penguin with a soft blue-grey coat and butter-yellow beak. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Friendly smiling face, centred character portrait recognisable at small icon size to a six-year-old. No dark outline, no text, no letters, no numerals, no frame. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "28a80911cbc991c36ba89f3226f7b4f0cc8bf2cc626896a5c567e217a4c9ec7c"
+  },
+  "avatars/rocket.webp": {
+    "prompt": "A cute children's profile avatar of a playful plump clay space rocket in coral red and cream with a tiny smiling round porthole window, smooth rounded side fins, and a single small butter-yellow teardrop flame underneath (no legs, no feet, no smoke clouds). Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Friendly smiling face, centred character portrait recognisable at small icon size to a six-year-old. No dark outline, no text, no letters, no numerals, no frame. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "e184abe445847c41245ffe2377c8936d95d880ec504f482a14335c4f82348e06"
+  },
+  "avatars/starfish.webp": {
+    "prompt": "A cute children's profile avatar of a happy pastel-peach clay starfish with rounded arms and a gentle smile. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Friendly smiling face, centred character portrait recognisable at small icon size to a six-year-old. No dark outline, no text, no letters, no numerals, no frame. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "6b43198ba8aa31263e4cd45e664b88fdceaecd47f0aaa4e7ad8ead47a78506ca"
+  },
+  "avatars/unicorn.webp": {
+    "prompt": "A cute children's profile avatar of a gentle pastel clay unicorn with a soft lavender mane and golden horn. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Friendly smiling face, centred character portrait recognisable at small icon size to a six-year-old. No dark outline, no text, no letters, no numerals, no frame. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "90d6d343e822b73be3a15530f007107e2b0914e47d177ba13885676ba3a98921"
+  },
   "diagrams/assiettes-10-de-1.webp": {
     "answer": "10",
     "asks": "10 plates with 1 chocolates on each: how many plates, how many on each, how many in all?",

@@ -23,6 +23,20 @@
     <string name="child_name_hint">Voornaam of bijnaam</string>
     <string name="child_name_invalid">Typ een naam van 1 tot 40 tekens.</string>
     <string name="child_name_duplicate">Die naam bestaat al. Kies een andere voornaam of bijnaam.</string>
+    <string name="choose_avatar">Kies je avatar</string>
+    <string name="my_avatar">Mijn avatar</string>
+    <string name="avatar_fox">Vos</string>
+    <string name="avatar_owl">Uil</string>
+    <string name="avatar_cat">Katje</string>
+    <string name="avatar_panda">Panda</string>
+    <string name="avatar_frog">Kikker</string>
+    <string name="avatar_bunny">Konijn</string>
+    <string name="avatar_penguin">Pinguïn</string>
+    <string name="avatar_lion">Leeuwtje</string>
+    <string name="avatar_dino">Dinosaurus</string>
+    <string name="avatar_unicorn">Eenhoorn</string>
+    <string name="avatar_rocket">Raket</string>
+    <string name="avatar_starfish">Zeester</string>
 
     <!-- Parents' area -->
     <string name="parents_area">Voor de ouders</string>

@@ -23,6 +23,20 @@
     <string name="child_name_hint">Prénom ou surnom</string>
     <string name="child_name_invalid">Saisis un nom de 1 à 40 caractères.</string>
     <string name="child_name_duplicate">Ce nom existe déjà. Choisis un autre prénom ou surnom.</string>
+    <string name="choose_avatar">Choisis ton avatar</string>
+    <string name="my_avatar">Mon avatar</string>
+    <string name="avatar_fox">Renard</string>
+    <string name="avatar_owl">Hibou</string>
+    <string name="avatar_cat">Chaton</string>
+    <string name="avatar_panda">Panda</string>
+    <string name="avatar_frog">Grenouille</string>
+    <string name="avatar_bunny">Lapin</string>
+    <string name="avatar_penguin">Manchot</string>
+    <string name="avatar_lion">Lionceau</string>
+    <string name="avatar_dino">Dinosaure</string>
+    <string name="avatar_unicorn">Licorne</string>
+    <string name="avatar_rocket">Fusée</string>
+    <string name="avatar_starfish">Étoile de mer</string>
 
     <!-- Parents' area -->
     <string name="parents_area">Espace parents</string>
