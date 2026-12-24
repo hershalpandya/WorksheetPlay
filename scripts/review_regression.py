@@ -102,6 +102,7 @@ def main() -> None:
     DRIVER.tap(DRIVER.switch_child, scroll_up_first=True)
     DRIVER.tap(UI.text("parents_area"))
     parent()
+    DRIVER.tap("Bob")
     DRIVER.tap(UI.text("delete_child", "Bob"))
     DRIVER.tap(UI.text("delete"))
     DRIVER.tap(UI.text("back"))

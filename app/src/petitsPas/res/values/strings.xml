@@ -59,11 +59,35 @@
     <string name="of_name_elided">d’%1$s</string>
     <string name="elision_letters">aàâäeéèêëiîïoôöuùûüyÿœæ</string>
     <string name="no_games_started">Aucune partie commencée.</string>
-    <string name="results_and_progress">Résultats et progression</string>
-    <!-- %4$s is the play time, such as « · 2 min 05 s », or nothing. -->
-    <string name="summary_best_score">%1$s — Meilleur score\u00A0: %2$d/%3$d%4$s</string>
-    <string name="summary_unscored">%1$s — Partie terminée, score non enregistré.</string>
-    <string name="summary_in_progress">%1$s — %2$s%3$s</string>
+    <string name="parents_children_section">Enfants et résultats</string>
+    <string name="parents_settings_section">Réglages</string>
+    <string name="parents_about_section">À propos</string>
+    <string name="in_progress_games">En cours</string>
+    <string name="completed_games">Jeux terminés</string>
+    <string name="manage_profile">Gérer le profil</string>
+    <plurals name="child_summary_completed">
+        <item quantity="one">%1$d jeu terminé</item>
+        <item quantity="many">%1$d jeux terminés</item>
+        <item quantity="other">%1$d jeux terminés</item>
+    </plurals>
+    <plurals name="child_summary_in_progress">
+        <item quantity="one">%1$d en cours</item>
+        <item quantity="many">%1$d en cours</item>
+        <item quantity="other">%1$d en cours</item>
+    </plurals>
+    <plurals name="attempt_count">
+        <item quantity="one">%1$d essai</item>
+        <item quantity="many">%1$d essais</item>
+        <item quantity="other">%1$d essais</item>
+    </plurals>
+    <!-- %3$s is the play time, such as « · 2 min 05 s », or nothing; %4$s is the attempt count. -->
+    <string name="parents_best_score">Meilleur score\u00A0: %1$d/%2$d%3$s · %4$s</string>
+    <string name="parents_unscored">Partie terminée, score non enregistré · %1$s</string>
+    <!-- %3$s is the optional play time and date suffix. -->
+    <string name="parents_latest_attempt">Dernier essai\u00A0: %1$d/%2$d%3$s</string>
+    <string name="parents_attempt_item">Essai %1$d\u00A0: %2$d/%3$d%4$s</string>
+    <string name="show_attempts">Voir les essais (%1$d)</string>
+    <string name="hide_attempts">Masquer les essais</string>
     <!-- OpenMoji asks for this credit; CC BY-SA 4.0 asks to say the colours were changed. -->
     <string name="symbols_credit">Symboles d’OpenMoji (openmoji.org), couleurs modifiées. Licence\u00A0: CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).</string>
     <string name="privacy_policy">Politique de confidentialité</string>

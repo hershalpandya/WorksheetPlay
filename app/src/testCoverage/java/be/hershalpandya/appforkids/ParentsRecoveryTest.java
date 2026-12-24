@@ -135,8 +135,8 @@ public final class ParentsRecoveryTest {
     app.tap("Espace parents").passParentCheck();
 
     assertFalse(app.visibleTexts().toString(), app.hasText("Aucune partie commencée."));
-    assertTrue(
-        app.visibleTexts().toString(), app.hasText(stars.title + " — ★ Ancienne version terminée"));
+    assertTrue(app.visibleTexts().toString(), app.hasText(stars.title));
+    assertTrue(app.visibleTexts().toString(), app.hasText("★ Ancienne version terminée"));
   }
 
   @Test
@@ -159,9 +159,8 @@ public final class ParentsRecoveryTest {
     assertTrue(
         app.visibleTexts().toString(),
         app.hasText("Impossible de lire les résultats enregistrés."));
-    assertTrue(
-        app.visibleTexts().toString(),
-        app.hasText(stars.title + " — En cours\u00A0: 0/6 · 0/3 éléments"));
+    assertTrue(app.visibleTexts().toString(), app.hasText(stars.title));
+    assertTrue(app.visibleTexts().toString(), app.hasText("En cours\u00A0: 0/6 · 0/3 éléments"));
     assertFalse(app.visibleTexts().toString(), app.hasText("Aucune partie commencée."));
   }
 }

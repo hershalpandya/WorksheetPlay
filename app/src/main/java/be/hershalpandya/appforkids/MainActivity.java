@@ -193,6 +193,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     screen = Screen.valueOf(state.getString("screen", Screen.CATALOGUE.name()));
     catalogueScreens.restoreFilter(CatalogueFilter.restore(state::getString));
     catalogueScreens.restoreOpenSeries(state.getString("openSeries"));
+    profileScreens.restoreSelectedParentChildId(state.getString("selectedParentChildId"));
     if (!screen.isGame()) return;
 
     GameDefinition current = currentGame(state.getString("game"));
@@ -231,6 +232,9 @@ public final class MainActivity extends Activity implements ScreenHost {
     }
     if (catalogueScreens.openSeriesId() != null) {
       state.putString("openSeries", catalogueScreens.openSeriesId());
+    }
+    if (profileScreens.selectedParentChildId() != null) {
+      state.putString("selectedParentChildId", profileScreens.selectedParentChildId());
     }
     if (session.game() != null) state.putString("game", session.game().id);
     if (session.round() != null) {

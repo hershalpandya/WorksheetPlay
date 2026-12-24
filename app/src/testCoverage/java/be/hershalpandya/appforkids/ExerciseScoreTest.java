@@ -27,9 +27,8 @@ public final class ExerciseScoreTest {
     app.tap("Changer d’enfant");
     app.tap("Espace parents").passParentCheck();
 
-    assertTrue(
-        app.visibleTexts().toString(),
-        app.hasText("Les étoiles à compter — En cours\u00A0: 1/6 · 1/3 éléments"));
+    assertTrue(app.visibleTexts().toString(), app.hasText("Les étoiles à compter"));
+    assertTrue(app.visibleTexts().toString(), app.hasText("En cours\u00A0: 1/6 · 1/3 éléments"));
   }
 
   @Test
@@ -50,7 +49,8 @@ public final class ExerciseScoreTest {
 
     assertTrue(app.visibleTexts().toString(), app.hasText("Question 2 sur 3"));
     app.tap("Retour au catalogue").tap("Changer d’enfant").tap("Espace parents").passParentCheck();
-    assertTrue(app.hasText("Les étoiles à compter — En cours\u00A0: 1/6 · 1/3 éléments"));
+    assertTrue(app.hasText("Les étoiles à compter"));
+    assertTrue(app.hasText("En cours\u00A0: 1/6 · 1/3 éléments"));
   }
 
   @Test
@@ -72,7 +72,8 @@ public final class ExerciseScoreTest {
     assertFalse(app.hasText("Question 1 sur 3"));
     app.tap("Retour au catalogue").tap("Changer d’enfant").tap("Espace parents").passParentCheck();
     assertTrue(app.hasText("Zoe"));
-    assertTrue(app.hasText("Les étoiles à compter — En cours\u00A0: 0/6 · 0/3 éléments"));
+    assertTrue(app.hasText("Les étoiles à compter"));
+    assertTrue(app.hasText("En cours\u00A0: 0/6 · 0/3 éléments"));
   }
 
   @Test
@@ -88,12 +89,13 @@ public final class ExerciseScoreTest {
         .tap("Changer d’enfant")
         .tap("Espace parents")
         .passParentCheck();
-    assertTrue(app.hasText("Les étoiles à compter — En cours\u00A0: 0/6 · 0/3 éléments"));
+    assertTrue(app.hasText("Les étoiles à compter"));
+    assertTrue(app.hasText("En cours\u00A0: 0/6 · 0/3 éléments"));
 
     app.tapStartingWith("Réinitialiser les résultats et la progression").confirmDialog();
 
     assertTrue(app.hasText("Aucune partie commencée."));
-    assertFalse(app.hasText("Les étoiles à compter — En cours\u00A0: 0/6 · 0/3 éléments"));
+    assertFalse(app.hasText("En cours\u00A0: 0/6 · 0/3 éléments"));
   }
 
   @Test
@@ -116,7 +118,8 @@ public final class ExerciseScoreTest {
         .tap("Espace parents")
         .passParentCheck();
 
-    assertTrue(app.hasText("Les mots de même sens — Meilleur score\u00A0: 6/6"));
+    assertTrue(app.hasText("Les mots de même sens"));
+    assertTrue(app.hasText("Meilleur score\u00A0: 6/6 · 1 essai"));
   }
 
   @Test
@@ -151,7 +154,8 @@ public final class ExerciseScoreTest {
         .tap("Changer d’enfant")
         .tap("Espace parents")
         .passParentCheck();
-    assertTrue(app.hasText("Les mots de même sens — En cours\u00A0: 1/6 · 1/3 éléments"));
+    assertTrue(app.hasText("Les mots de même sens"));
+    assertTrue(app.hasText("En cours\u00A0: 1/6 · 1/3 éléments"));
   }
 
   @Test
@@ -171,7 +175,8 @@ public final class ExerciseScoreTest {
         .tap("Espace parents")
         .passParentCheck();
 
-    assertTrue(app.hasText("Les mots de même sens — En cours\u00A0: 0/6 · 1/3 éléments"));
+    assertTrue(app.hasText("Les mots de même sens"));
+    assertTrue(app.hasText("En cours\u00A0: 0/6 · 1/3 éléments"));
   }
 
   @Test

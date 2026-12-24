@@ -267,4 +267,45 @@ public final class PlaySessionTest {
     preview.setChild(child);
     assertNull(preview.resumeRound(game, archivedProgress));
   }
+
+  @Test
+  public void wallClockTimestampAndAttemptsAreRecordedAcrossCompletedRounds() {
+    long[] wallTime = {1_700_000_000_000L};
+    PlaySession timed = new PlaySession(data, archives, false, () -> now, () -> wallTime[0]);
+    timed.setChild(child);
+
+    timed.start(game);
+    timed.startTimer();
+    now = 5_000;
+    GameRound first = (GameRound) timed.round();
+    for (int i = 0; i < first.questionCount(); i++) {
+      timed.answer(first.question().answer);
+      if (!first.isComplete()) timed.advance();
+    }
+
+    wallTime[0] = 1_700_000_060_000L;
+    timed.start(game);
+    timed.startTimer();
+    now = 12_000;
+    GameRound second = (GameRound) timed.round();
+    for (String choice : second.question().choices) {
+      if (!choice.equals(second.question().answer)) {
+        timed.answer(choice);
+        break;
+      }
+    }
+    for (int i = 0; i < second.questionCount(); i++) {
+      timed.answer(second.question().answer);
+      if (!second.isComplete()) timed.advance();
+    }
+
+    LocalData.Result result = data.result(child, game.id, game.revision);
+    assertNotNull(result);
+    assertEquals(2, result.attempts);
+    assertEquals(2, result.history.size());
+    assertEquals(1_700_000_060_000L, result.history.get(0).completedAtMillis);
+    assertEquals(7, result.history.get(0).seconds);
+    assertEquals(1_700_000_000_000L, result.history.get(1).completedAtMillis);
+    assertEquals(5, result.history.get(1).seconds);
+  }
 }
