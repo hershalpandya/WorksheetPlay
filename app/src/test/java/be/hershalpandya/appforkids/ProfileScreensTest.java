@@ -186,6 +186,37 @@ public final class ProfileScreensTest {
   }
 
   @Test
+  public void parentsAreaHidesHistoryToggleForLegacyResultWithoutHistory() throws Exception {
+    rig.host.localData.addChild("Léa");
+    LocalData.Child lea = child("Léa");
+    GameDefinition stars = rig.game(AppScreens.P1_GAME);
+    String legacyResults =
+        new org.json.JSONObject()
+            .put(
+                lea.id,
+                new org.json.JSONObject()
+                    .put(
+                        stars.id,
+                        new org.json.JSONObject()
+                            .put("revision", stars.revision)
+                            .put("count", stars.questions.size())
+                            .put("score", 6)
+                            .put("maximum", 6)))
+            .toString();
+    rig.activity
+        .getSharedPreferences(LocalData.PREFERENCES_NAME, android.content.Context.MODE_PRIVATE)
+        .edit()
+        .putString("results", legacyResults)
+        .commit();
+
+    screens.renderParents(rig.content);
+
+    List<String> texts = rig.visibleTexts();
+    assertTrue(texts.toString(), rig.hasText("Meilleur score\u00A0: 6/6 · 1 essai"));
+    assertFalse(texts.toString(), texts.stream().anyMatch(t -> t.startsWith("Voir les essais")));
+  }
+
+  @Test
   public void parentsAreaTurnsTheSpeakerWaitOffAndOnAgain() {
     assertTrue(rig.host.localData.speakerWaitEnabled());
     screens.renderParents(rig.content);

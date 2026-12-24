@@ -424,7 +424,9 @@ final class LocalData {
       List<Attempt> history = List.of();
       if (result.has("history")) {
         Object rawHistory = result.get("history");
-        if (!(rawHistory instanceof JSONArray array)) return null;
+        if (!(rawHistory instanceof JSONArray array) || array.length() > MAX_ATTEMPT_HISTORY) {
+          return null;
+        }
         List<Attempt> entries = new ArrayList<>(array.length());
         for (int i = 0; i < array.length(); i++) {
           Object item = array.get(i);
@@ -757,15 +759,9 @@ final class LocalData {
 
       JSONObject old = games.optJSONObject(gameId);
       if (old == null || old.getInt("revision") < revision) {
-        JSONObject result = new JSONObject();
-        result.put("revision", revision);
-        result.put("count", count);
-        result.put("score", score);
-        result.put("maximum", maximum);
-        if (seconds > 0) result.put("seconds", seconds);
-        result.put("attempts", 1);
-        result.put("history", new JSONArray().put(attempt));
-        games.put(gameId, result);
+        games.put(
+            gameId,
+            resultJson(revision, count, score, maximum, seconds, 1, new JSONArray().put(attempt)));
       } else if (old.getInt("revision") == revision) {
         int attempts = old.optInt("attempts", 1) + 1;
         JSONArray history = new JSONArray().put(attempt);
@@ -782,15 +778,8 @@ final class LocalData {
                     && seconds > 0
                     && (old.optInt("seconds", 0) <= 0 || seconds < old.optInt("seconds", 0)));
         if (replaceBest) {
-          JSONObject result = new JSONObject();
-          result.put("revision", revision);
-          result.put("count", count);
-          result.put("score", score);
-          result.put("maximum", maximum);
-          if (seconds > 0) result.put("seconds", seconds);
-          result.put("attempts", attempts);
-          result.put("history", history);
-          games.put(gameId, result);
+          games.put(
+              gameId, resultJson(revision, count, score, maximum, seconds, attempts, history));
         } else {
           old.put("attempts", attempts);
           old.put("history", history);
@@ -801,6 +790,20 @@ final class LocalData {
     } catch (JSONException error) {
       return false;
     }
+  }
+
+  private static JSONObject resultJson(
+      int revision, int count, int score, int maximum, int seconds, int attempts, JSONArray history)
+      throws JSONException {
+    JSONObject result = new JSONObject();
+    result.put("revision", revision);
+    result.put("count", count);
+    result.put("score", score);
+    result.put("maximum", maximum);
+    if (seconds > 0) result.put("seconds", seconds);
+    result.put("attempts", attempts);
+    result.put("history", history);
+    return result;
   }
 
   boolean resetResults(Child child) {
