@@ -562,7 +562,7 @@ def generate(
     done = 0
     for group in groups:
         group_keys = keys[done : done + len(group)]
-        spoken = [spell_endings(text) for text in group]
+        spoken = [active_language.spoken_text(spell_endings(text)) for text in group]
         request_group = [active_language.carrier_prefix, spoken[0]] if use_carrier else spoken
         if isinstance(active_engine, GeminiEngine):
             produced = active_engine.synthesize_group(
@@ -640,7 +640,9 @@ def batch_submit(
         rows=(
             {
                 "key": key,
-                "request": gemini_speech.speech_request(spell_endings(text), active_language),
+                "request": gemini_speech.speech_request(
+                    active_language.spoken_text(spell_endings(text)), active_language
+                ),
             }
             for text, key in lead_by_text.items()
         ),
@@ -1111,6 +1113,9 @@ def evaluate_language_check(
     changed = language.changed_number(expected_text, heard.text)
     if changed is not None:
         return f"says {changed[1]} instead of {changed[0]}"
+    foreign = language.foreign_number(expected_text, " . ".join([heard.text, *spoken_words]))
+    if foreign is not None:
+        return f"says {foreign!r}, not the Belgian form"
     return language.lookalike_finding(expected_text, " ".join([heard.text, *spoken_words]))
 
 

@@ -7,6 +7,13 @@ from typing import Any
 from typography import NBSP, NNBSP, match_findings
 
 from language_packs import Language, SpeechLanguage
+from language_packs.french_numbers import (
+    Number,
+    france_forms,
+    read_numbers,
+    said_numbers,
+    spoken_numbers,
+)
 
 # Typography ------------------------------------------------------------------------------------
 
@@ -42,27 +49,6 @@ FRENCH_TRANSCRIBE_PROMPT = (
     " Écris les petits nombres en lettres. Si un extrait a du bruit, de la musique, une voix"
     " coupée ou deux phrases sans lien, ajoute à la fin de sa transcription [PROBLÈME: …]."
 )
-FRENCH_NUMBER_WORDS = {
-    "zéro": "0",
-    "un": "1",
-    "deux": "2",
-    "trois": "3",
-    "quatre": "4",
-    "cinq": "5",
-    "six": "6",
-    "sept": "7",
-    "huit": "8",
-    "neuf": "9",
-    "dix": "10",
-    "onze": "11",
-    "douze": "12",
-    "treize": "13",
-    "quatorze": "14",
-    "quinze": "15",
-    "seize": "16",
-    "vingt": "20",
-    "une": "1",
-}
 FRENCH_FRACTION_WORDS = {"2": "demi", "3": "tiers", "4": "quart", "8": "huitième"}
 FRENCH_SINGULAR = {
     "demis": "demi",
@@ -74,10 +60,10 @@ FRENCH_SINGULAR = {
 
 
 def french_comparable(text: str) -> str:
-    """Lowercase words, small numbers as digits, « 3/4 » as « 3 quart » and silent endings
-    dropped, so a transcript matches any spelling that sounds the same: « trois quarts » matches
-    « 3/4 », « elle » matches « elles ». A different word, a filled-in « … » blank or a cut still
-    differs.
+    """Lowercase words, numbers up to 9999 as « #93# » whether written or said, « + − × = » as
+    words, « 3/4 » as « 3 quart » and silent endings dropped, so a transcript matches any spelling
+    that sounds the same: « trois quarts » matches « 3/4 », « elle » matches « elles ». A
+    different word, a dropped « moins », a filled-in « … » blank or a cut still differs.
 
     « un » is also the article; a transcript that reads « 1 » for it matches too, which is safe.
     """
@@ -86,10 +72,17 @@ def french_comparable(text: str) -> str:
         lambda match: f"{match[1]} {FRENCH_FRACTION_WORDS[match[2]]}",
         text.lower().replace("’", "'"),
     )
-    text = text.replace("+", " plus ").replace("î", "i").replace("û", "u")
-    words = (FRENCH_NUMBER_WORDS.get(word, word) for word in re.findall(r"[\w]+", text))
-    # Spaces dropped too: « bleu-vert » and « bleu vert » read alike.
-    return "".join(french_sound(FRENCH_SINGULAR.get(word, word)) for word in words)
+    # « − » is said « moins »; a transcript may write it as a hyphen before a digit (« 5 - 3 »).
+    text = re.sub(r"\u2212|(?<![\w-])[-\u2013](?=\s?\d)", " moins ", text)
+    text = text.replace("+", " plus ").replace("=", " égale ").replace("×", " fois ")
+    text = text.replace("î", "i").replace("û", "u")
+    # Spaces dropped too: « bleu-vert » and « bleu vert » read alike. Numbers stay marked apart.
+    return "".join(
+        f"#{word.value}#"
+        if isinstance(word, Number)
+        else french_sound(FRENCH_SINGULAR.get(word, word))
+        for word in read_numbers(text)
+    )
 
 
 def french_sound(word: str) -> str:
@@ -189,7 +182,9 @@ FRENCH = SpeechLanguage(
     lookalikes=FRENCH_LOOKALIKES,
     risky_alone=FRENCH_RISKY_ALONE,
     carrier_prefix="Bonjour, les amis.",
-    number_words={**FRENCH_NUMBER_WORDS, "dix sept": "17", "dix huit": "18", "dix neuf": "19"},
+    spoken_text=spoken_numbers,
+    said_numbers=said_numbers,
+    foreign_numbers=france_forms,
 )
 
 
