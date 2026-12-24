@@ -284,6 +284,8 @@ class ArithmeticTest(unittest.TestCase):
             lambda: column(999, 1, "+"),
             lambda: shapes.hands(Picture(900), (6,)),
             lambda: shapes.number_line(Picture(900), 0, 10, unknown=(11,)),
+            lambda: shapes.number_line(Picture(900), 0, 10, jumps=((4, 7, "+4"),)),
+            lambda: shapes.number_line(Picture(900), 0, 10, jumps=((7, 4, "+3"),)),
             lambda: shapes.base_ten(Picture(900), 0, 300, 0, 0, hundreds=9),
         ]
         for index, draw in enumerate(bad):

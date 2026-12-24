@@ -253035,40 +253035,6 @@
         }
       }
     },
-    "game-calcul-1-sur-les-doigts-clip-047fed458e": {
-      "text": "Essaie chaque addition. Lève les doigts du premier nombre. Compte les doigts pliés : est-ce le deuxième nombre ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Essaie chaque addition. Lève les doigts du premier nombre. Compte les doigts pliés : est-ce le deuxième nombre ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "f7ba3ca8395cff6c84b800a2d69b93e5633a7ed3fb796f1c3ddec8d8df598793",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-1-sur-les-doigts-clip-708da20880": {
       "text": "8 + 1",
       "settings": {
@@ -253749,40 +253715,6 @@
         }
       }
     },
-    "game-calcul-1-sur-les-doigts-clip-7b03aae9f2": {
-      "text": "Lève 7 doigts. Plie un doigt pour chaque croix. Compte ceux qui restent levés.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Lève 7 doigts. Plie un doigt pour chaque croix. Compte ceux qui restent levés.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "ae8e8e8f33b2aa5a54ab5a45d920ba97c11fea8a58f80d250bbec0b5ad4cd109",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-1-sur-les-doigts-clip-7392f4004d": {
       "text": "Tu lèves 8 doigts, puis tu en plies 2. Combien restent levés ?",
       "settings": {
@@ -253842,40 +253774,6 @@
         "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "4098aa28e3b16fee3430a5499fd4c8f635a0ee7b12210408e5a257f6872d8af3",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-1-sur-les-doigts-clip-4509fd2eaa": {
-      "text": "Lève 8 doigts. Plie un doigt pour chaque croix. Compte ceux qui restent levés.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Lève 8 doigts. Plie un doigt pour chaque croix. Compte ceux qui restent levés.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "7879a81f655bc5702af6cdb063376a4f1688b5d93d3d226c763b42f929d6d850",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -253953,40 +253851,6 @@
         }
       }
     },
-    "game-calcul-1-sur-les-doigts-clip-73a11122ad": {
-      "text": "Lève 9 doigts. Plie un doigt pour chaque croix. Compte ceux qui restent levés.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Lève 9 doigts. Plie un doigt pour chaque croix. Compte ceux qui restent levés.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "fa1facbca23c8fb0c861445f8563de50499f05db801ef729d2e73a1b0ae9e0e0",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-1-sur-les-doigts-clip-0e7318ae88": {
       "text": "Tu lèves 10 doigts, puis tu en plies 3. Combien restent levés ?",
       "settings": {
@@ -254046,40 +253910,6 @@
         "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "a4d585c21de82bd172e8cdd121d4c7b76b43c6ef448eee0a0a165067ae282b69",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-1-sur-les-doigts-clip-e2956034c5": {
-      "text": "Lève 10 doigts. Plie un doigt pour chaque croix. Compte ceux qui restent levés.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Lève 10 doigts. Plie un doigt pour chaque croix. Compte ceux qui restent levés.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "069ea9bb89c9f9c64ca98f2e2dd8d149ae35bf4331be6615398b82afd22bd448",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -255075,40 +254905,6 @@
         }
       }
     },
-    "game-calcul-1-sur-les-doigts-clip-89202a1e6a": {
-      "text": "Lève 7 doigts. Plie 2 doigts. Compte ceux qui restent levés.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Lève 7 doigts. Plie 2 doigts. Compte ceux qui restent levés.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "68bcb001d8fba640a4a12ee6ceed90cd0bef95b227338b24174f68f3b651bea8",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-1-sur-les-doigts-clip-8ae268e651": {
       "text": "Combien font 9 − 2 ? Cherche avec tes doigts.",
       "settings": {
@@ -255313,40 +255109,6 @@
         }
       }
     },
-    "game-calcul-1-sur-les-doigts-clip-0dee80905d": {
-      "text": "Lève 8 doigts. Plie 5 doigts. Compte ceux qui restent levés.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Lève 8 doigts. Plie 5 doigts. Compte ceux qui restent levés.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "afe09013a90bf44ad57b85b17610181daa7919ba1b64eebfff8416c78a73f0a4",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-1-sur-les-doigts-clip-40284c4eb2": {
       "text": "Combien font 9 − 5 ? Cherche avec tes doigts.",
       "settings": {
@@ -255406,40 +255168,6 @@
         "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "dda10ecaa74325dcc0aed6774b27854d4e8a6ad05455f795e4c92ea45b16df17",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-1-sur-les-doigts-clip-76978db9c1": {
-      "text": "Lève 9 doigts. Plie 5 doigts. Compte ceux qui restent levés.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Lève 9 doigts. Plie 5 doigts. Compte ceux qui restent levés.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "cd3007b4c2ef4cba91fed802075c255e7060901f4bbc652f9a6f0aa09bd66a4f",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -256163,40 +255891,6 @@
         }
       }
     },
-    "game-calcul-1-sur-les-doigts-clip-52cc653034": {
-      "text": "Inès a 7 images. Elle en donne 4. Combien d’images reste-t-il ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Inès a 7 images. Elle en donne 4. Combien d’images reste-t-il ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "af1ee21264ecfe22e0ace9c26114c449902f3297cd358644c2fdec2cea9db05d",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-1-sur-les-doigts-clip-7c1957905f": {
       "text": "Oui, 7 − 4 = 3. Tu as compté ce qui reste.",
       "settings": {
@@ -256225,40 +255919,6 @@
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-1-sur-les-doigts-clip-4da2228f53": {
-      "text": "Un doigt barré, c’est une image donnée. Compte les doigts qui restent.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Un doigt barré, c’est une image donnée. Compte les doigts qui restent.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "5217cd214c758cc9ab40e1b68626959f9a4484590d61f060f3559039afbab2b0",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
           "heard": "fr",
           "date": "2026-12-24",
           "check": "spoken-words-v2"
@@ -259121,40 +258781,6 @@
         }
       }
     },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-d51d18dc0b": {
-      "text": "En avant, on ajoute. En arrière, on enlève. Suis la flèche et compte les sauts d’un nombre à l’autre.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "En avant, on ajoute. En arrière, on enlève. Suis la flèche et compte les sauts d’un nombre à l’autre.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "d789e388f903be15d7838b05ca202a2b1e2862ef5e3dc963a56f25857f28eb5f",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-2-sur-la-droite-des-nombres-clip-25330787f7": {
       "text": "+3",
       "settings": {
@@ -260515,40 +260141,6 @@
         }
       }
     },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-e46b6ee196": {
-      "text": "Il faut 5 sauts en tout. Tu es à 10 après 2 sauts. Compte les sauts après 10.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Il faut 5 sauts en tout. Tu es à 10 après 2 sauts. Compte les sauts après 10.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "01bed09eca585a544607ad8628432ff05a764fb93f345f7ea901cb65d5521793",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-2-sur-la-droite-des-nombres-clip-5249ed7fcc": {
       "text": "Calcule 7 + 5. Tu fais d’abord 3 petits sauts jusqu’à 10. Combien de sauts dois-tu encore faire ?",
       "settings": {
@@ -260608,40 +260200,6 @@
         "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "2c38dfffab4837f5feb195ed03da2d7f11c2d33f762ce4495221478732fae30d",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-3cf3fc5e8b": {
-      "text": "Il faut 5 sauts en tout. Tu es à 10 après 3 sauts. Compte les sauts après 10.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Il faut 5 sauts en tout. Tu es à 10 après 3 sauts. Compte les sauts après 10.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "b8de0638dbc6914720acf0e617d5c5506623741a9932e1c280781da9b475e5c3",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -260719,40 +260277,6 @@
         }
       }
     },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-582e026b46": {
-      "text": "Il faut 4 sauts en tout. Tu es à 10 après 1 saut. Compte les sauts après 10.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Il faut 4 sauts en tout. Tu es à 10 après 1 saut. Compte les sauts après 10.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "4cba982c12763b96f55d67781c9ea95c6405bd475c20d6ad6b2be79c0fcc1849",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-2-sur-la-droite-des-nombres-clip-1ca59f05c8": {
       "text": "Calcule 8 + 6. Tu fais d’abord 2 petits sauts jusqu’à 10. Combien de sauts dois-tu encore faire ?",
       "settings": {
@@ -260812,40 +260336,6 @@
         "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "34448b82becff56eb5a5604102b8de49e0ac87d4a2dbaa15f55ace8ef673aaf7",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-d932692e68": {
-      "text": "Il faut 6 sauts en tout. Tu es à 10 après 2 sauts. Compte les sauts après 10.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Il faut 6 sauts en tout. Tu es à 10 après 2 sauts. Compte les sauts après 10.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "c6f27c707960cf6a7265c68216e355cf1e4365515827ddbf4dee2bb2df5eff80",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -260923,40 +260413,6 @@
         }
       }
     },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-24d5c29e3a": {
-      "text": "Il faut 5 sauts en tout. Tu es à 10 après 1 saut. Compte les sauts après 10.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Il faut 5 sauts en tout. Tu es à 10 après 1 saut. Compte les sauts après 10.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "733514225b48e84fa2cce679a16e9c14c176f75476a4a3606b00a7864c3aaf8f",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-2-sur-la-droite-des-nombres-clip-ea17e1bd63": {
       "text": "Calcule 8 + 4. Fais 2 petits sauts jusqu’à 10, puis encore 2 petits sauts. Où arrives-tu ?",
       "settings": {
@@ -261016,40 +260472,6 @@
         "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "c816f85aae3d88dc41059ba78f56acb691410c79272214be9a0ada38180ec622",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-08a1f2020a": {
-      "text": "Suis les flèches. Arrête-toi à 10. Après 10, à chaque petit saut, avance d’un nombre.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Suis les flèches. Arrête-toi à 10. Après 10, à chaque petit saut, avance d’un nombre.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "8e83f240fb84315c56be2bd2bd4d7a570e4d3b98319e668fc3275ac3435e0ce2",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -261433,40 +260855,6 @@
         }
       }
     },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-1a3e0be0bf": {
-      "text": "Il faut 5 sauts en arrière. Tu es à 10 après 3 sauts. Après 10, compte les sauts en arrière qui restent.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Il faut 5 sauts en arrière. Tu es à 10 après 3 sauts. Après 10, compte les sauts en arrière qui restent.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "5a6d76fccb2dd47e6388e77ae88fdf4a4d8ad2fe46e66a0a746953fee2a93cf3",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-2-sur-la-droite-des-nombres-clip-eb4a4a7627": {
       "text": "Calcule 14 − 6. Tu fais d’abord 4 petits sauts en arrière, jusqu’à 10. Combien de sauts dois-tu encore faire ?",
       "settings": {
@@ -261526,40 +260914,6 @@
         "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "fcce61b4474f2c3398c60014d2cd914d91f81d778c8929e88bb9afc9c5901d70",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-2076b4689c": {
-      "text": "Il faut 6 sauts en arrière. Tu es à 10 après 4 sauts. Après 10, compte les sauts en arrière qui restent.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Il faut 6 sauts en arrière. Tu es à 10 après 4 sauts. Après 10, compte les sauts en arrière qui restent.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "6da032f9a0b7710a57383005a2fee2833b100eb93a614527282a9db59e3d9df1",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
@@ -261637,40 +260991,6 @@
         }
       }
     },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-4b0b41c171": {
-      "text": "Il faut 5 sauts en arrière. Tu es à 10 après 2 sauts. Après 10, compte les sauts en arrière qui restent.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Il faut 5 sauts en arrière. Tu es à 10 après 2 sauts. Après 10, compte les sauts en arrière qui restent.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "32f5b1f8b60d801b1e0ecfc4f9709c446ef7d5b6f0e248654834104d05595e7e",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-2-sur-la-droite-des-nombres-clip-4301e0baa3": {
       "text": "Calcule 11 − 4. Tu fais d’abord 1 petit saut en arrière, jusqu’à 10. Combien de sauts dois-tu encore faire ?",
       "settings": {
@@ -261739,40 +261059,6 @@
         }
       }
     },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-d3776a5851": {
-      "text": "Il faut 4 sauts en arrière. Tu es à 10 après 1 saut. Après 10, compte les sauts en arrière qui restent.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Il faut 4 sauts en arrière. Tu es à 10 après 1 saut. Après 10, compte les sauts en arrière qui restent.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "b3eb66cb9dd5e105963c720d0926851234cc97a9b656ca54969b29137bde926c",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-2-sur-la-droite-des-nombres-clip-98f7c2a6f0": {
       "text": "Calcule 15 − 8. Tu fais d’abord 5 petits sauts en arrière, jusqu’à 10. Combien de sauts dois-tu encore faire ?",
       "settings": {
@@ -261832,40 +261118,6 @@
         "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "0cd4d38c8d91cbb478c8eb2810155c01c34af6c879d88030ddd47e15e788cba8",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-95b54322f0": {
-      "text": "Il faut 8 sauts en arrière. Tu es à 10 après 5 sauts. Après 10, compte les sauts en arrière qui restent.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Il faut 8 sauts en arrière. Tu es à 10 après 5 sauts. Après 10, compte les sauts en arrière qui restent.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "5aed882dd3e8309f26e2ad69c95d3e6def633c4c1394d27c38651961aa72aa8c",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -262317,40 +261569,6 @@
         }
       }
     },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-6a443be384": {
-      "text": "Imagine la droite des nombres. Pars de 9 et saute jusqu’à 10. Continue pour faire 7 sauts en tout.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Imagine la droite des nombres. Pars de 9 et saute jusqu’à 10. Continue pour faire 7 sauts en tout.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "9fe95813c3afac81996de1a22c1d1ed615e77c54705ce2e2673e97c3fb73b247",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-2-sur-la-droite-des-nombres-clip-def8ba28e6": {
       "text": "Combien font 7 + 7 ?",
       "settings": {
@@ -262410,40 +261628,6 @@
         "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "621995f28337de53ba20e3e05f8babbc906f9751e4ba5cc28c8ed4ac95e313d1",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-332998d20f": {
-      "text": "Imagine la droite des nombres. Pars de 7 et saute jusqu’à 10. Continue pour faire 7 sauts en tout.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Imagine la droite des nombres. Pars de 7 et saute jusqu’à 10. Continue pour faire 7 sauts en tout.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "da1c148eb082a4532dc944aef2b76490d26f0ac5b9aa275dd8817f43d38ed34b",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -262521,40 +261705,6 @@
         }
       }
     },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-b70ecfcf31": {
-      "text": "Imagine la droite des nombres. Pars de 9 et saute jusqu’à 10. Continue pour faire 6 sauts en tout.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Imagine la droite des nombres. Pars de 9 et saute jusqu’à 10. Continue pour faire 6 sauts en tout.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "a52805a2e2b4a174aaae1837671eaaded86d62e636990422c888dd3f36479c5b",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-2-sur-la-droite-des-nombres-clip-13c3dba7e3": {
       "text": "Combien font 7 + 8 ?",
       "settings": {
@@ -262617,40 +261767,6 @@
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-0bcfcb8b84": {
-      "text": "Imagine la droite des nombres. Pars de 7 et saute jusqu’à 10. Continue pour faire 8 sauts en tout.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Imagine la droite des nombres. Pars de 7 et saute jusqu’à 10. Continue pour faire 8 sauts en tout.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "357bdf5974d459c74775837464d3478609591ad4e73b05a9bfda4243dcbc61c7",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
           "heard": "fr",
           "date": "2026-12-24",
           "check": "spoken-words-v2"
@@ -262725,74 +261841,6 @@
         }
       }
     },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-cd30dbee2b": {
-      "text": "Imagine la droite des nombres. Pars de 9 et saute jusqu’à 10. Continue pour faire 8 sauts en tout.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Imagine la droite des nombres. Pars de 9 et saute jusqu’à 10. Continue pour faire 8 sauts en tout.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "ee1a3764392411b560a4f72ee445f7349e8233b4136bae42fc424c71fa334d07",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-e6e58b02d3": {
-      "text": "Lina est sur la marche 5. Elle monte 7 marches. Sur quelle marche arrive-t-elle ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Lina est sur la marche 5. Elle monte 7 marches. Sur quelle marche arrive-t-elle ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "95a25add6b8a1b63fa849600f96d5c6d8938eaa50b9a969b352e043357f297a4",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-2-sur-la-droite-des-nombres-clip-be2c90c00c": {
       "text": "Oui, 5 + 7 = 12. Tu as compté les sauts en avant.",
       "settings": {
@@ -262821,40 +261869,6 @@
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-d73871e104": {
-      "text": "Sur la droite des nombres, pars de 5. Va d’abord jusqu’à 10. Fais 7 sauts en tout.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Sur la droite des nombres, pars de 5. Va d’abord jusqu’à 10. Fais 7 sauts en tout.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "268a73559fc0761d28275f3c18864e23e395e045c045c1020f012da555fb7f9c",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-24",
           "check": "spoken-words-v2"
@@ -262929,40 +261943,6 @@
         }
       }
     },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-1314d861ec": {
-      "text": "Sur la droite des nombres, pars de 14. Recule jusqu’à 10. Recule de 5 en tout.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Sur la droite des nombres, pars de 14. Recule jusqu’à 10. Recule de 5 en tout.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "7d4dffb8c79cf6a35c40c137c932664b3c30cd830f0ed79933fbe4cb1ccd64dd",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-2-sur-la-droite-des-nombres-clip-b1d7e040a8": {
       "text": "Noor est sur la marche 4. Elle monte 9 marches. Sur quelle marche arrive-t-elle ?",
       "settings": {
@@ -263022,40 +262002,6 @@
         "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "53eea09d589d93e44ea447c9c698715076c46773884ac4045483cb4b12a09cdb",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-00a40b49f7": {
-      "text": "Sur la droite des nombres, pars de 4. Va d’abord jusqu’à 10. Fais 9 sauts en tout.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Sur la droite des nombres, pars de 4. Va d’abord jusqu’à 10. Fais 9 sauts en tout.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "244924fb238da724971896d612580a670b3d6dbd142fc4c602b50a6b57fd1706",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -263133,40 +262079,6 @@
         }
       }
     },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-200f3edef0": {
-      "text": "Sur la droite des nombres, pars de 15. Recule jusqu’à 10. Recule de 6 en tout.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Sur la droite des nombres, pars de 15. Recule jusqu’à 10. Recule de 6 en tout.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "7684e1dd515e44a05cb4e58e242d3588ed41ec824fcc91f12338b20fa4d403b3",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-2-sur-la-droite-des-nombres-clip-778bb6c598": {
       "text": "Amara est sur la case 5. Elle avance de 9 cases. Sur quelle case arrive-t-elle ?",
       "settings": {
@@ -263226,40 +262138,6 @@
         "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "4524b5141cef43b0e932407b7f28c7d2476f4788ff2b70485b4cf60c8527174d",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-2-sur-la-droite-des-nombres-clip-7eceada608": {
-      "text": "Sur la droite des nombres, pars de 5. Va d’abord jusqu’à 10. Fais 9 sauts en tout.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Sur la droite des nombres, pars de 5. Va d’abord jusqu’à 10. Fais 9 sauts en tout.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a53bc190440fff139 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "fca6df961895c9d2ac5491650eac657a6886034846e10c0940f79a17b8f51f93",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -266669,40 +265547,6 @@
         }
       }
     },
-    "game-calcul-3-dizaines-et-unites-clip-eb71bf2e35": {
-      "text": "Dans le nombre 52, combien vaut le chiffre 5 ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Dans le nombre 52, combien vaut le chiffre 5 ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a9ed4200aa6090bf6 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "4bd44ccaa552dc776ab1183a5b36a0904a78b70414b16e09c54fd261dabcf00d",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-3-dizaines-et-unites-clip-d9172abbfd": {
       "text": "Oui, le chiffre 5 vaut 50. Il est dans la colonne des dizaines.",
       "settings": {
@@ -266805,40 +265649,6 @@
         }
       }
     },
-    "game-calcul-3-dizaines-et-unites-clip-7b103bd35b": {
-      "text": "Regarde le tableau du nombre 74. Le chiffre 7 vaut combien ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Regarde le tableau du nombre 74. Le chiffre 7 vaut combien ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a9ed4200aa6090bf6 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "f45a5ea41371896d99b7e2bf4a7bd064f2e956340062ea64f1c8bb8888910249",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-3-dizaines-et-unites-clip-e659586193": {
       "text": "Oui, le chiffre 7 vaut 70. Il est dans la colonne des dizaines.",
       "settings": {
@@ -266864,40 +265674,6 @@
         "by": "Independent read-aloud reviewer a9ed4200aa6090bf6 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "26e9ed214990a9f46d7d3433263b8cecda3a82e81a13ac2c7ea1bd7f8739630d",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-3-dizaines-et-unites-clip-46fd28c658": {
-      "text": "Le nombre 36 est dans le tableau. Que vaut son chiffre 3 ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Le nombre 36 est dans le tableau. Que vaut son chiffre 3 ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a9ed4200aa6090bf6 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "f6d604220f964380dfcef6433a99d98c882bd3c7bd18c6ae0d8e608e0ae1883c",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -267009,40 +265785,6 @@
         }
       }
     },
-    "game-calcul-3-dizaines-et-unites-clip-f77a29a99b": {
-      "text": "Combien vaut le chiffre 9 dans 95 ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Combien vaut le chiffre 9 dans 95 ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a9ed4200aa6090bf6 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "24b9ec5bfe0cae2c925f0cbe0cf061a3b79b4e5736d843fe074b79ffadb6a029",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-3-dizaines-et-unites-clip-b43f3772c3": {
       "text": "Oui, le chiffre 9 vaut 90. Il est dans la colonne des dizaines.",
       "settings": {
@@ -267102,40 +265844,6 @@
         "by": "Independent read-aloud reviewer a9ed4200aa6090bf6 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "d9048f78f32dd25e18e6e21cc8c90f0023ec44b0cf7811552f075ff46cc30e3a",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-3-dizaines-et-unites-clip-bc018d5740": {
-      "text": "Dans 81, le chiffre 8 vaut combien ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Dans 81, le chiffre 8 vaut combien ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a9ed4200aa6090bf6 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "be2cbe4288e7cdfbb1bcd7f645efdb5d61146cee4eefb29da68b9b3d4e5389c6",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -272075,40 +270783,6 @@
         }
       }
     },
-    "game-calcul-4-on-echange-une-dizaine-clip-a9910014f1": {
-      "text": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte les barres et ajoute 1. Puis compte les cubes du haut.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte les barres et ajoute 1. Puis compte les cubes du haut.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a9ed4200aa6090bf6 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "3b924d2be2a564a8dc8f2b79612d74632b21a15aa079b765bc5ff84e1ca96a86",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-4-on-echange-une-dizaine-clip-c2356069e9": {
       "text": "24",
       "settings": {
@@ -276019,40 +274693,6 @@
         }
       }
     },
-    "game-calcul-4-on-echange-une-dizaine-clip-ff9757aaed": {
-      "text": "Cache 1 barre avec ton doigt : elle devient 10 petits cubes. Compte les autres barres. Puis ajoute ces 10 cubes aux petits cubes.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Cache 1 barre avec ton doigt : elle devient 10 petits cubes. Compte les autres barres. Puis ajoute ces 10 cubes aux petits cubes.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a9ed4200aa6090bf6 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "3dd64d26f4df2e902a346abb1ea6ef6992cfa4f842c7b0af5ee5f29d15d76c98",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-4-on-echange-une-dizaine-clip-32ba5cbd42": {
       "text": "3 barres et 12 cubes",
       "settings": {
@@ -279070,40 +277710,6 @@
         "by": "Independent read-aloud reviewer a9ed4200aa6090bf6 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "a1bc85c7cdf9155ccbc608b88699612615f0d1289afabc0a89e628369548fe44",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-4-on-echange-une-dizaine-clip-a630bac753": {
-      "text": "Mets ensemble les petits cubes orange et bleus. Échange 10 cubes contre 1 barre. Puis compte les barres et les cubes.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Mets ensemble les petits cubes orange et bleus. Échange 10 cubes contre 1 barre. Puis compte les barres et les cubes.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer a9ed4200aa6090bf6 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "ab667b4cc4ea3760f36dff9574a1985504870d5100a57d69c33cd2534cca8e79",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -283227,40 +281833,6 @@
         }
       }
     },
-    "game-calcul-5-les-centaines-clip-88377707d9": {
-      "text": "Dans 582, combien vaut le chiffre 8 ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Dans 582, combien vaut le chiffre 8 ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer af29eb9d3817f061b (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "f6c5889564e20a0c586784cd260b5a0635ace384df9fc6af3ffd5ed7d1b3a31e",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-5-les-centaines-clip-8cbd302cef": {
       "text": "Oui, dans 582, le 8 est sous D : 8 dizaines, c’est 80.",
       "settings": {
@@ -283422,40 +281994,6 @@
         "by": "Independent read-aloud reviewer af29eb9d3817f061b (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "df3ac989c46e0c3015096715dbd6c30f8e8559d283ca6bb7de48a39669be5168",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-5-les-centaines-clip-2eb7d09eba": {
-      "text": "Dans 463, combien vaut le chiffre 6 ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Dans 463, combien vaut le chiffre 6 ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer af29eb9d3817f061b (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "a8369bb41f79f71c375474a3a51e5a227cd420326def907fe414c8883b5d855f",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -283771,40 +282309,6 @@
         }
       }
     },
-    "game-calcul-5-les-centaines-clip-e1f0d61d10": {
-      "text": "Dans 935, combien vaut le chiffre 3 ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Dans 935, combien vaut le chiffre 3 ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer af29eb9d3817f061b (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "0c3abf093da6477add8b430cfe0c37101249e4f5ef86554b30e4369ccbc46dc8",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-5-les-centaines-clip-edf4bd786d": {
       "text": "Oui, dans 935, le 3 est sous D : 3 dizaines, c’est 30.",
       "settings": {
@@ -283969,40 +282473,6 @@
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-5-les-centaines-clip-0a3fcc3f68": {
-      "text": "Dans 746, combien vaut le chiffre 4 ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-lite-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Dans 746, combien vaut le chiffre 4 ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-lite-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer af29eb9d3817f061b (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "6330dba7be5e7ac7ef486a2422bed611f791fe11b766ddb540f77575b1042f25",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
           "heard": "fr",
           "date": "2026-12-24",
           "check": "spoken-words-v2"
@@ -297031,74 +295501,6 @@
         }
       }
     },
-    "game-calcul-1-sur-les-doigts-clip-a64d920fd8": {
-      "text": "Lève 9 doigts. Plie 2 doigts. Compte ceux qui restent levés.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Lève 9 doigts. Plie 2 doigts. Compte ceux qui restent levés.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer afe786954b44d43a6 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "b6597840260b39e292068c6bcaec108118769f93d6f769519e09c80dc4c024d8",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-1-sur-les-doigts-clip-143a407666": {
-      "text": "Lève 10 doigts. Plie 4 doigts. Compte ceux qui restent levés.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Lève 10 doigts. Plie 4 doigts. Compte ceux qui restent levés.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer afe786954b44d43a6 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "a47fe819e05de06249ca91f93b69ddd4dbc82fdd4a9726012f686a7696b4cf24",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-calcul-3-dizaines-et-unites-instructions": {
       "text": "Un petit cube vaut 1 unité. Une barre de 10 cubes vaut 1 dizaine. Dans un tableau, D veut dire dizaines. U veut dire unités. Un bond, c’est un saut. Compte d’abord les barres. Touche la bonne réponse.",
       "settings": {
@@ -297294,40 +295696,6 @@
         "by": "Independent read-aloud reviewer afe786954b44d43a6 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "ef581305275426a3b71c7cd98c14f24ac8b9d87ca46ff179b075fada372d80e5",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash",
-          "heard": "fr",
-          "date": "2026-12-24",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-calcul-5-les-centaines-clip-1e728b6993": {
-      "text": "Dans 274, combien vaut le chiffre 7 ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Dans 274, combien vaut le chiffre 7 ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Independent read-aloud reviewer afe786954b44d43a6 (AI, create-game)",
-        "date": "2026-12-24",
-        "sha256": "806566c7e95195258b982ff4e0044c5212e15c7eb46b1d364aa998bafa3057ad",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
@@ -297770,6 +296138,1638 @@
         "by": "Independent read-aloud reviewer afe786954b44d43a6 (AI, create-game)",
         "date": "2026-12-24",
         "sha256": "b1c26373449277d81de4350e7f8e77e5f6981ee0573a9e21079df98b899621de",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-6e87d84f9f": {
+      "text": "Tu es à 10 après 2 sauts, et il en faut 6 en tout. Compte les sauts après 10.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu es à 10 après 2 sauts, et il en faut 6 en tout. Compte les sauts après 10.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6a3c3139c21f214a (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "2e07790132cd2591fbeb063af6cd6124845959896c12b8846cda4fd1adf64f22",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-74452bcd94": {
+      "text": "Imagine la droite des nombres : pars de 9 et saute jusqu’à 10. Continue pour faire 6 sauts en tout.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la droite des nombres : pars de 9 et saute jusqu’à 10. Continue pour faire 6 sauts en tout.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6a3c3139c21f214a (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "b9a5ca63bfe5c7ad7a519c7991208a8b1a090b61c66128e1cfb8305fba115211",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-1-sur-les-doigts-clip-762f4aacd8": {
+      "text": "Dans chaque addition, lève les doigts du premier nombre. Puis compte les doigts pliés : est-ce le deuxième nombre ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dans chaque addition, lève les doigts du premier nombre. Puis compte les doigts pliés : est-ce le deuxième nombre ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "39b9a05e0ea941df3233abcc5a9c749d7bff473383febb1f59ddc80b6290b1d0",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-1-sur-les-doigts-clip-82c05670c4": {
+      "text": "Lève 7 doigts, puis plie un doigt pour chaque croix. Compte ceux qui restent levés.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lève 7 doigts, puis plie un doigt pour chaque croix. Compte ceux qui restent levés.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "7798bda73a15724631f67742876cd28c3da21bfb5935ac4b88905979d732c959",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-1-sur-les-doigts-clip-52a47b7686": {
+      "text": "Lève 8 doigts, puis plie un doigt pour chaque croix. Compte ceux qui restent levés.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lève 8 doigts, puis plie un doigt pour chaque croix. Compte ceux qui restent levés.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "235e524fc867ae50b304f58a765fa7828976feab0e2d64728b05163165346cce",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-1-sur-les-doigts-clip-bee729a5b5": {
+      "text": "Lève 9 doigts, puis plie un doigt pour chaque croix. Compte ceux qui restent levés.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lève 9 doigts, puis plie un doigt pour chaque croix. Compte ceux qui restent levés.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "4fdb09d54a001e46a3a4109e15489f434c74ba693846a98c119a40f1d087dabe",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-1-sur-les-doigts-clip-8ca1d1ed84": {
+      "text": "Lève 10 doigts, puis plie un doigt pour chaque croix. Compte ceux qui restent levés.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lève 10 doigts, puis plie un doigt pour chaque croix. Compte ceux qui restent levés.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "56da756b2efe21d0640e72f316edf6efd21e117ca6a821fe76d2856e24b4b9a0",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-1-sur-les-doigts-clip-d1c04632a2": {
+      "text": "Lève 7 doigts, puis plie 2 doigts. Compte ceux qui restent levés.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lève 7 doigts, puis plie 2 doigts. Compte ceux qui restent levés.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "fef458f6a16742d3f4e313ed16cc2d5011c3e76d69bef6f8f50d1c522b32a6c6",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-1-sur-les-doigts-clip-c72bcd3ca5": {
+      "text": "Lève 9 doigts, puis plie 2 doigts. Compte ceux qui restent levés.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lève 9 doigts, puis plie 2 doigts. Compte ceux qui restent levés.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "f9d0f67851608d7ca8aeb7cedb0fdacd017b61556880187a82906b3fee51aeb1",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-1-sur-les-doigts-clip-fdf686c08c": {
+      "text": "Lève 10 doigts, puis plie 4 doigts. Compte ceux qui restent levés.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lève 10 doigts, puis plie 4 doigts. Compte ceux qui restent levés.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "4be58411c94b9b430c258e2681154e41e9d4c1e83cc0171a220ea5bbce588078",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-1-sur-les-doigts-clip-3fb971f525": {
+      "text": "Lève 8 doigts, puis plie 5 doigts. Compte ceux qui restent levés.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lève 8 doigts, puis plie 5 doigts. Compte ceux qui restent levés.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "a4bf29bdeb0d9a83ec965eb6d4c6737e68d9aa9cc623c0dd998bb14923364161",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-1-sur-les-doigts-clip-2a74770b5e": {
+      "text": "Lève 9 doigts, puis plie 5 doigts. Compte ceux qui restent levés.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lève 9 doigts, puis plie 5 doigts. Compte ceux qui restent levés.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "6164d864276b50c0fde9dc347c1fda43dea2ed34c2c901c329833abc2bd740ff",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-1-sur-les-doigts-clip-a3eb27a7f7": {
+      "text": "Inès a 7 timbres. Elle en donne 4. Combien de timbres reste-t-il ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Inès a 7 timbres. Elle en donne 4. Combien de timbres reste-t-il ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "f591618f4833f8f3ebc74eb06f27cc7b3143e6766986ad7a6effeaa83c61bc94",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-1-sur-les-doigts-clip-f7efdea240": {
+      "text": "Un doigt barré, c’est un timbre donné. Compte les doigts qui restent.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Un doigt barré, c’est un timbre donné. Compte les doigts qui restent.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "a8014ff2bc38f1184bd472359935b31fd8f14aad22f308acd19d57c646ce29a6",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-d7ef626a10": {
+      "text": "En avant, on ajoute, et en arrière, on enlève. Suis la flèche et compte les sauts d’un nombre à l’autre.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "En avant, on ajoute, et en arrière, on enlève. Suis la flèche et compte les sauts d’un nombre à l’autre.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "ff16ece27d6d72ed6772cb6ce8dd16eab8e1c672cced1dc497b7df1c1fef4ef2",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-d3194e3427": {
+      "text": "Tu es à 10 après 2 sauts, et il en faut 5 en tout. Compte les sauts après 10.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu es à 10 après 2 sauts, et il en faut 5 en tout. Compte les sauts après 10.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "d3af669b2cefe87d9ad41006e856cc7a6b2f4717c3a177b1d23453e0085c9f3f",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-991f167c64": {
+      "text": "Tu es à 10 après 3 sauts, et il en faut 5 en tout. Compte les sauts après 10.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu es à 10 après 3 sauts, et il en faut 5 en tout. Compte les sauts après 10.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "932cdb44ec5cd4bc1834ae2d63714bc03d1733db958a106769bd4dbd18df1104",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-c950d517d1": {
+      "text": "Tu es à 10 après 1 saut, et il en faut 4 en tout. Compte les sauts après 10.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu es à 10 après 1 saut, et il en faut 4 en tout. Compte les sauts après 10.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "c1b9ab6ad486ba838b7772f42c9af265b4366bd222196e9bd0663cdf3bc12139",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-a3ff8af671": {
+      "text": "Tu es à 10 après 1 saut, et il en faut 5 en tout. Compte les sauts après 10.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu es à 10 après 1 saut, et il en faut 5 en tout. Compte les sauts après 10.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "e910039d7f922b55335bda6deadc529753a19ede26a0d4cb956225af3156950e",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-86f93cb7d8": {
+      "text": "Suis les flèches et arrête-toi à 10. Puis avance encore, un petit saut à la fois.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Suis les flèches et arrête-toi à 10. Puis avance encore, un petit saut à la fois.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "d87dfdac3c9f19c525b354264684fa45a76215a69ab3c7e1409f94306fd9c773",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-50ca03e6ce": {
+      "text": "Tu es à 10 après 3 sauts en arrière, et il en faut 5 en tout. Compte les sauts qui restent après 10.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu es à 10 après 3 sauts en arrière, et il en faut 5 en tout. Compte les sauts qui restent après 10.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "d343d959fc65e691714f962ba08d1ef52a84e55fd4e3ada3f37abdffc7195e64",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-148c69b6cc": {
+      "text": "Tu es à 10 après 4 sauts en arrière, et il en faut 6 en tout. Compte les sauts qui restent après 10.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu es à 10 après 4 sauts en arrière, et il en faut 6 en tout. Compte les sauts qui restent après 10.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "0df5120425a48edc3a9bbb7bf475f70f8499c39a7ef7fbd2d8d894b63e408f0b",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-1511df6b70": {
+      "text": "Tu es à 10 après 2 sauts en arrière, et il en faut 5 en tout. Compte les sauts qui restent après 10.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu es à 10 après 2 sauts en arrière, et il en faut 5 en tout. Compte les sauts qui restent après 10.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "14f23d6971ed8e8215bad7b979b3f63ac59be6821f2c6cd278e86921f562919a",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-cef7e05765": {
+      "text": "Tu es à 10 après 1 saut en arrière, et il en faut 4 en tout. Compte les sauts qui restent après 10.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu es à 10 après 1 saut en arrière, et il en faut 4 en tout. Compte les sauts qui restent après 10.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "eb8b50c5dfcbb186b6db87a12b65a11c2f9342c758a6b51b3714585c4ab46061",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-a616bc2ddf": {
+      "text": "Tu es à 10 après 5 sauts en arrière, et il en faut 8 en tout. Compte les sauts qui restent après 10.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu es à 10 après 5 sauts en arrière, et il en faut 8 en tout. Compte les sauts qui restent après 10.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "3f9b1a7ac8190827e761a4f25cb9b22c41694acec683aa95afe919e5669892d5",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-23f924c9eb": {
+      "text": "Imagine la droite des nombres : pars de 9 et saute jusqu’à 10. Continue pour faire 7 sauts en tout.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la droite des nombres : pars de 9 et saute jusqu’à 10. Continue pour faire 7 sauts en tout.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "2c027788a4941214a679b0a523ffc3ac2f03b9a88ea7d792163f72037ffe504a",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-ede28ac790": {
+      "text": "Imagine la droite des nombres : pars de 7 et saute jusqu’à 10. Continue pour faire 7 sauts en tout.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la droite des nombres : pars de 7 et saute jusqu’à 10. Continue pour faire 7 sauts en tout.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "f37d0a4c063561e2de300213230992b41e07075cef638f080be903d1cd6dc5bf",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-4c512e13b1": {
+      "text": "Imagine la droite des nombres : pars de 7 et saute jusqu’à 10. Continue pour faire 8 sauts en tout.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la droite des nombres : pars de 7 et saute jusqu’à 10. Continue pour faire 8 sauts en tout.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "dbba5aa81fe77bac9dce36b5011fa7c15753f4e1556f26524300f9b7eec3850c",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-2711248efc": {
+      "text": "Imagine la droite des nombres : pars de 9 et saute jusqu’à 10. Continue pour faire 8 sauts en tout.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la droite des nombres : pars de 9 et saute jusqu’à 10. Continue pour faire 8 sauts en tout.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "c6561e41b5e1bb71a3899a2e7067a921472715e3c685147109c5afc8a6e86f4f",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-71bab5037f": {
+      "text": "Lina est sur la marche 5. Elle en monte 7. Sur quelle marche arrive-t-elle ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lina est sur la marche 5. Elle en monte 7. Sur quelle marche arrive-t-elle ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "9619741abd6c938867c662eeadfb11bffc2fdfcefa25f31e8e8a6ca3548b9ff9",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-05d036c381": {
+      "text": "Sur la droite des nombres, pars de 5 et va d’abord jusqu’à 10. Fais 7 sauts en tout.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sur la droite des nombres, pars de 5 et va d’abord jusqu’à 10. Fais 7 sauts en tout.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "c56b8d3e7acac696aa28c0d881eb7c1ac861485ec08119ec3d7f294675d6c861",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-da6de63311": {
+      "text": "Sur la droite des nombres, pars de 14 et recule jusqu’à 10. Recule de 5 en tout.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sur la droite des nombres, pars de 14 et recule jusqu’à 10. Recule de 5 en tout.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "c15a1c0767a906bc763bbfbf590e24bf272fb374994ada6cf861b1becb8636f1",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-1acb85b7dc": {
+      "text": "Sur la droite des nombres, pars de 4 et va d’abord jusqu’à 10. Fais 9 sauts en tout.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sur la droite des nombres, pars de 4 et va d’abord jusqu’à 10. Fais 9 sauts en tout.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "05812c9d215a61b2db00fb55cb1d977ba9645ce6a1c962840dacf22b5b3d012a",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-f2b9d86674": {
+      "text": "Sur la droite des nombres, pars de 15 et recule jusqu’à 10. Recule de 6 en tout.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sur la droite des nombres, pars de 15 et recule jusqu’à 10. Recule de 6 en tout.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "569a79ac43b92c5662c61f4c684063f4a8a06c71a044c460aa33fccdac0394f4",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-2-sur-la-droite-des-nombres-clip-42bf377582": {
+      "text": "Sur la droite des nombres, pars de 5 et va d’abord jusqu’à 10. Fais 9 sauts en tout.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sur la droite des nombres, pars de 5 et va d’abord jusqu’à 10. Fais 9 sauts en tout.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "0e11bad4fe11fdc1f77ee661391a7ee999a70e4f2763ee63af8ee255983ef7d3",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-3-dizaines-et-unites-clip-dfe372d947": {
+      "text": "Regarde le tableau. Combien vaut le chiffre 5 ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde le tableau. Combien vaut le chiffre 5 ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "e312d78eb912daf61c0c7a9d1dd628e7d03594f0ece9e69961c9a0292e64bb37",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-3-dizaines-et-unites-clip-25433f6dff": {
+      "text": "Regarde le chiffre 7 dans le tableau. Combien vaut-il ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde le chiffre 7 dans le tableau. Combien vaut-il ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "252f2041fdda0c6b4958964e3d91dae767306cc5f6c117af09262a1529cccc39",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-3-dizaines-et-unites-clip-8832098914": {
+      "text": "Que vaut le chiffre 3 dans ce tableau ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Que vaut le chiffre 3 dans ce tableau ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "84ee68f5b2f8c818a832cc46ad54363b97d104f0e112e8ffbc36d41258dda562",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-3-dizaines-et-unites-clip-037dcd195b": {
+      "text": "Combien vaut le chiffre 9 dans ce tableau ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Combien vaut le chiffre 9 dans ce tableau ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "d3032caec5aa68497cd77047bd6e714cc22962563f847fb276887886603674ae",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-3-dizaines-et-unites-clip-aeb8e3b3e7": {
+      "text": "Dans le tableau, le chiffre 8 vaut combien ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dans le tableau, le chiffre 8 vaut combien ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "8e26b0a4a4b976528a6a651a2c4b6de361dd6dbea66ac703f0c7ea44f6a1a012",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-5-les-centaines-clip-3d3880146f": {
+      "text": "Regarde le tableau. Combien vaut le chiffre 8 ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde le tableau. Combien vaut le chiffre 8 ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "864b85fd9162898e6d09bdc94ce950b66039b14385d82732f4b627ad34f5854a",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-5-les-centaines-clip-b052e13c66": {
+      "text": "Dans ce tableau, combien vaut le chiffre 6 ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dans ce tableau, combien vaut le chiffre 6 ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "64a1db39b04611e6fb1ad0882dbb4a9591a293b47853e3e5d9bc6fe7256bbab9",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-5-les-centaines-clip-78bad67192": {
+      "text": "Combien vaut le chiffre 7 dans ce tableau ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Combien vaut le chiffre 7 dans ce tableau ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "8bed7e27bf4e705090bd2f74c966575131e1c96c15d0ef9ec39a67a05cfc98e0",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-5-les-centaines-clip-229c44b409": {
+      "text": "Regarde le chiffre 3 dans le tableau. Combien vaut-il ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde le chiffre 3 dans le tableau. Combien vaut-il ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "f6012bcc33d3226e5bbd1725a42780123dc5e900b128d3d0d854b8a8b30e79dc",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-5-les-centaines-clip-3836943528": {
+      "text": "Dans le tableau, que vaut le chiffre 4 ?",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dans le tableau, que vaut le chiffre 4 ?",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "a5255e7a87738d13040f243209969459d1d0ec33e9ca9b28bcee4b79ce3ab013",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-4-on-echange-une-dizaine-clip-b140e63aab": {
+      "text": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte toutes les barres, puis les cubes du haut.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte toutes les barres, puis les cubes du haut.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "c740bf04ba559656938ec026b9639b6977117f23d6b9ef41810225ac1c2bd4ac",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-4-on-echange-une-dizaine-clip-5e45014c34": {
+      "text": "1 barre ouverte donne 10 petits cubes. Compte les autres barres, puis ajoute ces 10 cubes aux petits cubes.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "1 barre ouverte donne 10 petits cubes. Compte les autres barres, puis ajoute ces 10 cubes aux petits cubes.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "542732e0056086f87a2a750cb0966bb9f9ed3a50d786db643fb6fc2cd6389c61",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-24",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-calcul-4-on-echange-une-dizaine-clip-9ea09f3bac": {
+      "text": "Les petits cubes orange et bleus vont ensemble. Échange 10 cubes contre 1 barre, puis compte les barres et les cubes.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Les petits cubes orange et bleus vont ensemble. Échange 10 cubes contre 1 barre, puis compte les barres et les cubes.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Independent read-aloud reviewer a6b6e1feaee94c44d (AI, create-game)",
+        "date": "2026-12-24",
+        "sha256": "b823144b9b98e6dc3938dd49068b835958dfefbeeb89cf975269b77d6cf45549",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",

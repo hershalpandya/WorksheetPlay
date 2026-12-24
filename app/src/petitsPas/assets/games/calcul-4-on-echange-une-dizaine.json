@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "calcul-4-on-echange-une-dizaine",
-  "revision": 1,
+  "revision": 2,
   "year": "P2",
   "type": "tap-to-choose",
   "title": "Calcul 4 : on échange une dizaine",
@@ -211,7 +211,7 @@
       "choices": ["24", "214", "34"],
       "answer": "34",
       "correctFeedback": "Oui, c’est 34. Après l’échange, tu as 3 barres et 4 cubes.",
-      "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte les barres et ajoute 1. Puis compte les cubes du haut.",
+      "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte toutes les barres, puis les cubes du haut.",
       "picture": {
         "art": "diagrams/blocs10-2-14",
         "description": "2 barres et 14 cubes."
@@ -223,7 +223,7 @@
           "choices": ["35", "45", "315"],
           "answer": "45",
           "correctFeedback": "Oui, c’est 45. Après l’échange, tu as 4 barres et 5 cubes.",
-          "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte les barres et ajoute 1. Puis compte les cubes du haut.",
+          "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte toutes les barres, puis les cubes du haut.",
           "picture": {
             "art": "diagrams/blocs10-3-15",
             "description": "3 barres et 15 cubes."
@@ -236,7 +236,7 @@
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-2d5bdf48d7"
             },
             "retryFeedback": {
-              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a9910014f1"
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-b140e63aab"
             },
             "choice-1": {
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-9f14025af0"
@@ -255,7 +255,7 @@
           "choices": ["52", "42", "412"],
           "answer": "52",
           "correctFeedback": "Oui, c’est 52. Après l’échange, tu as 5 barres et 2 cubes.",
-          "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte les barres et ajoute 1. Puis compte les cubes du haut.",
+          "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte toutes les barres, puis les cubes du haut.",
           "picture": {
             "art": "diagrams/blocs10-4-12",
             "description": "4 barres et 12 cubes."
@@ -268,7 +268,7 @@
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-201ac8d4e1"
             },
             "retryFeedback": {
-              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a9910014f1"
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-b140e63aab"
             },
             "choice-1": {
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-41cfc0d1f2"
@@ -287,7 +287,7 @@
           "choices": ["56", "66", "516"],
           "answer": "66",
           "correctFeedback": "Oui, c’est 66. Après l’échange, tu as 6 barres et 6 cubes.",
-          "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte les barres et ajoute 1. Puis compte les cubes du haut.",
+          "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte toutes les barres, puis les cubes du haut.",
           "picture": {
             "art": "diagrams/blocs10-5-16",
             "description": "5 barres et 16 cubes."
@@ -300,7 +300,7 @@
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-7ac1959078"
             },
             "retryFeedback": {
-              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a9910014f1"
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-b140e63aab"
             },
             "choice-1": {
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-7688b6ef52"
@@ -319,7 +319,7 @@
           "choices": ["63", "613", "73"],
           "answer": "73",
           "correctFeedback": "Oui, c’est 73. Après l’échange, tu as 7 barres et 3 cubes.",
-          "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte les barres et ajoute 1. Puis compte les cubes du haut.",
+          "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte toutes les barres, puis les cubes du haut.",
           "picture": {
             "art": "diagrams/blocs10-6-13",
             "description": "6 barres et 13 cubes."
@@ -332,7 +332,7 @@
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-8c3fa8ed5d"
             },
             "retryFeedback": {
-              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a9910014f1"
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-b140e63aab"
             },
             "choice-1": {
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-da4ea2a550"
@@ -354,7 +354,7 @@
           "clip": "game-calcul-4-on-echange-une-dizaine-clip-571307bb42"
         },
         "retryFeedback": {
-          "clip": "game-calcul-4-on-echange-une-dizaine-clip-a9910014f1"
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-b140e63aab"
         },
         "choice-1": {
           "clip": "game-calcul-4-on-echange-une-dizaine-clip-c2356069e9"
@@ -1183,7 +1183,7 @@
       ],
       "answer": "2 barres et 12 cubes",
       "correctFeedback": "Oui, 2 barres et 12 cubes. Tu as ouvert 1 barre : c’est toujours 32.",
-      "retryFeedback": "Cache 1 barre avec ton doigt : elle devient 10 petits cubes. Compte les autres barres. Puis ajoute ces 10 cubes aux petits cubes.",
+      "retryFeedback": "1 barre ouverte donne 10 petits cubes. Compte les autres barres, puis ajoute ces 10 cubes aux petits cubes.",
       "picture": {
         "art": "diagrams/blocs10-3-2",
         "description": "3 barres et 2 cubes."
@@ -1199,7 +1199,7 @@
           ],
           "answer": "3 barres et 15 cubes",
           "correctFeedback": "Oui, 3 barres et 15 cubes. Tu as ouvert 1 barre : c’est toujours 45.",
-          "retryFeedback": "Cache 1 barre avec ton doigt : elle devient 10 petits cubes. Compte les autres barres. Puis ajoute ces 10 cubes aux petits cubes.",
+          "retryFeedback": "1 barre ouverte donne 10 petits cubes. Compte les autres barres, puis ajoute ces 10 cubes aux petits cubes.",
           "picture": {
             "art": "diagrams/blocs10-4-5",
             "description": "4 barres et 5 cubes."
@@ -1212,7 +1212,7 @@
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-e9650cc7a5"
             },
             "retryFeedback": {
-              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ff9757aaed"
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-5e45014c34"
             },
             "choice-1": {
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-56b4a300a2"
@@ -1235,7 +1235,7 @@
           ],
           "answer": "4 barres et 13 cubes",
           "correctFeedback": "Oui, 4 barres et 13 cubes. Tu as ouvert 1 barre : c’est toujours 53.",
-          "retryFeedback": "Cache 1 barre avec ton doigt : elle devient 10 petits cubes. Compte les autres barres. Puis ajoute ces 10 cubes aux petits cubes.",
+          "retryFeedback": "1 barre ouverte donne 10 petits cubes. Compte les autres barres, puis ajoute ces 10 cubes aux petits cubes.",
           "picture": {
             "art": "diagrams/blocs10-5-3",
             "description": "5 barres et 3 cubes."
@@ -1248,7 +1248,7 @@
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-de00666ec7"
             },
             "retryFeedback": {
-              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ff9757aaed"
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-5e45014c34"
             },
             "choice-1": {
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-7068f7cbfd"
@@ -1271,7 +1271,7 @@
           ],
           "answer": "5 barres et 11 cubes",
           "correctFeedback": "Oui, 5 barres et 11 cubes. Tu as ouvert 1 barre : c’est toujours 61.",
-          "retryFeedback": "Cache 1 barre avec ton doigt : elle devient 10 petits cubes. Compte les autres barres. Puis ajoute ces 10 cubes aux petits cubes.",
+          "retryFeedback": "1 barre ouverte donne 10 petits cubes. Compte les autres barres, puis ajoute ces 10 cubes aux petits cubes.",
           "picture": {
             "art": "diagrams/blocs10-6-1",
             "description": "6 barres et 1 cube."
@@ -1284,7 +1284,7 @@
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-5b942e187d"
             },
             "retryFeedback": {
-              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ff9757aaed"
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-5e45014c34"
             },
             "choice-1": {
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-e8955271dd"
@@ -1307,7 +1307,7 @@
           ],
           "answer": "6 barres et 14 cubes",
           "correctFeedback": "Oui, 6 barres et 14 cubes. Tu as ouvert 1 barre : c’est toujours 74.",
-          "retryFeedback": "Cache 1 barre avec ton doigt : elle devient 10 petits cubes. Compte les autres barres. Puis ajoute ces 10 cubes aux petits cubes.",
+          "retryFeedback": "1 barre ouverte donne 10 petits cubes. Compte les autres barres, puis ajoute ces 10 cubes aux petits cubes.",
           "picture": {
             "art": "diagrams/blocs10-7-4",
             "description": "7 barres et 4 cubes."
@@ -1320,7 +1320,7 @@
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-9d8b0647a7"
             },
             "retryFeedback": {
-              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ff9757aaed"
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-5e45014c34"
             },
             "choice-1": {
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-1aaa815f25"
@@ -1342,7 +1342,7 @@
           "clip": "game-calcul-4-on-echange-une-dizaine-clip-cbd60f8215"
         },
         "retryFeedback": {
-          "clip": "game-calcul-4-on-echange-une-dizaine-clip-ff9757aaed"
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-5e45014c34"
         },
         "choice-1": {
           "clip": "game-calcul-4-on-echange-une-dizaine-clip-32ba5cbd42"
@@ -1827,7 +1827,7 @@
       "choices": ["33", "43", "313"],
       "answer": "43",
       "correctFeedback": "Oui, 26 + 17 = 43. Tu as échangé 10 cubes contre 1 barre.",
-      "retryFeedback": "Mets ensemble les petits cubes orange et bleus. Échange 10 cubes contre 1 barre. Puis compte les barres et les cubes.",
+      "retryFeedback": "Les petits cubes orange et bleus vont ensemble. Échange 10 cubes contre 1 barre, puis compte les barres et les cubes.",
       "picture": {
         "art": "diagrams/blocs10-2-6-plus-1-7",
         "description": "En orange, 2 barres et 6 cubes. En bleu, 1 barre et 7 cubes."
@@ -1839,7 +1839,7 @@
           "choices": ["63", "53", "513"],
           "answer": "63",
           "correctFeedback": "Oui, 35 + 28 = 63. Tu as échangé 10 cubes contre 1 barre.",
-          "retryFeedback": "Mets ensemble les petits cubes orange et bleus. Échange 10 cubes contre 1 barre. Puis compte les barres et les cubes.",
+          "retryFeedback": "Les petits cubes orange et bleus vont ensemble. Échange 10 cubes contre 1 barre, puis compte les barres et les cubes.",
           "picture": {
             "art": "diagrams/blocs10-3-5-plus-2-8",
             "description": "En orange, 3 barres et 5 cubes. En bleu, 2 barres et 8 cubes."
@@ -1852,7 +1852,7 @@
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-ef4ae54ecc"
             },
             "retryFeedback": {
-              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a630bac753"
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-9ea09f3bac"
             },
             "choice-1": {
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-da4ea2a550"
@@ -1871,7 +1871,7 @@
           "choices": ["52", "512", "62"],
           "answer": "62",
           "correctFeedback": "Oui, 48 + 14 = 62. Tu as échangé 10 cubes contre 1 barre.",
-          "retryFeedback": "Mets ensemble les petits cubes orange et bleus. Échange 10 cubes contre 1 barre. Puis compte les barres et les cubes.",
+          "retryFeedback": "Les petits cubes orange et bleus vont ensemble. Échange 10 cubes contre 1 barre, puis compte les barres et les cubes.",
           "picture": {
             "art": "diagrams/blocs10-4-8-plus-1-4",
             "description": "En orange, 4 barres et 8 cubes. En bleu, 1 barre et 4 cubes."
@@ -1884,7 +1884,7 @@
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-ad3eb725d1"
             },
             "retryFeedback": {
-              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a630bac753"
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-9ea09f3bac"
             },
             "choice-1": {
               "clip": "game-calcul-4-on-echange-une-dizaine-clip-41cfc0d1f2"
@@ -1970,7 +1970,7 @@
           "clip": "game-calcul-4-on-echange-une-dizaine-clip-d6fddbf1cc"
         },
         "retryFeedback": {
-          "clip": "game-calcul-4-on-echange-une-dizaine-clip-a630bac753"
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-9ea09f3bac"
         },
         "choice-1": {
           "clip": "game-calcul-4-on-echange-une-dizaine-clip-c6f3ac5794"

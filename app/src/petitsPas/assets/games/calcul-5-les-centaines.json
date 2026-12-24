@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "calcul-5-les-centaines",
-  "revision": 1,
+  "revision": 2,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Calcul 5 : les centaines",
@@ -672,7 +672,7 @@
       }
     },
     {
-      "prompt": "Dans 582, combien vaut le chiffre 8 ?",
+      "prompt": "Regarde le tableau. Combien vaut le chiffre 8 ?",
       "visualRows": [],
       "choices": ["80", "8", "800"],
       "answer": "80",
@@ -684,7 +684,7 @@
       },
       "variations": [
         {
-          "prompt": "Dans 463, combien vaut le chiffre 6 ?",
+          "prompt": "Dans ce tableau, combien vaut le chiffre 6 ?",
           "visualRows": [],
           "choices": ["6", "600", "60"],
           "answer": "60",
@@ -696,7 +696,7 @@
           },
           "presentation": {
             "prompt": {
-              "clip": "game-calcul-5-les-centaines-clip-2eb7d09eba"
+              "clip": "game-calcul-5-les-centaines-clip-b052e13c66"
             },
             "correctFeedback": {
               "clip": "game-calcul-5-les-centaines-clip-3b9cc4d938"
@@ -716,7 +716,7 @@
           }
         },
         {
-          "prompt": "Dans 274, combien vaut le chiffre 7 ?",
+          "prompt": "Combien vaut le chiffre 7 dans ce tableau ?",
           "visualRows": [],
           "choices": ["70", "7", "700"],
           "answer": "70",
@@ -728,7 +728,7 @@
           },
           "presentation": {
             "prompt": {
-              "clip": "game-calcul-5-les-centaines-clip-1e728b6993"
+              "clip": "game-calcul-5-les-centaines-clip-78bad67192"
             },
             "correctFeedback": {
               "clip": "game-calcul-5-les-centaines-clip-7ae3a31f3b"
@@ -748,7 +748,7 @@
           }
         },
         {
-          "prompt": "Dans 935, combien vaut le chiffre 3 ?",
+          "prompt": "Regarde le chiffre 3 dans le tableau. Combien vaut-il ?",
           "visualRows": [],
           "choices": ["3", "300", "30"],
           "answer": "30",
@@ -760,7 +760,7 @@
           },
           "presentation": {
             "prompt": {
-              "clip": "game-calcul-5-les-centaines-clip-e1f0d61d10"
+              "clip": "game-calcul-5-les-centaines-clip-229c44b409"
             },
             "correctFeedback": {
               "clip": "game-calcul-5-les-centaines-clip-edf4bd786d"
@@ -780,7 +780,7 @@
           }
         },
         {
-          "prompt": "Dans 746, combien vaut le chiffre 4 ?",
+          "prompt": "Dans le tableau, que vaut le chiffre 4 ?",
           "visualRows": [],
           "choices": ["40", "4", "400"],
           "answer": "40",
@@ -792,7 +792,7 @@
           },
           "presentation": {
             "prompt": {
-              "clip": "game-calcul-5-les-centaines-clip-0a3fcc3f68"
+              "clip": "game-calcul-5-les-centaines-clip-3836943528"
             },
             "correctFeedback": {
               "clip": "game-calcul-5-les-centaines-clip-2d11ab8ae5"
@@ -814,7 +814,7 @@
       ],
       "presentation": {
         "prompt": {
-          "clip": "game-calcul-5-les-centaines-clip-88377707d9"
+          "clip": "game-calcul-5-les-centaines-clip-3d3880146f"
         },
         "correctFeedback": {
           "clip": "game-calcul-5-les-centaines-clip-8cbd302cef"

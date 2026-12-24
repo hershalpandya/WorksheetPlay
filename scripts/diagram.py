@@ -100,10 +100,14 @@ def sha256(data: bytes) -> str:
 def in_processes[T](task: Callable[..., T], jobs: Sequence[tuple[Any, ...]]) -> Iterator[T]:
     """`task(*job)` for each job, several at a time, with the results in the jobs' order."""
     workers = min(WORKERS, os.process_cpu_count() or 1, len(jobs))
-    if workers < 2:
+    try:
+        pool = ProcessPoolExecutor(workers) if workers > 1 else None
+    except PermissionError:  # An agent's sandbox may refuse processes that share a lock.
+        pool = None
+    if pool is None:
         yield from (task(*job) for job in jobs)
         return
-    with ProcessPoolExecutor(workers) as pool:
+    with pool:
         yield from pool.map(task, *zip(*jobs, strict=True))
 
 

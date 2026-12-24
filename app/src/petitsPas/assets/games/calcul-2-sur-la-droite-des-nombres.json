@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "calcul-2-sur-la-droite-des-nombres",
-  "revision": 1,
+  "revision": 2,
   "year": "P1",
   "type": "tap-to-choose",
   "title": "Calcul 2 : sur la droite des nombres",
@@ -677,7 +677,7 @@
       "choices": ["+3", "−3", "+4"],
       "answer": "+3",
       "correctFeedback": "Oui, 3 + 3 = 6. Tu as regardé où va la flèche et compté les sauts.",
-      "retryFeedback": "En avant, on ajoute. En arrière, on enlève. Suis la flèche et compte les sauts d’un nombre à l’autre.",
+      "retryFeedback": "En avant, on ajoute, et en arrière, on enlève. Suis la flèche et compte les sauts d’un nombre à l’autre.",
       "picture": {
         "art": "diagrams/droite-0-10-3-quel-vers-6",
         "description": "Une droite des nombres. Une flèche va de 3 à 6."
@@ -689,7 +689,7 @@
           "choices": ["+5", "−6", "−5"],
           "answer": "−5",
           "correctFeedback": "Oui, 7 − 5 = 2. Tu as regardé où va la flèche et compté les sauts.",
-          "retryFeedback": "En avant, on ajoute. En arrière, on enlève. Suis la flèche et compte les sauts d’un nombre à l’autre.",
+          "retryFeedback": "En avant, on ajoute, et en arrière, on enlève. Suis la flèche et compte les sauts d’un nombre à l’autre.",
           "picture": {
             "art": "diagrams/droite-0-10-7-quel-vers-2",
             "description": "Une droite des nombres. Une flèche va de 7 à 2."
@@ -702,7 +702,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-67a2cd6956"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d51d18dc0b"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d7ef626a10"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-03dec1b637"
@@ -721,7 +721,7 @@
           "choices": ["+4", "+5", "−4"],
           "answer": "+4",
           "correctFeedback": "Oui, 1 + 4 = 5. Tu as regardé où va la flèche et compté les sauts.",
-          "retryFeedback": "En avant, on ajoute. En arrière, on enlève. Suis la flèche et compte les sauts d’un nombre à l’autre.",
+          "retryFeedback": "En avant, on ajoute, et en arrière, on enlève. Suis la flèche et compte les sauts d’un nombre à l’autre.",
           "picture": {
             "art": "diagrams/droite-0-10-1-quel-vers-5",
             "description": "Une droite des nombres. Une flèche va de 1 à 5."
@@ -734,7 +734,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-bed0a95269"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d51d18dc0b"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d7ef626a10"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-978ab57557"
@@ -753,7 +753,7 @@
           "choices": ["+6", "−5", "−6"],
           "answer": "−6",
           "correctFeedback": "Oui, 9 − 6 = 3. Tu as regardé où va la flèche et compté les sauts.",
-          "retryFeedback": "En avant, on ajoute. En arrière, on enlève. Suis la flèche et compte les sauts d’un nombre à l’autre.",
+          "retryFeedback": "En avant, on ajoute, et en arrière, on enlève. Suis la flèche et compte les sauts d’un nombre à l’autre.",
           "picture": {
             "art": "diagrams/droite-0-10-9-quel-vers-3",
             "description": "Une droite des nombres. Une flèche va de 9 à 3."
@@ -766,7 +766,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-90b95d949d"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d51d18dc0b"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d7ef626a10"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-6f86ac1fd7"
@@ -785,7 +785,7 @@
           "choices": ["+3", "−4", "−3"],
           "answer": "−3",
           "correctFeedback": "Oui, 5 − 3 = 2. Tu as regardé où va la flèche et compté les sauts.",
-          "retryFeedback": "En avant, on ajoute. En arrière, on enlève. Suis la flèche et compte les sauts d’un nombre à l’autre.",
+          "retryFeedback": "En avant, on ajoute, et en arrière, on enlève. Suis la flèche et compte les sauts d’un nombre à l’autre.",
           "picture": {
             "art": "diagrams/droite-0-10-5-quel-vers-2",
             "description": "Une droite des nombres. Une flèche va de 5 à 2."
@@ -798,7 +798,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-c38075ab3a"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d51d18dc0b"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d7ef626a10"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-25330787f7"
@@ -820,7 +820,7 @@
           "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-40e1455984"
         },
         "retryFeedback": {
-          "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d51d18dc0b"
+          "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d7ef626a10"
         },
         "choice-1": {
           "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-25330787f7"
@@ -1001,7 +1001,7 @@
       "choices": ["5", "2", "3"],
       "answer": "3",
       "correctFeedback": "Oui, 2 + 3 = 5. Après 10, il reste 3 sauts. Donc 8 + 5 = 13.",
-      "retryFeedback": "Il faut 5 sauts en tout. Tu es à 10 après 2 sauts. Compte les sauts après 10.",
+      "retryFeedback": "Tu es à 10 après 2 sauts, et il en faut 5 en tout. Compte les sauts après 10.",
       "picture": {
         "art": "diagrams/droite-5-15-8-plus-2-10-quel-vers-13",
         "description": "Une droite de 5 à 15. Des flèches partent de 8 : 2 petits sauts jusqu’à 10. Une autre flèche, marquée d’un point d’interrogation, part de 10."
@@ -1013,7 +1013,7 @@
           "choices": ["2", "5", "3"],
           "answer": "2",
           "correctFeedback": "Oui, 3 + 2 = 5. Après 10, il reste 2 sauts. Donc 7 + 5 = 12.",
-          "retryFeedback": "Il faut 5 sauts en tout. Tu es à 10 après 3 sauts. Compte les sauts après 10.",
+          "retryFeedback": "Tu es à 10 après 3 sauts, et il en faut 5 en tout. Compte les sauts après 10.",
           "picture": {
             "art": "diagrams/droite-5-15-7-plus-3-10-quel-vers-12",
             "description": "Une droite de 5 à 15. Des flèches partent de 7 : 3 petits sauts jusqu’à 10. Une autre flèche, marquée d’un point d’interrogation, part de 10."
@@ -1026,7 +1026,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-17f41d16da"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-3cf3fc5e8b"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-991f167c64"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d4735e3a26"
@@ -1045,7 +1045,7 @@
           "choices": ["4", "3", "2"],
           "answer": "3",
           "correctFeedback": "Oui, 1 + 3 = 4. Après 10, il reste 3 sauts. Donc 9 + 4 = 13.",
-          "retryFeedback": "Il faut 4 sauts en tout. Tu es à 10 après 1 saut. Compte les sauts après 10.",
+          "retryFeedback": "Tu es à 10 après 1 saut, et il en faut 4 en tout. Compte les sauts après 10.",
           "picture": {
             "art": "diagrams/droite-5-15-9-plus-1-10-quel-vers-13",
             "description": "Une droite de 5 à 15. Une flèche part de 9 : 1 petit saut jusqu’à 10. Une autre flèche, marquée d’un point d’interrogation, part de 10."
@@ -1058,7 +1058,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-b881241fbf"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-582e026b46"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-c950d517d1"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-4b227777d4"
@@ -1077,7 +1077,7 @@
           "choices": ["4", "6", "2"],
           "answer": "4",
           "correctFeedback": "Oui, 2 + 4 = 6. Après 10, il reste 4 sauts. Donc 8 + 6 = 14.",
-          "retryFeedback": "Il faut 6 sauts en tout. Tu es à 10 après 2 sauts. Compte les sauts après 10.",
+          "retryFeedback": "Tu es à 10 après 2 sauts, et il en faut 6 en tout. Compte les sauts après 10.",
           "picture": {
             "art": "diagrams/droite-5-15-8-plus-2-10-quel-vers-14",
             "description": "Une droite de 5 à 15. Des flèches partent de 8 : 2 petits sauts jusqu’à 10. Une autre flèche, marquée d’un point d’interrogation, part de 10."
@@ -1090,7 +1090,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-4dced10160"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d932692e68"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-6e87d84f9f"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-4b227777d4"
@@ -1109,7 +1109,7 @@
           "choices": ["5", "4", "3"],
           "answer": "4",
           "correctFeedback": "Oui, 1 + 4 = 5. Après 10, il reste 4 sauts. Donc 9 + 5 = 14.",
-          "retryFeedback": "Il faut 5 sauts en tout. Tu es à 10 après 1 saut. Compte les sauts après 10.",
+          "retryFeedback": "Tu es à 10 après 1 saut, et il en faut 5 en tout. Compte les sauts après 10.",
           "picture": {
             "art": "diagrams/droite-5-15-9-plus-1-10-quel-vers-14",
             "description": "Une droite de 5 à 15. Une flèche part de 9 : 1 petit saut jusqu’à 10. Une autre flèche, marquée d’un point d’interrogation, part de 10."
@@ -1122,7 +1122,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d27910f40a"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-24d5c29e3a"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-a3ff8af671"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-ef2d127de3"
@@ -1144,7 +1144,7 @@
           "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-e1371c587d"
         },
         "retryFeedback": {
-          "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-e46b6ee196"
+          "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d3194e3427"
         },
         "choice-1": {
           "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-ef2d127de3"
@@ -1163,7 +1163,7 @@
       "choices": ["11", "12", "4"],
       "answer": "12",
       "correctFeedback": "Oui, 8 + 4 = 12. Tu as d’abord sauté jusqu’à 10.",
-      "retryFeedback": "Suis les flèches. Arrête-toi à 10. Après 10, à chaque petit saut, avance d’un nombre.",
+      "retryFeedback": "Suis les flèches et arrête-toi à 10. Puis avance encore, un petit saut à la fois.",
       "picture": {
         "art": "diagrams/droite-5-15-8-plus-2-10-plus-2-cache",
         "description": "Une droite de 5 à 15. Des flèches partent de 8 : 2 petits sauts jusqu’à 10, puis 2 petits sauts."
@@ -1175,7 +1175,7 @@
           "choices": ["12", "14", "13"],
           "answer": "13",
           "correctFeedback": "Oui, 7 + 6 = 13. Tu as d’abord sauté jusqu’à 10.",
-          "retryFeedback": "Suis les flèches. Arrête-toi à 10. Après 10, à chaque petit saut, avance d’un nombre.",
+          "retryFeedback": "Suis les flèches et arrête-toi à 10. Puis avance encore, un petit saut à la fois.",
           "picture": {
             "art": "diagrams/droite-5-15-7-plus-3-10-plus-3-cache",
             "description": "Une droite de 5 à 15. Des flèches partent de 7 : 3 petits sauts jusqu’à 10, puis 3 petits sauts."
@@ -1188,7 +1188,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-91a47df1b3"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-08a1f2020a"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-86f93cb7d8"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-6b51d431df"
@@ -1207,7 +1207,7 @@
           "choices": ["12", "11", "13"],
           "answer": "12",
           "correctFeedback": "Oui, 9 + 3 = 12. Tu as d’abord sauté jusqu’à 10.",
-          "retryFeedback": "Suis les flèches. Arrête-toi à 10. Après 10, à chaque petit saut, avance d’un nombre.",
+          "retryFeedback": "Suis les flèches et arrête-toi à 10. Puis avance encore, un petit saut à la fois.",
           "picture": {
             "art": "diagrams/droite-5-15-9-plus-1-10-plus-2-cache",
             "description": "Une droite de 5 à 15. Des flèches partent de 9 : 1 petit saut jusqu’à 10, puis 2 petits sauts."
@@ -1220,7 +1220,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-a6edb8c12c"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-08a1f2020a"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-86f93cb7d8"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-6b51d431df"
@@ -1239,7 +1239,7 @@
           "choices": ["10", "12", "11"],
           "answer": "11",
           "correctFeedback": "Oui, 6 + 5 = 11. Tu as d’abord sauté jusqu’à 10.",
-          "retryFeedback": "Suis les flèches. Arrête-toi à 10. Après 10, à chaque petit saut, avance d’un nombre.",
+          "retryFeedback": "Suis les flèches et arrête-toi à 10. Puis avance encore, un petit saut à la fois.",
           "picture": {
             "art": "diagrams/droite-5-15-6-plus-4-10-plus-1-cache",
             "description": "Une droite de 5 à 15. Des flèches partent de 6 : 4 petits sauts jusqu’à 10, puis 1 petit saut."
@@ -1252,7 +1252,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-c6adec77e1"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-08a1f2020a"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-86f93cb7d8"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-4a44dc1536"
@@ -1271,7 +1271,7 @@
           "choices": ["15", "14", "16"],
           "answer": "15",
           "correctFeedback": "Oui, 8 + 7 = 15. Tu as d’abord sauté jusqu’à 10.",
-          "retryFeedback": "Suis les flèches. Arrête-toi à 10. Après 10, à chaque petit saut, avance d’un nombre.",
+          "retryFeedback": "Suis les flèches et arrête-toi à 10. Puis avance encore, un petit saut à la fois.",
           "picture": {
             "art": "diagrams/droite-5-15-8-plus-2-10-plus-5-cache",
             "description": "Une droite de 5 à 15. Des flèches partent de 8 : 2 petits sauts jusqu’à 10, puis 5 petits sauts."
@@ -1284,7 +1284,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-dc6120344b"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-08a1f2020a"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-86f93cb7d8"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-e629fa6598"
@@ -1306,7 +1306,7 @@
           "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-e40494cabb"
         },
         "retryFeedback": {
-          "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-08a1f2020a"
+          "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-86f93cb7d8"
         },
         "choice-1": {
           "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-4fc82b26ae"
@@ -1325,7 +1325,7 @@
       "choices": ["2", "5", "3"],
       "answer": "2",
       "correctFeedback": "Oui, 3 + 2 = 5. Après 10, il reste 2 sauts en arrière. Donc 13 − 5 = 8.",
-      "retryFeedback": "Il faut 5 sauts en arrière. Tu es à 10 après 3 sauts. Après 10, compte les sauts en arrière qui restent.",
+      "retryFeedback": "Tu es à 10 après 3 sauts en arrière, et il en faut 5 en tout. Compte les sauts qui restent après 10.",
       "picture": {
         "art": "diagrams/droite-5-15-13-moins-3-10-quel-vers-8",
         "description": "Une droite de 5 à 15. Des flèches partent de 13 : 3 petits sauts en arrière jusqu’à 10. Une autre flèche, marquée d’un point d’interrogation, part de 10."
@@ -1337,7 +1337,7 @@
           "choices": ["6", "2", "4"],
           "answer": "2",
           "correctFeedback": "Oui, 4 + 2 = 6. Après 10, il reste 2 sauts en arrière. Donc 14 − 6 = 8.",
-          "retryFeedback": "Il faut 6 sauts en arrière. Tu es à 10 après 4 sauts. Après 10, compte les sauts en arrière qui restent.",
+          "retryFeedback": "Tu es à 10 après 4 sauts en arrière, et il en faut 6 en tout. Compte les sauts qui restent après 10.",
           "picture": {
             "art": "diagrams/droite-5-15-14-moins-4-10-quel-vers-8",
             "description": "Une droite de 5 à 15. Des flèches partent de 14 : 4 petits sauts en arrière jusqu’à 10. Une autre flèche, marquée d’un point d’interrogation, part de 10."
@@ -1350,7 +1350,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-5a4287e747"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-2076b4689c"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-148c69b6cc"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-e7f6c01177"
@@ -1369,7 +1369,7 @@
           "choices": ["3", "5", "2"],
           "answer": "3",
           "correctFeedback": "Oui, 2 + 3 = 5. Après 10, il reste 3 sauts en arrière. Donc 12 − 5 = 7.",
-          "retryFeedback": "Il faut 5 sauts en arrière. Tu es à 10 après 2 sauts. Après 10, compte les sauts en arrière qui restent.",
+          "retryFeedback": "Tu es à 10 après 2 sauts en arrière, et il en faut 5 en tout. Compte les sauts qui restent après 10.",
           "picture": {
             "art": "diagrams/droite-5-15-12-moins-2-10-quel-vers-7",
             "description": "Une droite de 5 à 15. Des flèches partent de 12 : 2 petits sauts en arrière jusqu’à 10. Une autre flèche, marquée d’un point d’interrogation, part de 10."
@@ -1382,7 +1382,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-623283e2f5"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-4b0b41c171"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-1511df6b70"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-4e07408562"
@@ -1401,7 +1401,7 @@
           "choices": ["4", "3", "2"],
           "answer": "3",
           "correctFeedback": "Oui, 1 + 3 = 4. Après 10, il reste 3 sauts en arrière. Donc 11 − 4 = 7.",
-          "retryFeedback": "Il faut 4 sauts en arrière. Tu es à 10 après 1 saut. Après 10, compte les sauts en arrière qui restent.",
+          "retryFeedback": "Tu es à 10 après 1 saut en arrière, et il en faut 4 en tout. Compte les sauts qui restent après 10.",
           "picture": {
             "art": "diagrams/droite-5-15-11-moins-1-10-quel-vers-7",
             "description": "Une droite de 5 à 15. Une flèche part de 11 : 1 petit saut en arrière jusqu’à 10. Une autre flèche, marquée d’un point d’interrogation, part de 10."
@@ -1414,7 +1414,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-8f6eb13ea3"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d3776a5851"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-cef7e05765"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-4b227777d4"
@@ -1433,7 +1433,7 @@
           "choices": ["3", "8", "5"],
           "answer": "3",
           "correctFeedback": "Oui, 5 + 3 = 8. Après 10, il reste 3 sauts en arrière. Donc 15 − 8 = 7.",
-          "retryFeedback": "Il faut 8 sauts en arrière. Tu es à 10 après 5 sauts. Après 10, compte les sauts en arrière qui restent.",
+          "retryFeedback": "Tu es à 10 après 5 sauts en arrière, et il en faut 8 en tout. Compte les sauts qui restent après 10.",
           "picture": {
             "art": "diagrams/droite-5-15-15-moins-5-10-quel-vers-7",
             "description": "Une droite de 5 à 15. Des flèches partent de 15 : 5 petits sauts en arrière jusqu’à 10. Une autre flèche, marquée d’un point d’interrogation, part de 10."
@@ -1446,7 +1446,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-394c718028"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-95b54322f0"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-a616bc2ddf"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-4e07408562"
@@ -1468,7 +1468,7 @@
           "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-7730e76322"
         },
         "retryFeedback": {
-          "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-1a3e0be0bf"
+          "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-50ca03e6ce"
         },
         "choice-1": {
           "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d4735e3a26"
@@ -1649,7 +1649,7 @@
       "choices": ["15", "17", "16"],
       "answer": "16",
       "correctFeedback": "Oui, 9 + 7 = 16. Pour trouver, va à 10, puis fais encore 6 petits sauts.",
-      "retryFeedback": "Imagine la droite des nombres. Pars de 9 et saute jusqu’à 10. Continue pour faire 7 sauts en tout.",
+      "retryFeedback": "Imagine la droite des nombres : pars de 9 et saute jusqu’à 10. Continue pour faire 7 sauts en tout.",
       "variations": [
         {
           "prompt": "Combien font 7 + 7 ?",
@@ -1657,7 +1657,7 @@
           "choices": ["14", "13", "15"],
           "answer": "14",
           "correctFeedback": "Oui, 7 + 7 = 14. Pour trouver, va à 10, puis fais encore 4 petits sauts.",
-          "retryFeedback": "Imagine la droite des nombres. Pars de 7 et saute jusqu’à 10. Continue pour faire 7 sauts en tout.",
+          "retryFeedback": "Imagine la droite des nombres : pars de 7 et saute jusqu’à 10. Continue pour faire 7 sauts en tout.",
           "presentation": {
             "prompt": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-def8ba28e6"
@@ -1666,7 +1666,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-a150b7d21d"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-332998d20f"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-ede28ac790"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-8527a891e2"
@@ -1685,7 +1685,7 @@
           "choices": ["14", "15", "16"],
           "answer": "15",
           "correctFeedback": "Oui, 9 + 6 = 15. Pour trouver, va à 10, puis fais encore 5 petits sauts.",
-          "retryFeedback": "Imagine la droite des nombres. Pars de 9 et saute jusqu’à 10. Continue pour faire 6 sauts en tout.",
+          "retryFeedback": "Imagine la droite des nombres : pars de 9 et saute jusqu’à 10. Continue pour faire 6 sauts en tout.",
           "presentation": {
             "prompt": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-880f98addd"
@@ -1694,7 +1694,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-fc4bf73b36"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-b70ecfcf31"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-74452bcd94"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-8527a891e2"
@@ -1713,7 +1713,7 @@
           "choices": ["15", "14", "16"],
           "answer": "15",
           "correctFeedback": "Oui, 7 + 8 = 15. Pour trouver, va à 10, puis fais encore 5 petits sauts.",
-          "retryFeedback": "Imagine la droite des nombres. Pars de 7 et saute jusqu’à 10. Continue pour faire 8 sauts en tout.",
+          "retryFeedback": "Imagine la droite des nombres : pars de 7 et saute jusqu’à 10. Continue pour faire 8 sauts en tout.",
           "presentation": {
             "prompt": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-13c3dba7e3"
@@ -1722,7 +1722,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-f11efb6a58"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-0bcfcb8b84"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-4c512e13b1"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-e629fa6598"
@@ -1741,7 +1741,7 @@
           "choices": ["16", "17", "18"],
           "answer": "17",
           "correctFeedback": "Oui, 9 + 8 = 17. Pour trouver, va à 10, puis fais encore 7 petits sauts.",
-          "retryFeedback": "Imagine la droite des nombres. Pars de 9 et saute jusqu’à 10. Continue pour faire 8 sauts en tout.",
+          "retryFeedback": "Imagine la droite des nombres : pars de 9 et saute jusqu’à 10. Continue pour faire 8 sauts en tout.",
           "presentation": {
             "prompt": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-0ae2f2d256"
@@ -1750,7 +1750,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-eca2fafb16"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-cd30dbee2b"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-2711248efc"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-b17ef6d19c"
@@ -1772,7 +1772,7 @@
           "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-1ec979ee76"
         },
         "retryFeedback": {
-          "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-6a443be384"
+          "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-23f924c9eb"
         },
         "choice-1": {
           "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-e629fa6598"
@@ -1786,12 +1786,12 @@
       }
     },
     {
-      "prompt": "Lina est sur la marche 5. Elle monte 7 marches. Sur quelle marche arrive-t-elle ?",
+      "prompt": "Lina est sur la marche 5. Elle en monte 7. Sur quelle marche arrive-t-elle ?",
       "visualRows": [],
       "choices": ["11", "12", "13"],
       "answer": "12",
       "correctFeedback": "Oui, 5 + 7 = 12. Tu as compté les sauts en avant.",
-      "retryFeedback": "Sur la droite des nombres, pars de 5. Va d’abord jusqu’à 10. Fais 7 sauts en tout.",
+      "retryFeedback": "Sur la droite des nombres, pars de 5 et va d’abord jusqu’à 10. Fais 7 sauts en tout.",
       "picture": {
         "art": "diagrams/droite-5-15-point-5",
         "description": "Une droite des nombres. Un point marque 5."
@@ -1803,7 +1803,7 @@
           "choices": ["10", "8", "9"],
           "answer": "9",
           "correctFeedback": "Oui, 14 − 5 = 9. Tu as compté les sauts en arrière.",
-          "retryFeedback": "Sur la droite des nombres, pars de 14. Recule jusqu’à 10. Recule de 5 en tout.",
+          "retryFeedback": "Sur la droite des nombres, pars de 14 et recule jusqu’à 10. Recule de 5 en tout.",
           "picture": {
             "art": "diagrams/droite-5-15-point-14",
             "description": "Une droite des nombres. Un point marque 14."
@@ -1816,7 +1816,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-46569c2568"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-1314d861ec"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-da6de63311"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-4a44dc1536"
@@ -1835,7 +1835,7 @@
           "choices": ["13", "12", "5"],
           "answer": "13",
           "correctFeedback": "Oui, 4 + 9 = 13. Tu as compté les sauts en avant.",
-          "retryFeedback": "Sur la droite des nombres, pars de 4. Va d’abord jusqu’à 10. Fais 9 sauts en tout.",
+          "retryFeedback": "Sur la droite des nombres, pars de 4 et va d’abord jusqu’à 10. Fais 9 sauts en tout.",
           "picture": {
             "art": "diagrams/droite-3-15-point-4",
             "description": "Une droite des nombres. Un point marque 4."
@@ -1848,7 +1848,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-3fd66dcea5"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-00a40b49f7"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-1acb85b7dc"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-3fdba35f04"
@@ -1867,7 +1867,7 @@
           "choices": ["10", "11", "9"],
           "answer": "9",
           "correctFeedback": "Oui, 15 − 6 = 9. Tu as compté les sauts en arrière.",
-          "retryFeedback": "Sur la droite des nombres, pars de 15. Recule jusqu’à 10. Recule de 6 en tout.",
+          "retryFeedback": "Sur la droite des nombres, pars de 15 et recule jusqu’à 10. Recule de 6 en tout.",
           "picture": {
             "art": "diagrams/droite-5-15-point-15",
             "description": "Une droite des nombres. Un point marque 15."
@@ -1880,7 +1880,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-f94a244c97"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-200f3edef0"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-f2b9d86674"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-4a44dc1536"
@@ -1899,7 +1899,7 @@
           "choices": ["14", "13", "15"],
           "answer": "14",
           "correctFeedback": "Oui, 5 + 9 = 14. Tu as compté les sauts en avant.",
-          "retryFeedback": "Sur la droite des nombres, pars de 5. Va d’abord jusqu’à 10. Fais 9 sauts en tout.",
+          "retryFeedback": "Sur la droite des nombres, pars de 5 et va d’abord jusqu’à 10. Fais 9 sauts en tout.",
           "picture": {
             "art": "diagrams/droite-5-15-point-5",
             "description": "Une droite des nombres. Un point marque 5."
@@ -1912,7 +1912,7 @@
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-af7306d2e1"
             },
             "retryFeedback": {
-              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-7eceada608"
+              "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-42bf377582"
             },
             "choice-1": {
               "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-8527a891e2"
@@ -1928,13 +1928,13 @@
       ],
       "presentation": {
         "prompt": {
-          "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-e6e58b02d3"
+          "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-71bab5037f"
         },
         "correctFeedback": {
           "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-be2c90c00c"
         },
         "retryFeedback": {
-          "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-d73871e104"
+          "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-05d036c381"
         },
         "choice-1": {
           "clip": "game-calcul-2-sur-la-droite-des-nombres-clip-4fc82b26ae"

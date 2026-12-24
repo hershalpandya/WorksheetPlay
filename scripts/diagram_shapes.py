@@ -2069,6 +2069,9 @@ def number_line(
     ends = [value for jump in jumps for value in jump[:2]]
     if any(value not in ticks for value in [*written, *ends, *([] if mark is None else [mark])]):
         raise DiagramError("every label, jump end and mark sits on a tick")
+    for leave, land, *label in jumps:
+        if label and label[0] not in ("?", f"{land - leave:+d}".replace("-", "−")):
+            raise DiagramError(f"the jump from {leave} to {land} is not {label[0]}")
     x1 = picture.width - x0 if x1 is None else x1
     unit = (x1 - x0) / (end - start)
 

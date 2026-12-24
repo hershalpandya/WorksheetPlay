@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "calcul-3-dizaines-et-unites",
-  "revision": 1,
+  "revision": 2,
   "year": "P2",
   "type": "tap-to-choose",
   "title": "Calcul 3 : dizaines et unités",
@@ -672,7 +672,7 @@
       }
     },
     {
-      "prompt": "Dans le nombre 52, combien vaut le chiffre 5 ?",
+      "prompt": "Regarde le tableau. Combien vaut le chiffre 5 ?",
       "visualRows": [],
       "choices": ["50", "5", "2"],
       "answer": "50",
@@ -684,7 +684,7 @@
       },
       "variations": [
         {
-          "prompt": "Regarde le tableau du nombre 74. Le chiffre 7 vaut combien ?",
+          "prompt": "Regarde le chiffre 7 dans le tableau. Combien vaut-il ?",
           "visualRows": [],
           "choices": ["4", "70", "7"],
           "answer": "70",
@@ -696,7 +696,7 @@
           },
           "presentation": {
             "prompt": {
-              "clip": "game-calcul-3-dizaines-et-unites-clip-7b103bd35b"
+              "clip": "game-calcul-3-dizaines-et-unites-clip-25433f6dff"
             },
             "correctFeedback": {
               "clip": "game-calcul-3-dizaines-et-unites-clip-e659586193"
@@ -716,7 +716,7 @@
           }
         },
         {
-          "prompt": "Le nombre 36 est dans le tableau. Que vaut son chiffre 3 ?",
+          "prompt": "Que vaut le chiffre 3 dans ce tableau ?",
           "visualRows": [],
           "choices": ["3", "6", "30"],
           "answer": "30",
@@ -728,7 +728,7 @@
           },
           "presentation": {
             "prompt": {
-              "clip": "game-calcul-3-dizaines-et-unites-clip-46fd28c658"
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8832098914"
             },
             "correctFeedback": {
               "clip": "game-calcul-3-dizaines-et-unites-clip-c13c60cfac"
@@ -748,7 +748,7 @@
           }
         },
         {
-          "prompt": "Combien vaut le chiffre 9 dans 95 ?",
+          "prompt": "Combien vaut le chiffre 9 dans ce tableau ?",
           "visualRows": [],
           "choices": ["9", "90", "5"],
           "answer": "90",
@@ -760,7 +760,7 @@
           },
           "presentation": {
             "prompt": {
-              "clip": "game-calcul-3-dizaines-et-unites-clip-f77a29a99b"
+              "clip": "game-calcul-3-dizaines-et-unites-clip-037dcd195b"
             },
             "correctFeedback": {
               "clip": "game-calcul-3-dizaines-et-unites-clip-b43f3772c3"
@@ -780,7 +780,7 @@
           }
         },
         {
-          "prompt": "Dans 81, le chiffre 8 vaut combien ?",
+          "prompt": "Dans le tableau, le chiffre 8 vaut combien ?",
           "visualRows": [],
           "choices": ["80", "1", "8"],
           "answer": "80",
@@ -792,7 +792,7 @@
           },
           "presentation": {
             "prompt": {
-              "clip": "game-calcul-3-dizaines-et-unites-clip-bc018d5740"
+              "clip": "game-calcul-3-dizaines-et-unites-clip-aeb8e3b3e7"
             },
             "correctFeedback": {
               "clip": "game-calcul-3-dizaines-et-unites-clip-3fe7e27255"
@@ -814,7 +814,7 @@
       ],
       "presentation": {
         "prompt": {
-          "clip": "game-calcul-3-dizaines-et-unites-clip-eb71bf2e35"
+          "clip": "game-calcul-3-dizaines-et-unites-clip-dfe372d947"
         },
         "correctFeedback": {
           "clip": "game-calcul-3-dizaines-et-unites-clip-d9172abbfd"

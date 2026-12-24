@@ -53,7 +53,7 @@ class SpokenNumbersTest(unittest.TestCase):
         for language in (DUTCH, INDIAN_ENGLISH):
             self.assertEqual("72 + 93", language.spoken_text("72 + 93"))
 
-    def test_live_and_batch_requests_send_the_words_and_save_the_digits(self) -> None:
+    def test_a_batch_request_sends_the_words_and_saves_the_digits(self) -> None:
         texts = {"one": "72"}
         with tempfile.TemporaryDirectory() as directory:
             review = Path(directory) / "review"
