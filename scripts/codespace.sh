@@ -113,6 +113,22 @@ cmd_create() {
     branch="$(current_branch)"
   fi
 
+  local existing=()
+  local line
+  while IFS= read -r line; do
+    [[ -n "$line" ]] && existing+=("$line")
+  done < <(list_names)
+  if [[ ${#existing[@]} -gt 0 ]]; then
+    echo "Error: a Codespace already exists for $REPO (max 1 on GitHub Free):" >&2
+    printf '  %s\n' "${existing[@]}" >&2
+    echo "Reuse it with 'scripts/codespace.sh ssh' or delete it first with 'scripts/codespace.sh delete'." >&2
+    exit 1
+  fi
+
+  if [[ "$machine" != "$DEFAULT_MACHINE" ]]; then
+    echo "Warning: '$machine' uses more GitHub Free core-hours than '$DEFAULT_MACHINE'." >&2
+  fi
+
   local safe_branch="${branch//\//-}"
   local display_name="worksheetplay-${safe_branch}"
 

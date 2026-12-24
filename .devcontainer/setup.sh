@@ -45,30 +45,38 @@ fi
   "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
 # 3. Persist env vars for interactive login shells and non-interactive SSH commands.
-sudo tee /etc/profile.d/worksheetplay.sh >/dev/null <<EOF
-export ANDROID_HOME="$android_home"
-export ANDROID_SDK_ROOT="$android_home"
+q_android_home=$(printf '%q' "$android_home")
+q_local_bin=$(printf '%q' "$local_bin")
+q_tools_dir=$(printf '%q' "$tools_dir")
+q_platform_tools=$(printf '%q' "$android_home/platform-tools")
+tmp_profile="$(mktemp)"
+tmp_env="$(mktemp)"
+trap 'rm -f "$tmp_profile" "$tmp_env"' EXIT
+
+cat >"$tmp_profile" <<EOF
+export ANDROID_HOME=${q_android_home}
+export ANDROID_SDK_ROOT=${q_android_home}
 export UV_LINK_MODE="copy"
 case ":\$PATH:" in
-  *":$local_bin:"*) ;;
-  *) export PATH="$local_bin:\$PATH" ;;
+  *":${local_bin}:"*) ;;
+  *) export PATH=${q_local_bin}:"\$PATH" ;;
 esac
 case ":\$PATH:" in
-  *":$tools_dir:"*) ;;
-  *) export PATH="$tools_dir:\$PATH" ;;
+  *":${tools_dir}:"*) ;;
+  *) export PATH=${q_tools_dir}:"\$PATH" ;;
 esac
 case ":\$PATH:" in
-  *":$android_home/platform-tools:"*) ;;
-  *) export PATH="$android_home/platform-tools:\$PATH" ;;
+  *":${android_home}/platform-tools:"*) ;;
+  *) export PATH=${q_platform_tools}:"\$PATH" ;;
 esac
 EOF
-sudo chmod 0644 /etc/profile.d/worksheetplay.sh
+sudo install -m 0644 "$tmp_profile" /etc/profile.d/worksheetplay.sh
 
-python3 - "$android_home" "$local_bin" "$tools_dir" <<'PY' | sudo tee /etc/environment >/dev/null
+python3 - "$android_home" "$local_bin" "$tools_dir" "$tmp_env" <<'PY'
 import pathlib
 import sys
 
-android_home, local_bin, tools_dir = sys.argv[1:4]
+android_home, local_bin, tools_dir, out_path = sys.argv[1:5]
 platform_tools = f"{android_home}/platform-tools"
 extra_paths = [local_bin, tools_dir, platform_tools]
 updates = {
@@ -119,9 +127,11 @@ for key, value in updates.items():
     if key not in seen:
         out.append(f'{key}="{value}"')
 
-sys.stdout.write("\n".join(out) + "\n")
+pathlib.Path(out_path).write_text("\n".join(out) + "\n")
 PY
-sudo chmod 0644 /etc/environment
+sudo install -m 0644 "$tmp_env" /etc/environment
+rm -f "$tmp_profile" "$tmp_env"
+trap - EXIT
 
 # 4. Install locked Python 3.14 tools and Node dev dependencies (Husky/Prettier).
 cd "$repo_root"
