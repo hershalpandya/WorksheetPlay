@@ -29,6 +29,10 @@ until each requested form was shown (at most ``--rounds``) and checks those form
 never shown is a failure. Matching and sorting games have one board per round, so their forms are
 bare set letters (``--forms b``); ``--questions`` is not supported there.
 
+Screens are read by one helper that stays running (``screen_reader``) and the log by one running
+``logcat``; ``--plain-adb`` makes a new adb call for each read, and a helper that cannot be built or
+stops falls back to ``uiautomator dump`` by itself.
+
 The phone must be in airplane mode with media volume 0; the player refuses to run otherwise and
 never changes the volume. It writes screenshots and ``result.json`` to ``--evidence``, prints one
 line per game and exits 1 when any game has a problem.
@@ -42,6 +46,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from collections.abc import Callable, Collection, Iterable, Sequence
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from functools import partial
 from pathlib import Path
@@ -51,6 +56,7 @@ import smoke_test
 from app_registry import AppProfile, default_app_id, registry
 from game_format import completion_message
 from installed_app import InstalledApp, spaced
+from log_stream import LogStream
 
 # ---------------------------------------------------------------------------------------------
 # Pure logic: no adb, no device. Unit-tested in tests/test_play_games.py.
@@ -107,7 +113,9 @@ class Options:
     forms: frozenset[FormId] = frozenset()
     rounds: int | None = None
     silent: bool = False
+    speaker_wait: bool = False
     timings: bool = False
+    plain_adb: bool = False
 
 
 def parse_args(argv: Sequence[str] | None = None) -> Options:
@@ -126,7 +134,16 @@ def parse_args(argv: Sequence[str] | None = None) -> Options:
     parser.add_argument("--forms", help="play rounds until these forms were shown: 3b,7a")
     parser.add_argument("--rounds", type=int, help="most rounds to play (default 1, or 30 --forms)")
     parser.add_argument("--silent", action="store_true", help="skip every 🔊 and clip check")
+    parser.add_argument(
+        "--speaker-wait",
+        action="store_true",
+        help="keep and check the 15 second wait of each 🔊 in P3 and later games (default: turn it "
+        "off in the parents' area, to play faster)",
+    )
     parser.add_argument("--timings", action="store_true", help="count adb calls and waits")
+    parser.add_argument(
+        "--plain-adb", action="store_true", help="a new adb call for each screen and log read"
+    )
     parser.add_argument("games", nargs="+", metavar="GAME", help="a bundled game ID or a JSON path")
     args = parser.parse_args(argv)
     try:
@@ -148,7 +165,9 @@ def parse_args(argv: Sequence[str] | None = None) -> Options:
         forms=forms,
         rounds=args.rounds,
         silent=args.silent,
+        speaker_wait=args.speaker_wait,
         timings=args.timings,
+        plain_adb=args.plain_adb,
     )
 
 
@@ -298,7 +317,8 @@ def maximum_score(count: int) -> int:
 
 
 def delayed_speakers(year: str) -> bool:
-    """P3 and later games dim each 🔊 for 15 seconds and read nothing by themselves."""
+    """P3 and later games read nothing by themselves and, unless a parent turns the wait off, dim
+    each 🔊 for 15 seconds."""
     return year not in AUTOMATIC_YEARS
 
 
@@ -310,6 +330,15 @@ def delay_problem(delayed: bool, enabled_at_first_look: bool, seconds_shown: flo
             f"expected a {SPEAKER_DELAY_SECONDS} s wait"
         )
     return None
+
+
+def unlock_wait(tapped_at: float | None, now: float) -> float:
+    """How long a dimmed 🔊 is certainly still dimmed: until 15 s after the tap that showed it.
+
+    Its text appeared after that tap, so reading the screen before then tells nothing new."""
+    if tapped_at is None:
+        return 0.0
+    return max(0.0, tapped_at + SPEAKER_DELAY_SECONDS - now)
 
 
 def hint_cut(bottom: int, limit: int) -> bool:
@@ -533,6 +562,8 @@ SPEAKER_WAIT_SECONDS = 24
 # Far more than any catalogue needs: only stops a list that never settles.
 MOST_SCROLLS = 60
 BOTTOM_BAR = "android:id/navigationBarBackground"
+# The read-aloud and app log.
+LOG_FILTER = ("-b", "main", "-s", "ReadAloud:I", "AppForKids:W", "AndroidRuntime:E")
 
 
 class GameAborted(Exception):
@@ -590,7 +621,10 @@ class Player:
         self.scope: set[str] = set()
         self.silent: set[str] = set()
         self.last_line: str | None = None
+        self.wait_is_set = False
+        self.wait_to_restore: bool | None = None
         self.display_height: int | None = None
+        self.stream: LogStream | None = None
 
     # --- bookkeeping -------------------------------------------------------------------------
 
@@ -753,20 +787,21 @@ class Player:
     # --- the read-aloud log ------------------------------------------------------------------
 
     def log_lines(self) -> list[str]:
-        """The read-aloud and app log; reading it leaves the screen reading valid."""
-        log = self.driver.adb(
-            "logcat",
-            "-d",
-            "-b",
-            "main",
-            "-s",
-            "ReadAloud:I",
-            "AppForKids:W",
-            "AndroidRuntime:E",
-            check=False,
-            preserve_hierarchy=True,
-        ).stdout
-        return [line for line in log.splitlines() if line.strip() and not line.startswith("---")]
+        """The read-aloud and app log; reading it leaves the screen reading valid.
+
+        From the running stream while there is one, else from a new ``logcat -d``."""
+        lines = None if self.stream is None else self.stream.lines()
+        if lines is None:
+            log = self.driver.adb(
+                "logcat", "-d", *LOG_FILTER, check=False, preserve_hierarchy=True
+            ).stdout
+            lines = log.splitlines()
+        return [line for line in lines if line.strip() and not line.startswith("---")]
+
+    def stop_stream(self) -> None:
+        if self.stream is not None:
+            self.stream.close()
+            self.stream = None
 
     def reset_log(self) -> None:
         """Forget the clips logged so far, keeping any playback or app error as a problem."""
@@ -854,7 +889,7 @@ class Player:
         """
         if self.options.silent:
             return
-        delayed = delayed_speakers(self.game["year"])
+        delayed = self.options.speaker_wait and delayed_speakers(self.game["year"])
         for text in texts:
             if spaced(text) not in self.scope:
                 silent = text in self.silent
@@ -899,6 +934,9 @@ class Player:
                 first = False
                 if found.enabled:
                     return found, snap
+                if delayed:
+                    # Sleep the known part of the wait instead of reading the screen through it.
+                    time.sleep(unlock_wait(self.driver.tapped_at, time.monotonic()))
             else:
                 absent += 1
                 if absent == 2:
@@ -936,6 +974,26 @@ class Player:
             self.expect_clip(hint, f"{where}: hint read by itself")
             self.tap_and_hear([hint], f"{where} hint", snap)
 
+    def set_speaker_wait(self, on: bool) -> None:
+        """Turn the parents' 15 second wait on or off from the chooser, noting how it was."""
+        driver, wanted = self.driver, str(on).lower()
+        setting = self.ui.text("speaker_wait")
+        driver.tap(self.ui.text("parents_area"))
+        driver.pass_parent_check()
+        if driver.visible(setting).get("checked") != wanted:
+            self.wait_to_restore = not on
+            driver.tap(setting)
+            if driver.visible(setting).get("checked") != wanted:
+                raise GameAborted(f"the parents' area did not turn {setting!r} to {wanted}")
+        driver.tap(self.ui.text("back"))
+        self.wait_is_set = True
+
+    def restore_speaker_wait(self) -> None:
+        """Leave the parents' wait as this run found it."""
+        if self.wait_to_restore is not None:
+            self.driver.restart_app()
+            self.set_speaker_wait(self.wait_to_restore)
+
     def open_game(self) -> float:
         """Restart the app, choose the test child, find the game and open its instructions.
 
@@ -945,6 +1003,8 @@ class Player:
         driver.restart_app()
         if CHILD not in driver.screen_labels():
             smoke_test.add_child(CHILD, driver)
+        if not (self.options.silent or self.wait_is_set) and delayed_speakers(game["year"]):
+            self.set_speaker_wait(self.options.speaker_wait)
         driver.tap(CHILD)
         if game.get("classification"):
             smoke_test.show_only(game, driver)
@@ -1300,6 +1360,8 @@ class Player:
             return result
         self.driver.adb("logcat", "-c", check=False)
         self.last_line = None
+        if not self.options.plain_adb:
+            self.stream = LogStream(("adb", "logcat", *LOG_FILTER))
         tracker = FormTracker(self.focus.forms)
         try:
             self.play_rounds(tracker)
@@ -1307,6 +1369,8 @@ class Player:
             self.problem(f"stopped: {str(error)[:300]}")
             self.shot("PROBLEM-stopped")
         finally:
+            # The last look for errors reads the whole log at once: no line can still be on its way.
+            self.stop_stream()
             self.reset_log()
         for form in tracker.missing():
             self.problem(f"form {form.label} was never shown in {len(result.rounds)} rounds")
@@ -1421,15 +1485,28 @@ def main(argv: Sequence[str] | None = None) -> int:
     player = Player(options, app, package, driver=driver)
     report = Report()
     started = time.monotonic()
-    for reference in options.games:
+    restore_failed = False
+    with nullcontext() if options.plain_adb else driver.persistent_reader():
         try:
-            result = player.play_game(reference)
-        except Exception as error:  # a game that fails must not stop the next one
-            result = player.result
-            result.problems.append(f"unexpected {type(error).__name__}: {error}")
-        report.games.append(result)
-        print(result.line(), flush=True)
-        write_report(report, options.evidence)
+            for reference in options.games:
+                try:
+                    result = player.play_game(reference)
+                except Exception as error:  # a game that fails must not stop the next one
+                    result = player.result
+                    result.problems.append(f"unexpected {type(error).__name__}: {error}")
+                report.games.append(result)
+                print(result.line(), flush=True)
+                write_report(report, options.evidence)
+        finally:
+            try:
+                player.restore_speaker_wait()
+            except (AssertionError, GameAborted) as error:
+                print(
+                    f"The 🔊 wait in the parents' area was not restored: {error}", file=sys.stderr
+                )
+                restore_failed = True
+    if restore_failed:
+        return 1
     if options.timings:
         questions = sum(len(played.forms) for game in report.games for played in game.rounds)
         summary = {"seconds": round(time.monotonic() - started), "slots": questions}

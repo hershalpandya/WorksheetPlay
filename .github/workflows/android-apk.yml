@@ -8,6 +8,19 @@ on:
   schedule:
     - cron: "17 2 * * *"
   workflow_dispatch:
+    inputs:
+      games:
+        description: Only play these bundled games (space-separated IDs); empty runs every check
+        type: string
+        default: ""
+      questions:
+        description: With one game, replay only these questions, such as 3,7
+        type: string
+        default: ""
+      forms:
+        description: With one game, replay until these forms were shown, such as 3b,7a
+        type: string
+        default: ""
 
 # Only runs for the same PR share a group. Give every other run its own
 # group so even a pending run on main can't be replaced by a newer run.
@@ -22,7 +35,17 @@ defaults:
 permissions:
   contents: read
 
+# A manual run that names games only plays them: every other job skips it (`!inputs.games`, which is
+# true for every other event).
 jobs:
+  play-games:
+    if: github.event_name == 'workflow_dispatch' && inputs.games != ''
+    uses: ./.github/workflows/play-games.yml
+    with:
+      games: ${{ inputs.games }}
+      questions: ${{ inputs.questions }}
+      forms: ${{ inputs.forms }}
+
   change-scope:
     runs-on: ubuntu-24.04
     if: github.event_name == 'pull_request'
@@ -50,7 +73,7 @@ jobs:
     needs: change-scope
     # A prose-only pull request (see scripts/prose-only.sh) skips these checks; pushes, nightly and
     # manual runs always run them, since change-scope is skipped outside pull requests.
-    if: ${{ !cancelled() && needs.change-scope.outputs.prose_only != 'true' }}
+    if: ${{ !cancelled() && !inputs.games && needs.change-scope.outputs.prose_only != 'true' }}
     name: Python and Gradle wrapper quality
     runs-on: ubuntu-24.04
     # The shuffled suites run twice and read every bundled clip: about 10 minutes since the
@@ -129,6 +152,7 @@ jobs:
 
   grype:
     name: Grype vulnerability scan
+    if: ${{ !inputs.games }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -152,6 +176,7 @@ jobs:
 
   skillspector:
     name: SkillSpector agent skill scan
+    if: ${{ !inputs.games }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -183,7 +208,7 @@ jobs:
 
   screenshots:
     needs: change-scope
-    if: ${{ !cancelled() && needs.change-scope.outputs.prose_only != 'true' }}
+    if: ${{ !cancelled() && !inputs.games && needs.change-scope.outputs.prose_only != 'true' }}
     name: Layout screenshots
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -253,7 +278,7 @@ jobs:
           if-no-files-found: warn
 
   offline-tablet:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && !inputs.games
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -348,7 +373,7 @@ jobs:
           if-no-files-found: warn
 
   app-coverage:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && !inputs.games
     name: Installed-app line coverage
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -414,7 +439,7 @@ jobs:
       [quality, grype, skillspector, screenshots, offline-tablet, app-coverage]
     # change-scope is skipped outside pull requests, so check each result by name.
     if: >-
-      !cancelled() &&
+      !cancelled() && !inputs.games &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
       (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) &&
       needs.quality.result == 'success' && needs.grype.result == 'success' &&

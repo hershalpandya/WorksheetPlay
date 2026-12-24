@@ -94,6 +94,19 @@ public final class ProfileScreensTest {
   }
 
   @Test
+  public void parentsAreaTurnsTheSpeakerWaitOffAndOnAgain() {
+    assertTrue(rig.host.localData.speakerWaitEnabled());
+    screens.renderParents(rig.content);
+
+    rig.tap(rig.activity.getString(R.string.speaker_wait));
+    assertFalse(rig.host.localData.speakerWaitEnabled());
+    assertTrue(rig.host.localData.automaticAudioEnabled());
+
+    rig.tap(rig.activity.getString(R.string.speaker_wait));
+    assertTrue(rig.host.localData.speakerWaitEnabled());
+  }
+
+  @Test
   public void parentsAreaBackButtonShowsTheChooser() {
     screens.renderParents(rig.content);
 

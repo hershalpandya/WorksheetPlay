@@ -43,6 +43,7 @@ from play_games import (  # noqa: E402
     sets_shown,
     silent_texts,
     slot_points,
+    unlock_wait,
     validate_requests,
 )
 
@@ -190,6 +191,10 @@ class ArgumentsTest(unittest.TestCase):
             plain_file.write_text("{}")
             self.assertEqual(plain_file, resolve_game_path(str(plain_file), bundled))
 
+    def test_the_speaker_wait_is_off_unless_asked(self) -> None:
+        self.assertFalse(parse_args(["--evidence", "out", "g"]).speaker_wait)
+        self.assertTrue(parse_args(["--evidence", "out", "--speaker-wait", "g"]).speaker_wait)
+
 
 class FormsOfAGameTest(unittest.TestCase):
     def test_counts_forms_per_question(self) -> None:
@@ -307,6 +312,12 @@ class SpeakerTest(unittest.TestCase):
         self.assertIsNone(delay_problem(True, False, 2))
         self.assertIsNone(delay_problem(True, True, 12))
         self.assertIsNone(delay_problem(False, True, 1))
+
+    def test_a_dimmed_speaker_is_not_read_before_its_wait_can_be_over(self) -> None:
+        self.assertEqual(12.0, unlock_wait(100.0, 103.0))
+        self.assertEqual(0.0, unlock_wait(100.0, 115.0))
+        self.assertEqual(0.0, unlock_wait(100.0, 140.0))
+        self.assertEqual(0.0, unlock_wait(None, 140.0))
 
     def test_a_hint_under_the_bar_is_cut(self) -> None:
         self.assertTrue(hint_cut(1120, 1115))

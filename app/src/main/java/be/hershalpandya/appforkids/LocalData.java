@@ -26,6 +26,7 @@ final class LocalData {
   private static final String RESULTS = "results";
   private static final String PROGRESS = "progress";
   private static final String AUTOMATIC_AUDIO = "automaticAudio";
+  private static final String SPEAKER_WAIT = "speakerWait";
   private final SharedPreferences preferences;
   private final List<Child> children = new ArrayList<>();
   private boolean profilesDamaged;
@@ -168,6 +169,15 @@ final class LocalData {
 
   void setAutomaticAudioEnabled(boolean enabled) {
     preferences.edit().putBoolean(AUTOMATIC_AUDIO, enabled).apply();
+  }
+
+  /** Whether each 🔊 of a P3 or later game waits, so the child tries to read first. */
+  boolean speakerWaitEnabled() {
+    return preferences.getBoolean(SPEAKER_WAIT, true);
+  }
+
+  void setSpeakerWaitEnabled(boolean enabled) {
+    preferences.edit().putBoolean(SPEAKER_WAIT, enabled).apply();
   }
 
   List<Child> children() {
