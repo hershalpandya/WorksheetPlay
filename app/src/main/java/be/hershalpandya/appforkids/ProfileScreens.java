@@ -34,7 +34,7 @@ final class ProfileScreens {
 
   void renderChooser(LinearLayout content) {
     host.speakers()
-        .add(views.heading(content, context.getString(R.string.who_plays), 42), "who-plays");
+        .add(views.title(content, context.getString(R.string.who_plays), 42), "who-plays");
     views.body(content, context.getString(R.string.profiles_on_device));
     if (host.localData().profilesDamaged()) {
       views.body(content, context.getString(R.string.profiles_unreadable));
@@ -164,7 +164,7 @@ final class ProfileScreens {
   }
 
   void renderAvatarPicker(LinearLayout content) {
-    views.heading(content, context.getString(R.string.choose_avatar), 38);
+    views.title(content, context.getString(R.string.choose_avatar), 38);
     LocalData.Child current = host.selectedChild();
     int columns = views.wideScreen() ? 4 : 3;
     int gap = views.dp(12);

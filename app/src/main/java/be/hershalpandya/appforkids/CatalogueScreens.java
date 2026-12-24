@@ -79,7 +79,7 @@ final class CatalogueScreens {
       titleRow.setOrientation(LinearLayout.HORIZONTAL);
       titleRow.setGravity(Gravity.CENTER_VERTICAL);
       titleRow.setBaselineAligned(false);
-      TextView heading = views.heading(titleRow, context.getString(R.string.games), 38);
+      TextView heading = views.title(titleRow, context.getString(R.string.games), 38);
       LinearLayout.LayoutParams headingParams = new LinearLayout.LayoutParams(-2, -2);
       headingParams.setMarginEnd(views.dp(12));
       heading.setLayoutParams(headingParams);
@@ -95,7 +95,7 @@ final class CatalogueScreens {
       host.speakers().add(heading, "games");
       host.speakers().add(filtersButton, "filters");
     } else {
-      host.speakers().add(views.heading(content, context.getString(R.string.games), 38), "games");
+      host.speakers().add(views.title(content, context.getString(R.string.games), 38), "games");
       host.speakers()
           .add(
               views.button(
@@ -186,7 +186,7 @@ final class CatalogueScreens {
           openSeriesId = null;
           host.show(Screen.CATALOGUE);
         });
-    views.heading(content, series.title(), 38);
+    views.title(content, series.title(), 38);
     if (!series.description().isEmpty()) {
       views.body(content, series.description());
     }
@@ -488,7 +488,7 @@ final class CatalogueScreens {
     switch (host.screen()) {
       case FILTERS:
         host.speakers()
-            .add(views.heading(content, context.getString(R.string.filters), 38), "filters");
+            .add(views.title(content, context.getString(R.string.filters), 38), "filters");
         filterButton(
             content,
             Facet.YEAR,
@@ -525,7 +525,7 @@ final class CatalogueScreens {
         BoardChrome.addCatalogueButton(context, host, views, content);
         break;
       case FILTER_YEAR:
-        host.speakers().add(views.heading(content, context.getString(R.string.year), 38), "year");
+        host.speakers().add(views.title(content, context.getString(R.string.year), 38), "year");
         filterChoices(
             content,
             Facet.YEAR,
@@ -535,7 +535,7 @@ final class CatalogueScreens {
         break;
       case FILTER_SUBJECT:
         host.speakers()
-            .add(views.heading(content, context.getString(R.string.subject), 38), "subject");
+            .add(views.title(content, context.getString(R.string.subject), 38), "subject");
         filterChoices(
             content,
             Facet.SUBJECT,
@@ -546,7 +546,7 @@ final class CatalogueScreens {
             option -> Symbols.forSubject(option.id()));
         break;
       case FILTER_TOPIC:
-        host.speakers().add(views.heading(content, context.getString(R.string.topic), 38), "topic");
+        host.speakers().add(views.title(content, context.getString(R.string.topic), 38), "topic");
         filterChoices(
             content,
             Facet.TOPIC,

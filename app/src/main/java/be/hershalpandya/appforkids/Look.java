@@ -17,7 +17,9 @@ final class Look {
       new Palette(
           0xffffe9d9,
           0xfffff9f3,
-          0xfffffdf9,
+          // Information inside a panel: a soft tint rather than an outline, so it never looks
+          // tappable.
+          0xfffcefdc,
           0xff46323f,
           0xff46323f,
           // Mint like the snail, not red-orange (parent, 29 November).

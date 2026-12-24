@@ -52,13 +52,13 @@ final class SortingBoard {
     // The cards and baskets on one side; the chosen card, feedback and the way out on the other.
     Views.Panes panes = views.panes(content, 2, 3);
     LinearLayout status = panes.start;
-    views.heading(status, host.game().title, 22);
+    views.title(status, host.game().title, 22);
     progress = views.body(status, "");
     views.body(panes.end, context.getString(R.string.sort_steps));
     selection = views.body(panes.end, "");
 
     points = new PointsCard(context, views, status);
-    views.heading(panes.end, context.getString(R.string.items_to_sort), 20);
+    views.title(panes.end, context.getString(R.string.items_to_sort), 20);
     List<GameDefinition.Item> items = sorting.items();
     itemTiles = new Button[items.size()];
     int perRow = views.wideScreen() ? 3 : 2;
@@ -90,7 +90,7 @@ final class SortingBoard {
         context.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE
             ? panes.end
             : views.card(panes.end, c.surface());
-    views.heading(basketArea, context.getString(R.string.baskets), 20);
+    views.title(basketArea, context.getString(R.string.baskets), 20);
     LinearLayout basketRow = tileRow(basketArea);
     basketTiles = new Button[baskets.size()];
     basketContents = new LinearLayout[baskets.size()];
@@ -185,6 +185,7 @@ final class SortingBoard {
   }
 
   private void refresh() {
+    gameScreens.refreshTrail();
     int selected = sorting.selected();
     boolean complete = sorting.isComplete();
     List<GameDefinition.Item> items = sorting.items();

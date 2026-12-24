@@ -19,6 +19,9 @@ final class GameScreens {
   private final Pictures pictures;
   private final Look.Palette c = Look.COLORS;
 
+  /** The current round's trail; each drawing of the round screen makes a new one. */
+  private TrailView trail;
+
   GameScreens(Context context, ScreenHost host, Views views, Pictures pictures) {
     this.context = context;
     this.host = host;
@@ -30,8 +33,7 @@ final class GameScreens {
     Views.Panes instructions = views.panes(content, 3, 2);
     host.speakers()
         .add(
-            views.heading(instructions.start, host.game().title, 38),
-            ClipKeys.title(host.game().id));
+            views.title(instructions.start, host.game().title, 38), ClipKeys.title(host.game().id));
     if (host.game().story != null) storyLine(instructions.start, host.game().story.intro(), false);
     LinearLayout example = views.card(instructions.start, c.task());
     host.speakers()
@@ -57,6 +59,9 @@ final class GameScreens {
   }
 
   void renderRoundScreen(LinearLayout content, boolean fresh) {
+    trail = new TrailView(context, views, pictures.get(Look.mascot(false)));
+    views.add(content, trail, 0);
+    refreshTrail();
     if (host.game().type == GameDefinition.Type.MATCHING) {
       new MatchingBoard(context, host, views, this, content);
     } else if (host.game().type == GameDefinition.Type.SORTING) {
@@ -68,6 +73,11 @@ final class GameScreens {
     }
   }
 
+  /** Moves the snail to the last question, pair or card done. A board calls it after each move. */
+  void refreshTrail() {
+    trail.show(host.round());
+  }
+
   void renderComplete(LinearLayout content) {
     Views.Panes complete = views.panes(content, 1, 1);
     int actionSize =
@@ -77,7 +87,7 @@ final class GameScreens {
             : 26;
     host.speakers()
         .add(
-            views.heading(
+            views.title(
                 complete.start, context.getString(R.string.game_over), actionSize == 16 ? 26 : 42),
             ClipKeys.GAME_OVER);
     present(

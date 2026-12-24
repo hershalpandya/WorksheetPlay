@@ -20,6 +20,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import androidx.core.content.res.ResourcesCompat;
 
 /** The shared view toolkit: text, buttons, cards, panes and read-aloud marks in the app's look. */
 final class Views {
@@ -113,6 +114,8 @@ final class Views {
     row.setOrientation(LinearLayout.HORIZONTAL);
     row.setBaselineAligned(false);
     add(content, row, 0);
+    // A game page is as tall as the screen, so its panels are too; longer ones scroll.
+    ((LinearLayout.LayoutParams) row.getLayoutParams()).weight = 1;
     return new Panes(pane(row, startWeight, 28), pane(row, endWeight, 0));
   }
 
@@ -120,9 +123,9 @@ final class Views {
   LinearLayout pane(LinearLayout row, float weight, int endMargin) {
     LinearLayout pane = new LinearLayout(activity);
     pane.setOrientation(LinearLayout.VERTICAL);
-    pane.setBackground(raised(c.surface(), c.edge(), Look.RADIUS + 8, 4, 2));
+    pane.setBackground(outlined(c.surface(), c.edge(), Look.RADIUS + 8, 2));
     pane.setPadding(dp(22), dp(14), dp(22), dp(26));
-    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, weight);
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -1, weight);
     params.setMarginEnd(dp(endMargin));
     row.addView(pane, params);
     return pane;
@@ -201,10 +204,14 @@ final class Views {
     return speaker;
   }
 
+  /**
+   * Information, never a control: it lies flat, because only things to tap stand up. On the
+   * backdrop it has an outline (R2); inside a panel its colour is enough.
+   */
   LinearLayout card(LinearLayout parent, int color) {
     LinearLayout card = new LinearLayout(activity);
     card.setOrientation(LinearLayout.VERTICAL);
-    card.setBackground(raised(color, c.edge(), Look.RADIUS + 4, 4, 2));
+    card.setBackground(outlined(color, c.edge(), Look.RADIUS + 4, parent == pageRoot ? 2 : 0));
     card.setPadding(dp(18), dp(12), dp(18), dp(18));
     add(parent, card, 14);
     return card;
@@ -242,6 +249,18 @@ final class Views {
     return shape;
   }
 
+  /** A flat panel, with a {@code stroke} dp outline when it is above 0. */
+  GradientDrawable outlined(int face, int edge, int radius, int stroke) {
+    GradientDrawable shape = rounded(face, radius);
+    if (stroke > 0) shape.setStroke(dp(stroke), edge);
+    return shape;
+  }
+
+  /** Empty space that takes the height left over, so what follows sits at the panel's end. */
+  void spacer(LinearLayout parent) {
+    parent.addView(new View(activity), new LinearLayout.LayoutParams(0, 0, 1));
+  }
+
   /** Pressed, or not tappable yet: the face lies flat on the page, its rim hidden. */
   Drawable flat(int face, int rim, int radius, int depth, int stroke) {
     GradientDrawable top = rounded(face, radius);
@@ -249,6 +268,27 @@ final class Views {
     LayerDrawable shape = new LayerDrawable(new Drawable[] {top});
     shape.setLayerInset(0, 0, dp(depth), 0, 0);
     return shape;
+  }
+
+  /**
+   * A screen's, game's or panel's title, in the rounded display face. Words the child reads as part
+   * of a task, such as a question, use {@link #heading} and keep the plain face.
+   */
+  TextView title(LinearLayout parent, String label, int size) {
+    TextView title = heading(parent, label, size);
+    title.setTypeface(displayFace());
+    return title;
+  }
+
+  /** Baloo 2 Bold, or the system's bold if a device cannot load it. */
+  Typeface displayFace() {
+    try {
+      Typeface face = ResourcesCompat.getFont(activity, R.font.baloo2_bold);
+      if (face != null) return face;
+    } catch (android.content.res.Resources.NotFoundException ignored) {
+      // Shown in the system's bold.
+    }
+    return Typeface.DEFAULT_BOLD;
   }
 
   TextView heading(LinearLayout parent, String label, int size) {

@@ -40,7 +40,7 @@ final class MatchingBoard {
     // The words on one side; what the child chose, feedback and the way out on the other.
     Views.Panes panes = views.panes(content, 2, 3);
     LinearLayout status = panes.start;
-    views.heading(status, host.game().title, 22);
+    views.title(status, host.game().title, 22);
     progress = views.body(status, "");
     selection = views.body(panes.end, "");
     // Read when it shows « Touche un mot à gauche. »; a chosen word has no clip.
@@ -121,6 +121,7 @@ final class MatchingBoard {
   }
 
   private void refresh() {
+    gameScreens.refreshTrail();
     int selected = boardRound.selected();
     boolean complete = boardRound.isComplete();
     progress.setText(
