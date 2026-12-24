@@ -291,12 +291,13 @@ def measure_scale(fact: dict[str, Any], root: ET.Element) -> Report:
     if per_unit <= 0 or worst > 0.05:
         problems.append(f"{group}: ticks are not evenly spaced ({worst:.3f} px off)")
     labels = {label.get("data-value", ""): label for label in marked(root, "data-at", group)}
+    unknown = fact.get("unknown", [])
     if sorted(labels, key=Fraction) != sorted(fact["labels"], key=Fraction):
         problems.append(f"{group}: labels {sorted(labels)}, asked {fact['labels']}")
     for value, label in labels.items():
         if value in ticks and abs(float(label.get("x", 0)) - ticks[value][0]) > 0.01:
             problems.append(f"{group}: the label {value} is not under its tick")
-        if (label.text or "").strip() != value:
+        if (label.text or "").strip() != ("?" if value in unknown else value):
             problems.append(f"{group}: the label at {value} reads {label.text!r}")
     return problems
 
@@ -438,6 +439,251 @@ def measure_table(fact: dict[str, Any], root: ET.Element) -> Report:
     return problems
 
 
+def points_of(element: ET.Element) -> list[tuple[float, float]]:
+    values = numbers_in(element.get("d", ""))
+    return list(zip(values[::2], values[1::2], strict=True))
+
+
+def centre(points: list[tuple[float, float]]) -> tuple[float, float]:
+    """The middle of the box round the points."""
+    xs, ys = [x for x, _ in points], [y for _, y in points]
+    return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+
+
+def box(element: ET.Element) -> tuple[float, float, float, float]:
+    x, y, wide, high = (float(element.get(key, 0)) for key in ("x", "y", "width", "height"))
+    return x, y, x + wide, y + high
+
+
+def inside(point: tuple[float, float], element: ET.Element) -> bool:
+    left, top, right, bottom = box(element)
+    return left < point[0] < right and top < point[1] < bottom
+
+
+def one(root: ET.Element, attribute: str, value: str) -> ET.Element:
+    found = marked(root, attribute, value)
+    if len(found) != 1:
+        raise ValueError(f"{len(found)} elements marked {attribute}={value}, not 1")
+    return found[0]
+
+
+def text_of(element: ET.Element) -> str:
+    return "".join(element.itertext()).strip()
+
+
+def measure_jumps(fact: dict[str, Any], root: ET.Element) -> Report:
+    """Each arrow leaves the tick of its first value and lands, head first, on the tick of its
+    second, above the line, its label over it; the starting dot sits on its tick."""
+    group = fact["group"]
+    ticks = {t.get("data-value", ""): line_ends(t)[0] for t in marked(root, "data-tick", group)}
+    arcs = [a for a in marked(root, "data-jump") if a.get("data-jump", "").startswith(f"{group}:")]
+    if len(arcs) != len(fact["jumps"]):
+        return [f"{group}: {len(arcs)} jumps drawn, {len(fact['jumps'])} asked"]
+    problems = []
+    for index, jump in enumerate(fact["jumps"]):
+        key = f"{group}:{index}"
+        name = f"{group}: the jump from {jump['from']} to {jump['to']}"
+        x0, y0, cx, cy, x1, y1 = numbers_in(one(root, "data-jump", key).get("d", ""))
+        head = points_of(one(root, "data-head-of", key))
+        tip, back = head[0], centre(head[1:])
+        way = "forward" if x1 > x0 else "backward"
+        print(
+            f"  {name}: drawn {way}, ends {x0 - ticks[jump['from']]:+.3f} and"
+            f" {x1 - ticks[jump['to']]:+.3f} px from their ticks"
+        )
+        if abs(x0 - ticks[jump["from"]]) > 0.5 or abs(x1 - ticks[jump["to"]]) > 0.5:
+            problems.append(f"{name} does not start and land on those ticks")
+        if not (cy < y0 and cy < y1):
+            problems.append(f"{name} does not curve above the line")
+        if abs(tip[0] - x1) > 0.5 or abs(tip[1] - y1) > 12 or back[1] >= tip[1]:
+            problems.append(f"{name} has no arrow head landing at its end")
+        labels = marked(root, "data-jump-label", key)
+        read = text_of(labels[0]) if len(labels) == 1 else None
+        if len(labels) > 1 or read != jump["label"]:
+            problems.append(f"{name} reads {read!r}, asked {jump['label']!r}")
+        elif labels:
+            x, y = float(labels[0].get("x", 0)), float(labels[0].get("y", 0))
+            if not (min(x0, x1) <= x <= max(x0, x1) and y < (y0 + cy) / 2):
+                problems.append(f"{name}: its label is not above it")
+    dots = marked(root, "data-start", group)
+    if fact["start"] is None:
+        problems += [f"{group}: a starting dot nobody asked"] if dots else []
+    elif len(dots) != 1 or abs(float(dots[0].get("cx", 0)) - ticks[fact["start"]]) > 0.5:
+        problems.append(f"{group}: the dot is not on {fact['start']}")
+    return problems
+
+
+def measure_fingers(fact: dict[str, Any], root: ET.Element) -> Report:
+    """Five fingers: a raised one lies mostly off the palm and a folded one mostly on it, the
+    thumb on the asked side, and each cross on its own raised finger."""
+    group = fact["group"]
+    palm = one(root, "data-palm", group)
+    fingers = marked(root, "data-finger", group)
+    if sorted(f.get("data-digit", "") for f in fingers) != list("01234"):
+        return [f"{group}: {len(fingers)} fingers drawn, 5 asked"]
+    areas = Areas(root)
+    raised, problems = [], []
+    for finger in fingers:
+        alone = areas.visible([finger], 1)[0]
+        off = areas.visible([finger, palm], 1)[0] / (alone or 1)
+        # Drawn, a raised finger is at least 60% off the palm and a folded one at most 15%.
+        if off > 0.45:
+            raised.append(finger)
+        elif off > 0.3:
+            problems.append(f"{group}: a finger is neither raised nor folded ({off:.0%} off)")
+    thumb = next(f for f in fingers if f.get("data-digit") == "0")
+    others = [centre(points_of(f))[0] for f in fingers if f is not thumb]
+    side = "left" if centre(points_of(thumb))[0] < sum(others) / 4 else "right"
+    taken = []
+    for mark in marked(root, "data-cross", group):
+        x, y = centre(points_of(mark))
+        hit = [f for f in raised if covers(areas, f, x, y)]
+        if len(hit) != 1:
+            problems.append(f"{group}: a cross is not on one raised finger")
+        taken += hit
+    print(f"  {group}: {len(raised)} fingers raised, {len(taken)} crossed, thumb on the {side}")
+    if len(raised) != fact["raised"]:
+        problems.append(f"{group}: {len(raised)} fingers raised, {fact['raised']} asked")
+    if len(taken) != fact["taken"] or len(set(map(id, taken))) != len(taken):
+        problems.append(f"{group}: {len(taken)} fingers crossed, {fact['taken']} asked")
+    if side != fact["side"]:
+        problems.append(f"{group}: the thumb is on the {side}, asked {fact['side']}")
+    return problems
+
+
+def covers(areas: Areas, element: ET.Element, x: float, y: float) -> bool:
+    """Whether the element's flat shape covers the point."""
+    root = areas.root
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{root.get("width")}"'
+        f' height="{root.get("height")}">{areas.wrapped(element, (0, 0, 0))}</svg>'
+    )
+    flat = raster(svg)
+    spot = (round(x), round(y))
+    on_canvas = 0 <= spot[0] < flat.width and 0 <= spot[1] < flat.height
+    return on_canvas and bool(flat.getpixel(spot)[3] > 127)
+
+
+def measure_crossed(fact: dict[str, Any], root: ET.Element) -> Report:
+    """The asked number of blocks of one kind crossed out, one cross to a block."""
+    group, asked = fact["group"], fact["count"]
+    hit: list[int] = []
+    problems = []
+    for name in (group, f"{group}-added"):
+        blocks = marked(root, "data-count", name)
+        for mark in marked(root, "data-cross", name):
+            spot = centre(points_of(mark))
+            under = [id(b) for b in blocks if inside(spot, b)]
+            if len(under) != 1:
+                problems.append(f"{group}: a cross is not on one block")
+            hit += under
+    print(f"  {group}: {len(set(hit))} crossed out")
+    if len(hit) != asked or len(set(hit)) != asked:
+        problems.append(f"{group}: {len(set(hit))} crossed out, {asked} asked")
+    return problems
+
+
+def measure_exchange(fact: dict[str, Any], root: ET.Element) -> Report:
+    """The ring holds the ten and not the one, and the arrow runs the asked way between them."""
+    group = fact["group"]
+    ring = one(root, "data-ring", group)
+    ten = marked(root, "data-count", f"{group}-ten")
+    single = one(root, "data-count", f"{group}-one")
+    middles = [centre([box(e)[:2], box(e)[2:]]) for e in ten]
+    held = sum(inside(m, ring) for m in middles)
+    lone = centre([box(single)[:2], box(single)[2:]])
+    x0, _, x1, _ = line_ends(one(root, "data-arrow", group))
+    tip = points_of(one(root, "data-head-of", group))[0]
+    ring_x = centre([box(ring)[:2], box(ring)[2:]])[0]
+    source, target = (lone[0], ring_x) if fact["reverse"] else (ring_x, lone[0])
+    print(f"  {group}: {held} in the ring; the arrow runs from {x0:g} to {tip[0]:g}")
+    problems = []
+    if len(ten) != 10 or held != 10 or inside(lone, ring):
+        problems.append(f"{group}: the ring does not hold just the ten")
+    between = min(source, target) < x0 < x1 < max(source, target)
+    if not (between and x0 < tip[0] and source < target and tip[0] >= x1):
+        problems.append(f"{group}: the arrow does not run from the first side to the second")
+    return problems
+
+
+def measure_columns(fact: dict[str, Any], root: ET.Element) -> Report:
+    """Every digit reads as asked, in its column under its heading; strikes cross the asked top
+    digits; and a result showing every digit is a stated worked step."""
+    group, count = fact["group"], len(fact["heads"])
+    heads = sorted(marked(root, "data-head", group), key=lambda e: float(e.get("x", 0)))
+    if [text_of(h) for h in heads] != fact["heads"]:
+        return [f"{group}: headings {[text_of(h) for h in heads]}, asked {fact['heads']}"]
+    xs = [float(h.get("x", 0)) for h in heads]
+    places = {
+        e.get("data-place", ""): e
+        for e in root.iter()
+        if e.get("data-place") is not None
+        and group in (e.get("data-given"), e.get("data-step"), e.get("data-result"))
+    }
+    asked: dict[str, str] = {}
+    for k, place in enumerate(fact["heads"]):
+        for line, text in enumerate([*fact["rows"], fact["result"]]):
+            if text[k] != " ":
+                asked[f"{line},{k}"] = text[k]
+        mark = fact["carries"].get(place) or fact["struck"].get(place)
+        if mark:
+            asked[f"m,{k}"] = mark
+        if place in fact["tens"]:
+            asked[f"t,{k}"] = "1"
+    read = {key: text_of(e) for key, e in places.items()}
+    problems = []
+    if read != asked:
+        wrong = sorted(k for k in {*read, *asked} if read.get(k) != asked.get(k))
+        problems.append(f"{group}: cells {wrong} do not read as asked")
+    for key, element in places.items():
+        at, col = key.split(",")
+        x, y = float(element.get("x", 0)), float(element.get("y", 0))
+        column = xs[int(col)]
+        if at == "t":
+            if not column - 80 < x < column - 20:
+                problems.append(f"{group}: the borrowed ten is not before its digit")
+        elif abs(x - column) > 0.5:
+            problems.append(f"{group}: cell {key} is not in its column")
+        heights = [
+            float(places[f"{n},{count - 1}"].get("y", 0))
+            for n in (0, 1)
+            if f"{n},{count - 1}" in places
+        ]
+        if at == "m" and heights and y >= min(heights) - 60:
+            problems.append(f"{group}: the small digit is not above its column")
+    struck = []
+    for k, place in enumerate(fact["heads"]):
+        lines = marked(root, "data-strike", f"{group}:{k}")
+        if not lines:
+            continue
+        struck.append(place)
+        x0, y0, x1, y1 = line_ends(lines[0])
+        digit = places.get(f"0,{k}")
+        if digit is None:
+            problems.append(f"{group}: a strike with no digit under it")
+            continue
+        x, y = float(digit.get("x", 0)), float(digit.get("y", 0))
+        along = (x - x0) / ((x1 - x0) or 1)
+        if not (0.2 < along < 0.8 and abs(y0 + along * (y1 - y0) - y) < 30):
+            problems.append(f"{group}: the strike misses the {place} digit")
+    if struck != [p for p in fact["heads"] if p in fact["struck"]]:
+        problems.append(f"{group}: struck {struck}, asked {sorted(fact['struck'])}")
+    top, low, shown = (
+        "".join(read.get(f"{line},{k}", " ") for k in range(count)) for line in range(3)
+    )
+    total = int(top) + int(low) if fact["sign"] == "+" else int(top) - int(low)
+    signs = [text_of(e) for e in marked(root, "data-sign", group)]
+    if signs != [fact["sign"]]:
+        problems.append(f"{group}: signs {signs}, asked {fact['sign']}")
+    if not fact["worked"] and all(c.isdigit() for c in shown[-len(str(total)) :]):
+        problems.append(f"{group}: the whole result is shown")
+    print(
+        f"  {group}: {top.strip()} {fact['sign']} {low.strip()}, result cells {shown!r},"
+        f" struck {', '.join(struck) or 'none'}"
+    )
+    return problems
+
+
 MEASURERS: dict[str, Callable[[dict[str, Any], ET.Element], Report]] = {
     "parts": measure_parts,
     "count": measure_count,
@@ -452,6 +698,11 @@ MEASURERS: dict[str, Callable[[dict[str, Any], ET.Element], Report]] = {
     "polygon": measure_polygon,
     "bars": measure_bars,
     "table": measure_table,
+    "jumps": measure_jumps,
+    "fingers": measure_fingers,
+    "crossed": measure_crossed,
+    "exchange": measure_exchange,
+    "columns": measure_columns,
 }
 
 
@@ -460,25 +711,55 @@ def plain(text: str) -> str:
 
 
 def measure_labels(root: ET.Element, answer: str | None) -> Report:
-    """Every label is digits or simple symbols in the bundled font, and none but a scale's, a clock's tags, a full dial's or a digital display's
-    spells the answer."""
+    """Every label is digits or simple symbols in the bundled font (C, D or U for a column's
+    heading), and none gives the answer away. A scale's labels, a clock's tags, a full dial, a
+    digital display, and a column calculation's own numbers may hold it: reading them is the
+    task, or they are what the question states."""
     problems = []
     texts = [element for element in root.iter() if element.tag.split("}")[-1] == "text"]
+    asked = None if answer is None else plain(answer)
+    # A ? shows where the answer goes, so a carried or borrowed 1 elsewhere does not give it.
+    placed = any(text_of(t) == "?" for t in texts)
+    rows: dict[str, list[ET.Element]] = {}
     for text in texts:
         content = "".join(text.itertext())
-        if not LABEL.fullmatch(content):
+        if text.get("data-head") is not None:
+            if content not in ("C", "D", "U"):
+                problems.append(f"the heading {content!r} is not C, D or U")
+        elif not LABEL.fullmatch(content):
             problems.append(f"the label {content!r} has more than digits and symbols")
         if text.get("font-family") != FONT_FAMILY:
             problems.append(f"the label {content!r} is not in the bundled font")
+        row = text.get("data-row")
+        if row is not None:
+            rows.setdefault(row, []).append(text)
         # A scale's labels list every value on it, a clock's tags list every clock, a full dial
         # lists all 12 hours and a digital display is what is read: reading them is the task, so
-        # they may include the answer. A free label never spells it.
+        # they may include the answer. Labels picked one by one are free labels. A free label
+        # never spells it.
         read_task = any(
             text.get(mark) is not None
-            for mark in ("data-at", "data-tag", "data-face", "data-reads")
-        )
-        if answer is not None and not read_task and plain(content) == plain(answer):
+            for mark in (
+                "data-at",
+                "data-tag",
+                "data-face",
+                "data-reads",
+                "data-head",
+                "data-given",
+            )
+        ) and (text.get("data-picked") is None)
+        if text.get("data-step") is not None:
+            read_task = placed
+        said = plain(content)
+        if text.get("data-jump-label") is not None:
+            said = said if said == asked else said.lstrip("+-")
+        if asked is not None and not read_task and said == asked:
             problems.append(f"the label {content!r} gives the answer away")
+    for cells in rows.values():
+        cells.sort(key=lambda e: float(e.get("x", 0)))
+        whole_row = "".join(text_of(e) for e in cells)
+        if len(cells) > 1 and asked is not None and plain(whole_row) == asked:
+            problems.append(f"the result row {whole_row!r} gives the answer away")
     if texts:
         print(f"  labels: {', '.join(''.join(t.itertext()) for t in texts)}")
     return problems

@@ -1432,16 +1432,124 @@ def strip(
 
 
 CUBE = "#f6b26b"
+ADDED = "#8ec5f0"  # the second addend
+CUBE_EDGES = {ADDED: "#4f8cc0"}
+CROSS = "#d8343f"
+ARC = "#e8604a"
 
 
-def cube(clay: Clay, x: float, y: float, size: float, **marks: str) -> dw.Group:
+def arrow_head(x: float, y: float, dx: float, dy: float, size: float, **marks: str) -> dw.Path:
+    """A solid arrow head with its tip at (x, y), pointing along (dx, dy). The path starts at
+    the tip."""
+    length = math.hypot(dx, dy)
+    ux, uy = dx / length, dy / length
+    bx, by = x - ux * size, y - uy * size
+    points = [(x, y), (bx - uy * size * 0.6, by + ux * size * 0.6)]
+    points.append((bx + uy * size * 0.6, by - ux * size * 0.6))
+    d = "M" + " L".join(f"{number(px)},{number(py)}" for px, py in points) + " Z"
+    return dw.Path(d, fill=ARC, stroke=ARC, stroke_width=4, stroke_linejoin="round", **marks)
+
+
+def cube(clay: Clay, x: float, y: float, size: float, colour: str = CUBE, **marks: str) -> dw.Group:
+    edge = "#c4824a" if colour == CUBE else CUBE_EDGES[colour]
     piece = dw.Group(filter=clay(size * 0.12, seed=6, grain=0.4, relief=0.7))
     piece.append(
         dw.Rectangle(
-            x, y, size, size, rx=size * 0.08, fill=CUBE, stroke="#c4824a", stroke_width=3, **marks
+            x, y, size, size, rx=size * 0.08, fill=colour, stroke=edge, stroke_width=3, **marks
         )
     )
     return piece
+
+
+def cross(x: float, y: float, reach: float, width: float, **marks: str) -> list[Any]:
+    """A red cross on a white edge, centred on (x, y): this one is taken away."""
+    a, b = number(x - reach), number(x + reach)
+    c, d = number(y - reach), number(y + reach)
+    path = f"M{a},{c} L{b},{d} M{b},{c} L{a},{d}"
+    return [
+        dw.Path(path, stroke="#ffffff", stroke_width=width * 1.8, stroke_linecap="round"),
+        dw.Path(path, stroke=CROSS, stroke_width=width, stroke_linecap="round", **marks),
+    ]
+
+
+def flat(picture: Picture, x: float, y: float, size: float, name: str, colour: str) -> None:
+    """A hundred: ten by ten cubes pressed into one clay slab, its top left corner at (x, y)."""
+    edge = "#c4824a" if colour == CUBE else CUBE_EDGES[colour]
+    side = 10 * size
+    picture.add(shadow(x + side / 2 + 8, y + side + 2, side * 0.52, 9, 0.18))
+    picture.add(
+        dw.Rectangle(
+            x - 3, y - 3, side + 6, side + 6, rx=8, fill=edge, data_count=name.split(":")[0]
+        )
+    )
+    slab = dw.Group(filter=picture.clay(size * 0.14, seed=6, grain=0.3, relief=0.6))
+    for row in range(10):
+        for column in range(10):
+            slab.append(
+                dw.Rectangle(
+                    x + column * size,
+                    y + row * size,
+                    size,
+                    size,
+                    fill=colour,
+                    stroke=edge,
+                    stroke_width=2.5,
+                    data_part=f"flat-{name.split(':')[1]}",
+                    data_shaded="0",
+                )
+            )
+    picture.add(slab)
+    picture.fact("parts", group=f"flat-{name.split(':')[1]}", parts=100, shaded=None)
+
+
+def _blocks(
+    hundreds: int,
+    tens: int,
+    ones: int,
+    added: tuple[int, int, int],
+    crossed: tuple[int, int, int],
+    size: float | None,
+    row: int | None,
+) -> tuple[tuple[int, int, int], int, int, float]:
+    """The checked totals of a `base_ten` picture, its rows of flats and loose cubes per row
+    (0 for the pairs), and its cube size."""
+    for what, value, high in zip(
+        ("hundreds", "tens", "ones"), (hundreds, tens, ones), (9, 9, 18), strict=True
+    ):
+        whole(value, what, 0, high)
+    for what, value in zip(("hundreds", "tens", "ones"), added, strict=True):
+        whole(value, f"added {what}", 0, 9)
+    totals = (hundreds + added[0], tens + added[1], ones + added[2])
+    whole(totals[0], "hundreds in all", 0, 9)
+    whole(totals[1], "tens in all", 0, 18)
+    whole(totals[2], "ones in all", 0, 18)
+    for what, value, high in zip(("hundreds", "tens", "ones"), crossed, totals, strict=True):
+        whole(value, f"crossed {what}", 0, high)
+    if row not in (None, 5, 10):
+        raise DiagramError("loose cubes stand in rows of 5 or 10")
+    if row is None and (totals[2] > 9 or any(added)):
+        row = 5
+    flat_rows = 1 if totals[0] <= 2 else 2 if totals[0] <= 6 else 3
+    if size is None:
+        size = (54, 30, 20)[flat_rows - 1]  # flats fit above y = 640
+    return totals, flat_rows, row or 0, size
+
+
+def base_ten_width(
+    tens: int,
+    ones: int,
+    size: float | None = None,
+    hundreds: int = 0,
+    added: tuple[int, int, int] = (0, 0, 0),
+    row: int | None = None,
+) -> float:
+    """The picture width `base_ten` needs from x = 40."""
+    totals, flat_rows, row, size = _blocks(hundreds, tens, ones, added, (0, 0, 0), size, row)
+    gap = size * 0.7
+    across = math.ceil(totals[0] / flat_rows)
+    width = across * (10 * size + gap) + gap * bool(across) + totals[1] * (size + gap) + gap * 0.8
+    columns = min(row, totals[2]) if row else min(2, totals[2])
+    return math.ceil(width + columns * (size + gap * 0.5) + 80)
 
 
 def base_ten(
@@ -1450,18 +1558,45 @@ def base_ten(
     bottom: float,
     tens: int,
     ones: int,
-    size: float = 54,
+    size: float | None = None,
+    hundreds: int = 0,
+    added: tuple[int, int, int] = (0, 0, 0),
+    crossed: tuple[int, int, int] = (0, 0, 0),
+    row: int | None = None,
 ) -> None:
-    """Base-ten blocks standing on the line y = bottom from x: `tens` rods of ten cubes, then
-    `ones` loose cubes the same size, in pairs. Records `count` facts for the rods and the cubes,
-    and a `parts` fact for each rod's ten equal cubes."""
-    whole(tens, "tens", 0, 9)
-    whole(ones, "ones", 0, 9)
+    """Base-ten blocks standing on the line y = bottom from x: `hundreds` flats of ten by ten
+    cubes (in one to three rows, so each shows whole), `tens` rods of ten cubes, then `ones` loose
+    cubes, all of one size. Loose cubes stand in pairs, or with `row` 5 or 10 in rows of that many
+    (rows of 5 by default past nine, for carrying). `added` is (hundreds, tens, ones) of a second
+    addend, in a second colour after the first of each kind. `crossed` crosses out that many of
+    each kind, the last ones drawn, for taking away. Records `count` facts for each kind and
+    colour (`tens`, `tens-added`...), a `crossed` fact for each crossed kind, and a `parts` fact
+    for each rod and flat."""
+    totals, flat_rows, row, size = _blocks(hundreds, tens, ones, added, crossed, size, row)
     drawing, clay = picture.drawing, picture.clay
     gap = size * 0.7
-    for rod in range(tens):
+    marks: list[Any] = []
+    across = math.ceil(totals[0] / flat_rows)
+    between = round(gap)  # whole pixels, so a flat's hundred cubes measure equal
+    if across and bottom - flat_rows * 10 * size - (flat_rows - 1) * between < 4:
+        raise DiagramError("the flats do not fit above the bottom line: give a smaller size")
+    for k in range(totals[0]):
+        line, column = divmod(k, across)
+        left = x + column * (10 * size + between)
+        top = bottom - (flat_rows - line) * 10 * size - (flat_rows - 1 - line) * between
+        second = k >= hundreds
+        name = "hundreds-added" if second else "hundreds"
+        flat(picture, left, top, size, f"{name}:{k + 1}", ADDED if second else CUBE)
+        if k >= totals[0] - crossed[0]:
+            marks += cross(left + 5 * size, top + 5 * size, 3.6 * size, size * 0.6, data_cross=name)
+    if across:
+        x += across * (10 * size + between) + between  # a wider space before the rods
+    for rod in range(totals[1]):
         left = x + rod * (size + gap)
         top = bottom - 10 * size
+        second = rod >= tens
+        name = "tens-added" if second else "tens"
+        colour = ADDED if second else CUBE
         drawing.append(shadow(left + size / 2 + 8, bottom + 6, size * 0.7, 10, 0.18))
         drawing.append(
             dw.Rectangle(
@@ -1470,24 +1605,158 @@ def base_ten(
                 size + 8,
                 10 * size + 8,
                 rx=size * 0.12,
-                fill="#c4824a",
-                data_count="tens",
+                fill=CUBE_EDGES[ADDED] if second else "#c4824a",
+                data_count=name,
             )
         )
         for k in range(10):
             drawing.append(
-                cube(clay, left, top + k * size, size, data_part=f"rod-{rod + 1}", data_shaded="0")
+                cube(
+                    clay,
+                    left,
+                    top + k * size,
+                    size,
+                    colour,
+                    data_part=f"rod-{rod + 1}",
+                    data_shaded="0",
+                )
             )
         picture.fact("parts", group=f"rod-{rod + 1}", parts=10, shaded=None)
-    start = x + tens * (size + gap) + gap * 0.8
-    for one in range(ones):
-        column, row = one % 2, one // 2
-        left = start + column * (size + gap * 0.5)
-        top = bottom - (row + 1) * (size + gap * 0.5)
+        if rod >= totals[1] - crossed[1]:
+            marks += cross(
+                left + size / 2,
+                top + 5 * size,
+                size * 0.75,
+                size * 0.24,
+                data_cross=name,
+            )
+    start = x + totals[1] * (size + gap) + gap * 0.8
+    step = size + gap * 0.5
+    for one in range(totals[2]):
+        line, column = divmod(one, row or 2)
+        left = start + column * step
+        top = bottom - (line + 1) * step
+        second = one >= ones
+        name = "ones-added" if second else "ones"
         drawing.append(shadow(left + size / 2 + 6, top + size + 4, size * 0.5, 7, 0.14))
-        drawing.append(cube(clay, left, top, size, data_count="ones"))
-    picture.fact("count", group="tens", count=tens)
-    picture.fact("count", group="ones", count=ones)
+        drawing.append(cube(clay, left, top, size, ADDED if second else CUBE, data_count=name))
+        if one >= totals[2] - crossed[2]:
+            marks += cross(
+                left + size / 2, top + size / 2, size * 0.42, size * 0.17, data_cross=name
+            )
+    picture.add(*marks)
+    for kind, first, extra, gone in zip(
+        ("hundreds", "tens", "ones"), (hundreds, tens, ones), added, crossed, strict=True
+    ):
+        if kind != "hundreds" or first or extra:
+            picture.fact("count", group=kind, count=first)
+        if extra:
+            picture.fact("count", group=f"{kind}-added", count=extra)
+        if gone:
+            picture.fact("crossed", group=kind, count=gone)
+
+
+def exchange(
+    picture: Picture,
+    cx: float,
+    bottom: float,
+    unit: str = "ten",
+    reverse: bool = False,
+    group: str = "exchange",
+) -> None:
+    """Ten for one, standing on y = bottom around cx: ten loose cubes ringed, an arrow, and one
+    rod (`unit` "ten"), or ten rods ringed, an arrow and one flat (`unit` "hundred"), as in
+    carrying. With `reverse` the one comes first and the arrow leads to the ten, as in borrowing.
+    A picture 1200 wide fits either. Records `count` facts for the ten and the one, a `parts`
+    fact for each rod or flat, and an `exchange` fact: the ring holds the ten, and the arrow runs
+    from the one side to the other."""
+    if unit not in ("ten", "hundred"):
+        raise DiagramError("exchange a ten or a hundred")
+    drawing, clay = picture.drawing, picture.clay
+    size = 54 if unit == "ten" else 30
+    tall = 10 * size
+    if unit == "ten":
+        step = size + 26
+        ten_width = 2.0 * step - 26
+        ten_height = 5.0 * step - 26
+        one_width = float(size)
+    else:
+        step = size + 16
+        ten_width = 10.0 * step - 16
+        ten_height = float(tall)
+        one_width = float(tall)
+    pad, arrow = 28, 190
+    total = ten_width + 2 * pad + arrow + one_width + 40
+    left = round(cx - total / 2)
+    ten_left = left + (one_width + 40 + arrow if reverse else 0) + pad
+    one_left = left + (20 if reverse else ten_width + 2 * pad + arrow + 20)
+    ten_top = bottom - (tall + ten_height) / 2
+
+    def rod(x: float, name: str, data: str) -> None:
+        drawing.append(
+            dw.Rectangle(
+                x - 4,
+                bottom - tall - 4,
+                size + 8,
+                tall + 8,
+                rx=size * 0.12,
+                fill="#c4824a",
+                data_count=data,
+            )
+        )
+        for k in range(10):
+            drawing.append(
+                cube(clay, x, bottom - tall + k * size, size, data_part=name, data_shaded="0")
+            )
+        picture.fact("parts", group=name, parts=10, shaded=None)
+
+    for k in range(10):
+        if unit == "ten":
+            line, column = divmod(k, 2)
+            drawing.append(
+                cube(
+                    clay,
+                    ten_left + column * step,
+                    ten_top + line * step,
+                    size,
+                    data_count=f"{group}-ten",
+                )
+            )
+        else:
+            rod(ten_left + k * step, f"rod-{k + 1}", f"{group}-ten")
+    if unit == "ten":
+        rod(one_left, "rod-1", f"{group}-one")
+    else:
+        flat(picture, one_left, bottom - tall, size, f"{group}-one:1", CUBE)
+    drawing.append(
+        dw.Rectangle(
+            ten_left - pad,
+            (ten_top if unit == "ten" else bottom - tall) - pad,
+            ten_width + 2 * pad,
+            ten_height + 2 * pad,
+            rx=50,
+            fill="none",
+            stroke=ARC,
+            stroke_width=14,
+            data_ring=group,
+        )
+    )
+    a = left + (one_width + 50 if reverse else ten_width + 2 * pad + 30)
+    b = a + arrow - 50
+    y = bottom - tall / 2
+    drawing.append(
+        dw.Path(
+            f"M{number(a)},{number(y)} L{number(b)},{number(y)}",
+            stroke=ARC,
+            stroke_width=30,
+            stroke_linecap="round",
+            data_arrow=group,
+        )
+    )
+    drawing.append(arrow_head(b + 30, y, 1, 0, 66, data_head_of=group))
+    picture.fact("count", group=f"{group}-ten", count=10)
+    picture.fact("count", group=f"{group}-one", count=1)
+    picture.fact("exchange", group=group, reverse=reverse)
 
 
 def counters(
@@ -1628,6 +1897,7 @@ def polygon(
 
 # ---------------------------------------------------------------------------- charts and tables
 
+PLACE_COLOURS = {"C": "#f7b7c9", "D": "#a6dcc3", "U": "#ffe08a"}
 BAR_COLOURS = ("#7fd3b4", "#b9a6ee", "#ffd86e", "#f590b0", "#8ec5f0", "#f6b26b")
 
 
@@ -1708,6 +1978,7 @@ def table(
     group: str = "table",
 ) -> None:
     """A clay grid of equal cells, each holding the number or symbol in `cells` (empty for none).
+    A first row of the headings C, D, U makes a place-value table, each heading in its colour.
     Records a `parts` fact for the equal cells and a `table` fact for what each cell reads."""
     rows = len(cells)
     if not rows or any(len(row) != len(cells[0]) for row in cells):
@@ -1722,7 +1993,11 @@ def table(
                     top + r * height,
                     width,
                     height,
-                    fill="#fff4dc" if (r + c) % 2 else "#ffeccc",
+                    fill=PLACE_COLOURS[cells[0][c]]
+                    if r == 0 and cells[0][c] in PLACE_COLOURS
+                    else "#fff4dc"
+                    if (r + c) % 2
+                    else "#ffeccc",
                     stroke=CUT,
                     stroke_width=3,
                     data_part=group,
@@ -1741,6 +2016,534 @@ def table(
                     size=height * 0.5,
                     data_in=group,
                     data_cell=f"{r},{c}",
+                    **({"data_head": group} if r == 0 and text in PLACE_COLOURS else {}),
                 )
     picture.fact("parts", group=group, parts=rows * len(cells[0]), shaded=None)
     picture.fact("table", group=group, cells=[list(row) for row in cells])
+
+
+# ---------------------------------------------------------------------------- number lines
+
+
+def number_line(
+    picture: Picture,
+    start: int,
+    end: int,
+    step: int = 1,
+    minor: int | None = None,
+    labels: int | tuple[int, ...] | None = None,
+    unknown: tuple[int, ...] = (),
+    jumps: Sequence[tuple[int, int] | tuple[int, int, str]] = (),
+    mark: int | None = None,
+    x0: float = 110,
+    x1: float | None = None,
+    y: float = 460,
+    group: str = "line",
+) -> None:
+    """A number line from `start` at x0 to `end` at x1, with a long tick every `step` and a short
+    one every `minor`. `labels` writes every multiple of that number (every `step` by default),
+    or just the values in a tuple; the values in `unknown` read ? instead. Each jump
+    (from, to) or (from, to, label) is a curved arrow above the line, its label such as "+3",
+    "−10" or "?" over it. `mark` puts a dot on a starting value. Records a `scale` fact, and a
+    `jumps` fact for the arrows and the dot."""
+    minor = step if minor is None else minor
+    for value in (start, end, step, minor):
+        whole(value, "a number line's numbers", 0, 1000)
+    if not start < end or not minor or step % minor or (end - start) % minor:
+        raise DiagramError("the line runs in whole ticks from its start up to its end")
+    ticks = list(range(start, end + 1, minor))
+    picked = isinstance(labels, tuple)
+    if isinstance(labels, tuple):
+        written = sorted({*labels, *unknown})
+    else:
+        every = whole(step if labels is None else labels, "labels every", 1, 1000)
+        written = sorted({v for v in ticks if v % every == 0} | set(unknown))
+    ends = [value for jump in jumps for value in jump[:2]]
+    if any(value not in ticks for value in [*written, *ends, *([] if mark is None else [mark])]):
+        raise DiagramError("every label, jump end and mark sits on a tick")
+    x1 = picture.width - x0 if x1 is None else x1
+    unit = (x1 - x0) / (end - start)
+
+    def at(value: int) -> float:
+        return round(x0 + unit * (value - start), 3)
+
+    drawing, clay = picture.drawing, picture.clay
+    # A rounded bar, not a stroked line: a filter draws nothing on a box of no height.
+    line = dw.Group(filter=clay(6, seed=12, grain=0.2))
+    line.append(dw.Rectangle(x0 - 34, y - 7, x1 - x0 + 68, 14, rx=7, fill=INK))
+    drawing.append(line)
+    for value in ticks:
+        long = value % step == 0
+        drawing.append(
+            dw.Line(
+                at(value),
+                y - 28,
+                at(value),
+                y + (34 if long else 20),
+                stroke=INK,
+                stroke_width=10 if long else 5,
+                data_tick=group,
+                data_value=str(value),
+            )
+        )
+    # As large as the closest two labels allow.
+    room = [
+        (at(b) - at(a)) / (0.6 * (len(str(a)) + len(str(b))) / 2 + 0.25)
+        for a, b in zip(written, written[1:], strict=False)
+    ]
+    size = math.floor(min([92, *room]))
+    for value in written:
+        hidden = value in unknown
+        if hidden:
+            box = max(size * 1.1, 70)
+            drawing.append(
+                dw.Rectangle(
+                    at(value) - box / 2,
+                    y + 90 - box / 2,
+                    box,
+                    box,
+                    rx=14,
+                    fill="#ffe08a",
+                    stroke=CUT,
+                    stroke_width=4,
+                )
+            )
+        picture.label(
+            at(value),
+            y + 90,
+            "?" if hidden else str(value),
+            size=max(size, 64) if hidden else size,
+            data_at=group,
+            data_value=str(value),
+            **({"data_picked": group} if picked else {}),
+        )
+    if mark is not None:
+        drawing.append(
+            dw.Circle(at(mark), y, 24, fill="#7fd3b4", stroke=INK, stroke_width=6, data_start=group)
+        )
+    drawn = []
+    for index, jump in enumerate(jumps):
+        first, last = jump[0], jump[1]
+        text = jump[2] if len(jump) == 3 else None
+        if first == last:
+            raise DiagramError("a jump goes from one value to another")
+        a, b = at(first), at(last)
+        foot = y - 34
+        rise = max(70, min(230, abs(b - a) * 0.5))
+        middle, top = (a + b) / 2, foot - 2 * rise
+        head = max(34, min(56, abs(b - a) * 0.6))
+        arc = dw.Group(filter=clay(7, seed=4 + index, grain=0.2))
+        arc.append(
+            dw.Path(
+                f"M{number(a)},{number(foot)} Q{number(middle)},{number(top)}"
+                f" {number(b)},{number(foot)}",
+                fill="none",
+                stroke=ARC,
+                stroke_width=15,
+                data_jump=f"{group}:{index}",
+            )
+        )
+        arc.append(
+            arrow_head(b, foot + 8, b - middle, 2 * rise, head, data_head_of=f"{group}:{index}")
+        )
+        drawing.append(arc)
+        if text is not None:
+            # A label wider than its jump stands higher on every other jump, clear of the next.
+            tight = 0.62 * len(text) * 80 > abs(b - a)
+            picture.label(
+                middle,
+                foot - rise - (52 + 70 * (index % 2) if tight else 52),
+                text,
+                size=68 if tight else 80,
+                data_jump_label=f"{group}:{index}",
+            )
+        drawn.append({"from": str(first), "to": str(last), "label": text})
+    picture.fact(
+        "scale",
+        group=group,
+        ticks=[str(value) for value in ticks],
+        labels=[str(value) for value in written],
+        unknown=[str(value) for value in unknown],
+    )
+    if drawn or mark is not None:
+        picture.fact("jumps", group=group, jumps=drawn, start=None if mark is None else str(mark))
+
+
+# ---------------------------------------------------------------------------- hands
+
+SKIN = "#eeb58c"
+SKIN_FOLDED = "#e5a478"
+SKIN_GONE = "#f8ddc8"
+SKIN_EDGE = "#9a5a3c"
+SLEEVE = "#8fd6c4"
+HAND_WIDTH = 440  # the room one hand takes at size 1
+# Index to little finger, thumb on the left: where each starts, its width, length and lean.
+FINGERS = (
+    (-86, 60, 222, -5),
+    (-28, 62, 250, 0),
+    (31, 59, 232, 4),
+    (87, 52, 182, 11),
+)
+
+
+def capsule(
+    x0: float, y0: float, x1: float, y1: float, r0: float, r1: float
+) -> list[tuple[float, float]]:
+    """The outline of a finger: round ends of radius r0 and r1 joined by straight sides."""
+    heading = math.atan2(y1 - y0, x1 - x0)
+    points = []
+    for cx, cy, r, turn in ((x1, y1, r1, -90), (x0, y0, r0, 90)):
+        for step in range(13):
+            angle = heading + math.radians(turn + 15 * step)
+            points.append((cx + r * math.cos(angle), cy + r * math.sin(angle)))
+    return points
+
+
+def hands_width(count: int = 2, size: float = 1.1, sign: bool = False) -> float:
+    """The picture width `hands` needs for one or two hands."""
+    return math.ceil(size * (count * HAND_WIDTH + (110 if sign else 20)) + 40)
+
+
+def hand(
+    picture: Picture,
+    cx: float,
+    cy: float,
+    size: float,
+    side: str,
+    up: int,
+    gone: int,
+    group: str,
+) -> None:
+    """One open hand seen from the palm, its thumb on the `side` side, with `up` raised fingers
+    counted from the thumb, the last `gone` of them crossed out, and the others folded."""
+    mirror = 1 if side == "left" else -1
+    drawing, clay = picture.drawing, picture.clay
+
+    def at(x: float, y: float) -> tuple[float, float]:
+        return cx + mirror * x * size, cy + y * size
+
+    def path(points: list[tuple[float, float]]) -> str:
+        spots = (at(x, y) for x, y in points)
+        return "M" + " L".join(f"{number(x)},{number(y)}" for x, y in spots) + " Z"
+
+    def pt(x: float, y: float) -> str:
+        return ",".join(number(v) for v in at(x, y))
+
+    palm = (
+        f"M{pt(-116, -84)} Q{pt(-112, -112)} {pt(-78, -108)} Q{pt(0, -126)} {pt(80, -106)}"
+        f" Q{pt(116, -100)} {pt(116, -68)} Q{pt(124, 40)} {pt(92, 116)}"
+        f" Q{pt(70, 150)} {pt(70, 190)} L{pt(-72, 190)} Q{pt(-72, 150)} {pt(-96, 116)}"
+        f" Q{pt(-126, 76)} {pt(-118, 0)} Z"
+    )
+    fingers = []  # (outline, raised, taken away, the finger's line)
+    for digit in range(5):
+        raised = digit < up
+        if digit == 0:
+            if raised:
+                line, radii = (-74.0, 84.0, -222.0, -52.0), (50.0, 34.0)
+            else:
+                line, radii = (-92.0, 74.0, 28.0, 44.0), (40.0, 32.0)
+        else:
+            base, width, length, lean = FINGERS[digit - 1]
+            if raised:
+                turn = math.radians(lean)
+                line = (base, -80.0, base + length * math.sin(turn), -80 - length * math.cos(turn))
+                radii = (width / 2, width * 0.44)
+            else:
+                line = (base * 1.0, -98.0, base * 0.9, -22.0)
+                radii = (width / 2 + 1, width / 2 - 1)
+        outline = capsule(*line, *radii)
+        fingers.append((outline, raised, raised and digit >= up - gone, line))
+
+    drawing.append(shadow(*at(14, 196), 120 * size, 20 * size, 0.18))
+    open_parts = [path(o) for o, raised, away, _ in fingers if raised and not away]
+    # One dark edge round the palm and the raised fingers, then their clay on top.
+    for shape in [palm, *open_parts]:
+        drawing.append(dw.Path(shape, fill=SKIN_EDGE, stroke=SKIN_EDGE, stroke_width=12 * size))
+    for index, (outline, raised, away, _) in enumerate(fingers):
+        if not raised:
+            continue
+        if away:
+            drawing.append(
+                dw.Path(path(outline), fill=SKIN_EDGE, stroke=SKIN_EDGE, stroke_width=9 * size)
+            )
+        piece = dw.Group(filter=clay(24 * size, seed=3 + index, grain=0.3, relief=0.55))
+        piece.append(
+            dw.Path(
+                path(outline),
+                fill=SKIN_GONE if away else SKIN,
+                data_finger=group,
+                data_digit=str(index),
+            )
+        )
+        drawing.append(piece)
+    base = dw.Group(filter=clay(34 * size, seed=9, grain=0.3, relief=0.45))
+    base.append(dw.Path(palm, fill=SKIN, data_palm=group))
+    drawing.append(base)
+
+    def crease(x: float, y: float, dx: float, dy: float, bend: float = 7) -> None:
+        drawing.append(
+            dw.Path(
+                f"M{pt(x - dx, y - dy)} Q{pt(x, y + bend)} {pt(x + dx, y + dy)}",
+                fill="none",
+                stroke=SKIN_EDGE,
+                stroke_opacity=0.55,
+                stroke_width=5 * size,
+                stroke_linecap="round",
+            )
+        )
+
+    crease(-26, 36, 52, -34, 22)  # the thumb's mound
+    if up == 5:
+        crease(10, -30, 66, -10, 16)
+    for digit, (outline, raised, _, (ax, ay, bx, by)) in enumerate(fingers):
+        if raised:
+            # Two joint lines across a raised finger (one across the thumb).
+            span = math.hypot(bx - ax, by - ay)
+            ux, uy = (bx - ax) / span, (by - ay) / span
+            reach = 14 if digit else 18
+            for share in (0.4, 0.68) if digit else (0.66,):
+                x, y = ax + ux * span * share, ay + uy * span * share
+                crease(x, y, -uy * reach, ux * reach, 5)
+        else:
+            drawing.append(
+                dw.Path(path(outline), fill=SKIN_EDGE, stroke=SKIN_EDGE, stroke_width=10 * size)
+            )
+            piece = dw.Group(filter=clay(22 * size, seed=3 + digit, grain=0.3, relief=0.8))
+            piece.append(
+                dw.Path(path(outline), fill=SKIN_FOLDED, data_finger=group, data_digit=str(digit))
+            )
+            drawing.append(piece)
+            if digit:
+                crease((ax + bx) / 2, -58, 19, 0, 9)
+    wrist = dw.Group(filter=clay(16 * size, seed=15, grain=0.4))
+    wrist.append(
+        dw.Path(
+            f"M{pt(-92, 170)} Q{pt(0, 190)} {pt(90, 170)} L{pt(98, 232)} Q{pt(0, 252)}"
+            f" {pt(-100, 232)} Z",
+            fill=SLEEVE,
+        )
+    )
+    drawing.append(wrist)
+    for _, _, away, (ax, ay, bx, by) in fingers:
+        if away:
+            x, y = at(ax + (bx - ax) * 0.68, ay + (by - ay) * 0.68)
+            picture.add(*cross(x, y, 30 * size, 15 * size, data_cross=group))
+
+
+def hands(
+    picture: Picture,
+    numbers: int | Sequence[int],
+    taken: int | Sequence[int] = 0,
+    sign: str | None = None,
+    cx: float | None = None,
+    size: float = 1.1,
+    group: str = "hand",
+) -> None:
+    """One or two child's hands seen from the palm, thumbs outward, counting from the thumb.
+    `numbers` is the fingers raised on each hand, (4, 3) for two addends or (3,) for one hand; a
+    single number from 0 to 10 fills two hands as 5 + n. `taken` crosses out that many of the
+    raised fingers, the last counted, to take them away (or a number per hand). `sign` + or −
+    stands between two hands. Records a `fingers` fact per hand, `hand-1` and `hand-2`."""
+    if isinstance(numbers, int):
+        whole(numbers, "fingers in all", 0, 10)
+        numbers = (min(numbers, 5), max(numbers - 5, 0))
+    if not 1 <= len(numbers) <= 2:
+        raise DiagramError("draw one or two hands")
+    for up in numbers:
+        whole(up, "raised fingers on a hand", 0, 5)
+    if isinstance(taken, int):
+        whole(taken, "fingers taken away", 0, sum(numbers))
+        rest = taken
+        per_hand: list[int] = []
+        for up in reversed(numbers):
+            per_hand.insert(0, min(rest, up))
+            rest -= per_hand[0]
+        taken = tuple(per_hand)
+    if len(taken) != len(numbers):
+        raise DiagramError("say how many are taken away on each hand")
+    for up, gone in zip(numbers, taken, strict=True):
+        whole(gone, "fingers taken away on a hand", 0, up)
+    if sign not in (None, "+", "−") or (sign and len(numbers) != 2):
+        raise DiagramError("the sign + or − stands between two hands")
+    cx = picture.width / 2 if cx is None else cx
+    pitch = (HAND_WIDTH + (90 if sign else 0)) * size
+    cy = picture.height / 2 + 68 * size
+    for index, (up, gone) in enumerate(zip(numbers, taken, strict=True)):
+        side = "left" if index == 0 else "right"
+        # The thumb reaches further than the little finger, so the palm sits off centre.
+        shift = 52 * size * (1 if side == "left" else -1)
+        x = cx + (index - (len(numbers) - 1) / 2) * pitch + shift
+        name = f"{group}-{index + 1}"
+        hand(picture, x, cy, size, side, up, gone, name)
+        picture.fact("fingers", group=name, side=side, raised=up, taken=gone)
+    if sign:
+        picture.label(cx, cy - 30 * size, sign, size=130 * size)
+
+
+# ---------------------------------------------------------------------------- written columns
+
+PLACES = ("C", "D", "U")
+COLUMN = 140  # a column's width
+
+
+def written_columns(
+    picture: Picture,
+    top: int,
+    bottom: int,
+    sign: str,
+    result: str = "",
+    carries: dict[str, str] | None = None,
+    struck: dict[str, str] | None = None,
+    tens: tuple[str, ...] = (),
+    worked: bool = False,
+    cx: float | None = None,
+    group: str = "sum",
+) -> None:
+    """A column addition (sign "+") or subtraction ("−") of numbers of 1 to 3 digits under the
+    headings C D U. `result` is written from the right, one character a column: a digit, ? or a
+    space for empty. `carries` puts a small carried 1 (or ?) above a column of an addition. A
+    subtraction borrows (emprunt): `struck` strikes through the top digit of a column and writes
+    the reduced digit above it ("" for none yet), and `tens` names the columns that received the
+    ten, shown as a small 1 before the top digit. A result showing every digit needs
+    `worked=True`: it says the whole result is a given step. Records a `columns` fact."""
+    whole(top, "the top number", 0, 999)
+    whole(bottom, "the bottom number", 0, 999)
+    carries, struck = carries or {}, struck or {}
+    if sign not in ("+", "−") or (sign == "−" and bottom > top):
+        raise DiagramError("add, or take a smaller number away, with + or −")
+    total = top + bottom if sign == "+" else top - bottom
+    count = max(2, len(str(top)), len(str(bottom)), len(str(total)), len(result))
+    if count > 3 or len(result) > count:
+        raise DiagramError("columns are C, D and U")
+    heads = PLACES[-count:]
+    result = result.rjust(count)
+    if any(c not in "0123456789? " for c in result):
+        raise DiagramError("a result cell holds a digit, ? or nothing")
+    if any(place not in heads for place in [*carries, *struck, *tens]):
+        raise DiagramError(f"the columns here are {', '.join(heads)}")
+    if (sign == "+" and (struck or tens)) or (sign == "−" and carries):
+        raise DiagramError("an addition carries; a subtraction borrows, never compensates")
+    if any(digit not in ("1", "?") or place == "U" for place, digit in carries.items()):
+        raise DiagramError("a carry is 1 or ?, above tens or hundreds")
+    for place in tens:
+        if place == "C" or PLACES[PLACES.index(place) - 1] not in struck:
+            raise DiagramError("a borrowed ten comes from the struck digit on its left")
+    rows = [str(top).rjust(count), str(bottom).rjust(count)]
+    for place, reduced in struck.items():
+        digit = rows[0][heads.index(place)]
+        remains = int(digit.strip() or 0) + (10 if place in tens else 0) - 1
+        if digit == " " or reduced not in ("", "?", str(remains)):
+            raise DiagramError(f"the struck {place} digit is reduced by one")
+    needed = len(str(total))
+    if not worked and all(c.isdigit() for c in result[-needed:]):
+        raise DiagramError("a whole result is shown only as a given step: worked=True")
+
+    drawing, clay = picture.drawing, picture.clay
+    cx = picture.width / 2 if cx is None else cx
+    left = cx - (count + 1) * COLUMN / 2 + COLUMN
+    middles = [left + (k + 0.5) * COLUMN for k in range(count)]
+    heading_y, mark_y, row_y, result_y = 80, 196, (316, 448), 602
+    board = dw.Group(filter=clay(14, seed=7, grain=0.5, relief=0.4))
+    board.append(
+        dw.Rectangle(left - COLUMN - 16, 14, (count + 1) * COLUMN + 32, 672, rx=30, fill="#fffaf0")
+    )
+    for k, place in enumerate(heads):
+        board.append(
+            dw.Rectangle(
+                middles[k] - COLUMN / 2 + 6,
+                heading_y - 52,
+                COLUMN - 12,
+                104,
+                rx=22,
+                fill=PLACE_COLOURS[place],
+            )
+        )
+    drawing.append(board)
+    for k, place in enumerate(heads):
+        picture.label(middles[k], heading_y, place, size=80, data_head=group)
+        drawing.append(
+            dw.Rectangle(
+                middles[k] - 56,
+                result_y - 62,
+                112,
+                124,
+                rx=18,
+                fill="#ffe08a" if result[k] == "?" else "#f4eee2",
+                stroke=CUT,
+                stroke_width=4,
+                data_column=f"{group}:{k}",
+            )
+        )
+        for line, text in enumerate(rows):
+            if text[k] != " ":
+                picture.label(
+                    middles[k],
+                    row_y[line],
+                    text[k],
+                    size=116,
+                    data_given=group,
+                    data_place=f"{line},{k}",
+                )
+        if result[k] != " ":
+            # A worked result is a step like a carry; an unfinished one is checked.
+            picture.label(
+                middles[k],
+                result_y,
+                result[k],
+                size=108,
+                data_row=group,
+                data_place=f"2,{k}",
+                **{"data_step" if worked else "data_result": group},
+            )
+        mark = carries.get(place) or struck.get(place)
+        if mark:
+            picture.label(
+                middles[k], mark_y, mark, size=88, colour=ARC, data_step=group, data_place=f"m,{k}"
+            )
+        if place in tens:
+            picture.label(
+                middles[k] - 50,
+                row_y[0] - 30,
+                "1",
+                size=80,
+                colour=ARC,
+                data_step=group,
+                data_place=f"t,{k}",
+            )
+        if place in struck:
+            reach = 70 if place in tens else 40
+            drawing.append(
+                dw.Path(
+                    f"M{number(middles[k] - reach)},{number(row_y[0] + 40)}"
+                    f" L{number(middles[k] + 42)},{number(row_y[0] - 46)}",
+                    stroke=CROSS,
+                    stroke_width=13,
+                    stroke_linecap="round",
+                    data_strike=f"{group}:{k}",
+                )
+            )
+    picture.label(left - COLUMN / 2, row_y[1], sign, size=116, data_given=group, data_sign=group)
+    drawing.append(
+        dw.Line(
+            left - COLUMN + 10,
+            524,
+            left + count * COLUMN - 10,
+            524,
+            stroke=INK,
+            stroke_width=12,
+            stroke_linecap="round",
+        )
+    )
+    picture.fact(
+        "columns",
+        group=group,
+        heads=list(heads),
+        sign=sign,
+        rows=[list(text) for text in rows],
+        result=list(result),
+        carries=carries,
+        struck=struck,
+        tens=list(tens),
+        worked=worked,
+    )
