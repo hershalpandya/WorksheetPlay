@@ -50,10 +50,32 @@
     <string name="of_name_elided">for %1$s</string>
     <string name="elision_letters"></string>
     <string name="no_games_started">No games started yet.</string>
-    <string name="results_and_progress">Results and progress</string>
-    <string name="summary_best_score">%1$s — Best score: %2$d/%3$d%4$s</string>
-    <string name="summary_unscored">%1$s — Game complete, score unavailable.</string>
-    <string name="summary_in_progress">%1$s — %2$s%3$s</string>
+    <string name="parents_children_section">Children and results</string>
+    <string name="parents_settings_section">Settings</string>
+    <string name="parents_about_section">About</string>
+    <string name="in_progress_games">In progress</string>
+    <string name="completed_games">Completed games</string>
+    <string name="manage_profile">Manage profile</string>
+    <plurals name="child_summary_completed">
+        <item quantity="one">%1$d game completed</item>
+        <item quantity="other">%1$d games completed</item>
+    </plurals>
+    <plurals name="child_summary_in_progress">
+        <item quantity="one">%1$d in progress</item>
+        <item quantity="other">%1$d in progress</item>
+    </plurals>
+    <plurals name="attempt_count">
+        <item quantity="one">%1$d attempt</item>
+        <item quantity="other">%1$d attempts</item>
+    </plurals>
+    <!-- %3$s is the play time, such as “ · 2 min 05 s”, or nothing; %4$s is the attempt count. -->
+    <string name="parents_best_score">Best score: %1$d/%2$d%3$s · %4$s</string>
+    <string name="parents_unscored">Game complete, score unavailable · %1$s</string>
+    <!-- %3$s is the optional play time and date suffix. -->
+    <string name="parents_latest_attempt">Latest attempt: %1$d/%2$d%3$s</string>
+    <string name="parents_attempt_item">Attempt %1$d: %2$d/%3$d%4$s</string>
+    <string name="show_attempts">Show attempts (%1$d)</string>
+    <string name="hide_attempts">Hide attempts</string>
     <string name="symbols_credit">Symbols by OpenMoji (openmoji.org), with modified colours. Licence CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).</string>
     <string name="privacy_policy">Privacy policy</string>
 

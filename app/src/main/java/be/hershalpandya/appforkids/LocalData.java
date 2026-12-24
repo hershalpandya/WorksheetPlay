@@ -22,6 +22,7 @@ final class LocalData {
   static final String LEGACY_PREFERENCES_NAME = "MainActivity";
   static final String SCHEMA_VERSION = "schemaVersion";
   static final int CURRENT_SCHEMA_VERSION = 1;
+  static final int MAX_ATTEMPT_HISTORY = 20;
   private static final String PROFILES = "children";
   private static final String RESULTS = "results";
   private static final String PROGRESS = "progress";
@@ -67,6 +68,18 @@ final class LocalData {
     UNREADABLE
   }
 
+  static final class Attempt {
+    final int score, maximum, seconds;
+    final long completedAtMillis;
+
+    Attempt(int score, int maximum, int seconds, long completedAtMillis) {
+      this.score = score;
+      this.maximum = maximum;
+      this.seconds = seconds;
+      this.completedAtMillis = completedAtMillis;
+    }
+  }
+
   static final class Result {
     final int revision, count, score, maximum;
     final boolean scored;
@@ -74,13 +87,33 @@ final class LocalData {
     /** Seconds the best game took; 0 when it was not timed. */
     final int seconds;
 
+    /** Total completed plays of this revision (at least 1). */
+    final int attempts;
+
+    /** Most recent attempts, newest first, capped at {@link #MAX_ATTEMPT_HISTORY}. */
+    final List<Attempt> history;
+
     Result(int revision, int count, int score, int maximum, boolean scored, int seconds) {
+      this(revision, count, score, maximum, scored, seconds, 1, List.of());
+    }
+
+    Result(
+        int revision,
+        int count,
+        int score,
+        int maximum,
+        boolean scored,
+        int seconds,
+        int attempts,
+        List<Attempt> history) {
       this.revision = revision;
       this.count = count;
       this.score = score;
       this.maximum = maximum;
       this.scored = scored;
       this.seconds = seconds;
+      this.attempts = attempts;
+      this.history = history == null ? List.of() : List.copyOf(history);
     }
   }
 
@@ -363,6 +396,18 @@ final class LocalData {
     }
   }
 
+  private static Integer strictInt(JSONObject object, String key) throws JSONException {
+    Object value = object.get(key);
+    return value instanceof Integer number ? number : null;
+  }
+
+  private static Long strictLong(JSONObject object, String key) throws JSONException {
+    Object value = object.get(key);
+    if (value instanceof Integer number) return number.longValue();
+    if (value instanceof Long number) return number;
+    return null;
+  }
+
   private static Result parseResult(JSONObject result) {
     if (result == null) return null;
     try {
@@ -370,10 +415,50 @@ final class LocalData {
       boolean hasScore = result.has("score"), hasMaximum = result.has("maximum");
       int seconds = result.optInt("seconds", 0);
       if (seconds < 0 || hasScore != hasMaximum || revision < 1 || count < 1) return null;
-      if (!hasScore) return new Result(revision, count, 0, 0, false, seconds);
+      int attempts = 1;
+      if (result.has("attempts")) {
+        Integer parsedAttempts = strictInt(result, "attempts");
+        if (parsedAttempts == null || parsedAttempts < 1) return null;
+        attempts = parsedAttempts;
+      }
+      List<Attempt> history = List.of();
+      if (result.has("history")) {
+        Object rawHistory = result.get("history");
+        if (!(rawHistory instanceof JSONArray array)) return null;
+        List<Attempt> entries = new ArrayList<>(array.length());
+        for (int i = 0; i < array.length(); i++) {
+          Object item = array.get(i);
+          if (!(item instanceof JSONObject entry)) return null;
+          Integer entryScore = strictInt(entry, "score");
+          Integer entryMaximum = strictInt(entry, "maximum");
+          if (entryScore == null || entryMaximum == null) return null;
+          int entrySeconds = 0;
+          if (entry.has("seconds")) {
+            Integer parsedSeconds = strictInt(entry, "seconds");
+            if (parsedSeconds == null) return null;
+            entrySeconds = parsedSeconds;
+          }
+          long completedAt = 0L;
+          if (entry.has("completedAt")) {
+            Long parsedCompletedAt = strictLong(entry, "completedAt");
+            if (parsedCompletedAt == null) return null;
+            completedAt = parsedCompletedAt;
+          }
+          if (entryMaximum < 2
+              || entryScore < 0
+              || entryScore > entryMaximum
+              || entrySeconds < 0
+              || completedAt < 0) {
+            return null;
+          }
+          entries.add(new Attempt(entryScore, entryMaximum, entrySeconds, completedAt));
+        }
+        history = Collections.unmodifiableList(entries);
+      }
+      if (!hasScore) return new Result(revision, count, 0, 0, false, seconds, attempts, history);
       int score = result.getInt("score"), maximum = result.getInt("maximum");
       if (maximum < 2 || score < 0 || score > maximum) return null;
-      return new Result(revision, count, score, maximum, true, seconds);
+      return new Result(revision, count, score, maximum, true, seconds, attempts, history);
     } catch (JSONException error) {
       return null;
     }
@@ -632,16 +717,29 @@ final class LocalData {
   }
 
   boolean finishRound(Child child, String gameId, int revision, int count, int score, int maximum) {
-    return finishRound(child, gameId, revision, count, score, maximum, 0);
+    return finishRound(child, gameId, revision, count, score, maximum, 0, 0L);
+  }
+
+  boolean finishRound(
+      Child child, String gameId, int revision, int count, int score, int maximum, int seconds) {
+    return finishRound(child, gameId, revision, count, score, maximum, seconds, 0L);
   }
 
   /**
    * Saves a finished game. A higher score replaces the best; an equal score replaces it only when
    * this game was timed and was faster (or the best was not timed), so the time shown goes with the
-   * best score.
+   * best score. Always increments {@code attempts} and prepends to {@code history} for the same
+   * revision.
    */
   boolean finishRound(
-      Child child, String gameId, int revision, int count, int score, int maximum, int seconds) {
+      Child child,
+      String gameId,
+      int revision,
+      int count,
+      int score,
+      int maximum,
+      int seconds,
+      long completedAtMillis) {
     JSONObject results = readResults();
     JSONObject progress = storedProgress();
     if (results == null) return false;
@@ -651,25 +749,52 @@ final class LocalData {
         games = new JSONObject();
         results.put(child.id, games);
       }
+      JSONObject attempt = new JSONObject();
+      attempt.put("score", score);
+      attempt.put("maximum", maximum);
+      if (seconds > 0) attempt.put("seconds", seconds);
+      if (completedAtMillis > 0) attempt.put("completedAt", completedAtMillis);
+
       JSONObject old = games.optJSONObject(gameId);
-      boolean replace =
-          old == null
-              || old.getInt("revision") < revision
-              || (old.getInt("revision") == revision
-                  && (!old.has("score")
-                      || score > old.getInt("score")
-                      || (score == old.getInt("score")
-                          && seconds > 0
-                          && (old.optInt("seconds", 0) <= 0
-                              || seconds < old.optInt("seconds", 0)))));
-      if (replace) {
+      if (old == null || old.getInt("revision") < revision) {
         JSONObject result = new JSONObject();
         result.put("revision", revision);
         result.put("count", count);
         result.put("score", score);
         result.put("maximum", maximum);
         if (seconds > 0) result.put("seconds", seconds);
+        result.put("attempts", 1);
+        result.put("history", new JSONArray().put(attempt));
         games.put(gameId, result);
+      } else if (old.getInt("revision") == revision) {
+        int attempts = old.optInt("attempts", 1) + 1;
+        JSONArray history = new JSONArray().put(attempt);
+        JSONArray oldHistory = old.optJSONArray("history");
+        if (oldHistory != null) {
+          for (int i = 0; i < oldHistory.length() && history.length() < MAX_ATTEMPT_HISTORY; i++) {
+            history.put(oldHistory.get(i));
+          }
+        }
+        boolean replaceBest =
+            !old.has("score")
+                || score > old.getInt("score")
+                || (score == old.getInt("score")
+                    && seconds > 0
+                    && (old.optInt("seconds", 0) <= 0 || seconds < old.optInt("seconds", 0)));
+        if (replaceBest) {
+          JSONObject result = new JSONObject();
+          result.put("revision", revision);
+          result.put("count", count);
+          result.put("score", score);
+          result.put("maximum", maximum);
+          if (seconds > 0) result.put("seconds", seconds);
+          result.put("attempts", attempts);
+          result.put("history", history);
+          games.put(gameId, result);
+        } else {
+          old.put("attempts", attempts);
+          old.put("history", history);
+        }
       }
       clearProgress(progress, child.id, gameId);
       return commitResultsAndProgress(results, progress);

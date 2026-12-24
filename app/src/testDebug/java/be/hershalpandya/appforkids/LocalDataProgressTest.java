@@ -151,4 +151,182 @@ public final class LocalDataProgressTest {
     assertTrue(data.finishRound(ZOE, "game", 1, 3, 4, 6, 45));
     assertEquals(45, data.result(ZOE, "game", 1).seconds);
   }
+
+  @Test
+  public void firstAttemptRecordsCountAndHistory() {
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 4, 6, 42, 1_700_000_000_000L));
+    LocalData.Result result = data.result(ZOE, "game", 1);
+    assertNotNull(result);
+    assertEquals(1, result.attempts);
+    assertEquals(1, result.history.size());
+    LocalData.Attempt first = result.history.get(0);
+    assertEquals(4, first.score);
+    assertEquals(6, first.maximum);
+    assertEquals(42, first.seconds);
+    assertEquals(1_700_000_000_000L, first.completedAtMillis);
+  }
+
+  @Test
+  public void replaysIncrementAttemptsAndPrependHistoryWithoutLosingBest() {
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 4, 6, 100, 1000L));
+
+    // Lower score keeps best score and time.
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 2, 6, 25, 2000L));
+    LocalData.Result afterLower = data.result(ZOE, "game", 1);
+    assertEquals(4, afterLower.score);
+    assertEquals(100, afterLower.seconds);
+    assertEquals(2, afterLower.attempts);
+    assertEquals(2, afterLower.history.size());
+    assertEquals(2, afterLower.history.get(0).score);
+    assertEquals(2000L, afterLower.history.get(0).completedAtMillis);
+    assertEquals(4, afterLower.history.get(1).score);
+
+    // Equal score, faster updates best time.
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 4, 6, 60, 3000L));
+    LocalData.Result afterFaster = data.result(ZOE, "game", 1);
+    assertEquals(4, afterFaster.score);
+    assertEquals(60, afterFaster.seconds);
+    assertEquals(3, afterFaster.attempts);
+    assertEquals(3, afterFaster.history.size());
+    assertEquals(60, afterFaster.history.get(0).seconds);
+    assertEquals(3000L, afterFaster.history.get(0).completedAtMillis);
+
+    // Higher score updates best score and time even if slower.
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 6, 6, 150, 4000L));
+    LocalData.Result afterHigher = data.result(ZOE, "game", 1);
+    assertEquals(6, afterHigher.score);
+    assertEquals(150, afterHigher.seconds);
+    assertEquals(4, afterHigher.attempts);
+    assertEquals(4, afterHigher.history.size());
+    assertEquals(6, afterHigher.history.get(0).score);
+    assertEquals(150, afterHigher.history.get(0).seconds);
+    assertEquals(4000L, afterHigher.history.get(0).completedAtMillis);
+  }
+
+  @Test
+  public void attemptHistoryIsCappedWhileAttemptCountKeepsGrowing() {
+    for (int i = 1; i <= 25; i++) {
+      assertTrue(data.finishRound(ZOE, "game", 1, 3, i % 7, 6, 10 + i, 1000L * i));
+    }
+    LocalData.Result result = data.result(ZOE, "game", 1);
+    assertEquals(25, result.attempts);
+    assertEquals(LocalData.MAX_ATTEMPT_HISTORY, result.history.size());
+    assertEquals(25_000L, result.history.get(0).completedAtMillis);
+    assertEquals(6_000L, result.history.get(LocalData.MAX_ATTEMPT_HISTORY - 1).completedAtMillis);
+  }
+
+  @Test
+  public void legacyResultWithoutAttemptsOrHistoryParsesAndNextFinishCountsTwo() throws Exception {
+    JSONObject legacy =
+        new JSONObject().put("revision", 1).put("count", 3).put("score", 4).put("maximum", 6);
+    preferences
+        .edit()
+        .putString(
+            "results", new JSONObject().put("z", new JSONObject().put("game", legacy)).toString())
+        .commit();
+
+    assertTrue(data.resultsReadable());
+    LocalData.Result parsed = data.result(ZOE, "game", 1);
+    assertNotNull(parsed);
+    assertEquals(1, parsed.attempts);
+    assertTrue(parsed.history.isEmpty());
+
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 5, 6, 33, 5000L));
+    LocalData.Result updated = data.result(ZOE, "game", 1);
+    assertEquals(2, updated.attempts);
+    assertEquals(1, updated.history.size());
+    assertEquals(5, updated.history.get(0).score);
+    assertEquals(33, updated.history.get(0).seconds);
+    assertEquals(5000L, updated.history.get(0).completedAtMillis);
+  }
+
+  @Test
+  public void corruptAttemptsOrHistoryMarkResultsUnreadableAndAreSkippedByRecovery()
+      throws Exception {
+    List<JSONObject> invalidEntries =
+        List.of(
+            new JSONObject()
+                .put("revision", 1)
+                .put("count", 3)
+                .put("score", 4)
+                .put("maximum", 6)
+                .put("attempts", 0),
+            new JSONObject()
+                .put("revision", 1)
+                .put("count", 3)
+                .put("score", 4)
+                .put("maximum", 6)
+                .put("attempts", -1),
+            new JSONObject()
+                .put("revision", 1)
+                .put("count", 3)
+                .put("score", 4)
+                .put("maximum", 6)
+                .put("attempts", "2"),
+            new JSONObject()
+                .put("revision", 1)
+                .put("count", 3)
+                .put("score", 4)
+                .put("maximum", 6)
+                .put("history", "not-an-array"),
+            new JSONObject()
+                .put("revision", 1)
+                .put("count", 3)
+                .put("score", 4)
+                .put("maximum", 6)
+                .put(
+                    "history",
+                    new org.json.JSONArray()
+                        .put(new JSONObject().put("score", 7).put("maximum", 6))),
+            new JSONObject()
+                .put("revision", 1)
+                .put("count", 3)
+                .put("score", 4)
+                .put("maximum", 6)
+                .put(
+                    "history",
+                    new org.json.JSONArray()
+                        .put(
+                            new JSONObject().put("score", 4).put("maximum", 6).put("seconds", -1))),
+            new JSONObject()
+                .put("revision", 1)
+                .put("count", 3)
+                .put("score", 4)
+                .put("maximum", 6)
+                .put(
+                    "history",
+                    new org.json.JSONArray()
+                        .put(
+                            new JSONObject()
+                                .put("score", 4)
+                                .put("maximum", 6)
+                                .put("completedAt", -5L))));
+
+    for (JSONObject bad : invalidEntries) {
+      JSONObject good =
+          new JSONObject().put("revision", 1).put("count", 3).put("score", 4).put("maximum", 6);
+      JSONObject games = new JSONObject().put("bad", bad).put("good", good);
+      preferences.edit().putString("results", new JSONObject().put("z", games).toString()).commit();
+
+      assertFalse(data.resultsReadable());
+      LocalData.Recovery recovery = data.prepareRecovery();
+      assertTrue(data.recoverResults(recovery));
+      assertTrue(data.resultsReadable());
+      assertNull(data.result(ZOE, "bad", 1));
+      assertNotNull(data.result(ZOE, "good", 1));
+    }
+  }
+
+  @Test
+  public void finishingAnOlderRevisionLeavesNewerRevisionAttemptsAndHistoryUntouched() {
+    assertTrue(data.finishRound(ZOE, "game", 2, 3, 5, 6, 90, 2000L));
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 6, 6, 30, 3000L));
+
+    LocalData.Result newer = data.result(ZOE, "game", 2);
+    assertNotNull(newer);
+    assertEquals(5, newer.score);
+    assertEquals(1, newer.attempts);
+    assertEquals(1, newer.history.size());
+    assertEquals(2000L, newer.history.get(0).completedAtMillis);
+  }
 }

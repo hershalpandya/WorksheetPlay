@@ -84,13 +84,105 @@ public final class ProfileScreensTest {
 
     List<String> texts = rig.visibleTexts();
     assertTrue(texts.toString(), rig.hasText("Léa"));
-    assertTrue(
-        texts.toString(),
-        texts.stream().anyMatch(t -> t.startsWith(finished.title + " — Meilleur score")));
-    assertTrue(
-        texts.toString(),
-        texts.stream().anyMatch(t -> t.startsWith(started.title + " — En cours")));
+    assertTrue(texts.toString(), rig.hasText("Enfants et résultats"));
+    assertTrue(texts.toString(), rig.hasText("Réglages"));
+    assertTrue(texts.toString(), rig.hasText("À propos"));
+    assertTrue(texts.toString(), rig.hasText("1 jeu terminé · 1 en cours · 1 essai"));
+    assertTrue(texts.toString(), rig.hasText(finished.title));
+    assertTrue(texts.toString(), rig.hasText("Meilleur score\u00A0: 4/8 · 1 essai"));
+    assertTrue(texts.toString(), rig.hasText("En cours\u00A0: 0/6 · 0/3 éléments"));
     assertFalse(rig.hasText(rig.activity.getString(R.string.no_games_started)));
+  }
+
+  @Test
+  public void parentsAreaSwitchesBetweenChildrenAndDefaultsToFirst() {
+    rig.host.localData.addChild("Léa");
+    rig.host.localData.addChild("Noé");
+    LocalData.Child lea = child("Léa");
+    LocalData.Child noe = child("Noé");
+    GameDefinition stars = rig.game(AppScreens.P1_GAME);
+    assertTrue(
+        rig.host.localData.finishRound(
+            lea, stars.id, stars.revision, stars.questions.size(), 4, 6));
+    assertTrue(
+        rig.host.localData.finishRound(
+            noe, stars.id, stars.revision, stars.questions.size(), 6, 6));
+
+    screens.renderParents(rig.content);
+    assertEquals(lea.id, screens.selectedParentChildId());
+    assertTrue(rig.visibleTexts().toString(), rig.hasText("Meilleur score\u00A0: 4/6 · 1 essai"));
+    assertFalse(rig.hasText("Meilleur score\u00A0: 6/6 · 1 essai"));
+
+    rig.tap("Noé");
+    assertEquals(noe.id, screens.selectedParentChildId());
+    rig.content.removeAllViews();
+    screens.renderParents(rig.content);
+    assertTrue(rig.visibleTexts().toString(), rig.hasText("Meilleur score\u00A0: 6/6 · 1 essai"));
+    assertFalse(rig.hasText("Meilleur score\u00A0: 4/6 · 1 essai"));
+  }
+
+  @Test
+  public void parentsAreaGroupsCompletedGamesBySubject() {
+    rig.host.localData.addChild("Léa");
+    LocalData.Child lea = child("Léa");
+    GameDefinition math = rig.game(AppScreens.P1_GAME);
+    GameDefinition french = rig.game(AppScreens.P3_GAME);
+    assertTrue(
+        rig.host.localData.finishRound(lea, math.id, math.revision, math.questions.size(), 6, 6));
+    assertTrue(
+        rig.host.localData.finishRound(lea, french.id, french.revision, french.pairs.size(), 4, 6));
+
+    screens.renderParents(rig.content);
+
+    List<String> texts = rig.visibleTexts();
+    assertTrue(texts.toString(), rig.hasText("Mathématiques"));
+    assertTrue(texts.toString(), rig.hasText("Français"));
+    assertTrue(texts.toString(), rig.hasText("2 jeux terminés · 2 essais"));
+    assertTrue(texts.indexOf("Mathématiques") < texts.indexOf(math.title));
+    assertTrue(texts.indexOf("Français") < texts.indexOf(french.title));
+  }
+
+  @Test
+  public void parentsAreaShowsLatestAttemptAndExpandsAttemptHistory() {
+    rig.host.localData.addChild("Léa");
+    LocalData.Child lea = child("Léa");
+    GameDefinition stars = rig.game(AppScreens.P1_GAME);
+    assertTrue(
+        rig.host.localData.finishRound(
+            lea, stars.id, stars.revision, stars.questions.size(), 6, 6));
+    assertTrue(
+        rig.host.localData.finishRound(
+            lea, stars.id, stars.revision, stars.questions.size(), 3, 6));
+
+    screens.renderParents(rig.content);
+
+    List<String> collapsed = rig.visibleTexts();
+    assertTrue(collapsed.toString(), rig.hasText("Meilleur score\u00A0: 6/6 · 2 essais"));
+    assertTrue(
+        collapsed.toString(),
+        collapsed.stream().anyMatch(t -> t.startsWith("Dernier essai\u00A0: 3/6")));
+    assertTrue(collapsed.toString(), rig.hasText("Voir les essais (2)"));
+    assertFalse(collapsed.stream().anyMatch(t -> t.startsWith("Essai 2\u00A0:")));
+
+    rig.tap("Voir les essais (2)");
+    rig.content.removeAllViews();
+    screens.renderParents(rig.content);
+
+    List<String> expanded = rig.visibleTexts();
+    int newest = -1;
+    int oldest = -1;
+    for (int i = 0; i < expanded.size(); i++) {
+      String text = expanded.get(i);
+      if (text.startsWith("Essai 2\u00A0: 3/6")) newest = i;
+      if (text.startsWith("Essai 1\u00A0: 6/6")) oldest = i;
+    }
+    assertTrue(expanded.toString(), newest >= 0 && oldest >= 0 && newest < oldest);
+    assertTrue(expanded.toString(), rig.hasText("Masquer les essais"));
+
+    rig.tap("Masquer les essais");
+    rig.content.removeAllViews();
+    screens.renderParents(rig.content);
+    assertFalse(rig.visibleTexts().stream().anyMatch(t -> t.startsWith("Essai 2\u00A0:")));
   }
 
   @Test

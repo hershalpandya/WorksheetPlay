@@ -42,6 +42,7 @@ final class PlaySession {
   private final GameDefinition.Archives archives;
   private final boolean preview;
   private final Clock clock;
+  private final Clock wallClock;
   private final PlayTimer timer = new PlayTimer();
   private LocalData.Child child;
   private GameDefinition game;
@@ -56,10 +57,20 @@ final class PlaySession {
   private int reviewPosition = NOT_REVIEWING;
 
   PlaySession(LocalData data, GameDefinition.Archives archives, boolean preview, Clock clock) {
+    this(data, archives, preview, clock, System::currentTimeMillis);
+  }
+
+  PlaySession(
+      LocalData data,
+      GameDefinition.Archives archives,
+      boolean preview,
+      Clock clock,
+      Clock wallClock) {
     this.data = data;
     this.archives = archives;
     this.preview = preview;
     this.clock = clock;
+    this.wallClock = wallClock;
   }
 
   LocalData.Child child() {
@@ -251,7 +262,8 @@ final class PlaySession {
             count,
             round.score(),
             GameRound.maximum(count),
-            timer.seconds(clock.millis()));
+            timer.seconds(clock.millis()),
+            Math.max(0L, wallClock.millis()));
     recorded = stored;
     return stored ? Save.OK : Save.RESULT_FAILED;
   }
