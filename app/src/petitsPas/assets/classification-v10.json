@@ -1,0 +1,30 @@
+{
+  "version": 10,
+  "subjects": {
+    "mathematics": {
+      "label": "Mathématiques",
+      "topics": {
+        "counting": "Compter",
+        "fractions": "Fractions",
+        "multiplication": "Multiplication",
+        "addition-subtraction": "Addition et soustraction",
+        "time": "Le temps et les durées"
+      }
+    },
+    "french": {
+      "label": "Français",
+      "topics": {
+        "synonyms": "Mots de même sens",
+        "syllables": "Syllabes",
+        "conjugation": "Conjugaison",
+        "figurative-meaning": "Sens propre et sens figuré",
+        "singular-plural": "Singulier et pluriel",
+        "masculine-feminine": "Masculin et féminin"
+      }
+    },
+    "science": {
+      "label": "Éveil scientifique",
+      "topics": { "solar-system": "Le système solaire" }
+    }
+  }
+}

@@ -79,6 +79,10 @@ and review folder through generation, collection and transcription.
    Live generation combines up to 600 characters per call and cuts the pauses between texts.
    An ending written with a hyphen is spelled for the voice: « -eau » is sent as « E, A, U », and the
    saved text stays « -eau » ([`word_endings.py`](../scripts/word_endings.py)).
+   In French, a whole number ending in 70–79 or 90–99 is sent in Belgian words (« 293 » as « deux
+   cent nonante-trois »), live and in batches; the saved text keeps the digits
+   ([`french_numbers.py`](../scripts/language_packs/french_numbers.py)). French comparisons read number words up to
+   9999 and digits as the same numbers.
    Failed cuts split in halves; a text with an ending, a « … » blank, several sentences, a worked example, or a short `risky_alone`
    word (such as a lone pronoun) is sent alone. When an isolated 1–2 word clip still drifts or fails
    `language-check`, pass `--carrier` (`read_aloud.py generate --carrier ...`) to anchor each word
@@ -132,7 +136,8 @@ and review folder through generation, collection and transcription.
    (Or `language-check-batch-submit` / `language-check-batch-collect` for bulk Paid runs.) It
    transcribes each clip 1 per request with **no language hint**, verbatim, returning
    `{transcript, language, numbers}`, and flags any clip heard in another language (`🌐`), with a
-   number or symbol spoken in another language, with another number than the text's, without one of
+   number or symbol spoken in another language, with another number than the text's (up to 20; French
+   up to 9999), with a French 70–79 or 90–99 said the way France says it, without one of
    its sentences, or matching a cross-language look-alike in the
    language pack. The transcript writes numbers and symbols as spoken words and `numbers` lists
    each with its language; passing records carry `check: "spoken-words-v2"`. A clip whose text has a

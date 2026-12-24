@@ -1,0 +1,1936 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "calcul-1-sur-les-doigts",
+  "revision": 2,
+  "year": "P1",
+  "type": "tap-to-choose",
+  "title": "Calcul 1 : sur les doigts",
+  "objective": "Ajouter et enlever jusqu’à 10 en s’aidant des doigts.",
+  "instructions": "Compte sur les doigts. Une main pleine fait 5. Les 2 mains pleines font 10. Pour ajouter, lève des doigts. Pour enlever, plie des doigts. Touche la bonne réponse.",
+  "workedExample": "Exemple : 1 + 1. Lève 1 doigt, puis encore 1. Il y a 2 doigts levés.",
+  "completionMessage": "Bravo, tu as calculé jusqu’à 10 avec les doigts.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 10,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["addition-subtraction"]
+    }
+  ],
+  "story": {
+    "intro": "Je veux compter, mais je n’ai pas de doigts ! Aide-moi avec les tiens.",
+    "ending": "Nous avons ajouté et enlevé avec les doigts."
+  },
+  "questions": [
+    {
+      "prompt": "Combien font 4 + 1 ? Compte les doigts.",
+      "visualRows": [],
+      "choices": ["4", "5", "6"],
+      "answer": "5",
+      "correctFeedback": "Oui, 4 + 1 = 5. Tu as compté tous les doigts.",
+      "retryFeedback": "Pointe chaque doigt levé. Compte-les tous, un par un.",
+      "picture": {
+        "art": "diagrams/mains-4-plus-1",
+        "description": "Une main avec 4 doigts levés, le signe plus et une main avec 1 doigt levé."
+      },
+      "variations": [
+        {
+          "prompt": "Combien font 3 + 2 ? Compte les doigts.",
+          "visualRows": [],
+          "choices": ["5", "4", "6"],
+          "answer": "5",
+          "correctFeedback": "Oui, 3 + 2 = 5. Tu as compté tous les doigts.",
+          "retryFeedback": "Pointe chaque doigt levé. Compte-les tous, un par un.",
+          "picture": {
+            "art": "diagrams/mains-3-plus-2",
+            "description": "Une main avec 3 doigts levés, le signe plus et une main avec 2 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7a5bc07a45"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-beb94711ea"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-df9d08dd28"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4b227777d4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 4 + 2 ? Compte les doigts.",
+          "visualRows": [],
+          "choices": ["5", "7", "6"],
+          "answer": "6",
+          "correctFeedback": "Oui, 4 + 2 = 6. Tu as compté tous les doigts.",
+          "retryFeedback": "Pointe chaque doigt levé. Compte-les tous, un par un.",
+          "picture": {
+            "art": "diagrams/mains-4-plus-2",
+            "description": "Une main avec 4 doigts levés, le signe plus et une main avec 2 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7ec74da2a6"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e2c1951f96"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-df9d08dd28"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 3 + 3 ? Compte les doigts.",
+          "visualRows": [],
+          "choices": ["5", "6", "7"],
+          "answer": "6",
+          "correctFeedback": "Oui, 3 + 3 = 6. Tu as compté tous les doigts.",
+          "retryFeedback": "Pointe chaque doigt levé. Compte-les tous, un par un.",
+          "picture": {
+            "art": "diagrams/mains-3-plus-3",
+            "description": "Une main avec 3 doigts levés, le signe plus et une main avec 3 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-bd9cc22099"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-a4254ca641"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-df9d08dd28"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 4 + 3 ? Compte les doigts.",
+          "visualRows": [],
+          "choices": ["7", "6", "8"],
+          "answer": "7",
+          "correctFeedback": "Oui, 4 + 3 = 7. Tu as compté tous les doigts.",
+          "retryFeedback": "Pointe chaque doigt levé. Compte-les tous, un par un.",
+          "picture": {
+            "art": "diagrams/mains-4-plus-3",
+            "description": "Une main avec 4 doigts levés, le signe plus et une main avec 3 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-a5e8957d08"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-0b1707b57a"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-df9d08dd28"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-1af0c86f55"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-16b2d82856"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-df9d08dd28"
+        },
+        "choice-1": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-4b227777d4"
+        },
+        "choice-2": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+        },
+        "choice-3": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+        }
+      }
+    },
+    {
+      "prompt": "Combien font 5 + 1 ?",
+      "visualRows": [],
+      "choices": ["5", "6", "7"],
+      "answer": "6",
+      "correctFeedback": "Oui, 5 + 1 = 6. Tu as continué après 5.",
+      "retryFeedback": "La main pleine fait 5. Continue après 5 avec les autres doigts.",
+      "picture": {
+        "art": "diagrams/mains-5-plus-1",
+        "description": "Une main avec 5 doigts levés, le signe plus et une main avec 1 doigt levé."
+      },
+      "variations": [
+        {
+          "prompt": "Combien font 5 + 2 ?",
+          "visualRows": [],
+          "choices": ["6", "8", "7"],
+          "answer": "7",
+          "correctFeedback": "Oui, 5 + 2 = 7. Tu as continué après 5.",
+          "retryFeedback": "La main pleine fait 5. Continue après 5 avec les autres doigts.",
+          "picture": {
+            "art": "diagrams/mains-5-plus-2",
+            "description": "Une main avec 5 doigts levés, le signe plus et une main avec 2 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-25a700e42b"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2285ac559d"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-8c02f1c99e"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 5 + 3 ?",
+          "visualRows": [],
+          "choices": ["7", "8", "9"],
+          "answer": "8",
+          "correctFeedback": "Oui, 5 + 3 = 8. Tu as continué après 5.",
+          "retryFeedback": "La main pleine fait 5. Continue après 5 avec les autres doigts.",
+          "picture": {
+            "art": "diagrams/mains-5-plus-3",
+            "description": "Une main avec 5 doigts levés, le signe plus et une main avec 3 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-dbd4ac63a7"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-58b27a3467"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-8c02f1c99e"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-19581e27de"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 5 + 4 ?",
+          "visualRows": [],
+          "choices": ["8", "10", "9"],
+          "answer": "9",
+          "correctFeedback": "Oui, 5 + 4 = 9. Tu as continué après 5.",
+          "retryFeedback": "La main pleine fait 5. Continue après 5 avec les autres doigts.",
+          "picture": {
+            "art": "diagrams/mains-5-plus-4",
+            "description": "Une main avec 5 doigts levés, le signe plus et une main avec 4 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-79ab08b6a0"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-6e3b7ba47c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-8c02f1c99e"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4a44dc1536"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-19581e27de"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 5 + 5 ?",
+          "visualRows": [],
+          "choices": ["10", "9", "8"],
+          "answer": "10",
+          "correctFeedback": "Oui, 5 + 5 = 10. Tu as continué après 5.",
+          "retryFeedback": "La main pleine fait 5. Continue après 5 avec les autres doigts.",
+          "picture": {
+            "art": "diagrams/mains-5-plus-5",
+            "description": "Une main avec 5 doigts levés, le signe plus et une main avec 5 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-6d111e73c4"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-299d0e5b47"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-8c02f1c99e"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4a44dc1536"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-19581e27de"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-509b8e2942"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-9f0b2b5319"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-8c02f1c99e"
+        },
+        "choice-1": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+        },
+        "choice-2": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+        },
+        "choice-3": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+        }
+      }
+    },
+    {
+      "prompt": "Combien font 6 + 2 ?",
+      "visualRows": [],
+      "choices": ["8", "7", "9"],
+      "answer": "8",
+      "correctFeedback": "Oui, 6 + 2 = 8. Tu as continué à compter après 6.",
+      "retryFeedback": "Garde 6 dans ta tête. Compte un de plus pour chaque doigt levé.",
+      "picture": {
+        "art": "diagrams/mains-ecrit-6-plus-2",
+        "description": "Le nombre 6, le signe plus et une main avec 2 doigts levés."
+      },
+      "variations": [
+        {
+          "prompt": "Combien font 7 + 2 ?",
+          "visualRows": [],
+          "choices": ["8", "9", "10"],
+          "answer": "9",
+          "correctFeedback": "Oui, 7 + 2 = 9. Tu as continué à compter après 7.",
+          "retryFeedback": "Garde 7 dans ta tête. Compte un de plus pour chaque doigt levé.",
+          "picture": {
+            "art": "diagrams/mains-ecrit-7-plus-2",
+            "description": "Le nombre 7, le signe plus et une main avec 2 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-5099af7b8a"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-6f8836e128"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-1bc583865c"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-19581e27de"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4a44dc1536"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 6 + 3 ?",
+          "visualRows": [],
+          "choices": ["8", "9", "10"],
+          "answer": "9",
+          "correctFeedback": "Oui, 6 + 3 = 9. Tu as continué à compter après 6.",
+          "retryFeedback": "Garde 6 dans ta tête. Compte un de plus pour chaque doigt levé.",
+          "picture": {
+            "art": "diagrams/mains-ecrit-6-plus-3",
+            "description": "Le nombre 6, le signe plus et une main avec 3 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-630cb8eae0"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-0f78fbebf6"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e66bceac3d"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-19581e27de"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4a44dc1536"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 7 + 3 ?",
+          "visualRows": [],
+          "choices": ["9", "4", "10"],
+          "answer": "10",
+          "correctFeedback": "Oui, 7 + 3 = 10. Tu as continué à compter après 7.",
+          "retryFeedback": "Garde 7 dans ta tête. Compte un de plus pour chaque doigt levé.",
+          "picture": {
+            "art": "diagrams/mains-ecrit-7-plus-3",
+            "description": "Le nombre 7, le signe plus et une main avec 3 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-a477246f60"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-83440b913d"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-1bc583865c"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-19581e27de"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4b227777d4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4a44dc1536"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 8 + 2 ?",
+          "visualRows": [],
+          "choices": ["10", "9", "6"],
+          "answer": "10",
+          "correctFeedback": "Oui, 8 + 2 = 10. Tu as continué à compter après 8.",
+          "retryFeedback": "Garde 8 dans ta tête. Compte un de plus pour chaque doigt levé.",
+          "picture": {
+            "art": "diagrams/mains-ecrit-8-plus-2",
+            "description": "Le nombre 8, le signe plus et une main avec 2 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-d40ed76be8"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-f9968b2a2a"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-6df10cda27"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4a44dc1536"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-19581e27de"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-5caa8a26cb"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-f94502a052"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-e66bceac3d"
+        },
+        "choice-1": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+        },
+        "choice-2": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+        },
+        "choice-3": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-19581e27de"
+        }
+      }
+    },
+    {
+      "prompt": "Combien font 1 + 6 ?",
+      "visualRows": [],
+      "choices": ["6", "7", "8"],
+      "answer": "7",
+      "correctFeedback": "Oui, 1 + 6 = 7. Tu as commencé par le plus grand nombre.",
+      "retryFeedback": "Commence par le plus grand nombre : 6. Puis compte un de plus pour chaque doigt levé.",
+      "picture": {
+        "art": "diagrams/mains-1-plus-ecrit-6",
+        "description": "Une main avec 1 doigt levé, le signe plus et le nombre 6."
+      },
+      "variations": [
+        {
+          "prompt": "Combien font 1 + 7 ?",
+          "visualRows": [],
+          "choices": ["7", "9", "8"],
+          "answer": "8",
+          "correctFeedback": "Oui, 1 + 7 = 8. Tu as commencé par le plus grand nombre.",
+          "retryFeedback": "Commence par le plus grand nombre : 7. Puis compte un de plus pour chaque doigt levé.",
+          "picture": {
+            "art": "diagrams/mains-1-plus-ecrit-7",
+            "description": "Une main avec 1 doigt levé, le signe plus et le nombre 7."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-33ed51fea6"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-c6fa071fb4"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-83a1f4bd2e"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-19581e27de"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 1 + 8 ?",
+          "visualRows": [],
+          "choices": ["8", "9", "10"],
+          "answer": "9",
+          "correctFeedback": "Oui, 1 + 8 = 9. Tu as commencé par le plus grand nombre.",
+          "retryFeedback": "Commence par le plus grand nombre : 8. Puis compte un de plus pour chaque doigt levé.",
+          "picture": {
+            "art": "diagrams/mains-1-plus-ecrit-8",
+            "description": "Une main avec 1 doigt levé, le signe plus et le nombre 8."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-0bac8d5900"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-b9abb4b62c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-8c3dc85889"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-19581e27de"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4a44dc1536"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 1 + 9 ?",
+          "visualRows": [],
+          "choices": ["9", "8", "10"],
+          "answer": "10",
+          "correctFeedback": "Oui, 1 + 9 = 10. Tu as commencé par le plus grand nombre.",
+          "retryFeedback": "Commence par le plus grand nombre : 9. Puis compte un de plus pour chaque doigt levé.",
+          "picture": {
+            "art": "diagrams/mains-1-plus-ecrit-9",
+            "description": "Une main avec 1 doigt levé, le signe plus et le nombre 9."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-3a90256287"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-10845c98fc"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-5934c2267a"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-19581e27de"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4a44dc1536"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 1 + 5 ?",
+          "visualRows": [],
+          "choices": ["5", "7", "6"],
+          "answer": "6",
+          "correctFeedback": "Oui, 1 + 5 = 6. Tu as commencé par le plus grand nombre.",
+          "retryFeedback": "Commence par le plus grand nombre : 5. Puis compte un de plus pour chaque doigt levé.",
+          "picture": {
+            "art": "diagrams/mains-1-plus-ecrit-5",
+            "description": "Une main avec 1 doigt levé, le signe plus et le nombre 5."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-06af9d4f1f"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-19a835e1c0"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ac1ff11f0b"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-41b0812987"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-0999cb5373"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-f4bd5d2a28"
+        },
+        "choice-1": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+        },
+        "choice-2": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+        },
+        "choice-3": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+        }
+      }
+    },
+    {
+      "prompt": "Une main montre 4 doigts, l’autre main 4 doigts. Quel calcul compte tous les doigts ?",
+      "visualRows": [],
+      "choices": ["4 − 4", "4 + 3", "4 + 4"],
+      "answer": "4 + 4",
+      "correctFeedback": "Oui, 4 + 4 = 8. Tu as compté les deux mains.",
+      "retryFeedback": "Regarde chaque main : combien de doigts ? Pour les compter tous, tu ajoutes.",
+      "picture": {
+        "art": "diagrams/mains-4-et-4",
+        "description": "Une main avec 4 doigts levés et une main avec 4 doigts levés."
+      },
+      "variations": [
+        {
+          "prompt": "Une main montre 2 doigts, l’autre main 2 doigts. Quel calcul compte tous les doigts ?",
+          "visualRows": [],
+          "choices": ["2 − 2", "2 + 3", "2 + 2"],
+          "answer": "2 + 2",
+          "correctFeedback": "Oui, 2 + 2 = 4. Tu as compté les deux mains.",
+          "retryFeedback": "Regarde chaque main : combien de doigts ? Pour les compter tous, tu ajoutes.",
+          "picture": {
+            "art": "diagrams/mains-2-et-2",
+            "description": "Une main avec 2 doigts levés et une main avec 2 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-147a04273e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-17d1ca3c53"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-504951a031"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-bf6b3f4211"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-cc1b0098f4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ec22f80380"
+            }
+          }
+        },
+        {
+          "prompt": "Une main montre 3 doigts, l’autre main 1 doigt. Quel calcul compte tous les doigts ?",
+          "visualRows": [],
+          "choices": ["3 − 1", "3 + 1", "3 + 3"],
+          "answer": "3 + 1",
+          "correctFeedback": "Oui, 3 + 1 = 4. Tu as compté les deux mains.",
+          "retryFeedback": "Regarde chaque main : combien de doigts ? Pour les compter tous, tu ajoutes.",
+          "picture": {
+            "art": "diagrams/mains-3-et-1",
+            "description": "Une main avec 3 doigts levés et une main avec 1 doigt levé."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-288faf46d6"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-3ccee9af39"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-504951a031"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-5dc00fabd1"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-30c7e374dd"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-499a978796"
+            }
+          }
+        },
+        {
+          "prompt": "Une main montre 2 doigts, l’autre main 1 doigt. Quel calcul compte tous les doigts ?",
+          "visualRows": [],
+          "choices": ["2 + 1", "2 − 1", "2 + 2"],
+          "answer": "2 + 1",
+          "correctFeedback": "Oui, 2 + 1 = 3. Tu as compté les deux mains.",
+          "retryFeedback": "Regarde chaque main : combien de doigts ? Pour les compter tous, tu ajoutes.",
+          "picture": {
+            "art": "diagrams/mains-2-et-1",
+            "description": "Une main avec 2 doigts levés et une main avec 1 doigt levé."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e31781b771"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-a702087cda"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-504951a031"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-1f4b0fcc5c"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-a57ce8d1c3"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ec22f80380"
+            }
+          }
+        },
+        {
+          "prompt": "Une main montre 4 doigts, l’autre main 1 doigt. Quel calcul compte tous les doigts ?",
+          "visualRows": [],
+          "choices": ["4 − 1", "4 + 1", "4 + 4"],
+          "answer": "4 + 1",
+          "correctFeedback": "Oui, 4 + 1 = 5. Tu as compté les deux mains.",
+          "retryFeedback": "Regarde chaque main : combien de doigts ? Pour les compter tous, tu ajoutes.",
+          "picture": {
+            "art": "diagrams/mains-4-et-1",
+            "description": "Une main avec 4 doigts levés et une main avec 1 doigt levé."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-10add3acf9"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4832c34f0c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-504951a031"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-c4a4b8c131"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2f67cee9da"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ac441deb2f"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-e17028c389"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-f67505cddc"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-504951a031"
+        },
+        "choice-1": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-4dfa1c1786"
+        },
+        "choice-2": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-4881f3923b"
+        },
+        "choice-3": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-ac441deb2f"
+        }
+      }
+    },
+    {
+      "prompt": "Il y a 7 doigts levés. Combien de doigts faut-il encore pour arriver à 10 ?",
+      "visualRows": [],
+      "choices": ["4", "7", "3"],
+      "answer": "3",
+      "correctFeedback": "Oui, 7 + 3 = 10. Tu as compté les doigts pliés.",
+      "retryFeedback": "Compte les doigts pliés. Ce sont les doigts qui manquent pour faire 10.",
+      "picture": {
+        "art": "diagrams/mains-7",
+        "description": "Deux mains avec 7 doigts levés en tout."
+      },
+      "variations": [
+        {
+          "prompt": "Il y a 6 doigts levés. Combien de doigts faut-il encore pour arriver à 10 ?",
+          "visualRows": [],
+          "choices": ["5", "4", "6"],
+          "answer": "4",
+          "correctFeedback": "Oui, 6 + 4 = 10. Tu as compté les doigts pliés.",
+          "retryFeedback": "Compte les doigts pliés. Ce sont les doigts qui manquent pour faire 10.",
+          "picture": {
+            "art": "diagrams/mains-6",
+            "description": "Deux mains avec 6 doigts levés en tout."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-bd9589ed70"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-5430869aaf"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-5ce89b3af1"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4b227777d4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 8 doigts levés. Combien de doigts faut-il encore pour arriver à 10 ?",
+          "visualRows": [],
+          "choices": ["3", "8", "2"],
+          "answer": "2",
+          "correctFeedback": "Oui, 8 + 2 = 10. Tu as compté les doigts pliés.",
+          "retryFeedback": "Compte les doigts pliés. Ce sont les doigts qui manquent pour faire 10.",
+          "picture": {
+            "art": "diagrams/mains-8",
+            "description": "Deux mains avec 8 doigts levés en tout."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-cb206dedbd"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-82074a7f60"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-5ce89b3af1"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4e07408562"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-d4735e3a26"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 9 doigts levés. Combien de doigts faut-il encore pour arriver à 10 ?",
+          "visualRows": [],
+          "choices": ["2", "1", "9"],
+          "answer": "1",
+          "correctFeedback": "Oui, 9 + 1 = 10. Tu as compté le doigt plié.",
+          "retryFeedback": "Compte les doigts pliés. Ce sont les doigts qui manquent pour faire 10.",
+          "picture": {
+            "art": "diagrams/mains-9",
+            "description": "Deux mains avec 9 doigts levés en tout."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-01281e4c29"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-27b81a1b1d"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-5ce89b3af1"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-d4735e3a26"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-6b86b273ff"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-19581e27de"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 4 doigts levés. Combien de doigts faut-il encore pour arriver à 10 ?",
+          "visualRows": [],
+          "choices": ["6", "5", "4"],
+          "answer": "6",
+          "correctFeedback": "Oui, 4 + 6 = 10. Tu as compté les doigts pliés.",
+          "retryFeedback": "Compte les doigts pliés. Ce sont les doigts qui manquent pour faire 10.",
+          "picture": {
+            "art": "diagrams/mains-4",
+            "description": "Deux mains avec 4 doigts levés en tout."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-5dff8b32ba"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-f4a0e33a82"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-5ce89b3af1"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4b227777d4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-4884ffbc4c"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-309c5f4066"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-5ce89b3af1"
+        },
+        "choice-1": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-4b227777d4"
+        },
+        "choice-2": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+        },
+        "choice-3": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-4e07408562"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle addition fait 10 ?",
+      "visualRows": [],
+      "choices": ["8 + 1", "6 + 2", "9 + 1"],
+      "answer": "9 + 1",
+      "correctFeedback": "Oui, 9 + 1 = 10 : les 2 mains sont pleines. Tu as trouvé l’addition qui fait 10.",
+      "retryFeedback": "Dans chaque addition, lève les doigts du premier nombre. Puis compte les doigts pliés : est-ce le deuxième nombre ?",
+      "variations": [
+        {
+          "prompt": "Quelle addition fait 10 ?",
+          "visualRows": [],
+          "choices": ["7 + 2", "5 + 3", "8 + 2"],
+          "answer": "8 + 2",
+          "correctFeedback": "Oui, 8 + 2 = 10 : les 2 mains sont pleines. Tu as trouvé l’addition qui fait 10.",
+          "retryFeedback": "Dans chaque addition, lève les doigts du premier nombre. Puis compte les doigts pliés : est-ce le deuxième nombre ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-bff095b08a"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-24e5b4d273"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-762f4aacd8"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-8c615e229e"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-8724ec47ed"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2ba725d8b0"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle addition fait 10 ?",
+          "visualRows": [],
+          "choices": ["7 + 3", "6 + 3", "4 + 4"],
+          "answer": "7 + 3",
+          "correctFeedback": "Oui, 7 + 3 = 10 : les 2 mains sont pleines. Tu as trouvé l’addition qui fait 10.",
+          "retryFeedback": "Dans chaque addition, lève les doigts du premier nombre. Puis compte les doigts pliés : est-ce le deuxième nombre ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-bff095b08a"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-a0e61178de"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-762f4aacd8"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-9003c00137"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-89489e9d41"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ac441deb2f"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle addition fait 10 ?",
+          "visualRows": [],
+          "choices": ["5 + 4", "6 + 4", "7 + 1"],
+          "answer": "6 + 4",
+          "correctFeedback": "Oui, 6 + 4 = 10 : les 2 mains sont pleines. Tu as trouvé l’addition qui fait 10.",
+          "retryFeedback": "Dans chaque addition, lève les doigts du premier nombre. Puis compte les doigts pliés : est-ce le deuxième nombre ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-bff095b08a"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-a1c47e0dbb"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-762f4aacd8"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-367ccc9a8b"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ace7f761c8"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-91dd87b66b"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle addition fait 10 ?",
+          "visualRows": [],
+          "choices": ["4 + 5", "3 + 5", "5 + 5"],
+          "answer": "5 + 5",
+          "correctFeedback": "Oui, 5 + 5 = 10 : les 2 mains sont pleines. Tu as trouvé l’addition qui fait 10.",
+          "retryFeedback": "Dans chaque addition, lève les doigts du premier nombre. Puis compte les doigts pliés : est-ce le deuxième nombre ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-bff095b08a"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-b3356d01da"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-762f4aacd8"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e5b503fd2a"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-790b1ec8fa"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-13e130601d"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-bff095b08a"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-d18c6f177f"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-762f4aacd8"
+        },
+        "choice-1": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-708da20880"
+        },
+        "choice-2": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-141efcdb28"
+        },
+        "choice-3": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-8eddffca80"
+        }
+      }
+    },
+    {
+      "prompt": "Tu lèves 7 doigts, puis tu en plies 3. Combien restent levés ?",
+      "visualRows": [],
+      "choices": ["5", "10", "4"],
+      "answer": "4",
+      "correctFeedback": "Oui, 7 − 3 = 4. Tu as compté les doigts encore levés.",
+      "retryFeedback": "Lève 7 doigts, puis plie un doigt pour chaque croix. Compte ceux qui restent levés.",
+      "picture": {
+        "art": "diagrams/mains-7-barre-3",
+        "description": "Deux mains avec 7 doigts levés. Des croix barrent 3 doigts."
+      },
+      "variations": [
+        {
+          "prompt": "Tu lèves 8 doigts, puis tu en plies 2. Combien restent levés ?",
+          "visualRows": [],
+          "choices": ["6", "7", "10"],
+          "answer": "6",
+          "correctFeedback": "Oui, 8 − 2 = 6. Tu as compté les doigts encore levés.",
+          "retryFeedback": "Lève 8 doigts, puis plie un doigt pour chaque croix. Compte ceux qui restent levés.",
+          "picture": {
+            "art": "diagrams/mains-8-barre-2",
+            "description": "Deux mains avec 8 doigts levés. Des croix barrent 2 doigts."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7392f4004d"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-3a01912229"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-52a47b7686"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4a44dc1536"
+            }
+          }
+        },
+        {
+          "prompt": "Tu lèves 9 doigts, puis tu en plies 3. Combien restent levés ?",
+          "visualRows": [],
+          "choices": ["7", "5", "6"],
+          "answer": "6",
+          "correctFeedback": "Oui, 9 − 3 = 6. Tu as compté les doigts encore levés.",
+          "retryFeedback": "Lève 9 doigts, puis plie un doigt pour chaque croix. Compte ceux qui restent levés.",
+          "picture": {
+            "art": "diagrams/mains-9-barre-3",
+            "description": "Deux mains avec 9 doigts levés. Des croix barrent 3 doigts."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-6dcc681a4a"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-d55b8ef3f4"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-bee729a5b5"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            }
+          }
+        },
+        {
+          "prompt": "Tu lèves 10 doigts, puis tu en plies 3. Combien restent levés ?",
+          "visualRows": [],
+          "choices": ["7", "8", "6"],
+          "answer": "7",
+          "correctFeedback": "Oui, 10 − 3 = 7. Tu as compté les doigts encore levés.",
+          "retryFeedback": "Lève 10 doigts, puis plie un doigt pour chaque croix. Compte ceux qui restent levés.",
+          "picture": {
+            "art": "diagrams/mains-10-barre-3",
+            "description": "Deux mains avec 10 doigts levés. Des croix barrent 3 doigts."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-0e7318ae88"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e2e93e39e8"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-8ca1d1ed84"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            }
+          }
+        },
+        {
+          "prompt": "Tu lèves 8 doigts, puis tu en plies 3. Combien restent levés ?",
+          "visualRows": [],
+          "choices": ["5", "6", "4"],
+          "answer": "5",
+          "correctFeedback": "Oui, 8 − 3 = 5. Tu as compté les doigts encore levés.",
+          "retryFeedback": "Lève 8 doigts, puis plie un doigt pour chaque croix. Compte ceux qui restent levés.",
+          "picture": {
+            "art": "diagrams/mains-8-barre-3",
+            "description": "Deux mains avec 8 doigts levés. Des croix barrent 3 doigts."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2449b923af"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4a3e1025bf"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-52a47b7686"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4b227777d4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-00cf87cb68"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-2080eca999"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-82c05670c4"
+        },
+        "choice-1": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+        },
+        "choice-2": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-4a44dc1536"
+        },
+        "choice-3": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-4b227777d4"
+        }
+      }
+    },
+    {
+      "prompt": "Il y a 6 doigts levés. 3 de ces doigts ont une croix. Quel calcul va avec les mains ?",
+      "visualRows": [],
+      "choices": ["6 + 3", "6 − 2", "6 − 3"],
+      "answer": "6 − 3",
+      "correctFeedback": "Oui, 6 − 3 = 3. Tu as vu qu’on enlève les doigts barrés.",
+      "retryFeedback": "Compte tous les doigts levés. Puis compte les croix : ces doigts-là, on les enlève.",
+      "picture": {
+        "art": "diagrams/mains-6-barre-3",
+        "description": "Deux mains avec 6 doigts levés. Des croix barrent 3 doigts."
+      },
+      "variations": [
+        {
+          "prompt": "Il y a 8 doigts levés. 4 de ces doigts ont une croix. Quel calcul va avec les mains ?",
+          "visualRows": [],
+          "choices": ["8 + 4", "8 − 3", "8 − 4"],
+          "answer": "8 − 4",
+          "correctFeedback": "Oui, 8 − 4 = 4. Tu as vu qu’on enlève les doigts barrés.",
+          "retryFeedback": "Compte tous les doigts levés. Puis compte les croix : ces doigts-là, on les enlève.",
+          "picture": {
+            "art": "diagrams/mains-8-barre-4",
+            "description": "Deux mains avec 8 doigts levés. Des croix barrent 4 doigts."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-71b5f65abe"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-9afc2e1247"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-f2622f9c6c"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-381c89fce2"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-d6671952e3"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-25afe5045d"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 7 doigts levés. 5 de ces doigts ont une croix. Quel calcul va avec les mains ?",
+          "visualRows": [],
+          "choices": ["7 − 5", "7 + 5", "7 − 4"],
+          "answer": "7 − 5",
+          "correctFeedback": "Oui, 7 − 5 = 2. Tu as vu qu’on enlève les doigts barrés.",
+          "retryFeedback": "Compte tous les doigts levés. Puis compte les croix : ces doigts-là, on les enlève.",
+          "picture": {
+            "art": "diagrams/mains-7-barre-5",
+            "description": "Deux mains avec 7 doigts levés. Des croix barrent 5 doigts."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-37e963caab"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-8366706a11"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-f2622f9c6c"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-a9159a75d8"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2ecc2ee422"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4d649c1d61"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 9 doigts levés. 6 de ces doigts ont une croix. Quel calcul va avec les mains ?",
+          "visualRows": [],
+          "choices": ["9 − 6", "9 + 6", "9 − 5"],
+          "answer": "9 − 6",
+          "correctFeedback": "Oui, 9 − 6 = 3. Tu as vu qu’on enlève les doigts barrés.",
+          "retryFeedback": "Compte tous les doigts levés. Puis compte les croix : ces doigts-là, on les enlève.",
+          "picture": {
+            "art": "diagrams/mains-9-barre-6",
+            "description": "Deux mains avec 9 doigts levés. Des croix barrent 6 doigts."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-aef19bb82f"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-45eb4d8434"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-f2622f9c6c"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-9f277f6211"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-3e322eff1e"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-9d7738ebca"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 10 doigts levés. 6 de ces doigts ont une croix. Quel calcul va avec les mains ?",
+          "visualRows": [],
+          "choices": ["10 + 6", "10 − 6", "10 − 5"],
+          "answer": "10 − 6",
+          "correctFeedback": "Oui, 10 − 6 = 4. Tu as vu qu’on enlève les doigts barrés.",
+          "retryFeedback": "Compte tous les doigts levés. Puis compte les croix : ces doigts-là, on les enlève.",
+          "picture": {
+            "art": "diagrams/mains-10-barre-6",
+            "description": "Deux mains avec 10 doigts levés. Des croix barrent 6 doigts."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-32e4f6533c"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-26f9cba99d"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-f2622f9c6c"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-39df359331"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-a3c7cbcb2e"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-3451219149"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-3771cc204f"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-845280de59"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-f2622f9c6c"
+        },
+        "choice-1": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-89489e9d41"
+        },
+        "choice-2": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-497efdf480"
+        },
+        "choice-3": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-91f90a4fac"
+        }
+      }
+    },
+    {
+      "prompt": "Combien font 7 − 2 ? Cherche avec tes doigts.",
+      "visualRows": [],
+      "choices": ["5", "6", "9"],
+      "answer": "5",
+      "correctFeedback": "Oui, 7 − 2 = 5. Tu as enlevé 2 doigts.",
+      "retryFeedback": "Lève 7 doigts, puis plie 2 doigts. Compte ceux qui restent levés.",
+      "variations": [
+        {
+          "prompt": "Combien font 9 − 2 ? Cherche avec tes doigts.",
+          "visualRows": [],
+          "choices": ["8", "7", "6"],
+          "answer": "7",
+          "correctFeedback": "Oui, 9 − 2 = 7. Tu as enlevé 2 doigts.",
+          "retryFeedback": "Lève 9 doigts, puis plie 2 doigts. Compte ceux qui restent levés.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-8ae268e651"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-c07f28b820"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-c72bcd3ca5"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 10 − 4 ? Cherche avec tes doigts.",
+          "visualRows": [],
+          "choices": ["6", "7", "5"],
+          "answer": "6",
+          "correctFeedback": "Oui, 10 − 4 = 6. Tu as enlevé 4 doigts.",
+          "retryFeedback": "Lève 10 doigts, puis plie 4 doigts. Compte ceux qui restent levés.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-11d60f4a57"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-be622ca3dd"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-fdf686c08c"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 8 − 5 ? Cherche avec tes doigts.",
+          "visualRows": [],
+          "choices": ["4", "3", "2"],
+          "answer": "3",
+          "correctFeedback": "Oui, 8 − 5 = 3. Tu as enlevé 5 doigts.",
+          "retryFeedback": "Lève 8 doigts, puis plie 5 doigts. Compte ceux qui restent levés.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-87537f36d3"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2555e0e50b"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-3fb971f525"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4b227777d4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4e07408562"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-d4735e3a26"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 9 − 5 ? Cherche avec tes doigts.",
+          "visualRows": [],
+          "choices": ["5", "3", "4"],
+          "answer": "4",
+          "correctFeedback": "Oui, 9 − 5 = 4. Tu as enlevé 5 doigts.",
+          "retryFeedback": "Lève 9 doigts, puis plie 5 doigts. Compte ceux qui restent levés.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-40284c4eb2"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e513f3a096"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2a74770b5e"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4e07408562"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4b227777d4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-e2b42cc4b6"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-61cca2e585"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-d1c04632a2"
+        },
+        "choice-1": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+        },
+        "choice-2": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+        },
+        "choice-3": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-19581e27de"
+        }
+      }
+    },
+    {
+      "prompt": "Amir a 4 billes. Il en gagne 2. Combien de billes en tout ?",
+      "visualRows": [],
+      "choices": ["6", "5", "2"],
+      "answer": "6",
+      "correctFeedback": "Oui, 4 + 2 = 6. Tu as compté toutes les billes.",
+      "retryFeedback": "Un doigt, c’est une bille. Compte tous les doigts levés.",
+      "picture": {
+        "art": "diagrams/mains-4-et-2",
+        "description": "Une main avec 4 doigts levés et une main avec 2 doigts levés."
+      },
+      "variations": [
+        {
+          "prompt": "Lina a 3 livres bleus et 4 livres verts. Combien de livres en tout ?",
+          "visualRows": [],
+          "choices": ["7", "6", "8"],
+          "answer": "7",
+          "correctFeedback": "Oui, 3 + 4 = 7. Tu as compté tous les livres.",
+          "retryFeedback": "Un doigt, c’est un livre. Compte tous les doigts levés.",
+          "picture": {
+            "art": "diagrams/mains-3-et-4",
+            "description": "Une main avec 3 doigts levés et une main avec 4 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-0f9d993cdb"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-098729dd56"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-86f0ccc0e6"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            }
+          }
+        },
+        {
+          "prompt": "Noah colle 5 gommettes, puis encore 3. Combien de gommettes en tout ?",
+          "visualRows": [],
+          "choices": ["7", "8", "2"],
+          "answer": "8",
+          "correctFeedback": "Oui, 5 + 3 = 8. Tu as compté toutes les gommettes.",
+          "retryFeedback": "Un doigt, c’est une gommette. Compte tous les doigts levés.",
+          "picture": {
+            "art": "diagrams/mains-5-et-3",
+            "description": "Une main avec 5 doigts levés et une main avec 3 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-da47c4180f"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-06de6e8588"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-cb5d20fd18"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-d4735e3a26"
+            }
+          }
+        },
+        {
+          "prompt": "Aya trouve 4 coquillages, puis encore 4. Combien de coquillages en tout ?",
+          "visualRows": [],
+          "choices": ["7", "9", "8"],
+          "answer": "8",
+          "correctFeedback": "Oui, 4 + 4 = 8. Tu as compté tous les coquillages.",
+          "retryFeedback": "Un doigt, c’est un coquillage. Compte tous les doigts levés.",
+          "picture": {
+            "art": "diagrams/mains-4-et-4",
+            "description": "Une main avec 4 doigts levés et une main avec 4 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-050b69d4c8"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-99059fa3e7"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-136044db02"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-19581e27de"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            }
+          }
+        },
+        {
+          "prompt": "Sofia a 5 crayons. Elle en reçoit 2. Combien de crayons en tout ?",
+          "visualRows": [],
+          "choices": ["7", "6", "3"],
+          "answer": "7",
+          "correctFeedback": "Oui, 5 + 2 = 7. Tu as compté tous les crayons.",
+          "retryFeedback": "Un doigt, c’est un crayon. Compte tous les doigts levés.",
+          "picture": {
+            "art": "diagrams/mains-5-et-2",
+            "description": "Une main avec 5 doigts levés et une main avec 2 doigts levés."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4e8abadd76"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-b284528cd7"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-68d1584320"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4e07408562"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-6353447a92"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-b9adc584fc"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-61b1387dc4"
+        },
+        "choice-1": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+        },
+        "choice-2": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+        },
+        "choice-3": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-d4735e3a26"
+        }
+      }
+    },
+    {
+      "prompt": "Yanis a 6 ballons. Puis 2 ballons éclatent. Combien de ballons reste-t-il ?",
+      "visualRows": [],
+      "choices": ["4", "8", "3"],
+      "answer": "4",
+      "correctFeedback": "Oui, 6 − 2 = 4. Tu as compté ce qui reste.",
+      "retryFeedback": "Un doigt barré, c’est un ballon éclaté. Compte les doigts qui restent.",
+      "picture": {
+        "art": "diagrams/mains-6-barre-2",
+        "description": "Deux mains avec 6 doigts levés. Des croix barrent 2 doigts."
+      },
+      "variations": [
+        {
+          "prompt": "Il y a 6 oiseaux sur le mur. Puis 4 oiseaux s’envolent. Combien d’oiseaux reste-t-il ?",
+          "visualRows": [],
+          "choices": ["3", "2", "10"],
+          "answer": "2",
+          "correctFeedback": "Oui, 6 − 4 = 2. Tu as compté ce qui reste.",
+          "retryFeedback": "Un doigt barré, c’est un oiseau envolé. Compte les doigts qui restent.",
+          "picture": {
+            "art": "diagrams/mains-6-barre-4",
+            "description": "Deux mains avec 6 doigts levés. Des croix barrent 4 doigts."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-cf76df9d34"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-c8d4cd1136"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-8f7388a655"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4e07408562"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-d4735e3a26"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4a44dc1536"
+            }
+          }
+        },
+        {
+          "prompt": "Inès a 7 timbres. Elle en donne 4. Combien de timbres reste-t-il ?",
+          "visualRows": [],
+          "choices": ["4", "3", "2"],
+          "answer": "3",
+          "correctFeedback": "Oui, 7 − 4 = 3. Tu as compté ce qui reste.",
+          "retryFeedback": "Un doigt barré, c’est un timbre donné. Compte les doigts qui restent.",
+          "picture": {
+            "art": "diagrams/mains-7-barre-4",
+            "description": "Deux mains avec 7 doigts levés. Des croix barrent 4 doigts."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-a3eb27a7f7"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7c1957905f"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-f7efdea240"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4b227777d4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4e07408562"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-d4735e3a26"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 9 enfants au parc. Puis 4 enfants partent. Combien d’enfants reste-t-il ?",
+          "visualRows": [],
+          "choices": ["5", "6", "4"],
+          "answer": "5",
+          "correctFeedback": "Oui, 9 − 4 = 5. Tu as compté ce qui reste.",
+          "retryFeedback": "Un doigt barré, c’est un enfant parti. Compte les doigts qui restent.",
+          "picture": {
+            "art": "diagrams/mains-9-barre-4",
+            "description": "Deux mains avec 9 doigts levés. Des croix barrent 4 doigts."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-dc146d7df3"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-9a6d3ae4f6"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4d78daf264"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-ef2d127de3"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-e7f6c01177"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-4b227777d4"
+            }
+          }
+        },
+        {
+          "prompt": "Malik a 10 autos. Il en range 2 dans la boite. Combien d’autos reste-t-il dehors ?",
+          "visualRows": [],
+          "choices": ["7", "8", "2"],
+          "answer": "8",
+          "correctFeedback": "Oui, 10 − 2 = 8. Tu as compté ce qui reste.",
+          "retryFeedback": "Un doigt barré, c’est une auto rangée. Compte les doigts qui restent.",
+          "picture": {
+            "art": "diagrams/mains-10-barre-2",
+            "description": "Deux mains avec 10 doigts levés. Des croix barrent 2 doigts."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-1c00a529ff"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-0651923970"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-de20cd65fd"
+            },
+            "choice-1": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+            },
+            "choice-3": {
+              "clip": "game-calcul-1-sur-les-doigts-clip-d4735e3a26"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-283a83fa81"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-efae8be30e"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-c81ed9d91a"
+        },
+        "choice-1": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-4b227777d4"
+        },
+        "choice-2": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-2c624232cd"
+        },
+        "choice-3": {
+          "clip": "game-calcul-1-sur-les-doigts-clip-4e07408562"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-calcul-1-sur-les-doigts-clip-edb37d4d39"
+    }
+  }
+}

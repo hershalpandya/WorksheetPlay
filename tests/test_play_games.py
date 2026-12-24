@@ -411,7 +411,7 @@ class ScreenMatchingTest(unittest.TestCase):
                         spaced(t) for t in (form["prompt"], *form["choices"], *form["visualRows"])
                     }
                     picture = form.get("picture")
-                    descriptions = {picture["description"]} if picture else set()
+                    descriptions = {spaced(picture["description"])} if picture else set()
                     with self.subTest(game=game["id"], form=FormId(number, index).label):
                         self.assertIn(index, choices_shown(forms, labels, descriptions))
                         checked += 1
@@ -430,7 +430,7 @@ class ScreenMatchingTest(unittest.TestCase):
                         spaced(t) for t in (form["prompt"], *form["choices"], *form["visualRows"])
                     }
                     picture = form.get("picture")
-                    descriptions = {picture["description"]} if picture else set()
+                    descriptions = {spaced(picture["description"])} if picture else set()
                     found = questions_shown(game, numbers, labels, descriptions)
                     with self.subTest(game=game["id"], form=FormId(number, index).label):
                         self.assertEqual({number}, {question for question, _ in found})

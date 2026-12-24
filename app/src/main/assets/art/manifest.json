@@ -529,6 +529,2466 @@
     "year": "P1",
     "sha256": "a87305f683eb778f3666aa23980d134bee47c3726383b82a02140a550017ac9d"
   },
+  "diagrams/blocs-1-plaques-3-barres-4-cubes-plus-5-plaques.webp": {
+    "answer": "634",
+    "asks": "Base-ten blocks: 1 flats, 3 rods, 4 cubes; added (second colour) (5, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-1-plaques-3-barres-4-cubes-plus-5-plaques.py",
+    "programSha256": "846df5dc860633cbe5a88407870fb3abc80ae7804a5aa7933d3b03eab0cfc9ce",
+    "svgSha256": "ff1374116177de312370327d29f9ceaca868e0dd5ce85804aeede04d755a1058",
+    "year": "P3",
+    "sha256": "b8a92407deafb321c3ff87928037efc3d5ed85371dc882f8d4d1e6b27f3eb4a1"
+  },
+  "diagrams/blocs-1-plaques-5-barres-3-cubes-plus-2-plaques.webp": {
+    "answer": "353",
+    "asks": "Base-ten blocks: 1 flats, 5 rods, 3 cubes; added (second colour) (2, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-1-plaques-5-barres-3-cubes-plus-2-plaques.py",
+    "programSha256": "de6e619504006f5b6ca2fecf81a09d904dc87ce76907337a7ce1f442d96ddd37",
+    "svgSha256": "5ea1025a270f89c2befa2b2183af9a5a6a926d36260b8c4bbba4c60321605a66",
+    "year": "P3",
+    "sha256": "243720789dc97d03d65cff554bbd9a6f0cca4209621eb9d86f75eeb833288551"
+  },
+  "diagrams/blocs-1-plaques-6-barres-plus-7-barres.webp": {
+    "answer": "230",
+    "asks": "Base-ten blocks: 1 flats, 6 rods, 0 cubes; added (second colour) (0, 7, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-1-plaques-6-barres-plus-7-barres.py",
+    "programSha256": "a727f63b1b71cec070c8ea6eca08500d165884b26c508615f7a15fcac0ad1b07",
+    "svgSha256": "67294292078f797391000629228eae2ceb3e00ede845ed9d20a1d4fb4bbdd220",
+    "year": "P3",
+    "sha256": "879060057f9a7dd8466b6b0c1c700425d4c3a8aeb6f886bfcef6443d76189c5c"
+  },
+  "diagrams/blocs-146-et-127.webp": {
+    "answer": "273",
+    "asks": "Base-ten blocks: 146 in one colour and 127 in another.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-146-et-127.py",
+    "programSha256": "ce5cd58f94048478111c12ec53574905cb1cc7b16327ff99dfc358e976e9b85c",
+    "svgSha256": "23ff61bbce0c0abb508894c0ed84867c0e9a815303fc7fb9c096ae77853baa5c",
+    "year": "P3",
+    "sha256": "9a55a4328fd65fcf68e74a160f64eebad986dc0f2484a4bf11c2826a2a4bcaac"
+  },
+  "diagrams/blocs-164-et-218.webp": {
+    "answer": "382",
+    "asks": "Base-ten blocks: 164 in one colour and 218 in another.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-164-et-218.py",
+    "programSha256": "8112824913ce23dcf046d070f3799fcc2d4a4cef6ec7238ffc88f3a662d24a2e",
+    "svgSha256": "cb953715c152881b24e90923384a02859d8aaf3f2f742c96ef773ef5a854b009",
+    "year": "P3",
+    "sha256": "426510afb21e978bb4ee4ea2be8a10d918f7df5f65396dd7ecbde2640c05a21c"
+  },
+  "diagrams/blocs-1b-0c-plus-5b-0c.webp": {
+    "answer": "60",
+    "asks": "Base-ten blocks in two colours: 1 rods and 0 cubes in the first colour, 5 rods and 0 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-1b-0c-plus-5b-0c.py",
+    "programSha256": "fbf95a895e967baa9eb2883e07be44f537528cb7a9246045d439c256d2f1b68f",
+    "svgSha256": "e8c9ee2901f09521a1ca63e27f4914c727e8a18e44ff244bc33e58d76e542371",
+    "year": "P2",
+    "sha256": "2415badb2cdc0c65db1b549fe20526f60a94b30d94e41caa9fcb8c5c186ccb14"
+  },
+  "diagrams/blocs-1b-3c-plus-5b-0c.webp": {
+    "answer": "63",
+    "asks": "Base-ten blocks in two colours: 1 rods and 3 cubes in the first colour, 5 rods and 0 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-1b-3c-plus-5b-0c.py",
+    "programSha256": "8e2833c7e3cf8c5017e2e2c221a18910c57a65f1e56fae1a1dc7374b9713e99e",
+    "svgSha256": "070c42cf8da964addd5251a1396a161a4a7ed0a2542b82db165ef6cfd23192d4",
+    "year": "P2",
+    "sha256": "cf3bb9012bca1c85ce2d82d6e8b4494841c2ee9f83570b914980df058d9d12f3"
+  },
+  "diagrams/blocs-1b-6c-plus-3b-2c.webp": {
+    "answer": "48",
+    "asks": "Base-ten blocks in two colours: 1 rods and 6 cubes in the first colour, 3 rods and 2 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-1b-6c-plus-3b-2c.py",
+    "programSha256": "351732c5689151ac071b05b37c1597a44237013697f212b5edf7322647984e39",
+    "svgSha256": "3eef4b1c08f1dd1d2140f9e21bfba3275a3a775a5e4e9b513f15dc6299861dfb",
+    "year": "P2",
+    "sha256": "a64f23208933bd6bc3999e59e2e58f62bafaa6e8f7f329f51c6568eb9a22126d"
+  },
+  "diagrams/blocs-2-plaques-1-barres-6-cubes-plus-5-plaques.webp": {
+    "answer": "716",
+    "asks": "Base-ten blocks: 2 flats, 1 rods, 6 cubes; added (second colour) (5, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2-plaques-1-barres-6-cubes-plus-5-plaques.py",
+    "programSha256": "43b6fecb175108496182432ca7164f1e07c7d3f1c83f1c4533f71353f93ba8bf",
+    "svgSha256": "f7e05e63a1553879d059210aa1c7e7bea32fbfa4d21f8e04d28567de3e446cff",
+    "year": "P3",
+    "sha256": "76842e72df5ea21470b64edc4f4f99f47865c2d55a02fc983d855577625278f1"
+  },
+  "diagrams/blocs-2-plaques-4-barres-3-cubes-plus-4-plaques.webp": {
+    "answer": "643",
+    "asks": "Base-ten blocks: 2 flats, 4 rods, 3 cubes; added (second colour) (4, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2-plaques-4-barres-3-cubes-plus-4-plaques.py",
+    "programSha256": "42b33c08fbc49f42370be5d2e07df2e40aedf102bfda0b6dc96eb6e344fdc387",
+    "svgSha256": "7743dcb903065eaa6e12bafe58d2f6a4182d20fe1760f6055eec244852c86075",
+    "year": "P3",
+    "sha256": "154dd45f2ec86f555da0294fb8a9d540eac6be4b29f863c5ba9e9fdc19bedcf6"
+  },
+  "diagrams/blocs-2-plaques-4-barres-3-cubes.webp": {
+    "answer": "243",
+    "asks": "Base-ten blocks: 2 flats, 4 rods, 3 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2-plaques-4-barres-3-cubes.py",
+    "programSha256": "caa906ed255d2067ae5f54e14f897c2a97981a25bd21135284a272507d1acaf5",
+    "svgSha256": "523f094624fedd727e35470934b50de47405371ec4c4152b4d42020bbfc4b0d2",
+    "year": "P3",
+    "sha256": "a0f1f1d693eab3860b0b0d9533182b74bf535cdef678bd5f52cdc0d9b2113caa"
+  },
+  "diagrams/blocs-2-plaques-4-barres-5-cubes-plus-3-plaques.webp": {
+    "answer": "545",
+    "asks": "Base-ten blocks: 2 flats, 4 rods, 5 cubes; added (second colour) (3, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2-plaques-4-barres-5-cubes-plus-3-plaques.py",
+    "programSha256": "fbc96709fa2138920d84b88bfec9165118bde81f61139f3430ee5cc0fc9e8468",
+    "svgSha256": "3f85dd4692c5e23b7ccf2cafe4694ce47444f47ae82a53b9a14ac5ef8d95d127",
+    "year": "P3",
+    "sha256": "4e00dadfb3e714a5359536acc3a152caa8caba0bfc547dffca13b651a7b1306d"
+  },
+  "diagrams/blocs-2-plaques-4-cubes.webp": {
+    "answer": "204",
+    "asks": "Base-ten blocks: 2 flats, 0 rods, 4 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2-plaques-4-cubes.py",
+    "programSha256": "cf14a92c652aadc1ace8e1cd8515317dd9ee43532b84e462233b879b3acfa179",
+    "svgSha256": "6791bec4a15b6dd94c88c074a2381330b672cc58ad33da0fff30d4551ceccaa5",
+    "year": "P3",
+    "sha256": "3148526c559349acb7b0636e64a19de567bced8ffa480aadae15b94bb03e5906"
+  },
+  "diagrams/blocs-2-plaques-6-cubes.webp": {
+    "answer": "206",
+    "asks": "Base-ten blocks: 2 flats, 0 rods, 6 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2-plaques-6-cubes.py",
+    "programSha256": "3322ce00d797147a77af2b2392b60451d853b398b2f4ee4f37f51eb8d86e37bb",
+    "svgSha256": "4535835d58577b13a08a0e1e81841f69f342dd8031011c27bc76e029b9c5164a",
+    "year": "P3",
+    "sha256": "2ba14e35d21800ebc7c8047c462b2cb8ab28f6def9bc5bf18e0b3335ab89e135"
+  },
+  "diagrams/blocs-2-plaques-7-barres-plus-5-barres.webp": {
+    "answer": "320",
+    "asks": "Base-ten blocks: 2 flats, 7 rods, 0 cubes; added (second colour) (0, 5, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2-plaques-7-barres-plus-5-barres.py",
+    "programSha256": "52d8ccac9aee9eef71414952329245cb2b68031fdfa9b72a14c6d8d661632289",
+    "svgSha256": "735b25b5bda11d388a267c9a74b4c06e97d6108ed79587637e216eb46c239537",
+    "year": "P3",
+    "sha256": "2a4e5929f44cc1923e63577c3f9c384497ffa7736b7fa35594c134d44835a84a"
+  },
+  "diagrams/blocs-2-plaques-plus-3-plaques.webp": {
+    "answer": "500",
+    "asks": "Base-ten blocks: 2 flats, 0 rods, 0 cubes; added (second colour) (3, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2-plaques-plus-3-plaques.py",
+    "programSha256": "19c99360e77fd646fa812ec5213d09996ff2786941905c786a76412af6026021",
+    "svgSha256": "82c8bc8dfd1b0d83701e5501c7fa4b2e169139ea8c744a1bec9d997de2e5c59f",
+    "year": "P3",
+    "sha256": "6da4442a13ed44ba89159cfc7edb2f368f5128dd5226966d9506ffce1df83b7a"
+  },
+  "diagrams/blocs-2-plaques-plus-7-plaques.webp": {
+    "answer": "900",
+    "asks": "Base-ten blocks: 2 flats, 0 rods, 0 cubes; added (second colour) (7, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2-plaques-plus-7-plaques.py",
+    "programSha256": "05dc440b279ddb9a9c585d11479e2166b4f3d295e835616002d32f0cee715165",
+    "svgSha256": "cf6b544ee68536aca952b3d62f8578b62ca488e2a7bd3e5e0fadff9bcd1f4b27",
+    "year": "P3",
+    "sha256": "a50e061d34e2e57fe156b759ec8ad2c920ee9718f6c5d5a89aa4727f872ec5ce"
+  },
+  "diagrams/blocs-2-plaques.webp": {
+    "answer": "20 dizaines",
+    "asks": "Base-ten blocks: 2 flats, 0 rods, 0 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2-plaques.py",
+    "programSha256": "db09d09fd9e5c692c243d82599ff3fc0ce427aa4b3c4b709fb0a0c341c56d502",
+    "svgSha256": "93ca96e771f47d3103c21a2f5332964857b9bdf89a893f86f199fc8217888637",
+    "year": "P3",
+    "sha256": "0b6036ab1be108578b13e6c692b42304c1996707dc6387c6c049b53f9739029c"
+  },
+  "diagrams/blocs-238-et-125.webp": {
+    "answer": "363",
+    "asks": "Base-ten blocks: 238 in one colour and 125 in another.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-238-et-125.py",
+    "programSha256": "9f6283e23be65d18eb0c8881856d18ff53095512bd5d5dbc4c9beb2968f57821",
+    "svgSha256": "204c6538b6d3b7eb102af5fc07bb3d5f941582db577f1b7a848148a3668e76ac",
+    "year": "P3",
+    "sha256": "aeb2060a8708ce48b5dd6ec26bd32754df44e1e568a2b305c16eb0762d3cfcc3"
+  },
+  "diagrams/blocs-253.webp": {
+    "answer": "125",
+    "asks": "Base-ten blocks: 253.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-253.py",
+    "programSha256": "298f50d2000283b6e02eb297bf6c48a0c3d37697575ec438f17b479bfcd6858f",
+    "svgSha256": "5e41565858bf5ab2040dc68771b95197938186352f4317903b19229aac43fd3e",
+    "year": "P3",
+    "sha256": "5422581b8bd6e37b9ddf297ec4c7311354ba92a683a7314bc2a8eec8f15d5885"
+  },
+  "diagrams/blocs-2b-0c-plus-6b-0c.webp": {
+    "answer": "80",
+    "asks": "Base-ten blocks in two colours: 2 rods and 0 cubes in the first colour, 6 rods and 0 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2b-0c-plus-6b-0c.py",
+    "programSha256": "2ebefcfeba5e3f44804fa9a8cc634865b9452e7c076b58f30b23192a57dae148",
+    "svgSha256": "468d1d028922bdca0ad4d6eb2154a560bd03d1fb75122d718561e2207a10a396",
+    "year": "P2",
+    "sha256": "39d6a69a10f9bcd0001b0863947e5e85df53c79cf6599c3a4a2116022ac15402"
+  },
+  "diagrams/blocs-2b-5c-plus-0b-3c.webp": {
+    "answer": "28",
+    "asks": "Base-ten blocks in two colours: 2 rods and 5 cubes in the first colour, 0 rods and 3 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2b-5c-plus-0b-3c.py",
+    "programSha256": "ca42f6f17434eee2e55e2180761053ec6450935ae16ff6a3f579d15da1370bcb",
+    "svgSha256": "9dc85dbe4d9fe27baa8288536f72982907d1bf064593b91e95044ac522c97c60",
+    "year": "P2",
+    "sha256": "f24d3b31759a3542509d005974a9bd4f85f6df7af98802158bb44f54dd0cec92"
+  },
+  "diagrams/blocs-2b-5c-plus-4b-3c.webp": {
+    "answer": "68",
+    "asks": "Base-ten blocks in two colours: 2 rods and 5 cubes in the first colour, 4 rods and 3 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2b-5c-plus-4b-3c.py",
+    "programSha256": "c84e05288cb82c75f3d01962d08aaec8ab297b4c1cc32daf38815a21de3d895e",
+    "svgSha256": "4d15b7b2c46b9767e8c0bdc36d0130b0efc0326d0358139c52b8d1d52e92fe01",
+    "year": "P2",
+    "sha256": "68c9334b3b4a789b6f0fa81c9b9bca73048796baf3cd285a220102980f7b2d77"
+  },
+  "diagrams/blocs-2b-5c.webp": {
+    "answer": "25",
+    "asks": "Base-ten blocks: 2 rods of ten and 5 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2b-5c.py",
+    "programSha256": "3eefe7169a371ab0542dc2010bc9f02e51ce3cb6aae5542d711bba1a77800f31",
+    "svgSha256": "81cc8b7a9ec138b706725f52b636e5b8ca360f046dc4eea3e258ef402d673a47",
+    "year": "P2",
+    "sha256": "efc349ef09953f142bac4ea555d803eb5bd2c243a859d1419aac8496e6d9e341"
+  },
+  "diagrams/blocs-2b-6c-plus-4b-0c.webp": {
+    "answer": "66",
+    "asks": "Base-ten blocks in two colours: 2 rods and 6 cubes in the first colour, 4 rods and 0 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2b-6c-plus-4b-0c.py",
+    "programSha256": "bccb09fd1f3142b696270dc93fc5347a766a947b7a5d923be6b716fa88027381",
+    "svgSha256": "dec0ca4afe05f1e39dc266f4d11912f27db3ee868a8a809c5ba574bb4ef759ea",
+    "year": "P2",
+    "sha256": "08c859bb785b59c54270180997e3fecfd04aac8d9fb4bf128865457c5d5f361c"
+  },
+  "diagrams/blocs-2b-6c.webp": {
+    "answer": "2 dizaines et 6 unités",
+    "asks": "Base-ten blocks: 2 rods of ten and 6 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-2b-6c.py",
+    "programSha256": "d1f0fb18e2a25a970881980c796dafcd7e64502117ea94367c9c6904f49b129f",
+    "svgSha256": "f7ef9b66ead2d8e6857e109115bb27d1954d885f51ccd643b4409eb8a9159ada",
+    "year": "P2",
+    "sha256": "fe858a6feb56f1503d6ffb715b74405c469bdebd0db9f87ac250bd38f1af48f0"
+  },
+  "diagrams/blocs-3-plaques-2-barres-4-cubes-plus-4-plaques.webp": {
+    "answer": "724",
+    "asks": "Base-ten blocks: 3 flats, 2 rods, 4 cubes; added (second colour) (4, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3-plaques-2-barres-4-cubes-plus-4-plaques.py",
+    "programSha256": "edc5bfa5c7a89422750bd00b6a9e7741313225c245bbb3b7f9ae2a746d8ef691",
+    "svgSha256": "2ed9f8dd7a97101371c853cc1a596f1aae8e4e487806d22365a897bc3a35c432",
+    "year": "P3",
+    "sha256": "ba57c57f5784bfecc2a192969043ca133e089f965970cbd8555016b346395144"
+  },
+  "diagrams/blocs-3-plaques-2-barres-5-cubes-plus-2-plaques.webp": {
+    "answer": "525",
+    "asks": "Base-ten blocks: 3 flats, 2 rods, 5 cubes; added (second colour) (2, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3-plaques-2-barres-5-cubes-plus-2-plaques.py",
+    "programSha256": "11472305804c0768b25f6f3a3e318bfcb4ae665aaf6b126936930d4a66bd2294",
+    "svgSha256": "8ee748bcf53192bd4675fb178542bedf6655db74e58bec6eec22107cb0f3ab5d",
+    "year": "P3",
+    "sha256": "8eb736f60e0763053a2276ec297f4ed0f247887e18b171bf977e4fbb21f8dc69"
+  },
+  "diagrams/blocs-3-plaques-2-barres-6-cubes.webp": {
+    "answer": "326",
+    "asks": "Base-ten blocks: 3 flats, 2 rods, 6 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3-plaques-2-barres-6-cubes.py",
+    "programSha256": "aa3930cd336972342fbfecd507fc08f026e1924e72ce1c90999d6b309cd06993",
+    "svgSha256": "51f6ba843d4a382378ddea61c1161d9b56ef77494a02c67b6944545794c88bf1",
+    "year": "P3",
+    "sha256": "757dc798c6baa6945cded05f46b6cc6b747b74d14ffdf9b7903289dacea55778"
+  },
+  "diagrams/blocs-3-plaques-5-barres-2-cubes.webp": {
+    "answer": "352",
+    "asks": "Base-ten blocks: 3 flats, 5 rods, 2 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3-plaques-5-barres-2-cubes.py",
+    "programSha256": "cb146224162e297eb11287ae5e8ffc1bdf73663ac2c7b2471c24fb08f2ac1894",
+    "svgSha256": "a1460c1add8094ef05a66b9ff58240636177eefdc8e5d6df447f4ee0d767ffd3",
+    "year": "P3",
+    "sha256": "efb14fb8a4521c3f4ac6acbc9451ae4e9e8c59aa214f417ecad077f19d9c2fe7"
+  },
+  "diagrams/blocs-3-plaques-5-cubes.webp": {
+    "answer": "305",
+    "asks": "Base-ten blocks: 3 flats, 0 rods, 5 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3-plaques-5-cubes.py",
+    "programSha256": "b7727bc652b49c5a45da787ff89957444dc5bead88fef5692e12b30e10004e5b",
+    "svgSha256": "5cce39155f0711b20cbdf360033a5ceb499691f994f9e52ac02406f88a84cae4",
+    "year": "P3",
+    "sha256": "2999d2339d1806e3cbb5b0f520273bf48e57573a9dddc7aac89de26df831c918"
+  },
+  "diagrams/blocs-3-plaques-8-barres-plus-4-barres.webp": {
+    "answer": "420",
+    "asks": "Base-ten blocks: 3 flats, 8 rods, 0 cubes; added (second colour) (0, 4, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3-plaques-8-barres-plus-4-barres.py",
+    "programSha256": "3c51f07b9ed2aac12dbaf85e33726b533d5c51fc3093209c0215e6e1d2339bca",
+    "svgSha256": "9bc9e91e58e83315d4f59f5651c3a6267ae4bd6c75f3bbf1d6ec25b7940a0e2b",
+    "year": "P3",
+    "sha256": "d1461ee5f33afc888b7ad747918c422da9ac9d986aed9028b8dab09c67c1a7a1"
+  },
+  "diagrams/blocs-3-plaques-9-barres-plus-2-barres.webp": {
+    "answer": "410",
+    "asks": "Base-ten blocks: 3 flats, 9 rods, 0 cubes; added (second colour) (0, 2, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3-plaques-9-barres-plus-2-barres.py",
+    "programSha256": "ca49f80acd4e4c0c6b2928f426b4a496c1a34f2d0554393f3cc34c2e600d74ca",
+    "svgSha256": "660e97ef1f4e5b5cd0e45522e5c6fd2a1d844253a8db085d792a2fc62d813c45",
+    "year": "P3",
+    "sha256": "5551200b7a9ce62e5b59f0679e4a66a0b1b48c05dbde27a56c8e30f57d6407d0"
+  },
+  "diagrams/blocs-3-plaques-plus-4-plaques.webp": {
+    "answer": "700",
+    "asks": "Base-ten blocks: 3 flats, 0 rods, 0 cubes; added (second colour) (4, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3-plaques-plus-4-plaques.py",
+    "programSha256": "ff1395742f1ab81c67a023e6c00898314b045327fdcc69c1d3763a2dd2f862f7",
+    "svgSha256": "53a0083e889220ffbb0edac3194796ea3b491da1f8471027ff0f2f7701a93a91",
+    "year": "P3",
+    "sha256": "11c35389b19507bd67c316c881b14e9f222adf12553c1cb2a9c5b110f345de47"
+  },
+  "diagrams/blocs-3-plaques.webp": {
+    "answer": "30 dizaines",
+    "asks": "Base-ten blocks: 3 flats, 0 rods, 0 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3-plaques.py",
+    "programSha256": "1d1f60e7e2bc00ea8a2e157f57de7843a189b2a34dc05c268e1c0df8b4d69c4e",
+    "svgSha256": "2b3823b0f2974d473bd4c022b8514b11c7375e2a77696cb463ba7c5994b581dc",
+    "year": "P3",
+    "sha256": "0a86cf89d49a9af8b4bafd90b0f873ef4f1c86748f6103c4f468be0438479267"
+  },
+  "diagrams/blocs-342.webp": {
+    "answer": "215",
+    "asks": "Base-ten blocks: 342.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-342.py",
+    "programSha256": "bd6acbc1324d20d85f8c3ccee51ce84f6f1fb74899af1d4206a916d76ff767e2",
+    "svgSha256": "5ab87c8328e261b5417b10462006414d4b770c79e6df65b00431de819425c2b9",
+    "year": "P3",
+    "sha256": "1babfe5461e63aaf3aad0938609b50be2817ac2c546857b9254c2e6f3577e561"
+  },
+  "diagrams/blocs-3b-0c-plus-2b-0c.webp": {
+    "answer": "50",
+    "asks": "Base-ten blocks in two colours: 3 rods and 0 cubes in the first colour, 2 rods and 0 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3b-0c-plus-2b-0c.py",
+    "programSha256": "b6b775866c4dde1c55e6aad425b8fa50f52bb55b3f85817d3ec5924f1fa6a9e2",
+    "svgSha256": "1e370e54ad749c4fb645923c590a0eb47fa76388f1ef704c67737a1950ea128f",
+    "year": "P2",
+    "sha256": "45fddb1424e8d24ebab0058bc26a6ad27dbff3abca05e6ca22b0663d674c33b2"
+  },
+  "diagrams/blocs-3b-1c-plus-0b-6c.webp": {
+    "answer": "37",
+    "asks": "Base-ten blocks in two colours: 3 rods and 1 cubes in the first colour, 0 rods and 6 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3b-1c-plus-0b-6c.py",
+    "programSha256": "32cafd649fdeeeb014b62ca7da768473e8ff341a3229893c15d9f3a5b1138351",
+    "svgSha256": "072644c1d5e982ffaa820de6afc0f07a2c47732310e6d3a694d2f1d230d3fd20",
+    "year": "P2",
+    "sha256": "c180f0eb668020c3e16a8a703014809763e9ac1df039da51a9256e4bd744e1d4"
+  },
+  "diagrams/blocs-3b-2c-plus-1b-4c.webp": {
+    "answer": "46",
+    "asks": "Base-ten blocks in two colours: 3 rods and 2 cubes in the first colour, 1 rods and 4 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3b-2c-plus-1b-4c.py",
+    "programSha256": "71f4f7abccd34766383027ab540aeec433ede7e6733f43969110179da56a37b4",
+    "svgSha256": "6462727e57dd8029afeb930ba6a5a21c80b74fcf8343bc1aadcec7767838063d",
+    "year": "P2",
+    "sha256": "aae1e8fbef60f05b4f2288d399f8bb12bed6def4b058630d3d46e7eb71cbbcb0"
+  },
+  "diagrams/blocs-3b-4c-plus-2b-5c.webp": {
+    "answer": "59",
+    "asks": "Base-ten blocks in two colours: 3 rods and 4 cubes in the first colour, 2 rods and 5 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3b-4c-plus-2b-5c.py",
+    "programSha256": "00eee57de1313f2b050009cbc1fed63e051bc705e4ec755d80339fb42b8d5415",
+    "svgSha256": "8a174d47de859c8e32c0bd38acfcb2e05fa130932107057f6ff686710b790a6c",
+    "year": "P2",
+    "sha256": "0e97b0678e5ff5a70de9cad1aae22f316aac02375111298ea8d2b7593ce89aae"
+  },
+  "diagrams/blocs-3b-4c.webp": {
+    "answer": "3 dizaines et 4 unités",
+    "asks": "Base-ten blocks: 3 rods of ten and 4 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3b-4c.py",
+    "programSha256": "d511c301e80bd837a599e1f342ff3dc9372e8f2bd9961e1c836abafe16d81eb3",
+    "svgSha256": "8698ec72872445ca592bba67c46812df3ef92c030a9ef565a8c8a343e14302cb",
+    "year": "P2",
+    "sha256": "98a32ff066399522495ba71bfc212f1e8d4847516dfec8dc2892f711d79145f5"
+  },
+  "diagrams/blocs-3b-5c-plus-2b-0c.webp": {
+    "answer": "55",
+    "asks": "Base-ten blocks in two colours: 3 rods and 5 cubes in the first colour, 2 rods and 0 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3b-5c-plus-2b-0c.py",
+    "programSha256": "44a3dad591e0e0ebf8a109cf265890c6ff2d283e96b5b15c04548db2b609c8ef",
+    "svgSha256": "85a148ef7ed233f298322b3dc8ba1d1ab1bbd186667b7dbaf9752bf4be9414a3",
+    "year": "P2",
+    "sha256": "f81c91ca7034a223b2a70397a0f38b25202f3e68e90e73262ffc9e5ae23fc635"
+  },
+  "diagrams/blocs-3b-8c.webp": {
+    "answer": "38",
+    "asks": "Base-ten blocks: 3 rods of ten and 8 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3b-8c.py",
+    "programSha256": "03989065d5b8bced702bd828e4a83437b41638f0686b0c3ccce1800ade140f55",
+    "svgSha256": "107f1439d003cf8acc8cab885e7085900e0a3c57825925ed69c6a070d4d884f2",
+    "year": "P2",
+    "sha256": "ac1f30d77d2d77d3147c2b811cb9cd035f7afb9f2385a202112e8f24f5bee5fe"
+  },
+  "diagrams/blocs-4-plaques-2-barres-5-cubes.webp": {
+    "answer": "425",
+    "asks": "Base-ten blocks: 4 flats, 2 rods, 5 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4-plaques-2-barres-5-cubes.py",
+    "programSha256": "e86a7cc6747d0127ab87ae7801c5e3b673520b1c0b5b91476aeab8642f5f26ec",
+    "svgSha256": "fe23dd7a1f5ad8224e7fe43ee9928db0bfca413ff6fdcf9d688bc4e839627f9e",
+    "year": "P3",
+    "sha256": "d9919f8a3ef1d153c3cfa5abf411512c523525230fa2b2073d10c66c987058bb"
+  },
+  "diagrams/blocs-4-plaques-3-barres-2-cubes-plus-3-plaques.webp": {
+    "answer": "732",
+    "asks": "Base-ten blocks: 4 flats, 3 rods, 2 cubes; added (second colour) (3, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4-plaques-3-barres-2-cubes-plus-3-plaques.py",
+    "programSha256": "328f5018defa2e4c6f59f2f2768ab40a91b86618e1c82bd4b603a4c56bad241a",
+    "svgSha256": "4e6fa46a91facca0fe760e279b40671a3033378ca2bbc54632d9ef639933a12a",
+    "year": "P3",
+    "sha256": "0b18cab97ff950a57a29b5f7515f168c849c2409d0e5b8e2bdc0d42adf1b765a"
+  },
+  "diagrams/blocs-4-plaques-3-barres-5-cubes-2-croix.webp": {
+    "answer": "235",
+    "asks": "Base-ten blocks: 4 flats, 3 rods, 5 cubes; added (second colour) (0, 0, 0); 2 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4-plaques-3-barres-5-cubes-2-croix.py",
+    "programSha256": "bafc9ea60062f20b5a087733c0cda1eb4ff357d4e063796b9fc3a3e6b5e83b6e",
+    "svgSha256": "16cda559457a0f195e1fde29d830056d07472c69080b37476bebf46739d0283f",
+    "year": "P3",
+    "sha256": "eadf1e14c1745ee3abbce5309c6ecb0f7de12f498f8eb6b34dbbdcb9afa22ce8"
+  },
+  "diagrams/blocs-4-plaques-3-cubes.webp": {
+    "answer": "403",
+    "asks": "Base-ten blocks: 4 flats, 0 rods, 3 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4-plaques-3-cubes.py",
+    "programSha256": "2bf2b3b63cebea9937b2e1442508c64209c5d61db2e2843dee887a9f8aafd795",
+    "svgSha256": "4ebf9c04f47faabb2eb974a26afcaa6a0abeeec621626be98909ee9f2eb28928",
+    "year": "P3",
+    "sha256": "be853b5b14d50adb401dde56f13f214ea35feaa56423c03e21500d6ae1f1968b"
+  },
+  "diagrams/blocs-4-plaques-5-barres-3-cubes-3-croix.webp": {
+    "answer": "153",
+    "asks": "Base-ten blocks: 4 flats, 5 rods, 3 cubes; added (second colour) (0, 0, 0); 3 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4-plaques-5-barres-3-cubes-3-croix.py",
+    "programSha256": "14fa1ec7da8080dd1e176ec4fca4e533976c19d662362b63f5dc305ea9554d0f",
+    "svgSha256": "2c258863d18e800b1ae305e057383d60d91dd5472d108dc018d5a20cd2377efe",
+    "year": "P3",
+    "sha256": "213c34b036b1e72fba07e585ec03971107e0bc5bf55fd6a17a35fc584e3ae410"
+  },
+  "diagrams/blocs-4-plaques-5-barres-plus-6-barres.webp": {
+    "answer": "510",
+    "asks": "Base-ten blocks: 4 flats, 5 rods, 0 cubes; added (second colour) (0, 6, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4-plaques-5-barres-plus-6-barres.py",
+    "programSha256": "a55a000c32abb690a3801125169a6482971d87c0a4d16e26cac16a7f80f2929c",
+    "svgSha256": "6c3c718732db1dd01eb702efc1f48c60fbd61118707382dfd1e63ea8a496e936",
+    "year": "P3",
+    "sha256": "e0afc5ae450cbfca2b44a0f210a9ec6aee4b28e9e4c92761bf0ac0fc4fe6134d"
+  },
+  "diagrams/blocs-4-plaques-plus-2-plaques.webp": {
+    "answer": "600",
+    "asks": "Base-ten blocks: 4 flats, 0 rods, 0 cubes; added (second colour) (2, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4-plaques-plus-2-plaques.py",
+    "programSha256": "c80df3614a995a96ba3f7142e71ceea9c696b6d84f27b1ed8cf756a5a3015792",
+    "svgSha256": "eced6f32cfbbf8dbe2569f93250deab3017c71460a371e3cbf9008c4ed605d9f",
+    "year": "P3",
+    "sha256": "81a2c3a1d911125c39f738e8473bfd4d83b10ba8f4f3b42e40aaf760463a5495"
+  },
+  "diagrams/blocs-4-plaques.webp": {
+    "answer": "40 dizaines",
+    "asks": "Base-ten blocks: 4 flats, 0 rods, 0 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4-plaques.py",
+    "programSha256": "8241bdb41a83e3c40bc2bb684672fb8e172caf3db642a85f0f6f0e2e1f2762c3",
+    "svgSha256": "1a7447822fa6c1ba2ef553e6a3f5ca539c7e361d97656425dd5aa239610c44e3",
+    "year": "P3",
+    "sha256": "464812e565e4a118ce72022bcec6b3e039725bcd3fdbe2ec36834710fe1ca355"
+  },
+  "diagrams/blocs-4b-0c-plus-3b-0c.webp": {
+    "answer": "70",
+    "asks": "Base-ten blocks in two colours: 4 rods and 0 cubes in the first colour, 3 rods and 0 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4b-0c-plus-3b-0c.py",
+    "programSha256": "cee430b1c07be57c1e0b0bcec5cc8011b510d8c8d1aab40eed412b68c82e2b6b",
+    "svgSha256": "3afb22fbc3ab3d86d94d1a0fbabe1023409c553f9315cfa3a56b12a0e6c8494f",
+    "year": "P2",
+    "sha256": "420007ab3f007d9133cb2611ea04277a8520c7ea14dbbcc457a0bf15b4e1f897"
+  },
+  "diagrams/blocs-4b-0c.webp": {
+    "answer": "40",
+    "asks": "Base-ten blocks: 4 rods of ten and 0 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4b-0c.py",
+    "programSha256": "8677eef2c7e5d618bcfff12440a34fee23805bd0ebabc9c67dcd4b1ac58fcb40",
+    "svgSha256": "fa96900aa499f6412d014e23d30a13f62b791238e6a381f89ae23c5022f98989",
+    "year": "P2",
+    "sha256": "eb007f97fade48eaff78afc47a2ca96e1692a431397b8308aaf6e138661817c9"
+  },
+  "diagrams/blocs-4b-1c-plus-2b-7c.webp": {
+    "answer": "68",
+    "asks": "Base-ten blocks in two colours: 4 rods and 1 cubes in the first colour, 2 rods and 7 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4b-1c-plus-2b-7c.py",
+    "programSha256": "8b2925d10dbb52ab3efa91a9f64b17adda963c4977b59a66228c3186c9d3fe62",
+    "svgSha256": "07c71c8fcfbf6452959da6a8af355ad44e4a7344491776c73a26e2fa73f48185",
+    "year": "P2",
+    "sha256": "d94433c6f6689939fda22f0b607bf8426986fd4e290bf16bfb451f4993909e8f"
+  },
+  "diagrams/blocs-4b-2c-plus-0b-5c.webp": {
+    "answer": "47",
+    "asks": "Base-ten blocks in two colours: 4 rods and 2 cubes in the first colour, 0 rods and 5 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4b-2c-plus-0b-5c.py",
+    "programSha256": "cb0a4a65ecf89f85a4eea034f7bbda12af7ff179af4ee10140da33c39e87645c",
+    "svgSha256": "a10d64e76961332203f883ee8e5c6ed57b3d0d27c1b3125e6e48ff0623a8e0b2",
+    "year": "P2",
+    "sha256": "c7d1a982a4375d719211934f3428bc84e07647964dcf4676a5c800449ab75769"
+  },
+  "diagrams/blocs-4b-2c-plus-3b-0c.webp": {
+    "answer": "72",
+    "asks": "Base-ten blocks in two colours: 4 rods and 2 cubes in the first colour, 3 rods and 0 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4b-2c-plus-3b-0c.py",
+    "programSha256": "bc9c3ee4368681972b31c7ac52fe7e3be40590d20ed4ba01bbe9d04eb9dea826",
+    "svgSha256": "0da80fa5c270e1582cec27058191c4f719dd664de7089eee8dd702efe0fd0fe6",
+    "year": "P2",
+    "sha256": "c03c1fffb73e7e214447e050324c6c1b7cf074e8931029660f8c3d24b25590e7"
+  },
+  "diagrams/blocs-4b-3c.webp": {
+    "answer": "4 dizaines et 3 unités",
+    "asks": "Base-ten blocks: 4 rods of ten and 3 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4b-3c.py",
+    "programSha256": "8d4ee594fcec22828d383caa04c2e431724131b3606bb219e18598d196776839",
+    "svgSha256": "902cfca8f115f5332030d08e125d7d09054ebe54a004a20b5dc929d390f2074d",
+    "year": "P2",
+    "sha256": "fb84054e9eaed6c6e55c074084e513e7931ae366d01edf37cf9eebb1896d36c4"
+  },
+  "diagrams/blocs-4b-7c.webp": {
+    "answer": "47",
+    "asks": "Base-ten blocks: 4 rods of ten and 7 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4b-7c.py",
+    "programSha256": "0cb8129d2a6e27fb3facdd719da364ae2770a935b67b2a09c635190f364679e8",
+    "svgSha256": "989de37fa64bdfbab84c3e5df1486a00c24f12d4671f5be2aa4e2bc07a9e8bde",
+    "year": "P2",
+    "sha256": "b9bba726fa8c027f5251bc541bb84ace92b50a953285dd27b43403cb55a3200b"
+  },
+  "diagrams/blocs-4b-8c-croix-1b-6c.webp": {
+    "answer": "32",
+    "asks": "Base-ten blocks showing 48: 4 rods and 8 cubes, with 1 rods and 6 cubes crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4b-8c-croix-1b-6c.py",
+    "programSha256": "f03a9e0d84c787cec3b9a60f7e01f49b2e23d7c663469f29e17510bda56d7b78",
+    "svgSha256": "39115ec517fea0807423f479515c83227501c60338de3684407f51f365d83801",
+    "year": "P2",
+    "sha256": "a3b014e1a389618ce0a276afdbf8eeddfd32e743836ae3a5d29d6d658b4e9cd4"
+  },
+  "diagrams/blocs-4b-8c-croix-2b-5c.webp": {
+    "answer": "23",
+    "asks": "Base-ten blocks showing 48: 4 rods and 8 cubes, with 2 rods and 5 cubes crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4b-8c-croix-2b-5c.py",
+    "programSha256": "a7adb1f46d86eeebac31fac4a6ab09aea4bda1fb1c212fe684f006746586c35d",
+    "svgSha256": "2fb804aeb3636f9a5e239053867fac9423d2da9760ec58ca3dd7b57b9f70eb40",
+    "year": "P2",
+    "sha256": "3389cf6aca3b27a57c9a33f90e1ecc2683e58ef1f39246242871bf878d400a56"
+  },
+  "diagrams/blocs-5-plaques-2-cubes.webp": {
+    "answer": "502",
+    "asks": "Base-ten blocks: 5 flats, 0 rods, 2 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5-plaques-2-cubes.py",
+    "programSha256": "7b183c0c2d7d820cca08a83f568b90c7ae65a4fa4798091ec5d8eef29fabc3b2",
+    "svgSha256": "98e92a817142dafc222703dd9844efdfca280960f8d0f9d6a79e978a523097d1",
+    "year": "P3",
+    "sha256": "f8f10f124c54ee42a308e4d92a8ef920f95703fb5e13fec2a33728fd4c3887ff"
+  },
+  "diagrams/blocs-5-plaques-3-barres-4-cubes.webp": {
+    "answer": "534",
+    "asks": "Base-ten blocks: 5 flats, 3 rods, 4 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5-plaques-3-barres-4-cubes.py",
+    "programSha256": "ffa87fb105dd30734d191dcd9c998e665edd19fab80299a826c9c2a222e973dc",
+    "svgSha256": "664988573f499b878c16e90b6f726e127bbe8fb0eb17fca48659902e1b9d1f90",
+    "year": "P3",
+    "sha256": "048e02f920786b4f59e59bacc993f79bb70ace7d84a2f83db0f1413f75b921b4"
+  },
+  "diagrams/blocs-5-plaques-6-barres-2-cubes-2-croix.webp": {
+    "answer": "362",
+    "asks": "Base-ten blocks: 5 flats, 6 rods, 2 cubes; added (second colour) (0, 0, 0); 2 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5-plaques-6-barres-2-cubes-2-croix.py",
+    "programSha256": "9c6e0c0959d4ce7f3f16095450197210d99d90f1c11c242c7a18accb10fa262b",
+    "svgSha256": "5240de6c3e1f404d9b2f360437c7a9bd0ba16c7575916b9bb093f301782d43e2",
+    "year": "P3",
+    "sha256": "5e872133092ec77f0a2c7d5359c7733bb369b4a53b1e5057f6293e5c8cd75049"
+  },
+  "diagrams/blocs-5-plaques-6-barres-4-cubes-3-croix.webp": {
+    "answer": "264",
+    "asks": "Base-ten blocks: 5 flats, 6 rods, 4 cubes; added (second colour) (0, 0, 0); 3 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5-plaques-6-barres-4-cubes-3-croix.py",
+    "programSha256": "217c17b99c3677c254ccca25d6dfd90bc546f7d1fdff332ff898d83a877ffa98",
+    "svgSha256": "d3f450d433541e9a14d9b9d3f22782f03e30849dc88f0545d93831c7d347c586",
+    "year": "P3",
+    "sha256": "a0bd9f7d40f3ec25ea822bfe866363f246b58754af2515efd1a083f272b18c61"
+  },
+  "diagrams/blocs-5-plaques-8-barres-2-cubes-3-croix.webp": {
+    "answer": "282",
+    "asks": "Base-ten blocks: 5 flats, 8 rods, 2 cubes; added (second colour) (0, 0, 0); 3 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5-plaques-8-barres-2-cubes-3-croix.py",
+    "programSha256": "1795990b2f596b8c92e2ce7fbdd870e70a475dcdb6d856275f270a4ed24d0396",
+    "svgSha256": "884b0045fd1e2fe7d2fbdf65b35923192d41a96b693f8196b770502d6307c40e",
+    "year": "P3",
+    "sha256": "75abb6f7726bb40f54f94e9ade52094aaf4610a51cf77c441795da6f5cf53c15"
+  },
+  "diagrams/blocs-5-plaques-plus-3-plaques.webp": {
+    "answer": "800",
+    "asks": "Base-ten blocks: 5 flats, 0 rods, 0 cubes; added (second colour) (3, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5-plaques-plus-3-plaques.py",
+    "programSha256": "635cc61ac5e0f43ac0737dabd35cfd23cca74435901bd897cbb26208a5cba00f",
+    "svgSha256": "35c26bc99e20c24550d535aff4d38e056ea9d491561216738bf4965cf8eae0f2",
+    "year": "P3",
+    "sha256": "dd921ff622b6447a3772d69e904e04ccb1a1778343de48c821b9e82b173217fc"
+  },
+  "diagrams/blocs-5-plaques.webp": {
+    "answer": "50 dizaines",
+    "asks": "Base-ten blocks: 5 flats, 0 rods, 0 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5-plaques.py",
+    "programSha256": "d7d9a8b737588818c3507038253a37bca972abf49382b14f9a6837f272815bb4",
+    "svgSha256": "3d291ab2884c8f5a3948d01367fdd726c504e84966952f08f19580e90ab9adf8",
+    "year": "P3",
+    "sha256": "b9e5349988a09821bff93c0b5381dadddbd64a2805f5bc3f6e30ed308bfce5bb"
+  },
+  "diagrams/blocs-5b-0c-plus-4b-0c.webp": {
+    "answer": "90",
+    "asks": "Base-ten blocks in two colours: 5 rods and 0 cubes in the first colour, 4 rods and 0 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5b-0c-plus-4b-0c.py",
+    "programSha256": "620ab1f227708eaf7023e43325254561784d03486a47925ef92300f9aa3e2a3f",
+    "svgSha256": "1b832806dce1d5b2402759bbcadb4a3bd82fc1f14b79ec763b8f0c3f5f2c6018",
+    "year": "P2",
+    "sha256": "725f7aa9e760a57de4d74de56ce200dce2b4c9e4b43d24e0a67a1944320d96fb"
+  },
+  "diagrams/blocs-5b-0c.webp": {
+    "answer": "50",
+    "asks": "Base-ten blocks: 5 rods of ten and 0 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5b-0c.py",
+    "programSha256": "d1635a6a62b84b9f21fc3f1117f283972dd7145027cec90e4eb4756697c98d4b",
+    "svgSha256": "5f8faaee88932d9cd872f239f6a4d268032c24e61ce1b1d97c0126b38e6fe658",
+    "year": "P2",
+    "sha256": "2e4d7a358f6f4b46444acab9ce0f261fc6fa707bc0458e1b2b1f8e8e09e198ba"
+  },
+  "diagrams/blocs-5b-1c-plus-2b-6c.webp": {
+    "answer": "77",
+    "asks": "Base-ten blocks in two colours: 5 rods and 1 cubes in the first colour, 2 rods and 6 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5b-1c-plus-2b-6c.py",
+    "programSha256": "369cfb678fbc60cc43962cec84351fb8c01eacce71838e558bf43aa5d52f190d",
+    "svgSha256": "666868d5d3c1178f89acff7219b8a49c81e48278f4dfeeb109e345c37b1372aa",
+    "year": "P2",
+    "sha256": "b4c83bb5727ef67a62228575b73768e1e80ec48ba91a30db792e924e14161c0b"
+  },
+  "diagrams/blocs-5b-2c-plus-3b-6c.webp": {
+    "answer": "88",
+    "asks": "Base-ten blocks in two colours: 5 rods and 2 cubes in the first colour, 3 rods and 6 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5b-2c-plus-3b-6c.py",
+    "programSha256": "c9ef5dbc1a3c230af8c079a32bd512d3c478828c2bb67e9ad2d7188f626fb56f",
+    "svgSha256": "b650e9b528cca7f34e49002e3c020514cbb2aec57a9d67c5860b050495302b02",
+    "year": "P2",
+    "sha256": "f1b6e95034535a3dea990965d39d9db581e8520acf1096cb1940dba185e30742"
+  },
+  "diagrams/blocs-5b-2c.webp": {
+    "answer": "5 dizaines et 2 unités",
+    "asks": "Base-ten blocks: 5 rods of ten and 2 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5b-2c.py",
+    "programSha256": "027222f31764c8755b35c60e6e514e9fbc9250b146f1fded8fab2ffbe43384fc",
+    "svgSha256": "f1deb5aad86bd04d7873f24bc142da4d12bbf14712c5e6d1172ada80ccff7dac",
+    "year": "P2",
+    "sha256": "a5641229101a8b0c6501b5c86076a643393a564c9b0b0d9239becbf5ca05617b"
+  },
+  "diagrams/blocs-5b-3c.webp": {
+    "answer": "53",
+    "asks": "Base-ten blocks: 5 rods of ten and 3 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5b-3c.py",
+    "programSha256": "556ee8d18c2971333c6ad0ffacc974922d2115c5090e3d0a535a704a8795d7a5",
+    "svgSha256": "edbee34b6e8e2e1705691cbbe9013e49c20087f2254cd1a2cbc191e2a3c9393a",
+    "year": "P2",
+    "sha256": "ead819248133db2ecfa84bf1cd5b0333ee7365c975437d7f764213c694abca02"
+  },
+  "diagrams/blocs-5b-4c-plus-2b-0c.webp": {
+    "answer": "74",
+    "asks": "Base-ten blocks in two colours: 5 rods and 4 cubes in the first colour, 2 rods and 0 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5b-4c-plus-2b-0c.py",
+    "programSha256": "9c2a3ed89a3a9c8fcba6e26a7865ff8367e57a41b5b7a57ebecadc2c21a65036",
+    "svgSha256": "745d132f1ecf3d75c7d76b819c2aaa90d6648a14b998948b35e861da59318470",
+    "year": "P2",
+    "sha256": "1d8543cedb7d5c53e3aaf99af36b60ced6d6191862d8761e0823c2785449c8ac"
+  },
+  "diagrams/blocs-5b-7c-croix-2b-3c.webp": {
+    "answer": "34",
+    "asks": "Base-ten blocks showing 57: 5 rods and 7 cubes, with 2 rods and 3 cubes crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-5b-7c-croix-2b-3c.py",
+    "programSha256": "5d1b42bf467f395470c57e95e1aa109f7a7dc1e56589fa9652b1fe8415d87d76",
+    "svgSha256": "27380672e6b3923aaddc4de75d8b43e8a7f358795083c0dba70c3251b1e57576",
+    "year": "P2",
+    "sha256": "bddad9fa04ccaa5dcb67fbb66d8eac4231265132ebb3a6ae85a972428e965006"
+  },
+  "diagrams/blocs-6-plaques-5-barres-3-cubes-4-croix.webp": {
+    "answer": "253",
+    "asks": "Base-ten blocks: 6 flats, 5 rods, 3 cubes; added (second colour) (0, 0, 0); 4 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-6-plaques-5-barres-3-cubes-4-croix.py",
+    "programSha256": "22e2b09e19476ff49becf739d1a1aa0d53be2a92ab563583b0e33ed34fb80d67",
+    "svgSha256": "59b1f0eb9b049c9515268b2d0ec48f81177aff77182a30fd1f56284df2b74ff7",
+    "year": "P3",
+    "sha256": "2593779f84c19649f4ae5d52e688e9344a528ce8b825e01daddfba1b9ee53e88"
+  },
+  "diagrams/blocs-6-plaques.webp": {
+    "answer": "60 dizaines",
+    "asks": "Base-ten blocks: 6 flats, 0 rods, 0 cubes; added (second colour) (0, 0, 0); 0 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-6-plaques.py",
+    "programSha256": "88b87ef039bed4488fa5c94e4224376c4d5ba3c4023bff1735b0409265592a15",
+    "svgSha256": "536865be92ee22f5ffd661bf0353098401b34b2d6d9bba5b2bcbb70724f10bb2",
+    "year": "P3",
+    "sha256": "f6b2b09952d212a8e305d4eefdf365dbb0048b13277fba930fcf35c4eac3fe79"
+  },
+  "diagrams/blocs-6b-0c.webp": {
+    "answer": "60",
+    "asks": "Base-ten blocks: 6 rods of ten and 0 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-6b-0c.py",
+    "programSha256": "7d4bb6e1c328896b276b4d671bbca6164cd6fafe217b6dfbcf7d9935fde970d6",
+    "svgSha256": "717cf4b18a2059074ece484153d1837d662c704791b6167376e95723682c7fca",
+    "year": "P2",
+    "sha256": "dfd3c084a59467ed7d8c9487cc1e37307d72de02edb4f533f28515e26fa15c7f"
+  },
+  "diagrams/blocs-6b-1c.webp": {
+    "answer": "6 dizaines et 1 unité",
+    "asks": "Base-ten blocks: 6 rods of ten and 1 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-6b-1c.py",
+    "programSha256": "8d8325aed0cc6b6159408aa1f223bb9c1be35e351a13648c958bd1f74cee2d53",
+    "svgSha256": "d8f0d927bf9679fec4d7b5d97de787aa4b62bdb8148eca89514fd8aa93204ad4",
+    "year": "P2",
+    "sha256": "cab658394a57f7aaa7b63a3bac7f260cd7a9c2ce47e97705f65ce8b74f7f5252"
+  },
+  "diagrams/blocs-6b-2c.webp": {
+    "answer": "62",
+    "asks": "Base-ten blocks: 6 rods of ten and 2 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-6b-2c.py",
+    "programSha256": "d21ca5d5ec709eecc6d06b4116d61bc729e688b54c0b43138befa7b51960e0db",
+    "svgSha256": "14755ceb3138b245cab51d560e925ced68a179c4681ad60fd09086e42ab81845",
+    "year": "P2",
+    "sha256": "c7ecd7b542457d6c8e9a318f2ab703ace6e7e6b61ee142d63dd97654d18ea00c"
+  },
+  "diagrams/blocs-6b-3c-plus-0b-4c.webp": {
+    "answer": "67",
+    "asks": "Base-ten blocks in two colours: 6 rods and 3 cubes in the first colour, 0 rods and 4 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-6b-3c-plus-0b-4c.py",
+    "programSha256": "05f3a8e0d87f241484e144c2664a190e8289f00f50ee702f5a4e3f1388e1da9a",
+    "svgSha256": "6898b40b19376a643c20d3d3f3f2f8ef942b241a3d72614645a88dcbebb1e795",
+    "year": "P2",
+    "sha256": "ae75f3c78a0ecb4ad53371b868015dacdc1b9d75c52f9e97ce9bf4169090b8d3"
+  },
+  "diagrams/blocs-6b-3c-plus-1b-4c.webp": {
+    "answer": "77",
+    "asks": "Base-ten blocks in two colours: 6 rods and 3 cubes in the first colour, 1 rods and 4 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-6b-3c-plus-1b-4c.py",
+    "programSha256": "db5bc91ca3901f5776e62ab4f573d25710ecf92f2920cfa27a92425025c1d957",
+    "svgSha256": "6ce50b2834e9d5170ad53f592b8b64e7821cd658f05e777e0d6ac4777e468748",
+    "year": "P2",
+    "sha256": "bf821d6d56e8020edcd5da0d7f8d869b5f46b1817766b0507303c91ae00b9d88"
+  },
+  "diagrams/blocs-6b-7c-croix-3b-4c.webp": {
+    "answer": "33",
+    "asks": "Base-ten blocks showing 67: 6 rods and 7 cubes, with 3 rods and 4 cubes crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-6b-7c-croix-3b-4c.py",
+    "programSha256": "4c9b719c4c7703d8729a952569705cfaf81a6eb2224bd4a8bc57e161ff527da6",
+    "svgSha256": "1833f4b67e17e1244066bd3aa60d47478cd5037202829640abb33dbe82a4a143",
+    "year": "P2",
+    "sha256": "454d90300d64877e34387534ca46bba58726d4469745418d7974ed4486e8625a"
+  },
+  "diagrams/blocs-6b-8c-croix-4b-2c.webp": {
+    "answer": "26",
+    "asks": "Base-ten blocks showing 68: 6 rods and 8 cubes, with 4 rods and 2 cubes crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-6b-8c-croix-4b-2c.py",
+    "programSha256": "46a7c420d7ffe91786dc1783851eddecebf1f372358c18463c3594c02883e6ab",
+    "svgSha256": "cda3e70f631986f8296e3b77277dfa720c8df4bd5a5779a32038b71c9c1eac1c",
+    "year": "P2",
+    "sha256": "eda83a06545a68b4891c9acffeb6622c6bac237797690442c8ced13d87300ae7"
+  },
+  "diagrams/blocs-7-plaques-4-barres-6-cubes-5-croix.webp": {
+    "answer": "246",
+    "asks": "Base-ten blocks: 7 flats, 4 rods, 6 cubes; added (second colour) (0, 0, 0); 5 flats crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-7-plaques-4-barres-6-cubes-5-croix.py",
+    "programSha256": "0951bb9428ba03e34c8488cea7c86b667b80226ff1f25584ea3d141f3fc19914",
+    "svgSha256": "deb7f18548bf2f340f05b878d43f44a4601ac05bbcd4d3ccf872c1e9a8d83536",
+    "year": "P3",
+    "sha256": "1dc0c54c0ea697f88c0f4f60ce2b6e3bcb10c581212e256a595354573d0b63bb"
+  },
+  "diagrams/blocs-7b-0c.webp": {
+    "answer": "70",
+    "asks": "Base-ten blocks: 7 rods of ten and 0 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-7b-0c.py",
+    "programSha256": "eac3c44d0768f07e379dbd4bc0424fe24a4a813e88f2bfd0ff9d6bc90d79c33f",
+    "svgSha256": "af85097d5932ce944f36fb431dc4ff489d2802fd451c4dc037c73e33edaca615",
+    "year": "P2",
+    "sha256": "2117aa8acf50a031ac6fbed60d306c3a7e23003faf434904aa6207f3a8f45f48"
+  },
+  "diagrams/blocs-7b-2c-plus-0b-5c.webp": {
+    "answer": "77",
+    "asks": "Base-ten blocks in two colours: 7 rods and 2 cubes in the first colour, 0 rods and 5 cubes in the second.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-7b-2c-plus-0b-5c.py",
+    "programSha256": "5fcb55fcf678106323c1424b79bc75409e955dca7bb5a211a738ae9d33edfbb9",
+    "svgSha256": "64e676b3cfe7fef3cf795f945690257546c1270cbf004df0b4a0063e7038df1f",
+    "year": "P2",
+    "sha256": "a1e2734e4c9c4b532ee9950febded94dfd031579ff1e55cf29016c4ecadd0126"
+  },
+  "diagrams/blocs-7b-9c-croix-3b-5c.webp": {
+    "answer": "44",
+    "asks": "Base-ten blocks showing 79: 7 rods and 9 cubes, with 3 rods and 5 cubes crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-7b-9c-croix-3b-5c.py",
+    "programSha256": "5294677c13ed5ea3902cf0bdd616aabf7974d930126b73b9061345f889127050",
+    "svgSha256": "45a4f85519587f9b286e6338ad4907e47dd910f3b92e5e1e0cfa12e05ab3f758",
+    "year": "P2",
+    "sha256": "a8997d13479bec5675ef86126c8e40bd497f8dbb13a4747a2dcf8e084a72e083"
+  },
+  "diagrams/blocs-8b-0c.webp": {
+    "answer": "80",
+    "asks": "Base-ten blocks: 8 rods of ten and 0 loose cubes.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-8b-0c.py",
+    "programSha256": "f5fdc00bf1ec0722eb04de3dad373f84b65069289b2e38a915b00112410c9ceb",
+    "svgSha256": "48568c191e8684d3d671b098fec014abd57248d029a0ebb25ba088811c163b48",
+    "year": "P2",
+    "sha256": "cf55dd64f804a5a749db42b8b18ae88a83e54b5fa180c6eb3e77e058efcbbc6c"
+  },
+  "diagrams/blocs-8b-6c-croix-5b-1c.webp": {
+    "answer": "35",
+    "asks": "Base-ten blocks showing 86: 8 rods and 6 cubes, with 5 rods and 1 cubes crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-8b-6c-croix-5b-1c.py",
+    "programSha256": "e07c837241e6397ab31684e937944e71d92fd52fafa7328a6703a8e38a184d95",
+    "svgSha256": "15688adb779a580de7d429da718551154d6f9a78543bd1f2502be4260ea012d7",
+    "year": "P2",
+    "sha256": "414be2a177b0f2cffe87b60e4182df4e0c0eb551a46f732c52b5560eff7bde92"
+  },
+  "diagrams/blocs10-0-12.webp": {
+    "answer": "1 barre et 2 cubes",
+    "asks": "0 rods and 12 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-0-12.py",
+    "programSha256": "9d15983931e29dd76e2bd939d338bb104a5789d70b99ed65c294ee1ad9a520e0",
+    "svgSha256": "5fe449f932cb9c524166f4c06edac421614ff0de2cd30e3b66b910aa817a60fd",
+    "year": "P2",
+    "sha256": "0de1ab9ae6e27532f897cc16c0e49e1f5199f761669525fe2ec205c136799393"
+  },
+  "diagrams/blocs10-0-13.webp": {
+    "answer": "1 barre et 3 cubes",
+    "asks": "0 rods and 13 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-0-13.py",
+    "programSha256": "c7645d98047b3ff835fd7239a9482906a5a848cd0b123cd708078b5853af3f48",
+    "svgSha256": "c0e8c4659cfea5e5e5ae0babc66820f494738a53d195320aa46796ec79562d37",
+    "year": "P2",
+    "sha256": "074580f57fb9d838fc3dd3f8d04271a444a17d87c3b5265c97c6f55e2fc8172e"
+  },
+  "diagrams/blocs10-0-14.webp": {
+    "answer": "1 barre et 4 cubes",
+    "asks": "0 rods and 14 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-0-14.py",
+    "programSha256": "e97a9fde356673c72ab380e5631d5eb436e662f8e093da53ea8addba65129eac",
+    "svgSha256": "1c07348232afe481d5595a633284aebe1220fdc1be45071b48186a104cf6a328",
+    "year": "P2",
+    "sha256": "bbe5da6c20ee441492bb0ea2c9da16ebbdd48bedca4b5c8d2ea7186fe966f459"
+  },
+  "diagrams/blocs10-0-15.webp": {
+    "answer": "1 barre et 5 cubes",
+    "asks": "0 rods and 15 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-0-15.py",
+    "programSha256": "1867dd5e81793cadb20a3efd77b001034353938392b97bf7de88d54b03228cc4",
+    "svgSha256": "2205fbc7f3c9aaa526fc496cb69155d7e41334210243f99262c85f3d44405a96",
+    "year": "P2",
+    "sha256": "6460f837a941b3e017274ae539cf0e310340ae02e8ba9acefb4cc61d5fbae8e5"
+  },
+  "diagrams/blocs10-0-17.webp": {
+    "answer": "1 barre et 7 cubes",
+    "asks": "0 rods and 17 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-0-17.py",
+    "programSha256": "a7d7dc870c6b96240b21dbc06eafc99dadf5aa13e9011a3e765f785e0d6b8f8c",
+    "svgSha256": "077fb813ddc704443a9bfed07f513f1eb1b1e096123525a13ffac02210eeb727",
+    "year": "P2",
+    "sha256": "c5847b27d3ba01a1fd7a95ee77087556ee78b0f673170bd6ed17525401f13b98"
+  },
+  "diagrams/blocs10-1-9-plus-5-4.webp": {
+    "answer": "73",
+    "asks": "1 rods and 9 cubes in orange, 5 rods and 4 cubes in blue, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-1-9-plus-5-4.py",
+    "programSha256": "8853b58c355660a1b1100fa9ca06ce42aafffc3cf18f526efd8b9c264287de2a",
+    "svgSha256": "b96afe7aca58714383f9cf2cb53ab3b461d07f5b709501f0f27f26421b8f2760",
+    "year": "P2",
+    "sha256": "e6546dc31ced9c68ad79c0588d3a0361812324c7629616884145ef139c2c36d0"
+  },
+  "diagrams/blocs10-2-14-croix-1-5.webp": {
+    "answer": "19",
+    "asks": "2 rods and 14 cubes; 1 rod(s) and 5 cubes are crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-2-14-croix-1-5.py",
+    "programSha256": "1f2df84ac9fc029ae544b2dcecd308701b996fdcf0847cb6471e5de91ea5f067",
+    "svgSha256": "db0382105824fcb97e38dae5d06eb9c49afa1f65220046dcd659e2f96aba5b61",
+    "year": "P2",
+    "sha256": "596b703ba495c791d1154c0cee87a782d912976bf5ffb17a2dfbea350f1e57f3"
+  },
+  "diagrams/blocs10-2-14.webp": {
+    "answer": "34",
+    "asks": "2 rods and 14 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-2-14.py",
+    "programSha256": "997b8b7878042eb97bacf282132b2e1e48bf0bf7297a57e21bec8f4906283ec1",
+    "svgSha256": "d7270655dd34db79374eef035373ca5c003ebe7d3c24f91c44485827ba903094",
+    "year": "P2",
+    "sha256": "615879fcbe7dbfee9c5ca449aa9490786047b09dfc97388dc73589f098c65665"
+  },
+  "diagrams/blocs10-2-15.webp": {
+    "answer": "Échanger 10 cubes",
+    "asks": "2 rods and 15 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-2-15.py",
+    "programSha256": "514af630f6b15c48d90193e08db8e4723e0ccad79d8d05ebb89e2b7dd504fdfe",
+    "svgSha256": "94cd43e300c057a3ea51ba1bea73ba0b36099f6eba6f4d11a56eaf8aecc805ad",
+    "year": "P2",
+    "sha256": "c02e6029d022b1e64cf482377e7761e46b327ab1a913aa87720b87b387d4dca4"
+  },
+  "diagrams/blocs10-2-6-plus-1-7.webp": {
+    "answer": "43",
+    "asks": "2 rods and 6 cubes in orange, 1 rods and 7 cubes in blue, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-2-6-plus-1-7.py",
+    "programSha256": "2d54e97cc1b4240561ad0e4d8845cc4c8845609d6180f05bf58932d8e0df0fcb",
+    "svgSha256": "069ee71da794aba3d2afc8a8ed7dad7e24372526041158dc63ea9234784f184c",
+    "year": "P2",
+    "sha256": "06f4158b19602ca845cf5a1fbc46d9e6cf610e79f67044f16bf2f8d3c957e189"
+  },
+  "diagrams/blocs10-2-7-plus-4-5.webp": {
+    "answer": "72",
+    "asks": "2 rods and 7 cubes in orange, 4 rods and 5 cubes in blue, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-2-7-plus-4-5.py",
+    "programSha256": "fb7023a5bc5f23f3ceedb54fccf592cd7c6cb2fa64a4872e4e1d7fbfbf1c61fc",
+    "svgSha256": "3dc67794b5321fb3af7a8eebd0399b8b0695744fd82ce7d2f126efc43b11a4ea",
+    "year": "P2",
+    "sha256": "34e0b07edca121f497e8029e30df0bc9d99b30b906ae38ed081e2cfce836b1df"
+  },
+  "diagrams/blocs10-2-8-plus-1-5.webp": {
+    "answer": "43",
+    "asks": "2 rods and 8 cubes in orange, 1 rods and 5 cubes in blue, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-2-8-plus-1-5.py",
+    "programSha256": "436db80effb71da844f977a824be0fc4c2f7eb7dfbfae396f84219326ca4e88e",
+    "svgSha256": "687695d4566ca1b7f9990e3c233b2bfbb72cacb3773e5f2dff0a47b2de0ef3ea",
+    "year": "P2",
+    "sha256": "077452d7592b1e3d3a4765c183755b6f99f551698d789f5ad906e0b90f34ed83"
+  },
+  "diagrams/blocs10-2-9-plus-0-5.webp": {
+    "answer": "34",
+    "asks": "2 rods and 9 cubes in orange, 0 rods and 5 cubes in blue, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-2-9-plus-0-5.py",
+    "programSha256": "193ab520667b921f3922f08d6b62875d908add66092a16dcdbef672df143b55b",
+    "svgSha256": "e6ae9bce1a6ea4be5ea4eeb1517f1608b206e88afdf1e96c597bfd316525577d",
+    "year": "P2",
+    "sha256": "201e6b635e88874c5bb0a673c7d147e6221b3f8fafcbe0ea6874a9d9a27faf49"
+  },
+  "diagrams/blocs10-3-13-croix-1-7.webp": {
+    "answer": "26",
+    "asks": "3 rods and 13 cubes; 1 rod(s) and 7 cubes are crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-3-13-croix-1-7.py",
+    "programSha256": "98bac8f0a490c2b01051138b2c0ba36b4c18c7530397d870f85427e5eab967fa",
+    "svgSha256": "a40cd4c3b528be1cb38c33a1172b1d7f58ae112b4330841f50f1f45539d1474e",
+    "year": "P2",
+    "sha256": "90e7570ef1be9bb49f99c4368bebf4871802150457695f98c7aebe1f39905baa"
+  },
+  "diagrams/blocs10-3-15.webp": {
+    "answer": "45",
+    "asks": "3 rods and 15 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-3-15.py",
+    "programSha256": "0deeaefc969c4f320052d203ac8d4da01b84dd5ae3ab2f518697cd47cae4773b",
+    "svgSha256": "019f60f2279afe89977075c37ee42f255c8f5919d634b67350c74544bf108f1c",
+    "year": "P2",
+    "sha256": "098293f4aa7bdae19e2062f1774e15256c95d6e538ee2b459890ec50788258a2"
+  },
+  "diagrams/blocs10-3-17.webp": {
+    "answer": "Échanger 10 cubes",
+    "asks": "3 rods and 17 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-3-17.py",
+    "programSha256": "336976e6bd810b650cccaea4ad70244c2f255513bd4ac0d17af1ae3ac3a67f46",
+    "svgSha256": "9f51482282bae388798306b9fbc47c293a39e33a497da17adb99b75704057b2c",
+    "year": "P2",
+    "sha256": "a0c715a1c13dad5d2b00687d8038113668e4a7c67af76ca625aab0ee49d5b743"
+  },
+  "diagrams/blocs10-3-2.webp": {
+    "answer": "2 barres et 12 cubes",
+    "asks": "3 rods and 2 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-3-2.py",
+    "programSha256": "07c24e70e3d1696122b2f0fb58df34e0219a7dac532dae6eada6a1d039cea4a0",
+    "svgSha256": "d59628ea949bb350c543bed63d0516d46b0ed77c6444196487b25cf27b691fb3",
+    "year": "P2",
+    "sha256": "a590988a701eb0323b92024f55ddf6440336ca639bc3dbaf0d10a3c3bcc2aca7"
+  },
+  "diagrams/blocs10-3-5-plus-2-8.webp": {
+    "answer": "63",
+    "asks": "3 rods and 5 cubes in orange, 2 rods and 8 cubes in blue, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-3-5-plus-2-8.py",
+    "programSha256": "a4d29982aad6308bd7aecd4286e18d229f8708a7d9d10f0104e1f8648e1343e4",
+    "svgSha256": "97fea2b060fc7b11cb94291d732884a5a6acbbc9e6a6e68b1e3af2b4d214dfce",
+    "year": "P2",
+    "sha256": "e58f300e80b5c5aaa32c02c003b75f3a8a31c292ffabe4e69c79dc9533afb00c"
+  },
+  "diagrams/blocs10-3-6-plus-0-9.webp": {
+    "answer": "45",
+    "asks": "3 rods and 6 cubes in orange, 0 rods and 9 cubes in blue, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-3-6-plus-0-9.py",
+    "programSha256": "55095bd426bd021805b088696fb64b4f70fde33aabb894b7a3c825bf2397d8ed",
+    "svgSha256": "7a3e7305c53ff931ccd28930a60a9b20eb5957dc0b4c90b8ebadb3de67e0c51c",
+    "year": "P2",
+    "sha256": "870ba6875de850b42ac97121acc9facc01625bed1476f3cf0ed77985335de9ce"
+  },
+  "diagrams/blocs10-3-7-plus-2-6.webp": {
+    "answer": "63",
+    "asks": "3 rods and 7 cubes in orange, 2 rods and 6 cubes in blue, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-3-7-plus-2-6.py",
+    "programSha256": "87cf570bf29e37306547278edb427e615756ffdbc47f8dfc5e84e31c30e7575c",
+    "svgSha256": "1da341f67901b0c8d89d9d68ee4f5c239471c321db88fae52856a20c3d7e5760",
+    "year": "P2",
+    "sha256": "f9dad4da84eb00babfb079fe8f90e6611c0d0f534072df0c270b463544bb4e2c"
+  },
+  "diagrams/blocs10-4-12-croix-2-4.webp": {
+    "answer": "28",
+    "asks": "4 rods and 12 cubes; 2 rod(s) and 4 cubes are crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-4-12-croix-2-4.py",
+    "programSha256": "8164afbed8077d0b03af6499ac3e58282ba0262eb8750d5a3729e8c33cf25d17",
+    "svgSha256": "653ad7e4bcf605a57bb94ef244f4f8001fe86574c7352b01fb1b9971e29893bc",
+    "year": "P2",
+    "sha256": "440b761ded9c0d893d3daabf88ae357e40748e978ceeb9ee5bdfe86603d7a7f1"
+  },
+  "diagrams/blocs10-4-12.webp": {
+    "answer": "52",
+    "asks": "4 rods and 12 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-4-12.py",
+    "programSha256": "9e1d245f9513f535317b012f093ea6c3792e2df41f9b420e34d6915df45da015",
+    "svgSha256": "cd521aa0ccab42f67ad9bc33743d1f138f580944b5b9447f3774d0d77ae92e27",
+    "year": "P2",
+    "sha256": "1d56b57e4016dbc964f759c973249d31ddeedb7b82b25d6866f332ece0e78286"
+  },
+  "diagrams/blocs10-4-13.webp": {
+    "answer": "Échanger 10 cubes",
+    "asks": "4 rods and 13 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-4-13.py",
+    "programSha256": "9629f1518632b288835539428ec48042b8f5fa03019789929f66a8fe36ba1441",
+    "svgSha256": "4ee029267395730078485e463088d90760b5439ae439886206d353db716fb51a",
+    "year": "P2",
+    "sha256": "e399d28e461695e3cb5facf44af62f4bb438f70f0fb6138ae03efa246acd5419"
+  },
+  "diagrams/blocs10-4-2.webp": {
+    "answer": "24",
+    "asks": "4 rods and 2 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-4-2.py",
+    "programSha256": "3930fdb800117f4fab393e39b615274e298c0b77142ff6a36fd2469b2d5d0eec",
+    "svgSha256": "fd0a126625db8e32a425117bd6741f4a53e76bfeb31711ace16608d463d9c2d6",
+    "year": "P2",
+    "sha256": "26b37bd574183f9d04afcba7d2bf04e0d49049bf80841b391eeca99157644e73"
+  },
+  "diagrams/blocs10-4-5.webp": {
+    "answer": "3 barres et 15 cubes",
+    "asks": "4 rods and 5 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-4-5.py",
+    "programSha256": "aa7e1cc8a14b89166bab7e927f5d2909265a1f612d81b7e442bd2ac9eebf9554",
+    "svgSha256": "bac7e429f938720eb1b80f19e06044258c3a1e1b233f6be943fe90c3e9d7beb4",
+    "year": "P2",
+    "sha256": "67b7bdea0f7ad811f460c8c13cccf99b0bd8c2a809f493def81105fed5f8b515"
+  },
+  "diagrams/blocs10-4-6-plus-3-8.webp": {
+    "answer": "84",
+    "asks": "4 rods and 6 cubes in orange, 3 rods and 8 cubes in blue, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-4-6-plus-3-8.py",
+    "programSha256": "fa67f872f9545f884a5dd630c9f100c9fa2076e23f020fb1e3603a940f376e2b",
+    "svgSha256": "edef657bd81228c0e25538786f583ae6ed450cdef3ae97c41c7d59983d0982f7",
+    "year": "P2",
+    "sha256": "1d7e6dd139a6b272f622616371527c2575ff93ad3e4038ad3543c41657f34a4f"
+  },
+  "diagrams/blocs10-4-7-plus-0-6.webp": {
+    "answer": "53",
+    "asks": "4 rods and 7 cubes in orange, 0 rods and 6 cubes in blue, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-4-7-plus-0-6.py",
+    "programSha256": "5811ba1b76956910ee5b3e2898a160dc9cf525040f9585f65db1e8210cc7cf1a",
+    "svgSha256": "384ec87b5865a0930bef119223e320f64776f4455389bc522a6e20f21ae6ba5e",
+    "year": "P2",
+    "sha256": "6f61dff6ac3640a133f2659dd704a77dc849d1754eb6a8bffc28f817d09736f7"
+  },
+  "diagrams/blocs10-4-8-plus-1-4.webp": {
+    "answer": "62",
+    "asks": "4 rods and 8 cubes in orange, 1 rods and 4 cubes in blue, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-4-8-plus-1-4.py",
+    "programSha256": "3958956a601b5346999219bbcc106ab5f1d1b659b366ac851b0bac4c40709eef",
+    "svgSha256": "cdf4b9a4457162dbc7508652ee185c4baafde1ec2b64d3a2cfc212b63553e11d",
+    "year": "P2",
+    "sha256": "911b0bc9b9cd32a86a1e2eef0b30565e50caf4541fa4442a66a6e7ba05a4f41f"
+  },
+  "diagrams/blocs10-5-1.webp": {
+    "answer": "25",
+    "asks": "5 rods and 1 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-5-1.py",
+    "programSha256": "e7769cff79a2b1f7240191318e460d7e0d88f952b3d3a182bcbc2c06a2142908",
+    "svgSha256": "e6e2e19741c41ec2611b00649587530ce4b6175b175e44edf8a499a91ff90bb9",
+    "year": "P2",
+    "sha256": "2d064ac196f235ace28980183d126530156608b038393866c35985ef619fd5a3"
+  },
+  "diagrams/blocs10-5-12.webp": {
+    "answer": "Échanger 10 cubes",
+    "asks": "5 rods and 12 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-5-12.py",
+    "programSha256": "c9b3d179b15556fc7f9f23fe5259e5ffb305400fae90df5b1f97d3ffe89ffb83",
+    "svgSha256": "7232035d7565276cba979b1d2ea6af711a85c1a96198c5cf926bdc817d0573ca",
+    "year": "P2",
+    "sha256": "756dd7e6990ede9fa76fe3248f9d4e7e987c214bbbce3a26a2a90fbf841050f3"
+  },
+  "diagrams/blocs10-5-15-croix-3-6.webp": {
+    "answer": "29",
+    "asks": "5 rods and 15 cubes; 3 rod(s) and 6 cubes are crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-5-15-croix-3-6.py",
+    "programSha256": "c65a4545bb34d2893d0b694f71f53bcc0e3969dffa8f0e2f24be4dc4b4381b7f",
+    "svgSha256": "9e364b14012d3e40f3988ff21e015a27d556a36f821cff6381476fd04a8cc530",
+    "year": "P2",
+    "sha256": "c6e38158ecd016f8a5b3a2cfa38e89106e1fa4d3c57fae5054f49f26e33491d3"
+  },
+  "diagrams/blocs10-5-16.webp": {
+    "answer": "66",
+    "asks": "5 rods and 16 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-5-16.py",
+    "programSha256": "961e94860c57c73dd6a77ec5c5e2729a78db6b20a246c644ca60f932df83f2f0",
+    "svgSha256": "e2c7921bb99b61931cf4b978c3e6792eaf7014c208d565e375e4d021ebdeaee8",
+    "year": "P2",
+    "sha256": "26d6d0030774c908f6b76f3a1998b78fd91cad0b13d0e376165925fb6274aaea"
+  },
+  "diagrams/blocs10-5-3.webp": {
+    "answer": "4 barres et 13 cubes",
+    "asks": "5 rods and 3 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-5-3.py",
+    "programSha256": "721a8d7829ecd3b85ec08e8ccbb6159923e0df0f9e936294674ed7ad548d4df3",
+    "svgSha256": "edbee34b6e8e2e1705691cbbe9013e49c20087f2254cd1a2cbc191e2a3c9393a",
+    "year": "P2",
+    "sha256": "ead819248133db2ecfa84bf1cd5b0333ee7365c975437d7f764213c694abca02"
+  },
+  "diagrams/blocs10-5-8-plus-0-4.webp": {
+    "answer": "62",
+    "asks": "5 rods and 8 cubes in orange, 0 rods and 4 cubes in blue, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-5-8-plus-0-4.py",
+    "programSha256": "94ab0e088ed28ee212f00734897f97ebb5c67710f829fd6d4d8adb5f37366e7d",
+    "svgSha256": "a6940ce3e19fd9e4dcf9b5a923d352ad067d0f1eb8950339e12a09a9d6fc2bcc",
+    "year": "P2",
+    "sha256": "c37299f5e76a94d4115d8889eea4fc6651bd9a4bc92a2ccf51be430776fcc58c"
+  },
+  "diagrams/blocs10-6-1.webp": {
+    "answer": "5 barres et 11 cubes",
+    "asks": "6 rods and 1 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-6-1.py",
+    "programSha256": "e39f188d7bd575432cf2d9c1780ad72effdfb85eaf56bd88e305d1e790952e02",
+    "svgSha256": "d8f0d927bf9679fec4d7b5d97de787aa4b62bdb8148eca89514fd8aa93204ad4",
+    "year": "P2",
+    "sha256": "cab658394a57f7aaa7b63a3bac7f260cd7a9c2ce47e97705f65ce8b74f7f5252"
+  },
+  "diagrams/blocs10-6-13.webp": {
+    "answer": "73",
+    "asks": "6 rods and 13 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-6-13.py",
+    "programSha256": "9dc6ace4b264c821e2664646e24ea97af0880be28d47aac22dc383444c181630",
+    "svgSha256": "82da7c07c81eafc489994f1f5835ca1949901460e72787664ebb01e4c5d3f895",
+    "year": "P2",
+    "sha256": "8183ff78e2857d73760e46e39cf298eb1e836b5ca372bad93e859981c68767c0"
+  },
+  "diagrams/blocs10-6-14.webp": {
+    "answer": "Échanger 10 cubes",
+    "asks": "6 rods and 14 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-6-14.py",
+    "programSha256": "41281bf98721e27c46d7bfda709879822045b8becf035411013438feffa3ef46",
+    "svgSha256": "0408dc43f98dd8e220ca417974197340b4b9519f5190727beaf393db9192b4d4",
+    "year": "P2",
+    "sha256": "ca70538697ad3de80c7fde895af3f5248c53b4d926ee7620cbaf94b72ecd7eb2"
+  },
+  "diagrams/blocs10-6-5-plus-0-7.webp": {
+    "answer": "72",
+    "asks": "6 rods and 5 cubes in orange, 0 rods and 7 cubes in blue, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-6-5-plus-0-7.py",
+    "programSha256": "3419775bd707eff970a53c8dc216cefdaab63f8ff643ca6613827abd6e3d225d",
+    "svgSha256": "04a436c281c22772224808f2279c731280b15b9329bc35534bf70d8ccdfe8fc9",
+    "year": "P2",
+    "sha256": "8a7bbe5d77474cf97b84d9758e3d20e4ce513b99c33dc054fe4a671eee5c3025"
+  },
+  "diagrams/blocs10-7-11-croix-5-4.webp": {
+    "answer": "27",
+    "asks": "7 rods and 11 cubes; 5 rod(s) and 4 cubes are crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-7-11-croix-5-4.py",
+    "programSha256": "4d5c03a42879c68cfa411a1ec66c8d8a9beeed67478332bb314a64976fea3cd7",
+    "svgSha256": "c2ff59dd294a980cb52e358e3584b3ede333b70a4134f87d3dbd11b7d77093f7",
+    "year": "P2",
+    "sha256": "0beb5ab4dad327c5fa13ea768ae07ebbf7c7ebd1d622397ec3dba7c3ec416522"
+  },
+  "diagrams/blocs10-7-4.webp": {
+    "answer": "6 barres et 14 cubes",
+    "asks": "7 rods and 4 loose cubes, cubes in rows of 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs10-7-4.py",
+    "programSha256": "0a550142760683292f70f5a96ad79a95daaa7645117424d85a7f8e61ba722269",
+    "svgSha256": "2775a4f9258d3cbc61a8b327b2fef46e9ce28b9f49c3d1b8e357be417931713f",
+    "year": "P2",
+    "sha256": "bf51316e41e665efbf9063945c112cb3aab611dd2843b6aa2bdc3a81d18a34a4"
+  },
+  "diagrams/colonnes-126-plus-452-premier.webp": {
+    "answer": "8",
+    "asks": "126 + 452 in columns. Nothing written yet. Which digit is written first?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-126-plus-452-premier.py",
+    "programSha256": "b9f3258d0229dc0fc1c7650da083f235947832606df50b687c36e70f5984f6ae",
+    "svgSha256": "2eda0d0eb092d9abfe5335321c83678b4d36a1c31b0409e1e8b3e98330e6b43c",
+    "year": "P3",
+    "sha256": "be9f2a3f2420ed81f519685ab144cdb613cac54515ba7a4e37147e56ccd15b42"
+  },
+  "diagrams/colonnes-139-plus-452.webp": {
+    "answer": "591",
+    "asks": "139 + 452 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-139-plus-452.py",
+    "programSha256": "f8bd914f3ea94b36f6695c83eab8b0a2605adb52f3f3a8c232b97e14a7ef3348",
+    "svgSha256": "6d40327e102349f03c66bc271a89145ede7ba066f283f973c7dd9266ebd60cf6",
+    "year": "P3",
+    "sha256": "59ae3ed59b8b79bf1a8e75bf8fc985f2291864c9ed3db49e07140613c6e249b6"
+  },
+  "diagrams/colonnes-18-plus-75-retenue.webp": {
+    "answer": "9",
+    "asks": "18 + 75 in columns, units written and 1 carried above the tens. Which digit goes under the tens?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-18-plus-75-retenue.py",
+    "programSha256": "46a91c78e388568883fbb9cc944ed8bdea26c41952ab121b8c728dcad52a4e19",
+    "svgSha256": "9290052a5415221a98c724370fc0c9feafc637b0e6925dd2760aa084b0286d31",
+    "year": "P3",
+    "sha256": "2e9fa5cea174e4a2dd8c51570f2de49ac4c75c451dfe503de6a2dcffbe416b94"
+  },
+  "diagrams/colonnes-194-plus-523.webp": {
+    "answer": "717",
+    "asks": "194 + 523 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-194-plus-523.py",
+    "programSha256": "f1bf7022f09bd1134f4646791391fb9e27159447f95fe07855408e50764a8f60",
+    "svgSha256": "8d813efbd571a96a2ad864c854f3caad54d4fa400ecce50aa87492498c8cf61d",
+    "year": "P3",
+    "sha256": "5f05d311597a49e01ac78176d13a55b7bdb459fdcf3a4679c7e005b1d3b31f17"
+  },
+  "diagrams/colonnes-214-plus-362-premier.webp": {
+    "answer": "6",
+    "asks": "214 + 362 in columns. Nothing written yet. Which digit is written first?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-214-plus-362-premier.py",
+    "programSha256": "ba7c786bd1b30fbea94805d11b3b2a8f09e85d7d4edd9bf0511b731fa7aa552b",
+    "svgSha256": "6f018252412e6be68dd634d787e22b141d7ddac10a46b4f225b32f6d000e9dec",
+    "year": "P3",
+    "sha256": "c6657df016b653fc879725b0c2e42bc434252bbc8728d50bcc21a7ccf4c79b7a"
+  },
+  "diagrams/colonnes-247-plus-135-resultat-372.webp": {
+    "answer": "Ajouter la retenue",
+    "asks": "247 + 135 in columns with the wrong result 372. What must the child do to correct it?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-247-plus-135-resultat-372.py",
+    "programSha256": "a5c6bdbfdb8f5da810d3fbd5d507e6a60d5a6a34d51f8ba50b7d2dad20ee339f",
+    "svgSha256": "ba0f0579a94f94ff441675fa4c5285aaa802b0271b784c2662269a8b1e01cb57",
+    "year": "P3",
+    "sha256": "58c090f051eca2098d1303bbb7b6e6912418994095f551cfb931b88db2ece8e5"
+  },
+  "diagrams/colonnes-247-plus-136.webp": {
+    "answer": "383",
+    "asks": "247 + 136 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-247-plus-136.py",
+    "programSha256": "7e1d0f9bfad2f06e2ca03e92c05bb8206a0ce325f1bc68b8b4fbd94520acd2c4",
+    "svgSha256": "9651e7858385ab63bb488b29c97de88163e8cede7c1314436ed344964a869c4c",
+    "year": "P3",
+    "sha256": "0f1008b1d49f705d51f73a70e39484661727409890fe902c47e9101e7f553763"
+  },
+  "diagrams/colonnes-263-plus-154.webp": {
+    "answer": "417",
+    "asks": "263 + 154 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-263-plus-154.py",
+    "programSha256": "0bc9df961917778f35226908e2128d361b118e4c44a3ac88fb570db28a069510",
+    "svgSha256": "3e9cc3677b5ef703f56dfbe8006f761773f4d1545634946774bf58ec6dd392f9",
+    "year": "P3",
+    "sha256": "ae6af4ecbc0a37426e0aa5de77076127434218a1a65c251c11d25e00cdcb3fa2"
+  },
+  "diagrams/colonnes-27-plus-37-retenue.webp": {
+    "answer": "6",
+    "asks": "27 + 37 in columns, units written and 1 carried above the tens. Which digit goes under the tens?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-27-plus-37-retenue.py",
+    "programSha256": "0056532343e4afa3d07919a49fdfd52d02b7b23a81770e2a4bbf7cd350db624a",
+    "svgSha256": "8fac74e443e96eb332718afbcb3bccadb6d4c1ff94f81b0b4e480927cc02ff9a",
+    "year": "P3",
+    "sha256": "413796411e9ec597913fe0f66f7eb575ac320d0d25cdf62c0f0583c8e2eb0ead"
+  },
+  "diagrams/colonnes-29-plus-47-retenue.webp": {
+    "answer": "7",
+    "asks": "29 + 47 in columns, units written and 1 carried above the tens. Which digit goes under the tens?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-29-plus-47-retenue.py",
+    "programSha256": "452675760df7f9ecc5b00b29e8ef1839ec8f77ac86ad855a1355825d428356b6",
+    "svgSha256": "67db5764f827cad50dff6394c27521080c3be8b9ac68f3c617d85f231b1f31f0",
+    "year": "P3",
+    "sha256": "34a12de23d7bfa14201f0ae31ea7bcff375b9e7e8f64e804d32822c4d54c2223"
+  },
+  "diagrams/colonnes-29-plus-53-unites.webp": {
+    "answer": "2",
+    "asks": "29 + 53 in columns. Which digit goes under the units?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-29-plus-53-unites.py",
+    "programSha256": "8bdfd451e3cc792ca7b86770b90c028b44504edd5ca810cabc483b617e214045",
+    "svgSha256": "ade4af0dad3ac6527137d36c40f1a9609dea04f77182017c506237b3d51b9dee",
+    "year": "P3",
+    "sha256": "e7d1cfe7cccad90e75d42a2164a3390392efa28f8851d97002ffd47ce531c1b7"
+  },
+  "diagrams/colonnes-325-plus-143-premier.webp": {
+    "answer": "8",
+    "asks": "325 + 143 in columns. Nothing written yet. Which digit is written first?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-325-plus-143-premier.py",
+    "programSha256": "9cabd4350e80f1302c77df2321bfddb6c5d59b99f0419d27ad7cb663b540d067",
+    "svgSha256": "d31d1a6871c6cf407a5d22d9cbd26f0e23b074a787222bfcd186389a6e7c0f09",
+    "year": "P3",
+    "sha256": "8be0079be3b5cc41c064da34024a86b123ef8b818bb90568579b4186221865dc"
+  },
+  "diagrams/colonnes-325-plus-248.webp": {
+    "answer": "573",
+    "asks": "325 + 248 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-325-plus-248.py",
+    "programSha256": "eb9be10a6de1a8792320bb6e68582e6cb47697fe1644ae00ad341089edd1169f",
+    "svgSha256": "abb4d133c9010b7c4de90ff53207f325af956b3f89472e83f2e2a1bae319def4",
+    "year": "P3",
+    "sha256": "cc88cea264e4a3fdfbe0a0de0720f2866903ebbcf43c93cd2a69cff47b15cb0e"
+  },
+  "diagrams/colonnes-358-plus-426-resultat-794.webp": {
+    "answer": "Enlever une dizaine",
+    "asks": "358 + 426 in columns with the wrong result 794. What must the child do to correct it?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-358-plus-426-resultat-794.py",
+    "programSha256": "bfe1774bccd89e659b0e24455854dcf626bd55376cb38982446a384398001487",
+    "svgSha256": "8f95381801c4ba3543b08b6ab256e9d117b1d08a95336f6d8ef9ea9ed0ce32e1",
+    "year": "P3",
+    "sha256": "e8dd318638272718c72e5feebd7049afa8b3ffa6bd40c2a50a46cac6eb511432"
+  },
+  "diagrams/colonnes-36-plus-48-unites.webp": {
+    "answer": "4",
+    "asks": "36 + 48 in columns. Which digit goes under the units?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-36-plus-48-unites.py",
+    "programSha256": "132d89b0f5f2729ebbeb110d8e4bad63e02b29f0ac96a296a1f5ac7d99298005",
+    "svgSha256": "a03239ee0b11988cf8b1b393a1bcbc35991013eafe5a7d8304e3690089eacebe",
+    "year": "P3",
+    "sha256": "f4fc9a296543a5ca810ef284646228f0548fa9941e45386e3a669a8b4812d14f"
+  },
+  "diagrams/colonnes-38-plus-45-retenue.webp": {
+    "answer": "8",
+    "asks": "38 + 45 in columns, units written and 1 carried above the tens. Which digit goes under the tens?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-38-plus-45-retenue.py",
+    "programSha256": "7fcb9ed259078fbf796b41544585c941d37d52cdc6c95a8aec8a1512e8c0ad9d",
+    "svgSha256": "d843d8171d4f91844c2eb187ee35d8cce3bfbaddfdd8d2209d658608740e6830",
+    "year": "P3",
+    "sha256": "05011cd8e05710e77f336a149a6f0f518ad618cde129e4d1ed346a201d6df320"
+  },
+  "diagrams/colonnes-382-plus-245.webp": {
+    "answer": "627",
+    "asks": "382 + 245 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-382-plus-245.py",
+    "programSha256": "b3ef5cd04683f4c21f083b71cc1659d3289dc389980931154811cb2fee3d8db5",
+    "svgSha256": "bc6fc370cc3df77ad5cd0accb853917c6381fc2353d9f3c956bae2773608ae6d",
+    "year": "P3",
+    "sha256": "5ce774a21c2a66442cfde6ec3e9a5d54e89082aa4d9f021ce57c6871b448108b"
+  },
+  "diagrams/colonnes-41-moins-16.webp": {
+    "answer": "11",
+    "asks": "41 − 16 in columns, nothing borrowed yet. What must the child do?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-41-moins-16.py",
+    "programSha256": "99f54b5460c759dea078cc37015348c53d1bed09fc3fb5ff3478765b02be567d",
+    "svgSha256": "2f3ab304cff4755adb7afe4ccd47f41d923f6a40ffff393294fb15170287542d",
+    "year": "P3",
+    "sha256": "6e8acc0f6a25498bbee59d3ec18c16a3c2d47e4e9ff3bf33232fde5ba8b5237e"
+  },
+  "diagrams/colonnes-416-plus-357.webp": {
+    "answer": "773",
+    "asks": "416 + 357 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-416-plus-357.py",
+    "programSha256": "d6c82f473285816604f4be5bbc946fb94e1d89b3093d18a1523b7c1bb1faa458",
+    "svgSha256": "c54a1a986e3c96aaba29b0c60a747985999eea034178f39bb2a87e4fe8e78168",
+    "year": "P3",
+    "sha256": "f814400b1706c90dbb257a4d666b9f92a9532077284c1152642f9198befcec51"
+  },
+  "diagrams/colonnes-431-plus-256-premier.webp": {
+    "answer": "7",
+    "asks": "431 + 256 in columns. Nothing written yet. Which digit is written first?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-431-plus-256-premier.py",
+    "programSha256": "5dc4c9ff725f816214f9dcf63227305aeb04aa25bc293e9b79e1ef61ed1c674e",
+    "svgSha256": "24d6e974cdef9f63286527f5319d1bf32848a07ab2b49313288ec40835238c0a",
+    "year": "P3",
+    "sha256": "a94d8d5665a80e1ac7f4f90107913affb6b883ac938e585c11bb78b3e8f3f12d"
+  },
+  "diagrams/colonnes-453-moins-127.webp": {
+    "answer": "326",
+    "asks": "453 − 127 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-453-moins-127.py",
+    "programSha256": "ea11ecfb869a26af87308bef65e9a1a6339ba740bb703d9a83f6c82143014ed6",
+    "svgSha256": "ba27892bc65ca663fc436329d5c78250f6c2b8a651b9ab6640eaf193045bfb4e",
+    "year": "P3",
+    "sha256": "7082b181d3f75b4ae9e67fc12f5c951e254b822b442768f2f4d58729e8a67806"
+  },
+  "diagrams/colonnes-462-moins-128-resultat-344.webp": {
+    "answer": "Enlever une dizaine",
+    "asks": "462 − 128 in columns with the wrong result 344. What must the child do to correct it?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-462-moins-128-resultat-344.py",
+    "programSha256": "cc69adec027d9943dd908e07e5e643b4934e4a42b872c9c44fb63c355a549222",
+    "svgSha256": "2effc2b337274a5d937f710aa6381a9edb6cd307f50f288550d5e4ee2218f246",
+    "year": "P3",
+    "sha256": "0833759ff9f8a908a08a69728eda400ceb84b0a2bca8c4340941aaef4c5ed169"
+  },
+  "diagrams/colonnes-47-plus-35-unites.webp": {
+    "answer": "2",
+    "asks": "47 + 35 in columns. Which digit goes under the units?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-47-plus-35-unites.py",
+    "programSha256": "b7bc07fea6815959a48e17e13d4d7bcb681338db5efa14eb7f849af5f93026bf",
+    "svgSha256": "4e549dfa4e3ab88452a4be02fae973791d3d7459d54bcef90a6571b4e5383d70",
+    "year": "P3",
+    "sha256": "421ebded74e144c032c86954b81b0902927849ff8a4228554bc8bf14cf9b1d25"
+  },
+  "diagrams/colonnes-471-plus-356.webp": {
+    "answer": "827",
+    "asks": "471 + 356 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-471-plus-356.py",
+    "programSha256": "862b38ea7d6212cb5de42240dad5e1208b08fb51b2ea03def98a8197fce8a74f",
+    "svgSha256": "644d1e0d849640e91402d521f502ec0d0728b2fb5888b8371716fb5fdcfee6f4",
+    "year": "P3",
+    "sha256": "88fe530bbc2edb2b51098b6679e03ddbc19b93701185f4f6208e62bab692d19d"
+  },
+  "diagrams/colonnes-512-plus-345-premier.webp": {
+    "answer": "7",
+    "asks": "512 + 345 in columns. Nothing written yet. Which digit is written first?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-512-plus-345-premier.py",
+    "programSha256": "8a8fdf7b115d5a109c13422c88852122bd465fe6df398c970016ca269784aa96",
+    "svgSha256": "0944af05ea67570f0d95d9a9196cf3e67903398c9e757ad885e49b8b22108bae",
+    "year": "P3",
+    "sha256": "984cd98efeb95edfecb8b38bb21377fb9795d3aa674195ed3ec0d8841d97878e"
+  },
+  "diagrams/colonnes-52-moins-27.webp": {
+    "answer": "12",
+    "asks": "52 − 27 in columns, nothing borrowed yet. What must the child do?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-52-moins-27.py",
+    "programSha256": "a55ee0eab27fcd248a1b0ab76d9116202972e54fce910fc24cba139d25022610",
+    "svgSha256": "108ddef7c86f22f284f401a17a527531480b2c3f783e3a76a69fc2b4318fd0f6",
+    "year": "P3",
+    "sha256": "d9a445f196050b05f2c1bb08927c1469a0237ae3dee05c34268232ab158bbfab"
+  },
+  "diagrams/colonnes-528-plus-134.webp": {
+    "answer": "662",
+    "asks": "528 + 134 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-528-plus-134.py",
+    "programSha256": "d023d16c0acf6b834e0cbc1b7b49e9120d2c65432b0e564b7a41d58b976f9186",
+    "svgSha256": "4c9e5a40ba980f26f08d9282c84b20b34fe802c0dfa535dafae8c8f1965e5dca",
+    "year": "P3",
+    "sha256": "b072fd680be54f35ee493f0c48bbf1d67dd2c40dba20bb153e12381cb294592a"
+  },
+  "diagrams/colonnes-545-moins-119.webp": {
+    "answer": "426",
+    "asks": "545 − 119 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-545-moins-119.py",
+    "programSha256": "04cd26d75ebf08b7570a5999876f07ac840227e32209cee92f17755c325b9e95",
+    "svgSha256": "094a0103af2ca25abbb3c40ad58488be6f14327bc816d5a60d6acbd2c21e080e",
+    "year": "P3",
+    "sha256": "d9a251f250000182e99bec25a553ae029231f5a5ec2a45a2056934f8271467fc"
+  },
+  "diagrams/colonnes-56-plus-26-retenue.webp": {
+    "answer": "8",
+    "asks": "56 + 26 in columns, units written and 1 carried above the tens. Which digit goes under the tens?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-56-plus-26-retenue.py",
+    "programSha256": "79a7f9b7ca8a45068604e727f722b04e657263b9b970990f3c54359d60a501d6",
+    "svgSha256": "79e9fec9db664838733b1ea0a9433263dc3497c6c5c553056f46121d547e8dd9",
+    "year": "P3",
+    "sha256": "4725be7a64b9ca6809a1cb23072d626186533c8a0572e25e51628bfe1864b9ec"
+  },
+  "diagrams/colonnes-58-plus-26-unites.webp": {
+    "answer": "4",
+    "asks": "58 + 26 in columns. Which digit goes under the units?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-58-plus-26-unites.py",
+    "programSha256": "ad3e62aa7f8980a0d2eb13497919a70e1282a0b1fde97fe92a41fcd1791cf87e",
+    "svgSha256": "f055ff8ee74a66050c0e8e5e404b6d6df782536bd5c0f44f86271d30ffd9d90b",
+    "year": "P3",
+    "sha256": "ea083c3af611f0493e6330afb5a13da8878f52c89896a952829181f062389f53"
+  },
+  "diagrams/colonnes-581-moins-237-resultat-356.webp": {
+    "answer": "Ouvrir une dizaine",
+    "asks": "581 − 237 in columns with the wrong result 356. What must the child do to correct it?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-581-moins-237-resultat-356.py",
+    "programSha256": "94f243531d490f52bd3e502670d6f78735c4b5dc6e98274759f74c466e415ab4",
+    "svgSha256": "5f3ac1be2f80c5cefa7257fbdf3eec9464df34354d4850ff31697648191e54bb",
+    "year": "P3",
+    "sha256": "dcb04c8946708bae7e1193e024b025f1087ac3ccf56ae95dc0c2cc2c6cfaa8bb"
+  },
+  "diagrams/colonnes-619-plus-254-resultat-863.webp": {
+    "answer": "Ajouter la retenue",
+    "asks": "619 + 254 in columns with the wrong result 863. What must the child do to correct it?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-619-plus-254-resultat-863.py",
+    "programSha256": "75880242e8cac32810f6eb68bf7fa362273edcf03b230edc9f9322f867e19e37",
+    "svgSha256": "467f4d047a384ace7cd8347b7005f430dac238434651f82402066dc158c9736f",
+    "year": "P3",
+    "sha256": "4b2f06bdd466ab16b0324c8c38adec38c1d3e152cdfee753e86b303a8ca60c50"
+  },
+  "diagrams/colonnes-63-moins-29-ouverte.webp": {
+    "answer": "4",
+    "asks": "63 − 29 in columns, one ten opened: tens digit struck and reduced, small 1 before the units. Which digit goes under the units?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-63-moins-29-ouverte.py",
+    "programSha256": "048d1b9148d772ff4179f8fba1db03e2eefff94ac43285742c22f8a72e6f009d",
+    "svgSha256": "0881f37fa4e962d0bb496ebe7699a6bdd0a840260024452aa15f342e49dd2552",
+    "year": "P3",
+    "sha256": "a8aa2e240516bb8fea2f980838a73c99604f5280395825e2943c4c978235a659"
+  },
+  "diagrams/colonnes-64-moins-28-ouverte.webp": {
+    "answer": "6",
+    "asks": "64 − 28 in columns, one ten opened: tens digit struck and reduced, small 1 before the units. Which digit goes under the units?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-64-moins-28-ouverte.py",
+    "programSha256": "a5032a6736be01d15dd32f76f858083e554df7bb6626647234247f87639c68d9",
+    "svgSha256": "1136f685a2b11b5a72fbb3dbd1d9f54b9af796eb539ea4c2cce624eb418ec1b5",
+    "year": "P3",
+    "sha256": "37edc621da9e73b2bccde07ba6e60788bb3b9cc08856339b36f1b4e9e69ea739"
+  },
+  "diagrams/colonnes-64-plus-19-unites.webp": {
+    "answer": "3",
+    "asks": "64 + 19 in columns. Which digit goes under the units?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-64-plus-19-unites.py",
+    "programSha256": "fd2f261cf2664ae71db13d97bc1e6a1f146e4e15ff229897893c9f0ab793ede8",
+    "svgSha256": "5468a687d5cab01024fa1350abc5447aed5e05c38d6fd86384703a0121ed8563",
+    "year": "P3",
+    "sha256": "26f3167b41253cfdb50e5eb9cef8517d89861ce050a9233fb80b95f2cdc90656"
+  },
+  "diagrams/colonnes-656-plus-172.webp": {
+    "answer": "828",
+    "asks": "656 + 172 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-656-plus-172.py",
+    "programSha256": "f508ab1352c8e45af66c472ed5d7931eb7acb620e8d2675e47679f49b118f43b",
+    "svgSha256": "cdbde6ccb33825b6effc7b342b4cdd80c52b466f9c05fcf8a0069b5cb138717a",
+    "year": "P3",
+    "sha256": "0df1b2dc6ba7c59367cdf9e7cd2c8578d78a7c4e15336058ab3e61ec1903cc1d"
+  },
+  "diagrams/colonnes-682-moins-346.webp": {
+    "answer": "336",
+    "asks": "682 − 346 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-682-moins-346.py",
+    "programSha256": "2902e7b92688e96d189402478ae554ec9616cc5bfa32f77588bd78c3f3822a55",
+    "svgSha256": "773d413bc4fe2539f4ced97c4e27216ac2cea42583f473ac791b215406906ae6",
+    "year": "P3",
+    "sha256": "b0fda5d94ebf934d4720c9dacf021a66f9db7fc66977b6bfdb1c5280d7f26b2b"
+  },
+  "diagrams/colonnes-74-moins-39.webp": {
+    "answer": "14",
+    "asks": "74 − 39 in columns, nothing borrowed yet. What must the child do?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-74-moins-39.py",
+    "programSha256": "a2ede7bd69e29fef0263cd597cf02776eee56ef53776e1c47bea6ecb7018913e",
+    "svgSha256": "5dce9969d4a430e6806a2abe59a5f1d884adae5d6211c5e5891f88252edb05cd",
+    "year": "P3",
+    "sha256": "24477bacf68d432480d377e437426640630eb332a2e36813b01a509a68fbe7c6"
+  },
+  "diagrams/colonnes-76-moins-38-ouverte.webp": {
+    "answer": "8",
+    "asks": "76 − 38 in columns, one ten opened: tens digit struck and reduced, small 1 before the units. Which digit goes under the units?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-76-moins-38-ouverte.py",
+    "programSha256": "2530f28a76eaf70ecdc95a4cb52541d9644aec73651ecae308e56cad7581f1cb",
+    "svgSha256": "49f4303bb86da2ea8bfae4d186e476571d1e3170c3e08f5b20eeefa7475f945b",
+    "year": "P3",
+    "sha256": "5e8417631c0999445b59a9c7a2a894192e54d16722ea53ccf02c899ba59d7eaa"
+  },
+  "diagrams/colonnes-764-moins-238.webp": {
+    "answer": "526",
+    "asks": "764 − 238 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-764-moins-238.py",
+    "programSha256": "aed4d595c4d40322ce2d319930419ac4242038666e998197ec91e14e11a08f29",
+    "svgSha256": "69375645e22e8007fe25b6beecc4ac2bf6c17ab5721f47f6c36791ef1a165c3d",
+    "year": "P3",
+    "sha256": "97886e50efd4738f75e33d487671ca8156772a59b224670c078342161fd12ccb"
+  },
+  "diagrams/colonnes-82-moins-33-ouverte.webp": {
+    "answer": "9",
+    "asks": "82 − 33 in columns, one ten opened: tens digit struck and reduced, small 1 before the units. Which digit goes under the units?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-82-moins-33-ouverte.py",
+    "programSha256": "7be81c6b08c16d8a8992645376ceb4a8b0b2c7f2da7df8d9799e5d69ad28c402",
+    "svgSha256": "eebb62d00f41d4bfb900271a823221ce3197d4426fa76950a8ac1bdcc9aa91fc",
+    "year": "P3",
+    "sha256": "a4ff79c02ff17c22ddfacee74b4eb62331100807ab888ffad92fdc21cab1e2ca"
+  },
+  "diagrams/colonnes-83-moins-45.webp": {
+    "answer": "13",
+    "asks": "83 − 45 in columns, nothing borrowed yet. What must the child do?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-83-moins-45.py",
+    "programSha256": "e5ed23c07340c38178253bf182ed75003b1902cecb1db854a5a96c4f058ef0f1",
+    "svgSha256": "ecb5199a0358e28c899e757966658fec77f2c5cf32b04c72186acf2556975935",
+    "year": "P3",
+    "sha256": "9a09ccb34b8dfac79676eb1acc3b5b0d4c59889b10b81c4934cc50f03fa6c4ca"
+  },
+  "diagrams/colonnes-893-moins-457.webp": {
+    "answer": "436",
+    "asks": "893 − 457 in columns, nothing written yet. What is the result?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-893-moins-457.py",
+    "programSha256": "b31a574413bd8ef64ebfc91d96a6bbb824c971c47a852e3417bd0094b84251d7",
+    "svgSha256": "b74ab08ba99f128afb5fab5100972977d33cf8f40f5e66e51249a0809dfe76e3",
+    "year": "P3",
+    "sha256": "7217da24113f67c83b33bb89957bc5936615ccf3146d6f508ef74cc1efe2d30a"
+  },
+  "diagrams/colonnes-91-moins-24-ouverte.webp": {
+    "answer": "7",
+    "asks": "91 − 24 in columns, one ten opened: tens digit struck and reduced, small 1 before the units. Which digit goes under the units?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-91-moins-24-ouverte.py",
+    "programSha256": "560aa70ebfdad300a37f488560b18c6cfbf5b57cc82ae95ad9b76c26417eeb14",
+    "svgSha256": "e5bc0ab851d1502f89e98c6aeb22a48c40b7a9384376138c2cc42f9833304724",
+    "year": "P3",
+    "sha256": "cd857714eec04414449795fc2f7d54b3c4ab882f8f1abfae5b517e891e80fb30"
+  },
+  "diagrams/colonnes-95-moins-58.webp": {
+    "answer": "15",
+    "asks": "95 − 58 in columns, nothing borrowed yet. What must the child do?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/colonnes-95-moins-58.py",
+    "programSha256": "23a51d969ee241107244ff1c760309098cef431a2323f86f5b43a359977993ff",
+    "svgSha256": "514446f816677048e6175c348d4051c50070749ccfe153b7c3f21954e908b24f",
+    "year": "P3",
+    "sha256": "f84893ebee738536f27804c2a780fdef7641824e03e56f745b72c8f2422779e5"
+  },
+  "diagrams/droite-0-10-1-quel-vers-5.webp": {
+    "answer": "+4",
+    "asks": "A number line from 0 to 10, a dot on 1, a jump from 1 to 5 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-1-quel-vers-5.py",
+    "programSha256": "dbeae59639852789fc8d64c41b67b83c77e4017640ca1f7f196c8c76cce33846",
+    "svgSha256": "99adcd6dd0f3c601354184ce0ce3d0827e51f7a0d7171e1b54ec353329910a21",
+    "year": "P1",
+    "sha256": "8b8b4079077cab5ec2403b0307f7af46ed5594784f62d1eeed445e863d3b47e5"
+  },
+  "diagrams/droite-0-10-10-moins-4-cache.webp": {
+    "answer": "6",
+    "asks": "A number line from 0 to 10, a dot on 10, 4 small unlabelled arcs, one per unit, from 10 to 6; the mark at 6 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-10-moins-4-cache.py",
+    "programSha256": "58850e0154012247932afb8f0d20fb623c233d102d183583f9df4c9061fdedc7",
+    "svgSha256": "fe89a9a1f2a4d0ef67fcc8c4678229d1a17f65f39919cbcf3179c8adaa97604d",
+    "year": "P1",
+    "sha256": "315e9206dcacbe3a54f32144f0f8e168f740a35fbcc91ee74067c744c8cc1446"
+  },
+  "diagrams/droite-0-10-2-plus-4-cache.webp": {
+    "answer": "6",
+    "asks": "A number line from 0 to 10, a dot on 2, 4 small unlabelled arcs, one per unit, from 2 to 6; the mark at 6 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-2-plus-4-cache.py",
+    "programSha256": "3b0f2b8e5e6076d8d1bfec91048d389f13c3183ccf979528bbeab001dfc53610",
+    "svgSha256": "7e7d7ae7e01eeacb05a02f9f305d21d000ac4f225dd6821fbc5bc6f4bc12ea9c",
+    "year": "P1",
+    "sha256": "c16f86f2c53fa2c3b1e41135c54d2997dce85ee83bb47cdc904847f889b68cbc"
+  },
+  "diagrams/droite-0-10-3-plus-5-cache.webp": {
+    "answer": "8",
+    "asks": "A number line from 0 to 10, a dot on 3, 5 small unlabelled arcs, one per unit, from 3 to 8; the mark at 8 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-3-plus-5-cache.py",
+    "programSha256": "6c5e411e05f945c77b22bb9cc6fa694b253a0a35a4e64d0beb531a72c2fedfbd",
+    "svgSha256": "7bd2f1f17b6580d9ff87ebc7282707450665e9275437a0305272e4813c9429d9",
+    "year": "P1",
+    "sha256": "89b75751123a830872fd400b16a7141e8527a2731d5ae3ab94cd1510215ed2f4"
+  },
+  "diagrams/droite-0-10-3-quel-vers-6.webp": {
+    "answer": "+3",
+    "asks": "A number line from 0 to 10, a dot on 3, a jump from 3 to 6 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-3-quel-vers-6.py",
+    "programSha256": "8c797e6bc440338b879b075674c5fe3cf97c62fa9bde0bfdfd848db9aa52d6aa",
+    "svgSha256": "ab5c7c75c0edde75cfd0aa186fd86d2e2f979a6eeddf91e0754329163bca246a",
+    "year": "P1",
+    "sha256": "7775ce5a7cc84644137ebef884bb01e44a004b8aa3b7b2b5bdadaeefae528e61"
+  },
+  "diagrams/droite-0-10-4-plus-3-cache.webp": {
+    "answer": "7",
+    "asks": "A number line from 0 to 10, a dot on 4, 3 small unlabelled arcs, one per unit, from 4 to 7; the mark at 7 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-4-plus-3-cache.py",
+    "programSha256": "3aa196e322fcc375acfd7a93a4d08bdf59904e5955503c26d709b02a6bba7e47",
+    "svgSha256": "97aabdf6347b026fa37c9d68f0ce2a94bfcd8bc9775e49799189eecc2271e0d7",
+    "year": "P1",
+    "sha256": "ad1ff1c6dcfcd719a1195c965c41d8570d707bea64c783c407eb38e164772351"
+  },
+  "diagrams/droite-0-10-5-plus-4-cache.webp": {
+    "answer": "9",
+    "asks": "A number line from 0 to 10, a dot on 5, 4 small unlabelled arcs, one per unit, from 5 to 9; the mark at 9 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-5-plus-4-cache.py",
+    "programSha256": "7428c823fd7b3e82f33ae458b4c7de40bdd029db040f80f4674145e7c97858f1",
+    "svgSha256": "54b1043c398dfb5b5fa680c889d890131901fc2efeee883cd89d3d2a1ea3cb43",
+    "year": "P1",
+    "sha256": "5bf8832203c2c121bc27f8b2faf5437bb6babcdc5c8b6651799cf21bab983d57"
+  },
+  "diagrams/droite-0-10-5-quel-vers-2.webp": {
+    "answer": "−3",
+    "asks": "A number line from 0 to 10, a dot on 5, a jump from 5 to 2 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-5-quel-vers-2.py",
+    "programSha256": "c6061e4201e5e0e65a1f26b6c8d53d3ba49a57bc21eb95c64406675d425524f2",
+    "svgSha256": "8cc90ea49488414cd1ca40f35b6abcc422b0008e551717d6232d624246e8047b",
+    "year": "P1",
+    "sha256": "35727fc6c56a9592d80cb425460d4859712359c697fc6b5bea537bc5dfbdf344"
+  },
+  "diagrams/droite-0-10-6-plus-3-cache.webp": {
+    "answer": "9",
+    "asks": "A number line from 0 to 10, a dot on 6, 3 small unlabelled arcs, one per unit, from 6 to 9; the mark at 9 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-6-plus-3-cache.py",
+    "programSha256": "77871b5570633423cc74e71a8c4c031ba81e91179c553f2abdf74392fb92db23",
+    "svgSha256": "f55a71aee98b2c9f3425e217546bde1af40b7959ee1d06f90c4cf2c5384908e6",
+    "year": "P1",
+    "sha256": "0fdda41f3ad642629fb7e116985416d1ccf47fe24fbaf76ff107243cbd518e25"
+  },
+  "diagrams/droite-0-10-7-moins-3-cache.webp": {
+    "answer": "4",
+    "asks": "A number line from 0 to 10, a dot on 7, 3 small unlabelled arcs, one per unit, from 7 to 4; the mark at 4 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-7-moins-3-cache.py",
+    "programSha256": "f660c150080a4140feae0596fc3a18d2c81884dc9f3ea5e52c02546621faa011",
+    "svgSha256": "605b2cbeff760e46a07f3987691b5658e4f0dffccff99f2e87b57efef7133b4a",
+    "year": "P1",
+    "sha256": "3be68ea648906d64ff77b8bb4bdd44d0ced6e61d65a154a3903ab2d12a134713"
+  },
+  "diagrams/droite-0-10-7-quel-vers-2.webp": {
+    "answer": "−5",
+    "asks": "A number line from 0 to 10, a dot on 7, a jump from 7 to 2 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-7-quel-vers-2.py",
+    "programSha256": "689021edaeeb51868472748c6d1a64e623532ee5c4bf1bc7405785f7f6adc59f",
+    "svgSha256": "65bd39584aa3a2caf9032036747ff76fef5fa1e7a0ff161ac171eb62f03c6cd2",
+    "year": "P1",
+    "sha256": "5e31901591498678f5e55b5ffcc813e1bfa91fd607f23171f1276a1deac2ac21"
+  },
+  "diagrams/droite-0-10-8-moins-3-cache.webp": {
+    "answer": "5",
+    "asks": "A number line from 0 to 10, a dot on 8, 3 small unlabelled arcs, one per unit, from 8 to 5; the mark at 5 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-8-moins-3-cache.py",
+    "programSha256": "a3e95bb5d66a3c1b7da80eacc612c0bcc7c85bdf7f9c32392269d3d2d95d1948",
+    "svgSha256": "341763ae8873a6fb23f015ec43e77eb767321c9cc8928d4272dd69eda46b85a3",
+    "year": "P1",
+    "sha256": "6efce9adc778679cdc1e688e1a75bbe0b442644f2563805d1834a9729b88a81e"
+  },
+  "diagrams/droite-0-10-9-moins-3-cache.webp": {
+    "answer": "6",
+    "asks": "A number line from 0 to 10, a dot on 9, 3 small unlabelled arcs, one per unit, from 9 to 6; the mark at 6 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-9-moins-3-cache.py",
+    "programSha256": "06967b97bc735d1a7caf78bc9a8fdc6bcd178a3610b147429b3680cdc1b473d1",
+    "svgSha256": "40634b5733ade9b1838efb8543f646ae0d85ebcedfb98ac68852f52e1a1eba0b",
+    "year": "P1",
+    "sha256": "d9ca52a7cdcf64aa9025df94a3c5d6273ed396d88fa325acc95e1c064202c308"
+  },
+  "diagrams/droite-0-10-9-moins-5-cache.webp": {
+    "answer": "4",
+    "asks": "A number line from 0 to 10, a dot on 9, 5 small unlabelled arcs, one per unit, from 9 to 4; the mark at 4 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-9-moins-5-cache.py",
+    "programSha256": "21a0b221cc215ab915209d1c6ed3971d79b156db62e7e6399b8fc92f5015a5ba",
+    "svgSha256": "1466591c4afa67d66fa20790bb7ef0fae340f4cf1305aacedd45e8249db1e2ef",
+    "year": "P1",
+    "sha256": "19bf08aaae929ea73662179b50091c83e0c823d249996c8870f525284d1de20e"
+  },
+  "diagrams/droite-0-10-9-quel-vers-3.webp": {
+    "answer": "−6",
+    "asks": "A number line from 0 to 10, a dot on 9, a jump from 9 to 3 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-9-quel-vers-3.py",
+    "programSha256": "99cb2b4b084ea222d5c96760dd5a22961b4caa58312f82306589dbc9091de60d",
+    "svgSha256": "996a50b4ec4ee58758af0a7ac4cf2c06139b29091a07126bef5584c0d8419291",
+    "year": "P1",
+    "sha256": "543cc2189027d7a3e4ef18701b491cce444565faa6c837463f0e4132c1c403ee"
+  },
+  "diagrams/droite-0-10-point-10.webp": {
+    "answer": "7",
+    "asks": "A number line from 0 to 10, a dot on 10.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-point-10.py",
+    "programSha256": "77bd45ec144d850f92613da7bba9686fe8a3f50018a4170a97acb2ad259d1b5d",
+    "svgSha256": "5eb8bc03123289beb40b387847b9dcf9f5f7fa8783e989b8726f0131720e423f",
+    "year": "P1",
+    "sha256": "8375db56399415654d56a04d5e91448100fe76ab25c59b945b22289dd2bfead6"
+  },
+  "diagrams/droite-0-10-point-3.webp": {
+    "answer": "5",
+    "asks": "A number line from 0 to 10, a dot on 3.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-point-3.py",
+    "programSha256": "214049cfc8e7a94e256546532664bd53e58e271acd7d997972bfdab17edd9903",
+    "svgSha256": "a209444368825bf38366f271805e75008a3f2e0bc35f52243d86bd30d1d627de",
+    "year": "P1",
+    "sha256": "498fb10f6e020eda9ca2838427e4d69d3d821320a1bff4d173325194a32bc3bf"
+  },
+  "diagrams/droite-0-10-point-5.webp": {
+    "answer": "7",
+    "asks": "A number line from 0 to 10, a dot on 5.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-point-5.py",
+    "programSha256": "2db7173e494015b497b8b1ed5f1ee03087416bec0f6ec8acf7d6a539666e6766",
+    "svgSha256": "5e07bbd4dcf801cca67fa397abd1d940a09d36cdd76b10f8b378eb187fc1dbe2",
+    "year": "P1",
+    "sha256": "a257523b815723e7321373af98fb91a904fb2310d6411f89d1068847bae60506"
+  },
+  "diagrams/droite-0-10-point-6.webp": {
+    "answer": "8",
+    "asks": "A number line from 0 to 10, a dot on 6.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-point-6.py",
+    "programSha256": "dd703911922a8d931efcf14efc53bfed386795c03947da20db92a700df33c234",
+    "svgSha256": "5def0760d84f1166a35ca804d35a3f5d98fd613c4296f86cf504b0be22c36ebb",
+    "year": "P1",
+    "sha256": "518df84a8b9535fd854d00c2db96f8abd246001d273f371b0231ca13a31ed0ee"
+  },
+  "diagrams/droite-0-10-point-7.webp": {
+    "answer": "9",
+    "asks": "A number line from 0 to 10, a dot on 7.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-point-7.py",
+    "programSha256": "a2aea301b547c19b60d537f3b42ede189f5dfa86418ed7dbc09edc94eedd4c95",
+    "svgSha256": "40ecac7f5479717887535b10019c172da0d079358346e1ff621a389897bfb677",
+    "year": "P1",
+    "sha256": "043bafd6a2d1c2a0dfe001120df7d6b09f1b8ea5ac2523ada4c3b8fd75a6ce34"
+  },
+  "diagrams/droite-0-10-point-8.webp": {
+    "answer": "10",
+    "asks": "A number line from 0 to 10, a dot on 8.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-point-8.py",
+    "programSha256": "c0780727f0f15f32aaf50911e58dfd5de864b7e7120b878e5564dc17c56d7a8f",
+    "svgSha256": "5930b6b75d3e24fe8f348c686b04c2099a8a227ee3784660d7d1b50a9ba22db1",
+    "year": "P1",
+    "sha256": "8b34ccea26f9c55b6c79910429da64c3b5f7f5560df1b9ec070d439fec6798b9"
+  },
+  "diagrams/droite-0-10-point-9.webp": {
+    "answer": "5",
+    "asks": "A number line from 0 to 10, a dot on 9.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-10-point-9.py",
+    "programSha256": "441c42d8cef9d8794523c8f5c07adcf817cc6617bb1f55d19342873e6714dee4",
+    "svgSha256": "f018b16879320e82410c91af69d51c9c0ab9955bb99e95874ec13bad04b47790",
+    "year": "P1",
+    "sha256": "75d3f8fab927191ba903c913d6f68b61f89cbdb3e43c6d637d7e87539f6d0c95"
+  },
+  "diagrams/droite-0-1000-de-300-a-1000.webp": {
+    "answer": "700",
+    "asks": "A number line 0 to 1000 ticked every hundred: a dot on 300, a jump labelled ? to 1000.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-1000-de-300-a-1000.py",
+    "programSha256": "37add20d043abb48f89317a1afecd7f809797b5e14398db888ec4d4fe1beff7c",
+    "svgSha256": "5061c25f6917c1d17751ac6e1e845526c1504dee2715b884adbce6aaca93e745",
+    "year": "P3",
+    "sha256": "7951920ad275de1d9ff608f5fe132cbc986f708c0d934579d3383135ba45ab65"
+  },
+  "diagrams/droite-0-1000-de-400-a-1000.webp": {
+    "answer": "600",
+    "asks": "A number line 0 to 1000 ticked every hundred: a dot on 400, a jump labelled ? to 1000.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-1000-de-400-a-1000.py",
+    "programSha256": "a5208fd3ab09082c1a5f15871006a44cd77e9c000f8595432aef18a750ee24f4",
+    "svgSha256": "538eb52c3002e9b49dca102446e05f65b05b60bbe8f51c23523f8537a36b2b1b",
+    "year": "P3",
+    "sha256": "f3b4769c5b267d4492c173a1ab430269f4af661c22c25bbb55d389be1f2ebc84"
+  },
+  "diagrams/droite-0-1000-de-600-a-1000.webp": {
+    "answer": "400",
+    "asks": "A number line 0 to 1000 ticked every hundred: a dot on 600, a jump labelled ? to 1000.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-1000-de-600-a-1000.py",
+    "programSha256": "a727717dbaa6ee1b39baa86eccbbf750f4a9735d67a0ed423fb5866ae5930be7",
+    "svgSha256": "b3e3a68de9dc55e134646b139ecad6ea8563cf77c598b738eece86175fb31d0f",
+    "year": "P3",
+    "sha256": "93dbd103ceb157b9348d19ee29b76e94ed893d58ab3558f735c1a35302213961"
+  },
+  "diagrams/droite-0-1000-de-700-a-1000.webp": {
+    "answer": "300",
+    "asks": "A number line 0 to 1000 ticked every hundred: a dot on 700, a jump labelled ? to 1000.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-1000-de-700-a-1000.py",
+    "programSha256": "a2c5eef212dff70e2d4f9cbe4f86be8e9bb470b6559326eed5f1d0428aebd455",
+    "svgSha256": "bb13a765221a232d5606dd35ec45f2e065b7169bb6df153c6fa84a1ed8467908",
+    "year": "P3",
+    "sha256": "5fb0b40bb42760c880b1d0d45fbaf9713465912fe441f02b0d5a368f17da7d2f"
+  },
+  "diagrams/droite-0-1000-de-800-a-1000.webp": {
+    "answer": "200",
+    "asks": "A number line 0 to 1000 ticked every hundred: a dot on 800, a jump labelled ? to 1000.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-1000-de-800-a-1000.py",
+    "programSha256": "b2534198085ad710b972ad81c2efbc8fcc67a43e0d114643ece475333f3d145e",
+    "svgSha256": "ab7479fc93ec089fe50423f79f0c6f4fcd2e266390cad25d7133db610c5e2d48",
+    "year": "P3",
+    "sha256": "b778f132b41256a62d7ac44daec97287a7d6562bd3c79f27b2376be2c026b096"
+  },
+  "diagrams/droite-27-plus-6.webp": {
+    "answer": "33",
+    "asks": "A number line: from 27 a jump of +3 to 30, then +3 to a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-27-plus-6.py",
+    "programSha256": "784444a139552b9e4dc864e6af3960bbae2001222f0f2236d9ee5545fab28fd8",
+    "svgSha256": "1ebacbaef8edc24309d6f947e23d2821f59b2da3954d7a6543a59cf267476ca1",
+    "year": "P2",
+    "sha256": "f8ec0b3ea9a0cc22ceea1d55fa59a97566f951c4bf1a6bb701ed2a265b875fcb"
+  },
+  "diagrams/droite-28-deux-bonds-de-10.webp": {
+    "answer": "48",
+    "asks": "A number line from 20 to 60: two jumps of +10 from 28 end on a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-28-deux-bonds-de-10.py",
+    "programSha256": "d8c091b29bca4db4d1a18051fe88738ca4661e1a635e670d8c9e8334018e14fa",
+    "svgSha256": "b3033520709e446c20b601393221c2df4287aac8070ecb3796eb2240c8b8505f",
+    "year": "P2",
+    "sha256": "3a1e6c2db80402f0e55e90602d6a641db7c378207577071f08c2c0bf7566b95c"
+  },
+  "diagrams/droite-3-15-point-4.webp": {
+    "answer": "13",
+    "asks": "A number line from 3 to 15, a dot on 4.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-3-15-point-4.py",
+    "programSha256": "c1069379a4f4b1d3502b70d1d9e30ac5e1796c62202ce68f56ee9972dbf63e3a",
+    "svgSha256": "74688edcd3658216276cf48732fb89ce74231ea50670d607c89aee9ce5c24007",
+    "year": "P1",
+    "sha256": "f0b777ff4475d8167af6c758f99e5357c29dfdf839147bce3ce915e10f0e7b17"
+  },
+  "diagrams/droite-35-moins-8.webp": {
+    "answer": "27",
+    "asks": "A number line: from 35 a jump of −5 to 30, then −3 to a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-35-moins-8.py",
+    "programSha256": "f4fc4b9e6746a5829646e680561d6570708902518d391f144cb5ef1bffed7132",
+    "svgSha256": "7ffe586f8795155fdf808458858036fdc42b3cdce32ceb7c7821b08844b4a84e",
+    "year": "P2",
+    "sha256": "43d9b9b5a08cbf35d2646c7104be898f4163ad00533d70b5d3ba41eab37688b8"
+  },
+  "diagrams/droite-38-plus-5.webp": {
+    "answer": "43",
+    "asks": "A number line: from 38 a jump of +2 to 40, then +3 to a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-38-plus-5.py",
+    "programSha256": "024e87b1e335660b06e093955417cf4a7b40f56a271a8b40da243b84468bf534",
+    "svgSha256": "8156a756e1765a9deb593dafafdac9b3e5c676954bf9fd9822313a0e54f6f324",
+    "year": "P2",
+    "sha256": "941d21e502886feb5d6bb4046100d51b76d7f9115f0ea66e334453ec8f674efe"
+  },
+  "diagrams/droite-39-deux-bonds-de-10.webp": {
+    "answer": "59",
+    "asks": "A number line from 30 to 70: two jumps of +10 from 39 end on a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-39-deux-bonds-de-10.py",
+    "programSha256": "2d3fb7e48f8540fcde0b75e20acba04469263581fa18536ac7e7fd6edb1054d3",
+    "svgSha256": "e915f6054eba4545580fb3a937675dfb5940f4fa6ead6198c6bc2230188e6e18",
+    "year": "P2",
+    "sha256": "239a3415f8e1e5e8ef14ec25a3ac9cfc21ce0e56993856d0cad127ededcfcd03"
+  },
+  "diagrams/droite-42-moins-5.webp": {
+    "answer": "37",
+    "asks": "A number line: from 42 a jump of −2 to 40, then −3 to a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-42-moins-5.py",
+    "programSha256": "c61ddca201dcbd424ad7d8116013b9e94ca724f68759e83b1ea0934516c3f26e",
+    "svgSha256": "9a2fe7f5c67e0f2e85e7d36d0e93bd10364f72d7e2cfcf9fdcc5a3581a033abf",
+    "year": "P2",
+    "sha256": "c4db13addf0164bc1c2ddea286ec115d1c02b6fd453573d36852438d34313d00"
+  },
+  "diagrams/droite-47-deux-bonds-de-10.webp": {
+    "answer": "67",
+    "asks": "A number line from 40 to 70: two jumps of +10 from 47 end on a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-47-deux-bonds-de-10.py",
+    "programSha256": "6c1e556f3cbacbea6f5ee44546e3e9d6dc7a5d7600c792635a480786eddbaa9b",
+    "svgSha256": "d16ffc84c251ffd152e6290fd5edb96284821b2830593c47f448b70e0a8a2f3c",
+    "year": "P2",
+    "sha256": "f79aa20fa61e23a9e0f78b2df4c69e53d5afebfb022662e14aeb232cbcd9deb9"
+  },
+  "diagrams/droite-48-plus-4.webp": {
+    "answer": "52",
+    "asks": "A number line: from 48 a jump of +2 to 50, then +2 to a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-48-plus-4.py",
+    "programSha256": "4c866c4b866008d0bed2b488bd0b3a95947a405fb6c4a0dcf8d5b2c1b31695b6",
+    "svgSha256": "c3061e1bd44f590196ebf73a455c0bcbd0c20a0153bc772127e90cadb66e100c",
+    "year": "P2",
+    "sha256": "52a72951a6ae0bcef61531c94a0b65a2db539bf0a9b7659d6b1892bb4dc0f0bf"
+  },
+  "diagrams/droite-5-15-11-moins-1-10-moins-4-cache.webp": {
+    "answer": "6",
+    "asks": "A number line from 5 to 15, a dot on 11, small unlabelled arcs, one per unit: 1 from 11 to 10, then 4 from 10 to 6; the mark at 6 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-11-moins-1-10-moins-4-cache.py",
+    "programSha256": "6082b500cadc92ec4b6a3b0c77f381548b81c8f4934ac689d8414660e64daaf5",
+    "svgSha256": "0009deea69c7a0e289eaa5a0aea81dbe708a98e6799d0d78fd5fee1e8c6d8f5c",
+    "year": "P1",
+    "sha256": "cb9feaeddc33727bfd56390d868f36945608b6d095b92649b43b520f0f00afb2"
+  },
+  "diagrams/droite-5-15-11-moins-1-10-quel-vers-7.webp": {
+    "answer": "3",
+    "asks": "A number line from 5 to 15, a dot on 11, 1 small unlabelled arc from 11 to 10, then one arc from 10 to 7 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-11-moins-1-10-quel-vers-7.py",
+    "programSha256": "370810ea4bf5a633a0fc0d6963f505c1a959ba9e696e9b6d35e2222091a26e53",
+    "svgSha256": "305d4017b92de9f070a7c25d097eaaccd3b9875617d38dbc59d20f26753e267f",
+    "year": "P1",
+    "sha256": "51bc0aaa440b44c13c5db1a5e1ad224ac757212ca38c8cf258f0c37daddadd89"
+  },
+  "diagrams/droite-5-15-12-moins-2-10-moins-2-cache.webp": {
+    "answer": "8",
+    "asks": "A number line from 5 to 15, a dot on 12, small unlabelled arcs, one per unit: 2 from 12 to 10, then 2 from 10 to 8; the mark at 8 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-12-moins-2-10-moins-2-cache.py",
+    "programSha256": "626a7b86b9de7fff192513fbd37263639e513d0c5ab03124522411dd25aaa381",
+    "svgSha256": "70a9ccebc0b02b6986ad4ada0e826f80ee59147c7344ee97a703309b065eb9b5",
+    "year": "P1",
+    "sha256": "8895238db4c4e11378932b2a1dcbec399ebc1676ddca2f6c454493415641061f"
+  },
+  "diagrams/droite-5-15-12-moins-2-10-quel-vers-7.webp": {
+    "answer": "3",
+    "asks": "A number line from 5 to 15, a dot on 12, 2 small unlabelled arcs, one per unit, from 12 to 10, then one arc from 10 to 7 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-12-moins-2-10-quel-vers-7.py",
+    "programSha256": "f67209453fa8f53c0c3f5b9a5414e4dbbd6809940b4855fb66722786f91ba938",
+    "svgSha256": "94e1c1459d2fedc399048373067388d021bb05520d677c4d4931f315cb5644a6",
+    "year": "P1",
+    "sha256": "9fce837e9a760d800128ff1448a2cbc717deb634cc486ef9cb69b4cdeb49724b"
+  },
+  "diagrams/droite-5-15-13-moins-3-10-moins-3-cache.webp": {
+    "answer": "7",
+    "asks": "A number line from 5 to 15, a dot on 13, small unlabelled arcs, one per unit: 3 from 13 to 10, then 3 from 10 to 7; the mark at 7 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-13-moins-3-10-moins-3-cache.py",
+    "programSha256": "524e1b02a82ca7148a1c1e7d94d883834e7c3e7b6ae0bbbd887760f159175625",
+    "svgSha256": "d87db7fc439794ff35b2002e7f2afbd5110ead66e9130e2e5e4c6ecd28372de8",
+    "year": "P1",
+    "sha256": "1c5e20797bc72a8bc9a45cf990bed1ed8ba4efb91a4f929314481fd9a1159046"
+  },
+  "diagrams/droite-5-15-13-moins-3-10-quel-vers-8.webp": {
+    "answer": "2",
+    "asks": "A number line from 5 to 15, a dot on 13, 3 small unlabelled arcs, one per unit, from 13 to 10, then one arc from 10 to 8 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-13-moins-3-10-quel-vers-8.py",
+    "programSha256": "02a86330366a2902c35dc7b6330607626ba35fe54889053db6417e3127dab4e5",
+    "svgSha256": "dc97732e5ef3c0e544bf08b07091acb8f5548c479bd5bf9756d092a00ac7f651",
+    "year": "P1",
+    "sha256": "acf0deb783546c7b7de741e95fb1ab533a034e775a0b850dd45c099018768412"
+  },
+  "diagrams/droite-5-15-14-moins-4-10-moins-4-cache.webp": {
+    "answer": "6",
+    "asks": "A number line from 5 to 15, a dot on 14, small unlabelled arcs, one per unit: 4 from 14 to 10, then 4 from 10 to 6; the mark at 6 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-14-moins-4-10-moins-4-cache.py",
+    "programSha256": "6b33253c9a4ed54057fad5a84ba64f499039cea881f7c4d0f2e4547e7bbd058b",
+    "svgSha256": "071cd42a8e74e777595a06a01c314e6108de06e0a50a61a224e92d34198bea04",
+    "year": "P1",
+    "sha256": "9f31a87e224605e56bc5dc9ecf245c40c823701965e4c7a3716736b008662fa6"
+  },
+  "diagrams/droite-5-15-14-moins-4-10-quel-vers-8.webp": {
+    "answer": "2",
+    "asks": "A number line from 5 to 15, a dot on 14, 4 small unlabelled arcs, one per unit, from 14 to 10, then one arc from 10 to 8 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-14-moins-4-10-quel-vers-8.py",
+    "programSha256": "4abd81b73be63ac4512cf0eff053472bb0058421d4c487ad5799ed13a257943f",
+    "svgSha256": "2b0545854cf24ada89fa1e8124d2eaa8670ecece9d50db579f37956954e3e714",
+    "year": "P1",
+    "sha256": "ff042eecf6cf751455f603453d44b333f7e415432c905a29c12021c350a28ea5"
+  },
+  "diagrams/droite-5-15-15-moins-5-10-moins-2-cache.webp": {
+    "answer": "8",
+    "asks": "A number line from 5 to 15, a dot on 15, small unlabelled arcs, one per unit: 5 from 15 to 10, then 2 from 10 to 8; the mark at 8 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-15-moins-5-10-moins-2-cache.py",
+    "programSha256": "d51c06e146001988bc239af3d69957c6357bed7fc95dfc4126eb6e89568cdcdb",
+    "svgSha256": "cff39beea9649f0af277e17b7bb291f0bd9165b25761d147dd06c769d80b0e4e",
+    "year": "P1",
+    "sha256": "95e74e62f6274f184f4aca5cedcdd0839f3487b8daa5e765e0ded66af8b2bc6e"
+  },
+  "diagrams/droite-5-15-15-moins-5-10-quel-vers-7.webp": {
+    "answer": "3",
+    "asks": "A number line from 5 to 15, a dot on 15, 5 small unlabelled arcs, one per unit, from 15 to 10, then one arc from 10 to 7 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-15-moins-5-10-quel-vers-7.py",
+    "programSha256": "0af4eeccef6a8ecb026297a3883380f2382a83200ff9323401f2f4b749e72f98",
+    "svgSha256": "ec530beb613b59daf45f720d14f15498481fc4e260cdf6f2e1d73238c8ad9612",
+    "year": "P1",
+    "sha256": "3abd8f5096bb716ba6cdd44b0cbff7afb90491ff02a9b26d00e333ef84a05253"
+  },
+  "diagrams/droite-5-15-6-plus-4-10-plus-1-cache.webp": {
+    "answer": "11",
+    "asks": "A number line from 5 to 15, a dot on 6, small unlabelled arcs, one per unit: 4 from 6 to 10, then 1 from 10 to 11; the mark at 11 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-6-plus-4-10-plus-1-cache.py",
+    "programSha256": "c36011e52a9821d6c8a6a03bfb65bfa343a9bc99d0d6e926dccd44a65ab7176f",
+    "svgSha256": "2ae594939d4f8e09bced64a74db86a176e233e57e59aedfb87c46820b6b020cb",
+    "year": "P1",
+    "sha256": "903911221d60b0b5b63c0718423872f5e9f5e11a02493a725613d9de9698c1a0"
+  },
+  "diagrams/droite-5-15-7-plus-3-10-plus-3-cache.webp": {
+    "answer": "13",
+    "asks": "A number line from 5 to 15, a dot on 7, small unlabelled arcs, one per unit: 3 from 7 to 10, then 3 from 10 to 13; the mark at 13 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-7-plus-3-10-plus-3-cache.py",
+    "programSha256": "896c21a74c7d5a37a6eca612b91c24d02d96a8abd049ec1d67a97b7e5a550d50",
+    "svgSha256": "6e7d108be3b49dd27e907fc5dafcc6a8e4ab2969000e86b37792574dd9411357",
+    "year": "P1",
+    "sha256": "8da0cf068fc73a1d09145176ede9607f6aa1433aafedcb72557efca35b42e9e7"
+  },
+  "diagrams/droite-5-15-7-plus-3-10-quel-vers-12.webp": {
+    "answer": "2",
+    "asks": "A number line from 5 to 15, a dot on 7, 3 small unlabelled arcs, one per unit, from 7 to 10, then one arc from 10 to 12 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-7-plus-3-10-quel-vers-12.py",
+    "programSha256": "c9d3c7af22b6b1a3e9875fad0743cd5c716a3fda22376c906a6adc2930c75743",
+    "svgSha256": "8997d33c3c9ef0473e5fcf104755e7aef6073e629da724dce53738abed594bea",
+    "year": "P1",
+    "sha256": "f52a25c78d97b523012175ffdeb921e0acecfe43aa3bd7f1e8369658ffdb420e"
+  },
+  "diagrams/droite-5-15-8-plus-2-10-plus-2-cache.webp": {
+    "answer": "12",
+    "asks": "A number line from 5 to 15, a dot on 8, small unlabelled arcs, one per unit: 2 from 8 to 10, then 2 from 10 to 12; the mark at 12 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-8-plus-2-10-plus-2-cache.py",
+    "programSha256": "58d65ad4c46bdd56aa4a22427adc12c779980beb312d4bf9aed94a06026f3735",
+    "svgSha256": "61931e9f7ffe0eb6ea16e35da268412c39c346ae4890a5ba415df3a85067f8bc",
+    "year": "P1",
+    "sha256": "affcd22b2e290726b870599b1419edf610e013dbc39f01e19e030a25009c2b82"
+  },
+  "diagrams/droite-5-15-8-plus-2-10-plus-5-cache.webp": {
+    "answer": "15",
+    "asks": "A number line from 5 to 15, a dot on 8, small unlabelled arcs, one per unit: 2 from 8 to 10, then 5 from 10 to 15; the mark at 15 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-8-plus-2-10-plus-5-cache.py",
+    "programSha256": "1723e54d1965a6349dc758c1710d2a4413c3a0b41199f4e8f591d16fd7a36399",
+    "svgSha256": "784d15045b8d276e50f4aeb36bd7ba1f575d58492e46023b103d7d44b33de0ec",
+    "year": "P1",
+    "sha256": "d73a1f88ea26b842496d7ffe9c7a79ae9f5f35ba668fa9d3d617c722f26fcc9f"
+  },
+  "diagrams/droite-5-15-8-plus-2-10-quel-vers-13.webp": {
+    "answer": "3",
+    "asks": "A number line from 5 to 15, a dot on 8, 2 small unlabelled arcs, one per unit, from 8 to 10, then one arc from 10 to 13 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-8-plus-2-10-quel-vers-13.py",
+    "programSha256": "14e7f91dd89f7736da8f410002dc7301d946e63807389b04760a5ab9586f7dbb",
+    "svgSha256": "36580c56d7b291e5c580bc8e72f0eb8bc2347371b6fc6389f831751ec99c4a66",
+    "year": "P1",
+    "sha256": "39c5d3915dd0205af5e109632942ef12c2e13a3c8303a9aafe2e24b75f476878"
+  },
+  "diagrams/droite-5-15-8-plus-2-10-quel-vers-14.webp": {
+    "answer": "4",
+    "asks": "A number line from 5 to 15, a dot on 8, 2 small unlabelled arcs, one per unit, from 8 to 10, then one arc from 10 to 14 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-8-plus-2-10-quel-vers-14.py",
+    "programSha256": "f3c322d7170ce868ab668838f50d5051ee4d94d898762f1a8c349c2f3348c0e5",
+    "svgSha256": "048bde0ac530a62167bef82fe7486051a0b86e8bd31cec34671426f49370a0af",
+    "year": "P1",
+    "sha256": "3162d28a92287a8aec63feb44d2ec0342ae866a40b381854523524e1db4d3ee9"
+  },
+  "diagrams/droite-5-15-9-plus-1-10-plus-2-cache.webp": {
+    "answer": "12",
+    "asks": "A number line from 5 to 15, a dot on 9, small unlabelled arcs, one per unit: 1 from 9 to 10, then 2 from 10 to 12; the mark at 12 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-9-plus-1-10-plus-2-cache.py",
+    "programSha256": "c21c171b3c1c6e7c0108afae975a213f17d6bdfd259fe1b6b93ad515869494e5",
+    "svgSha256": "326cee79dbb4a77bc8717015225ecca444d7d0605db4853c008bf66549b132a6",
+    "year": "P1",
+    "sha256": "6f991aac93f311e65feb3459803229c3740278f1c102d56be315445c2ae32d92"
+  },
+  "diagrams/droite-5-15-9-plus-1-10-quel-vers-13.webp": {
+    "answer": "3",
+    "asks": "A number line from 5 to 15, a dot on 9, 1 small unlabelled arc from 9 to 10, then one arc from 10 to 13 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-9-plus-1-10-quel-vers-13.py",
+    "programSha256": "820189dc9abe0039f0df81b1bf9bb2b5e61433523d0a28b804a4db12d20a3ea5",
+    "svgSha256": "a4d818a8a9ae9e92e787f97a843819aad0384711057dd14fc7353d850c5eafdf",
+    "year": "P1",
+    "sha256": "e355384b3aea66da0724c8f289819016e1a9399bce055fa3f6801d4606412318"
+  },
+  "diagrams/droite-5-15-9-plus-1-10-quel-vers-14.webp": {
+    "answer": "4",
+    "asks": "A number line from 5 to 15, a dot on 9, 1 small unlabelled arc from 9 to 10, then one arc from 10 to 14 labelled ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-9-plus-1-10-quel-vers-14.py",
+    "programSha256": "b12a8f2e0c2bdb633b43793319808d791877920b992aa3921e6386734f0d0f67",
+    "svgSha256": "18afaad2d94961774688f0169b1874313ee8ad1d4e7468e2ebf47339c54df8a4",
+    "year": "P1",
+    "sha256": "3186aef82719aabbcfa4ddbabb201d9a4138a9baee02cecdcfa36928afdc7efe"
+  },
+  "diagrams/droite-5-15-point-14.webp": {
+    "answer": "9",
+    "asks": "A number line from 5 to 15, a dot on 14.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-point-14.py",
+    "programSha256": "58e5a0a8cab1e263e6f6f4d479458ab164e389a52101fcd1d7dbe536d3b9d55e",
+    "svgSha256": "d41e7c055d62237b18e9f1529ce908b7f45e6854d2b126381025c3ab7693a0ed",
+    "year": "P1",
+    "sha256": "24b8905a0c1539d540fc637a079a16075c3cf5cf3d49f803e8655958bca7b4ad"
+  },
+  "diagrams/droite-5-15-point-15.webp": {
+    "answer": "9",
+    "asks": "A number line from 5 to 15, a dot on 15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-point-15.py",
+    "programSha256": "27834e488b56e18a1b039cef817243458f27abfa48a433a6cc33311ebebc7253",
+    "svgSha256": "9b4454e9924f1479d25dea79c6f2d74ef79cfcafbe11327d494f0e57b8f1d6cd",
+    "year": "P1",
+    "sha256": "5e4be374d997910a458a05eb183eb3cfb093cf99e6f9cc14f2990b589879ee5b"
+  },
+  "diagrams/droite-5-15-point-5.webp": {
+    "answer": "12",
+    "asks": "A number line from 5 to 15, a dot on 5.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-5-15-point-5.py",
+    "programSha256": "8e2dba8e66a92a07a4723d822c98201c7f4ed784c7c3f684ea0000d68fba44a9",
+    "svgSha256": "94934281a461dbebe0decf6831d96fab0ad7f060cf6b2c16b27398c531ce2242",
+    "year": "P1",
+    "sha256": "110aa6032778efbc2ab9b09e6cc048c21173ec5e63fd93017186852598c58757"
+  },
+  "diagrams/droite-53-moins-6.webp": {
+    "answer": "47",
+    "asks": "A number line: from 53 a jump of −3 to 50, then −3 to a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-53-moins-6.py",
+    "programSha256": "4d01162ceacea437476082c20465ba8dfb85bdbd3eebc13cb69dac7be98181fd",
+    "svgSha256": "0bd5a12023129471a04c52fbb828dacf28d8184c02bdb479d1deec2a62da1de5",
+    "year": "P2",
+    "sha256": "c89ecde96eb57c36da528216ee15e6ac80d3b221fa39da28a577cf9f8a2e34b5"
+  },
+  "diagrams/droite-56-deux-bonds-de-10.webp": {
+    "answer": "76",
+    "asks": "A number line from 50 to 80: two jumps of +10 from 56 end on a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-56-deux-bonds-de-10.py",
+    "programSha256": "0f295d22319d3771a8faf91f6af07e880fdea164f9dd4ed7b63efb29d4e07d00",
+    "svgSha256": "4e26492be1b3f42cadafd23b5bbb37cbde483f940cb29d2161adbe68eb99085b",
+    "year": "P2",
+    "sha256": "40de77c851b57cbdc180ad791aaa28a4b7c248cf3cb49b41327aa8bcee1cf86b"
+  },
+  "diagrams/droite-56-plus-7.webp": {
+    "answer": "63",
+    "asks": "A number line: from 56 a jump of +4 to 60, then +3 to a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-56-plus-7.py",
+    "programSha256": "3bceeae333ae30482be208de7f06e96472948c22cc15c0790387cb3936130543",
+    "svgSha256": "61b012b3f323bb1921ea33ed3e62e47172e2a9955a666ea9907419f077b5c30f",
+    "year": "P2",
+    "sha256": "56ad07d1510e6e631232c6a2c542bc240fa242d926d8544dcd4f9c014b722e93"
+  },
+  "diagrams/droite-64-deux-bonds-de-10.webp": {
+    "answer": "84",
+    "asks": "A number line from 60 to 90: two jumps of +10 from 64 end on a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-64-deux-bonds-de-10.py",
+    "programSha256": "c4132d6aca807cbd0259e9830f74efaae3feeb64d86eb099f9cfc828e93da9d7",
+    "svgSha256": "f72eb004891873e5fc2ec6ae92862e0408204da8da8513e32c2d579a25701324",
+    "year": "P2",
+    "sha256": "96402d6dbc5ffd416473b4723c2bd98f834ead24603dc642587e692de3b4841c"
+  },
+  "diagrams/droite-64-moins-7.webp": {
+    "answer": "57",
+    "asks": "A number line: from 64 a jump of −4 to 60, then −3 to a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-64-moins-7.py",
+    "programSha256": "058ca1a10459a2f047e77d789a37b98efb34a9fe55139d1e79bb1432118f2e2c",
+    "svgSha256": "1287dc0d89fd96d6bad7bfe7872d80bafe22d77e3147505af6afa66da5deb8c4",
+    "year": "P2",
+    "sha256": "63d9bfc1aa140466830dd890337cbd218b44da12052df8c2da66cf0c7124f582"
+  },
+  "diagrams/droite-75-plus-8.webp": {
+    "answer": "83",
+    "asks": "A number line: from 75 a jump of +5 to 80, then +3 to a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-75-plus-8.py",
+    "programSha256": "7656a3f5ba062651d85f4e6c46a53259eb5b5ab1edaae5b43cb562cc340b8361",
+    "svgSha256": "bae5d4ee73a58328379950a5bf3388b4e5fd9a1a71e36bbbdde588de9cc3d9a6",
+    "year": "P2",
+    "sha256": "5106c1d3294b5f0fbd89bcf1172781dba6ebc796ffa8cbaec32d33817c687fdb"
+  },
+  "diagrams/droite-76-moins-9.webp": {
+    "answer": "67",
+    "asks": "A number line: from 76 a jump of −6 to 70, then −3 to a number written ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-76-moins-9.py",
+    "programSha256": "0027db7e28ac663c8c3c4948061160733573405f6507fe47a6c98cdba030e967",
+    "svgSha256": "31d0fb2e7f4abb773948ffc6dfa46b015efb6219f901b47a0110e07435559690",
+    "year": "P2",
+    "sha256": "d58862f165057649c4245846fcb0c7aa2c0d3a241b7458188410292939973c0a"
+  },
+  "diagrams/droite-8-20-10-plus-3-cache.webp": {
+    "answer": "13",
+    "asks": "A number line from 8 to 20, a dot on 10, 3 small unlabelled arcs, one per unit, from 10 to 13; the mark at 13 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-8-20-10-plus-3-cache.py",
+    "programSha256": "7154e2be70fd4579687f0c91e8045aef0396f3cd6296bb5149097bf1c323f3ad",
+    "svgSha256": "afe741395d9a5ba461e4baca20edc43b2429f1a8f9bd87d1a333df6ac631ee49",
+    "year": "P1",
+    "sha256": "24975bfb7104502be0d29ab138316604d072663d2bad742990c89c44c4e005f3"
+  },
+  "diagrams/droite-8-20-10-plus-4-cache.webp": {
+    "answer": "14",
+    "asks": "A number line from 8 to 20, a dot on 10, 4 small unlabelled arcs, one per unit, from 10 to 14; the mark at 14 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-8-20-10-plus-4-cache.py",
+    "programSha256": "076592c7904c41ea16c444337a95645900f7b12c1f4ece9c5630c340b74ca50f",
+    "svgSha256": "f3e893d146086bd8f4fb736c36f0b1076b102a54a46f40533896a31838fc922f",
+    "year": "P1",
+    "sha256": "2182e5b92ee4a9c693a3b4e6717b04e6bd7a64eef908f75becb2c8aac7f0caa4"
+  },
+  "diagrams/droite-8-20-10-plus-5-cache.webp": {
+    "answer": "15",
+    "asks": "A number line from 8 to 20, a dot on 10, 5 small unlabelled arcs, one per unit, from 10 to 15; the mark at 15 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-8-20-10-plus-5-cache.py",
+    "programSha256": "0020bcb2ba4de79f2a4fa23c547f0da743ab9d7c07fa10dd5efbd2ebc7689d1a",
+    "svgSha256": "b96cdf93c2a105d7b43d070e5255f438d674bc013dac48c9999db4b5a4ced215",
+    "year": "P1",
+    "sha256": "c3421afb6169e51b4c37fad6aff8f08c44b69a4f8ba0ef171163743c3da69426"
+  },
+  "diagrams/droite-8-20-10-plus-6-cache.webp": {
+    "answer": "16",
+    "asks": "A number line from 8 to 20, a dot on 10, 6 small unlabelled arcs, one per unit, from 10 to 16; the mark at 16 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-8-20-10-plus-6-cache.py",
+    "programSha256": "636eb97f80ce74245f88d97c038076925a9dc4f3b7337b3b0fea4e0f82730652",
+    "svgSha256": "54efec13014756e5b0233687da347585e7b3897e46a2ff692593e13056293d90",
+    "year": "P1",
+    "sha256": "5daf790b6c14886df2cce293285df7c8b0ef666cf5ba30db832b5bc862e725da"
+  },
+  "diagrams/droite-8-20-10-plus-7-cache.webp": {
+    "answer": "17",
+    "asks": "A number line from 8 to 20, a dot on 10, 7 small unlabelled arcs, one per unit, from 10 to 17; the mark at 17 reads ?.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-8-20-10-plus-7-cache.py",
+    "programSha256": "5f70a82e43101052884bd5fe3ec1317e17efb4b15b0f2999ddc018945ec72381",
+    "svgSha256": "5768b1e16b13a6829053080185896d07d0a63561841447a8ff9c687743f7a018",
+    "year": "P1",
+    "sha256": "f0e92e5ff09e32061fbe5c12f0089b05e816e35005ba31fe75c934157881d0d3"
+  },
   "diagrams/ecran-01-30.webp": {
     "answer": "une heure et demie",
     "asks": "A digital clock reading 1:30: the child reads the hour and the minutes.",
@@ -2769,6 +5229,496 @@
     "year": "P3",
     "sha256": "e9ca8781d95b5c1d92fdd628ecc18326705b8126b96df2d470b3db362cf58c2d"
   },
+  "diagrams/mains-1-plus-ecrit-5.webp": {
+    "answer": "6",
+    "asks": "One hand with 1 raised fingers, then a plus sign and the written number 5.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-1-plus-ecrit-5.py",
+    "programSha256": "90fa1ee84bd2e9e01f2093e8be60c3adadda462b504cff69f943319f29d30034",
+    "svgSha256": "bbf3b6a99bfb53a61962d158ca991d619075eaa9561212394275ae2d9383434f",
+    "year": "P1",
+    "sha256": "a678b5ec2afb8cc17bcacca98f8f2d385f019e96ec932f7387322870e4e1a444"
+  },
+  "diagrams/mains-1-plus-ecrit-6.webp": {
+    "answer": "7",
+    "asks": "One hand with 1 raised fingers, then a plus sign and the written number 6.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-1-plus-ecrit-6.py",
+    "programSha256": "cdee21d0097226a85d48b0c93133d59f4b9b3c7f14218631546f62765cf4bff7",
+    "svgSha256": "5bfbd3f2e865499ad850e24bf7fa6540201dd5520c2449be8bcdaa9f26166f02",
+    "year": "P1",
+    "sha256": "2468086c64681ed9b7a00fa4951fbaee8b8ac30ca6a2175dda35917597dc2c01"
+  },
+  "diagrams/mains-1-plus-ecrit-7.webp": {
+    "answer": "8",
+    "asks": "One hand with 1 raised fingers, then a plus sign and the written number 7.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-1-plus-ecrit-7.py",
+    "programSha256": "eb08757e92c1ae99fe32391896011e61e2a723a19dd624daa718112f0719ad88",
+    "svgSha256": "ec8d18acc1e495d09956e6c7f7361fe818ff5e246fee4be7d53650792bb8f639",
+    "year": "P1",
+    "sha256": "5d56104e7c3efc6edaa0d626f0756c1d3898526f37a5e37568ba7ec876176f62"
+  },
+  "diagrams/mains-1-plus-ecrit-8.webp": {
+    "answer": "9",
+    "asks": "One hand with 1 raised fingers, then a plus sign and the written number 8.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-1-plus-ecrit-8.py",
+    "programSha256": "ccb3aae32df10a6c3ff5311019d52d972c6ab62c5e51885a257b7bb52c2d5244",
+    "svgSha256": "1150bdc4858377649e6b7cf59518c781776f0248d0db7c58dc37c90ef6232ce5",
+    "year": "P1",
+    "sha256": "817c68c9fea513842c7f6e61567d55da0a31e5ad4b71317cc9fe6e38630be2bb"
+  },
+  "diagrams/mains-1-plus-ecrit-9.webp": {
+    "answer": "10",
+    "asks": "One hand with 1 raised fingers, then a plus sign and the written number 9.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-1-plus-ecrit-9.py",
+    "programSha256": "273c37e8d37efb9a611029ab4f7432df5a66763bc8ccb1e8404a8e23955af4e3",
+    "svgSha256": "20e0398bf535bb31031549cefb9c335ff7e18f569aa0eda4ac3d72a9d4ad4ef8",
+    "year": "P1",
+    "sha256": "964eff9927918dcfc6a1ae01cf9dd1dc9e9930366eaaf5011e49c6fd006735bd"
+  },
+  "diagrams/mains-10-barre-2.webp": {
+    "answer": "8",
+    "asks": "Two hands with 10 raised fingers, 2 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-10-barre-2.py",
+    "programSha256": "440c778d011d712897de24747e012e05441d39af090b8096e790dd0bdbfe91d9",
+    "svgSha256": "a03aff80af6377188e4843271aedf9c249de35da75e3919ff11ede426b70a250",
+    "year": "P1",
+    "sha256": "69f1632aa1e228bf2c99b6afd6c73cd5db744b3e24d6c7db25ea3fe3bffa1f26"
+  },
+  "diagrams/mains-10-barre-3.webp": {
+    "answer": "7",
+    "asks": "Two hands with 10 raised fingers, 3 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-10-barre-3.py",
+    "programSha256": "a6eea87aa029714bf920140b205928c293c22099e9ea8caf1638ebf1154d7a3b",
+    "svgSha256": "bd15a93e72a4712d061038bb6ebddc54be1ca6e182c120eae63bb23d3052503a",
+    "year": "P1",
+    "sha256": "4d1c3e34d3a90ba1dd67b12b379c6093e63b6bda98897b1f34d823e08be9f7ff"
+  },
+  "diagrams/mains-10-barre-6.webp": {
+    "answer": "10 − 6",
+    "asks": "Two hands with 10 raised fingers, 6 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-10-barre-6.py",
+    "programSha256": "a101e4e464ab25b0d4295040e3c9723c9fccb084384ee28dc6e092c98910ec57",
+    "svgSha256": "f85f4f7ef17853aa0b689b73c931e98cd042489a3a6ccf576d1f4dcd68ee0133",
+    "year": "P1",
+    "sha256": "aedbbde23128e58969078d9930fa1c1a66feb75e617f79041d2677f709114e1f"
+  },
+  "diagrams/mains-2-et-1.webp": {
+    "answer": "2 + 1",
+    "asks": "Two hands: 2 and 1 raised fingers.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-2-et-1.py",
+    "programSha256": "4f137c6a80dbf299a684f206efb8483b6a8280e912dd93ba98ed2e36bca4e036",
+    "svgSha256": "f8f42e14797f3cc7e3c0da3cdb4a4862e6fd83085f086c61f64b63bacb1dab92",
+    "year": "P1",
+    "sha256": "7d34b99e04319b78a48e9f332485efbde593039862227a8ba0ad7710747ce675"
+  },
+  "diagrams/mains-2-et-2.webp": {
+    "answer": "2 + 2",
+    "asks": "Two hands: 2 and 2 raised fingers.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-2-et-2.py",
+    "programSha256": "85d87edefd3a86f59ac7fefe6e8aacce746f3035e401145b2d7e343f420795d7",
+    "svgSha256": "febb76e471dfdde7838ff093e27d41123e3517f1114357d7ac35fbc4ac4ec041",
+    "year": "P1",
+    "sha256": "f626dc3e6e9b141a2bb6d8ad4f4d283a69c3ca10faee3b32031b42e532739324"
+  },
+  "diagrams/mains-3-et-1.webp": {
+    "answer": "3 + 1",
+    "asks": "Two hands: 3 and 1 raised fingers.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-3-et-1.py",
+    "programSha256": "eb5eadb76ae9e3d1c5d4aba43114708d0a0dde4184c5596fc079e4aad487a718",
+    "svgSha256": "81793a71a3ac5503ceb1dd1d93f6ccf7ccb89a15dd553663d65fba75b77c6e0e",
+    "year": "P1",
+    "sha256": "61f62a8071662d4ee8ea8d572b49f41067cb83df24ee7a883dec2860d099554d"
+  },
+  "diagrams/mains-3-et-4.webp": {
+    "answer": "7",
+    "asks": "Two hands: 3 and 4 raised fingers.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-3-et-4.py",
+    "programSha256": "ef3f34b30a1f8511b15d4ab36cbad7242247878947bfc8d6b1a7290a1312b36a",
+    "svgSha256": "9863a4fda215c27edc7f6c27c5d434374d365da76acbea76e840bfa9258c34d2",
+    "year": "P1",
+    "sha256": "e91f1e27efe7612279f326ab51c76c0c3c9e6b1741b48e14d0a668f1524be948"
+  },
+  "diagrams/mains-3-plus-2.webp": {
+    "answer": "5",
+    "asks": "Two hands: 3 and 2 raised fingers, a plus sign between them.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-3-plus-2.py",
+    "programSha256": "1ee2b894bdb5692d9019cbda8895d3f7ffdfed3ae198b8b91e7cc96befbc6592",
+    "svgSha256": "06c5794c730966b0c7523e03a089d6d7a50744ea38075a2744c3483f57ea7e69",
+    "year": "P1",
+    "sha256": "4d0bb8bfb031fb45c679180b4aa0d2b9d81817d8b01d53f42b8c47c79f1f8b0b"
+  },
+  "diagrams/mains-3-plus-3.webp": {
+    "answer": "6",
+    "asks": "Two hands: 3 and 3 raised fingers, a plus sign between them.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-3-plus-3.py",
+    "programSha256": "2febc296b1e8ecf8ec1d4594a6a3f9bc166d06e3398d119ad0b96d412f326708",
+    "svgSha256": "3cd109aa6ae469cc9d97b872edb4c033477a60e36043f0f0665cc9d072cb7b2d",
+    "year": "P1",
+    "sha256": "c5b8edba521434cf650bf782882a0a19a9614843385f94a812c10766a97eb860"
+  },
+  "diagrams/mains-4-et-1.webp": {
+    "answer": "4 + 1",
+    "asks": "Two hands: 4 and 1 raised fingers.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-4-et-1.py",
+    "programSha256": "5c124e3ba989ece08695e1da24621e1e2444c33fffdb22373391299bd75c9802",
+    "svgSha256": "1ca3874060c6a75739d9cfd1273e80c9b1223bf01e21569937440e1f78289144",
+    "year": "P1",
+    "sha256": "48c118a09188b0fb9a1d28c64a4044bae5002d133b8ac12b24132fec0666f1e0"
+  },
+  "diagrams/mains-4-et-2.webp": {
+    "answer": "6",
+    "asks": "Two hands: 4 and 2 raised fingers.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-4-et-2.py",
+    "programSha256": "0f00146d09f7a1da569d973fc5185e7e2a42e516e33bcb85bba131fb87741352",
+    "svgSha256": "f6c56487f7fdbcb1cd97fcae9b50647aef39af634323e3b6f59bcb3e1f81b630",
+    "year": "P1",
+    "sha256": "8a8b3548d58a6c5a83f196d27cd0c3dba2f558edf3c27f58777418b8ff752d34"
+  },
+  "diagrams/mains-4-et-4.webp": {
+    "answer": "4 + 4",
+    "asks": "Two hands: 4 and 4 raised fingers.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-4-et-4.py",
+    "programSha256": "639379e576a2e2c705f63f2186e4a7b25032d8a891c4006eb26afaa6d5c180bd",
+    "svgSha256": "4d661bc1c33898584e73d5c457eac950de099a6e0fb668ea449cd4aed5110cad",
+    "year": "P1",
+    "sha256": "2654505a0ee33b235416f630c0c77a6949826439ee7aa8f9f4e256fb982bd9a8"
+  },
+  "diagrams/mains-4-plus-1.webp": {
+    "answer": "5",
+    "asks": "Two hands: 4 and 1 raised fingers, a plus sign between them.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-4-plus-1.py",
+    "programSha256": "4ce203382dec904ce0345b8e93f06f87ea13f7c3f04008cf774078a917e6e6ac",
+    "svgSha256": "1a2a980c8d44c5546938b3b73ed203547ba1f0304221ae5682f336bd52214ea9",
+    "year": "P1",
+    "sha256": "0b9fbc1e754bffae911cd3ceb0bec43783bd211a995df473a3e204aaaebd1a5f"
+  },
+  "diagrams/mains-4-plus-2.webp": {
+    "answer": "6",
+    "asks": "Two hands: 4 and 2 raised fingers, a plus sign between them.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-4-plus-2.py",
+    "programSha256": "b976ba7cea681e5153ddd25ae45f521f8967f5b6a355b6774fca10ae549373e6",
+    "svgSha256": "64d671a9efb357692c9fc934a7660ae99c5cb8895ddab818818472e688230996",
+    "year": "P1",
+    "sha256": "c750624e1145f83b9cf57217fb3b137bd5008e30393083aa12a289c961845824"
+  },
+  "diagrams/mains-4-plus-3.webp": {
+    "answer": "7",
+    "asks": "Two hands: 4 and 3 raised fingers, a plus sign between them.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-4-plus-3.py",
+    "programSha256": "65c81ccc183db152f1a835ff553b8e4f92a8048c3f873c474d813cc1736ef205",
+    "svgSha256": "87532f7f903cb46a1b59c450a3756927fdaf7c8ec834b815c70a969244f23659",
+    "year": "P1",
+    "sha256": "5e1fc7505a5eb1bd6b01b99e2b6dfb00f424b777983f217da7ff1367b5664299"
+  },
+  "diagrams/mains-4.webp": {
+    "answer": "6",
+    "asks": "Two hands with 4 raised fingers in all, the others folded.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-4.py",
+    "programSha256": "bb428d7d1817ba39a3e070e39ab959d862eabbfaef4c0bbba5cbf728144f610c",
+    "svgSha256": "33113cf291f9ef76b206d3525c2adc05e1cc692b515a890e5203281bca3aa686",
+    "year": "P1",
+    "sha256": "d7df9fbf11081e14783d9a0b92d83eef08ff6cd18c4cb28414ef3eca770bd1c9"
+  },
+  "diagrams/mains-5-et-2.webp": {
+    "answer": "7",
+    "asks": "Two hands: 5 and 2 raised fingers.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-5-et-2.py",
+    "programSha256": "042bab69a8f7a6ac6e59413e765d5edb9e1329bd6fe86900eb22e57454840999",
+    "svgSha256": "38be732137c9e9f7c285c91a1ad9eb2204dcebac312bd0bc11f88665f686cee4",
+    "year": "P1",
+    "sha256": "000c8080f17a4aa3c5a8040566d0956b8481659504e36b643e5c7c5757f32b8e"
+  },
+  "diagrams/mains-5-et-3.webp": {
+    "answer": "8",
+    "asks": "Two hands: 5 and 3 raised fingers.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-5-et-3.py",
+    "programSha256": "c67e84ede5c103faee0c0d9eea21a377806b4bba74a5a2b8381f77e142c0d31c",
+    "svgSha256": "1dded13a4c70378d5a3e6d822a26c62ede80bf3a4b4ca723a3a14da6e4220ee5",
+    "year": "P1",
+    "sha256": "0d8d5fae7909d54201c790f5760c04b8e11c40877a730c9a7e1fc714ac0cf87a"
+  },
+  "diagrams/mains-5-plus-1.webp": {
+    "answer": "6",
+    "asks": "Two hands: 5 and 1 raised fingers, a plus sign between them.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-5-plus-1.py",
+    "programSha256": "4dc861600f8740979bd5b8cda188a8e83f8f9d1dfa986bde121d4d6f107dc15b",
+    "svgSha256": "db3be3b1ea9afddf3effbbade2c16b441ea8bb6d4efb368d49c3e4b3491c41a8",
+    "year": "P1",
+    "sha256": "37bc5110e336f844f656da60cc06a887712b472f2db08a3be6afece9b55632a9"
+  },
+  "diagrams/mains-5-plus-2.webp": {
+    "answer": "7",
+    "asks": "Two hands: 5 and 2 raised fingers, a plus sign between them.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-5-plus-2.py",
+    "programSha256": "bc5f0e81355b13f46b675a594b0fbfa3b3f5420e362c530f34995feb1a62cf61",
+    "svgSha256": "b4b8397259c455c3e851342e293bcda7ef6f37a905cede2bc283e4f8254d8505",
+    "year": "P1",
+    "sha256": "29e5b008625f1156f0ee6825c127472609aa7a1a28e2a36acb12a88e8469e6de"
+  },
+  "diagrams/mains-5-plus-3.webp": {
+    "answer": "8",
+    "asks": "Two hands: 5 and 3 raised fingers, a plus sign between them.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-5-plus-3.py",
+    "programSha256": "7ca2458f00ba346f2a7d5d108ad70be081f5fbb05419daee9d5a540d46a3deb6",
+    "svgSha256": "a8edcf5ea8e6756bc73c23cc9b1a8da1bae01bd86edd5892e7685275787bb2d7",
+    "year": "P1",
+    "sha256": "29a1e19a875302788f401777d8a19a161889666cdea2304246088dfc3b699ad1"
+  },
+  "diagrams/mains-5-plus-4.webp": {
+    "answer": "9",
+    "asks": "Two hands: 5 and 4 raised fingers, a plus sign between them.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-5-plus-4.py",
+    "programSha256": "79389d210e2df653983ebd7a81ef708ede97cb42b6659460ac70cdf1891c4b16",
+    "svgSha256": "7d2d2f6971fa52b9b167280c55936ba57057f3aa2199036e106f0e4ccfca5d3b",
+    "year": "P1",
+    "sha256": "64c27a4ce41aa9536f9eb917b2db64ec0111d193dd16a8f4e27d736a436abae2"
+  },
+  "diagrams/mains-5-plus-5.webp": {
+    "answer": "10",
+    "asks": "Two hands: 5 and 5 raised fingers, a plus sign between them.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-5-plus-5.py",
+    "programSha256": "a57c3a4f715c45a0d291de48c4c796ca39d25c0cb197590af5b17009f5a397ad",
+    "svgSha256": "586ca550dd705419b51ece59b4c9394ad5d6f2f5f59a89aa08f50dfa9e2601fc",
+    "year": "P1",
+    "sha256": "d7b1ecff2c7a9bd766503100a8b5a3c4b942e90dde884ab08b79198bf9e843f2"
+  },
+  "diagrams/mains-6-barre-2.webp": {
+    "answer": "4",
+    "asks": "Two hands with 6 raised fingers, 2 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-6-barre-2.py",
+    "programSha256": "e4e65aa24af26965743d330b8270e5e28bfe1cae83643d26af1c496082401931",
+    "svgSha256": "74165e495994eef61a157cf44ce8eff5479abef8836e8cc8c1170eb72440d89f",
+    "year": "P1",
+    "sha256": "ef169258434df0fe4a07f05d4fc92dfe1041c4ad769bec3013009d11d6bfcb53"
+  },
+  "diagrams/mains-6-barre-3.webp": {
+    "answer": "6 − 3",
+    "asks": "Two hands with 6 raised fingers, 3 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-6-barre-3.py",
+    "programSha256": "08128c1c268cf20a2b569ce06dd72b855778622adb635b9fa2df3a836b3b4ccb",
+    "svgSha256": "c7593da41412c0e11bf386c58b6ec1c4d26052d18688b178c5acd7afb429d9be",
+    "year": "P1",
+    "sha256": "eef73e268e9c71b66915513271b7a432ff56f1a521f58b8d531322b9d8dcf177"
+  },
+  "diagrams/mains-6-barre-4.webp": {
+    "answer": "2",
+    "asks": "Two hands with 6 raised fingers, 4 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-6-barre-4.py",
+    "programSha256": "45cc086c7d83b57484b0393f21b359ec0954f781c0a24a3d7abf114311c6e6b2",
+    "svgSha256": "39f81257b3d413fbe6f4500944fea01949b94a56d60ca08a02659de717f01cfe",
+    "year": "P1",
+    "sha256": "02b140ae52113218b7ce20c696c1d566323e879f3c6a27e1467853bec1b40735"
+  },
+  "diagrams/mains-6.webp": {
+    "answer": "4",
+    "asks": "Two hands with 6 raised fingers in all, the others folded.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-6.py",
+    "programSha256": "2d45d605f20bdfbc3f1b974508e4d656ddd4611a9252aa408002de7bfa34524c",
+    "svgSha256": "494f97b2c59ecd59e22eb09fdcb752e5987db3ce1f7b1743b6f314d2098f0d33",
+    "year": "P1",
+    "sha256": "92190c3f6517d505cc08867cafded5e3c0a783a447d8b2eafeb2e3c8518c1507"
+  },
+  "diagrams/mains-7-barre-3.webp": {
+    "answer": "4",
+    "asks": "Two hands with 7 raised fingers, 3 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-7-barre-3.py",
+    "programSha256": "2da4b45169b2f83162a4b93c1e2f638d8f09db64b22abd8f6f0da8bd07a8522c",
+    "svgSha256": "2a84c3c30ebcd39bc704b2ba19715223808001003574dfdd7aa2f833ddd5507d",
+    "year": "P1",
+    "sha256": "58d7f1b126d6544916517c35954b5e0a7f73b680ba6134eb0f7eb676414abbb0"
+  },
+  "diagrams/mains-7-barre-4.webp": {
+    "answer": "3",
+    "asks": "Two hands with 7 raised fingers, 4 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-7-barre-4.py",
+    "programSha256": "380396d40911c9a2e53f6aec90767a3c301fc4aaa6b3250d6557234c309fa858",
+    "svgSha256": "90f0eb9283f16a7c6b790023b51fafaf3b373ac1c4cbff9cc0e0780c53c96091",
+    "year": "P1",
+    "sha256": "8b2e8e6e4ece02c2057e48e9f96680a04bc0a031b803e52b83d7d557d8e648b8"
+  },
+  "diagrams/mains-7-barre-5.webp": {
+    "answer": "7 − 5",
+    "asks": "Two hands with 7 raised fingers, 5 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-7-barre-5.py",
+    "programSha256": "172368602a6c64451b048c86925485a73ca8d9baed5b1699a886d6e8a1227d64",
+    "svgSha256": "1650fd3d43273edaca4226ed44e4bf458ce3a98c98e53ed373f61097c87fcdaf",
+    "year": "P1",
+    "sha256": "c9eb229f650a176f10a6079074161ad94d2405725a0b157bef894e75af4b8afe"
+  },
+  "diagrams/mains-7.webp": {
+    "answer": "3",
+    "asks": "Two hands with 7 raised fingers in all, the others folded.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-7.py",
+    "programSha256": "e57480ecc32dd678258eae3bf6e13996eaaf0961a1483d2fe5fb411ec6a0df8c",
+    "svgSha256": "38be732137c9e9f7c285c91a1ad9eb2204dcebac312bd0bc11f88665f686cee4",
+    "year": "P1",
+    "sha256": "000c8080f17a4aa3c5a8040566d0956b8481659504e36b643e5c7c5757f32b8e"
+  },
+  "diagrams/mains-8-barre-2.webp": {
+    "answer": "6",
+    "asks": "Two hands with 8 raised fingers, 2 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-8-barre-2.py",
+    "programSha256": "2a0c162f7843a711457ce563cb0463aba8b6aa9a95574907928c0315274ebd56",
+    "svgSha256": "60db2f5a3feeed946701cdfca24a5206fcdafa459ed0ed762c850dc2b2d5bc02",
+    "year": "P1",
+    "sha256": "9695bcbdceb2fe9fd83d6b62f6c5dcb96ad5f88af32f2be002900a98cc1bd858"
+  },
+  "diagrams/mains-8-barre-3.webp": {
+    "answer": "5",
+    "asks": "Two hands with 8 raised fingers, 3 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-8-barre-3.py",
+    "programSha256": "f6bfdb29610a48a8e75aa5f9d6e64cd330792ccd89369802a7c24d37bd643ca7",
+    "svgSha256": "867920b9740448da40908349f2b5fee6a3e571940082df4c5abdc86899469826",
+    "year": "P1",
+    "sha256": "c14383ede396e2d1651d5f7867d628746a99c9fc01279289da11fcab782d303e"
+  },
+  "diagrams/mains-8-barre-4.webp": {
+    "answer": "8 − 4",
+    "asks": "Two hands with 8 raised fingers, 4 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-8-barre-4.py",
+    "programSha256": "ed420977cf05055642e827ab68ade5893b5b4c325766e58fc96629c26df04ca1",
+    "svgSha256": "a68244a956b4e7ddb8d14d7a0ba108fddeb1db7cfa4251e3cf99fe032974c34a",
+    "year": "P1",
+    "sha256": "e4be2e40734766b1063df04bb3266c47585c31ef44e16e5d7e2d955620f44ef8"
+  },
+  "diagrams/mains-8.webp": {
+    "answer": "2",
+    "asks": "Two hands with 8 raised fingers in all, the others folded.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-8.py",
+    "programSha256": "7bc84a591a3944b82d4e3488c46a379514ff8afb04f86f5fd82f072d2e9472e9",
+    "svgSha256": "1dded13a4c70378d5a3e6d822a26c62ede80bf3a4b4ca723a3a14da6e4220ee5",
+    "year": "P1",
+    "sha256": "0d8d5fae7909d54201c790f5760c04b8e11c40877a730c9a7e1fc714ac0cf87a"
+  },
+  "diagrams/mains-9-barre-3.webp": {
+    "answer": "6",
+    "asks": "Two hands with 9 raised fingers, 3 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-9-barre-3.py",
+    "programSha256": "dbdb6fa92058c30cec27af6a033e4645715d71184bf2a24dbd60752958b23851",
+    "svgSha256": "51bc16b485dc04fb58ab5b3ccfc9a63222616b0bf3a4c28deb901574cec0ba63",
+    "year": "P1",
+    "sha256": "6525d59fab88447cc11645faba58764e836947d2def35e55dd88d7d99ee76743"
+  },
+  "diagrams/mains-9-barre-4.webp": {
+    "answer": "5",
+    "asks": "Two hands with 9 raised fingers, 4 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-9-barre-4.py",
+    "programSha256": "5173f08ee5ad10c3382ce0b70041dbd653eea26d20fd42ccb2b443845e4b94f8",
+    "svgSha256": "172c0e7ace0b97a086a5fb7846bf6c6f9eeb66db15a697e27fe5f11d7c5d8cbe",
+    "year": "P1",
+    "sha256": "78b77f5e2e401286f5558439fb39c2a35a17525aeb98592e856e20287ada8f15"
+  },
+  "diagrams/mains-9-barre-6.webp": {
+    "answer": "9 − 6",
+    "asks": "Two hands with 9 raised fingers, 6 of them crossed out.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-9-barre-6.py",
+    "programSha256": "8368dc7436a3da1572b3fd14fe7cfcf01be527591477267704aa514a199cd2da",
+    "svgSha256": "245a3790b0a8c0e6c73af855dbeb90a3e95a18274d15ddf740a75e0d5bf8ee49",
+    "year": "P1",
+    "sha256": "211c3401c1ffff9caeb2126e7745303538f0d7a144005e3cb4ce33e1e96a58ae"
+  },
+  "diagrams/mains-9.webp": {
+    "answer": "1",
+    "asks": "Two hands with 9 raised fingers in all, the others folded.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-9.py",
+    "programSha256": "82aedfa610edee6e6c6327072dc66b59c9d3f75dfa81628304073a6bc009d303",
+    "svgSha256": "1960cc64912bf2298bdf99a9a79692f83eab57ad1301cfa7ee81468c54959ef2",
+    "year": "P1",
+    "sha256": "516475734b5c16e0179d10da808ba68c48e06ee887cd824a290e386a0f2955af"
+  },
+  "diagrams/mains-ecrit-6-plus-2.webp": {
+    "answer": "8",
+    "asks": "The written number 6 and a plus sign, then one hand with 2 raised fingers.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-ecrit-6-plus-2.py",
+    "programSha256": "5e03f4d1275286111b47c916ef37b05f1168d8b2320da65d72a6c624ba02aa40",
+    "svgSha256": "b59e2fc333645797cbf09f0fc4a6a382aacc1e914979f895c541efb7e933c1fd",
+    "year": "P1",
+    "sha256": "43ddaa0807ae550ef079f5ce2982ba675bc997e5c831526fce6fea98295027fe"
+  },
+  "diagrams/mains-ecrit-6-plus-3.webp": {
+    "answer": "9",
+    "asks": "The written number 6 and a plus sign, then one hand with 3 raised fingers.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-ecrit-6-plus-3.py",
+    "programSha256": "c8fa923f24b13c72989fac8e5dae8d642f6d7cbe46d54a6c3b69ebe74b9cd268",
+    "svgSha256": "d2346796aa7dd8175baadc8d7a5142d87dbbe6b2d168823dac076df1c4ee550f",
+    "year": "P1",
+    "sha256": "d846cb8b61ffaac8c4e054ed2b9c2d8f46f6d26d0ca67fe69c2b6b727462da81"
+  },
+  "diagrams/mains-ecrit-7-plus-2.webp": {
+    "answer": "9",
+    "asks": "The written number 7 and a plus sign, then one hand with 2 raised fingers.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-ecrit-7-plus-2.py",
+    "programSha256": "ca48d1d546bbff9a14fa8dffea6f5555ac17345087a11e6e47accb3f93908527",
+    "svgSha256": "15f137ac0e772e1f03cc007da54c62da9fe507ffaede826b6490325fb34782ca",
+    "year": "P1",
+    "sha256": "66d916f5e300461209d73f7e12e35a9e4cd589e18639fe5cd2b6bd3a460d082d"
+  },
+  "diagrams/mains-ecrit-7-plus-3.webp": {
+    "answer": "10",
+    "asks": "The written number 7 and a plus sign, then one hand with 3 raised fingers.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-ecrit-7-plus-3.py",
+    "programSha256": "e56b82ae4d3785a27d366127f529ac6ee29a90ae50c2bca12c83e0aa2e709e43",
+    "svgSha256": "5717e3c583df7d84a748a47c21106066c12a0ffed3f2bf77a5a492784a41b6d0",
+    "year": "P1",
+    "sha256": "3764f6852a803c928e57946e523ec4a0692c49edeadc524334d3a0a624da868e"
+  },
+  "diagrams/mains-ecrit-8-plus-2.webp": {
+    "answer": "10",
+    "asks": "The written number 8 and a plus sign, then one hand with 2 raised fingers.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/mains-ecrit-8-plus-2.py",
+    "programSha256": "3dd5dcd8d3373ccf8e4062efad039c20faed38d25e88e33c3ab86233e6c3d446",
+    "svgSha256": "71c8020934d00db4437ef9ad5a0210ad793604b99e58c116cd3747d710ec3748",
+    "year": "P1",
+    "sha256": "65540b8487ceb10d0c9754321415aec55c87e2c48e8d9fc2de465313b75541a2"
+  },
   "diagrams/petite-aiguille-02-30.webp": {
     "answer": "2",
     "asks": "A clock with all 12 numbers and only the hour hand, at 2:30.",
@@ -2878,6 +5828,146 @@
     "svgSha256": "a853f3b7097a37ae5368276c41972baf0c5b220663f78bf0dbf17e155f60529f",
     "year": "P2",
     "sha256": "4d92e64c6e547d77f589e8d848d105998374677677acc84721cc294d97bff1bd"
+  },
+  "diagrams/tableau-cdu-2-7-4.webp": {
+    "answer": "70",
+    "asks": "A place-value table C, D, U reading 2, 7, 4.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-cdu-2-7-4.py",
+    "programSha256": "f0a59c0386c56c04ad56687457fe0029f7aea475a8aa0375c25549298ba68eb6",
+    "svgSha256": "6616397ce76f26db12221415640e21a51e0e3a00c8965a40e2a612d9f2b4315e",
+    "year": "P3",
+    "sha256": "a3d0f51dcd756660af7da6dfea645fdc358d5c2ce7c477ca42fade121901de2e"
+  },
+  "diagrams/tableau-cdu-4-6-3.webp": {
+    "answer": "60",
+    "asks": "A place-value table C, D, U reading 4, 6, 3.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-cdu-4-6-3.py",
+    "programSha256": "93e412aa159687f9c8c64bcb1c4f50212eb62bb67a0da8d56d2be21aa54d551d",
+    "svgSha256": "d98225b748550d8e9de5cdd28a374c88350575a7c135bdf096616eb87b588a06",
+    "year": "P3",
+    "sha256": "c50a90e4499d5ae5129ba0c6c733b5d66b4397474fe197c4fa9ce6d2d0cebe76"
+  },
+  "diagrams/tableau-cdu-5-8-2.webp": {
+    "answer": "80",
+    "asks": "A place-value table C, D, U reading 5, 8, 2.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-cdu-5-8-2.py",
+    "programSha256": "31ce9772cd4da8499c10562ffbcfb692a7a8f4156f67027c23fb8443c54af896",
+    "svgSha256": "f94a757477c7e0ed088f33c07dec9b24dc1546fbdc2da0a8d70babe1d65d28ea",
+    "year": "P3",
+    "sha256": "2ada812083265a1499f16d9dd549ad50197b0a4100f2176d7657cc6163942166"
+  },
+  "diagrams/tableau-cdu-7-4-6.webp": {
+    "answer": "40",
+    "asks": "A place-value table C, D, U reading 7, 4, 6.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-cdu-7-4-6.py",
+    "programSha256": "db87085e79aa6fb3de9cd346d46c9fc2aa0bbc710fef260c21a3b1471b6302f9",
+    "svgSha256": "d9ad685b5be40c6ef0e34b4e5e26b929289794fb5f28c991cae307dc7dfff058",
+    "year": "P3",
+    "sha256": "27317f5b43373f34dcc5c8fedaedc531e069c47c6b6214a40cfa437dc846d637"
+  },
+  "diagrams/tableau-cdu-9-3-5.webp": {
+    "answer": "30",
+    "asks": "A place-value table C, D, U reading 9, 3, 5.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-cdu-9-3-5.py",
+    "programSha256": "1cbc4ec36bfd450ff623c44566e49ccd4397df9c2ae37eda8fe90f3c353e1336",
+    "svgSha256": "157da13ef8b835eee973301b28d3fff77f078162afbf62aded354f619fd92d60",
+    "year": "P3",
+    "sha256": "c1538265879fdfe507fa52791c683c7ae4a9eb8738ea7f19a181d77538dea5fe"
+  },
+  "diagrams/tableau-cdu-vide.webp": {
+    "answer": "426",
+    "asks": "An empty place-value table headed C, D, U with a ? in each cell.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-cdu-vide.py",
+    "programSha256": "26128c0f721ad205d2ff3596a7cb9eff1bf3f86b9c04f977b660bae8de23affc",
+    "svgSha256": "ea92f7f264fec97f9867271f39677924e49b2bdead73beb7f65ead1f68bd72e0",
+    "year": "P3",
+    "sha256": "a7ff9a7a7509556cd202cd5c5f541678c200368e386d7ed4399bc2d86419ff8d"
+  },
+  "diagrams/tableau-du-3-6.webp": {
+    "answer": "30",
+    "asks": "A tens and units table: 3 under D and 6 under U.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-du-3-6.py",
+    "programSha256": "4ea025c4438e8318ebaec5de4c8dff62aed09fbb0562e684d966ab7e1a28df8c",
+    "svgSha256": "5195195d1ecc2363d980d6f438ea88ce52a643ff2f5a5d75a50a9f46b0719407",
+    "year": "P2",
+    "sha256": "b36e72f2ed3b7a11a1e64793973e5396b4e04e5bb33bbc0d27365d5dc4c06d15"
+  },
+  "diagrams/tableau-du-5-2.webp": {
+    "answer": "50",
+    "asks": "A tens and units table: 5 under D and 2 under U.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-du-5-2.py",
+    "programSha256": "dc7e418541b784c060c38d205121933751abc2c79a8a3f048786b46f76a58f6f",
+    "svgSha256": "da6e03c853ed94b88edcef31af6aeb9eaea27fa24ba3da004b7a2d06c2732ca4",
+    "year": "P2",
+    "sha256": "8013fd6b07442274664902c19d3f538fc0227fc06c1fbdb784e21f209a61ff90"
+  },
+  "diagrams/tableau-du-7-4.webp": {
+    "answer": "70",
+    "asks": "A tens and units table: 7 under D and 4 under U.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-du-7-4.py",
+    "programSha256": "b9cb3029048e0c7607994326f9909d87260921900f7a2c7b280b0a02127198d1",
+    "svgSha256": "7958038f93dbdaa07af70fca82cf0001cb288f2b8921cb9626f23991c60b6f02",
+    "year": "P2",
+    "sha256": "8ecef317cf1c38656b914cd5cb797f34f3de9a629f5b490037603335c404c155"
+  },
+  "diagrams/tableau-du-8-1.webp": {
+    "answer": "80",
+    "asks": "A tens and units table: 8 under D and 1 under U.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-du-8-1.py",
+    "programSha256": "b1ea8bac5618e5ac1eb51d252a1db7c8927c3ce59d42e65c8071020be4dbfd79",
+    "svgSha256": "7823a5aeb87f0afbe3132b7d33c730b087682eb91b6c18690e5d03d625645ee3",
+    "year": "P2",
+    "sha256": "f406e665c27300ffd97d7f95ae2affc44b4556ab28b089392e1d9752bd0d3ef4"
+  },
+  "diagrams/tableau-du-9-5.webp": {
+    "answer": "90",
+    "asks": "A tens and units table: 9 under D and 5 under U.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-du-9-5.py",
+    "programSha256": "1ccc10a8535f3435b5f9985ad407c3bf437723226ef9a6cfe2513b5b942d6336",
+    "svgSha256": "ee99d003ebf577becea1dc7f9c2c3a54a65f31ce91025f28f4b95b3b55338d64",
+    "year": "P2",
+    "sha256": "180d85b2d692b7ba164218ded2a0117f2760b30c2d9f0284ff3381508667cd95"
+  },
+  "games/calcul-1-sur-les-doigts.webp": {
+    "prompt": "A picture for a children's learning game card: two toy hands made entirely of soft modelling clay like a claymation character's hands, very smooth, rounded sausage-shaped fingers, flat uniform matte peach clay colour with no pink shading, no fingernails, no palm lines, no knuckle creases, clearly plasticine and not real skin, side by side with space between them, palms facing the viewer, short mint and lavender clay sleeves. The left hand is wide open with all five fingers raised and spread apart. The right hand raises only the index and middle fingers, with the ring finger, little finger and thumb folded down. Each hand has exactly five fingers: one thumb and four fingers. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "a15273f8b28fe756e3fd9ae49023361c6d3763513f4a622977fc29c90d5d9b89"
+  },
+  "games/calcul-2-sur-la-droite-des-nombres.webp": {
+    "prompt": "A picture for a children's learning game card: one long straight horizontal clay rail with many short upright pegs spaced exactly evenly along it, like a ruler without any markings. A small cute clay snail sits on the rail near the right end. Behind it, three equal arched clay arches in lavender jump from peg to peg, showing the hops it made. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "6947ac2fc5c3a298ba2156efcca2d79305d9413369ea0fbd813b5296ad12716c"
+  },
+  "games/calcul-3-dizaines-et-unites.webp": {
+    "prompt": "A picture for a children's learning game card: base ten counting blocks seen from straight above. On the left, two long straight mint green rods lying vertically side by side, each rod made of exactly ten equal little cubes joined in one line, with clear grooves between the cubes. On the right, four separate loose butter yellow cubes of the same size, scattered with gaps between them. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "b95da0467789db42a50d0a8ae4ae5d05e736f4105dd1e6daeffe31cf21bb0a0b"
+  },
+  "games/calcul-4-on-echange-une-dizaine.webp": {
+    "prompt": "A picture for a children's learning game card: an exchange of counting blocks seen from straight above. On the left, exactly ten separate loose little peach cubes arranged in two neat columns of five with gaps between all cubes. On the right, one single long upright peach rod made of exactly ten joined little cubes with clear grooves. Between the two groups, two thick curved lavender clay arrows forming a swap cycle, the upper one pointing right and the lower one pointing left. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "cf00ea7514d849f3570639d3ef0a3237e336897c07f25d092232dc4df26ad048"
+  },
+  "games/calcul-5-les-centaines.webp": {
+    "prompt": "A picture for a children's learning game card: large base ten blocks seen from straight above. On the left, one very big flat square butter yellow plate divided by clear grooves into a perfectly regular grid with exactly ten small squares across and exactly ten small squares down. In the middle, one thin upright mint rod as tall as the plate, made of exactly ten small squares. On the right, one single tiny peach cube the size of one small square. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "fc009724d0e3f3edb481ab6d8394331c64f21d13e2d6c6b5f9647837f85c227b"
+  },
+  "games/calcul-6-les-retenues-en-colonnes.webp": {
+    "prompt": "A picture for a children's learning game card: a simple clay tray board with exactly three tall columns separated by two raised clay dividers, seen from straight above, few big simple pieces. There are exactly three identical mint ten-rods, all the same length, each rod a straight bar made of exactly ten equal little cubes, shown as ten segments separated by nine grooves. Two of these rods stand upright side by side in the middle column. The third identical rod is above the right column, being carried into the middle column along one curved lavender clay arrow that points to the middle column. Below it in the right column lie exactly three loose mint cubes. In the left column lies one big square butter yellow hundred block made of ten rows with ten small squares in every row, one hundred small squares in total, like a ten by ten chocolate bar. No other arrows or pieces. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "d99b39c1e127a5a209190fa28bca3407f1bcc535ba8c96e507e271df24027f2f"
   },
   "games/cj-arbre.webp": {
     "prompt": "A picture for a children's learning game card: a big tree. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
