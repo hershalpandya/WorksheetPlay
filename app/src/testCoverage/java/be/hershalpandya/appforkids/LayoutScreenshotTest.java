@@ -97,7 +97,8 @@ public final class LayoutScreenshotTest {
         .addChild("Noah")
         .tap("Espace parents")
         .passParentCheck()
-        .fullyVisible("Lecture audio automatique")
+        .textOnFirstScreen("Enfants et résultats")
+        .fullyVisible("Zoe")
         .capture("parents-area");
   }
 

@@ -13,9 +13,15 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
+import java.text.DateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /** The profile chooser and the parents' area behind the parent check. */
 final class ProfileScreens {
@@ -24,12 +30,22 @@ final class ProfileScreens {
   private final Views views;
   private final Dialogs dialogs;
   private final Look.Palette c = Look.COLORS;
+  private String selectedParentChildId;
+  private final Set<String> expandedGames = new HashSet<>();
 
   ProfileScreens(Context context, ScreenHost host, Views views, Dialogs dialogs) {
     this.context = context;
     this.host = host;
     this.views = views;
     this.dialogs = dialogs;
+  }
+
+  String selectedParentChildId() {
+    return selectedParentChildId;
+  }
+
+  void restoreSelectedParentChildId(String id) {
+    selectedParentChildId = id;
   }
 
   void renderChooser(LinearLayout content) {
@@ -89,63 +105,146 @@ final class ProfileScreens {
 
   void renderParents(LinearLayout content) {
     views.heading(content, context.getString(R.string.parents_area), 38);
-    if (!BuildConfig.PRIVACY_POLICY_URL.isEmpty())
+    if (!host.localData().resultsReadable() || !host.localData().progressReadable()) {
+      LinearLayout recoveryCard = views.card(content, c.surface());
+      dialogs.recoveryButton(recoveryCard, host.localData(), host::render);
+    }
+
+    views.heading(content, context.getString(R.string.parents_children_section), 24);
+    List<LocalData.Child> children = host.localData().children();
+    if (children.isEmpty()) {
+      LinearLayout emptyCard = views.card(content, c.surface());
+      views.body(emptyCard, context.getString(R.string.no_child_profiles));
+    } else {
+      LocalData.Child selected = resolveSelectedParentChild(children);
+      if (children.size() > 1) {
+        renderChildSelector(content, children, selected);
+      }
+      LinearLayout card = views.card(content, c.surface());
+      renderChildHeader(card, selected);
+      addProgressSummary(card, selected);
+      TextView manageHeading = views.heading(card, context.getString(R.string.manage_profile), 22);
+      ((LinearLayout.LayoutParams) manageHeading.getLayoutParams()).topMargin = views.dp(16);
       views.button(
-          content, context.getString(R.string.privacy_policy), 20, false, host::openPrivacyPolicy);
+          card,
+          context.getString(R.string.reset_child, host.language().of(selected.name)),
+          20,
+          false,
+          () -> confirmReset(selected));
+      views.button(
+          card,
+          context.getString(R.string.delete_child, selected.name),
+          20,
+          false,
+          () -> confirmDeletion(selected));
+    }
+
+    LinearLayout settingsCard = views.card(content, c.surface());
+    views.heading(settingsCard, context.getString(R.string.parents_settings_section), 24);
     addSwitch(
-        content,
+        settingsCard,
         R.string.automatic_audio,
         host.localData().automaticAudioEnabled(),
         (button, enabled) -> host.localData().setAutomaticAudioEnabled(enabled));
     addSwitch(
-        content,
+        settingsCard,
         R.string.speaker_wait,
         host.localData().speakerWaitEnabled(),
         (button, enabled) -> host.localData().setSpeakerWaitEnabled(enabled));
-    if (!host.localData().resultsReadable() || !host.localData().progressReadable())
-      dialogs.recoveryButton(content, host.localData(), host::render);
-    if (host.localData().children().isEmpty())
-      views.body(content, context.getString(R.string.no_child_profiles));
-    for (LocalData.Child child : host.localData().children()) {
-      LinearLayout card = views.card(content, c.surface());
-      ImageView avatar = child.avatar == null ? null : views.picture(Avatars.path(child.avatar));
-      if (avatar == null) {
-        avatar = new ImageView(context);
-        avatar.setImageResource(R.drawable.symbol_child);
-        avatar.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        avatar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-      }
-      LinearLayout header = new LinearLayout(context);
-      header.setOrientation(LinearLayout.HORIZONTAL);
-      header.setGravity(Gravity.CENTER_VERTICAL);
-      LinearLayout.LayoutParams avatarParams =
-          new LinearLayout.LayoutParams(views.dp(56), views.dp(56));
-      avatarParams.setMarginEnd(views.dp(12));
-      header.addView(avatar, avatarParams);
-      TextView name = views.text(child.name, 28, c.ink());
-      name.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
-      if (Build.VERSION.SDK_INT >= 28) {
-        name.setAccessibilityHeading(true);
-      }
-      header.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
-      views.add(card, header, 6);
-      addProgressSummary(card, child);
+
+    LinearLayout aboutCard = views.card(content, c.surface());
+    views.heading(aboutCard, context.getString(R.string.parents_about_section), 24);
+    if (!BuildConfig.PRIVACY_POLICY_URL.isEmpty()) {
       views.button(
-          card,
-          context.getString(R.string.delete_child, child.name),
+          aboutCard,
+          context.getString(R.string.privacy_policy),
           20,
           false,
-          () -> confirmDeletion(child));
-      views.button(
-          card,
-          context.getString(R.string.reset_child, host.language().of(child.name)),
-          20,
-          false,
-          () -> confirmReset(child));
+          host::openPrivacyPolicy);
     }
-    views.body(content, context.getString(R.string.symbols_credit));
+    views.body(aboutCard, context.getString(R.string.symbols_credit));
+
     views.button(
         content, context.getString(R.string.back), 20, false, () -> host.show(Screen.CHOOSER));
+  }
+
+  private LocalData.Child resolveSelectedParentChild(List<LocalData.Child> children) {
+    if (selectedParentChildId != null) {
+      for (LocalData.Child child : children) {
+        if (child.id.equals(selectedParentChildId)) return child;
+      }
+    }
+    LocalData.Child first = children.get(0);
+    selectedParentChildId = first.id;
+    return first;
+  }
+
+  private void renderChildSelector(
+      LinearLayout content, List<LocalData.Child> children, LocalData.Child selected) {
+    boolean useRow =
+        children.size() <= 3
+            && context.getResources().getConfiguration().fontScale < Views.LARGE_TEXT
+            && (children.size() == 2
+                || context.getResources().getConfiguration().screenWidthDp >= 480);
+    if (useRow) {
+      LinearLayout row = new LinearLayout(context);
+      row.setOrientation(LinearLayout.HORIZONTAL);
+      row.setBaselineAligned(false);
+      for (int i = 0; i < children.size(); i++) {
+        LocalData.Child child = children.get(i);
+        boolean active = child.id.equals(selected.id);
+        Button tab =
+            views.makeButton(
+                child.name,
+                20,
+                active,
+                () -> {
+                  selectedParentChildId = child.id;
+                  host.render();
+                });
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1f);
+        if (i < children.size() - 1) params.setMarginEnd(views.dp(8));
+        row.addView(tab, params);
+      }
+      views.add(content, row, 12);
+    } else {
+      for (LocalData.Child child : children) {
+        boolean active = child.id.equals(selected.id);
+        views.button(
+            content,
+            child.name,
+            20,
+            active,
+            () -> {
+              selectedParentChildId = child.id;
+              host.render();
+            });
+      }
+    }
+  }
+
+  private void renderChildHeader(LinearLayout card, LocalData.Child child) {
+    ImageView avatar = child.avatar == null ? null : views.picture(Avatars.path(child.avatar));
+    if (avatar == null) {
+      avatar = new ImageView(context);
+      avatar.setImageResource(R.drawable.symbol_child);
+      avatar.setScaleType(ImageView.ScaleType.FIT_CENTER);
+      avatar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    }
+    LinearLayout header = new LinearLayout(context);
+    header.setOrientation(LinearLayout.HORIZONTAL);
+    header.setGravity(Gravity.CENTER_VERTICAL);
+    LinearLayout.LayoutParams avatarParams =
+        new LinearLayout.LayoutParams(views.dp(56), views.dp(56));
+    avatarParams.setMarginEnd(views.dp(12));
+    header.addView(avatar, avatarParams);
+    TextView name = views.text(child.name, 28, c.ink());
+    name.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
+    if (Build.VERSION.SDK_INT >= 28) {
+      name.setAccessibilityHeading(true);
+    }
+    header.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
+    views.add(card, header, 6);
   }
 
   private void addSwitch(
@@ -304,12 +403,38 @@ final class ProfileScreens {
                 }));
   }
 
+  private static final class InProgressGame {
+    final GameDefinition entry;
+    final Round resumed;
+    final int seconds;
+
+    InProgressGame(GameDefinition entry, Round resumed, int seconds) {
+      this.entry = entry;
+      this.resumed = resumed;
+      this.seconds = seconds;
+    }
+  }
+
+  private static final class CompletedGame {
+    final GameDefinition entry;
+    final LocalData.ResultStatus status;
+    final LocalData.Result result;
+
+    CompletedGame(GameDefinition entry, LocalData.ResultStatus status, LocalData.Result result) {
+      this.entry = entry;
+      this.status = status;
+      this.result = result;
+    }
+  }
+
   private void addProgressSummary(LinearLayout card, LocalData.Child child) {
     boolean resultsReadable = host.localData().resultsReadable();
     if (!resultsReadable) {
       views.body(card, context.getString(R.string.results_unreadable));
     }
-    List<String> summaries = new ArrayList<>();
+    List<InProgressGame> inProgress = new ArrayList<>();
+    List<CompletedGame> completed = new ArrayList<>();
+    int totalAttempts = 0;
     Map<String, ExerciseProgress> places = host.localData().progressFor(child);
     for (GameDefinition entry : host.games()) {
       if (resultsReadable) {
@@ -317,43 +442,169 @@ final class ProfileScreens {
             host.localData().resultStatus(child, entry.id, entry.revision);
         if (status == LocalData.ResultStatus.CURRENT) {
           LocalData.Result result = host.localData().result(child, entry.id, entry.revision);
-          if (result != null && result.scored) {
-            summaries.add(
-                context.getString(
-                    R.string.summary_best_score,
-                    entry.title,
-                    result.score,
-                    result.maximum,
-                    PlayTimer.suffix(context, result.seconds)));
-          } else if (result != null) {
-            summaries.add(context.getString(R.string.summary_unscored, entry.title));
+          if (result != null) {
+            completed.add(new CompletedGame(entry, status, result));
+            totalAttempts += result.attempts;
           }
         } else if (status == LocalData.ResultStatus.PREVIOUS) {
-          summaries.add(
-              context.getString(
-                  R.string.summary_in_progress,
-                  entry.title,
-                  context.getString(R.string.previous_version_done),
-                  ""));
+          completed.add(new CompletedGame(entry, status, null));
         }
       }
       ExerciseProgress saved = places.get(entry.id);
       Round resumed = host.resumeRound(entry, saved);
       if (resumed != null) {
-        summaries.add(
-            context.getString(
-                R.string.summary_in_progress,
-                entry.title,
-                views.progressLabel(resumed),
-                PlayTimer.suffix(context, saved.seconds)));
+        inProgress.add(new InProgressGame(entry, resumed, saved.seconds));
       }
     }
-    if (summaries.isEmpty()) {
+    if (inProgress.isEmpty() && completed.isEmpty()) {
       if (resultsReadable) views.body(card, context.getString(R.string.no_games_started));
-    } else {
-      views.heading(card, context.getString(R.string.results_and_progress), 22);
-      for (String summary : summaries) views.body(card, summary);
+      return;
     }
+
+    List<String> summaryParts = new ArrayList<>();
+    if (!completed.isEmpty()) {
+      summaryParts.add(
+          context
+              .getResources()
+              .getQuantityString(
+                  R.plurals.child_summary_completed, completed.size(), completed.size()));
+    }
+    if (!inProgress.isEmpty()) {
+      summaryParts.add(
+          context
+              .getResources()
+              .getQuantityString(
+                  R.plurals.child_summary_in_progress, inProgress.size(), inProgress.size()));
+    }
+    if (totalAttempts > 0) {
+      summaryParts.add(attemptCount(totalAttempts));
+    }
+    if (!summaryParts.isEmpty()) {
+      TextView summary = views.text(String.join(" · ", summaryParts), 18, c.ink());
+      views.add(card, summary, 8);
+    }
+
+    if (!inProgress.isEmpty()) {
+      TextView heading = views.heading(card, context.getString(R.string.in_progress_games), 22);
+      ((LinearLayout.LayoutParams) heading.getLayoutParams()).topMargin = views.dp(12);
+      for (InProgressGame item : inProgress) {
+        TextView title = views.text(item.entry.title, 19, c.ink());
+        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        views.add(card, title, 8);
+        TextView status =
+            views.text(
+                views.progressLabel(item.resumed) + PlayTimer.suffix(context, item.seconds),
+                18,
+                c.ink());
+        views.add(card, status, 2);
+      }
+    }
+
+    if (!completed.isEmpty()) {
+      TextView heading = views.heading(card, context.getString(R.string.completed_games), 22);
+      ((LinearLayout.LayoutParams) heading.getLayoutParams()).topMargin = views.dp(14);
+      Map<String, List<CompletedGame>> bySubject = new LinkedHashMap<>();
+      for (CompletedGame item : completed) {
+        String subject =
+            item.entry.classifications.isEmpty()
+                ? context.getString(R.string.unclassified)
+                : item.entry.classifications.get(0).subjectLabel;
+        List<CompletedGame> bucket = bySubject.get(subject);
+        if (bucket == null) {
+          bucket = new ArrayList<>();
+          bySubject.put(subject, bucket);
+        }
+        bucket.add(item);
+      }
+      for (Map.Entry<String, List<CompletedGame>> group : bySubject.entrySet()) {
+        TextView subjectHeading = views.text(group.getKey(), 20, c.ink());
+        subjectHeading.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
+        views.add(card, subjectHeading, 12);
+        for (CompletedGame item : group.getValue()) {
+          renderCompletedGame(card, child, item);
+        }
+      }
+    }
+  }
+
+  private void renderCompletedGame(LinearLayout card, LocalData.Child child, CompletedGame item) {
+    TextView title = views.text(item.entry.title, 19, c.ink());
+    title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+    views.add(card, title, 10);
+    if (item.status == LocalData.ResultStatus.PREVIOUS) {
+      views.add(
+          card, views.text(context.getString(R.string.previous_version_done), 18, c.ink()), 2);
+      return;
+    }
+    LocalData.Result result = item.result;
+    if (result.scored) {
+      String bestLine =
+          context.getString(
+              R.string.parents_best_score,
+              result.score,
+              result.maximum,
+              PlayTimer.suffix(context, result.seconds),
+              attemptCount(result.attempts));
+      views.add(card, views.text(bestLine, 18, c.ink()), 2);
+    } else {
+      String unscoredLine =
+          context.getString(R.string.parents_unscored, attemptCount(result.attempts));
+      views.add(card, views.text(unscoredLine, 18, c.ink()), 2);
+    }
+    if (result.scored && result.attempts > 1 && !result.history.isEmpty()) {
+      LocalData.Attempt latest = result.history.get(0);
+      String latestLine =
+          context.getString(
+              R.string.parents_latest_attempt, latest.score, latest.maximum, attemptSuffix(latest));
+      views.add(card, views.text(latestLine, 17, c.ink()), 2);
+    }
+    if (!result.history.isEmpty()) {
+      String key = child.id + ":" + item.entry.id;
+      boolean expanded = expandedGames.contains(key);
+      String toggleLabel =
+          expanded
+              ? context.getString(R.string.hide_attempts)
+              : context.getString(R.string.show_attempts, result.history.size());
+      views.button(
+          card,
+          toggleLabel,
+          18,
+          false,
+          () -> {
+            if (!expandedGames.add(key)) expandedGames.remove(key);
+            host.render();
+          });
+      if (expanded) {
+        for (int i = 0; i < result.history.size(); i++) {
+          LocalData.Attempt attempt = result.history.get(i);
+          String rowText =
+              context.getString(
+                  R.string.parents_attempt_item,
+                  result.attempts - i,
+                  attempt.score,
+                  attempt.maximum,
+                  attemptSuffix(attempt));
+          TextView row = views.text(rowText, 17, c.ink());
+          row.setPadding(views.dp(12), 0, 0, 0);
+          views.add(card, row, 4);
+        }
+      }
+    }
+  }
+
+  private String attemptCount(int attempts) {
+    return context.getResources().getQuantityString(R.plurals.attempt_count, attempts, attempts);
+  }
+
+  private String attemptSuffix(LocalData.Attempt attempt) {
+    StringBuilder suffix = new StringBuilder(PlayTimer.suffix(context, attempt.seconds));
+    if (attempt.completedAtMillis > 0) {
+      String date =
+          DateFormat.getDateInstance(DateFormat.SHORT, Locale.forLanguageTag(AppProfile.LOCALE))
+              .format(new Date(attempt.completedAtMillis));
+      suffix.append(" · ").append(date);
+    }
+    return suffix.toString();
   }
 
   private void confirmReset(LocalData.Child child) {

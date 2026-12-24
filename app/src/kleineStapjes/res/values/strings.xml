@@ -58,11 +58,32 @@
     <string name="of_name_elided">van %1$s</string>
     <string name="elision_letters"></string>
     <string name="no_games_started">Nog geen spelletje begonnen.</string>
-    <string name="results_and_progress">Resultaten en voortgang</string>
-    <!-- %4$s is the play time, such as “ · 2 min 05 s”, or nothing. -->
-    <string name="summary_best_score">%1$s — Beste score: %2$d/%3$d%4$s</string>
-    <string name="summary_unscored">%1$s — Spel gedaan, score niet bewaard.</string>
-    <string name="summary_in_progress">%1$s — %2$s%3$s</string>
+    <string name="parents_children_section">Kinderen en resultaten</string>
+    <string name="parents_settings_section">Instellingen</string>
+    <string name="parents_about_section">Over deze app</string>
+    <string name="in_progress_games">Bezig</string>
+    <string name="completed_games">Voltooide spelletjes</string>
+    <string name="manage_profile">Profiel beheren</string>
+    <plurals name="child_summary_completed">
+        <item quantity="one">%1$d voltooid spelletje</item>
+        <item quantity="other">%1$d voltooide spelletjes</item>
+    </plurals>
+    <plurals name="child_summary_in_progress">
+        <item quantity="one">%1$d bezig</item>
+        <item quantity="other">%1$d bezig</item>
+    </plurals>
+    <plurals name="attempt_count">
+        <item quantity="one">%1$d poging</item>
+        <item quantity="other">%1$d pogingen</item>
+    </plurals>
+    <!-- %3$s is the play time, such as “ · 2 min 05 s”, or nothing; %4$s is the attempt count. -->
+    <string name="parents_best_score">Beste score: %1$d/%2$d%3$s · %4$s</string>
+    <string name="parents_unscored">Spel gedaan, score niet bewaard · %1$s</string>
+    <!-- %3$s is the optional play time and date suffix. -->
+    <string name="parents_latest_attempt">Laatste poging: %1$d/%2$d%3$s</string>
+    <string name="parents_attempt_item">Poging %1$d: %2$d/%3$d%4$s</string>
+    <string name="show_attempts">Pogingen bekijken (%1$d)</string>
+    <string name="hide_attempts">Pogingen verbergen</string>
     <!-- OpenMoji asks for this credit; CC BY-SA 4.0 asks to say the colours were changed. -->
     <string name="symbols_credit">Symbolen van OpenMoji (openmoji.org), kleuren aangepast. Licentie: CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).</string>
     <string name="privacy_policy">Privacybeleid</string>
