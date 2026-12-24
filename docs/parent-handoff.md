@@ -188,7 +188,7 @@ adb -s TABLET_SERIAL shell pm install --user 0 -r /data/local/tmp/appforkids-upd
 adb -s TABLET_SERIAL shell rm /data/local/tmp/appforkids-update.apk
 ```
 
-Replace `TABLET_SERIAL` with the serial from `adb devices`. The first install used the original APK and omitted `-r`. For future checks, record the tablet model, Android version, APK version codes, game titles by year, offline result and any device-specific steps. [Samsung Developer options instructions](https://www.samsung.com/uk/support/mobile-devices/how-do-i-turn-on-developer-options-menu-on-my-samsung-galaxy-device/) · [Handoff ticket](https://github.com/hershalpandya/AppForKids/issues/6) · [Android APK testing notes](wiki/android-apk-testing.md)
+Replace `TABLET_SERIAL` with the serial from `adb devices`. The first install used the original APK and omitted `-r`. For future checks, record the tablet model, Android version, APK version codes, game titles by year, offline result and any device-specific steps. [Samsung Developer options instructions](https://www.samsung.com/uk/support/mobile-devices/how-do-i-turn-on-developer-options-menu-on-my-samsung-galaxy-device/) · [Handoff ticket](https://github.com/hershalpandya/AppForKids/issues/6) · [Android APK testing notes](https://github.com/hershalpandya/WorksheetPlay/blob/54d0e0e9/docs/wiki/android-apk-testing.md)
 
 ## Rehearse the signed update on a clean emulator
 
