@@ -126,6 +126,63 @@ public final class ProfileScreensTest {
     assertTrue(rig.host.shown.isEmpty());
   }
 
+  @Test
+  public void avatarPickerListsAllTwelveAvatarsAndTappingSavesAndOpensCatalogue() {
+    rig.host.localData.addChild("Léa");
+    rig.host.selectedChild = child("Léa");
+
+    screens.renderAvatarPicker(rig.content);
+
+    assertEquals(12, Avatars.ALL.size());
+    for (Avatars.Avatar avatar : Avatars.ALL) {
+      assertTrue(rig.hasText(rig.activity.getString(avatar.labelRes())));
+    }
+
+    tapTile(rig.activity.getString(R.string.avatar_fox));
+
+    assertEquals(List.of("fox"), rig.host.chosenAvatars);
+    assertEquals("fox", rig.host.selectedChild.avatar);
+    assertEquals(List.of(Screen.CATALOGUE), rig.host.shown);
+  }
+
+  @Test
+  public void avatarPickerShowsErrorDialogAndStaysWhenSaveFails() {
+    rig.host.localData.addChild("Léa");
+    rig.host.selectedChild = child("Léa");
+    rig.host.avatarSaveSucceeds = false;
+
+    screens.renderAvatarPicker(rig.content);
+    tapTile(rig.activity.getString(R.string.avatar_rocket));
+
+    Dialog error = ShadowDialog.getLatestDialog();
+    assertTrue("The save error dialog opens", error != null && error.isShowing());
+    assertTrue(rig.host.shown.isEmpty());
+  }
+
+  private void tapTile(String description) {
+    ScreenRig.idle();
+    android.view.View tile = findTile(rig.content, description);
+    assertTrue("No tile " + description, tile != null);
+    tile.performClick();
+    ScreenRig.idle();
+  }
+
+  private static android.view.View findTile(android.view.View view, String description) {
+    if (view.isShown()
+        && view.isClickable()
+        && description.contentEquals(
+            view.getContentDescription() == null ? "" : view.getContentDescription())) {
+      return view;
+    }
+    if (view instanceof android.view.ViewGroup group) {
+      for (int i = 0; i < group.getChildCount(); i++) {
+        android.view.View found = findTile(group.getChildAt(i), description);
+        if (found != null) return found;
+      }
+    }
+    return null;
+  }
+
   private LocalData.Child child(String name) {
     for (LocalData.Child child : rig.host.localData.children()) {
       if (child.name.equals(name)) return child;

@@ -4,6 +4,7 @@ package be.hershalpandya.appforkids;
 enum Screen {
   CHOOSER,
   PARENTS,
+  AVATAR_PICKER,
   HOME,
   CATALOGUE,
   FILTERS,

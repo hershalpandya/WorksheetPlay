@@ -5,6 +5,7 @@ import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
@@ -289,6 +290,37 @@ final class Views {
       LinearLayout parent, String label, int size, boolean main, int symbol, Runnable action) {
     Button button = withSymbol(makeButton(label, size, main, action), symbol);
     add(parent, button, 12);
+    return button;
+  }
+
+  Button button(
+      LinearLayout parent,
+      String label,
+      int size,
+      boolean main,
+      String picturePath,
+      int fallbackSymbol,
+      Runnable action) {
+    Button button = withPicture(makeButton(label, size, main, action), picturePath, fallbackSymbol);
+    add(parent, button, 12);
+    return button;
+  }
+
+  Button withPicture(Button button, String picturePath, int fallbackSymbol) {
+    android.graphics.Bitmap bitmap = pictures.get(picturePath);
+    if (bitmap == null) {
+      setSymbol(button, fallbackSymbol);
+      return button;
+    }
+    GradientDrawable disc = new GradientDrawable();
+    disc.setShape(GradientDrawable.OVAL);
+    disc.setColor(Color.WHITE);
+    Drawable picture = new BitmapDrawable(activity.getResources(), bitmap);
+    LayerDrawable badge = new LayerDrawable(new Drawable[] {disc, picture});
+    badge.setLayerInset(1, dp(3), dp(3), dp(3), dp(3));
+    badge.setBounds(0, 0, dp(48), dp(48));
+    button.setCompoundDrawablesRelative(badge, null, null, null);
+    button.setCompoundDrawablePadding(dp(10));
     return button;
   }
 

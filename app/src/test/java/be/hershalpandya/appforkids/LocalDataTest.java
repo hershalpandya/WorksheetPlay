@@ -3,6 +3,7 @@ package be.hershalpandya.appforkids;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
@@ -240,5 +241,39 @@ public final class LocalDataTest {
     assertTrue(data.resultsReadable());
     assertEquals(LocalData.ResultStatus.CURRENT, data.resultStatus(zoe, "valid", 1));
     assertFalse(data.result(zoe, "valid", 1).scored);
+  }
+
+  @Test
+  public void childAvatarsMigratePersistAndIgnoreUnknownValues() throws Exception {
+    String existing =
+        new JSONArray()
+            .put(new JSONObject().put("id", "c1").put("name", "Léa"))
+            .put(new JSONObject().put("id", "c2").put("name", "Noé").put("avatar", "unknown-id"))
+            .toString();
+    appStore.edit().putInt("schemaVersion", 1).putString("children", existing).commit();
+
+    LocalData data = LocalData.open(context);
+    data.loadChildren();
+
+    assertFalse(data.profilesDamaged());
+    assertEquals(2, data.children().size());
+    assertNull(data.children().get(0).avatar);
+    assertNull(data.children().get(1).avatar);
+
+    LocalData.Child lea = data.childById("c1");
+    assertNotNull(lea);
+    assertFalse(data.setChildAvatar(lea, "not-a-real-avatar"));
+    assertNull(data.childById("c1").avatar);
+
+    assertTrue(data.setChildAvatar(lea, "fox"));
+    assertEquals("fox", data.childById("c1").avatar);
+
+    LocalData reopened = LocalData.open(context);
+    reopened.loadChildren();
+    assertEquals("fox", reopened.childById("c1").avatar);
+    assertNull(reopened.childById("c2").avatar);
+
+    assertTrue(reopened.setChildAvatar(reopened.childById("c1"), null));
+    assertNull(reopened.childById("c1").avatar);
   }
 }
