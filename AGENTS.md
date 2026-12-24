@@ -11,6 +11,7 @@ The Mac's disk is small, and many sessions share it. Finish every task by cleani
 - **Your worktree:** once your pull request has merged, or its work is dropped, check that `git status` is empty and `git log origin/main..HEAD` lists nothing. Then `git worktree remove` it and delete its local branch.
 - **Other worktrees:** remove one only when no running session works in it (`list_sessions`), it has no uncommitted changes, and all its commits are in `origin/main`. Name any you keep in your report.
 - **Caches:** when `df -h /System/Volumes/Data` shows under 10 GB free, and no other session is building, testing or running an emulator, clear `~/.gradle/caches`; the next build downloads it again. Keep the emulators in `~/.android/avd`, `~/.m2` and `~/.cache/uv`.
+- **Codespaces:** if you used a GitHub Codespace, push your commits, stop it with `scripts/codespace.sh stop`, and delete it with `scripts/codespace.sh delete` once its pull request has merged or its work is dropped so GitHub Free's \$0 core-hours and storage allowances are not wasted.
 
 ## Agent skills
 
@@ -29,6 +30,10 @@ Read [triage labels](docs/agents/triage-labels.md) when assigning or interpretin
 ### Developing
 
 Read [developing](docs/agents/developing.md) before branching, committing, opening a PR, or testing on the family tablet.
+
+### Codespaces
+
+Read [codespaces](docs/agents/codespaces.md) before creating, using, or cleaning up a GitHub Codespace. Always run `scripts/codespace.sh` outside the sandbox, default to the Free-tier `basicLinux32gb` machine, never run an emulator in a Codespace, and stop or delete the Codespace when finished.
 
 ### Domain docs
 

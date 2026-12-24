@@ -1,0 +1,38 @@
+{
+  "name": "WorksheetPlay",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": {},
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "17",
+      "jdkDistro": "tem",
+      "installGradle": false,
+      "installMaven": false
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22",
+      "nodeGypDependencies": false
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "remoteUser": "vscode",
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "containerEnv": {
+    "ANDROID_HOME": "/usr/local/android-sdk",
+    "ANDROID_SDK_ROOT": "/usr/local/android-sdk",
+    "UV_LINK_MODE": "copy"
+  },
+  "secrets": {
+    "GEMINI_API_KEY": {
+      "description": "Paid-tier Gemini API key for scripts/read_aloud.py and scripts/game_art.py (optional)."
+    },
+    "GEMINI_FREE_API_KEY": {
+      "description": "Free-tier Gemini API key tried before GEMINI_API_KEY (optional)."
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh"
+}
