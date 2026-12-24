@@ -51,6 +51,8 @@ depends on.
 - **Story** — a game's optional `intro` and `ending` lines told by the clay snail, before and after
   play. It frames the task, has no name for the snail and promises no reward. Same in every app.
 - **Catalogue** — the games bundled in an app, listed in `assets/games/catalogue.json`.
+- **Series** — an optional ordered group of related games in `assets/series.json`, shown as a
+  folder card in the catalogue that opens a flat Series screen listing its games.
 - **Starter** — a game bundled with a fresh install; approved in `starter-approvals.json`.
 - **Classification** — a game's subject and topics, chosen from an approved, versioned
   _vocabulary_ (`classification-v<n>.json`).

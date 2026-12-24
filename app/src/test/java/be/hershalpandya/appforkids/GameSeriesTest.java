@@ -1,6 +1,7 @@
 package be.hershalpandya.appforkids;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import java.io.ByteArrayInputStream;
@@ -81,9 +82,12 @@ public final class GameSeriesTest {
     assertEquals(first.year, GameSeries.yearRange(List.of(first)));
     GameDefinition differentYear =
         catalogue.stream().filter(g -> !g.year.equals(first.year)).findFirst().orElse(null);
-    if (differentYear != null) {
-      String range = GameSeries.yearRange(List.of(differentYear, first));
-      assertTrue(range.contains(" – "));
-    }
+    assertNotNull("Expected catalogue to span at least two grades", differentYear);
+    String earlier =
+        GameDefinition.gradeIndex(first.year) <= GameDefinition.gradeIndex(differentYear.year)
+            ? first.year
+            : differentYear.year;
+    String later = earlier.equals(first.year) ? differentYear.year : first.year;
+    assertEquals(earlier + " – " + later, GameSeries.yearRange(List.of(differentYear, first)));
   }
 }

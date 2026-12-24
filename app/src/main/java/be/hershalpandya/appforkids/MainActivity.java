@@ -360,6 +360,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     boolean leavingRound = screen == Screen.ROUND && next != Screen.ROUND;
     PlaySession.Save left = leavingRound ? session.leave() : PlaySession.Save.OK;
     screen = next;
+    if (next == Screen.CATALOGUE) catalogueScreens.clearOpenSeries();
     session.endReview();
     if (next == Screen.ROUND) session.startTimer();
     else session.stopTimer();
