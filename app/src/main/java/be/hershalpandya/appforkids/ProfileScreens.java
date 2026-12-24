@@ -104,13 +104,13 @@ final class ProfileScreens {
   }
 
   void renderParents(LinearLayout content) {
-    views.heading(content, context.getString(R.string.parents_area), 38);
+    views.title(content, context.getString(R.string.parents_area), 38);
     if (!host.localData().resultsReadable() || !host.localData().progressReadable()) {
       LinearLayout recoveryCard = views.card(content, c.surface());
       dialogs.recoveryButton(recoveryCard, host.localData(), host::render);
     }
 
-    views.heading(content, context.getString(R.string.parents_children_section), 24);
+    views.title(content, context.getString(R.string.parents_children_section), 24);
     List<LocalData.Child> children = host.localData().children();
     if (children.isEmpty()) {
       LinearLayout emptyCard = views.card(content, c.surface());
@@ -140,7 +140,7 @@ final class ProfileScreens {
     }
 
     LinearLayout settingsCard = views.card(content, c.surface());
-    views.heading(settingsCard, context.getString(R.string.parents_settings_section), 24);
+    views.title(settingsCard, context.getString(R.string.parents_settings_section), 24);
     addSwitch(
         settingsCard,
         R.string.automatic_audio,
@@ -153,7 +153,7 @@ final class ProfileScreens {
         (button, enabled) -> host.localData().setSpeakerWaitEnabled(enabled));
 
     LinearLayout aboutCard = views.card(content, c.surface());
-    views.heading(aboutCard, context.getString(R.string.parents_about_section), 24);
+    views.title(aboutCard, context.getString(R.string.parents_about_section), 24);
     if (!BuildConfig.PRIVACY_POLICY_URL.isEmpty()) {
       views.button(
           aboutCard,
@@ -162,6 +162,7 @@ final class ProfileScreens {
           false,
           host::openPrivacyPolicy);
     }
+    views.body(aboutCard, context.getString(R.string.profiles_on_device));
     views.body(aboutCard, context.getString(R.string.symbols_credit));
 
     views.button(
