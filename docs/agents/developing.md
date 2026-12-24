@@ -59,6 +59,12 @@ Put each decision only the family can make as a numbered question in the issue: 
   there. The key's password is in Keychain Access under **AppForKids family APK signing**. Keep
   each signed APK in `~/AppForKids-private/apks/` and use the installed one as `--previous-apk`.
 
+## GitHub Codespaces
+
+For developing remotely from macOS with Antigravity or Claude Code over SSH
+(strictly within GitHub Free's \$0 tier, with emulator runs dispatched to CI),
+see [codespaces](codespaces.md).
+
 ## Gemini calls
 
 Before any Gemini call, follow the `gemini-calls` skill: it finds each model's limits and price,
