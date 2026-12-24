@@ -181,7 +181,7 @@ builtApps.each { app ->
         : tasks.register("prepare${name}ReleaseCatalogue", Sync) {
             into catalogue
             from("src/${flavor}/assets") {
-                include 'games/**', 'game-archives/**', 'classification-v*.json'
+                include 'games/**', 'game-archives/**', 'classification-v*.json', 'series.json'
                 exclude 'game-archives/media-sha256.json'
             }
         }

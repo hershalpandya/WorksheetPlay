@@ -14,6 +14,9 @@ interface ScreenHost {
   /** The games in the catalogue, the worksheet preview's draft included. */
   List<GameDefinition> games();
 
+  /** Optional series definitions grouping related games into folder cards. */
+  List<GameSeries.Series> series();
+
   LocalData localData();
 
   ReadAloudPlayer readAloud();

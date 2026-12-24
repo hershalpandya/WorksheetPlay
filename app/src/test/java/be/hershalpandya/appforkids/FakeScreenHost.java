@@ -10,6 +10,7 @@ import java.util.List;
  */
 final class FakeScreenHost implements ScreenHost {
   List<GameDefinition> games = new ArrayList<>();
+  List<GameSeries.Series> series = new ArrayList<>();
   LocalData localData;
   ReadAloudPlayer readAloud;
   ReadAloudSpeakers speakers;
@@ -69,6 +70,11 @@ final class FakeScreenHost implements ScreenHost {
   @Override
   public List<GameDefinition> games() {
     return games;
+  }
+
+  @Override
+  public List<GameSeries.Series> series() {
+    return series;
   }
 
   @Override

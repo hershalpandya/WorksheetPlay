@@ -800,6 +800,9 @@ class ReleaseCatalogueTest(unittest.TestCase):
         with ZipFile(apk, "w") as archive:
             for vocabulary in (REPO / "app/src/petitsPas/assets").glob("classification-v*.json"):
                 archive.writestr(f"assets/{vocabulary.name}", vocabulary.read_bytes())
+            series = REPO / "app/src/petitsPas/assets/series.json"
+            if series.is_file():
+                archive.writestr("assets/series.json", series.read_bytes())
             archive.writestr("assets/games/catalogue.json", json.dumps({"games": list(games)}))
             for name, game in games.items():
                 archive.writestr(f"assets/games/{name}", json.dumps(game))

@@ -54,6 +54,7 @@ public final class MainActivity extends Activity implements ScreenHost {
   private Views views;
 
   private List<GameDefinition> games;
+  private List<GameSeries.Series> series = List.of();
   private String previewMessage;
   private Screen screen = Screen.CATALOGUE;
   private PlaySession session;
@@ -123,6 +124,7 @@ public final class MainActivity extends Activity implements ScreenHost {
         new PlaySession(localData, archives, BuildConfig.PREVIEW, SystemClock::elapsedRealtime);
     try {
       games = catalogueLoader.load(this);
+      series = GameSeries.load(this);
     } catch (IOException | JSONException error) {
       Log.e("AppForKids", "Could not open the bundled catalogue", error);
       views.heading(page(Width.READING), getString(R.string.games_unavailable), 28);
@@ -190,6 +192,7 @@ public final class MainActivity extends Activity implements ScreenHost {
   private void restoreScreen(Bundle state) {
     screen = Screen.valueOf(state.getString("screen", Screen.CATALOGUE.name()));
     catalogueScreens.restoreFilter(CatalogueFilter.restore(state::getString));
+    catalogueScreens.restoreOpenSeries(state.getString("openSeries"));
     if (!screen.isGame()) return;
 
     GameDefinition current = currentGame(state.getString("game"));
@@ -226,6 +229,9 @@ public final class MainActivity extends Activity implements ScreenHost {
     for (Map.Entry<String, String> choice : catalogueScreens.filter().saved().entrySet()) {
       state.putString(choice.getKey(), choice.getValue());
     }
+    if (catalogueScreens.openSeriesId() != null) {
+      state.putString("openSeries", catalogueScreens.openSeriesId());
+    }
     if (session.game() != null) state.putString("game", session.game().id);
     if (session.round() != null) {
       try {
@@ -241,7 +247,9 @@ public final class MainActivity extends Activity implements ScreenHost {
   private Screen backTarget() {
     if (games == null) return null;
     // The preview has no children, so its catalogue is the first screen.
-    return BuildConfig.PREVIEW && screen == Screen.CATALOGUE ? null : screen.back();
+    if (BuildConfig.PREVIEW && screen == Screen.CATALOGUE) return null;
+    if (screen.isGame() && catalogueScreens.openSeriesId() != null) return Screen.SERIES;
+    return screen.back();
   }
 
   private void goBack() {
@@ -352,6 +360,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     boolean leavingRound = screen == Screen.ROUND && next != Screen.ROUND;
     PlaySession.Save left = leavingRound ? session.leave() : PlaySession.Save.OK;
     screen = next;
+    if (next == Screen.CATALOGUE) catalogueScreens.clearOpenSeries();
     session.endReview();
     if (next == Screen.ROUND) session.startTimer();
     else session.stopTimer();
@@ -411,7 +420,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     // Only on the game list: during a game, a stray tap here would lose the round.
     if (!BuildConfig.PREVIEW
         && session.child() != null
-        && (screen == Screen.HOME || screen == Screen.CATALOGUE)) {
+        && (screen == Screen.HOME || screen == Screen.CATALOGUE || screen == Screen.SERIES)) {
       views.body(content, getString(R.string.playing_for, session.child().name));
       speakers.add(
           views.button(
@@ -438,6 +447,9 @@ public final class MainActivity extends Activity implements ScreenHost {
       case CATALOGUE:
         catalogueScreens.renderCatalogue(content);
         break;
+      case SERIES:
+        catalogueScreens.renderSeries(content);
+        break;
       case FILTERS:
       case FILTER_YEAR:
       case FILTER_SUBJECT:
@@ -458,6 +470,7 @@ public final class MainActivity extends Activity implements ScreenHost {
   }
 
   private void changeChild() {
+    catalogueScreens.clearOpenSeries();
     session.setChild(null);
     session.close();
     show(Screen.CHOOSER);
@@ -584,6 +597,11 @@ public final class MainActivity extends Activity implements ScreenHost {
   @Override
   public List<GameDefinition> games() {
     return games;
+  }
+
+  @Override
+  public List<GameSeries.Series> series() {
+    return series;
   }
 
   @Override
@@ -727,7 +745,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     LocalData.Child currentChild = selectedChild();
     if (!BuildConfig.PREVIEW
         && currentChild != null
-        && (screen == Screen.HOME || screen == Screen.CATALOGUE)) {
+        && (screen == Screen.HOME || screen == Screen.CATALOGUE || screen == Screen.SERIES)) {
       ImageButton avatarButton = new ImageButton(this);
       avatarButton.setContentDescription(getString(R.string.my_avatar));
       avatarButton.setScaleType(ImageView.ScaleType.FIT_CENTER);

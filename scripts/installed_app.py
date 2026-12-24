@@ -67,8 +67,10 @@ def expected_apk_assets(app: AppProfile, bundled_games: Iterable[str]) -> set[st
         if archive_index.is_file()
         else ()
     )
+    series_assets = ("assets/series.json",) if (app.assets / "series.json").is_file() else ()
     return {
         *(f"assets/{name}" for name in classifications),
+        *series_assets,
         "assets/games/catalogue.json",
         *(f"assets/games/{game}" for game in bundled_games),
         *ART_PROFILE_ASSETS,

@@ -1,11 +1,16 @@
 package be.hershalpandya.appforkids;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import androidx.core.util.Function;
 import be.hershalpandya.appforkids.CatalogueFilter.Facet;
 import be.hershalpandya.appforkids.CatalogueFilter.Option;
@@ -22,6 +27,7 @@ final class CatalogueScreens {
   private final Dialogs dialogs;
   private final Look.Palette c = Look.COLORS;
   private CatalogueFilter filter = CatalogueFilter.ALL;
+  private String openSeriesId;
 
   /** The chosen year, subject and topic; the activity keeps them across a rotation. */
   CatalogueFilter filter() {
@@ -32,6 +38,18 @@ final class CatalogueScreens {
     this.filter = filter;
   }
 
+  String openSeriesId() {
+    return openSeriesId;
+  }
+
+  void restoreOpenSeries(String seriesId) {
+    this.openSeriesId = seriesId;
+  }
+
+  void clearOpenSeries() {
+    this.openSeriesId = null;
+  }
+
   CatalogueScreens(Context context, ScreenHost host, Views views, Dialogs dialogs) {
     this.context = context;
     this.host = host;
@@ -40,7 +58,6 @@ final class CatalogueScreens {
   }
 
   void renderCatalogue(LinearLayout content) {
-    host.speakers().add(views.heading(content, context.getString(R.string.games), 38), "games");
     if (host.selectedChild() != null) {
       if (!host.localData().resultsReadable() || !host.localData().progressReadable())
         dialogs.recoveryButton(content, host.localData(), host::render);
@@ -51,18 +68,48 @@ final class CatalogueScreens {
       String label = filter.chosenLabel(facet, host.games(), AppProfile.GRADES);
       if (label != null) active.add(label);
     }
-    host.speakers()
-        .add(
-            views.button(
-                content,
-                active.isEmpty()
-                    ? context.getString(R.string.filters)
-                    : context.getString(R.string.active_filters, String.join(" · ", active)),
-                20,
-                false,
-                R.drawable.symbol_filters,
-                () -> host.show(Screen.FILTERS)),
-            "filters");
+    String filtersLabel =
+        active.isEmpty()
+            ? context.getString(R.string.filters)
+            : context.getString(R.string.active_filters, String.join(" · ", active));
+    List<Option> subjects =
+        CatalogueFilter.ALL.options(Facet.SUBJECT, host.games(), AppProfile.GRADES);
+    if (views.wideScreen()) {
+      LinearLayout titleRow = new LinearLayout(context);
+      titleRow.setOrientation(LinearLayout.HORIZONTAL);
+      titleRow.setGravity(Gravity.CENTER_VERTICAL);
+      titleRow.setBaselineAligned(false);
+      TextView heading = views.heading(titleRow, context.getString(R.string.games), 38);
+      LinearLayout.LayoutParams headingParams = new LinearLayout.LayoutParams(-2, -2);
+      headingParams.setMarginEnd(views.dp(12));
+      heading.setLayoutParams(headingParams);
+      View spacer = new View(context);
+      titleRow.addView(spacer, new LinearLayout.LayoutParams(0, 0, 1f));
+      Button filtersButton =
+          views.withSymbol(
+              views.makeButton(filtersLabel, 18, false, () -> host.show(Screen.FILTERS)),
+              R.drawable.symbol_filters);
+      filtersButton.setMinHeight(views.dp(48 + Look.DEPTH));
+      titleRow.addView(filtersButton, new LinearLayout.LayoutParams(-2, -2));
+      views.add(content, titleRow, 6);
+      host.speakers().add(heading, "games");
+      host.speakers().add(filtersButton, "filters");
+    } else {
+      host.speakers().add(views.heading(content, context.getString(R.string.games), 38), "games");
+      host.speakers()
+          .add(
+              views.button(
+                  content,
+                  filtersLabel,
+                  20,
+                  false,
+                  R.drawable.symbol_filters,
+                  () -> host.show(Screen.FILTERS)),
+              "filters");
+    }
+    if (subjects.size() >= 2) {
+      views.add(content, subjectChips(subjects), 8);
+    }
     Map<String, ExerciseProgress> places =
         host.selectedChild() == null
             ? Map.of()
@@ -77,21 +124,12 @@ final class CatalogueScreens {
       if (saved != null) resumable.put(entry.id, saved);
       ordered.add(entry);
     }
-    for (GameDefinition entry : ordered) {
-      GameCard card = gameCard(content, entry);
-      host.speakers()
-          .add(
-              views.button(
-                  card.top(),
-                  entry.title,
-                  26,
-                  true,
-                  gamePicture(entry),
-                  () -> host.openGame(entry)),
-              ClipKeys.title(entry.id));
-      tags(card.details(), entry);
-      views.body(card.details(), entry.objective);
-      showResult(card.details(), entry, resumable.get(entry.id));
+    for (GameSeries.CatalogueItem item : GameSeries.group(ordered, host.series())) {
+      if (item instanceof GameSeries.SeriesItem group) {
+        renderSeriesCard(content, group.series(), group.games(), resumable);
+      } else if (item instanceof GameSeries.GameItem single) {
+        renderGameCard(content, single.game(), resumable.get(single.game().id));
+      }
     }
     if (ordered.isEmpty()) {
       host.speakers()
@@ -107,6 +145,300 @@ final class CatalogueScreens {
                   this::clearFilters),
               "clear-filters");
     }
+  }
+
+  void renderSeries(LinearLayout content) {
+    GameSeries.Series series = findSeries(openSeriesId);
+    if (series == null) {
+      openSeriesId = null;
+      renderCatalogue(content);
+      return;
+    }
+    Map<String, ExerciseProgress> places =
+        host.selectedChild() == null
+            ? Map.of()
+            : host.localData().progressFor(host.selectedChild());
+    Map<String, GameDefinition> byId = new HashMap<>();
+    for (GameDefinition game : host.games()) {
+      if (filter.accepts(game)) byId.put(game.id, game);
+    }
+    List<GameDefinition> members = new ArrayList<>();
+    Map<String, Round> resumable = new HashMap<>();
+    for (String id : series.gameIds()) {
+      GameDefinition member = byId.get(id);
+      if (member == null) continue;
+      members.add(member);
+      Round saved = host.resumeRound(member, places.get(member.id));
+      if (saved != null) resumable.put(member.id, saved);
+    }
+    if (members.isEmpty()) {
+      openSeriesId = null;
+      renderCatalogue(content);
+      return;
+    }
+    views.button(
+        content,
+        context.getString(R.string.back_to_games),
+        20,
+        false,
+        R.drawable.symbol_back,
+        () -> {
+          openSeriesId = null;
+          host.show(Screen.CATALOGUE);
+        });
+    views.heading(content, series.title(), 38);
+    if (!series.description().isEmpty()) {
+      views.body(content, series.description());
+    }
+    renderSeriesProgress(content, members, resumable);
+    for (GameDefinition entry : members) {
+      renderGameCard(content, entry, resumable.get(entry.id));
+    }
+  }
+
+  private GameSeries.Series findSeries(String id) {
+    if (id == null) return null;
+    for (GameSeries.Series s : host.series()) {
+      if (s.id().equals(id)) return s;
+    }
+    return null;
+  }
+
+  private void renderGameCard(LinearLayout content, GameDefinition entry, Round resumed) {
+    GameCard card =
+        gameCard(
+            content,
+            entry.title,
+            Look.gamePicture(entry.id),
+            gamePicture(entry),
+            subjectColour(entry),
+            () -> host.openGame(entry));
+    host.speakers()
+        .add(
+            views.button(
+                card.top(), entry.title, 26, true, gamePicture(entry), () -> host.openGame(entry)),
+            ClipKeys.title(entry.id));
+    tags(card.details(), entry);
+    views.body(card.details(), entry.objective);
+    showResult(card.details(), entry, resumed);
+  }
+
+  private void renderSeriesCard(
+      LinearLayout content,
+      GameSeries.Series series,
+      List<GameDefinition> members,
+      Map<String, Round> resumable) {
+    GameDefinition first = members.get(0);
+    Runnable open =
+        () -> {
+          openSeriesId = series.id();
+          host.show(Screen.SERIES);
+        };
+    GameCard card =
+        gameCard(
+            content,
+            series.title(),
+            Look.gamePicture(series.pictureGameId()),
+            gamePicture(first),
+            subjectColour(first),
+            open);
+    views.button(card.top(), series.title(), 26, true, gamePicture(first), open);
+    seriesTags(card.details(), first, members);
+    if (!series.description().isEmpty()) {
+      views.body(card.details(), series.description());
+    }
+    renderSeriesProgress(card.details(), members, resumable);
+  }
+
+  private void renderSeriesProgress(
+      LinearLayout parent, List<GameDefinition> members, Map<String, Round> resumable) {
+    if (host.selectedChild() == null) return;
+    int done = 0;
+    String inProgressTitle = null;
+    for (GameDefinition member : members) {
+      LocalData.ResultStatus status =
+          host.localData().resultStatus(host.selectedChild(), member.id, member.revision);
+      if (status == LocalData.ResultStatus.CURRENT) done++;
+      if (inProgressTitle == null && resumable.get(member.id) != null) {
+        inProgressTitle = member.title;
+      }
+    }
+    int total = members.size();
+    if (done == total) {
+      views.body(parent, context.getString(R.string.series_all_done));
+    } else {
+      views.body(
+          parent,
+          context.getResources().getQuantityString(R.plurals.series_done, total, done, total));
+    }
+    if (inProgressTitle != null) {
+      views.body(parent, context.getString(R.string.series_in_progress, inProgressTitle));
+    }
+  }
+
+  private void seriesTags(LinearLayout parent, GameDefinition first, List<GameDefinition> members) {
+    boolean wide = views.wideScreen();
+    LinearLayout row = new LinearLayout(context);
+    row.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+    row.setGravity(wide ? Gravity.CENTER_VERTICAL : Gravity.START);
+    views.add(parent, row, 10);
+    String range = GameSeries.yearRange(members);
+    if (!range.isEmpty()) {
+      row.addView(views.tag(range, c.ink()), new LinearLayout.LayoutParams(-2, -2));
+    }
+    if (!first.classifications.isEmpty()) {
+      LinearLayout.LayoutParams subjectParams = new LinearLayout.LayoutParams(-2, -2);
+      if (wide) subjectParams.setMarginStart(views.dp(10));
+      else subjectParams.topMargin = views.dp(6);
+      row.addView(
+          views.tag(first.classifications.get(0).subjectLabel, subjectColour(first)),
+          subjectParams);
+    }
+    int count = members.size();
+    String countLabel =
+        context.getResources().getQuantityString(R.plurals.series_game_count, count, count);
+    LinearLayout.LayoutParams countParams = new LinearLayout.LayoutParams(-2, -2);
+    if (wide) countParams.setMarginStart(views.dp(10));
+    else countParams.topMargin = views.dp(6);
+    row.addView(views.tag(countLabel, c.selection()), countParams);
+  }
+
+  private WrapRow subjectChips(List<Option> subjects) {
+    WrapRow row = new WrapRow(context, views.dp(8), views.dp(8));
+    boolean allSelected = !filter.isSet(Facet.SUBJECT);
+    row.addView(
+        chip(
+            context.getString(R.string.all_games_chip),
+            0,
+            allSelected,
+            c.selection(),
+            () -> {
+              filter = filter.with(Facet.SUBJECT, null).with(Facet.TOPIC, null);
+              openSeriesId = null;
+              host.show(Screen.CATALOGUE);
+            }));
+    Option chosenSubject = filter.chosen(Facet.SUBJECT);
+    for (Option option : subjects) {
+      boolean selected = chosenSubject != null && option.id().equals(chosenSubject.id());
+      row.addView(
+          chip(
+              option.label(),
+              Symbols.forSubject(option.id()),
+              selected,
+              c.subject(option.id()),
+              () -> {
+                filter = selectSubject(filter, option);
+                openSeriesId = null;
+                host.show(Screen.CATALOGUE);
+              }));
+    }
+    return row;
+  }
+
+  private Button chip(String label, int symbol, boolean selected, int activeColor, Runnable tap) {
+    Button button = new Button(context);
+    button.setText(label);
+    button.setTextSize(views.wideScreen() ? 16 : 17);
+    button.setAllCaps(false);
+    button.setSingleLine(true);
+    button.setMinHeight(views.dp(48 + Look.DEPTH));
+    button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+    button.setSelected(selected);
+    if (selected) {
+      views.paint(button, activeColor, c.ink(), Color.WHITE, 3);
+    } else {
+      views.styleButton(button, false);
+    }
+    button.setPadding(views.dp(12), views.dp(6), views.dp(12), views.dp(6 + Look.DEPTH));
+    if (symbol != 0) {
+      views.setSymbol(button, symbol);
+    }
+    button.setOnClickListener(view -> tap.run());
+    return button;
+  }
+
+  /** Horizontal flow container that wraps child chips onto a new row instead of clipping them. */
+  private static final class WrapRow extends ViewGroup {
+    private final int hGap;
+    private final int vGap;
+
+    WrapRow(Context context, int hGap, int vGap) {
+      super(context);
+      this.hGap = hGap;
+      this.vGap = vGap;
+    }
+
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+      int maxWidth = MeasureSpec.getSize(widthMeasureSpec);
+      int childWidthSpec = MeasureSpec.makeMeasureSpec(maxWidth, MeasureSpec.AT_MOST);
+      int childHeightSpec = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
+      int x = 0;
+      int totalHeight = 0;
+      int rowHeight = 0;
+      for (int i = 0; i < getChildCount(); i++) {
+        View child = getChildAt(i);
+        if (child.getVisibility() == GONE) continue;
+        child.measure(childWidthSpec, childHeightSpec);
+        int w = child.getMeasuredWidth();
+        int h = child.getMeasuredHeight();
+        if (x > 0 && x + w > maxWidth) {
+          totalHeight += rowHeight + vGap;
+          x = 0;
+          rowHeight = 0;
+        }
+        x += w + hGap;
+        rowHeight = Math.max(rowHeight, h);
+      }
+      totalHeight += rowHeight;
+      setMeasuredDimension(maxWidth, totalHeight);
+    }
+
+    @Override
+    protected void onLayout(boolean changed, int l, int t, int r, int b) {
+      int maxWidth = r - l;
+      int count = getChildCount();
+      int y = 0;
+      int rowStart = 0;
+      while (rowStart < count) {
+        int x = 0;
+        int rowHeight = 0;
+        int rowEnd = rowStart;
+        while (rowEnd < count) {
+          View child = getChildAt(rowEnd);
+          if (child.getVisibility() == GONE) {
+            rowEnd++;
+            continue;
+          }
+          int w = child.getMeasuredWidth();
+          if (x > 0 && x + w > maxWidth) break;
+          rowHeight = Math.max(rowHeight, child.getMeasuredHeight());
+          x += w + hGap;
+          rowEnd++;
+        }
+        x = 0;
+        for (int i = rowStart; i < rowEnd; i++) {
+          View child = getChildAt(i);
+          if (child.getVisibility() == GONE) continue;
+          int w = child.getMeasuredWidth();
+          int h = child.getMeasuredHeight();
+          int top = y + (rowHeight - h) / 2;
+          child.layout(x, top, x + w, top + h);
+          x += w + hGap;
+        }
+        y += rowHeight + vGap;
+        rowStart = rowEnd;
+      }
+    }
+  }
+
+  private static CatalogueFilter selectSubject(CatalogueFilter current, Option subject) {
+    CatalogueFilter next = current.with(Facet.SUBJECT, subject);
+    Option topic = current.chosen(Facet.TOPIC);
+    if (topic != null && topic.topic() != null && !topic.topic().subject().equals(subject.id())) {
+      next = next.with(Facet.TOPIC, null);
+    }
+    return next;
   }
 
   private void showResult(LinearLayout card, GameDefinition entry, Round resumed) {
@@ -286,6 +618,7 @@ final class CatalogueScreens {
 
   private void clearFilters() {
     filter = CatalogueFilter.ALL;
+    openSeriesId = null;
     host.show(Screen.CATALOGUE);
   }
 
@@ -302,10 +635,17 @@ final class CatalogueScreens {
   private record GameCard(LinearLayout top, LinearLayout details) {}
 
   /**
-   * A game card with its picture on its subject's colour. On a wide screen the picture stands
-   * beside everything; on a phone the title comes first, with the picture beside the details.
+   * A game or series card with its picture on its subject's colour. On a wide screen the picture
+   * stands beside everything; on a phone the title comes first, with the picture beside the
+   * details.
    */
-  private GameCard gameCard(LinearLayout parent, GameDefinition entry) {
+  private GameCard gameCard(
+      LinearLayout parent,
+      String cardTitle,
+      String picturePath,
+      int fallbackSymbol,
+      int colour,
+      Runnable onArtTap) {
     LinearLayout card = views.card(parent, c.surface());
     boolean wide = views.wideScreen();
     LinearLayout title = card;
@@ -322,17 +662,17 @@ final class CatalogueScreens {
     }
     row.setBaselineAligned(false);
     FrameLayout art = new FrameLayout(context);
-    art.setBackground(views.rounded(subjectColour(entry), Look.RADIUS));
+    art.setBackground(views.rounded(colour, Look.RADIUS));
     int side = wide ? 176 : 96;
     LinearLayout.LayoutParams artParams =
         new LinearLayout.LayoutParams(views.dp(side), views.dp(side));
     artParams.topMargin = views.dp(wide ? 6 : 12);
     artParams.setMarginEnd(views.dp(wide ? 18 : 14));
     row.addView(art, artParams);
-    ImageView picture = views.picture(Look.gamePicture(entry.id));
+    ImageView picture = views.picture(picturePath);
     if (picture == null) {
       picture = new ImageView(context);
-      picture.setImageResource(gamePicture(entry));
+      picture.setImageResource(fallbackSymbol);
       picture.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
     int inset = views.dp(side / 24);
@@ -340,8 +680,8 @@ final class CatalogueScreens {
     pictureParams.setMargins(inset, inset, inset, inset);
     art.addView(picture, pictureParams);
     // The title is the single screen-reader target; the picture shares its tap action.
-    art.setOnClickListener(view -> host.openGame(entry));
-    art.setContentDescription(entry.title);
+    art.setOnClickListener(view -> onArtTap.run());
+    art.setContentDescription(cardTitle);
     art.setFocusable(false);
     art.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     LinearLayout info = new LinearLayout(context);
