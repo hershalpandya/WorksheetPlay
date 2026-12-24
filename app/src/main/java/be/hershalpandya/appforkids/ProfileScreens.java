@@ -3,7 +3,9 @@ package be.hershalpandya.appforkids;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Typeface;
+import android.os.Build;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -108,21 +110,26 @@ final class ProfileScreens {
     for (LocalData.Child child : host.localData().children()) {
       LinearLayout card = views.card(content, c.surface());
       ImageView avatar = child.avatar == null ? null : views.picture(Avatars.path(child.avatar));
-      if (avatar != null) {
-        LinearLayout header = new LinearLayout(context);
-        header.setOrientation(LinearLayout.HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams avatarParams =
-            new LinearLayout.LayoutParams(views.dp(56), views.dp(56));
-        avatarParams.setMarginEnd(views.dp(12));
-        header.addView(avatar, avatarParams);
-        TextView name = views.text(child.name, 28, c.ink());
-        name.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
-        header.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
-        views.add(card, header, 6);
-      } else {
-        views.heading(card, child.name, 28);
+      if (avatar == null) {
+        avatar = new ImageView(context);
+        avatar.setImageResource(R.drawable.symbol_child);
+        avatar.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        avatar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
       }
+      LinearLayout header = new LinearLayout(context);
+      header.setOrientation(LinearLayout.HORIZONTAL);
+      header.setGravity(Gravity.CENTER_VERTICAL);
+      LinearLayout.LayoutParams avatarParams =
+          new LinearLayout.LayoutParams(views.dp(56), views.dp(56));
+      avatarParams.setMarginEnd(views.dp(12));
+      header.addView(avatar, avatarParams);
+      TextView name = views.text(child.name, 28, c.ink());
+      name.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
+      if (Build.VERSION.SDK_INT >= 28) {
+        name.setAccessibilityHeading(true);
+      }
+      header.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
+      views.add(card, header, 6);
       addProgressSummary(card, child);
       views.button(
           card,
@@ -169,6 +176,7 @@ final class ProfileScreens {
               : views.raised(c.surface(), c.edge(), Look.RADIUS, Look.DEPTH, 2));
       tile.setClickable(true);
       tile.setFocusable(true);
+      tile.setSelected(selected);
       tile.setContentDescription(label);
       tile.setOnClickListener(
           v -> {
