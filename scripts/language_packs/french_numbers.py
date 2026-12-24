@@ -35,6 +35,10 @@ BIG = ("cent", "cents", "mille")
 _GROUPED = r"(?<!\d)\d{1,3}(?:[\u00a0\u202f]\d{3})+(?!\d)"
 # A whole number: not part of a word, a time (10:30), a decimal or a fraction.
 _INTEGER = re.compile(rf"(?<!\w)(?<!\d[.,:/])(?:{_GROUPED}|\d+)(?!\w|[.,:/]\d)")
+# The voice reads « 1 barre » as « un barre » in some takes.
+_ONE_FEMININE = re.compile(
+    r"(?<!\w)(?<!\d[.,:/\s])1(?=\s(?:barre|centaine|dizaine|plaque|unité)\b)"
+)
 
 
 def _belgian(number: int) -> str:
@@ -54,7 +58,10 @@ def _belgian(number: int) -> str:
 
 
 def spoken_numbers(text: str) -> str:
-    """The words to speak: « 93 » becomes « nonante-trois »; only 70–79 and 90–99 endings change."""
+    """The words to speak: « 93 » becomes « nonante-trois » and « 1 barre » « une barre ».
+
+    Of the other numbers, only those ending in 70–79 or 90–99 change.
+    """
 
     def spoken(found: re.Match[str]) -> str:
         digits = re.sub(r"\s", "", found[0])
@@ -63,7 +70,7 @@ def spoken_numbers(text: str) -> str:
             return found[0]
         return _belgian(number)
 
-    return _INTEGER.sub(spoken, text)
+    return _INTEGER.sub(spoken, _ONE_FEMININE.sub("une", text))
 
 
 @dataclass(frozen=True)

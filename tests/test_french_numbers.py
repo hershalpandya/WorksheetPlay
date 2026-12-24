@@ -41,6 +41,14 @@ class SpokenNumbersTest(unittest.TestCase):
         for text in ("1000, 69, 80, 89, 100, 7 et 9", "10:30 et 1:75", "3,75 ou 0.99", "75/100"):
             self.assertEqual(text, FRENCH.spoken_text(text))
 
+    def test_one_before_a_feminine_block_name_is_une(self) -> None:
+        for text, spoken in (
+            ("Ouvrir 1\u00a0barre", "Ouvrir une\u00a0barre"),
+            ("1 dizaine et 1 unité", "une dizaine et une unité"),
+            ("1 cube, 11 barres, 21 barres", "1 cube, 11 barres, 21 barres"),
+        ):
+            self.assertEqual(spoken, FRENCH.spoken_text(text))
+
     def test_other_languages_send_the_text_as_it_is(self) -> None:
         for language in (DUTCH, INDIAN_ENGLISH):
             self.assertEqual("72 + 93", language.spoken_text("72 + 93"))
