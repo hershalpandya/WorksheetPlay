@@ -1,0 +1,1992 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "calcul-4-on-echange-une-dizaine",
+  "revision": 1,
+  "year": "P2",
+  "type": "tap-to-choose",
+  "title": "Calcul 4 : on échange une dizaine",
+  "objective": "Additionner et soustraire jusqu’à 100 en échangeant 10 unités contre 1 dizaine, ou 1 dizaine contre 10 unités.",
+  "instructions": "Un petit cube, c’est 1 unité. Une barre, c’est 10 cubes : 1 dizaine. Avec 10 cubes, tu fais 1 barre. Si tu ouvres 1 barre, tu as 10 cubes. Touche la bonne réponse.",
+  "workedExample": "Exemple : 8 barres et 16 cubes. Échange 10 cubes contre 1 barre. Tu as 9 barres et 6 cubes : c’est 96.",
+  "completionMessage": "Bravo, tu as fait des barres avec 10 cubes et tu as ouvert des barres.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 10,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["addition-subtraction"]
+    }
+  ],
+  "story": {
+    "intro": "Je range des cubes. Aide-moi à les échanger contre des barres, et à ouvrir des barres.",
+    "ending": "Nous avons rangé des cubes et ouvert des barres. Merci pour ton aide !"
+  },
+  "questions": [
+    {
+      "prompt": "Il y a 13 cubes. Échange 10 cubes contre 1 barre. Qu’est-ce que tu as maintenant ?",
+      "visualRows": [],
+      "choices": [
+        "1 barre et 3 cubes",
+        "3 barres et 1 cube",
+        "1 barre et 13 cubes"
+      ],
+      "answer": "1 barre et 3 cubes",
+      "correctFeedback": "Oui, 1 barre et 3 cubes. Tu as échangé 10 cubes contre 1 barre : c’est toujours 13.",
+      "retryFeedback": "La rangée du bas a 10 cubes. Échange cette rangée contre une barre. Puis compte les cubes qui restent.",
+      "picture": {
+        "art": "diagrams/blocs10-0-13",
+        "description": "13 cubes."
+      },
+      "variations": [
+        {
+          "prompt": "Il y a 15 cubes. Échange 10 cubes contre 1 barre. Qu’est-ce que tu as maintenant ?",
+          "visualRows": [],
+          "choices": [
+            "5 barres et 1 cube",
+            "1 barre et 5 cubes",
+            "1 barre et 15 cubes"
+          ],
+          "answer": "1 barre et 5 cubes",
+          "correctFeedback": "Oui, 1 barre et 5 cubes. Tu as échangé 10 cubes contre 1 barre : c’est toujours 15.",
+          "retryFeedback": "La rangée du bas a 10 cubes. Échange cette rangée contre une barre. Puis compte les cubes qui restent.",
+          "picture": {
+            "art": "diagrams/blocs10-0-15",
+            "description": "15 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-072d559f50"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-14facbbe98"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ed4ea6f58d"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-05d376e20c"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6da29a9950"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-8c4fa96367"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 12 cubes. Échange 10 cubes contre 1 barre. Qu’est-ce que tu as maintenant ?",
+          "visualRows": [],
+          "choices": [
+            "1 barre et 2 cubes",
+            "2 barres et 1 cube",
+            "1 barre et 12 cubes"
+          ],
+          "answer": "1 barre et 2 cubes",
+          "correctFeedback": "Oui, 1 barre et 2 cubes. Tu as échangé 10 cubes contre 1 barre : c’est toujours 12.",
+          "retryFeedback": "La rangée du bas a 10 cubes. Échange cette rangée contre une barre. Puis compte les cubes qui restent.",
+          "picture": {
+            "art": "diagrams/blocs10-0-12",
+            "description": "12 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-076fb56f05"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-7270b330f4"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ed4ea6f58d"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-bf8914864b"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ff4325a21f"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a495996fc6"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 17 cubes. Échange 10 cubes contre 1 barre. Qu’est-ce que tu as maintenant ?",
+          "visualRows": [],
+          "choices": [
+            "1 barre et 7 cubes",
+            "7 barres et 1 cube",
+            "1 barre et 17 cubes"
+          ],
+          "answer": "1 barre et 7 cubes",
+          "correctFeedback": "Oui, 1 barre et 7 cubes. Tu as échangé 10 cubes contre 1 barre : c’est toujours 17.",
+          "retryFeedback": "La rangée du bas a 10 cubes. Échange cette rangée contre une barre. Puis compte les cubes qui restent.",
+          "picture": {
+            "art": "diagrams/blocs10-0-17",
+            "description": "17 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-c7b4988552"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-69cb31fd45"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ed4ea6f58d"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-7d0375f55b"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-28811d79d1"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-11576d6780"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 14 cubes. Échange 10 cubes contre 1 barre. Qu’est-ce que tu as maintenant ?",
+          "visualRows": [],
+          "choices": [
+            "4 barres et 1 cube",
+            "1 barre et 4 cubes",
+            "1 barre et 14 cubes"
+          ],
+          "answer": "1 barre et 4 cubes",
+          "correctFeedback": "Oui, 1 barre et 4 cubes. Tu as échangé 10 cubes contre 1 barre : c’est toujours 14.",
+          "retryFeedback": "La rangée du bas a 10 cubes. Échange cette rangée contre une barre. Puis compte les cubes qui restent.",
+          "picture": {
+            "art": "diagrams/blocs10-0-14",
+            "description": "14 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-c328713f7d"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-8b732b6032"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ed4ea6f58d"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a05ac6e4fc"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-3b6160d6e2"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a258bca98a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-327e68b4e4"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-422ac2bdbd"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-ed4ea6f58d"
+        },
+        "choice-1": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-86965e0ed3"
+        },
+        "choice-2": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-69ef6dfb38"
+        },
+        "choice-3": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-fd65fa6bfd"
+        }
+      }
+    },
+    {
+      "prompt": "Il y a 2 barres et 14 cubes. Échange 10 cubes contre 1 barre. Quel nombre est-ce ?",
+      "visualRows": [],
+      "choices": ["24", "214", "34"],
+      "answer": "34",
+      "correctFeedback": "Oui, c’est 34. Après l’échange, tu as 3 barres et 4 cubes.",
+      "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte les barres et ajoute 1. Puis compte les cubes du haut.",
+      "picture": {
+        "art": "diagrams/blocs10-2-14",
+        "description": "2 barres et 14 cubes."
+      },
+      "variations": [
+        {
+          "prompt": "Il y a 3 barres et 15 cubes. Échange 10 cubes contre 1 barre. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["35", "45", "315"],
+          "answer": "45",
+          "correctFeedback": "Oui, c’est 45. Après l’échange, tu as 4 barres et 5 cubes.",
+          "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte les barres et ajoute 1. Puis compte les cubes du haut.",
+          "picture": {
+            "art": "diagrams/blocs10-3-15",
+            "description": "3 barres et 15 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-350a202487"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-2d5bdf48d7"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a9910014f1"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-9f14025af0"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-811786ad1a"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-377adeb4cd"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 4 barres et 12 cubes. Échange 10 cubes contre 1 barre. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["52", "42", "412"],
+          "answer": "52",
+          "correctFeedback": "Oui, c’est 52. Après l’échange, tu as 5 barres et 2 cubes.",
+          "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte les barres et ajoute 1. Puis compte les cubes du haut.",
+          "picture": {
+            "art": "diagrams/blocs10-4-12",
+            "description": "4 barres et 12 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-e60bd06e7e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-201ac8d4e1"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a9910014f1"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-41cfc0d1f2"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-73475cb40a"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-fabf5b7fed"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 5 barres et 16 cubes. Échange 10 cubes contre 1 barre. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["56", "66", "516"],
+          "answer": "66",
+          "correctFeedback": "Oui, c’est 66. Après l’échange, tu as 6 barres et 6 cubes.",
+          "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte les barres et ajoute 1. Puis compte les cubes du haut.",
+          "picture": {
+            "art": "diagrams/blocs10-5-16",
+            "description": "5 barres et 16 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-1761bccd6c"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-7ac1959078"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a9910014f1"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-7688b6ef52"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-3ada92f28b"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-4771bef2c0"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 6 barres et 13 cubes. Échange 10 cubes contre 1 barre. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["63", "613", "73"],
+          "answer": "73",
+          "correctFeedback": "Oui, c’est 73. Après l’échange, tu as 7 barres et 3 cubes.",
+          "retryFeedback": "La rangée du bas a 10 cubes : c’est 1 barre de plus. Compte les barres et ajoute 1. Puis compte les cubes du haut.",
+          "picture": {
+            "art": "diagrams/blocs10-6-13",
+            "description": "6 barres et 13 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-f8374146de"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-8c3fa8ed5d"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a9910014f1"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-da4ea2a550"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-7595dae9cd"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-96061e92f5"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-536bdd6cbf"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-571307bb42"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-a9910014f1"
+        },
+        "choice-1": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-c2356069e9"
+        },
+        "choice-2": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-802b906a18"
+        },
+        "choice-3": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-86e5014965"
+        }
+      }
+    },
+    {
+      "prompt": "Dans quelle addition dois-tu échanger des cubes contre une barre ?",
+      "visualRows": [],
+      "choices": ["52 + 36", "38 + 24", "41 + 27"],
+      "answer": "38 + 24",
+      "correctFeedback": "Oui, avec les unités, 8 + 4 = 12. Tu peux faire 1 barre avec 10 cubes.",
+      "retryFeedback": "Dans chaque addition, mets ensemble les unités : ce sont les petits cubes. En as-tu au moins 10 ?",
+      "variations": [
+        {
+          "prompt": "Dans quelle addition dois-tu échanger des cubes contre une barre ?",
+          "visualRows": [],
+          "choices": ["63 + 25", "72 + 14", "47 + 36"],
+          "answer": "47 + 36",
+          "correctFeedback": "Oui, avec les unités, 7 + 6 = 13. Tu peux faire 1 barre avec 10 cubes.",
+          "retryFeedback": "Dans chaque addition, mets ensemble les unités : ce sont les petits cubes. En as-tu au moins 10 ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ee8a99f8ec"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-b9d11f07b9"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-82398f0dac"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6f6a3610f9"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6b35ac60e6"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-fc58fdbe86"
+            }
+          }
+        },
+        {
+          "prompt": "Dans quelle addition dois-tu échanger des cubes contre une barre ?",
+          "visualRows": [],
+          "choices": ["29 + 53", "34 + 42", "61 + 18"],
+          "answer": "29 + 53",
+          "correctFeedback": "Oui, avec les unités, 9 + 3 = 12. Tu peux faire 1 barre avec 10 cubes.",
+          "retryFeedback": "Dans chaque addition, mets ensemble les unités : ce sont les petits cubes. En as-tu au moins 10 ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ee8a99f8ec"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-8bc6976f51"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-82398f0dac"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-58b1c56c8a"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-dbd9ca4560"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-fb61eed4b2"
+            }
+          }
+        },
+        {
+          "prompt": "Dans quelle addition dois-tu échanger des cubes contre une barre ?",
+          "visualRows": [],
+          "choices": ["81 + 16", "43 + 54", "56 + 17"],
+          "answer": "56 + 17",
+          "correctFeedback": "Oui, avec les unités, 6 + 7 = 13. Tu peux faire 1 barre avec 10 cubes.",
+          "retryFeedback": "Dans chaque addition, mets ensemble les unités : ce sont les petits cubes. En as-tu au moins 10 ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ee8a99f8ec"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-5b3fc8ec1d"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-82398f0dac"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-d3b9f2e896"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-7347334fc4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-cc74817232"
+            }
+          }
+        },
+        {
+          "prompt": "Dans quelle addition dois-tu échanger des cubes contre une barre ?",
+          "visualRows": [],
+          "choices": ["22 + 67", "65 + 28", "75 + 23"],
+          "answer": "65 + 28",
+          "correctFeedback": "Oui, avec les unités, 5 + 8 = 13. Tu peux faire 1 barre avec 10 cubes.",
+          "retryFeedback": "Dans chaque addition, mets ensemble les unités : ce sont les petits cubes. En as-tu au moins 10 ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ee8a99f8ec"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-57db861065"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-82398f0dac"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-32bd27f176"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-7800be91fb"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-21556c77cc"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-ee8a99f8ec"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-a605c7a854"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-82398f0dac"
+        },
+        "choice-1": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-b6784175b3"
+        },
+        "choice-2": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-3185d95e4a"
+        },
+        "choice-3": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-2d0178a2e2"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde les barres et les cubes. Combien font 47 + 6 ?",
+      "visualRows": [],
+      "choices": ["43", "53", "413"],
+      "answer": "53",
+      "correctFeedback": "Oui, 47 + 6 = 53. Tu as échangé 10 cubes contre 1 barre.",
+      "retryFeedback": "Dans la rangée du bas, il y a 10 cubes, orange et bleus. Échange-les contre 1 barre. Puis compte les barres et les cubes.",
+      "picture": {
+        "art": "diagrams/blocs10-4-7-plus-0-6",
+        "description": "En orange, 4 barres et 7 cubes. En bleu, 6 cubes."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les barres et les cubes. Combien font 36 + 9 ?",
+          "visualRows": [],
+          "choices": ["45", "35", "46"],
+          "answer": "45",
+          "correctFeedback": "Oui, 36 + 9 = 45. Tu as échangé 10 cubes contre 1 barre.",
+          "retryFeedback": "Dans la rangée du bas, il y a 10 cubes, orange et bleus. Échange-les contre 1 barre. Puis compte les barres et les cubes.",
+          "picture": {
+            "art": "diagrams/blocs10-3-6-plus-0-9",
+            "description": "En orange, 3 barres et 6 cubes. En bleu, 9 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-95ba119e4c"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-cfcbd89c93"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-7942a35464"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-811786ad1a"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-9f14025af0"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-25fc0e7096"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les barres et les cubes. Combien font 58 + 4 ?",
+          "visualRows": [],
+          "choices": ["52", "512", "62"],
+          "answer": "62",
+          "correctFeedback": "Oui, 58 + 4 = 62. Tu as échangé 10 cubes contre 1 barre.",
+          "retryFeedback": "Dans la rangée du bas, il y a 10 cubes, orange et bleus. Échange-les contre 1 barre. Puis compte les barres et les cubes.",
+          "picture": {
+            "art": "diagrams/blocs10-5-8-plus-0-4",
+            "description": "En orange, 5 barres et 8 cubes. En bleu, 4 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-c8961f3175"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a71dc22380"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-7942a35464"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-41cfc0d1f2"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-94f8607915"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-81b8a03f97"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les barres et les cubes. Combien font 29 + 5 ?",
+          "visualRows": [],
+          "choices": ["24", "34", "33"],
+          "answer": "34",
+          "correctFeedback": "Oui, 29 + 5 = 34. Tu as échangé 10 cubes contre 1 barre.",
+          "retryFeedback": "Dans la rangée du bas, il y a 10 cubes, orange et bleus. Échange-les contre 1 barre. Puis compte les barres et les cubes.",
+          "picture": {
+            "art": "diagrams/blocs10-2-9-plus-0-5",
+            "description": "En orange, 2 barres et 9 cubes. En bleu, 5 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-c2a0afa4b7"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-b117424a57"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-7942a35464"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-c2356069e9"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-86e5014965"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-c6f3ac5794"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les barres et les cubes. Combien font 65 + 7 ?",
+          "visualRows": [],
+          "choices": ["72", "62", "612"],
+          "answer": "72",
+          "correctFeedback": "Oui, 65 + 7 = 72. Tu as échangé 10 cubes contre 1 barre.",
+          "retryFeedback": "Dans la rangée du bas, il y a 10 cubes, orange et bleus. Échange-les contre 1 barre. Puis compte les barres et les cubes.",
+          "picture": {
+            "art": "diagrams/blocs10-6-5-plus-0-7",
+            "description": "En orange, 6 barres et 5 cubes. En bleu, 7 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-f43af18252"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-82f9e8660f"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-7942a35464"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-8722616204"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-81b8a03f97"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-55f0124bb7"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-cb8dffb3eb"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-0397514554"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-7942a35464"
+        },
+        "choice-1": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-44cb730c42"
+        },
+        "choice-2": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-2858dcd105"
+        },
+        "choice-3": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-1c49f22f6d"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde les barres et les cubes. Combien font 28 + 15 ?",
+      "visualRows": [],
+      "choices": ["33", "43", "313"],
+      "answer": "43",
+      "correctFeedback": "Oui, 28 + 15 = 43. Tu as échangé 10 cubes contre 1 barre.",
+      "retryFeedback": "Échange les 10 cubes de la rangée du bas contre 1 barre. Compte toutes les barres, puis les cubes qui restent.",
+      "picture": {
+        "art": "diagrams/blocs10-2-8-plus-1-5",
+        "description": "En orange, 2 barres et 8 cubes. En bleu, 1 barre et 5 cubes."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les barres et les cubes. Combien font 37 + 26 ?",
+          "visualRows": [],
+          "choices": ["53", "63", "513"],
+          "answer": "63",
+          "correctFeedback": "Oui, 37 + 26 = 63. Tu as échangé 10 cubes contre 1 barre.",
+          "retryFeedback": "Échange les 10 cubes de la rangée du bas contre 1 barre. Compte toutes les barres, puis les cubes qui restent.",
+          "picture": {
+            "art": "diagrams/blocs10-3-7-plus-2-6",
+            "description": "En orange, 3 barres et 7 cubes. En bleu, 2 barres et 6 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-8a48ae1537"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-84c728c7f8"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-3b3e155fc8"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-2858dcd105"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-da4ea2a550"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-39700d452c"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les barres et les cubes. Combien font 46 + 38 ?",
+          "visualRows": [],
+          "choices": ["74", "714", "84"],
+          "answer": "84",
+          "correctFeedback": "Oui, 46 + 38 = 84. Tu as échangé 10 cubes contre 1 barre.",
+          "retryFeedback": "Échange les 10 cubes de la rangée du bas contre 1 barre. Compte toutes les barres, puis les cubes qui restent.",
+          "picture": {
+            "art": "diagrams/blocs10-4-6-plus-3-8",
+            "description": "En orange, 4 barres et 6 cubes. En bleu, 3 barres et 8 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-e3573015b2"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-3f596d5b7e"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-3b3e155fc8"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-eb624dbe56"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-c66bbe9d11"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-44c8031cb0"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les barres et les cubes. Combien font 19 + 54 ?",
+          "visualRows": [],
+          "choices": ["63", "613", "73"],
+          "answer": "73",
+          "correctFeedback": "Oui, 19 + 54 = 73. Tu as échangé 10 cubes contre 1 barre.",
+          "retryFeedback": "Échange les 10 cubes de la rangée du bas contre 1 barre. Compte toutes les barres, puis les cubes qui restent.",
+          "picture": {
+            "art": "diagrams/blocs10-1-9-plus-5-4",
+            "description": "En orange, 1 barre et 9 cubes. En bleu, 5 barres et 4 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-bcf76b70a8"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-838ed29f2c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-3b3e155fc8"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-da4ea2a550"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-7595dae9cd"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-96061e92f5"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les barres et les cubes. Combien font 27 + 45 ?",
+          "visualRows": [],
+          "choices": ["62", "72", "612"],
+          "answer": "72",
+          "correctFeedback": "Oui, 27 + 45 = 72. Tu as échangé 10 cubes contre 1 barre.",
+          "retryFeedback": "Échange les 10 cubes de la rangée du bas contre 1 barre. Compte toutes les barres, puis les cubes qui restent.",
+          "picture": {
+            "art": "diagrams/blocs10-2-7-plus-4-5",
+            "description": "En orange, 2 barres et 7 cubes. En bleu, 4 barres et 5 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-42970aa321"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-616a93a795"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-3b3e155fc8"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-81b8a03f97"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-8722616204"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-55f0124bb7"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-fcae5abdb2"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-63ae572963"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-3b3e155fc8"
+        },
+        "choice-1": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-c6f3ac5794"
+        },
+        "choice-2": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-44cb730c42"
+        },
+        "choice-3": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-8efbbe9bc1"
+        }
+      }
+    },
+    {
+      "prompt": "Combien font 38 + 5 ? Saute d’abord jusqu’à 40.",
+      "visualRows": [],
+      "choices": ["42", "33", "43"],
+      "answer": "43",
+      "correctFeedback": "Oui, 38 + 5 = 43. Tu as sauté jusqu’à 40, puis tu as ajouté 3.",
+      "retryFeedback": "Pose ton doigt sur 38 et saute jusqu’à 40. Puis fais l’autre saut, un pas à la fois.",
+      "picture": {
+        "art": "diagrams/droite-38-plus-5",
+        "description": "Une droite des nombres. Un saut part de 38 et avance de 2 jusqu’à 40. Un saut avance encore de 3 jusqu’à un point d’interrogation."
+      },
+      "variations": [
+        {
+          "prompt": "Combien font 27 + 6 ? Saute d’abord jusqu’à 30.",
+          "visualRows": [],
+          "choices": ["32", "33", "23"],
+          "answer": "33",
+          "correctFeedback": "Oui, 27 + 6 = 33. Tu as sauté jusqu’à 30, puis tu as ajouté 3.",
+          "retryFeedback": "Pose ton doigt sur 27 et saute jusqu’à 30. Puis fais l’autre saut, un pas à la fois.",
+          "picture": {
+            "art": "diagrams/droite-27-plus-6",
+            "description": "Une droite des nombres. Un saut part de 27 et avance de 3 jusqu’à 30. Un saut avance encore de 3 jusqu’à un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-b5cb7ac06a"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-d070df9dc1"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-163ff191f5"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-e29c9c180c"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-c6f3ac5794"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-535fa30d7e"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 56 + 7 ? Saute d’abord jusqu’à 60.",
+          "visualRows": [],
+          "choices": ["63", "64", "53"],
+          "answer": "63",
+          "correctFeedback": "Oui, 56 + 7 = 63. Tu as sauté jusqu’à 60, puis tu as ajouté 3.",
+          "retryFeedback": "Pose ton doigt sur 56 et saute jusqu’à 60. Puis fais l’autre saut, un pas à la fois.",
+          "picture": {
+            "art": "diagrams/droite-56-plus-7",
+            "description": "Une droite des nombres. Un saut part de 56 et avance de 4 jusqu’à 60. Un saut avance encore de 3 jusqu’à un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-94ad38e446"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-3e8dd610d9"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-26823bd3e4"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-da4ea2a550"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a68b412c42"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-2858dcd105"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 48 + 4 ? Saute d’abord jusqu’à 50.",
+          "visualRows": [],
+          "choices": ["51", "52", "42"],
+          "answer": "52",
+          "correctFeedback": "Oui, 48 + 4 = 52. Tu as sauté jusqu’à 50, puis tu as ajouté 2.",
+          "retryFeedback": "Pose ton doigt sur 48 et saute jusqu’à 50. Puis fais l’autre saut, un pas à la fois.",
+          "picture": {
+            "art": "diagrams/droite-48-plus-4",
+            "description": "Une droite des nombres. Un saut part de 48 et avance de 2 jusqu’à 50. Un saut avance encore de 2 jusqu’à un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-e450f781e8"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-3e17b6dbd0"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6313861ac7"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-031b4af519"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-41cfc0d1f2"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-73475cb40a"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 75 + 8 ? Saute d’abord jusqu’à 80.",
+          "visualRows": [],
+          "choices": ["84", "73", "83"],
+          "answer": "83",
+          "correctFeedback": "Oui, 75 + 8 = 83. Tu as sauté jusqu’à 80, puis tu as ajouté 3.",
+          "retryFeedback": "Pose ton doigt sur 75 et saute jusqu’à 80. Puis fais l’autre saut, un pas à la fois.",
+          "picture": {
+            "art": "diagrams/droite-75-plus-8",
+            "description": "Une droite des nombres. Un saut part de 75 et avance de 5 jusqu’à 80. Un saut avance encore de 3 jusqu’à un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-b17ab0ff53"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-1e7f986366"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ba84cb695b"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-44c8031cb0"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-96061e92f5"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-bbb965ab0c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-7d90c14c31"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-28e8220888"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-b7591361e4"
+        },
+        "choice-1": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-73475cb40a"
+        },
+        "choice-2": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-c6f3ac5794"
+        },
+        "choice-3": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-44cb730c42"
+        }
+      }
+    },
+    {
+      "prompt": "Tom a 4 barres et 13 cubes. Il écrit 413, mais c’est faux. Que doit-il faire ?",
+      "visualRows": [],
+      "choices": ["Ouvrir 1 barre", "Enlever 10 cubes", "Échanger 10 cubes"],
+      "answer": "Échanger 10 cubes",
+      "correctFeedback": "Oui, tu as choisi d’échanger 10 cubes contre 1 barre. On a 5 barres et 3 cubes : 53.",
+      "retryFeedback": "Il faut garder tous les cubes. Que peux-tu faire avec la rangée de 10 cubes, avant d’écrire le nombre ?",
+      "picture": {
+        "art": "diagrams/blocs10-4-13",
+        "description": "4 barres et 13 cubes."
+      },
+      "variations": [
+        {
+          "prompt": "Aïcha a 2 barres et 15 cubes. Elle écrit 215, mais c’est faux. Que doit-elle faire ?",
+          "visualRows": [],
+          "choices": [
+            "Échanger 10 cubes",
+            "Enlever 10 cubes",
+            "Ouvrir 1 barre"
+          ],
+          "answer": "Échanger 10 cubes",
+          "correctFeedback": "Oui, tu as choisi d’échanger 10 cubes contre 1 barre. On a 3 barres et 5 cubes : 35.",
+          "retryFeedback": "Il faut garder tous les cubes. Que peux-tu faire avec la rangée de 10 cubes, avant d’écrire le nombre ?",
+          "picture": {
+            "art": "diagrams/blocs10-2-15",
+            "description": "2 barres et 15 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-5085a04792"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-3d7006c9c9"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6d2548e7bc"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ca2608002b"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-cb903d2aa4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-10ea49e842"
+            }
+          }
+        },
+        {
+          "prompt": "Léo a 5 barres et 12 cubes. Il écrit 512, mais c’est faux. Que doit-il faire ?",
+          "visualRows": [],
+          "choices": [
+            "Enlever 10 cubes",
+            "Échanger 10 cubes",
+            "Ouvrir 1 barre"
+          ],
+          "answer": "Échanger 10 cubes",
+          "correctFeedback": "Oui, tu as choisi d’échanger 10 cubes contre 1 barre. On a 6 barres et 2 cubes : 62.",
+          "retryFeedback": "Il faut garder tous les cubes. Que peux-tu faire avec la rangée de 10 cubes, avant d’écrire le nombre ?",
+          "picture": {
+            "art": "diagrams/blocs10-5-12",
+            "description": "5 barres et 12 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-8c6847c19a"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6a18b2c2fe"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6d2548e7bc"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-cb903d2aa4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ca2608002b"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-10ea49e842"
+            }
+          }
+        },
+        {
+          "prompt": "Mei a 3 barres et 17 cubes. Elle écrit 317, mais c’est faux. Que doit-elle faire ?",
+          "visualRows": [],
+          "choices": [
+            "Échanger 10 cubes",
+            "Ouvrir 1 barre",
+            "Enlever 10 cubes"
+          ],
+          "answer": "Échanger 10 cubes",
+          "correctFeedback": "Oui, tu as choisi d’échanger 10 cubes contre 1 barre. On a 4 barres et 7 cubes : 47.",
+          "retryFeedback": "Il faut garder tous les cubes. Que peux-tu faire avec la rangée de 10 cubes, avant d’écrire le nombre ?",
+          "picture": {
+            "art": "diagrams/blocs10-3-17",
+            "description": "3 barres et 17 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-305d42f4ac"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-af835c7d7b"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6d2548e7bc"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ca2608002b"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-10ea49e842"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-cb903d2aa4"
+            }
+          }
+        },
+        {
+          "prompt": "Yanis a 6 barres et 14 cubes. Il écrit 614, mais c’est faux. Que doit-il faire ?",
+          "visualRows": [],
+          "choices": [
+            "Enlever 10 cubes",
+            "Ouvrir 1 barre",
+            "Échanger 10 cubes"
+          ],
+          "answer": "Échanger 10 cubes",
+          "correctFeedback": "Oui, tu as choisi d’échanger 10 cubes contre 1 barre. On a 7 barres et 4 cubes : 74.",
+          "retryFeedback": "Il faut garder tous les cubes. Que peux-tu faire avec la rangée de 10 cubes, avant d’écrire le nombre ?",
+          "picture": {
+            "art": "diagrams/blocs10-6-14",
+            "description": "6 barres et 14 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-8357c2ec43"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-f6c61f62f0"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6d2548e7bc"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-cb903d2aa4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-10ea49e842"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ca2608002b"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-d6bb71b0df"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-f96f99589d"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-6d2548e7bc"
+        },
+        "choice-1": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-10ea49e842"
+        },
+        "choice-2": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-cb903d2aa4"
+        },
+        "choice-3": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-ca2608002b"
+        }
+      }
+    },
+    {
+      "prompt": "32, c’est 3 barres et 2 cubes. Tu ouvres 1 barre. Qu’est-ce que tu as alors ?",
+      "visualRows": [],
+      "choices": [
+        "3 barres et 12 cubes",
+        "2 barres et 12 cubes",
+        "2 barres et 2 cubes"
+      ],
+      "answer": "2 barres et 12 cubes",
+      "correctFeedback": "Oui, 2 barres et 12 cubes. Tu as ouvert 1 barre : c’est toujours 32.",
+      "retryFeedback": "Cache 1 barre avec ton doigt : elle devient 10 petits cubes. Compte les autres barres. Puis ajoute ces 10 cubes aux petits cubes.",
+      "picture": {
+        "art": "diagrams/blocs10-3-2",
+        "description": "3 barres et 2 cubes."
+      },
+      "variations": [
+        {
+          "prompt": "45, c’est 4 barres et 5 cubes. Tu ouvres 1 barre. Qu’est-ce que tu as alors ?",
+          "visualRows": [],
+          "choices": [
+            "3 barres et 15 cubes",
+            "4 barres et 15 cubes",
+            "3 barres et 5 cubes"
+          ],
+          "answer": "3 barres et 15 cubes",
+          "correctFeedback": "Oui, 3 barres et 15 cubes. Tu as ouvert 1 barre : c’est toujours 45.",
+          "retryFeedback": "Cache 1 barre avec ton doigt : elle devient 10 petits cubes. Compte les autres barres. Puis ajoute ces 10 cubes aux petits cubes.",
+          "picture": {
+            "art": "diagrams/blocs10-4-5",
+            "description": "4 barres et 5 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-2459d9335d"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-e9650cc7a5"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ff9757aaed"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-56b4a300a2"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-8cafbf931a"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-0dcacb098d"
+            }
+          }
+        },
+        {
+          "prompt": "53, c’est 5 barres et 3 cubes. Tu ouvres 1 barre. Qu’est-ce que tu as alors ?",
+          "visualRows": [],
+          "choices": [
+            "5 barres et 13 cubes",
+            "4 barres et 3 cubes",
+            "4 barres et 13 cubes"
+          ],
+          "answer": "4 barres et 13 cubes",
+          "correctFeedback": "Oui, 4 barres et 13 cubes. Tu as ouvert 1 barre : c’est toujours 53.",
+          "retryFeedback": "Cache 1 barre avec ton doigt : elle devient 10 petits cubes. Compte les autres barres. Puis ajoute ces 10 cubes aux petits cubes.",
+          "picture": {
+            "art": "diagrams/blocs10-5-3",
+            "description": "5 barres et 3 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-af6aef40ef"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-de00666ec7"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ff9757aaed"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-7068f7cbfd"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-2ccf33cd02"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-0880c4a667"
+            }
+          }
+        },
+        {
+          "prompt": "61, c’est 6 barres et 1 cube. Tu ouvres 1 barre. Qu’est-ce que tu as alors ?",
+          "visualRows": [],
+          "choices": [
+            "6 barres et 11 cubes",
+            "5 barres et 11 cubes",
+            "5 barres et 1 cube"
+          ],
+          "answer": "5 barres et 11 cubes",
+          "correctFeedback": "Oui, 5 barres et 11 cubes. Tu as ouvert 1 barre : c’est toujours 61.",
+          "retryFeedback": "Cache 1 barre avec ton doigt : elle devient 10 petits cubes. Compte les autres barres. Puis ajoute ces 10 cubes aux petits cubes.",
+          "picture": {
+            "art": "diagrams/blocs10-6-1",
+            "description": "6 barres et 1 cube."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-681bd50347"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-5b942e187d"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ff9757aaed"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-e8955271dd"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-1bb3720014"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-05d376e20c"
+            }
+          }
+        },
+        {
+          "prompt": "74, c’est 7 barres et 4 cubes. Tu ouvres 1 barre. Qu’est-ce que tu as alors ?",
+          "visualRows": [],
+          "choices": [
+            "6 barres et 14 cubes",
+            "7 barres et 14 cubes",
+            "6 barres et 4 cubes"
+          ],
+          "answer": "6 barres et 14 cubes",
+          "correctFeedback": "Oui, 6 barres et 14 cubes. Tu as ouvert 1 barre : c’est toujours 74.",
+          "retryFeedback": "Cache 1 barre avec ton doigt : elle devient 10 petits cubes. Compte les autres barres. Puis ajoute ces 10 cubes aux petits cubes.",
+          "picture": {
+            "art": "diagrams/blocs10-7-4",
+            "description": "7 barres et 4 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-9b9cf4061f"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-9d8b0647a7"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ff9757aaed"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-1aaa815f25"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6e5aabf415"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-d746c193d0"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-1701d459cf"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-cbd60f8215"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-ff9757aaed"
+        },
+        "choice-1": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-32ba5cbd42"
+        },
+        "choice-2": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-4981e72b08"
+        },
+        "choice-3": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-3eeeda6cfb"
+        }
+      }
+    },
+    {
+      "prompt": "Dans quelle soustraction dois-tu ouvrir une barre ?",
+      "visualRows": [],
+      "choices": ["53 − 27", "68 − 25", "47 − 13"],
+      "answer": "53 − 27",
+      "correctFeedback": "Oui, pour 53 − 27, tu as 3 cubes et tu dois en enlever 7. Il faut ouvrir 1 barre.",
+      "retryFeedback": "Dans chaque soustraction, regarde les unités : les petits cubes. Où faut-il enlever plus de cubes que tu n’en as ?",
+      "variations": [
+        {
+          "prompt": "Dans quelle soustraction dois-tu ouvrir une barre ?",
+          "visualRows": [],
+          "choices": ["64 − 38", "79 − 46", "55 − 21"],
+          "answer": "64 − 38",
+          "correctFeedback": "Oui, pour 64 − 38, tu as 4 cubes et tu dois en enlever 8. Il faut ouvrir 1 barre.",
+          "retryFeedback": "Dans chaque soustraction, regarde les unités : les petits cubes. Où faut-il enlever plus de cubes que tu n’en as ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-55abed852e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-860197bc47"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6af30e43a2"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a7ab627328"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-bf82d492ca"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-50a40810ef"
+            }
+          }
+        },
+        {
+          "prompt": "Dans quelle soustraction dois-tu ouvrir une barre ?",
+          "visualRows": [],
+          "choices": ["86 − 34", "37 − 12", "41 − 15"],
+          "answer": "41 − 15",
+          "correctFeedback": "Oui, pour 41 − 15, tu as 1 cube et tu dois en enlever 5. Il faut ouvrir 1 barre.",
+          "retryFeedback": "Dans chaque soustraction, regarde les unités : les petits cubes. Où faut-il enlever plus de cubes que tu n’en as ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-55abed852e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-920c57dd66"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6af30e43a2"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-352c6e58bc"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-e518bf70d6"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-cdd18960c5"
+            }
+          }
+        },
+        {
+          "prompt": "Dans quelle soustraction dois-tu ouvrir une barre ?",
+          "visualRows": [],
+          "choices": ["72 − 46", "95 − 62", "58 − 16"],
+          "answer": "72 − 46",
+          "correctFeedback": "Oui, pour 72 − 46, tu as 2 cubes et tu dois en enlever 6. Il faut ouvrir 1 barre.",
+          "retryFeedback": "Dans chaque soustraction, regarde les unités : les petits cubes. Où faut-il enlever plus de cubes que tu n’en as ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-55abed852e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ef2b30ba8c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6af30e43a2"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-1fa6a1f2f0"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-5c74d8406c"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-1b087f8656"
+            }
+          }
+        },
+        {
+          "prompt": "Dans quelle soustraction dois-tu ouvrir une barre ?",
+          "visualRows": [],
+          "choices": ["49 − 31", "76 − 43", "85 − 29"],
+          "answer": "85 − 29",
+          "correctFeedback": "Oui, pour 85 − 29, tu as 5 cubes et tu dois en enlever 9. Il faut ouvrir 1 barre.",
+          "retryFeedback": "Dans chaque soustraction, regarde les unités : les petits cubes. Où faut-il enlever plus de cubes que tu n’en as ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-55abed852e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-1df171ea63"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6af30e43a2"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-cf081fb187"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-09ab51bdbc"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-bea30671dc"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-55abed852e"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-406cd220c6"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-6af30e43a2"
+        },
+        "choice-1": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-f6cea21b80"
+        },
+        "choice-2": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-288a4a6188"
+        },
+        "choice-3": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-b6d05ad34d"
+        }
+      }
+    },
+    {
+      "prompt": "Calcule 43 − 17. Une barre est déjà ouverte. Combien reste-t-il ?",
+      "visualRows": [],
+      "choices": ["26", "34", "36"],
+      "answer": "26",
+      "correctFeedback": "Oui, 43 − 17 = 26. Tu as compté les barres et les cubes qui restent.",
+      "retryFeedback": "Compte les barres qui n’ont pas de croix. Puis compte les petits cubes qui n’ont pas de croix.",
+      "picture": {
+        "art": "diagrams/blocs10-3-13-croix-1-7",
+        "description": "3 barres et 13 cubes. 1 barre et 7 cubes ont une croix."
+      },
+      "variations": [
+        {
+          "prompt": "Calcule 52 − 24. Une barre est déjà ouverte. Combien reste-t-il ?",
+          "visualRows": [],
+          "choices": ["32", "38", "28"],
+          "answer": "28",
+          "correctFeedback": "Oui, 52 − 24 = 28. Tu as compté les barres et les cubes qui restent.",
+          "retryFeedback": "Compte les barres qui n’ont pas de croix. Puis compte les petits cubes qui n’ont pas de croix.",
+          "picture": {
+            "art": "diagrams/blocs10-4-12-croix-2-4",
+            "description": "4 barres et 12 cubes. 2 barres et 4 cubes ont une croix."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-9e47662e8d"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-aa75e94171"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-f15f409232"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-e29c9c180c"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-aea92132c4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-59e19706d5"
+            }
+          }
+        },
+        {
+          "prompt": "Calcule 65 − 36. Une barre est déjà ouverte. Combien reste-t-il ?",
+          "visualRows": [],
+          "choices": ["31", "29", "39"],
+          "answer": "29",
+          "correctFeedback": "Oui, 65 − 36 = 29. Tu as compté les barres et les cubes qui restent.",
+          "retryFeedback": "Compte les barres qui n’ont pas de croix. Puis compte les petits cubes qui n’ont pas de croix.",
+          "picture": {
+            "art": "diagrams/blocs10-5-15-croix-3-6",
+            "description": "5 barres et 15 cubes. 3 barres et 6 cubes ont une croix."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-79bf2fc561"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-637f52a274"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-f15f409232"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-eb1e33e8a8"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-35135aaa6c"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-0b918943df"
+            }
+          }
+        },
+        {
+          "prompt": "Calcule 81 − 54. Une barre est déjà ouverte. Combien reste-t-il ?",
+          "visualRows": [],
+          "choices": ["33", "37", "27"],
+          "answer": "27",
+          "correctFeedback": "Oui, 81 − 54 = 27. Tu as compté les barres et les cubes qui restent.",
+          "retryFeedback": "Compte les barres qui n’ont pas de croix. Puis compte les petits cubes qui n’ont pas de croix.",
+          "picture": {
+            "art": "diagrams/blocs10-7-11-croix-5-4",
+            "description": "7 barres et 11 cubes. 5 barres et 4 cubes ont une croix."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-5ccc008885"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-1628e76156"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-f15f409232"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-c6f3ac5794"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-7a61b53701"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-670671cd97"
+            }
+          }
+        },
+        {
+          "prompt": "Calcule 34 − 15. Une barre est déjà ouverte. Combien reste-t-il ?",
+          "visualRows": [],
+          "choices": ["19", "21", "29"],
+          "answer": "19",
+          "correctFeedback": "Oui, 34 − 15 = 19. Tu as compté les barres et les cubes qui restent.",
+          "retryFeedback": "Compte les barres qui n’ont pas de croix. Puis compte les petits cubes qui n’ont pas de croix.",
+          "picture": {
+            "art": "diagrams/blocs10-2-14-croix-1-5",
+            "description": "2 barres et 14 cubes. 1 barre et 5 cubes ont une croix."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-04b671a125"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-50e8689e86"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-f15f409232"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-9400f1b21c"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6f4b661212"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-35135aaa6c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-08dc0bc0bc"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-c8a643960e"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-f15f409232"
+        },
+        "choice-1": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-5f9c4ab08c"
+        },
+        "choice-2": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-86e5014965"
+        },
+        "choice-3": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-76a50887d8"
+        }
+      }
+    },
+    {
+      "prompt": "Combien font 42 − 5 ? Recule d’abord jusqu’à 40.",
+      "visualRows": [],
+      "choices": ["38", "43", "37"],
+      "answer": "37",
+      "correctFeedback": "Oui, 42 − 5 = 37. Tu as reculé jusqu’à 40, puis tu as enlevé 3.",
+      "retryFeedback": "Pose ton doigt sur 42 et recule jusqu’à 40. Puis fais l’autre saut, un pas à la fois.",
+      "picture": {
+        "art": "diagrams/droite-42-moins-5",
+        "description": "Une droite des nombres. Un saut part de 42 et recule de 2 jusqu’à 40. Un saut recule encore de 3 jusqu’à un point d’interrogation."
+      },
+      "variations": [
+        {
+          "prompt": "Combien font 53 − 6 ? Recule d’abord jusqu’à 50.",
+          "visualRows": [],
+          "choices": ["47", "48", "57"],
+          "answer": "47",
+          "correctFeedback": "Oui, 53 − 6 = 47. Tu as reculé jusqu’à 50, puis tu as enlevé 3.",
+          "retryFeedback": "Pose ton doigt sur 53 et recule jusqu’à 50. Puis fais l’autre saut, un pas à la fois.",
+          "picture": {
+            "art": "diagrams/droite-53-moins-6",
+            "description": "Une droite des nombres. Un saut part de 53 et recule de 3 jusqu’à 50. Un saut recule encore de 3 jusqu’à un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-24a074aae3"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-06a9d1d588"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-c5dc6b86a9"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-31489056e0"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-98010bd927"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-c837649cce"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 64 − 7 ? Recule d’abord jusqu’à 60.",
+          "visualRows": [],
+          "choices": ["58", "57", "63"],
+          "answer": "57",
+          "correctFeedback": "Oui, 64 − 7 = 57. Tu as reculé jusqu’à 60, puis tu as enlevé 3.",
+          "retryFeedback": "Pose ton doigt sur 64 et recule jusqu’à 60. Puis fais l’autre saut, un pas à la fois.",
+          "picture": {
+            "art": "diagrams/droite-64-moins-7",
+            "description": "Une droite des nombres. Un saut part de 64 et recule de 4 jusqu’à 60. Un saut recule encore de 3 jusqu’à un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-f004ed3287"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-69522df764"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-b0323a31c2"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-6208ef0f77"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-c837649cce"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-da4ea2a550"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 35 − 8 ? Recule d’abord jusqu’à 30.",
+          "visualRows": [],
+          "choices": ["27", "28", "33"],
+          "answer": "27",
+          "correctFeedback": "Oui, 35 − 8 = 27. Tu as reculé jusqu’à 30, puis tu as enlevé 3.",
+          "retryFeedback": "Pose ton doigt sur 35 et recule jusqu’à 30. Puis fais l’autre saut, un pas à la fois.",
+          "picture": {
+            "art": "diagrams/droite-35-moins-8",
+            "description": "Une droite des nombres. Un saut part de 35 et recule de 5 jusqu’à 30. Un saut recule encore de 3 jusqu’à un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-60e73c14de"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-539c13a913"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-deaa6b7821"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-670671cd97"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-59e19706d5"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-c6f3ac5794"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 76 − 9 ? Recule d’abord jusqu’à 70.",
+          "visualRows": [],
+          "choices": ["68", "73", "67"],
+          "answer": "67",
+          "correctFeedback": "Oui, 76 − 9 = 67. Tu as reculé jusqu’à 70, puis tu as enlevé 3.",
+          "retryFeedback": "Pose ton doigt sur 76 et recule jusqu’à 70. Puis fais l’autre saut, un pas à la fois.",
+          "picture": {
+            "art": "diagrams/droite-76-moins-9",
+            "description": "Une droite des nombres. Un saut part de 76 et recule de 6 jusqu’à 70. Un saut recule encore de 3 jusqu’à un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-fcfaa4a129"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-35c1635693"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-3b0a1be7f3"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a21855da08"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-96061e92f5"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-49d180ecf5"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-594d630c07"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-13a8de28fb"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-4955bfcb85"
+        },
+        "choice-1": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-aea92132c4"
+        },
+        "choice-2": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-44cb730c42"
+        },
+        "choice-3": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-7a61b53701"
+        }
+      }
+    },
+    {
+      "prompt": "Nour a 26 cubes. Elle reçoit encore 17 cubes. Combien de cubes a-t-elle en tout ?",
+      "visualRows": [],
+      "choices": ["33", "43", "313"],
+      "answer": "43",
+      "correctFeedback": "Oui, 26 + 17 = 43. Tu as échangé 10 cubes contre 1 barre.",
+      "retryFeedback": "Mets ensemble les petits cubes orange et bleus. Échange 10 cubes contre 1 barre. Puis compte les barres et les cubes.",
+      "picture": {
+        "art": "diagrams/blocs10-2-6-plus-1-7",
+        "description": "En orange, 2 barres et 6 cubes. En bleu, 1 barre et 7 cubes."
+      },
+      "variations": [
+        {
+          "prompt": "Diego pose 35 cubes. Puis il pose encore 28 cubes. Combien de cubes pose-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["63", "53", "513"],
+          "answer": "63",
+          "correctFeedback": "Oui, 35 + 28 = 63. Tu as échangé 10 cubes contre 1 barre.",
+          "retryFeedback": "Mets ensemble les petits cubes orange et bleus. Échange 10 cubes contre 1 barre. Puis compte les barres et les cubes.",
+          "picture": {
+            "art": "diagrams/blocs10-3-5-plus-2-8",
+            "description": "En orange, 3 barres et 5 cubes. En bleu, 2 barres et 8 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-bfcaed2418"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ef4ae54ecc"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a630bac753"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-da4ea2a550"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-2858dcd105"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-39700d452c"
+            }
+          }
+        },
+        {
+          "prompt": "Lina a 48 cubes dans une boite et 14 cubes dans un sac. Combien en a-t-elle en tout ?",
+          "visualRows": [],
+          "choices": ["52", "512", "62"],
+          "answer": "62",
+          "correctFeedback": "Oui, 48 + 14 = 62. Tu as échangé 10 cubes contre 1 barre.",
+          "retryFeedback": "Mets ensemble les petits cubes orange et bleus. Échange 10 cubes contre 1 barre. Puis compte les barres et les cubes.",
+          "picture": {
+            "art": "diagrams/blocs10-4-8-plus-1-4",
+            "description": "En orange, 4 barres et 8 cubes. En bleu, 1 barre et 4 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-9b70ae1ecb"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-ad3eb725d1"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a630bac753"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-41cfc0d1f2"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-94f8607915"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-81b8a03f97"
+            }
+          }
+        },
+        {
+          "prompt": "Kenji a 42 cubes. Il donne 18 cubes à un ami. Combien de cubes reste-t-il ?",
+          "visualRows": [],
+          "choices": ["36", "24", "34"],
+          "answer": "24",
+          "correctFeedback": "Oui, 42 − 18 = 24. Tu as ouvert 1 barre avant d’enlever les cubes.",
+          "retryFeedback": "Tu as 2 cubes et tu dois en enlever 8. Ouvre d’abord 1 barre, puis enlève les cubes et les barres.",
+          "picture": {
+            "art": "diagrams/blocs10-4-2",
+            "description": "4 barres et 2 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-85661ed9c9"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-51827d3a3e"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-4aff98832f"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-76a50887d8"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-c2356069e9"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-86e5014965"
+            }
+          }
+        },
+        {
+          "prompt": "Amara a 51 cubes. Elle enlève 26 cubes de sa tour. Combien de cubes reste-t-il ?",
+          "visualRows": [],
+          "choices": ["25", "35", "77"],
+          "answer": "25",
+          "correctFeedback": "Oui, 51 − 26 = 25. Tu as ouvert 1 barre avant d’enlever les cubes.",
+          "retryFeedback": "Tu as 1 cube et tu dois en enlever 6. Ouvre d’abord 1 barre, puis enlève les cubes et les barres.",
+          "picture": {
+            "art": "diagrams/blocs10-5-1",
+            "description": "5 barres et 1 cube."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-66ba52b024"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-f2623b5556"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-5a04e23862"
+            },
+            "choice-1": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-b7a56873cd"
+            },
+            "choice-2": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-9f14025af0"
+            },
+            "choice-3": {
+              "clip": "game-calcul-4-on-echange-une-dizaine-clip-a88a7902cb"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-a03eb51d39"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-d6fddbf1cc"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-a630bac753"
+        },
+        "choice-1": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-c6f3ac5794"
+        },
+        "choice-2": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-44cb730c42"
+        },
+        "choice-3": {
+          "clip": "game-calcul-4-on-echange-une-dizaine-clip-8efbbe9bc1"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-calcul-4-on-echange-une-dizaine-clip-39b53dea5e"
+    }
+  }
+}

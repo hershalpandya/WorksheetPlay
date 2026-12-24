@@ -1,0 +1,1976 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "calcul-3-dizaines-et-unites",
+  "revision": 1,
+  "year": "P2",
+  "type": "tap-to-choose",
+  "title": "Calcul 3 : dizaines et unités",
+  "objective": "Comprendre les dizaines et les unités, puis calculer jusqu’à 100.",
+  "instructions": "Un petit cube vaut 1 unité. Une barre de 10 cubes vaut 1 dizaine. Dans un tableau, D veut dire dizaines. U veut dire unités. Un bond, c’est un saut. Compte d’abord les barres. Touche la bonne réponse.",
+  "workedExample": "Exemple : 2 barres et 9 cubes, c’est 2 dizaines et 9 unités. On écrit 29.",
+  "completionMessage": "Bravo, tu as calculé avec des dizaines et des unités.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 10,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["addition-subtraction"]
+    }
+  ],
+  "story": {
+    "intro": "Je range des cubes par 10. Aide-moi à calculer avec les barres et les cubes.",
+    "ending": "Nous avons rangé les cubes par 10. Puis nous avons calculé."
+  },
+  "questions": [
+    {
+      "prompt": "Qu’est-ce que les barres et les petits cubes montrent ?",
+      "visualRows": [],
+      "choices": [
+        "4 dizaines et 3 unités",
+        "3 dizaines et 5 unités",
+        "3 dizaines et 4 unités"
+      ],
+      "answer": "3 dizaines et 4 unités",
+      "correctFeedback": "Oui, 3 dizaines et 4 unités. Tu as compté les barres, puis les petits cubes.",
+      "retryFeedback": "Compte d’abord les barres, ce sont les dizaines. Puis compte les petits cubes, ce sont les unités.",
+      "picture": {
+        "art": "diagrams/blocs-3b-4c",
+        "description": "3 barres et 4 cubes."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les barres et les cubes. Combien de dizaines et d’unités vois-tu ?",
+          "visualRows": [],
+          "choices": [
+            "5 dizaines et 3 unités",
+            "5 dizaines et 2 unités",
+            "2 dizaines et 5 unités"
+          ],
+          "answer": "5 dizaines et 2 unités",
+          "correctFeedback": "Oui, 5 dizaines et 2 unités. Tu as compté les barres, puis les petits cubes.",
+          "retryFeedback": "Compte d’abord les barres, ce sont les dizaines. Puis compte les petits cubes, ce sont les unités.",
+          "picture": {
+            "art": "diagrams/blocs-5b-2c",
+            "description": "5 barres et 2 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-ecab990250"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-20f17a483a"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-a4c24fbc15"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-fbf2a4c379"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-a0d974e4fe"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7f91f181ff"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle réponse va avec les barres et les cubes ?",
+          "visualRows": [],
+          "choices": [
+            "2 dizaines et 6 unités",
+            "2 dizaines et 7 unités",
+            "6 dizaines et 2 unités"
+          ],
+          "answer": "2 dizaines et 6 unités",
+          "correctFeedback": "Oui, 2 dizaines et 6 unités. Tu as compté les barres, puis les petits cubes.",
+          "retryFeedback": "Compte d’abord les barres, ce sont les dizaines. Puis compte les petits cubes, ce sont les unités.",
+          "picture": {
+            "art": "diagrams/blocs-2b-6c",
+            "description": "2 barres et 6 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-308cdb82a9"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-017d457410"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-a4c24fbc15"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-9a65bcd0b0"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-6c69e3fe59"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-13f08c1bba"
+            }
+          }
+        },
+        {
+          "prompt": "Compte les barres puis les cubes. Qu’est-ce que tu trouves ?",
+          "visualRows": [],
+          "choices": [
+            "4 dizaines et 4 unités",
+            "4 dizaines et 3 unités",
+            "3 dizaines et 4 unités"
+          ],
+          "answer": "4 dizaines et 3 unités",
+          "correctFeedback": "Oui, 4 dizaines et 3 unités. Tu as compté les barres, puis les petits cubes.",
+          "retryFeedback": "Compte d’abord les barres, ce sont les dizaines. Puis compte les petits cubes, ce sont les unités.",
+          "picture": {
+            "art": "diagrams/blocs-4b-3c",
+            "description": "4 barres et 3 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-cd714adeb1"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-02575494d4"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-a4c24fbc15"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-364220f853"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-08ec0e4ef6"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-ebd6ff4756"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde bien. Combien y a-t-il de dizaines et d’unités ?",
+          "visualRows": [],
+          "choices": [
+            "6 dizaines et 1 unité",
+            "1 dizaine et 6 unités",
+            "6 dizaines et 2 unités"
+          ],
+          "answer": "6 dizaines et 1 unité",
+          "correctFeedback": "Oui, 6 dizaines et 1 unité. Tu as compté les barres, puis les petits cubes.",
+          "retryFeedback": "Compte d’abord les barres, ce sont les dizaines. Puis compte les petits cubes, ce sont les unités.",
+          "picture": {
+            "art": "diagrams/blocs-6b-1c",
+            "description": "6 barres et 1 cube."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-1347985b51"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-f01036af19"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-a4c24fbc15"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-6db66f9702"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-08018ecdba"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-13f08c1bba"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-5092a085af"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-0f80f87360"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-a4c24fbc15"
+        },
+        "choice-1": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-08ec0e4ef6"
+        },
+        "choice-2": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-a22902fc20"
+        },
+        "choice-3": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-ebd6ff4756"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre montrent les barres et les cubes ?",
+      "visualRows": [],
+      "choices": ["47", "74", "11"],
+      "answer": "47",
+      "correctFeedback": "Oui, c’est 47. Tu as compté 4 barres de 10, puis 7 cubes.",
+      "retryFeedback": "Compte les barres de 10 en 10. Puis continue avec les petits cubes, un par un.",
+      "picture": {
+        "art": "diagrams/blocs-4b-7c",
+        "description": "4 barres et 7 cubes."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les barres et les cubes. Quel est ce nombre ?",
+          "visualRows": [],
+          "choices": ["7", "52", "25"],
+          "answer": "25",
+          "correctFeedback": "Oui, c’est 25. Tu as compté 2 barres de 10, puis 5 cubes.",
+          "retryFeedback": "Compte les barres de 10 en 10. Puis continue avec les petits cubes, un par un.",
+          "picture": {
+            "art": "diagrams/blocs-2b-5c",
+            "description": "2 barres et 5 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-784c6fd1fb"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-3f4e71ba7d"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-166a94f4d3"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-41cfc0d1f2"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-b7a56873cd"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre vois-tu avec ces barres et ces petits cubes ?",
+          "visualRows": [],
+          "choices": ["35", "53", "8"],
+          "answer": "53",
+          "correctFeedback": "Oui, c’est 53. Tu as compté 5 barres de 10, puis 3 cubes.",
+          "retryFeedback": "Compte les barres de 10 en 10. Puis continue avec les petits cubes, un par un.",
+          "picture": {
+            "art": "diagrams/blocs-5b-3c",
+            "description": "5 barres et 3 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-39bee94cd9"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-b293533398"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-166a94f4d3"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-9f14025af0"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2858dcd105"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2c624232cd"
+            }
+          }
+        },
+        {
+          "prompt": "Compte les dizaines et les unités. Quel nombre trouves-tu ?",
+          "visualRows": [],
+          "choices": ["62", "26", "8"],
+          "answer": "62",
+          "correctFeedback": "Oui, c’est 62. Tu as compté 6 barres de 10, puis 2 cubes.",
+          "retryFeedback": "Compte les barres de 10 en 10. Puis continue avec les petits cubes, un par un.",
+          "picture": {
+            "art": "diagrams/blocs-6b-2c",
+            "description": "6 barres et 2 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-45428a59d6"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-11a4856870"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-166a94f4d3"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-81b8a03f97"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-5f9c4ab08c"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2c624232cd"
+            }
+          }
+        },
+        {
+          "prompt": "Les barres et les cubes font quel nombre ?",
+          "visualRows": [],
+          "choices": ["11", "83", "38"],
+          "answer": "38",
+          "correctFeedback": "Oui, c’est 38. Tu as compté 3 barres de 10, puis 8 cubes.",
+          "retryFeedback": "Compte les barres de 10 en 10. Puis continue avec les petits cubes, un par un.",
+          "picture": {
+            "art": "diagrams/blocs-3b-8c",
+            "description": "3 barres et 8 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-9f11fe80a1"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-5a2487d94c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-166a94f4d3"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-4fc82b26ae"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-bbb965ab0c"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-aea92132c4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-425b1be6a1"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-9358eab999"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-166a94f4d3"
+        },
+        "choice-1": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-31489056e0"
+        },
+        "choice-2": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-eb624dbe56"
+        },
+        "choice-3": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-4fc82b26ae"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre a 6 dizaines et 8 unités ?",
+      "visualRows": [],
+      "choices": ["86", "14", "68"],
+      "answer": "68",
+      "correctFeedback": "Oui, c’est 68. Tu as mis les dizaines à gauche et les unités à droite.",
+      "retryFeedback": "Imagine les barres, puis les petits cubes. Cherche le nombre avec les dizaines à gauche et les unités à droite.",
+      "variations": [
+        {
+          "prompt": "Tu as 7 dizaines et 2 unités. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["9", "72", "27"],
+          "answer": "72",
+          "correctFeedback": "Oui, c’est 72. Tu as mis les dizaines à gauche et les unités à droite.",
+          "retryFeedback": "Imagine les barres, puis les petits cubes. Cherche le nombre avec les dizaines à gauche et les unités à droite.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-f5c4476f1e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-ac43d93f93"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2b4e84823c"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-19581e27de"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8722616204"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-670671cd97"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre fais-tu avec 4 dizaines et 5 unités ?",
+          "visualRows": [],
+          "choices": ["9", "54", "45"],
+          "answer": "45",
+          "correctFeedback": "Oui, c’est 45. Tu as mis les dizaines à gauche et les unités à droite.",
+          "retryFeedback": "Imagine les barres, puis les petits cubes. Cherche le nombre avec les dizaines à gauche et les unités à droite.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7430a04fd9"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-d322a188e2"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2b4e84823c"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-19581e27de"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2fca346db6"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-811786ad1a"
+            }
+          }
+        },
+        {
+          "prompt": "Avec 9 dizaines et 3 unités, quel nombre obtiens-tu ?",
+          "visualRows": [],
+          "choices": ["39", "93", "12"],
+          "answer": "93",
+          "correctFeedback": "Oui, c’est 93. Tu as mis les dizaines à gauche et les unités à droite.",
+          "retryFeedback": "Imagine les barres, puis les petits cubes. Cherche le nombre avec les dizaines à gauche et les unités à droite.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-82b97d021d"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-68737c5350"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2b4e84823c"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-0b918943df"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-6e4001871c"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-6b51d431df"
+            }
+          }
+        },
+        {
+          "prompt": "8 dizaines et 7 unités, cela fait quel nombre ?",
+          "visualRows": [],
+          "choices": ["78", "15", "87"],
+          "answer": "87",
+          "correctFeedback": "Oui, c’est 87. Tu as mis les dizaines à gauche et les unités à droite.",
+          "retryFeedback": "Imagine les barres, puis les petits cubes. Cherche le nombre avec les dizaines à gauche et les unités à droite.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-ecdb20e81a"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-33acbd5f70"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2b4e84823c"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-349c41201b"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-e629fa6598"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-bdd2d3af3a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-602c4096b5"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-be866b0c0d"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-2b4e84823c"
+        },
+        "choice-1": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-434c9b5ae5"
+        },
+        "choice-2": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-8527a891e2"
+        },
+        "choice-3": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-a21855da08"
+        }
+      }
+    },
+    {
+      "prompt": "Voici 6 barres et aucun cube. Quel nombre est-ce ?",
+      "visualRows": [],
+      "choices": ["6", "60", "66"],
+      "answer": "60",
+      "correctFeedback": "Oui, c’est 60. Tu as compté 6 dizaines, avec 0 unité.",
+      "retryFeedback": "Compte les barres de 10 en 10. Cherche le nombre qui a des dizaines et pas d’unités.",
+      "picture": {
+        "art": "diagrams/blocs-6b-0c",
+        "description": "6 barres, aucun cube."
+      },
+      "variations": [
+        {
+          "prompt": "Il y a 4 dizaines et 0 unité. Quel est ce nombre ?",
+          "visualRows": [],
+          "choices": ["14", "4", "40"],
+          "answer": "40",
+          "correctFeedback": "Oui, c’est 40. Tu as compté 4 dizaines, avec 0 unité.",
+          "retryFeedback": "Compte les barres de 10 en 10. Cherche le nombre qui a des dizaines et pas d’unités.",
+          "picture": {
+            "art": "diagrams/blocs-4b-0c",
+            "description": "4 barres, aucun cube."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-74ee86b42b"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-b31dfa061a"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-97aaa8b73d"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8527a891e2"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-4b227777d4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-d59eced1de"
+            }
+          }
+        },
+        {
+          "prompt": "Tu vois 7 barres de 10 et aucun petit cube. Quel nombre font-elles ?",
+          "visualRows": [],
+          "choices": ["7", "17", "70"],
+          "answer": "70",
+          "correctFeedback": "Oui, c’est 70. Tu as compté 7 dizaines, avec 0 unité.",
+          "retryFeedback": "Compte les barres de 10 en 10. Cherche le nombre qui a des dizaines et pas d’unités.",
+          "picture": {
+            "art": "diagrams/blocs-7b-0c",
+            "description": "7 barres, aucun cube."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-45e7f4b507"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-3027eceb7d"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-97aaa8b73d"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-4523540f15"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-ff5a1ae012"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre a 8 dizaines et 0 unité ?",
+          "visualRows": [],
+          "choices": ["80", "18", "8"],
+          "answer": "80",
+          "correctFeedback": "Oui, c’est 80. Tu as compté 8 dizaines, avec 0 unité.",
+          "retryFeedback": "Compte les barres de 10 en 10. Cherche le nombre qui a des dizaines et pas d’unités.",
+          "picture": {
+            "art": "diagrams/blocs-8b-0c",
+            "description": "8 barres, aucun cube."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-f2de46422e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-d053fd6e66"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-97aaa8b73d"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-48449a14a4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-4ec9599fc2"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2c624232cd"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les 5 barres. Il n’y a aucun petit cube. Quel nombre vois-tu ?",
+          "visualRows": [],
+          "choices": ["55", "5", "50"],
+          "answer": "50",
+          "correctFeedback": "Oui, c’est 50. Tu as compté 5 dizaines, avec 0 unité.",
+          "retryFeedback": "Compte les barres de 10 en 10. Cherche le nombre qui a des dizaines et pas d’unités.",
+          "picture": {
+            "art": "diagrams/blocs-5b-0c",
+            "description": "5 barres, aucun cube."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-4b13795019"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-d23ef84e41"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-97aaa8b73d"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-02d20bbd7e"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-ef2d127de3"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-1a6562590e"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-d5fc12f7f7"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-5aeab11ed8"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-97aaa8b73d"
+        },
+        "choice-1": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-e7f6c01177"
+        },
+        "choice-2": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-39fa9ec190"
+        },
+        "choice-3": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-3ada92f28b"
+        }
+      }
+    },
+    {
+      "prompt": "Dans le nombre 52, combien vaut le chiffre 5 ?",
+      "visualRows": [],
+      "choices": ["50", "5", "2"],
+      "answer": "50",
+      "correctFeedback": "Oui, le chiffre 5 vaut 50. Il est dans la colonne des dizaines.",
+      "retryFeedback": "Ce chiffre compte des dizaines. Imagine ses barres de 10, puis compte de 10 en 10.",
+      "picture": {
+        "art": "diagrams/tableau-du-5-2",
+        "description": "Un tableau : 5 sous D et 2 sous U."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde le tableau du nombre 74. Le chiffre 7 vaut combien ?",
+          "visualRows": [],
+          "choices": ["4", "70", "7"],
+          "answer": "70",
+          "correctFeedback": "Oui, le chiffre 7 vaut 70. Il est dans la colonne des dizaines.",
+          "retryFeedback": "Ce chiffre compte des dizaines. Imagine ses barres de 10, puis compte de 10 en 10.",
+          "picture": {
+            "art": "diagrams/tableau-du-7-4",
+            "description": "Un tableau : 7 sous D et 4 sous U."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7b103bd35b"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-e659586193"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-018918a1fc"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-4b227777d4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-ff5a1ae012"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7902699be4"
+            }
+          }
+        },
+        {
+          "prompt": "Le nombre 36 est dans le tableau. Que vaut son chiffre 3 ?",
+          "visualRows": [],
+          "choices": ["3", "6", "30"],
+          "answer": "30",
+          "correctFeedback": "Oui, le chiffre 3 vaut 30. Il est dans la colonne des dizaines.",
+          "retryFeedback": "Ce chiffre compte des dizaines. Imagine ses barres de 10, puis compte de 10 en 10.",
+          "picture": {
+            "art": "diagrams/tableau-du-3-6",
+            "description": "Un tableau : 3 sous D et 6 sous U."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-46fd28c658"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-c13c60cfac"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-018918a1fc"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-4e07408562"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-e7f6c01177"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-624b60c58c"
+            }
+          }
+        },
+        {
+          "prompt": "Combien vaut le chiffre 9 dans 95 ?",
+          "visualRows": [],
+          "choices": ["9", "90", "5"],
+          "answer": "90",
+          "correctFeedback": "Oui, le chiffre 9 vaut 90. Il est dans la colonne des dizaines.",
+          "retryFeedback": "Ce chiffre compte des dizaines. Imagine ses barres de 10, puis compte de 10 en 10.",
+          "picture": {
+            "art": "diagrams/tableau-du-9-5",
+            "description": "Un tableau : 9 sous D et 5 sous U."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-f77a29a99b"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-b43f3772c3"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-018918a1fc"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-19581e27de"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-69f59c273b"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-ef2d127de3"
+            }
+          }
+        },
+        {
+          "prompt": "Dans 81, le chiffre 8 vaut combien ?",
+          "visualRows": [],
+          "choices": ["80", "1", "8"],
+          "answer": "80",
+          "correctFeedback": "Oui, le chiffre 8 vaut 80. Il est dans la colonne des dizaines.",
+          "retryFeedback": "Ce chiffre compte des dizaines. Imagine ses barres de 10, puis compte de 10 en 10.",
+          "picture": {
+            "art": "diagrams/tableau-du-8-1",
+            "description": "Un tableau : 8 sous D et 1 sous U."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-bc018d5740"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-3fe7e27255"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-018918a1fc"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-48449a14a4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-6b86b273ff"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2c624232cd"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-eb71bf2e35"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-d9172abbfd"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-018918a1fc"
+        },
+        "choice-1": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-1a6562590e"
+        },
+        "choice-2": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-ef2d127de3"
+        },
+        "choice-3": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-d4735e3a26"
+        }
+      }
+    },
+    {
+      "prompt": "Calcule 30 + 20 avec les barres. Combien cela fait-il ?",
+      "visualRows": [],
+      "choices": ["10", "5", "50"],
+      "answer": "50",
+      "correctFeedback": "Oui, 30 + 20 = 50. Tu as compté les barres de 10 en 10.",
+      "retryFeedback": "Compte toutes les barres, des deux couleurs, de 10 en 10.",
+      "picture": {
+        "art": "diagrams/blocs-3b-0c-plus-2b-0c",
+        "description": "3 barres d’une couleur et 2 barres d’une autre couleur."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les barres des deux couleurs. Combien font 40 + 30 ?",
+          "visualRows": [],
+          "choices": ["70", "7", "10"],
+          "answer": "70",
+          "correctFeedback": "Oui, 40 + 30 = 70. Tu as compté les barres de 10 en 10.",
+          "retryFeedback": "Compte toutes les barres, des deux couleurs, de 10 en 10.",
+          "picture": {
+            "art": "diagrams/blocs-4b-0c-plus-3b-0c",
+            "description": "4 barres d’une couleur et 3 barres d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-87d0e7eeba"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-d85a3b0932"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8d869aeaec"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-ff5a1ae012"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7902699be4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-4a44dc1536"
+            }
+          }
+        },
+        {
+          "prompt": "Ajoute les barres. Combien font 20 + 60 ?",
+          "visualRows": [],
+          "choices": ["40", "80", "8"],
+          "answer": "80",
+          "correctFeedback": "Oui, 20 + 60 = 80. Tu as compté les barres de 10 en 10.",
+          "retryFeedback": "Compte toutes les barres, des deux couleurs, de 10 en 10.",
+          "picture": {
+            "art": "diagrams/blocs-2b-0c-plus-6b-0c",
+            "description": "2 barres d’une couleur et 6 barres d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-e04ccb5fb4"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-0fa086f5de"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8d869aeaec"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-d59eced1de"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-48449a14a4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2c624232cd"
+            }
+          }
+        },
+        {
+          "prompt": "Avec les barres, combien trouves-tu pour 50 + 40 ?",
+          "visualRows": [],
+          "choices": ["9", "90", "10"],
+          "answer": "90",
+          "correctFeedback": "Oui, 50 + 40 = 90. Tu as compté les barres de 10 en 10.",
+          "retryFeedback": "Compte toutes les barres, des deux couleurs, de 10 en 10.",
+          "picture": {
+            "art": "diagrams/blocs-5b-0c-plus-4b-0c",
+            "description": "5 barres d’une couleur et 4 barres d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-e2c8f66091"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-a6f1b63e44"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8d869aeaec"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-19581e27de"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-69f59c273b"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-4a44dc1536"
+            }
+          }
+        },
+        {
+          "prompt": "Mets les barres ensemble. Combien font 10 + 50 ?",
+          "visualRows": [],
+          "choices": ["6", "40", "60"],
+          "answer": "60",
+          "correctFeedback": "Oui, 10 + 50 = 60. Tu as compté les barres de 10 en 10.",
+          "retryFeedback": "Compte toutes les barres, des deux couleurs, de 10 en 10.",
+          "picture": {
+            "art": "diagrams/blocs-1b-0c-plus-5b-0c",
+            "description": "1 barre d’une couleur et 5 barres d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-e3844ab8d0"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-684a01a033"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8d869aeaec"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-e7f6c01177"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-d59eced1de"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-39fa9ec190"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-4cf983a071"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-f6ecacc941"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-8d869aeaec"
+        },
+        "choice-1": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-4a44dc1536"
+        },
+        "choice-2": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-ef2d127de3"
+        },
+        "choice-3": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-1a6562590e"
+        }
+      }
+    },
+    {
+      "prompt": "Calcule 35 + 20 avec les barres et les cubes. Combien cela fait-il ?",
+      "visualRows": [],
+      "choices": ["55", "37", "15"],
+      "answer": "55",
+      "correctFeedback": "Oui, 35 + 20 = 55. Tu as ajouté les barres aux barres.",
+      "retryFeedback": "Tu ajoutes seulement des barres. Compte toutes les barres de 10 en 10, puis les petits cubes.",
+      "picture": {
+        "art": "diagrams/blocs-3b-5c-plus-2b-0c",
+        "description": "3 barres et 5 cubes d’une couleur, et 2 barres d’une autre couleur."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les barres qui s’ajoutent. Combien font 42 + 30 ?",
+          "visualRows": [],
+          "choices": ["12", "45", "72"],
+          "answer": "72",
+          "correctFeedback": "Oui, 42 + 30 = 72. Tu as ajouté les barres aux barres.",
+          "retryFeedback": "Tu ajoutes seulement des barres. Compte toutes les barres de 10 en 10, puis les petits cubes.",
+          "picture": {
+            "art": "diagrams/blocs-4b-2c-plus-3b-0c",
+            "description": "4 barres et 2 cubes d’une couleur, et 3 barres d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-cad437fbd3"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-871a86dc51"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-641d7c8129"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-6b51d431df"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-811786ad1a"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8722616204"
+            }
+          }
+        },
+        {
+          "prompt": "Combien trouves-tu pour 26 + 40 ?",
+          "visualRows": [],
+          "choices": ["30", "14", "66"],
+          "answer": "66",
+          "correctFeedback": "Oui, 26 + 40 = 66. Tu as ajouté les barres aux barres.",
+          "retryFeedback": "Tu ajoutes seulement des barres. Compte toutes les barres de 10 en 10, puis les petits cubes.",
+          "picture": {
+            "art": "diagrams/blocs-2b-6c-plus-4b-0c",
+            "description": "2 barres et 6 cubes d’une couleur, et 4 barres d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8a9a49f975"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8421218755"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-641d7c8129"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-624b60c58c"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8527a891e2"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-3ada92f28b"
+            }
+          }
+        },
+        {
+          "prompt": "Avec les barres et les cubes, combien font 54 + 20 ?",
+          "visualRows": [],
+          "choices": ["74", "34", "56"],
+          "answer": "74",
+          "correctFeedback": "Oui, 54 + 20 = 74. Tu as ajouté les barres aux barres.",
+          "retryFeedback": "Tu ajoutes seulement des barres. Compte toutes les barres de 10 en 10, puis les petits cubes.",
+          "picture": {
+            "art": "diagrams/blocs-5b-4c-plus-2b-0c",
+            "description": "5 barres et 4 cubes d’une couleur, et 2 barres d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7eeba1faea"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-91a5b34af7"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-641d7c8129"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-eb624dbe56"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-86e5014965"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7688b6ef52"
+            }
+          }
+        },
+        {
+          "prompt": "Ajoute les dizaines. Combien font 13 + 50 ?",
+          "visualRows": [],
+          "choices": ["63", "18", "37"],
+          "answer": "63",
+          "correctFeedback": "Oui, 13 + 50 = 63. Tu as ajouté les barres aux barres.",
+          "retryFeedback": "Tu ajoutes seulement des barres. Compte toutes les barres de 10 en 10, puis les petits cubes.",
+          "picture": {
+            "art": "diagrams/blocs-1b-3c-plus-5b-0c",
+            "description": "1 barre et 3 cubes d’une couleur, et 5 barres d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-01e129b69d"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-bc1f24a7b0"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-641d7c8129"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-da4ea2a550"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-4ec9599fc2"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7a61b53701"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-3037494758"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-d548d92575"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-641d7c8129"
+        },
+        "choice-1": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-02d20bbd7e"
+        },
+        "choice-2": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-7a61b53701"
+        },
+        "choice-3": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-e629fa6598"
+        }
+      }
+    },
+    {
+      "prompt": "Calcule 42 + 5 avec les barres et les cubes. Combien cela fait-il ?",
+      "visualRows": [],
+      "choices": ["37", "92", "47"],
+      "answer": "47",
+      "correctFeedback": "Oui, 42 + 5 = 47. Tu as ajouté les cubes aux cubes.",
+      "retryFeedback": "Les barres ne changent pas. Compte-les de 10 en 10, puis continue avec les cubes des deux couleurs.",
+      "picture": {
+        "art": "diagrams/blocs-4b-2c-plus-0b-5c",
+        "description": "4 barres et 2 cubes d’une couleur, et 5 cubes d’une autre couleur."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les petits cubes qui s’ajoutent. Combien font 63 + 4 ?",
+          "visualRows": [],
+          "choices": ["59", "13", "67"],
+          "answer": "67",
+          "correctFeedback": "Oui, 63 + 4 = 67. Tu as ajouté les cubes aux cubes.",
+          "retryFeedback": "Les barres ne changent pas. Compte-les de 10 en 10, puis continue avec les cubes des deux couleurs.",
+          "picture": {
+            "art": "diagrams/blocs-6b-3c-plus-0b-4c",
+            "description": "6 barres et 3 cubes d’une couleur, et 4 cubes d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-feba42d71b"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-63c55a946a"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2ebd0d83a0"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-3e1e967e9b"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-3fdba35f04"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-49d180ecf5"
+            }
+          }
+        },
+        {
+          "prompt": "Ajoute les cubes. Combien font 31 + 6 ?",
+          "visualRows": [],
+          "choices": ["25", "37", "91"],
+          "answer": "37",
+          "correctFeedback": "Oui, 31 + 6 = 37. Tu as ajouté les cubes aux cubes.",
+          "retryFeedback": "Les barres ne changent pas. Compte-les de 10 en 10, puis continue avec les cubes des deux couleurs.",
+          "picture": {
+            "art": "diagrams/blocs-3b-1c-plus-0b-6c",
+            "description": "3 barres et 1 cube d’une couleur, et 6 cubes d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8dc15f6d0e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-88a5194095"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2ebd0d83a0"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-b7a56873cd"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7a61b53701"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-1da51b8d8f"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 25 + 3 avec les barres et les cubes ?",
+          "visualRows": [],
+          "choices": ["28", "55", "22"],
+          "answer": "28",
+          "correctFeedback": "Oui, 25 + 3 = 28. Tu as ajouté les cubes aux cubes.",
+          "retryFeedback": "Les barres ne changent pas. Compte-les de 10 en 10, puis continue avec les cubes des deux couleurs.",
+          "picture": {
+            "art": "diagrams/blocs-2b-5c-plus-0b-3c",
+            "description": "2 barres et 5 cubes d’une couleur, et 3 cubes d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-5cf97ce496"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-67fefe2151"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2ebd0d83a0"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-59e19706d5"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-02d20bbd7e"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-785f3ec7eb"
+            }
+          }
+        },
+        {
+          "prompt": "Combien trouves-tu pour 72 + 5 ?",
+          "visualRows": [],
+          "choices": ["77", "67", "14"],
+          "answer": "77",
+          "correctFeedback": "Oui, 72 + 5 = 77. Tu as ajouté les cubes aux cubes.",
+          "retryFeedback": "Les barres ne changent pas. Compte-les de 10 en 10, puis continue avec les cubes des deux couleurs.",
+          "picture": {
+            "art": "diagrams/blocs-7b-2c-plus-0b-5c",
+            "description": "7 barres et 2 cubes d’une couleur, et 5 cubes d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-18b5dd0ff8"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-62f0c7377b"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2ebd0d83a0"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-a88a7902cb"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-49d180ecf5"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8527a891e2"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-dea93d9755"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-f42fe5eb29"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-2ebd0d83a0"
+        },
+        "choice-1": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-7a61b53701"
+        },
+        "choice-2": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-8241649609"
+        },
+        "choice-3": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-31489056e0"
+        }
+      }
+    },
+    {
+      "prompt": "Calcule 34 + 25 avec les barres et les cubes. Combien cela fait-il ?",
+      "visualRows": [],
+      "choices": ["39", "59", "54"],
+      "answer": "59",
+      "correctFeedback": "Oui, 34 + 25 = 59. Tu as ajouté les barres, puis les cubes.",
+      "retryFeedback": "Mets les barres avec les barres et les cubes avec les cubes. Compte d’abord les barres, puis les cubes.",
+      "picture": {
+        "art": "diagrams/blocs-3b-4c-plus-2b-5c",
+        "description": "3 barres et 4 cubes d’une couleur, et 2 barres et 5 cubes d’une autre couleur."
+      },
+      "variations": [
+        {
+          "prompt": "Combien font 52 + 36 ?",
+          "visualRows": [],
+          "choices": ["82", "88", "58"],
+          "answer": "88",
+          "correctFeedback": "Oui, 52 + 36 = 88. Tu as ajouté les barres, puis les cubes.",
+          "retryFeedback": "Mets les barres avec les barres et les cubes avec les cubes. Compte d’abord les barres, puis les cubes.",
+          "picture": {
+            "art": "diagrams/blocs-5b-2c-plus-3b-6c",
+            "description": "5 barres et 2 cubes d’une couleur, et 3 barres et 6 cubes d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-f42631b0cd"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-b46c8c9812"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-d09afd53af"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-a46e37632f"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8b940be7fb"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-6208ef0f77"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les deux couleurs. Combien font 41 + 27 ?",
+          "visualRows": [],
+          "choices": ["61", "68", "48"],
+          "answer": "68",
+          "correctFeedback": "Oui, 41 + 27 = 68. Tu as ajouté les barres, puis les cubes.",
+          "retryFeedback": "Mets les barres avec les barres et les cubes avec les cubes. Compte d’abord les barres, puis les cubes.",
+          "picture": {
+            "art": "diagrams/blocs-4b-1c-plus-2b-7c",
+            "description": "4 barres et 1 cube d’une couleur, et 2 barres et 7 cubes d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-f0808a73b6"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-1aa5158065"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-d09afd53af"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-d029fa3a95"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-a21855da08"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-98010bd927"
+            }
+          }
+        },
+        {
+          "prompt": "Ajoute les barres et les cubes. Combien font 16 + 32 ?",
+          "visualRows": [],
+          "choices": ["48", "18", "46"],
+          "answer": "48",
+          "correctFeedback": "Oui, 16 + 32 = 48. Tu as ajouté les barres, puis les cubes.",
+          "retryFeedback": "Mets les barres avec les barres et les cubes avec les cubes. Compte d’abord les barres, puis les cubes.",
+          "picture": {
+            "art": "diagrams/blocs-1b-6c-plus-3b-2c",
+            "description": "1 barre et 6 cubes d’une couleur, et 3 barres et 2 cubes d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-ee50b0b728"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-77fa8fa442"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-d09afd53af"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-98010bd927"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-4ec9599fc2"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-25fc0e7096"
+            }
+          }
+        },
+        {
+          "prompt": "Avec les barres et les cubes, combien trouves-tu pour 63 + 14 ?",
+          "visualRows": [],
+          "choices": ["67", "73", "77"],
+          "answer": "77",
+          "correctFeedback": "Oui, 63 + 14 = 77. Tu as ajouté les barres, puis les cubes.",
+          "retryFeedback": "Mets les barres avec les barres et les cubes avec les cubes. Compte d’abord les barres, puis les cubes.",
+          "picture": {
+            "art": "diagrams/blocs-6b-3c-plus-1b-4c",
+            "description": "6 barres et 3 cubes d’une couleur, et 1 barre et 4 cubes d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-0ba8d76a00"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-d557f4291c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-d09afd53af"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-49d180ecf5"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-96061e92f5"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-a88a7902cb"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-f80da7d234"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-4745a77e6f"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-d09afd53af"
+        },
+        "choice-1": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-0b918943df"
+        },
+        "choice-2": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-3e1e967e9b"
+        },
+        "choice-3": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-2fca346db6"
+        }
+      }
+    },
+    {
+      "prompt": "Pars de 47 et fais deux bonds de 10. Sur quel nombre arrives-tu ?",
+      "visualRows": [],
+      "choices": ["57", "67", "49"],
+      "answer": "67",
+      "correctFeedback": "Oui, tu arrives sur 67. Tu as sauté sur 57, puis sur 67.",
+      "retryFeedback": "Saute de 10 en 10 sur la droite des nombres. À chaque bond, ajoute une dizaine : les unités restent les mêmes.",
+      "picture": {
+        "art": "diagrams/droite-47-deux-bonds-de-10",
+        "description": "Une droite des nombres avec deux bonds de 10 à partir de 47."
+      },
+      "variations": [
+        {
+          "prompt": "Tu es sur 28. Tu fais deux bonds de 10 en avant. Où arrives-tu ?",
+          "visualRows": [],
+          "choices": ["30", "48", "38"],
+          "answer": "48",
+          "correctFeedback": "Oui, tu arrives sur 48. Tu as sauté sur 38, puis sur 48.",
+          "retryFeedback": "Saute de 10 en 10 sur la droite des nombres. À chaque bond, ajoute une dizaine : les unités restent les mêmes.",
+          "picture": {
+            "art": "diagrams/droite-28-deux-bonds-de-10",
+            "description": "Une droite des nombres avec deux bonds de 10 à partir de 28."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-1b537ca867"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-c74f35c78d"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-dda9edf63b"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-624b60c58c"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-98010bd927"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-aea92132c4"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la droite des nombres. Tu pars de 56 et tu fais deux bonds de 10. Où arrives-tu ?",
+          "visualRows": [],
+          "choices": ["66", "58", "76"],
+          "answer": "76",
+          "correctFeedback": "Oui, tu arrives sur 76. Tu as sauté sur 66, puis sur 76.",
+          "retryFeedback": "Saute de 10 en 10 sur la droite des nombres. À chaque bond, ajoute une dizaine : les unités restent les mêmes.",
+          "picture": {
+            "art": "diagrams/droite-56-deux-bonds-de-10",
+            "description": "Une droite des nombres avec deux bonds de 10 à partir de 56."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7e32ed4204"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-fc86d6e0c7"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-dda9edf63b"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-3ada92f28b"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-6208ef0f77"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-f74efabef1"
+            }
+          }
+        },
+        {
+          "prompt": "Pars de 39 et avance de deux bonds de 10. Où arrives-tu ?",
+          "visualRows": [],
+          "choices": ["59", "49", "41"],
+          "answer": "59",
+          "correctFeedback": "Oui, tu arrives sur 59. Tu as sauté sur 49, puis sur 59.",
+          "retryFeedback": "Saute de 10 en 10 sur la droite des nombres. À chaque bond, ajoute une dizaine : les unités restent les mêmes.",
+          "picture": {
+            "art": "diagrams/droite-39-deux-bonds-de-10",
+            "description": "Une droite des nombres avec deux bonds de 10 à partir de 39."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7542c08248"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-c1a607a333"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-dda9edf63b"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-3e1e967e9b"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-0e17daca5f"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-3d914f9348"
+            }
+          }
+        },
+        {
+          "prompt": "Sur la droite des nombres, pars de 64. Fais deux bonds de 10. Où arrives-tu ?",
+          "visualRows": [],
+          "choices": ["66", "74", "84"],
+          "answer": "84",
+          "correctFeedback": "Oui, tu arrives sur 84. Tu as sauté sur 74, puis sur 84.",
+          "retryFeedback": "Saute de 10 en 10 sur la droite des nombres. À chaque bond, ajoute une dizaine : les unités restent les mêmes.",
+          "picture": {
+            "art": "diagrams/droite-64-deux-bonds-de-10",
+            "description": "Une droite des nombres avec deux bonds de 10 à partir de 64."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8b9424b287"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-413d03cd54"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-dda9edf63b"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-3ada92f28b"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-eb624dbe56"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-44c8031cb0"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-aa951ac6bf"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-8d83a0b9aa"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-dda9edf63b"
+        },
+        "choice-1": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-c837649cce"
+        },
+        "choice-2": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-49d180ecf5"
+        },
+        "choice-3": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-0e17daca5f"
+        }
+      }
+    },
+    {
+      "prompt": "Calcule 57 − 23. Les croix montrent ce qu’on enlève. Combien reste-t-il ?",
+      "visualRows": [],
+      "choices": ["34", "37", "80"],
+      "answer": "34",
+      "correctFeedback": "Oui, 57 − 23 = 34. Tu as compté ce qui reste.",
+      "retryFeedback": "Ne compte pas ce qui a une croix. Compte les barres qui restent, puis les petits cubes qui restent.",
+      "picture": {
+        "art": "diagrams/blocs-5b-7c-croix-2b-3c",
+        "description": "5 barres et 7 cubes. Il y a une croix sur 2 barres et 3 cubes."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde les croix. Combien font 68 − 42 ?",
+          "visualRows": [],
+          "choices": ["26", "66", "28"],
+          "answer": "26",
+          "correctFeedback": "Oui, 68 − 42 = 26. Tu as compté ce qui reste.",
+          "retryFeedback": "Ne compte pas ce qui a une croix. Compte les barres qui restent, puis les petits cubes qui restent.",
+          "picture": {
+            "art": "diagrams/blocs-6b-8c-croix-4b-2c",
+            "description": "6 barres et 8 cubes. Il y a une croix sur 4 barres et 2 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-eff8da8b34"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-3358274550"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8d32ee5154"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-5f9c4ab08c"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-3ada92f28b"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-59e19706d5"
+            }
+          }
+        },
+        {
+          "prompt": "Enlève ce qui a une croix. Combien font 79 − 35 ?",
+          "visualRows": [],
+          "choices": ["44", "74", "49"],
+          "answer": "44",
+          "correctFeedback": "Oui, 79 − 35 = 44. Tu as compté ce qui reste.",
+          "retryFeedback": "Ne compte pas ce qui a une croix. Compte les barres qui restent, puis les petits cubes qui restent.",
+          "picture": {
+            "art": "diagrams/blocs-7b-9c-croix-3b-5c",
+            "description": "7 barres et 9 cubes. Il y a une croix sur 3 barres et 5 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-b3279e5604"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-725efc0c29"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8d32ee5154"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-71ee45a3c0"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-eb624dbe56"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-0e17daca5f"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les croix. Avec les barres et les cubes, combien font 86 − 51 ?",
+          "visualRows": [],
+          "choices": ["36", "35", "81"],
+          "answer": "35",
+          "correctFeedback": "Oui, 86 − 51 = 35. Tu as compté ce qui reste.",
+          "retryFeedback": "Ne compte pas ce qui a une croix. Compte les barres qui restent, puis les petits cubes qui restent.",
+          "picture": {
+            "art": "diagrams/blocs-8b-6c-croix-5b-1c",
+            "description": "8 barres et 6 cubes. Il y a une croix sur 5 barres et 1 cube."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-cf0e3ed114"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-50b17c109c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8d32ee5154"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-76a50887d8"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-9f14025af0"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-5316ca1c5d"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les croix. Combien reste-t-il quand tu calcules 48 − 16 ?",
+          "visualRows": [],
+          "choices": ["32", "42", "38"],
+          "answer": "32",
+          "correctFeedback": "Oui, 48 − 16 = 32. Tu as compté ce qui reste.",
+          "retryFeedback": "Ne compte pas ce qui a une croix. Compte les barres qui restent, puis les petits cubes qui restent.",
+          "picture": {
+            "art": "diagrams/blocs-4b-8c-croix-1b-6c",
+            "description": "4 barres et 8 cubes. Il y a une croix sur 1 barre et 6 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2630f52621"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-da96b86907"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8d32ee5154"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-e29c9c180c"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-73475cb40a"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-aea92132c4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-190dcc6f3b"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-55edc4f941"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-8d32ee5154"
+        },
+        "choice-1": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-86e5014965"
+        },
+        "choice-2": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-7a61b53701"
+        },
+        "choice-3": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-48449a14a4"
+        }
+      }
+    },
+    {
+      "prompt": "Amina a 32 billes dans un sac et 14 billes dans une boite. Combien de billes a-t-elle en tout ?",
+      "visualRows": [],
+      "choices": ["22", "46", "42"],
+      "answer": "46",
+      "correctFeedback": "Oui, 32 + 14 = 46. Tu as mis les barres et les cubes ensemble.",
+      "retryFeedback": "Les deux couleurs vont ensemble. Compte toutes les barres de 10 en 10, puis tous les cubes.",
+      "picture": {
+        "art": "diagrams/blocs-3b-2c-plus-1b-4c",
+        "description": "3 barres et 2 cubes d’une couleur, et 1 barre et 4 cubes d’une autre couleur."
+      },
+      "variations": [
+        {
+          "prompt": "Yanis a 67 perles. Il en utilise 34 pour un collier. Combien de perles lui reste-t-il ?",
+          "visualRows": [],
+          "choices": ["33", "63", "37"],
+          "answer": "33",
+          "correctFeedback": "Oui, 67 − 34 = 33. Tu as enlevé, puis compté ce qui reste.",
+          "retryFeedback": "Ne compte pas ce qui a une croix. Compte les barres qui restent, puis les petits cubes qui restent.",
+          "picture": {
+            "art": "diagrams/blocs-6b-7c-croix-3b-4c",
+            "description": "6 barres et 7 cubes. Il y a une croix sur 3 barres et 4 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-e56211cb6b"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2412ae740c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8d32ee5154"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-c6f3ac5794"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-da4ea2a550"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7a61b53701"
+            }
+          }
+        },
+        {
+          "prompt": "Lina a 25 coquillages. Elle en trouve encore 43. Combien de coquillages a-t-elle maintenant ?",
+          "visualRows": [],
+          "choices": ["65", "68", "28"],
+          "answer": "68",
+          "correctFeedback": "Oui, 25 + 43 = 68. Tu as mis les barres et les cubes ensemble.",
+          "retryFeedback": "Les deux couleurs vont ensemble. Compte toutes les barres de 10 en 10, puis tous les cubes.",
+          "picture": {
+            "art": "diagrams/blocs-2b-5c-plus-4b-3c",
+            "description": "2 barres et 5 cubes d’une couleur, et 4 barres et 3 cubes d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-ceffb233dc"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-c1dad069b8"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-df30ae3fee"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-108c995b95"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-a21855da08"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-59e19706d5"
+            }
+          }
+        },
+        {
+          "prompt": "Noah a 48 autocollants. Il en donne 25. Combien d’autocollants lui reste-t-il ?",
+          "visualRows": [],
+          "choices": ["28", "73", "23"],
+          "answer": "23",
+          "correctFeedback": "Oui, 48 − 25 = 23. Tu as enlevé, puis compté ce qui reste.",
+          "retryFeedback": "Ne compte pas ce qui a une croix. Compte les barres qui restent, puis les petits cubes qui restent.",
+          "picture": {
+            "art": "diagrams/blocs-4b-8c-croix-2b-5c",
+            "description": "4 barres et 8 cubes. Il y a une croix sur 2 barres et 5 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-bcac755d97"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-64630d58e0"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-8d32ee5154"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-59e19706d5"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-96061e92f5"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-535fa30d7e"
+            }
+          }
+        },
+        {
+          "prompt": "Sofia a 51 marrons et son ami en a 26. Combien de marrons ont-ils en tout ?",
+          "visualRows": [],
+          "choices": ["25", "77", "71"],
+          "answer": "77",
+          "correctFeedback": "Oui, 51 + 26 = 77. Tu as mis les barres et les cubes ensemble.",
+          "retryFeedback": "Les deux couleurs vont ensemble. Compte toutes les barres de 10 en 10, puis tous les cubes.",
+          "picture": {
+            "art": "diagrams/blocs-5b-1c-plus-2b-6c",
+            "description": "5 barres et 1 cube d’une couleur, et 2 barres et 6 cubes d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-55b508f2d1"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-2a6f63806c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-df30ae3fee"
+            },
+            "choice-1": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-b7a56873cd"
+            },
+            "choice-2": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-a88a7902cb"
+            },
+            "choice-3": {
+              "clip": "game-calcul-3-dizaines-et-unites-clip-7f2253d7e2"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-3a04945305"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-4651c9e1fc"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-df30ae3fee"
+        },
+        "choice-1": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-785f3ec7eb"
+        },
+        "choice-2": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-25fc0e7096"
+        },
+        "choice-3": {
+          "clip": "game-calcul-3-dizaines-et-unites-clip-73475cb40a"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-calcul-3-dizaines-et-unites-clip-83aba04a56"
+    }
+  }
+}

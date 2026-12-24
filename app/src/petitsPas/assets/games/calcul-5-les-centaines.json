@@ -1,0 +1,1956 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "calcul-5-les-centaines",
+  "revision": 1,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "Calcul 5 : les centaines",
+  "objective": "Calculer avec les centaines jusqu’à 1000.",
+  "instructions": "Une plaque vaut 100 : c’est 10 barres. Une barre, c’est 1 dizaine : 10 cubes. Un cube vaut 1. C veut dire centaines, D dizaines, U unités. Touche la bonne réponse.",
+  "workedExample": "Exemple : 1 plaque, 1 barre et 8 cubes. Je compte 100, puis 10, puis 8. C’est le nombre 118.",
+  "completionMessage": "Bravo, tu as calculé avec des centaines.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 10,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["addition-subtraction"]
+    }
+  ],
+  "story": {
+    "intro": "L’escargot range des blocs. Aide-le à compter les centaines.",
+    "ending": "Nous avons compté des plaques, des barres et des cubes."
+  },
+  "questions": [
+    {
+      "prompt": "Il y a 3 plaques : c’est 300. Combien de dizaines y a-t-il dans 300 ?",
+      "visualRows": [],
+      "choices": ["3 dizaines", "30 dizaines", "10 dizaines"],
+      "answer": "30 dizaines",
+      "correctFeedback": "Oui, 3 plaques, c’est 30 barres : 300, c’est 30 dizaines.",
+      "retryFeedback": "Une barre, c’est 1 dizaine. Une plaque, c’est 10 barres. Compte de 10 en 10, une fois pour chaque plaque.",
+      "picture": {
+        "art": "diagrams/blocs-3-plaques",
+        "description": "3 plaques."
+      },
+      "variations": [
+        {
+          "prompt": "Il y a 4 plaques : c’est 400. Combien de dizaines y a-t-il dans 400 ?",
+          "visualRows": [],
+          "choices": ["4 dizaines", "400 dizaines", "40 dizaines"],
+          "answer": "40 dizaines",
+          "correctFeedback": "Oui, 4 plaques, c’est 40 barres : 400, c’est 40 dizaines.",
+          "retryFeedback": "Une barre, c’est 1 dizaine. Une plaque, c’est 10 barres. Compte de 10 en 10, une fois pour chaque plaque.",
+          "picture": {
+            "art": "diagrams/blocs-4-plaques",
+            "description": "4 plaques."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-c7ff4ca65d"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-763f63f494"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-08780fd170"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-be0f44c0ef"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-d722316aba"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-214190fb1c"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 2 plaques : c’est 200. Combien de dizaines y a-t-il dans 200 ?",
+          "visualRows": [],
+          "choices": ["2 dizaines", "20 dizaines", "200 dizaines"],
+          "answer": "20 dizaines",
+          "correctFeedback": "Oui, 2 plaques, c’est 20 barres : 200, c’est 20 dizaines.",
+          "retryFeedback": "Une barre, c’est 1 dizaine. Une plaque, c’est 10 barres. Compte de 10 en 10, une fois pour chaque plaque.",
+          "picture": {
+            "art": "diagrams/blocs-2-plaques",
+            "description": "2 plaques."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-c0eec3aa30"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-a2d6c2accd"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-08780fd170"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-f584addbb2"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-59c2ed6929"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-14fb9f7e55"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 5 plaques : c’est 500. Combien de dizaines y a-t-il dans 500 ?",
+          "visualRows": [],
+          "choices": ["5 dizaines", "500 dizaines", "50 dizaines"],
+          "answer": "50 dizaines",
+          "correctFeedback": "Oui, 5 plaques, c’est 50 barres : 500, c’est 50 dizaines.",
+          "retryFeedback": "Une barre, c’est 1 dizaine. Une plaque, c’est 10 barres. Compte de 10 en 10, une fois pour chaque plaque.",
+          "picture": {
+            "art": "diagrams/blocs-5-plaques",
+            "description": "5 plaques."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-4f3a4f27cd"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-e42c3e3b81"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-08780fd170"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-c2d010c772"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-6dea2573af"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-b112208122"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 6 plaques : c’est 600. Combien de dizaines y a-t-il dans 600 ?",
+          "visualRows": [],
+          "choices": ["6 dizaines", "60 dizaines", "600 dizaines"],
+          "answer": "60 dizaines",
+          "correctFeedback": "Oui, 6 plaques, c’est 60 barres : 600, c’est 60 dizaines.",
+          "retryFeedback": "Une barre, c’est 1 dizaine. Une plaque, c’est 10 barres. Compte de 10 en 10, une fois pour chaque plaque.",
+          "picture": {
+            "art": "diagrams/blocs-6-plaques",
+            "description": "6 plaques."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-0ac820ac55"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-8ae045456c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-08780fd170"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-d347dc2143"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-a19d67f924"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-cb5ee1bcf3"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-5-les-centaines-clip-ac1b8bb900"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-b8dc816188"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-08780fd170"
+        },
+        "choice-1": {
+          "clip": "game-calcul-5-les-centaines-clip-426e32ca1f"
+        },
+        "choice-2": {
+          "clip": "game-calcul-5-les-centaines-clip-adb616bd08"
+        },
+        "choice-3": {
+          "clip": "game-calcul-5-les-centaines-clip-fc0d7b4b0d"
+        }
+      }
+    },
+    {
+      "prompt": "Il y a 2 plaques, 4 barres et 3 cubes. Quel nombre est-ce ?",
+      "visualRows": [],
+      "choices": ["423", "243", "234"],
+      "answer": "243",
+      "correctFeedback": "Oui, c’est 243 : tu as compté les plaques, les barres, puis les cubes.",
+      "retryFeedback": "Compte les plaques, puis les barres, puis les cubes. Chaque sorte donne un chiffre, dans cet ordre.",
+      "picture": {
+        "art": "diagrams/blocs-2-plaques-4-barres-3-cubes",
+        "description": "2 plaques, 4 barres et 3 cubes."
+      },
+      "variations": [
+        {
+          "prompt": "Il y a 3 plaques, 5 barres et 2 cubes. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["532", "325", "352"],
+          "answer": "352",
+          "correctFeedback": "Oui, c’est 352 : tu as compté les plaques, les barres, puis les cubes.",
+          "retryFeedback": "Compte les plaques, puis les barres, puis les cubes. Chaque sorte donne un chiffre, dans cet ordre.",
+          "picture": {
+            "art": "diagrams/blocs-3-plaques-5-barres-2-cubes",
+            "description": "3 plaques, 5 barres et 2 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-9291cd939d"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-ef23a9f77f"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-e6eeab69a2"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-68f10bf021"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-9e11c362bc"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-9a72c24f2f"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 4 plaques, 2 barres et 5 cubes. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["425", "245", "452"],
+          "answer": "425",
+          "correctFeedback": "Oui, c’est 425 : tu as compté les plaques, les barres, puis les cubes.",
+          "retryFeedback": "Compte les plaques, puis les barres, puis les cubes. Chaque sorte donne un chiffre, dans cet ordre.",
+          "picture": {
+            "art": "diagrams/blocs-4-plaques-2-barres-5-cubes",
+            "description": "4 plaques, 2 barres et 5 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-91306a2f76"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-78b2c158d2"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-e6eeab69a2"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-0dfcddb044"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-011af72a91"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-549a2fac47"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 5 plaques, 3 barres et 4 cubes. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["354", "534", "543"],
+          "answer": "534",
+          "correctFeedback": "Oui, c’est 534 : tu as compté les plaques, les barres, puis les cubes.",
+          "retryFeedback": "Compte les plaques, puis les barres, puis les cubes. Chaque sorte donne un chiffre, dans cet ordre.",
+          "picture": {
+            "art": "diagrams/blocs-5-plaques-3-barres-4-cubes",
+            "description": "5 plaques, 3 barres et 4 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-8e1e005e21"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-dd10f80ab7"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-e6eeab69a2"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-09a1b036b8"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-5ef6514ed3"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-18beb48137"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 3 plaques, 2 barres et 6 cubes. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["236", "362", "326"],
+          "answer": "326",
+          "correctFeedback": "Oui, c’est 326 : tu as compté les plaques, les barres, puis les cubes.",
+          "retryFeedback": "Compte les plaques, puis les barres, puis les cubes. Chaque sorte donne un chiffre, dans cet ordre.",
+          "picture": {
+            "art": "diagrams/blocs-3-plaques-2-barres-6-cubes",
+            "description": "3 plaques, 2 barres et 6 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-fc7ec7c22d"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-1305771e43"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-e6eeab69a2"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-9a049b03f6"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-3963317a2b"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-a4e987d175"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-5-les-centaines-clip-154791c512"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-bf32abc2c8"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-e6eeab69a2"
+        },
+        "choice-1": {
+          "clip": "game-calcul-5-les-centaines-clip-814bb6b8dc"
+        },
+        "choice-2": {
+          "clip": "game-calcul-5-les-centaines-clip-72440a20f5"
+        },
+        "choice-3": {
+          "clip": "game-calcul-5-les-centaines-clip-114bd151f8"
+        }
+      }
+    },
+    {
+      "prompt": "Il y a 6 unités, 4 centaines et 2 dizaines. Quel nombre est-ce ?",
+      "visualRows": [],
+      "choices": ["642", "624", "426"],
+      "answer": "426",
+      "correctFeedback": "Oui, c’est 426 : tu as mis les centaines, puis les dizaines, puis les unités.",
+      "retryFeedback": "Dans le tableau, mets d’abord les centaines sous C. Mets ensuite les dizaines sous D, puis les unités sous U.",
+      "picture": {
+        "art": "diagrams/tableau-cdu-vide",
+        "description": "Un tableau vide avec les colonnes C, D et U."
+      },
+      "variations": [
+        {
+          "prompt": "Il y a 5 unités, 7 centaines et 3 dizaines. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["735", "573", "537"],
+          "answer": "735",
+          "correctFeedback": "Oui, c’est 735 : tu as mis les centaines, puis les dizaines, puis les unités.",
+          "retryFeedback": "Dans le tableau, mets d’abord les centaines sous C. Mets ensuite les dizaines sous D, puis les unités sous U.",
+          "picture": {
+            "art": "diagrams/tableau-cdu-vide",
+            "description": "Un tableau vide avec les colonnes C, D et U."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-624e5057da"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-e99613c302"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-1ef1e54696"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-1a42d5267a"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-5b4afb8d2e"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-da6813d100"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 8 unités, 2 centaines et 5 dizaines. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["825", "258", "852"],
+          "answer": "258",
+          "correctFeedback": "Oui, c’est 258 : tu as mis les centaines, puis les dizaines, puis les unités.",
+          "retryFeedback": "Dans le tableau, mets d’abord les centaines sous C. Mets ensuite les dizaines sous D, puis les unités sous U.",
+          "picture": {
+            "art": "diagrams/tableau-cdu-vide",
+            "description": "Un tableau vide avec les colonnes C, D et U."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-9aeec4c0a1"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-c8a18a2a07"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-1ef1e54696"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-10e4e7caf8"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-a30f4ef421"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-929f003731"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 4 unités, 6 centaines et 9 dizaines. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["469", "496", "694"],
+          "answer": "694",
+          "correctFeedback": "Oui, c’est 694 : tu as mis les centaines, puis les dizaines, puis les unités.",
+          "retryFeedback": "Dans le tableau, mets d’abord les centaines sous C. Mets ensuite les dizaines sous D, puis les unités sous U.",
+          "picture": {
+            "art": "diagrams/tableau-cdu-vide",
+            "description": "Un tableau vide avec les colonnes C, D et U."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-10df9d4d7b"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-5e3e7f5248"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-1ef1e54696"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-c6bd343ae0"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-35bbce4007"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-a6c2a2325d"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 2 unités, 3 centaines et 7 dizaines. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["372", "237", "273"],
+          "answer": "372",
+          "correctFeedback": "Oui, c’est 372 : tu as mis les centaines, puis les dizaines, puis les unités.",
+          "retryFeedback": "Dans le tableau, mets d’abord les centaines sous C. Mets ensuite les dizaines sous D, puis les unités sous U.",
+          "picture": {
+            "art": "diagrams/tableau-cdu-vide",
+            "description": "Un tableau vide avec les colonnes C, D et U."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-32e08f1763"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-72d0670eeb"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-1ef1e54696"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-62f77e7d61"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-f0bc318fb8"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-303c8bd558"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-5-les-centaines-clip-7185a5cb9a"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-afd40686d9"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-1ef1e54696"
+        },
+        "choice-1": {
+          "clip": "game-calcul-5-les-centaines-clip-68fcd1eb68"
+        },
+        "choice-2": {
+          "clip": "game-calcul-5-les-centaines-clip-1b3c33580f"
+        },
+        "choice-3": {
+          "clip": "game-calcul-5-les-centaines-clip-9be3da431e"
+        }
+      }
+    },
+    {
+      "prompt": "Il y a 3 plaques, aucune barre et 5 cubes. Quel nombre est-ce ?",
+      "visualRows": [],
+      "choices": ["305", "35", "350"],
+      "answer": "305",
+      "correctFeedback": "Oui, c’est 305 : le 0 garde la place des dizaines.",
+      "retryFeedback": "Écris un chiffre pour les plaques, un pour les barres et un pour les cubes, dans cet ordre. Une place vide s’écrit aussi avec un chiffre.",
+      "picture": {
+        "art": "diagrams/blocs-3-plaques-5-cubes",
+        "description": "3 plaques et 5 cubes."
+      },
+      "variations": [
+        {
+          "prompt": "Il y a 2 plaques, aucune barre et 4 cubes. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["24", "204", "240"],
+          "answer": "204",
+          "correctFeedback": "Oui, c’est 204 : le 0 garde la place des dizaines.",
+          "retryFeedback": "Écris un chiffre pour les plaques, un pour les barres et un pour les cubes, dans cet ordre. Une place vide s’écrit aussi avec un chiffre.",
+          "picture": {
+            "art": "diagrams/blocs-2-plaques-4-cubes",
+            "description": "2 plaques et 4 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-353f626611"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-720a224b55"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-b763dac66e"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-c2356069e9"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-fc56dbc6d4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-6af1f692e9"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 4 plaques, aucune barre et 3 cubes. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["43", "430", "403"],
+          "answer": "403",
+          "correctFeedback": "Oui, c’est 403 : le 0 garde la place des dizaines.",
+          "retryFeedback": "Écris un chiffre pour les plaques, un pour les barres et un pour les cubes, dans cet ordre. Une place vide s’écrit aussi avec un chiffre.",
+          "picture": {
+            "art": "diagrams/blocs-4-plaques-3-cubes",
+            "description": "4 plaques et 3 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-6077aa0c0e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-406c6d7c9f"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-b763dac66e"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-44cb730c42"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-fed88b40ab"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-d26eae8782"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 5 plaques, aucune barre et 2 cubes. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["502", "52", "520"],
+          "answer": "502",
+          "correctFeedback": "Oui, c’est 502 : le 0 garde la place des dizaines.",
+          "retryFeedback": "Écris un chiffre pour les plaques, un pour les barres et un pour les cubes, dans cet ordre. Une place vide s’écrit aussi avec un chiffre.",
+          "picture": {
+            "art": "diagrams/blocs-5-plaques-2-cubes",
+            "description": "5 plaques et 2 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-60cef9890e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-1290e7e30f"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-b763dac66e"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-5344c4110f"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-41cfc0d1f2"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-0b35b06a22"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 2 plaques, aucune barre et 6 cubes. Quel nombre est-ce ?",
+          "visualRows": [],
+          "choices": ["26", "206", "260"],
+          "answer": "206",
+          "correctFeedback": "Oui, c’est 206 : le 0 garde la place des dizaines.",
+          "retryFeedback": "Écris un chiffre pour les plaques, un pour les barres et un pour les cubes, dans cet ordre. Une place vide s’écrit aussi avec un chiffre.",
+          "picture": {
+            "art": "diagrams/blocs-2-plaques-6-cubes",
+            "description": "2 plaques et 6 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-b83fdd72af"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-549add4376"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-b763dac66e"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-5f9c4ab08c"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-5cf4e26bd3"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-39bb88f40d"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-5-les-centaines-clip-4cf4fdc605"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-3b162aa16f"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-b763dac66e"
+        },
+        "choice-1": {
+          "clip": "game-calcul-5-les-centaines-clip-090d3859ff"
+        },
+        "choice-2": {
+          "clip": "game-calcul-5-les-centaines-clip-9f14025af0"
+        },
+        "choice-3": {
+          "clip": "game-calcul-5-les-centaines-clip-deeeb5df3f"
+        }
+      }
+    },
+    {
+      "prompt": "Dans 582, combien vaut le chiffre 8 ?",
+      "visualRows": [],
+      "choices": ["80", "8", "800"],
+      "answer": "80",
+      "correctFeedback": "Oui, dans 582, le 8 est sous D : 8 dizaines, c’est 80.",
+      "retryFeedback": "Regarde la colonne du 8 dans le tableau. Sous D, ce sont des dizaines : compte 8 dizaines, de 10 en 10.",
+      "picture": {
+        "art": "diagrams/tableau-cdu-5-8-2",
+        "description": "Un tableau C, D, U avec les chiffres 5, 8 et 2."
+      },
+      "variations": [
+        {
+          "prompt": "Dans 463, combien vaut le chiffre 6 ?",
+          "visualRows": [],
+          "choices": ["6", "600", "60"],
+          "answer": "60",
+          "correctFeedback": "Oui, dans 463, le 6 est sous D : 6 dizaines, c’est 60.",
+          "retryFeedback": "Regarde la colonne du 6 dans le tableau. Sous D, ce sont des dizaines : compte 6 dizaines, de 10 en 10.",
+          "picture": {
+            "art": "diagrams/tableau-cdu-4-6-3",
+            "description": "Un tableau C, D, U avec les chiffres 4, 6 et 3."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-2eb7d09eba"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-3b9cc4d938"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-8a8242acfb"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-e7f6c01177"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-284b7e6d78"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-39fa9ec190"
+            }
+          }
+        },
+        {
+          "prompt": "Dans 274, combien vaut le chiffre 7 ?",
+          "visualRows": [],
+          "choices": ["70", "7", "700"],
+          "answer": "70",
+          "correctFeedback": "Oui, dans 274, le 7 est sous D : 7 dizaines, c’est 70.",
+          "retryFeedback": "Regarde la colonne du 7 dans le tableau. Sous D, ce sont des dizaines : compte 7 dizaines, de 10 en 10.",
+          "picture": {
+            "art": "diagrams/tableau-cdu-2-7-4",
+            "description": "Un tableau C, D, U avec les chiffres 2, 7 et 4."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-1e728b6993"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-7ae3a31f3b"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-0c8ab507dc"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-ff5a1ae012"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-7902699be4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-99ee502212"
+            }
+          }
+        },
+        {
+          "prompt": "Dans 935, combien vaut le chiffre 3 ?",
+          "visualRows": [],
+          "choices": ["3", "300", "30"],
+          "answer": "30",
+          "correctFeedback": "Oui, dans 935, le 3 est sous D : 3 dizaines, c’est 30.",
+          "retryFeedback": "Regarde la colonne du 3 dans le tableau. Sous D, ce sont des dizaines : compte 3 dizaines, de 10 en 10.",
+          "picture": {
+            "art": "diagrams/tableau-cdu-9-3-5",
+            "description": "Un tableau C, D, U avec les chiffres 9, 3 et 5."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-e1f0d61d10"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-edf4bd786d"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-0f93b1318e"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-4e07408562"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-983bd614bb"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-624b60c58c"
+            }
+          }
+        },
+        {
+          "prompt": "Dans 746, combien vaut le chiffre 4 ?",
+          "visualRows": [],
+          "choices": ["40", "4", "400"],
+          "answer": "40",
+          "correctFeedback": "Oui, dans 746, le 4 est sous D : 4 dizaines, c’est 40.",
+          "retryFeedback": "Regarde la colonne du 4 dans le tableau. Sous D, ce sont des dizaines : compte 4 dizaines, de 10 en 10.",
+          "picture": {
+            "art": "diagrams/tableau-cdu-7-4-6",
+            "description": "Un tableau C, D, U avec les chiffres 7, 4 et 6."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-0a3fcc3f68"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-2d11ab8ae5"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-b94cb6d558"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-d59eced1de"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-4b227777d4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-26d228663f"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-5-les-centaines-clip-88377707d9"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-8cbd302cef"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-628f298db0"
+        },
+        "choice-1": {
+          "clip": "game-calcul-5-les-centaines-clip-48449a14a4"
+        },
+        "choice-2": {
+          "clip": "game-calcul-5-les-centaines-clip-2c624232cd"
+        },
+        "choice-3": {
+          "clip": "game-calcul-5-les-centaines-clip-1a1cf797fa"
+        }
+      }
+    },
+    {
+      "prompt": "600 + 40 + 7, ça fait combien ?",
+      "visualRows": [],
+      "choices": ["607", "674", "647"],
+      "answer": "647",
+      "correctFeedback": "Oui, 600 + 40 + 7 = 647 : un chiffre pour chaque sorte.",
+      "retryFeedback": "Pense aux blocs : les centaines sont des plaques, les dizaines des barres, les unités des cubes. Chaque sorte donne un chiffre, les centaines d’abord.",
+      "variations": [
+        {
+          "prompt": "500 + 30 + 8, ça fait combien ?",
+          "visualRows": [],
+          "choices": ["538", "508", "583"],
+          "answer": "538",
+          "correctFeedback": "Oui, 500 + 30 + 8 = 538 : un chiffre pour chaque sorte.",
+          "retryFeedback": "Pense aux blocs : les centaines sont des plaques, les dizaines des barres, les unités des cubes. Chaque sorte donne un chiffre, les centaines d’abord.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-4079971932"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-2cdc12b48f"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-f8c1b7ecdc"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-8def348848"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-ecac903ea6"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-62bfa28501"
+            }
+          }
+        },
+        {
+          "prompt": "300 + 90 + 2, ça fait combien ?",
+          "visualRows": [],
+          "choices": ["302", "392", "329"],
+          "answer": "392",
+          "correctFeedback": "Oui, 300 + 90 + 2 = 392 : un chiffre pour chaque sorte.",
+          "retryFeedback": "Pense aux blocs : les centaines sont des plaques, les dizaines des barres, les unités des cubes. Chaque sorte donne un chiffre, les centaines d’abord.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-4423dfd829"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-6647e98393"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-f8c1b7ecdc"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-f32828acec"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-6ea2fdb339"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-0791963ca2"
+            }
+          }
+        },
+        {
+          "prompt": "800 + 20 + 5, ça fait combien ?",
+          "visualRows": [],
+          "choices": ["805", "852", "825"],
+          "answer": "825",
+          "correctFeedback": "Oui, 800 + 20 + 5 = 825 : un chiffre pour chaque sorte.",
+          "retryFeedback": "Pense aux blocs : les centaines sont des plaques, les dizaines des barres, les unités des cubes. Chaque sorte donne un chiffre, les centaines d’abord.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-0556ba93ea"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-7e801857e6"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-f8c1b7ecdc"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-d1c78c9aa5"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-929f003731"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-10e4e7caf8"
+            }
+          }
+        },
+        {
+          "prompt": "400 + 60 + 9, ça fait combien ?",
+          "visualRows": [],
+          "choices": ["469", "409", "496"],
+          "answer": "469",
+          "correctFeedback": "Oui, 400 + 60 + 9 = 469 : un chiffre pour chaque sorte.",
+          "retryFeedback": "Pense aux blocs : les centaines sont des plaques, les dizaines des barres, les unités des cubes. Chaque sorte donne un chiffre, les centaines d’abord.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-5f8f7195d0"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-5b847758ff"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-f8c1b7ecdc"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-c6bd343ae0"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-480f5a4965"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-35bbce4007"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-5-les-centaines-clip-994c60cff0"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-0a7b4811ad"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-f8c1b7ecdc"
+        },
+        "choice-1": {
+          "clip": "game-calcul-5-les-centaines-clip-67eab6db67"
+        },
+        "choice-2": {
+          "clip": "game-calcul-5-les-centaines-clip-8ef532f440"
+        },
+        "choice-3": {
+          "clip": "game-calcul-5-les-centaines-clip-86bc00bf17"
+        }
+      }
+    },
+    {
+      "prompt": "Combien font 300 + 400 ?",
+      "visualRows": [],
+      "choices": ["700", "70", "100"],
+      "answer": "700",
+      "correctFeedback": "Oui, 300 + 400 = 700. Tu as réuni 3 plaques et 4 plaques. Ça fait 7 plaques.",
+      "retryFeedback": "Compte toutes les plaques, des deux couleurs. Chaque plaque vaut 100 : compte de 100 en 100.",
+      "picture": {
+        "art": "diagrams/blocs-3-plaques-plus-4-plaques",
+        "description": "3 plaques d’une couleur, puis 4 plaques d’une autre couleur."
+      },
+      "variations": [
+        {
+          "prompt": "Combien font 200 + 300 ?",
+          "visualRows": [],
+          "choices": ["50", "500", "100"],
+          "answer": "500",
+          "correctFeedback": "Oui, 200 + 300 = 500. Tu as réuni 2 plaques et 3 plaques. Ça fait 5 plaques.",
+          "retryFeedback": "Compte toutes les plaques, des deux couleurs. Chaque plaque vaut 100 : compte de 100 en 100.",
+          "picture": {
+            "art": "diagrams/blocs-2-plaques-plus-3-plaques",
+            "description": "2 plaques d’une couleur, puis 3 plaques d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-74366ccb50"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-ad78a5e858"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-78e89197e6"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-1a6562590e"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-0604cd3138"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-ad57366865"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 400 + 200 ?",
+          "visualRows": [],
+          "choices": ["60", "200", "600"],
+          "answer": "600",
+          "correctFeedback": "Oui, 400 + 200 = 600. Tu as réuni 4 plaques et 2 plaques. Ça fait 6 plaques.",
+          "retryFeedback": "Compte toutes les plaques, des deux couleurs. Chaque plaque vaut 100 : compte de 100 en 100.",
+          "picture": {
+            "art": "diagrams/blocs-4-plaques-plus-2-plaques",
+            "description": "4 plaques d’une couleur, puis 2 plaques d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-b14d9a97ce"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-622e70c6d0"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-78e89197e6"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-39fa9ec190"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-27badc983d"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-284b7e6d78"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 500 + 300 ?",
+          "visualRows": [],
+          "choices": ["800", "80", "200"],
+          "answer": "800",
+          "correctFeedback": "Oui, 500 + 300 = 800. Tu as réuni 5 plaques et 3 plaques. Ça fait 8 plaques.",
+          "retryFeedback": "Compte toutes les plaques, des deux couleurs. Chaque plaque vaut 100 : compte de 100 en 100.",
+          "picture": {
+            "art": "diagrams/blocs-5-plaques-plus-3-plaques",
+            "description": "5 plaques d’une couleur, puis 3 plaques d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-65b362cb83"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-d2f4b23a0e"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-78e89197e6"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-1a1cf797fa"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-48449a14a4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-27badc983d"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 200 + 700 ?",
+          "visualRows": [],
+          "choices": ["90", "900", "500"],
+          "answer": "900",
+          "correctFeedback": "Oui, 200 + 700 = 900. Tu as réuni 2 plaques et 7 plaques. Ça fait 9 plaques.",
+          "retryFeedback": "Compte toutes les plaques, des deux couleurs. Chaque plaque vaut 100 : compte de 100 en 100.",
+          "picture": {
+            "art": "diagrams/blocs-2-plaques-plus-7-plaques",
+            "description": "2 plaques d’une couleur, puis 7 plaques d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-e008998d77"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-69b84b049c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-78e89197e6"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-69f59c273b"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-bdc5d8a48c"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-0604cd3138"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-5-les-centaines-clip-f52ea9fcda"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-fb006c8f0c"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-78e89197e6"
+        },
+        "choice-1": {
+          "clip": "game-calcul-5-les-centaines-clip-99ee502212"
+        },
+        "choice-2": {
+          "clip": "game-calcul-5-les-centaines-clip-ff5a1ae012"
+        },
+        "choice-3": {
+          "clip": "game-calcul-5-les-centaines-clip-ad57366865"
+        }
+      }
+    },
+    {
+      "prompt": "Combien font 245 + 300 ?",
+      "visualRows": [],
+      "choices": ["275", "545", "248"],
+      "answer": "545",
+      "correctFeedback": "Oui, 245 + 300 = 545 : seul le chiffre des centaines a changé.",
+      "retryFeedback": "Ajoute les plaques de l’autre couleur : à partir du premier nombre, compte de 100 en 100. Les barres et les cubes ne changent pas.",
+      "picture": {
+        "art": "diagrams/blocs-2-plaques-4-barres-5-cubes-plus-3-plaques",
+        "description": "2 plaques, 4 barres et 5 cubes d’une couleur, puis 3 plaques d’une autre couleur."
+      },
+      "variations": [
+        {
+          "prompt": "Combien font 324 + 400 ?",
+          "visualRows": [],
+          "choices": ["364", "328", "724"],
+          "answer": "724",
+          "correctFeedback": "Oui, 324 + 400 = 724 : seul le chiffre des centaines a changé.",
+          "retryFeedback": "Ajoute les plaques de l’autre couleur : à partir du premier nombre, compte de 100 en 100. Les barres et les cubes ne changent pas.",
+          "picture": {
+            "art": "diagrams/blocs-3-plaques-2-barres-4-cubes-plus-4-plaques",
+            "description": "3 plaques, 2 barres et 4 cubes d’une couleur, puis 4 plaques d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-bd967cd922"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-243bc6005a"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-a70003cefe"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-b3dfdc6efe"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-2452984f72"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-68c6c6e9ad"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 153 + 200 ?",
+          "visualRows": [],
+          "choices": ["353", "173", "155"],
+          "answer": "353",
+          "correctFeedback": "Oui, 153 + 200 = 353 : seul le chiffre des centaines a changé.",
+          "retryFeedback": "Ajoute les plaques de l’autre couleur : à partir du premier nombre, compte de 100 en 100. Les barres et les cubes ne changent pas.",
+          "picture": {
+            "art": "diagrams/blocs-1-plaques-5-barres-3-cubes-plus-2-plaques",
+            "description": "1 plaque, 5 barres et 3 cubes d’une couleur, puis 2 plaques d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-8a99f62fb9"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-4badb6cc85"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-a70003cefe"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-459535faa3"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-4a8596a779"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-210e3b160c"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 432 + 300 ?",
+          "visualRows": [],
+          "choices": ["462", "732", "435"],
+          "answer": "732",
+          "correctFeedback": "Oui, 432 + 300 = 732 : seul le chiffre des centaines a changé.",
+          "retryFeedback": "Ajoute les plaques de l’autre couleur : à partir du premier nombre, compte de 100 en 100. Les barres et les cubes ne changent pas.",
+          "picture": {
+            "art": "diagrams/blocs-4-plaques-3-barres-2-cubes-plus-3-plaques",
+            "description": "4 plaques, 3 barres et 2 cubes d’une couleur, puis 3 plaques d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-0526066906"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-06db206100"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-a70003cefe"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-da4d43f295"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-81defd9e2e"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-5f2703a521"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 216 + 500 ?",
+          "visualRows": [],
+          "choices": ["266", "221", "716"],
+          "answer": "716",
+          "correctFeedback": "Oui, 216 + 500 = 716 : seul le chiffre des centaines a changé.",
+          "retryFeedback": "Ajoute les plaques de l’autre couleur : à partir du premier nombre, compte de 100 en 100. Les barres et les cubes ne changent pas.",
+          "picture": {
+            "art": "diagrams/blocs-2-plaques-1-barres-6-cubes-plus-5-plaques",
+            "description": "2 plaques, 1 barre et 6 cubes d’une couleur, puis 5 plaques d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-af5d90a6cb"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-e9d9cb6f56"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-a70003cefe"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-ea5b27556f"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-67e9c3aceb"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-2e00b312b0"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-5-les-centaines-clip-5b90a320a2"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-2c002dbd53"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-a70003cefe"
+        },
+        "choice-1": {
+          "clip": "game-calcul-5-les-centaines-clip-3a1dfb05d7"
+        },
+        "choice-2": {
+          "clip": "game-calcul-5-les-centaines-clip-68e476b5d5"
+        },
+        "choice-3": {
+          "clip": "game-calcul-5-les-centaines-clip-766cb53c75"
+        }
+      }
+    },
+    {
+      "prompt": "Combien font 564 − 300 ?",
+      "visualRows": [],
+      "choices": ["264", "534", "561"],
+      "answer": "264",
+      "correctFeedback": "Oui, 564 − 300 = 264 : tu as enlevé seulement des plaques.",
+      "retryFeedback": "Les plaques avec une croix sont enlevées : à partir du premier nombre, recule de 100 pour chaque croix. Les barres et les cubes restent.",
+      "picture": {
+        "art": "diagrams/blocs-5-plaques-6-barres-4-cubes-3-croix",
+        "description": "5 plaques, 6 barres et 4 cubes. 3 plaques ont une croix."
+      },
+      "variations": [
+        {
+          "prompt": "Combien font 653 − 400 ?",
+          "visualRows": [],
+          "choices": ["613", "253", "649"],
+          "answer": "253",
+          "correctFeedback": "Oui, 653 − 400 = 253 : tu as enlevé seulement des plaques.",
+          "retryFeedback": "Les plaques avec une croix sont enlevées : à partir du premier nombre, recule de 100 pour chaque croix. Les barres et les cubes restent.",
+          "picture": {
+            "art": "diagrams/blocs-6-plaques-5-barres-3-cubes-4-croix",
+            "description": "6 plaques, 5 barres et 3 cubes. 4 plaques ont une croix."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-f4a7277c4a"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-9a1e33189d"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-1a601bb1e7"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-7595dae9cd"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-e7866fdc66"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-5480ab857f"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 435 − 200 ?",
+          "visualRows": [],
+          "choices": ["235", "415", "433"],
+          "answer": "235",
+          "correctFeedback": "Oui, 435 − 200 = 235 : tu as enlevé seulement des plaques.",
+          "retryFeedback": "Les plaques avec une croix sont enlevées : à partir du premier nombre, recule de 100 pour chaque croix. Les barres et les cubes restent.",
+          "picture": {
+            "art": "diagrams/blocs-4-plaques-3-barres-5-cubes-2-croix",
+            "description": "4 plaques, 3 barres et 5 cubes. 2 plaques ont une croix."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-b3f29166e3"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-3584fad88c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-1a601bb1e7"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-0a2d643bfd"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-fc72c98a6c"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-aaf01d71b5"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 746 − 500 ?",
+          "visualRows": [],
+          "choices": ["696", "246", "741"],
+          "answer": "246",
+          "correctFeedback": "Oui, 746 − 500 = 246 : tu as enlevé seulement des plaques.",
+          "retryFeedback": "Les plaques avec une croix sont enlevées : à partir du premier nombre, recule de 100 pour chaque croix. Les barres et les cubes restent.",
+          "picture": {
+            "art": "diagrams/blocs-7-plaques-4-barres-6-cubes-5-croix",
+            "description": "7 plaques, 4 barres et 6 cubes. 5 plaques ont une croix."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-1e36acf65c"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-7892ee750b"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-1a601bb1e7"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-677fe64a8e"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-37c20f19f3"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-75f7313c20"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 582 − 300 ?",
+          "visualRows": [],
+          "choices": ["282", "552", "579"],
+          "answer": "282",
+          "correctFeedback": "Oui, 582 − 300 = 282 : tu as enlevé seulement des plaques.",
+          "retryFeedback": "Les plaques avec une croix sont enlevées : à partir du premier nombre, recule de 100 pour chaque croix. Les barres et les cubes restent.",
+          "picture": {
+            "art": "diagrams/blocs-5-plaques-8-barres-2-cubes-3-croix",
+            "description": "5 plaques, 8 barres et 2 cubes. 3 plaques ont une croix."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-e85c653c1e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-2699c76299"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-1a601bb1e7"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-27e1615212"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-cc6bb91d4a"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-59b524f8de"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-5-les-centaines-clip-f120bd8952"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-9328fe8ea2"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-1a601bb1e7"
+        },
+        "choice-1": {
+          "clip": "game-calcul-5-les-centaines-clip-bba58959c3"
+        },
+        "choice-2": {
+          "clip": "game-calcul-5-les-centaines-clip-5ef6514ed3"
+        },
+        "choice-3": {
+          "clip": "game-calcul-5-les-centaines-clip-04edd1d773"
+        }
+      }
+    },
+    {
+      "prompt": "Sur la droite des nombres, tu es à 700. Combien faut-il ajouter pour arriver à 1000 ?",
+      "visualRows": [],
+      "choices": ["300", "30", "400"],
+      "answer": "300",
+      "correctFeedback": "Oui, 700 + 300 = 1000. Tu as compté de 100 en 100 jusqu’à 1000.",
+      "retryFeedback": "Avance de 100 en 100 depuis 700 jusqu’à 1000. Compte tes sauts : chaque saut vaut 100.",
+      "picture": {
+        "art": "diagrams/droite-0-1000-de-700-a-1000",
+        "description": "Une droite de 0 à 1000 avec un saut qui part de 700 et arrive à 1000."
+      },
+      "variations": [
+        {
+          "prompt": "Sur la droite des nombres, tu es à 600. Combien faut-il ajouter pour arriver à 1000 ?",
+          "visualRows": [],
+          "choices": ["40", "400", "500"],
+          "answer": "400",
+          "correctFeedback": "Oui, 600 + 400 = 1000. Tu as compté de 100 en 100 jusqu’à 1000.",
+          "retryFeedback": "Avance de 100 en 100 depuis 600 jusqu’à 1000. Compte tes sauts : chaque saut vaut 100.",
+          "picture": {
+            "art": "diagrams/droite-0-1000-de-600-a-1000",
+            "description": "Une droite de 0 à 1000 avec un saut qui part de 600 et arrive à 1000."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-bc09b7234a"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-b3b3c0da3a"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-93c6eb36aa"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-d59eced1de"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-26d228663f"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-0604cd3138"
+            }
+          }
+        },
+        {
+          "prompt": "Sur la droite des nombres, tu es à 800. Combien faut-il ajouter pour arriver à 1000 ?",
+          "visualRows": [],
+          "choices": ["20", "300", "200"],
+          "answer": "200",
+          "correctFeedback": "Oui, 800 + 200 = 1000. Tu as compté de 100 en 100 jusqu’à 1000.",
+          "retryFeedback": "Avance de 100 en 100 depuis 800 jusqu’à 1000. Compte tes sauts : chaque saut vaut 100.",
+          "picture": {
+            "art": "diagrams/droite-0-1000-de-800-a-1000",
+            "description": "Une droite de 0 à 1000 avec un saut qui part de 800 et arrive à 1000."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-d903ded859"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-779ea97ce3"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-688bab59c8"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-f5ca38f748"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-983bd614bb"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-27badc983d"
+            }
+          }
+        },
+        {
+          "prompt": "Sur la droite des nombres, tu es à 400. Combien faut-il ajouter pour arriver à 1000 ?",
+          "visualRows": [],
+          "choices": ["600", "60", "500"],
+          "answer": "600",
+          "correctFeedback": "Oui, 400 + 600 = 1000. Tu as compté de 100 en 100 jusqu’à 1000.",
+          "retryFeedback": "Avance de 100 en 100 depuis 400 jusqu’à 1000. Compte tes sauts : chaque saut vaut 100.",
+          "picture": {
+            "art": "diagrams/droite-0-1000-de-400-a-1000",
+            "description": "Une droite de 0 à 1000 avec un saut qui part de 400 et arrive à 1000."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-3553a63c3b"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-d152911e93"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-18712a8a4f"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-284b7e6d78"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-39fa9ec190"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-0604cd3138"
+            }
+          }
+        },
+        {
+          "prompt": "Sur la droite des nombres, tu es à 300. Combien faut-il ajouter pour arriver à 1000 ?",
+          "visualRows": [],
+          "choices": ["70", "700", "800"],
+          "answer": "700",
+          "correctFeedback": "Oui, 300 + 700 = 1000. Tu as compté de 100 en 100 jusqu’à 1000.",
+          "retryFeedback": "Avance de 100 en 100 depuis 300 jusqu’à 1000. Compte tes sauts : chaque saut vaut 100.",
+          "picture": {
+            "art": "diagrams/droite-0-1000-de-300-a-1000",
+            "description": "Une droite de 0 à 1000 avec un saut qui part de 300 et arrive à 1000."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-95879a2911"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-98118338c9"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-a90f371be0"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-ff5a1ae012"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-99ee502212"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-1a1cf797fa"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-5-les-centaines-clip-3ed473c2a8"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-cba591428b"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-4f1547f798"
+        },
+        "choice-1": {
+          "clip": "game-calcul-5-les-centaines-clip-983bd614bb"
+        },
+        "choice-2": {
+          "clip": "game-calcul-5-les-centaines-clip-624b60c58c"
+        },
+        "choice-3": {
+          "clip": "game-calcul-5-les-centaines-clip-26d228663f"
+        }
+      }
+    },
+    {
+      "prompt": "Combien font 270 + 50 ?",
+      "visualRows": [],
+      "choices": ["220", "320", "770"],
+      "answer": "320",
+      "correctFeedback": "Oui, 270 + 50 = 320 : tu as échangé 10 barres contre 1 plaque.",
+      "retryFeedback": "Mets ensemble les barres des deux couleurs. Échange 10 barres contre 1 plaque. Compte ensuite les plaques et les barres qui restent.",
+      "picture": {
+        "art": "diagrams/blocs-2-plaques-7-barres-plus-5-barres",
+        "description": "2 plaques et 7 barres d’une couleur, puis 5 barres d’une autre couleur."
+      },
+      "variations": [
+        {
+          "prompt": "Combien font 380 + 40 ?",
+          "visualRows": [],
+          "choices": ["320", "780", "420"],
+          "answer": "420",
+          "correctFeedback": "Oui, 380 + 40 = 420 : tu as échangé 10 barres contre 1 plaque.",
+          "retryFeedback": "Mets ensemble les barres des deux couleurs. Échange 10 barres contre 1 plaque. Compte ensuite les plaques et les barres qui restent.",
+          "picture": {
+            "art": "diagrams/blocs-3-plaques-8-barres-plus-4-barres",
+            "description": "3 plaques et 8 barres d’une couleur, puis 4 barres d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-e642d8e964"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-752c80b69c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-86b27cfb11"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-8882046218"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-0e78437805"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-db55da3fc3"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 160 + 70 ?",
+          "visualRows": [],
+          "choices": ["230", "130", "860"],
+          "answer": "230",
+          "correctFeedback": "Oui, 160 + 70 = 230 : tu as échangé 10 barres contre 1 plaque.",
+          "retryFeedback": "Mets ensemble les barres des deux couleurs. Échange 10 barres contre 1 plaque. Compte ensuite les plaques et les barres qui restent.",
+          "picture": {
+            "art": "diagrams/blocs-1-plaques-6-barres-plus-7-barres",
+            "description": "1 plaque et 6 barres d’une couleur, puis 7 barres d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-71a39d7b0a"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-7a6dc9ae40"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-86b27cfb11"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-a0eaec5a55"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-38d66d9692"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-02f99d2002"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 450 + 60 ?",
+          "visualRows": [],
+          "choices": ["410", "510", "500"],
+          "answer": "510",
+          "correctFeedback": "Oui, 450 + 60 = 510 : tu as échangé 10 barres contre 1 plaque.",
+          "retryFeedback": "Mets ensemble les barres des deux couleurs. Échange 10 barres contre 1 plaque. Compte ensuite les plaques et les barres qui restent.",
+          "picture": {
+            "art": "diagrams/blocs-4-plaques-5-barres-plus-6-barres",
+            "description": "4 plaques et 5 barres d’une couleur, puis 6 barres d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-ad5c34df52"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-c8d4e94570"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-86b27cfb11"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-612111a352"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-5e5c743a01"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-0604cd3138"
+            }
+          }
+        },
+        {
+          "prompt": "Combien font 390 + 20 ?",
+          "visualRows": [],
+          "choices": ["310", "590", "410"],
+          "answer": "410",
+          "correctFeedback": "Oui, 390 + 20 = 410 : tu as échangé 10 barres contre 1 plaque.",
+          "retryFeedback": "Mets ensemble les barres des deux couleurs. Échange 10 barres contre 1 plaque. Compte ensuite les plaques et les barres qui restent.",
+          "picture": {
+            "art": "diagrams/blocs-3-plaques-9-barres-plus-2-barres",
+            "description": "3 plaques et 9 barres d’une couleur, puis 2 barres d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-1880e50631"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-da0f352d3b"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-86b27cfb11"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-226f76b55a"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-e6fcc0253e"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-612111a352"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-5-les-centaines-clip-bb20873f42"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-39a49fe70e"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-86b27cfb11"
+        },
+        "choice-1": {
+          "clip": "game-calcul-5-les-centaines-clip-36790ecd55"
+        },
+        "choice-2": {
+          "clip": "game-calcul-5-les-centaines-clip-8882046218"
+        },
+        "choice-3": {
+          "clip": "game-calcul-5-les-centaines-clip-ca0cec7f60"
+        }
+      }
+    },
+    {
+      "prompt": "Une bibliothèque a 325 livres. Elle reçoit 200 livres de plus. Combien de livres a-t-elle maintenant ?",
+      "visualRows": [],
+      "choices": ["345", "327", "525"],
+      "answer": "525",
+      "correctFeedback": "Oui, 325 + 200 = 525 : tu as ajouté des plaques.",
+      "retryFeedback": "Les blocs ont 2 couleurs : compte toutes les plaques, de 100 en 100. Les barres et les cubes ne changent pas. Lis ensuite tout le nombre.",
+      "picture": {
+        "art": "diagrams/blocs-3-plaques-2-barres-5-cubes-plus-2-plaques",
+        "description": "3 plaques, 2 barres et 5 cubes d’une couleur, puis 2 plaques d’une autre couleur."
+      },
+      "variations": [
+        {
+          "prompt": "Dans une boite, il y a 453 perles. Lina retire 300 perles. Combien de perles reste-t-il ?",
+          "visualRows": [],
+          "choices": ["153", "423", "753"],
+          "answer": "153",
+          "correctFeedback": "Oui, 453 − 300 = 153 : tu as enlevé des plaques.",
+          "retryFeedback": "Des plaques ont une croix : à partir du nombre du début, recule de 100 pour chaque croix. Les barres et les cubes restent.",
+          "picture": {
+            "art": "diagrams/blocs-4-plaques-5-barres-3-cubes-3-croix",
+            "description": "4 plaques, 5 barres et 3 cubes. 3 plaques ont une croix."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-9dcc602a4f"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-86046b7fd8"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-e1eb0aba17"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-620c9c3321"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-814bb6b8dc"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-a8cee66e47"
+            }
+          }
+        },
+        {
+          "prompt": "Une école a 243 feuilles. Yanis apporte 400 feuilles de plus. Combien de feuilles y a-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["283", "643", "247"],
+          "answer": "643",
+          "correctFeedback": "Oui, 243 + 400 = 643 : tu as ajouté des plaques.",
+          "retryFeedback": "Les blocs ont 2 couleurs : compte toutes les plaques, de 100 en 100. Les barres et les cubes ne changent pas. Lis ensuite tout le nombre.",
+          "picture": {
+            "art": "diagrams/blocs-2-plaques-4-barres-3-cubes-plus-4-plaques",
+            "description": "2 plaques, 4 barres et 3 cubes d’une couleur, puis 4 plaques d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-0a3967b468"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-f3710a2070"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-99ed58b928"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-e0850a775c"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-62e66f3e99"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-396f804443"
+            }
+          }
+        },
+        {
+          "prompt": "Un magasin a 562 cahiers. Il vend 200 cahiers. Combien de cahiers reste-t-il ?",
+          "visualRows": [],
+          "choices": ["542", "762", "362"],
+          "answer": "362",
+          "correctFeedback": "Oui, 562 − 200 = 362 : tu as enlevé des plaques.",
+          "retryFeedback": "Des plaques ont une croix : à partir du nombre du début, recule de 100 pour chaque croix. Les barres et les cubes restent.",
+          "picture": {
+            "art": "diagrams/blocs-5-plaques-6-barres-2-cubes-2-croix",
+            "description": "5 plaques, 6 barres et 2 cubes. 2 plaques ont une croix."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-3ad21d2d57"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-9589bf8ca3"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-e1eb0aba17"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-2d86377d4c"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-9b6c13f0d1"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-3963317a2b"
+            }
+          }
+        },
+        {
+          "prompt": "Mei a 134 timbres dans un album. Son oncle lui donne 500 timbres. Combien de timbres a Mei en tout ?",
+          "visualRows": [],
+          "choices": ["634", "184", "139"],
+          "answer": "634",
+          "correctFeedback": "Oui, 134 + 500 = 634 : tu as ajouté des plaques.",
+          "retryFeedback": "Les blocs ont 2 couleurs : compte toutes les plaques, de 100 en 100. Les barres et les cubes ne changent pas. Lis ensuite tout le nombre.",
+          "picture": {
+            "art": "diagrams/blocs-1-plaques-3-barres-4-cubes-plus-5-plaques",
+            "description": "1 plaque, 3 barres et 4 cubes d’une couleur, puis 5 plaques d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-5-les-centaines-clip-e94496b291"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-8fdbfd0793"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-5-les-centaines-clip-99ed58b928"
+            },
+            "choice-1": {
+              "clip": "game-calcul-5-les-centaines-clip-709df012e2"
+            },
+            "choice-2": {
+              "clip": "game-calcul-5-les-centaines-clip-52f11620e3"
+            },
+            "choice-3": {
+              "clip": "game-calcul-5-les-centaines-clip-8d27ba37c5"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-5-les-centaines-clip-86ca83aedf"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-0b5d34d0d8"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-5-les-centaines-clip-99ed58b928"
+        },
+        "choice-1": {
+          "clip": "game-calcul-5-les-centaines-clip-da70dfa4d9"
+        },
+        "choice-2": {
+          "clip": "game-calcul-5-les-centaines-clip-02cca3803b"
+        },
+        "choice-3": {
+          "clip": "game-calcul-5-les-centaines-clip-c32ffef1ae"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-calcul-5-les-centaines-clip-f9400c32a8"
+    }
+  }
+}
