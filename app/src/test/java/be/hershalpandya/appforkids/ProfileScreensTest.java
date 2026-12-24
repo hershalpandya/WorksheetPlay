@@ -50,7 +50,7 @@ public final class ProfileScreensTest {
     assertTrue(rig.hasText("Noé"));
     rig.tap("Léa");
     assertSame(lea, rig.host.selectedChild);
-    assertEquals(Screen.CATALOGUE, rig.host.shown.get(rig.host.shown.size() - 1));
+    assertEquals(List.of(Screen.CATALOGUE), rig.host.shown);
   }
 
   @Test

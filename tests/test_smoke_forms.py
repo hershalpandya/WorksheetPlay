@@ -8,10 +8,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from android_screen import (  # noqa: E402
-    spaced,
-)
 from app_registry import registry  # noqa: E402
+from installed_app import spaced  # noqa: E402
 from smoke_test import (  # noqa: E402
     APP,
     PETITS_PAS_STARTERS,

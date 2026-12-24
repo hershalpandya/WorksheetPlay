@@ -23,8 +23,7 @@ public final class PointsCardTest {
   @Before
   public void buildCard() throws Exception {
     rig = new ScreenRig();
-    GameScreens screens = new GameScreens(rig.activity, rig.host, rig.views, rig.pictures);
-    card = new PointsCard(rig.activity, rig.views, screens, rig.content);
+    card = new PointsCard(rig.activity, rig.views, rig.content);
   }
 
   @Test

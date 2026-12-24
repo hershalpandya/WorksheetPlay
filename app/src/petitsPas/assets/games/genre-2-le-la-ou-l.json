@@ -1,0 +1,739 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "genre-2-le-la-ou-l",
+  "revision": 1,
+  "year": "P2",
+  "type": "sorting",
+  "title": "Un ou une 2 : le petit mot caché",
+  "objective": "Trouve si on dit « un » ou « une » devant chaque mot.",
+  "instructions": "Touche une carte, puis un panier. Le mot « le » va avec « un ». Le mot « la » va avec « une ». Dans « l’arrosoir », on ne voit ni « le » ni « la ». Alors, essaie « un », puis « une ».",
+  "workedExample": "Exemple : pour « la porte », on dit « une porte ». Pour « l’arrosoir », on dit « un arrosoir ».",
+  "completionMessage": "Bravo, tu as rangé chaque mot avec « un » ou « une » !",
+  "story": {
+    "intro": "Je trouve des mots sur mon chemin. Nous les rangeons dans deux paniers.",
+    "ending": "Nous avons rangé tous les mots. Nous avons trouvé « un » ou « une » pour chaque mot."
+  },
+  "vocabularyVersion": 9,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["masculine-feminine"]
+    }
+  ],
+  "baskets": [
+    {
+      "label": "on dit « un »",
+      "presentation": {
+        "label": {
+          "clip": "game-genre-2-le-la-ou-l-clip-2b98d4c539"
+        }
+      }
+    },
+    {
+      "label": "on dit « une »",
+      "presentation": {
+        "label": {
+          "clip": "game-genre-2-le-la-ou-l-clip-40635f98c3"
+        }
+      }
+    }
+  ],
+  "items": [
+    {
+      "text": "l’horloge",
+      "basket": "on dit « une »",
+      "correctFeedback": "Oui ! On dit « une horloge ». Tu as trouvé le petit mot caché.",
+      "retryFeedback": "Dis « horloge » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+      "presentation": {
+        "text": {
+          "clip": "game-genre-2-le-la-ou-l-clip-63339d5442"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-865aa6ce06"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-adba729c00"
+        }
+      }
+    },
+    {
+      "text": "la lune",
+      "basket": "on dit « une »",
+      "correctFeedback": "Oui ! On dit « une lune ». Tu as lu le petit mot « la ».",
+      "retryFeedback": "Regarde le petit mot « la ». Va-t-il avec « un » ou avec « une » ?",
+      "presentation": {
+        "text": {
+          "clip": "game-genre-2-le-la-ou-l-clip-5c7f5ab46b"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-736a9a4402"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-0887ac2e7d"
+        }
+      }
+    },
+    {
+      "text": "l’ordinateur",
+      "basket": "on dit « un »",
+      "correctFeedback": "Oui ! On dit « un ordinateur ». Tu as trouvé le petit mot caché.",
+      "retryFeedback": "Dis « ordinateur » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+      "presentation": {
+        "text": {
+          "clip": "game-genre-2-le-la-ou-l-clip-643aac979d"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-04ed83e309"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-5e735cdc83"
+        }
+      }
+    },
+    {
+      "text": "l’avion",
+      "basket": "on dit « un »",
+      "correctFeedback": "Oui ! On dit « un avion ». Tu as trouvé le petit mot caché.",
+      "retryFeedback": "Dis « avion » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+      "presentation": {
+        "text": {
+          "clip": "game-genre-2-le-la-ou-l-clip-82c6fa5ff9"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-dd501d858a"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-2098391d5f"
+        }
+      }
+    },
+    {
+      "text": "la table",
+      "basket": "on dit « une »",
+      "correctFeedback": "Oui ! On dit « une table ». Tu as lu le petit mot « la ».",
+      "retryFeedback": "Regarde le petit mot « la ». Va-t-il avec « un » ou avec « une » ?",
+      "presentation": {
+        "text": {
+          "clip": "game-genre-2-le-la-ou-l-clip-6a6cb70b74"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-13b2efc95b"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-0887ac2e7d"
+        }
+      }
+    },
+    {
+      "text": "le soleil",
+      "basket": "on dit « un »",
+      "correctFeedback": "Oui ! On dit « un soleil ». Tu as lu le petit mot « le ».",
+      "retryFeedback": "Regarde le petit mot « le ». Va-t-il avec « un » ou avec « une » ?",
+      "presentation": {
+        "text": {
+          "clip": "game-genre-2-le-la-ou-l-clip-f95f1f173a"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-15b87f62e1"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-6ea42566bd"
+        }
+      }
+    },
+    {
+      "text": "l’abeille",
+      "basket": "on dit « une »",
+      "correctFeedback": "Oui ! On dit « une abeille ». Tu as trouvé le petit mot caché.",
+      "retryFeedback": "Dis « abeille » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+      "presentation": {
+        "text": {
+          "clip": "game-genre-2-le-la-ou-l-clip-65ce709e41"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-a84849bd73"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-2e544b2301"
+        }
+      }
+    },
+    {
+      "text": "le vélo",
+      "basket": "on dit « un »",
+      "correctFeedback": "Oui ! On dit « un vélo ». Tu as lu le petit mot « le ».",
+      "retryFeedback": "Regarde le petit mot « le ». Va-t-il avec « un » ou avec « une » ?",
+      "presentation": {
+        "text": {
+          "clip": "game-genre-2-le-la-ou-l-clip-5e85a3d6ff"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-264f1d6440"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-2-le-la-ou-l-clip-6ea42566bd"
+        }
+      }
+    }
+  ],
+  "itemVariations": [
+    [
+      {
+        "text": "le jardin",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un jardin ». Tu as lu le petit mot « le ».",
+        "retryFeedback": "Regarde le petit mot « le ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-b0ed5365dc"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-951b5a0f52"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-6ea42566bd"
+          }
+        }
+      },
+      {
+        "text": "l’escalier",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un escalier ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « escalier » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-3b768f06bd"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-c56f5cced1"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-28ae381736"
+          }
+        }
+      },
+      {
+        "text": "la chaise",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une chaise ». Tu as lu le petit mot « la ».",
+        "retryFeedback": "Regarde le petit mot « la ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-a7045cd0a1"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-aecd4999ce"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-0887ac2e7d"
+          }
+        }
+      },
+      {
+        "text": "l’assiette",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une assiette ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « assiette » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-7337153eb2"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-9f7519d549"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-d009f43221"
+          }
+        }
+      },
+      {
+        "text": "le camion",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un camion ». Tu as lu le petit mot « le ».",
+        "retryFeedback": "Regarde le petit mot « le ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-3b689bbbda"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-5ea2bb77fa"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-6ea42566bd"
+          }
+        }
+      },
+      {
+        "text": "la fleur",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une fleur ». Tu as lu le petit mot « la ».",
+        "retryFeedback": "Regarde le petit mot « la ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-c61c1ca3de"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-d980912da9"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-0887ac2e7d"
+          }
+        }
+      },
+      {
+        "text": "l’oreille",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une oreille ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « oreille » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-216f7cc072"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-3f2f6b686a"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-7983e7dcdb"
+          }
+        }
+      },
+      {
+        "text": "l’éléphant",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un éléphant ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « éléphant » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-d638f7f392"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-9f8b91334c"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-b916d49736"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "text": "l’étoile",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une étoile ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « étoile » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-69d9881f9b"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-12e82e2238"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-19992088ab"
+          }
+        }
+      },
+      {
+        "text": "l’œuf",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un œuf ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « œuf » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-af710e221a"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-f8681837f9"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-94d1843c89"
+          }
+        }
+      },
+      {
+        "text": "la lampe",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une lampe ». Tu as lu le petit mot « la ».",
+        "retryFeedback": "Regarde le petit mot « la ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-94c177fdef"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-ebf8aec164"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-0887ac2e7d"
+          }
+        }
+      },
+      {
+        "text": "le chapeau",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un chapeau ». Tu as lu le petit mot « le ».",
+        "retryFeedback": "Regarde le petit mot « le ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-fc12e70f48"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-8884a26bdf"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-6ea42566bd"
+          }
+        }
+      },
+      {
+        "text": "le crayon",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un crayon ». Tu as lu le petit mot « le ».",
+        "retryFeedback": "Regarde le petit mot « le ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-a60b34992c"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-065b0f97de"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-6ea42566bd"
+          }
+        }
+      },
+      {
+        "text": "la fenêtre",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une fenêtre ». Tu as lu le petit mot « la ».",
+        "retryFeedback": "Regarde le petit mot « la ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-83d2b53e09"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-0dc3a72fb0"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-0887ac2e7d"
+          }
+        }
+      },
+      {
+        "text": "l’oiseau",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un oiseau ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « oiseau » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-38263353fc"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-0c205cfc4b"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-f6da40d7e4"
+          }
+        }
+      },
+      {
+        "text": "l’armoire",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une armoire ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « armoire » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-946a30b61a"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-527d1fef5c"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-cbb5349e95"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "text": "la banane",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une banane ». Tu as lu le petit mot « la ».",
+        "retryFeedback": "Regarde le petit mot « la ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-030f3468a3"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-a34473ebcb"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-0887ac2e7d"
+          }
+        }
+      },
+      {
+        "text": "le miroir",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un miroir ». Tu as lu le petit mot « le ».",
+        "retryFeedback": "Regarde le petit mot « le ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-4569bc2337"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-bfeda66eaa"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-6ea42566bd"
+          }
+        }
+      },
+      {
+        "text": "le fromage",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un fromage ». Tu as lu le petit mot « le ».",
+        "retryFeedback": "Regarde le petit mot « le ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-d69d73f3eb"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-f9dd50d6a3"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-6ea42566bd"
+          }
+        }
+      },
+      {
+        "text": "la poupée",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une poupée ». Tu as lu le petit mot « la ».",
+        "retryFeedback": "Regarde le petit mot « la ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-f7954470a5"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-46d238c67e"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-0887ac2e7d"
+          }
+        }
+      },
+      {
+        "text": "l’église",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une église ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « église » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-fe77ef08b9"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-6711804fa2"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-10a67c7379"
+          }
+        }
+      },
+      {
+        "text": "l’hôpital",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un hôpital ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « hôpital » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-a3890d722f"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-fae1c76dd9"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-6ce78c4e7f"
+          }
+        }
+      },
+      {
+        "text": "l’échelle",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une échelle ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « échelle » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-33ce4f6b7a"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-c29b03abf3"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-980693dbac"
+          }
+        }
+      },
+      {
+        "text": "l’ananas",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un ananas ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « ananas » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-d52024ef42"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-a6d63b9ba7"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-2d4940a676"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "text": "l’aspirateur",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un aspirateur ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « aspirateur » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-2f02d48475"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-7922414495"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-91d0f65003"
+          }
+        }
+      },
+      {
+        "text": "la valise",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une valise ». Tu as lu le petit mot « la ».",
+        "retryFeedback": "Regarde le petit mot « la ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-dad282efb4"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-37eb7d5f58"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-0887ac2e7d"
+          }
+        }
+      },
+      {
+        "text": "le cartable",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un cartable ». Tu as lu le petit mot « le ».",
+        "retryFeedback": "Regarde le petit mot « le ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-c66057f9ac"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-e546267043"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-6ea42566bd"
+          }
+        }
+      },
+      {
+        "text": "le canard",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un canard ». Tu as lu le petit mot « le ».",
+        "retryFeedback": "Regarde le petit mot « le ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-1f245f549b"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-ec2a44fb0f"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-6ea42566bd"
+          }
+        }
+      },
+      {
+        "text": "l’araignée",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une araignée ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « araignée » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-b950f324da"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-68ce0e8855"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-bc572a53f7"
+          }
+        }
+      },
+      {
+        "text": "la fourchette",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une fourchette ». Tu as lu le petit mot « la ».",
+        "retryFeedback": "Regarde le petit mot « la ». Va-t-il avec « un » ou avec « une » ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-048c767213"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-05e521087e"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-0887ac2e7d"
+          }
+        }
+      },
+      {
+        "text": "l’igloo",
+        "basket": "on dit « un »",
+        "correctFeedback": "Oui ! On dit « un igloo ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « igloo » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-9c24092c48"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-8197e7dd50"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-5f29fc6c9a"
+          }
+        }
+      },
+      {
+        "text": "l’éponge",
+        "basket": "on dit « une »",
+        "correctFeedback": "Oui ! On dit « une éponge ». Tu as trouvé le petit mot caché.",
+        "retryFeedback": "Dis « éponge » avec « un », puis avec « une ». Qu’entends-tu d’habitude ?",
+        "presentation": {
+          "text": {
+            "clip": "game-genre-2-le-la-ou-l-clip-98cf74526e"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-97bbc7a55f"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-2-le-la-ou-l-clip-efa253d674"
+          }
+        }
+      }
+    ]
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-genre-2-le-la-ou-l-clip-55f04fcf3a"
+    }
+  }
+}

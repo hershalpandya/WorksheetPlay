@@ -7,30 +7,21 @@ never be run on a device containing family data. The app remains offline.
 
 import html
 import json
+import os
 import tempfile
 
-from android_screen import (
-    adb,
-    airplane_mode_is_on,
-)
-from smoke_test import (
-    ACTIVITY,
-    PACKAGE,
-    SWITCH_CHILD,
-    UI,
-    choose_filter,
-    pass_parent_check,
-    stop_app,
-    tap,
-    visible,
-)
+from app_registry import default_app_id, registry
+from installed_app import InstalledApp
 
+APP = registry().app(default_app_id())
+DRIVER = InstalledApp(APP, os.environ.get("APPFORKIDS_PACKAGE", APP.application_id))
+UI = DRIVER.ui
 # LocalData.open stores all profiles, results, and saved places in the explicit "appforkids" file.
-PREFS = f"/data/user/0/{PACKAGE}/shared_prefs/appforkids.xml"
+PREFS = f"/data/user/0/{DRIVER.package}/shared_prefs/appforkids.xml"
 
 
 def seed(profiles: list[dict[str, str]], results: str) -> None:
-    stop_app()
+    DRIVER.stop_app()
     xml = '<map><int name="schemaVersion" value="1" />'
     xml += '<string name="children">' + html.escape(json.dumps(profiles), quote=False)
     xml += (
@@ -39,51 +30,53 @@ def seed(profiles: list[dict[str, str]], results: str) -> None:
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8") as fixture:
         fixture.write(xml)
         fixture.flush()
-        adb("push", fixture.name, "/data/local/tmp/appforkids-regression.xml")
-    owner = adb("shell", "stat", "-c", "%u:%g", f"/data/user/0/{PACKAGE}").stdout.strip()
-    directory = f"/data/user/0/{PACKAGE}/shared_prefs"
-    adb("shell", "mkdir", "-p", directory)
-    adb("shell", "chown", owner, directory)
-    adb("shell", "chmod", "771", directory)
-    adb("shell", "cp", "/data/local/tmp/appforkids-regression.xml", PREFS)
-    adb("shell", "chown", owner, PREFS)
-    adb("shell", "chmod", "660", PREFS)
-    adb("shell", "restorecon", "-R", directory)
-    adb("shell", "am", "start", "-W", "-n", ACTIVITY)
+        DRIVER.adb("push", fixture.name, "/data/local/tmp/appforkids-regression.xml")
+    owner = DRIVER.adb(
+        "shell", "stat", "-c", "%u:%g", f"/data/user/0/{DRIVER.package}"
+    ).stdout.strip()
+    directory = f"/data/user/0/{DRIVER.package}/shared_prefs"
+    DRIVER.adb("shell", "mkdir", "-p", directory)
+    DRIVER.adb("shell", "chown", owner, directory)
+    DRIVER.adb("shell", "chmod", "771", directory)
+    DRIVER.adb("shell", "cp", "/data/local/tmp/appforkids-regression.xml", PREFS)
+    DRIVER.adb("shell", "chown", owner, PREFS)
+    DRIVER.adb("shell", "chmod", "660", PREFS)
+    DRIVER.adb("shell", "restorecon", "-R", directory)
+    DRIVER.adb("shell", "am", "start", "-W", "-n", DRIVER.activity)
 
 
 def parent() -> None:
-    pass_parent_check()
+    DRIVER.pass_parent_check()
 
 
 def main() -> None:
-    airplane_mode_is_on()
-    if adb("shell", "id", "-u").stdout.strip() != "0":
+    DRIVER.airplane_mode_is_on()
+    if DRIVER.adb("shell", "id", "-u").stdout.strip() != "0":
         raise SystemExit("Run adb root on an isolated emulator before this test")
-    original = adb("shell", "wm", "user-rotation").stdout.split()
-    adb("shell", "wm", "user-rotation", "lock", "0")
+    original = DRIVER.adb("shell", "wm", "user-rotation").stdout.split()
+    DRIVER.adb("shell", "wm", "user-rotation", "lock", "0")
     profiles = [{"id": "a", "name": "I"}, {"id": "b", "name": "ı"}]
     seed(profiles, "{}")
-    visible("I")
-    visible(
+    DRIVER.visible("I")
+    DRIVER.visible(
         "ı",
         absent=(UI.text("profiles_unreadable"),),
     )
-    tap("I")
-    choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1")
-    choose_filter(UI.text("subject_filter", UI.text("all_subjects_short")), "Mathématiques")
-    choose_filter(UI.text("topic_filter", UI.text("all_topics_short")), "Compter")
-    tap(SWITCH_CHILD, scroll_up_first=True)
+    DRIVER.tap("I")
+    DRIVER.choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1")
+    DRIVER.choose_filter(UI.text("subject_filter", UI.text("all_subjects_short")), "Mathématiques")
+    DRIVER.choose_filter(UI.text("topic_filter", UI.text("all_topics_short")), "Compter")
+    DRIVER.tap(DRIVER.switch_child, scroll_up_first=True)
     try:
-        adb("shell", "wm", "user-rotation", "lock", "1")
-        visible(UI.text("who_plays"), rotation=1)
-        tap("ı")
-        tap(UI.text("filters"))
-        visible(UI.text("year_filter", "P1"))
-        visible(UI.text("subject_filter", "Mathématiques"))
-        visible(UI.text("topic_filter", "Compter"))
+        DRIVER.adb("shell", "wm", "user-rotation", "lock", "1")
+        DRIVER.visible(UI.text("who_plays"), rotation=1)
+        DRIVER.tap("ı")
+        DRIVER.tap(UI.text("filters"))
+        DRIVER.visible(UI.text("year_filter", "P1"))
+        DRIVER.visible(UI.text("subject_filter", "Mathématiques"))
+        DRIVER.visible(UI.text("topic_filter", "Compter"))
     finally:
-        adb("shell", "wm", "user-rotation", *original)
+        DRIVER.adb("shell", "wm", "user-rotation", *original)
 
     profiles = [{"id": "a", "name": "Alice"}, {"id": "b", "name": "Bob"}]
     results = json.dumps(
@@ -96,44 +89,44 @@ def main() -> None:
         }
     )
     seed(profiles, results)
-    tap("Alice")
-    tap(UI.text("repair_damaged_data"))
+    DRIVER.tap("Alice")
+    DRIVER.tap(UI.text("repair_damaged_data"))
     parent()
-    visible(UI.text("repair_keeps_readable"))
-    tap(UI.text("cancel"))
-    visible(UI.text("repair_damaged_data"))
-    tap(UI.text("repair_damaged_data"))
+    DRIVER.visible(UI.text("repair_keeps_readable"))
+    DRIVER.tap(UI.text("cancel"))
+    DRIVER.visible(UI.text("repair_damaged_data"))
+    DRIVER.tap(UI.text("repair_damaged_data"))
     parent()
-    tap(UI.text("repair"))
-    visible(UI.text("game_done"), absent=(UI.text("repair_damaged_data"),))
-    tap(SWITCH_CHILD, scroll_up_first=True)
-    tap(UI.text("parents_area"))
+    DRIVER.tap(UI.text("repair"))
+    DRIVER.visible(UI.text("game_done"), absent=(UI.text("repair_damaged_data"),))
+    DRIVER.tap(DRIVER.switch_child, scroll_up_first=True)
+    DRIVER.tap(UI.text("parents_area"))
     parent()
-    tap(UI.text("delete_child", "Bob"))
-    tap(UI.text("delete"))
-    tap(UI.text("back"))
-    visible("Alice", absent=("Bob",))
-    tap("Alice")
-    visible(UI.text("game_done"))
+    DRIVER.tap(UI.text("delete_child", "Bob"))
+    DRIVER.tap(UI.text("delete"))
+    DRIVER.tap(UI.text("back"))
+    DRIVER.visible("Alice", absent=("Bob",))
+    DRIVER.tap("Alice")
+    DRIVER.visible(UI.text("game_done"))
 
     seed([{"id": "a", "name": "Alice"}], "{broken")
-    tap(UI.text("repair_damaged_data"))
+    DRIVER.tap(UI.text("repair_damaged_data"))
     parent()
-    visible(UI.text("repair_loses_unreadable"))
-    tap(UI.text("repair"))
-    tap(UI.text("parents_area"))
+    DRIVER.visible(UI.text("repair_loses_unreadable"))
+    DRIVER.tap(UI.text("repair"))
+    DRIVER.tap(UI.text("parents_area"))
     parent()
-    tap(UI.text("reset_child", UI.text("of_name_elided", "Alice")))
-    tap(UI.text("reset"))
-    tap(UI.text("back"))
-    tap("Alice")
-    tap("Les étoiles à compter")
-    tap(UI.text("play"))
+    DRIVER.tap(UI.text("reset_child", UI.text("of_name_elided", "Alice")))
+    DRIVER.tap(UI.text("reset"))
+    DRIVER.tap(UI.text("back"))
+    DRIVER.tap("Alice")
+    DRIVER.tap("Les étoiles à compter")
+    DRIVER.tap(UI.text("play"))
     for answer in ("4", "6", "8"):
-        tap(answer)
-        tap(UI.text("finish") if answer == "8" else UI.text("next"))
-    visible(UI.text("game_over"))
-    airplane_mode_is_on()
+        DRIVER.tap(answer)
+        DRIVER.tap(UI.text("finish") if answer == "8" else UI.text("next"))
+    DRIVER.visible(UI.text("game_over"))
+    DRIVER.airplane_mode_is_on()
     print("Installed APK recovery and session regressions passed.")
 
 

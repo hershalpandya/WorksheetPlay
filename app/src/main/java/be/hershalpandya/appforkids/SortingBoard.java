@@ -22,7 +22,7 @@ final class SortingBoard {
   private final Views views;
   private final GameScreens gameScreens;
   private final Look.Palette c = Look.COLORS;
-  private final SortingRound sorting;
+  private final BoardRound sorting;
   private final List<GameDefinition.Basket> baskets;
   private final TextView progress;
   private final PointsCard points;
@@ -47,7 +47,7 @@ final class SortingBoard {
     this.host = host;
     this.views = views;
     this.gameScreens = gameScreens;
-    sorting = (SortingRound) host.round();
+    sorting = (BoardRound) host.round();
     baskets = host.game().baskets;
     // The cards and baskets on one side; the chosen card, feedback and the way out on the other.
     Views.Panes panes = views.panes(content, 2, 3);
@@ -57,7 +57,7 @@ final class SortingBoard {
     views.body(panes.end, context.getString(R.string.sort_steps));
     selection = views.body(panes.end, "");
 
-    points = new PointsCard(context, views, gameScreens, status);
+    points = new PointsCard(context, views, status);
     views.heading(panes.end, context.getString(R.string.items_to_sort), 20);
     List<GameDefinition.Item> items = sorting.items();
     itemTiles = new Button[items.size()];
@@ -124,23 +124,10 @@ final class SortingBoard {
     retryCard = holder(status);
     retryFeedback = views.body(gameScreens.feedbackCard(retryCard, false), "");
     for (TextView feedback : List.of(goodFeedback, retryFeedback)) {
-      host.speakers()
-          .add(
-              feedback,
-              () -> {
-                String clip = sorting.feedbackPresentation().clip();
-                return clip == null
-                    ? null
-                    : new ReadAloudPlayer.Clip(clip, feedback.getText().toString());
-              });
+      BoardChrome.registerFeedbackSpeaker(host, sorting, feedback);
     }
-    finish =
-        views.withSymbol(
-            views.makeButton(context.getString(R.string.finish), 26, true, host::showEnd),
-            R.drawable.symbol_finish);
-    views.add(status, finish, 12);
-    host.speakers().add(finish, "finish");
-    gameScreens.catalogueButton(status);
+    finish = BoardChrome.addFinishButton(context, host, views, status);
+    BoardChrome.addCatalogueButton(context, host, views, status);
     refresh();
   }
 
@@ -172,8 +159,7 @@ final class SortingBoard {
   }
 
   private void select(int index) {
-    sorting.select(index);
-    host.recordMove();
+    host.selectTile(index);
     refresh();
     selection.announceForAccessibility(selection.getText());
   }
@@ -182,13 +168,12 @@ final class SortingBoard {
     boolean hadKeyboardFocus = basketTiles[basket].hasFocus();
     int item = sorting.selected();
     // A wrong basket tried before costs nothing again, so a double tap changes nothing.
-    if (!sorting.sort(basket)) return;
-    host.recordMove();
-    boolean correct = sorting.isSorted(item);
+    if (!host.attemptTarget(basket)) return;
+    boolean correct = sorting.isDone(item);
     refresh();
     // The card shows and hides in place, so the cheer starts here, after the child's sort.
     if (correct) Cheer.play(goodGuide, true);
-    if (hadKeyboardFocus && correct) moveKeyboardFocus();
+    if (hadKeyboardFocus && correct) BoardChrome.moveKeyboardFocus(sorting, finish, itemTiles);
     String message = sorting.feedbackMessage();
     selection.announceForAccessibility(correct ? sortedLabel(item) + ". " + message : message);
     host.readAnswer(correct, item, message, sorting.feedbackPresentation());
@@ -199,16 +184,6 @@ final class SortingBoard {
     return context.getString(R.string.sorted_item, sorted.text, baskets.get(sorted.basket).label);
   }
 
-  private void moveKeyboardFocus() {
-    if (sorting.isComplete()) {
-      finish.requestFocus();
-      return;
-    }
-    for (Button tile : itemTiles) {
-      if (tile.getVisibility() == View.VISIBLE && tile.requestFocus()) return;
-    }
-  }
-
   private void refresh() {
     int selected = sorting.selected();
     boolean complete = sorting.isComplete();
@@ -217,34 +192,26 @@ final class SortingBoard {
         context.getString(R.string.sort_progress, sorting.answeredCount(), sorting.itemCount()));
     points.show(sorting.pointsLine(), R.plurals.item_points);
     selection.setText(
-        selected == SortingRound.NO_SELECTION
+        selected == BoardRound.NO_SELECTION
             ? context.getString(R.string.pick_item)
             : context.getString(R.string.chosen_item, items.get(selected).text));
     selection.setVisibility(complete ? View.GONE : View.VISIBLE);
     for (int i = 0; i < itemTiles.length; i++) {
       Button tile = itemTiles[i];
       // A sorted card keeps its place in the grid, so the other cards do not move.
-      tile.setVisibility(sorting.isSorted(i) ? View.INVISIBLE : View.VISIBLE);
+      tile.setVisibility(sorting.isDone(i) ? View.INVISIBLE : View.VISIBLE);
       views.styleTile(tile, i == selected ? Views.Tile.CHOSEN : Views.Tile.LEFT);
-      if (tile.isSelected() != (i == selected)) {
-        tile.setSelected(i == selected);
-        // A shape as well as the colour shows the chosen card; its name stays the card's text.
-        tile.setText(
-            i == selected
-                ? context.getString(R.string.selected_tile, items.get(i).text)
-                : items.get(i).text);
-        tile.setContentDescription(i == selected ? items.get(i).text : null);
-      }
+      BoardChrome.updateSelectedTile(context, tile, items.get(i).text, i == selected);
     }
     for (int b = 0; b < basketTiles.length; b++) {
-      boolean available = selected != SortingRound.NO_SELECTION && !sorting.isTried(b);
+      boolean available = selected != BoardRound.NO_SELECTION && !sorting.isTried(b);
       basketTiles[b].setEnabled(available);
       basketTiles[b].setFocusable(available);
       basketTiles[b].setBackgroundResource(R.drawable.sorting_basket);
       basketContents[b].removeAllViews();
     }
     for (int i = 0; i < items.size(); i++) {
-      if (!sorting.isSorted(i)) continue;
+      if (!sorting.isDone(i)) continue;
       GameDefinition.Item item = items.get(i);
       TextView chip =
           views.text(context.getString(R.string.matched_tile, item.text), 22, c.goodInk());
@@ -255,7 +222,7 @@ final class SortingBoard {
       views.add(basketContents[item.basket], chip, 6);
     }
     String message = sorting.feedbackMessage();
-    boolean hint = message != null && selected != SortingRound.NO_SELECTION;
+    boolean hint = message != null && selected != BoardRound.NO_SELECTION;
     boolean cheer = message != null && !hint;
     goodFeedback.setText(cheer ? message : null);
     retryFeedback.setText(hint ? message : null);

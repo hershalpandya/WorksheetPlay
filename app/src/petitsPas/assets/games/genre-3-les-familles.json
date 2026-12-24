@@ -1,0 +1,641 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "genre-3-les-familles",
+  "revision": 1,
+  "year": "P2",
+  "type": "matching",
+  "title": "Un ou une 3 : deux par deux",
+  "objective": "Trouve pour chaque mot avec « un » le mot avec « une » qui va avec lui.",
+  "instructions": "Touche à gauche un mot avec « un ». Puis touche à droite le mot avec « une » qui va avec lui.",
+  "workedExample": "Exemple : un chanteur, une chanteuse. Ces deux mots vont ensemble.",
+  "completionMessage": "Bravo, tu as mis tous les mots deux par deux !",
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["masculine-feminine"]
+    }
+  ],
+  "vocabularyVersion": 9,
+  "pairs": [
+    {
+      "left": "un roi",
+      "right": "une reine",
+      "correctFeedback": "Oui ! Tu as mis ensemble « un roi » et « une reine ».",
+      "retryFeedback": "Elle porte une couronne et vit avec le roi. Cherche-la.",
+      "presentation": {
+        "left": {
+          "clip": "game-genre-3-les-familles-clip-63ca8131fb"
+        },
+        "right": {
+          "clip": "game-genre-3-les-familles-clip-af1a71add4"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-3-les-familles-clip-e823756aed"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-3-les-familles-clip-7c1a9b1178"
+        }
+      }
+    },
+    {
+      "left": "un lion",
+      "right": "une lionne",
+      "correctFeedback": "Oui ! Tu as mis ensemble « un lion » et « une lionne ».",
+      "retryFeedback": "Cherche le mot qui commence comme « lion ».",
+      "presentation": {
+        "left": {
+          "clip": "game-genre-3-les-familles-clip-b756a0205b"
+        },
+        "right": {
+          "clip": "game-genre-3-les-familles-clip-b3f602e753"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-3-les-familles-clip-d97c6adc71"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-3-les-familles-clip-4dd80ce232"
+        }
+      }
+    },
+    {
+      "left": "un coq",
+      "right": "une poule",
+      "correctFeedback": "Oui ! Tu as mis ensemble « un coq » et « une poule ».",
+      "retryFeedback": "Elle pond des œufs à la ferme. Cherche-la.",
+      "presentation": {
+        "left": {
+          "clip": "game-genre-3-les-familles-clip-69fe5b9ce7"
+        },
+        "right": {
+          "clip": "game-genre-3-les-familles-clip-2120e974f7"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-3-les-familles-clip-c4ae1dcc89"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-3-les-familles-clip-b7421da3d0"
+        }
+      }
+    },
+    {
+      "left": "un danseur",
+      "right": "une danseuse",
+      "correctFeedback": "Oui ! Tu as mis ensemble « un danseur » et « une danseuse ».",
+      "retryFeedback": "Cherche le mot qui commence comme « danseur ».",
+      "presentation": {
+        "left": {
+          "clip": "game-genre-3-les-familles-clip-26b3db3d35"
+        },
+        "right": {
+          "clip": "game-genre-3-les-familles-clip-41aab30f4e"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-3-les-familles-clip-c3ef114e3a"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-3-les-familles-clip-1d61d43144"
+        }
+      }
+    },
+    {
+      "left": "un frère",
+      "right": "une sœur",
+      "correctFeedback": "Oui ! Tu as mis ensemble « un frère » et « une sœur ».",
+      "retryFeedback": "C’est la fille qui a les mêmes parents que son frère. Cherche-la.",
+      "presentation": {
+        "left": {
+          "clip": "game-genre-3-les-familles-clip-7af0e7337e"
+        },
+        "right": {
+          "clip": "game-genre-3-les-familles-clip-330653cb21"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-3-les-familles-clip-335040ce08"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-3-les-familles-clip-104b7ffa50"
+        }
+      }
+    },
+    {
+      "left": "un cousin",
+      "right": "une cousine",
+      "correctFeedback": "Oui ! Tu as mis ensemble « un cousin » et « une cousine ».",
+      "retryFeedback": "Cherche le mot qui commence comme « cousin ».",
+      "presentation": {
+        "left": {
+          "clip": "game-genre-3-les-familles-clip-5ac483fcaf"
+        },
+        "right": {
+          "clip": "game-genre-3-les-familles-clip-81fbabca46"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-3-les-familles-clip-ef11aa5076"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-3-les-familles-clip-50038dee30"
+        }
+      }
+    }
+  ],
+  "pairVariations": [
+    [
+      {
+        "left": "un cheval",
+        "right": "une jument",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un cheval » et « une jument ».",
+        "retryFeedback": "Elle a quatre sabots et une longue crinière. Cherche-la.",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-70e8a5ed35"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-04748eaeb8"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-55b90ab5d9"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-218d17a297"
+          }
+        }
+      },
+      {
+        "left": "un prince",
+        "right": "une princesse",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un prince » et « une princesse ».",
+        "retryFeedback": "Cherche le mot qui commence comme « prince ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-77fffb4507"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-cf041d91b3"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-a0a0cde964"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-6f0cae0490"
+          }
+        }
+      },
+      {
+        "left": "un papa",
+        "right": "une maman",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un papa » et « une maman ».",
+        "retryFeedback": "Cherche le mot qu’on dit pour appeler sa mère.",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-00a25209ff"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-49a6520d24"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-4e3e05bf98"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-59ef9a2ada"
+          }
+        }
+      },
+      {
+        "left": "un boulanger",
+        "right": "une boulangère",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un boulanger » et « une boulangère ».",
+        "retryFeedback": "Cherche le mot qui commence comme « boulanger ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-d2c69e5f78"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-cc4b35e65d"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-4909374d1f"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-0a0daa53f7"
+          }
+        }
+      },
+      {
+        "left": "un neveu",
+        "right": "une nièce",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un neveu » et « une nièce ».",
+        "retryFeedback": "Cherche le mot qui commence par la même lettre que « neveu ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-fe7b088939"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-55be25e372"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-df06f2697a"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-3fa11310d8"
+          }
+        }
+      },
+      {
+        "left": "un renard",
+        "right": "une renarde",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un renard » et « une renarde ».",
+        "retryFeedback": "Cherche le mot qui commence comme « renard ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-6d13dcc138"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-7249f619e1"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-78a3f3212b"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-bc42b156d8"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "left": "un homme",
+        "right": "une femme",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un homme » et « une femme ».",
+        "retryFeedback": "Une fille qui a fini de grandir, c’est qui ?",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-b4e9bc4ac6"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-dbe2d4c7ab"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-295fcbf39f"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-e573fe1130"
+          }
+        }
+      },
+      {
+        "left": "un tigre",
+        "right": "une tigresse",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un tigre » et « une tigresse ».",
+        "retryFeedback": "Cherche le mot qui commence comme « tigre ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-367e97dc5c"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-3f481c9878"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-374a38dfad"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-f7776fc407"
+          }
+        }
+      },
+      {
+        "left": "un taureau",
+        "right": "une vache",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un taureau » et « une vache ».",
+        "retryFeedback": "Elle donne du lait et elle fait « meuh ». Cherche-la.",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-792aaafe57"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-c34ae03ef3"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-4cbd542049"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-f22dcdb549"
+          }
+        }
+      },
+      {
+        "left": "un magicien",
+        "right": "une magicienne",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un magicien » et « une magicienne ».",
+        "retryFeedback": "Cherche le mot qui ressemble le plus à « magicien ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-f00140e7f6"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-7a3c787f79"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-cd2109705d"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-dfbcb4825a"
+          }
+        }
+      },
+      {
+        "left": "un parrain",
+        "right": "une marraine",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un parrain » et « une marraine ».",
+        "retryFeedback": "Cherche le mot qui ressemble le plus à « parrain ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-dbb2df4951"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-9aeccab11a"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-a48f525d37"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-93d6f8203d"
+          }
+        }
+      },
+      {
+        "left": "un lapin",
+        "right": "une lapine",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un lapin » et « une lapine ».",
+        "retryFeedback": "Cherche le mot qui commence comme « lapin ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-4542e112f9"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-ac08196225"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-5a44865a9c"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-88ba3dede2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "left": "un garçon",
+        "right": "une fille",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un garçon » et « une fille ».",
+        "retryFeedback": "Ce n’est ni une dame ni un animal. Cherche-la.",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-c5662f9f20"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-5d9dd3a082"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-0e277869cf"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-09602daae5"
+          }
+        }
+      },
+      {
+        "left": "un loup",
+        "right": "une louve",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un loup » et « une louve ».",
+        "retryFeedback": "Cherche le mot qui commence comme « loup ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-96ce7a2afe"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-59d80f06ae"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-778ea678b6"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-e54306fb94"
+          }
+        }
+      },
+      {
+        "left": "un cerf",
+        "right": "une biche",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un cerf » et « une biche ».",
+        "retryFeedback": "Elle vit dans la forêt et son petit s’appelle le faon. Cherche-la.",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-abacfb3a26"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-69bbb5e87b"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-76d0fe9b74"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-762658431b"
+          }
+        }
+      },
+      {
+        "left": "un vendeur",
+        "right": "une vendeuse",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un vendeur » et « une vendeuse ».",
+        "retryFeedback": "Cherche le mot qui commence comme « vendeur ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-3d0722c907"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-6e9406ef7d"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-89b6dfeb02"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-6f91cdab95"
+          }
+        }
+      },
+      {
+        "left": "un oncle",
+        "right": "une tante",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un oncle » et « une tante ».",
+        "retryFeedback": "C’est la sœur de ton papa ou de ta maman. Cherche-la.",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-ca7774122c"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-d7f501480e"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-c4fcb35363"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-e013dfca89"
+          }
+        }
+      },
+      {
+        "left": "un fermier",
+        "right": "une fermière",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un fermier » et « une fermière ».",
+        "retryFeedback": "Cherche le mot qui commence comme « fermier ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-c7bae352a1"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-0129544193"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-89db27aba8"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-77d25d9932"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "left": "un bouc",
+        "right": "une chèvre",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un bouc » et « une chèvre ».",
+        "retryFeedback": "Elle fait « bêê » et donne du lait. Cherche-la.",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-0db55512ef"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-4855cc70c3"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-5aeab73440"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-fd57a53a7c"
+          }
+        }
+      },
+      {
+        "left": "un chien",
+        "right": "une chienne",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un chien » et « une chienne ».",
+        "retryFeedback": "Cherche le mot où tu vois « chien » en entier.",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-ff6ccbd23d"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-42fce88c25"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-7a32d78343"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-2c767041aa"
+          }
+        }
+      },
+      {
+        "left": "un grand-père",
+        "right": "une grand-mère",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un grand-père » et « une grand-mère ».",
+        "retryFeedback": "Cherche le mot qui commence par « grand ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-4693562327"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-0720720cdc"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-3d772d7bfa"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-cfcc2e185d"
+          }
+        }
+      },
+      {
+        "left": "un nageur",
+        "right": "une nageuse",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un nageur » et « une nageuse ».",
+        "retryFeedback": "Cherche le mot qui commence comme « nageur ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-e9f4317f5d"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-3abc45e936"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-5ad2d733f1"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-abd4c6af8f"
+          }
+        }
+      },
+      {
+        "left": "un dindon",
+        "right": "une dinde",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un dindon » et « une dinde ».",
+        "retryFeedback": "Cherche le mot qui commence comme « dindon ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-9bd084434f"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-b7b8a41733"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-e15d274df0"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-f2b7b288f3"
+          }
+        }
+      },
+      {
+        "left": "un sorcier",
+        "right": "une sorcière",
+        "correctFeedback": "Oui ! Tu as mis ensemble « un sorcier » et « une sorcière ».",
+        "retryFeedback": "Cherche le mot qui commence comme « sorcier ».",
+        "presentation": {
+          "left": {
+            "clip": "game-genre-3-les-familles-clip-9c44b9104c"
+          },
+          "right": {
+            "clip": "game-genre-3-les-familles-clip-2467e3ac8c"
+          },
+          "correctFeedback": {
+            "clip": "game-genre-3-les-familles-clip-b4681689ee"
+          },
+          "retryFeedback": {
+            "clip": "game-genre-3-les-familles-clip-c12cb433eb"
+          }
+        }
+      }
+    ]
+  ],
+  "story": {
+    "intro": "Mes mots vont deux par deux, mais ils sont mélangés. Aidons-les à se retrouver.",
+    "ending": "Chaque mot a retrouvé le mot qui va avec lui. Nous avons bien lu."
+  },
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-genre-3-les-familles-clip-7c08907852"
+    }
+  }
+}

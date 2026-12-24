@@ -64,42 +64,42 @@ public final class SortingRoundTest {
 
   @Test
   public void scoresTwoForAFirstTryOneForASecondAndNothingAfter() {
-    SortingRound round = (SortingRound) Round.start(numbers);
+    BoardRound round = (BoardRound) Round.start(numbers);
     assertEquals(8, GameRound.maximum(round.itemCount()));
 
     round.select(0);
-    assertTrue(round.sort(0));
-    assertTrue(round.isSorted(0));
+    assertTrue(round.attempt(0));
+    assertTrue(round.isDone(0));
     assertEquals(numbers.items.get(0).correctFeedback, round.feedbackMessage());
-    assertEquals(SortingRound.NO_SELECTION, round.selected());
+    assertEquals(BoardRound.NO_SELECTION, round.selected());
 
     round.select(1);
-    assertTrue(round.sort(0));
-    assertFalse(round.isSorted(1));
+    assertTrue(round.attempt(0));
+    assertFalse(round.isDone(1));
     assertEquals(1, round.selected());
     assertEquals(numbers.items.get(1).retryFeedback, round.feedbackMessage());
-    round.sort(1);
+    round.attempt(1);
 
     round.select(2);
-    round.sort(1);
+    round.attempt(1);
     // The same wrong basket again costs nothing: with two baskets the second try is the last.
-    assertFalse(round.sort(1));
-    round.sort(0);
+    assertFalse(round.attempt(1));
+    round.attempt(0);
 
     round.select(3);
-    round.sort(1);
+    round.attempt(1);
 
     assertTrue(round.isComplete());
     assertEquals(2 + 1 + 1 + 2, round.score());
-    assertFalse("a sorted item cannot be chosen again", round.sort(0));
+    assertFalse("a sorted item cannot be chosen again", round.attempt(0));
   }
 
   @Test
   public void choosingAnotherItemMovesTheSelectionAndClearsTheHint() {
-    SortingRound round = (SortingRound) Round.start(numbers);
-    assertFalse("a basket needs a chosen item", round.sort(0));
+    BoardRound round = (BoardRound) Round.start(numbers);
+    assertFalse("a basket needs a chosen item", round.attempt(0));
     round.select(1);
-    round.sort(0);
+    round.attempt(0);
     round.select(2);
     assertEquals(2, round.selected());
     assertNull(round.feedbackMessage());
@@ -109,15 +109,15 @@ public final class SortingRoundTest {
 
   @Test
   public void resumesWithItsSortedItemsSelectionAndHint() throws Exception {
-    SortingRound round = (SortingRound) Round.start(numbers);
+    BoardRound round = (BoardRound) Round.start(numbers);
     round.select(0);
-    round.sort(0);
+    round.attempt(0);
     round.select(1);
-    round.sort(0);
+    round.attempt(0);
 
-    SortingRound resumed = (SortingRound) Round.resume(numbers, saved(round));
+    BoardRound resumed = (BoardRound) Round.resume(numbers, saved(round));
 
-    assertTrue(resumed.isSorted(0));
+    assertTrue(resumed.isDone(0));
     assertEquals(1, resumed.selected());
     assertEquals(round.feedbackMessage(), resumed.feedbackMessage());
     assertEquals(2, resumed.score());
@@ -129,7 +129,7 @@ public final class SortingRoundTest {
   public void aPlaceThatDoesNotFitIsNotResumed() {
     ExerciseProgress untried =
         ExerciseProgress.sorting(
-            numbers.revision, List.of(0), List.of(0, 0, 0, 0), SortingRound.NO_SELECTION, null, 0);
+            numbers.revision, List.of(0), List.of(0, 0, 0, 0), BoardRound.NO_SELECTION, null, 0);
     assertNull("a sorted item needs a try", Round.resume(numbers, untried));
     ExerciseProgress wrongHint =
         ExerciseProgress.sorting(
@@ -137,7 +137,7 @@ public final class SortingRoundTest {
     assertNull(Round.resume(numbers, wrongHint));
     ExerciseProgress noSuchSet =
         ExerciseProgress.sorting(
-            numbers.revision, List.of(), List.of(0, 0, 0, 0), SortingRound.NO_SELECTION, null, 1);
+            numbers.revision, List.of(), List.of(0, 0, 0, 0), BoardRound.NO_SELECTION, null, 1);
     assertNull(Round.resume(numbers, noSuchSet));
   }
 
@@ -145,25 +145,25 @@ public final class SortingRoundTest {
   public void roundsDrawOneSetOfItemsAndKeepItWhenResumed() throws Exception {
     Set<String> firsts = new HashSet<>();
     for (int i = 0; i < 30; i++) {
-      firsts.add(((SortingRound) Round.start(syllables)).items().get(0).text);
+      firsts.add(((BoardRound) Round.start(syllables)).items().get(0).text);
     }
     assertEquals(Set.of("chat", "lit"), firsts);
 
-    SortingRound round = null;
-    do round = (SortingRound) Round.start(syllables);
+    BoardRound round = null;
+    do round = (BoardRound) Round.start(syllables);
     while (round.variant() != 1);
-    SortingRound resumed = (SortingRound) Round.resume(syllables, saved(round));
+    BoardRound resumed = (BoardRound) Round.resume(syllables, saved(round));
     assertEquals("lit", resumed.items().get(0).text);
   }
 
   @Test
   public void replayStartsWithNothingSorted() {
-    SortingRound round = (SortingRound) Round.start(numbers);
+    BoardRound round = (BoardRound) Round.start(numbers);
     round.select(0);
-    round.sort(0);
-    SortingRound replay = (SortingRound) Round.start(numbers);
+    round.attempt(0);
+    BoardRound replay = (BoardRound) Round.start(numbers);
     assertEquals(0, replay.answeredCount());
-    assertEquals(SortingRound.NO_SELECTION, replay.selected());
+    assertEquals(BoardRound.NO_SELECTION, replay.selected());
     assertNull(replay.feedbackMessage());
   }
 

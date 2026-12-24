@@ -37,6 +37,6 @@ game is scored.
 
 - A retry never lowers what a child has already shown. The parent sees the best result, not the
   latest one.
-- The 2/1/0 rule lives in `GameRound.points`, which `MatchingRound` also uses. A change to the rule
+- The 2/1/0 rule lives in `GameRound.points`, which `BoardRound` also uses. A change to the rule
   needs a new ADR.
 - Score lines have no 🔊 until their number clips are recorded and approved.

@@ -108,29 +108,29 @@ public final class BoardRoundTest {
           }
 
           void answerRight(Round r, int i) {
-            ((MatchingRound) r).select(i);
-            ((MatchingRound) r).match(i);
+            ((BoardRound) r).select(i);
+            ((BoardRound) r).attempt(i);
           }
 
           void answerWrong(Round r, int i) {
-            ((MatchingRound) r).select(i);
-            ((MatchingRound) r).match((i + 1) % size);
+            ((BoardRound) r).select(i);
+            ((BoardRound) r).attempt((i + 1) % size);
           }
 
           GamePresentation presentation(Round r) {
-            return ((MatchingRound) r).feedbackPresentation();
+            return ((BoardRound) r).feedbackPresentation();
           }
 
           PointsLine points(Round r) {
-            return ((MatchingRound) r).pointsLine();
+            return ((BoardRound) r).pointsLine();
           }
 
           String feedback(Round r) {
-            return ((MatchingRound) r).feedbackMessage();
+            return ((BoardRound) r).feedbackMessage();
           }
 
           int selected(Round r) {
-            return ((MatchingRound) r).selected();
+            return ((BoardRound) r).selected();
           }
         };
     sorting =
@@ -156,29 +156,29 @@ public final class BoardRoundTest {
           }
 
           void answerRight(Round r, int i) {
-            ((SortingRound) r).select(i);
-            ((SortingRound) r).sort(game.items.get(i).basket);
+            ((BoardRound) r).select(i);
+            ((BoardRound) r).attempt(game.items.get(i).basket);
           }
 
           void answerWrong(Round r, int i) {
-            ((SortingRound) r).select(i);
-            ((SortingRound) r).sort(1 - game.items.get(i).basket);
+            ((BoardRound) r).select(i);
+            ((BoardRound) r).attempt(1 - game.items.get(i).basket);
           }
 
           GamePresentation presentation(Round r) {
-            return ((SortingRound) r).feedbackPresentation();
+            return ((BoardRound) r).feedbackPresentation();
           }
 
           PointsLine points(Round r) {
-            return ((SortingRound) r).pointsLine();
+            return ((BoardRound) r).pointsLine();
           }
 
           String feedback(Round r) {
-            return ((SortingRound) r).feedbackMessage();
+            return ((BoardRound) r).feedbackMessage();
           }
 
           int selected(Round r) {
-            return ((SortingRound) r).selected();
+            return ((BoardRound) r).selected();
           }
         };
   }

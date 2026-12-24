@@ -1,0 +1,1687 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "genre-5-tout-au-feminin",
+  "revision": 2,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "Masculin ou féminin 5 : tout change !",
+  "objective": "Accorder le déterminant, le nom et l’adjectif au masculin et au féminin.",
+  "instructions": "« Un » et « le » vont avec un nom masculin. « Une » et « la » vont avec un nom féminin. Au féminin, le nom et l’adjectif peuvent changer. Touche la bonne réponse.",
+  "workedExample": "Exemple : « un paysan bavard » devient « une paysanne bavarde ». Les deux mots changent.",
+  "completionMessage": "Bravo, tu as accordé les mots au masculin et au féminin !",
+  "questionOrder": "shuffled",
+  "vocabularyVersion": 9,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["masculine-feminine"]
+    }
+  ],
+  "story": {
+    "intro": "Je range des étiquettes, mais le masculin et le féminin sont mélangés. Cherchons les mots qui vont ensemble.",
+    "ending": "Nous avons remis les bons mots ensemble. Les étiquettes sont rangées."
+  },
+  "questions": [
+    {
+      "prompt": "« un voisin gentil » devient « une … ». Quels mots vont à la place des points ?",
+      "visualRows": [],
+      "choices": ["voisin gentille", "voisine gentille", "voisine gentil"],
+      "answer": "voisine gentille",
+      "correctFeedback": "Oui ! On dit « une voisine gentille ». Tu as changé le nom et l’adjectif.",
+      "retryFeedback": "Dis « une » devant chaque choix, puis écoute les deux mots.",
+      "variations": [
+        {
+          "prompt": "« un cousin content » devient « une … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": ["cousine content", "cousin contente", "cousine contente"],
+          "answer": "cousine contente",
+          "correctFeedback": "Oui ! On dit « une cousine contente ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « une » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-4116809316"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-d2386bb97a"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-c049805489"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-7c6a3d888e"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-caa80e2290"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-52a300365f"
+            }
+          }
+        },
+        {
+          "prompt": "« un chanteur joyeux » devient « une … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": [
+            "chanteur joyeuse",
+            "chanteuse joyeuse",
+            "chanteuse joyeux"
+          ],
+          "answer": "chanteuse joyeuse",
+          "correctFeedback": "Oui ! On dit « une chanteuse joyeuse ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « une » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-17858d443b"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-3af700a94b"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-c049805489"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-5f90e225df"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-805a26d4a7"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-1c10ccae44"
+            }
+          }
+        },
+        {
+          "prompt": "« un lion méchant » devient « une … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": ["lionne méchant", "lion méchante", "lionne méchante"],
+          "answer": "lionne méchante",
+          "correctFeedback": "Oui ! On dit « une lionne méchante ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « une » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-983c1f7952"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-cbaf2a4118"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-c049805489"
+            }
+          }
+        },
+        {
+          "prompt": "« un vendeur patient » devient « une … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": [
+            "vendeur patiente",
+            "vendeuse patiente",
+            "vendeuse patient"
+          ],
+          "answer": "vendeuse patiente",
+          "correctFeedback": "Oui ! On dit « une vendeuse patiente ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « une » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-8c76f96b8f"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-dc6f9524e4"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-c049805489"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-5-tout-au-feminin-clip-9d589b4ef8"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-db2373c6f6"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-c049805489"
+        }
+      }
+    },
+    {
+      "prompt": "« une boulangère contente » devient « un … ». Quels mots vont à la place des points ?",
+      "visualRows": [],
+      "choices": [
+        "boulanger contente",
+        "boulangère content",
+        "boulanger content"
+      ],
+      "answer": "boulanger content",
+      "correctFeedback": "Oui ! On dit « un boulanger content ». Tu as changé le nom et l’adjectif.",
+      "retryFeedback": "Dis « un » devant chaque choix, puis écoute les deux mots.",
+      "variations": [
+        {
+          "prompt": "« une infirmière patiente » devient « un … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": [
+            "infirmier patient",
+            "infirmière patient",
+            "infirmier patiente"
+          ],
+          "answer": "infirmier patient",
+          "correctFeedback": "Oui ! On dit « un infirmier patient ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « un » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-2fe7f54adf"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-a4bc4cc01e"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-fe6d18e3d2"
+            }
+          }
+        },
+        {
+          "prompt": "« une musicienne joyeuse » devient « un … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": [
+            "musicien joyeuse",
+            "musicienne joyeux",
+            "musicien joyeux"
+          ],
+          "answer": "musicien joyeux",
+          "correctFeedback": "Oui ! On dit « un musicien joyeux ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « un » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-f2d4467e38"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-a3e9c9523d"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-fe6d18e3d2"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-635972d084"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-33f7c695ae"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-99dbf7dfde"
+            }
+          }
+        },
+        {
+          "prompt": "« une championne sportive » devient « un … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": [
+            "champion sportif",
+            "championne sportif",
+            "champion sportive"
+          ],
+          "answer": "champion sportif",
+          "correctFeedback": "Oui ! On dit « un champion sportif ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « un » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-ea602f2b62"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-85328ff50f"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-fe6d18e3d2"
+            }
+          }
+        },
+        {
+          "prompt": "« une cousine gentille » devient « un … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": ["cousin gentille", "cousine gentil", "cousin gentil"],
+          "answer": "cousin gentil",
+          "correctFeedback": "Oui ! On dit « un cousin gentil ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « un » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-91a5980e03"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-023bfc68f7"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-fe6d18e3d2"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-5-tout-au-feminin-clip-2e9b2bccbf"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-13dbfdb299"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-fe6d18e3d2"
+        },
+        "choice-1": {
+          "clip": "game-genre-5-tout-au-feminin-clip-608dfa442b"
+        },
+        "choice-2": {
+          "clip": "game-genre-5-tout-au-feminin-clip-910444ce3a"
+        },
+        "choice-3": {
+          "clip": "game-genre-5-tout-au-feminin-clip-e6c37c553d"
+        }
+      }
+    },
+    {
+      "prompt": "« Chaque soir, … voisine arrose ses fleurs. » Quel mot va à la place des points ?",
+      "visualRows": [],
+      "choices": ["la", "le", "ce"],
+      "answer": "la",
+      "correctFeedback": "Oui ! « Chaque soir, la voisine arrose ses fleurs. » Tu as choisi le mot qui va avec « voisine ».",
+      "retryFeedback": "Écoute le nom « voisine » : est-il masculin ou féminin ?",
+      "variations": [
+        {
+          "prompt": "« Chaque matin, … boulanger ouvre tôt. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["cette", "le", "la"],
+          "answer": "le",
+          "correctFeedback": "Oui ! « Chaque matin, le boulanger ouvre tôt. » Tu as choisi le mot qui va avec « boulanger ».",
+          "retryFeedback": "Écoute le nom « boulanger » : est-il masculin ou féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-06a6b5904b"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-3de58e6960"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-6744da75cf"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-14831aec4c"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-61098a4bf2"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-b737ca7ee5"
+            }
+          }
+        },
+        {
+          "prompt": "« À midi, … lionne dort sous un arbre. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["cette", "ce", "mon"],
+          "answer": "cette",
+          "correctFeedback": "Oui ! « À midi, cette lionne dort sous un arbre. » Tu as choisi le mot qui va avec « lionne ».",
+          "retryFeedback": "Écoute le nom « lionne » : est-il masculin ou féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-5928fec36b"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-3a7613757d"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-a9aaa4790b"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-14831aec4c"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-e64c826b6b"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-e6d3efc6ab"
+            }
+          }
+        },
+        {
+          "prompt": "« Depuis un an, … cousin habite à Namur. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["cette", "mon", "ma"],
+          "answer": "mon",
+          "correctFeedback": "Oui ! « Depuis un an, mon cousin habite à Namur. » Tu as choisi le mot qui va avec « cousin ».",
+          "retryFeedback": "Écoute le nom « cousin » : est-il masculin ou féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-b60a6096f5"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-563e9f8c57"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-24d7b940d6"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-14831aec4c"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-e6d3efc6ab"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-3c44c3e1b8"
+            }
+          }
+        },
+        {
+          "prompt": "« Pour finir, … danseuse salue son public. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["la", "le", "mon"],
+          "answer": "la",
+          "correctFeedback": "Oui ! « Pour finir, la danseuse salue son public. » Tu as choisi le mot qui va avec « danseuse ».",
+          "retryFeedback": "Écoute le nom « danseuse » : est-il masculin ou féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-48721f442c"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-5662723044"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0b1b59c855"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-b737ca7ee5"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-61098a4bf2"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-e6d3efc6ab"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-5-tout-au-feminin-clip-c35e47e9c6"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-29f6d06f3d"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-68db35b6f2"
+        },
+        "choice-1": {
+          "clip": "game-genre-5-tout-au-feminin-clip-b737ca7ee5"
+        },
+        "choice-2": {
+          "clip": "game-genre-5-tout-au-feminin-clip-61098a4bf2"
+        },
+        "choice-3": {
+          "clip": "game-genre-5-tout-au-feminin-clip-e64c826b6b"
+        }
+      }
+    },
+    {
+      "prompt": "« Le vendeur est content. » Quelle est cette phrase au féminin ?",
+      "visualRows": [],
+      "choices": [
+        "La vendeuse est contente.",
+        "La vendeuse est content.",
+        "La vendeur est contente."
+      ],
+      "answer": "La vendeuse est contente.",
+      "correctFeedback": "Oui ! « La vendeuse est contente. » Tu as vérifié chaque mot de la phrase.",
+      "retryFeedback": "Vérifie le déterminant, le nom, puis l’adjectif : sont-ils tous au féminin ?",
+      "variations": [
+        {
+          "prompt": "« Le lecteur est content. » Quelle est cette phrase au féminin ?",
+          "visualRows": [],
+          "choices": [
+            "Le lectrice est contente.",
+            "La lectrice est contente.",
+            "La lectrice est content."
+          ],
+          "answer": "La lectrice est contente.",
+          "correctFeedback": "Oui ! « La lectrice est contente. » Tu as vérifié chaque mot de la phrase.",
+          "retryFeedback": "Vérifie le déterminant, le nom, puis l’adjectif : sont-ils tous au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0cafa3606e"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-917c5c1aad"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-01e92e2cdf"
+            }
+          }
+        },
+        {
+          "prompt": "« Le loup est méchant. » Quelle est cette phrase au féminin ?",
+          "visualRows": [],
+          "choices": [
+            "Le louve est méchante.",
+            "La loup est méchante.",
+            "La louve est méchante."
+          ],
+          "answer": "La louve est méchante.",
+          "correctFeedback": "Oui ! « La louve est méchante. » Tu as vérifié chaque mot de la phrase.",
+          "retryFeedback": "Vérifie le déterminant, le nom, puis l’adjectif : sont-ils tous au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-61f5531ac7"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-981df64708"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-01e92e2cdf"
+            }
+          }
+        },
+        {
+          "prompt": "« Le voisin est patient. » Quelle est cette phrase au féminin ?",
+          "visualRows": [],
+          "choices": [
+            "La voisine est patiente.",
+            "La voisine est patient.",
+            "La voisin est patiente."
+          ],
+          "answer": "La voisine est patiente.",
+          "correctFeedback": "Oui ! « La voisine est patiente. » Tu as vérifié chaque mot de la phrase.",
+          "retryFeedback": "Vérifie le déterminant, le nom, puis l’adjectif : sont-ils tous au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-4c5d11f8dd"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-948bbb10e2"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-01e92e2cdf"
+            }
+          }
+        },
+        {
+          "prompt": "« Le boulanger est gentil. » Quelle est cette phrase au féminin ?",
+          "visualRows": [],
+          "choices": [
+            "Le boulangère est gentille.",
+            "La boulangère est gentille.",
+            "La boulangère est gentil."
+          ],
+          "answer": "La boulangère est gentille.",
+          "correctFeedback": "Oui ! « La boulangère est gentille. » Tu as vérifié chaque mot de la phrase.",
+          "retryFeedback": "Vérifie le déterminant, le nom, puis l’adjectif : sont-ils tous au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-b3a473ed96"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-045b3f289f"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-01e92e2cdf"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-5-tout-au-feminin-clip-ad785e574f"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-ae304005fc"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-01e92e2cdf"
+        }
+      }
+    },
+    {
+      "prompt": "« Cette … est très attentive. » Quel nom va à la place des points ?",
+      "visualRows": [],
+      "choices": ["vendeur", "infirmière", "gardien"],
+      "answer": "infirmière",
+      "correctFeedback": "Oui ! « Cette infirmière est très attentive. » Tu as repéré « Cette » et « attentive ».",
+      "retryFeedback": "Écoute « Cette » et « attentive » : sont-ils au masculin ou au féminin ?",
+      "variations": [
+        {
+          "prompt": "« Ce … est très gentil. » Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["voisine", "fermière", "fermier"],
+          "answer": "fermier",
+          "correctFeedback": "Oui ! « Ce fermier est très gentil. » Tu as repéré « Ce » et « gentil ».",
+          "retryFeedback": "Écoute « Ce » et « gentil » : sont-ils au masculin ou au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-f91dd0d7c7"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-e9b00a792e"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-e21d7b3461"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-33a337168a"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-db85dc81ad"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-6d523157e4"
+            }
+          }
+        },
+        {
+          "prompt": "« La … est très contente. » Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["danseuse", "danseur", "boulanger"],
+          "answer": "danseuse",
+          "correctFeedback": "Oui ! « La danseuse est très contente. » Tu as repéré « La » et « contente ».",
+          "retryFeedback": "Écoute « La » et « contente » : sont-ils au masculin ou au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-ef76117a73"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-9e3198119e"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-2715a639b6"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-eb7d21b89a"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-ffe1fc462d"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0e5e60ef6f"
+            }
+          }
+        },
+        {
+          "prompt": "« Le … est très curieux. » Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["cousine", "voisin", "voisine"],
+          "answer": "voisin",
+          "correctFeedback": "Oui ! « Le voisin est très curieux. » Tu as repéré « Le » et « curieux ».",
+          "retryFeedback": "Écoute « Le » et « curieux » : sont-ils au masculin ou au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-9c70690aec"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-61cd0735a9"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-8038032733"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-ef7607b9ae"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0017e6def0"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-33a337168a"
+            }
+          }
+        },
+        {
+          "prompt": "« Cette … est très courageuse. » Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["gardien", "fermier", "gardienne"],
+          "answer": "gardienne",
+          "correctFeedback": "Oui ! « Cette gardienne est très courageuse. » Tu as repéré « Cette » et « courageuse ».",
+          "retryFeedback": "Écoute « Cette » et « courageuse » : sont-ils au masculin ou au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-89287046dd"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-c6d5141a89"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-f980503f91"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-65069fc77c"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-6d523157e4"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-9fc62f9d5b"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-5-tout-au-feminin-clip-66db7625af"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-d33c8e3c91"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-f7676746e8"
+        },
+        "choice-1": {
+          "clip": "game-genre-5-tout-au-feminin-clip-3fe6dd5dd1"
+        },
+        "choice-2": {
+          "clip": "game-genre-5-tout-au-feminin-clip-decdc71a80"
+        },
+        "choice-3": {
+          "clip": "game-genre-5-tout-au-feminin-clip-65069fc77c"
+        }
+      }
+    },
+    {
+      "prompt": "Quel groupe de mots est au féminin ?",
+      "visualRows": [],
+      "choices": ["le sable jaune", "un nuage rouge", "une artiste célèbre"],
+      "answer": "une artiste célèbre",
+      "correctFeedback": "Oui ! « Une artiste célèbre » est au féminin. Tu as repéré « une ».",
+      "retryFeedback": "Dis chaque groupe et écoute bien le déterminant.",
+      "variations": [
+        {
+          "prompt": "Quel groupe de mots est au féminin ?",
+          "visualRows": [],
+          "choices": ["l’horloge verte", "le vieux grenier", "un long couloir"],
+          "answer": "l’horloge verte",
+          "correctFeedback": "Oui ! « L’horloge verte » est au féminin. Tu as repéré « verte ».",
+          "retryFeedback": "Dis chaque groupe et écoute bien l’adjectif.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0eb041a225"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-ad8e6a9b5b"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-5fbfe3390a"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-43f6595bfb"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-d5d6f84733"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-1d9a8a286e"
+            }
+          }
+        },
+        {
+          "prompt": "Quel groupe de mots est au féminin ?",
+          "visualRows": [],
+          "choices": [
+            "un gros fromage",
+            "l’armoire blanche",
+            "le masque blanc"
+          ],
+          "answer": "l’armoire blanche",
+          "correctFeedback": "Oui ! « L’armoire blanche » est au féminin. Tu as repéré « blanche ».",
+          "retryFeedback": "Dis chaque groupe et écoute bien l’adjectif.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0eb041a225"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-1b92a96b57"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-5fbfe3390a"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-b92988367f"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-d17975354c"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-f037434b0e"
+            }
+          }
+        },
+        {
+          "prompt": "Quel groupe de mots est au féminin ?",
+          "visualRows": [],
+          "choices": [
+            "un squelette drôle",
+            "le dernier verre",
+            "une pianiste timide"
+          ],
+          "answer": "une pianiste timide",
+          "correctFeedback": "Oui ! « Une pianiste timide » est au féminin. Tu as repéré « une ».",
+          "retryFeedback": "Dis chaque groupe et écoute bien le déterminant.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0eb041a225"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-ee295b0b16"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-29890b6eba"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-5af7067753"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-d79f509c58"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-ef1869117c"
+            }
+          }
+        },
+        {
+          "prompt": "Quel groupe de mots est au féminin ?",
+          "visualRows": [],
+          "choices": ["la longue plage", "un grand nuage", "le petit village"],
+          "answer": "la longue plage",
+          "correctFeedback": "Oui ! « La longue plage » est au féminin. Tu as repéré « la » et « longue ».",
+          "retryFeedback": "Dis chaque groupe et écoute bien l’adjectif.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0eb041a225"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-4c474bb1d4"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-5fbfe3390a"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-3438ba1c0d"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-b838ba7b6e"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-b1f546844b"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-5-tout-au-feminin-clip-0eb041a225"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-4ddeefff35"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-29890b6eba"
+        },
+        "choice-1": {
+          "clip": "game-genre-5-tout-au-feminin-clip-090e60a4f9"
+        },
+        "choice-2": {
+          "clip": "game-genre-5-tout-au-feminin-clip-f6f7f5f489"
+        },
+        "choice-3": {
+          "clip": "game-genre-5-tout-au-feminin-clip-fb89198953"
+        }
+      }
+    },
+    {
+      "prompt": "« un fermier courageux » devient « une … ». Quels mots vont à la place des points ?",
+      "visualRows": [],
+      "choices": [
+        "fermière courageuse",
+        "fermier courageuse",
+        "fermière courageux"
+      ],
+      "answer": "fermière courageuse",
+      "correctFeedback": "Oui ! On dit « une fermière courageuse ». Tu as changé le nom et l’adjectif.",
+      "retryFeedback": "Dis « une » devant chaque choix, puis écoute les deux mots.",
+      "variations": [
+        {
+          "prompt": "« un chien gourmand » devient « une … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": [
+            "chienne gourmand",
+            "chienne gourmande",
+            "chien gourmande"
+          ],
+          "answer": "chienne gourmande",
+          "correctFeedback": "Oui ! On dit « une chienne gourmande ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « une » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-bc87527a43"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-26573ad4a4"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-c049805489"
+            }
+          }
+        },
+        {
+          "prompt": "« un magicien amusant » devient « une … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": [
+            "magicien amusante",
+            "magicienne amusant",
+            "magicienne amusante"
+          ],
+          "answer": "magicienne amusante",
+          "correctFeedback": "Oui ! On dit « une magicienne amusante ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « une » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-05b3814ac1"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-a630a51540"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-c049805489"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-4ea23bc883"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-c7398472e0"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-bc1894f06a"
+            }
+          }
+        },
+        {
+          "prompt": "« un nageur sportif » devient « une … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": ["nageuse sportive", "nageuse sportif", "nageur sportive"],
+          "answer": "nageuse sportive",
+          "correctFeedback": "Oui ! On dit « une nageuse sportive ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « une » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-554eed0d55"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-b341a0d932"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-c049805489"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-e8a3cc54cc"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-97c58f2a8c"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-fa7d2f0336"
+            }
+          }
+        },
+        {
+          "prompt": "« un loup prudent » devient « une … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": ["loup prudente", "louve prudente", "louve prudent"],
+          "answer": "louve prudente",
+          "correctFeedback": "Oui ! On dit « une louve prudente ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « une » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-7e6cf00225"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-166f650e45"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-c049805489"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-32528059d3"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-499e72c0e8"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-67df1bafe7"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-5-tout-au-feminin-clip-3ad2a3ebb8"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-7e0c146236"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-c049805489"
+        },
+        "choice-1": {
+          "clip": "game-genre-5-tout-au-feminin-clip-831eae9a64"
+        },
+        "choice-2": {
+          "clip": "game-genre-5-tout-au-feminin-clip-eb7f74f07a"
+        },
+        "choice-3": {
+          "clip": "game-genre-5-tout-au-feminin-clip-8c0427f2e7"
+        }
+      }
+    },
+    {
+      "prompt": "« une gardienne prudente » devient « un … ». Quels mots vont à la place des points ?",
+      "visualRows": [],
+      "choices": ["gardien prudente", "gardien prudent", "gardienne prudent"],
+      "answer": "gardien prudent",
+      "correctFeedback": "Oui ! On dit « un gardien prudent ». Tu as changé le nom et l’adjectif.",
+      "retryFeedback": "Dis « un » devant chaque choix, puis écoute les deux mots.",
+      "variations": [
+        {
+          "prompt": "« une actrice amusante » devient « un … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": ["actrice amusant", "acteur amusante", "acteur amusant"],
+          "answer": "acteur amusant",
+          "correctFeedback": "Oui ! On dit « un acteur amusant ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « un » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0b6a98fc64"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-23034b8375"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-fe6d18e3d2"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-4969978fba"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-34f4e5010e"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-d92b68124c"
+            }
+          }
+        },
+        {
+          "prompt": "« une sorcière méchante » devient « un … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": [
+            "sorcier méchant",
+            "sorcier méchante",
+            "sorcière méchant"
+          ],
+          "answer": "sorcier méchant",
+          "correctFeedback": "Oui ! On dit « un sorcier méchant ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « un » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-7f693214f0"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-88a09635f0"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-fe6d18e3d2"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-70fdbb2da5"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0dcd687cda"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-d858b36881"
+            }
+          }
+        },
+        {
+          "prompt": "« une lectrice curieuse » devient « un … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": [
+            "lectrice curieux",
+            "lecteur curieux",
+            "lecteur curieuse"
+          ],
+          "answer": "lecteur curieux",
+          "correctFeedback": "Oui ! On dit « un lecteur curieux ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « un » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-810e5162a1"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-fb2fe3110f"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-fe6d18e3d2"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-db51476ebe"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-400d6a1d72"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-5c9f226b51"
+            }
+          }
+        },
+        {
+          "prompt": "« une directrice heureuse » devient « un … ». Quels mots vont à la place des points ?",
+          "visualRows": [],
+          "choices": [
+            "directeur heureuse",
+            "directrice heureux",
+            "directeur heureux"
+          ],
+          "answer": "directeur heureux",
+          "correctFeedback": "Oui ! On dit « un directeur heureux ». Tu as changé le nom et l’adjectif.",
+          "retryFeedback": "Dis « un » devant chaque choix, puis écoute les deux mots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-5bad5b5cf3"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-07eefa2e5d"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-fe6d18e3d2"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-fc19e5cdff"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-bc6ffa4971"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-eb67f55a8b"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-5-tout-au-feminin-clip-2f12b565e5"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-825a95cd00"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-fe6d18e3d2"
+        },
+        "choice-1": {
+          "clip": "game-genre-5-tout-au-feminin-clip-60cf628ef9"
+        },
+        "choice-2": {
+          "clip": "game-genre-5-tout-au-feminin-clip-4a15b22840"
+        },
+        "choice-3": {
+          "clip": "game-genre-5-tout-au-feminin-clip-894e7456ed"
+        }
+      }
+    },
+    {
+      "prompt": "« Au marché, … vendeur range les pommes. » Quel mot va à la place des points ?",
+      "visualRows": [],
+      "choices": ["cette", "ma", "ce"],
+      "answer": "ce",
+      "correctFeedback": "Oui ! « Au marché, ce vendeur range les pommes. » Tu as choisi le mot qui va avec « vendeur ».",
+      "retryFeedback": "Écoute le nom « vendeur » : est-il masculin ou féminin ?",
+      "variations": [
+        {
+          "prompt": "« Chaque jour, … fermière nourrit ses poules. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["la", "ce", "le"],
+          "answer": "la",
+          "correctFeedback": "Oui ! « Chaque jour, la fermière nourrit ses poules. » Tu as choisi le mot qui va avec « fermière ».",
+          "retryFeedback": "Écoute le nom « fermière » : est-il masculin ou féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0201097637"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-6511c5238c"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-bb8142f06b"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-b737ca7ee5"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-e64c826b6b"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-61098a4bf2"
+            }
+          }
+        },
+        {
+          "prompt": "« Au concert, … musicienne joue du piano. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["ce", "cette", "le"],
+          "answer": "cette",
+          "correctFeedback": "Oui ! « Au concert, cette musicienne joue du piano. » Tu as choisi le mot qui va avec « musicienne ».",
+          "retryFeedback": "Écoute le nom « musicienne » : est-il masculin ou féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-d42a8cf1d6"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-73cd84e267"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-2d13e5f483"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-e64c826b6b"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-14831aec4c"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-61098a4bf2"
+            }
+          }
+        },
+        {
+          "prompt": "« Au cirque, … magicien sort un lapin du chapeau. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["ma", "la", "le"],
+          "answer": "le",
+          "correctFeedback": "Oui ! « Au cirque, le magicien sort un lapin du chapeau. » Tu as choisi le mot qui va avec « magicien ».",
+          "retryFeedback": "Écoute le nom « magicien » : est-il masculin ou féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-f7369e7017"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-81377b2608"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-891a52cc8b"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-3c44c3e1b8"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-b737ca7ee5"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-61098a4bf2"
+            }
+          }
+        },
+        {
+          "prompt": "« Ce soir, … cousine lit une histoire. » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["ma", "mon", "le"],
+          "answer": "ma",
+          "correctFeedback": "Oui ! « Ce soir, ma cousine lit une histoire. » Tu as choisi le mot qui va avec « cousine ».",
+          "retryFeedback": "Écoute le nom « cousine » : est-il masculin ou féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-991d0b5aed"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-bba91b553a"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-6b0a8bdf76"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-3c44c3e1b8"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-e6d3efc6ab"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-61098a4bf2"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-5-tout-au-feminin-clip-fabcdc0504"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-80ce5085a1"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-ec17eeec1f"
+        },
+        "choice-1": {
+          "clip": "game-genre-5-tout-au-feminin-clip-14831aec4c"
+        },
+        "choice-2": {
+          "clip": "game-genre-5-tout-au-feminin-clip-3c44c3e1b8"
+        },
+        "choice-3": {
+          "clip": "game-genre-5-tout-au-feminin-clip-e64c826b6b"
+        }
+      }
+    },
+    {
+      "prompt": "« Le cousin est grand. » Quelle est cette phrase au féminin ?",
+      "visualRows": [],
+      "choices": [
+        "La cousine est grande.",
+        "La cousin est grande.",
+        "Le cousine est grande."
+      ],
+      "answer": "La cousine est grande.",
+      "correctFeedback": "Oui ! « La cousine est grande. » Tu as vérifié chaque mot de la phrase.",
+      "retryFeedback": "Vérifie le déterminant, le nom, puis l’adjectif : sont-ils tous au féminin ?",
+      "variations": [
+        {
+          "prompt": "« Le lion est fort. » Quelle est cette phrase au féminin ?",
+          "visualRows": [],
+          "choices": [
+            "La lionne est fort.",
+            "La lionne est forte.",
+            "La lion est forte."
+          ],
+          "answer": "La lionne est forte.",
+          "correctFeedback": "Oui ! « La lionne est forte. » Tu as vérifié chaque mot de la phrase.",
+          "retryFeedback": "Vérifie le déterminant, le nom, puis l’adjectif : sont-ils tous au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-d3bd40f971"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-8bbe59055c"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-01e92e2cdf"
+            }
+          }
+        },
+        {
+          "prompt": "« Le danseur est léger. » Quelle est cette phrase au féminin ?",
+          "visualRows": [],
+          "choices": [
+            "La danseuse est léger.",
+            "La danseur est légère.",
+            "La danseuse est légère."
+          ],
+          "answer": "La danseuse est légère.",
+          "correctFeedback": "Oui ! « La danseuse est légère. » Tu as vérifié chaque mot de la phrase.",
+          "retryFeedback": "Vérifie le déterminant, le nom, puis l’adjectif : sont-ils tous au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-7ffe9ea1b3"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-2bdc04b94d"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-01e92e2cdf"
+            }
+          }
+        },
+        {
+          "prompt": "« Le patron est heureux. » Quelle est cette phrase au féminin ?",
+          "visualRows": [],
+          "choices": [
+            "La patronne est heureuse.",
+            "Le patronne est heureuse.",
+            "La patronne est heureux."
+          ],
+          "answer": "La patronne est heureuse.",
+          "correctFeedback": "Oui ! « La patronne est heureuse. » Tu as vérifié chaque mot de la phrase.",
+          "retryFeedback": "Vérifie le déterminant, le nom, puis l’adjectif : sont-ils tous au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-9b76c0f077"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-7a3f52e92e"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-01e92e2cdf"
+            }
+          }
+        },
+        {
+          "prompt": "« Le nageur est actif. » Quelle est cette phrase au féminin ?",
+          "visualRows": [],
+          "choices": [
+            "Le nageuse est active.",
+            "La nageuse est active.",
+            "La nageuse est actif."
+          ],
+          "answer": "La nageuse est active.",
+          "correctFeedback": "Oui ! « La nageuse est active. » Tu as vérifié chaque mot de la phrase.",
+          "retryFeedback": "Vérifie le déterminant, le nom, puis l’adjectif : sont-ils tous au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-2135d03391"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-051c5fa1dd"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-01e92e2cdf"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-5-tout-au-feminin-clip-c66158ebdc"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-80db070d46"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-01e92e2cdf"
+        }
+      }
+    },
+    {
+      "prompt": "« Ce … est très patient. » Quel nom va à la place des points ?",
+      "visualRows": [],
+      "choices": ["vendeuse", "vendeur", "coiffeuse"],
+      "answer": "vendeur",
+      "correctFeedback": "Oui ! « Ce vendeur est très patient. » Tu as repéré « Ce » et « patient ».",
+      "retryFeedback": "Écoute « Ce » et « patient » : sont-ils au masculin ou au féminin ?",
+      "variations": [
+        {
+          "prompt": "« Cette … est très heureuse. » Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["champion", "musicien", "musicienne"],
+          "answer": "musicienne",
+          "correctFeedback": "Oui ! « Cette musicienne est très heureuse. » Tu as repéré « Cette » et « heureuse ».",
+          "retryFeedback": "Écoute « Cette » et « heureuse » : sont-ils au masculin ou au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-7450aa4d63"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-94aa4c60c5"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-31f7a55573"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-d14a7310bd"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0f2dad98f9"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-7f271c4cb9"
+            }
+          }
+        },
+        {
+          "prompt": "« Ma … est très grande. » Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["cousine", "cousin", "voisin"],
+          "answer": "cousine",
+          "correctFeedback": "Oui ! « Ma cousine est très grande. » Tu as repéré « Ma » et « grande ».",
+          "retryFeedback": "Écoute « Ma » et « grande » : sont-ils au masculin ou au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-92bb4fa940"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-3b7eb36f07"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-2ea8b9746f"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-ef7607b9ae"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-42e20cbe94"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0017e6def0"
+            }
+          }
+        },
+        {
+          "prompt": "« Mon … est très fort. » Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["cousine", "voisin", "voisine"],
+          "answer": "voisin",
+          "correctFeedback": "Oui ! « Mon voisin est très fort. » Tu as repéré « Mon » et « fort ».",
+          "retryFeedback": "Écoute « Mon » et « fort » : sont-ils au masculin ou au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0144be3962"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-70a5bbfc2e"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-d179f4ae39"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-ef7607b9ae"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-0017e6def0"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-33a337168a"
+            }
+          }
+        },
+        {
+          "prompt": "« La … est très prudente. » Quel nom va à la place des points ?",
+          "visualRows": [],
+          "choices": ["patron", "coiffeur", "patronne"],
+          "answer": "patronne",
+          "correctFeedback": "Oui ! « La patronne est très prudente. » Tu as repéré « La » et « prudente ».",
+          "retryFeedback": "Écoute « La » et « prudente » : sont-ils au masculin ou au féminin ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-800f31af1c"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-090274a334"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-6cbc418804"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-6e753a6b0a"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-cf5c293f49"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-939d899ae8"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-5-tout-au-feminin-clip-3368b54294"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-05df12528c"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-cd9d4b43e1"
+        },
+        "choice-1": {
+          "clip": "game-genre-5-tout-au-feminin-clip-2789ee8ad7"
+        },
+        "choice-2": {
+          "clip": "game-genre-5-tout-au-feminin-clip-3fe6dd5dd1"
+        },
+        "choice-3": {
+          "clip": "game-genre-5-tout-au-feminin-clip-3c173ee085"
+        }
+      }
+    },
+    {
+      "prompt": "Quel groupe de mots est au masculin ?",
+      "visualRows": [],
+      "choices": ["la dernière dent", "une souris grise", "un nuage gris"],
+      "answer": "un nuage gris",
+      "correctFeedback": "Oui ! « Un nuage gris » est au masculin. Tu as repéré « un ».",
+      "retryFeedback": "Dis chaque groupe et écoute bien le déterminant.",
+      "variations": [
+        {
+          "prompt": "Quel groupe de mots est au masculin ?",
+          "visualRows": [],
+          "choices": ["le grand musée", "la grande fusée", "une longue rue"],
+          "answer": "le grand musée",
+          "correctFeedback": "Oui ! « Le grand musée » est au masculin. Tu as repéré « le ».",
+          "retryFeedback": "Dis chaque groupe et écoute bien le déterminant.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-409d87dfec"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-ea65bcf05d"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-29890b6eba"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-d24f1e94a3"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-b2f80a1c20"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-e50420358a"
+            }
+          }
+        },
+        {
+          "prompt": "Quel groupe de mots est au masculin ?",
+          "visualRows": [],
+          "choices": ["la mer calme", "le masque vert", "une fourmi verte"],
+          "answer": "le masque vert",
+          "correctFeedback": "Oui ! « Le masque vert » est au masculin. Tu as repéré « le ».",
+          "retryFeedback": "Dis chaque groupe et écoute bien le déterminant.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-409d87dfec"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-b30fd6b3eb"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-29890b6eba"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-c57d6bf4ff"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-3b9daecd01"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-ff343ce683"
+            }
+          }
+        },
+        {
+          "prompt": "Quel groupe de mots est au masculin ?",
+          "visualRows": [],
+          "choices": [
+            "la vieille maison",
+            "une forêt sombre",
+            "le vieux château"
+          ],
+          "answer": "le vieux château",
+          "correctFeedback": "Oui ! « Le vieux château » est au masculin. Tu as repéré « le » et « vieux ».",
+          "retryFeedback": "Dis chaque groupe et écoute bien l’adjectif.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-409d87dfec"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-77abd5c5fd"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-5fbfe3390a"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-d21dd1c7c5"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-96c523db9b"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-f0d5ba306d"
+            }
+          }
+        },
+        {
+          "prompt": "Quel groupe de mots est au masculin ?",
+          "visualRows": [],
+          "choices": [
+            "un gros problème",
+            "la nouvelle classe",
+            "une petite dent"
+          ],
+          "answer": "un gros problème",
+          "correctFeedback": "Oui ! « Un gros problème » est au masculin. Tu as repéré « un ».",
+          "retryFeedback": "Dis chaque groupe et écoute bien le déterminant.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-5-tout-au-feminin-clip-409d87dfec"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-cc5e76f5f7"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-5-tout-au-feminin-clip-29890b6eba"
+            },
+            "choice-1": {
+              "clip": "game-genre-5-tout-au-feminin-clip-8716a4f309"
+            },
+            "choice-2": {
+              "clip": "game-genre-5-tout-au-feminin-clip-7f8e6f1218"
+            },
+            "choice-3": {
+              "clip": "game-genre-5-tout-au-feminin-clip-a549b2fcef"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-5-tout-au-feminin-clip-409d87dfec"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-da203be163"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-5-tout-au-feminin-clip-29890b6eba"
+        },
+        "choice-1": {
+          "clip": "game-genre-5-tout-au-feminin-clip-64dfbfe5ce"
+        },
+        "choice-2": {
+          "clip": "game-genre-5-tout-au-feminin-clip-b96cad9854"
+        },
+        "choice-3": {
+          "clip": "game-genre-5-tout-au-feminin-clip-45debb1e5e"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-genre-5-tout-au-feminin-clip-ed9b9d1bd9"
+    }
+  }
+}

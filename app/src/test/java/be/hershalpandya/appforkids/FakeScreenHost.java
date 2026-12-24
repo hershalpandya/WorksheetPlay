@@ -52,8 +52,18 @@ final class FakeScreenHost implements ScreenHost {
   int roundsStarted;
   int privacyPolicyOpened;
 
+  private final GameDefinition.Archives archives;
+  private PlaySession session;
+
   FakeScreenHost(Activity activity) {
     language = new LanguageText(activity.getResources());
+    archives = GameDefinition.loadArchives(activity);
+  }
+
+  private PlaySession sessionForRound() {
+    if (session == null) session = new PlaySession(localData, archives, false, () -> 0L);
+    if (session.round() != round || session.game() != game) session.attach(game, round, 0, false);
+    return session;
   }
 
   @Override
@@ -147,8 +157,30 @@ final class FakeScreenHost implements ScreenHost {
   }
 
   @Override
-  public void recordMove() {
+  public boolean answer(String choice) {
+    if (!sessionForRound().answer(choice).accepted()) return false;
     saves++;
+    return true;
+  }
+
+  @Override
+  public boolean advance() {
+    if (!sessionForRound().advance().moved()) return false;
+    saves++;
+    return true;
+  }
+
+  @Override
+  public void selectTile(int tile) {
+    sessionForRound().selectTile(tile);
+    saves++;
+  }
+
+  @Override
+  public boolean attemptTarget(int target) {
+    if (!sessionForRound().attemptTarget(target).accepted()) return false;
+    saves++;
+    return true;
   }
 
   @Override

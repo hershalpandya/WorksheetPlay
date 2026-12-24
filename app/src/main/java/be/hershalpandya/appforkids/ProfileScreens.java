@@ -58,7 +58,7 @@ final class ProfileScreens {
       return;
     }
     if (!host.localData().resultsReadable() || !host.localData().progressReadable())
-      recoveryButton(content);
+      dialogs.recoveryButton(content, host.localData(), host::render);
     if (host.localData().children().isEmpty())
       host.speakers()
           .add(
@@ -72,10 +72,7 @@ final class ProfileScreens {
           true,
           Avatars.path(child.avatar),
           R.drawable.symbol_child,
-          () -> {
-            host.chooseChild(child);
-            host.show(Screen.CATALOGUE);
-          });
+          () -> host.chooseChild(child));
     }
     host.speakers()
         .add(
@@ -104,7 +101,7 @@ final class ProfileScreens {
         (button, enabled) -> host.localData().setAutomaticAudioEnabled(enabled));
     views.add(content, automaticAudio, 12);
     if (!host.localData().resultsReadable() || !host.localData().progressReadable())
-      recoveryButton(content);
+      dialogs.recoveryButton(content, host.localData(), host::render);
     if (host.localData().children().isEmpty())
       views.body(content, context.getString(R.string.no_child_profiles));
     for (LocalData.Child child : host.localData().children()) {
@@ -287,37 +284,6 @@ final class ProfileScreens {
                     return;
                   }
                   host.render();
-                }));
-  }
-
-  void recoveryButton(LinearLayout content) {
-    views.button(
-        content,
-        context.getString(R.string.repair_damaged_data),
-        20,
-        false,
-        () -> dialogs.parentCheck(this::confirmResultsRecovery));
-  }
-
-  private void confirmResultsRecovery() {
-    LocalData.Recovery recovery = host.localData().prepareRecovery();
-    String message =
-        recovery.unreadable || recovery.progressUnreadable
-            ? context.getString(R.string.repair_loses_unreadable)
-            : context.getString(R.string.repair_keeps_readable);
-    dialogs.showDialog(
-        new AlertDialog.Builder(context)
-            .setTitle(R.string.repair_title)
-            .setMessage(message)
-            .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton(
-                R.string.repair,
-                (dialog, which) -> {
-                  if (host.localData().recoverResults(recovery)) {
-                    host.render();
-                  } else {
-                    dialogs.showMessageDialog(R.string.repair_failed);
-                  }
                 }));
   }
 

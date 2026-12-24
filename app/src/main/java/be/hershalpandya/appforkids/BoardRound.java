@@ -4,21 +4,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The state and rules a matching round and a sorting round share: tiles the child picks one at a
- * time, each tried until it is done, scored 2, 1 or 0 by its tries (ADR 0007). A tile is a pair's
- * left word or a sorting item; the round on top decides what counts as the right answer and passes
- * it to {@link #attempt}.
+ * One play of a board game, matching or sorting: tiles the child picks one at a time, each tried
+ * until it is done, scored 2, 1 or 0 by its tries (ADR 0007). A tile is a pair's left word or a
+ * sorting item; its right target is the matching right-hand word or the item's basket.
  *
- * <p>This class also owns the one check that decides whether a saved place fits a board.
+ * <p>This class owns the single check that decides whether a saved place fits a board.
  */
-final class BoardRound {
+final class BoardRound implements Round {
   static final int NO_SELECTION = -1;
 
   /**
-   * The messages a tile shows, which the games keep per pair or per item. A plain interface rather
-   * than java.util.function, which needs API 24 (the app supports 23).
+   * The messages a tile shows, which games keep per pair or per item. A plain interface rather than
+   * java.util.function, which needs API 24 (the app supports 23).
    */
-  interface Hints {
+  private interface Hints {
     /** The target that is the right answer for {@code tile}: a right-hand word or a basket. */
     int target(int tile);
 
@@ -34,6 +33,9 @@ final class BoardRound {
     GamePresentation presentation(int tile, String role);
   }
 
+  private final GameDefinition.Type type;
+  private final List<GameDefinition.Pair> pairs;
+  private final List<GameDefinition.Item> items;
   private final int revision;
   private final int variant;
   private final int size;
@@ -54,6 +56,9 @@ final class BoardRound {
   private final ArrayList<Integer> tried;
 
   private BoardRound(
+      GameDefinition.Type type,
+      List<GameDefinition.Pair> pairs,
+      List<GameDefinition.Item> items,
       int revision,
       int variant,
       int size,
@@ -64,49 +69,92 @@ final class BoardRound {
       int selected,
       String feedback,
       ArrayList<Integer> tried) {
+    this.type = type;
+    this.pairs = pairs;
+    this.items = items;
     this.revision = revision;
     this.variant = variant;
     this.size = size;
     this.targets = targets;
-    this.tried = tried;
     this.hints = hints;
     this.done = done;
     this.attempts = attempts;
     this.selected = selected;
     this.feedback = feedback;
+    this.tried = tried;
   }
 
-  /** A board of {@code size} tiles and {@code targets} targets with nothing done or chosen. */
-  static BoardRound start(int revision, int variant, int size, int targets, Hints hints) {
+  /** Starts a matching or sorting round on one set of the game's tiles, chosen at random. */
+  static BoardRound start(GameDefinition game) {
+    if (game.type == GameDefinition.Type.SORTING) {
+      int variant = pickVariant(game.itemForms.size());
+      List<GameDefinition.Item> items = game.itemForms.get(variant);
+      return new BoardRound(
+          game.type,
+          List.of(),
+          items,
+          game.revision,
+          variant,
+          items.size(),
+          game.baskets.size(),
+          itemHints(items),
+          new ArrayList<>(),
+          new int[items.size()],
+          NO_SELECTION,
+          null,
+          new ArrayList<>());
+    }
+    int variant = pickVariant(game.pairForms.size());
+    List<GameDefinition.Pair> pairs = game.pairForms.get(variant);
     return new BoardRound(
-        revision,
+        game.type,
+        pairs,
+        List.of(),
+        game.revision,
         variant,
-        size,
-        targets,
-        hints,
+        pairs.size(),
+        pairs.size(),
+        pairHints(pairs),
         new ArrayList<>(),
-        new int[size],
+        new int[pairs.size()],
         NO_SELECTION,
         null,
         new ArrayList<>());
   }
 
   /**
-   * The board a saved place describes, or null when it does not fit: a wrong count of tries, a
-   * negative one, a tile done twice or without a try, a chosen tile that is done, or a message that
-   * is not the one the board would show.
+   * The board round {@code progress} describes, or null when it does not fit {@code game}: a wrong
+   * mechanic or revision, wrong count of tries, negative count, tile done twice or without a try,
+   * chosen tile that is done, message that is not the one the board would show, or invalid tried
+   * targets.
    */
-  static BoardRound restore(
-      int revision,
-      int variant,
-      int size,
-      int targets,
-      Hints hints,
-      List<Integer> savedDone,
-      List<Integer> savedAttempts,
-      int selected,
-      String feedback,
-      List<Integer> savedTried) {
+  static BoardRound restore(GameDefinition game, ExerciseProgress progress) {
+    if (progress == null || progress.type != game.type) return null;
+    if (game.type != GameDefinition.Type.MATCHING && game.type != GameDefinition.Type.SORTING) {
+      return null;
+    }
+    int variant = progress.variants.isEmpty() ? 0 : progress.variants.get(0);
+    List<GameDefinition.Pair> pairs = List.of();
+    List<GameDefinition.Item> items = List.of();
+    int size;
+    int targets;
+    Hints hints;
+    if (game.type == GameDefinition.Type.SORTING) {
+      items = game.itemsFor(variant);
+      size = items.size();
+      targets = game.baskets.size();
+      hints = itemHints(items);
+    } else {
+      pairs = game.pairsFor(variant);
+      size = pairs.size();
+      targets = size;
+      hints = pairHints(pairs);
+    }
+    List<Integer> savedDone = progress.boardDone;
+    List<Integer> savedAttempts = progress.attempts;
+    int selected = progress.boardSelected;
+    String feedback = progress.boardFeedback;
+    List<Integer> savedTried = progress.tried;
     if (size == 0 || savedAttempts.size() != size || selected < NO_SELECTION || selected >= size) {
       return null;
     }
@@ -152,7 +200,10 @@ final class BoardRound {
       }
     }
     return new BoardRound(
-        revision,
+        game.type,
+        pairs,
+        items,
+        progress.revision,
         variant,
         size,
         targets,
@@ -164,8 +215,73 @@ final class BoardRound {
         triedTargets);
   }
 
-  /** The place to save for a board of {@code type}, in the fields both boards save in. */
-  ExerciseProgress progress(GameDefinition.Type type) {
+  private static int pickVariant(int forms) {
+    return forms == 1 ? 0 : GameRound.shuffler.nextInt(forms);
+  }
+
+  private static Hints pairHints(List<GameDefinition.Pair> pairs) {
+    return new Hints() {
+      @Override
+      public int target(int tile) {
+        return tile;
+      }
+
+      @Override
+      public String retry(int tile) {
+        return pairs.get(tile).retryFeedback;
+      }
+
+      @Override
+      public String correct(int tile) {
+        return pairs.get(tile).correctFeedback;
+      }
+
+      @Override
+      public GamePresentation presentation(int tile, String role) {
+        return pairs.get(tile).presentation(role);
+      }
+    };
+  }
+
+  private static Hints itemHints(List<GameDefinition.Item> items) {
+    return new Hints() {
+      @Override
+      public int target(int tile) {
+        return items.get(tile).basket;
+      }
+
+      @Override
+      public String retry(int tile) {
+        return items.get(tile).retryFeedback;
+      }
+
+      @Override
+      public String correct(int tile) {
+        return items.get(tile).correctFeedback;
+      }
+
+      @Override
+      public GamePresentation presentation(int tile, String role) {
+        return items.get(tile).presentation(role);
+      }
+    };
+  }
+
+  GameDefinition.Type type() {
+    return type;
+  }
+
+  List<GameDefinition.Pair> pairs() {
+    return pairs;
+  }
+
+  List<GameDefinition.Item> items() {
+    return items;
+  }
+
+  /** The place to save for this board, in the fields both board mechanics share. */
+  @Override
+  public ExerciseProgress progress() {
     ArrayList<Integer> counts = attemptCounts();
     ArrayList<Integer> doneNow = doneItems();
     ExerciseProgress place =
@@ -219,10 +335,13 @@ final class BoardRound {
   /**
    * Counts a try of the chosen tile on {@code target}: done and no longer chosen when it is the
    * right one, still chosen with its hint when not. False, with nothing counted, when no tile is
-   * chosen or the chosen tile was already tried on this wrong target.
+   * chosen, a matching target is already done, or the chosen tile was already tried on this wrong
+   * target.
    */
   boolean attempt(int target) {
-    if (selected == NO_SELECTION) return false;
+    if (selected == NO_SELECTION || (type == GameDefinition.Type.MATCHING && isDone(target))) {
+      return false;
+    }
     int tile = selected;
     boolean right = target == hints.target(tile);
     if (!right && tried.contains(target)) return false;
@@ -239,7 +358,8 @@ final class BoardRound {
     return true;
   }
 
-  int score() {
+  @Override
+  public int score() {
     int score = 0;
     for (int index : done) score += GameRound.points(attempts[index]);
     return score;
@@ -249,7 +369,8 @@ final class BoardRound {
    * The points line on the board: the chosen tile and its value, the tile just done and what it
    * won, or only the score while no tile is chosen.
    */
-  PointsLine pointsLine() {
+  @Override
+  public PointsLine pointsLine() {
     int maximum = GameRound.maximum(size);
     if (selected != NO_SELECTION) return PointsLine.atStake(attempts[selected], score(), maximum);
     if (feedback != null && !done.isEmpty()) {
@@ -269,15 +390,18 @@ final class BoardRound {
     return hints.presentation(lastDone(), "correctFeedback");
   }
 
-  int answeredCount() {
+  @Override
+  public int answeredCount() {
     return done.size();
   }
 
-  int itemCount() {
+  @Override
+  public int itemCount() {
     return size;
   }
 
-  boolean isComplete() {
+  @Override
+  public boolean isComplete() {
     return done.size() == size;
   }
 }

@@ -1,0 +1,1706 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "genre-1-un-ou-une",
+  "revision": 1,
+  "year": "P2",
+  "type": "tap-to-choose",
+  "questionOrder": "shuffled",
+  "title": "Un ou une 1 : le petit mot",
+  "objective": "Choisis « un » ou « une » devant un mot.",
+  "instructions": "Devant un mot, on dit « un » ou « une ». Touche la bonne réponse.",
+  "workedExample": "Exemple : on dit « un chapeau » et « une chaussette ».",
+  "completionMessage": "Bravo, tu as trouvé les mots qui vont avec « un » et « une » !",
+  "story": {
+    "intro": "Je vois beaucoup de choses sur mon chemin. Cherchons le petit mot de chacune.",
+    "ending": "Nous avons dit « un » et « une » tout le long du chemin."
+  },
+  "vocabularyVersion": 9,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["masculine-feminine"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "« … tortue » : quel petit mot va avec ce mot ?",
+      "visualRows": [],
+      "choices": ["une", "un"],
+      "answer": "une",
+      "correctFeedback": "Oui, tu as trouvé le petit mot : une tortue.",
+      "retryFeedback": "Dis « tortue » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+      "picture": {
+        "art": "games/pl-tortue-1",
+        "description": "L’image du mot à compléter."
+      },
+      "variations": [
+        {
+          "prompt": "« … chien » : quel petit mot va avec ce mot ?",
+          "visualRows": [],
+          "choices": ["une", "un"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as trouvé le petit mot : un chien.",
+          "retryFeedback": "Dis « chien » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "picture": {
+            "art": "games/cj-chien",
+            "description": "L’image du mot à compléter."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-ed59c66c3d"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-7c8efc8038"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-dc96e0d65a"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            }
+          }
+        },
+        {
+          "prompt": "« … école » : quel petit mot va avec ce mot ?",
+          "visualRows": [],
+          "choices": ["un", "une"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as trouvé le petit mot : une école.",
+          "retryFeedback": "Dis « école » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "picture": {
+            "art": "games/cj-ecole",
+            "description": "L’image du mot à compléter."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-72fec14663"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-ba61d4ab0e"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-723dfe936e"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            }
+          }
+        },
+        {
+          "prompt": "« … bus » : quel petit mot va avec ce mot ?",
+          "visualRows": [],
+          "choices": ["un", "une"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as trouvé le petit mot : un bus.",
+          "retryFeedback": "Dis « bus » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "picture": {
+            "art": "games/cj-bus",
+            "description": "L’image du mot à compléter."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-e7f217f897"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-ac85d4856b"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-fee74b2487"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            }
+          }
+        },
+        {
+          "prompt": "« … arbre » : quel petit mot va avec ce mot ?",
+          "visualRows": [],
+          "choices": ["un", "une"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as trouvé le petit mot : un arbre.",
+          "retryFeedback": "Dis « arbre » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "picture": {
+            "art": "games/cj-arbre",
+            "description": "L’image du mot à compléter."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-1bde3b22c6"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-77d3a2dd20"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-a3d25d638e"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-1-un-ou-une-clip-ee7026aad4"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-76e47b4c56"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-59c6187ebd"
+        },
+        "choice-1": {
+          "clip": "game-genre-1-un-ou-une-clip-52597892af"
+        },
+        "choice-2": {
+          "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot va avec « une » ?",
+      "visualRows": [],
+      "choices": ["vélo", "chaise", "sac"],
+      "answer": "chaise",
+      "correctFeedback": "Oui, tu as trouvé le mot qui va avec « une » : une chaise.",
+      "retryFeedback": "Dis « une » devant chaque mot. Garde celui que tu entends d’habitude.",
+      "variations": [
+        {
+          "prompt": "Quel mot va avec « un » ?",
+          "visualRows": [],
+          "choices": ["gomme", "farde", "cartable"],
+          "answer": "cartable",
+          "correctFeedback": "Oui, tu as trouvé le mot qui va avec « un » : un cartable.",
+          "retryFeedback": "Dis « un » devant chaque mot. Garde celui que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-614b23795f"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-dd89cf504f"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-c864c892b8"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-9f8003a073"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-67b8fff720"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-622ffabe54"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot va avec « une » ?",
+          "visualRows": [],
+          "choices": ["lit", "crayon", "lampe"],
+          "answer": "lampe",
+          "correctFeedback": "Oui, tu as trouvé le mot qui va avec « une » : une lampe.",
+          "retryFeedback": "Dis « une » devant chaque mot. Garde celui que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-c0e3408f52"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-87bacde4c0"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-521b30b360"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-a3c7f8cabe"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-d8b1858e24"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-158b51ff50"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot va avec « un » ?",
+          "visualRows": [],
+          "choices": ["gare", "rue", "train"],
+          "answer": "train",
+          "correctFeedback": "Oui, tu as trouvé le mot qui va avec « un » : un train.",
+          "retryFeedback": "Dis « un » devant chaque mot. Garde celui que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-614b23795f"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-ddeb90b3c3"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-c864c892b8"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-dc8e5e575b"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-1b0460762c"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-116f54c41d"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot va avec « une » ?",
+          "visualRows": [],
+          "choices": ["jardin", "fleur", "nez"],
+          "answer": "fleur",
+          "correctFeedback": "Oui, tu as trouvé le mot qui va avec « une » : une fleur.",
+          "retryFeedback": "Dis « une » devant chaque mot. Garde celui que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-c0e3408f52"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-9c63467252"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-521b30b360"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-44a8bb1d0a"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-773d0439dc"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-7b7d418763"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-1-un-ou-une-clip-c0e3408f52"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-87f3e10bc8"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-521b30b360"
+        },
+        "choice-1": {
+          "clip": "game-genre-1-un-ou-une-clip-e95f68f399"
+        },
+        "choice-2": {
+          "clip": "game-genre-1-un-ou-une-clip-04bfaa592a"
+        },
+        "choice-3": {
+          "clip": "game-genre-1-un-ou-une-clip-162bd1e67d"
+        }
+      }
+    },
+    {
+      "prompt": "« Je mange une … . » Quel mot va à la place des points ?",
+      "visualRows": [],
+      "choices": ["banane", "biscuit", "sandwich"],
+      "answer": "banane",
+      "correctFeedback": "Oui, tu as complété la phrase : « Je mange une banane. »",
+      "retryFeedback": "Dis « une » devant chaque mot, puis relis la phrase avec ton choix.",
+      "variations": [
+        {
+          "prompt": "« Je vois un … . » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["coccinelle", "papillon", "mouche"],
+          "answer": "papillon",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je vois un papillon. »",
+          "retryFeedback": "Dis « un » devant chaque mot, puis relis la phrase avec ton choix.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-eb11da9f3b"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-031b34e06e"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3165fd527d"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-64d9087edb"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-bf3cb6d51d"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-9207307f59"
+            }
+          }
+        },
+        {
+          "prompt": "« Je dessine une … . » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["château", "fusée", "bateau"],
+          "answer": "fusée",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je dessine une fusée. »",
+          "retryFeedback": "Dis « une » devant chaque mot, puis relis la phrase avec ton choix.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-1cc17c3f70"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-6dae448e72"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3e67381244"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-c359411eb6"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-c3b7844edc"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-25c9ec1ed3"
+            }
+          }
+        },
+        {
+          "prompt": "« Dans mon sac, il y a un … . » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["brosse", "serviette", "peigne"],
+          "answer": "peigne",
+          "correctFeedback": "Oui, tu as complété la phrase : « Dans mon sac, il y a un peigne. »",
+          "retryFeedback": "Dis « un » devant chaque mot, puis relis la phrase avec ton choix.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-1da46afba4"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-fc39cd1a09"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3165fd527d"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-60313018fc"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-46c0b681cd"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-9593e8882d"
+            }
+          }
+        },
+        {
+          "prompt": "« J’achète une … . » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["concombre", "melon", "salade"],
+          "answer": "salade",
+          "correctFeedback": "Oui, tu as complété la phrase : « J’achète une salade. »",
+          "retryFeedback": "Dis « une » devant chaque mot, puis relis la phrase avec ton choix.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-944e9548fa"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-5298d6fdf4"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3e67381244"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-ef9d60b04a"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-a73860a05e"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-363ab4c828"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-1-un-ou-une-clip-bd35016edb"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-c2f7426ef5"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-3e67381244"
+        },
+        "choice-1": {
+          "clip": "game-genre-1-un-ou-une-clip-0df55addf2"
+        },
+        "choice-2": {
+          "clip": "game-genre-1-un-ou-une-clip-660f2dd5a2"
+        },
+        "choice-3": {
+          "clip": "game-genre-1-un-ou-une-clip-8f5c570f55"
+        }
+      }
+    },
+    {
+      "prompt": "« J’ai … trottinette. » Quel petit mot va à la place des points ?",
+      "visualRows": [],
+      "choices": ["un", "une"],
+      "answer": "une",
+      "correctFeedback": "Oui, tu as complété la phrase : « J’ai une trottinette. »",
+      "retryFeedback": "Dis « trottinette » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+      "variations": [
+        {
+          "prompt": "« Je vois … tracteur. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["une", "un"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je vois un tracteur. »",
+          "retryFeedback": "Dis « tracteur » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-d39d82e1e0"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-7ef75f016a"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-2c20f239d2"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            }
+          }
+        },
+        {
+          "prompt": "« Je reçois … lettre. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["une", "un"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je reçois une lettre. »",
+          "retryFeedback": "Dis « lettre » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-4c874898ce"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-5899f9233f"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-d596b5e70e"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            }
+          }
+        },
+        {
+          "prompt": "« Je tiens … cerf-volant. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["une", "un"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je tiens un cerf-volant. »",
+          "retryFeedback": "Dis « cerf-volant » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-abe439ae8d"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-8cb86b3b91"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-b62d11cd8a"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            }
+          }
+        },
+        {
+          "prompt": "« Le chien a … niche. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["une", "un"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as complété la phrase : « Le chien a une niche. »",
+          "retryFeedback": "Dis « niche » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-4a315c8be7"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-f3abb3db73"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-05a1533ae8"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-1-un-ou-une-clip-6b6aadd951"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-44eacc897b"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-128e3194a6"
+        },
+        "choice-1": {
+          "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+        },
+        "choice-2": {
+          "clip": "game-genre-1-un-ou-une-clip-52597892af"
+        }
+      }
+    },
+    {
+      "prompt": "« … ballon » : quel petit mot va avec ce mot ?",
+      "visualRows": [],
+      "choices": ["une", "un"],
+      "answer": "un",
+      "correctFeedback": "Oui, tu as trouvé le petit mot : un ballon.",
+      "retryFeedback": "Dis « ballon » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+      "picture": {
+        "art": "games/cj-ballon",
+        "description": "L’image du mot à compléter."
+      },
+      "variations": [
+        {
+          "prompt": "« … maison » : quel petit mot va avec ce mot ?",
+          "visualRows": [],
+          "choices": ["une", "un"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as trouvé le petit mot : une maison.",
+          "retryFeedback": "Dis « maison » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "picture": {
+            "art": "games/cj-maison",
+            "description": "L’image du mot à compléter."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-8997a6c0fb"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3ba9f89197"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-97c59b9726"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            }
+          }
+        },
+        {
+          "prompt": "« … âne » : quel petit mot va avec ce mot ?",
+          "visualRows": [],
+          "choices": ["une", "un"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as trouvé le petit mot : un âne.",
+          "retryFeedback": "Dis « âne » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "picture": {
+            "art": "games/sf-ane",
+            "description": "L’image du mot à compléter."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-3332b8e678"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-02e11c8e98"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-748ac37742"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            }
+          }
+        },
+        {
+          "prompt": "« … pomme » : quel petit mot va avec ce mot ?",
+          "visualRows": [],
+          "choices": ["une", "un"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as trouvé le petit mot : une pomme.",
+          "retryFeedback": "Dis « pomme » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "picture": {
+            "art": "games/pl-pomme-1",
+            "description": "L’image du mot à compléter."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-6978a9117e"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3a39e092ea"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-82c830a21c"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            }
+          }
+        },
+        {
+          "prompt": "« … gâteau » : quel petit mot va avec ce mot ?",
+          "visualRows": [],
+          "choices": ["une", "un"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as trouvé le petit mot : un gâteau.",
+          "retryFeedback": "Dis « gâteau » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "picture": {
+            "art": "games/cj-gateau",
+            "description": "L’image du mot à compléter."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-29a2687d31"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-d83ceb428c"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-70dafaeb9b"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-1-un-ou-une-clip-27703e0e38"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-6e559278d1"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-cfab02120e"
+        },
+        "choice-1": {
+          "clip": "game-genre-1-un-ou-une-clip-52597892af"
+        },
+        "choice-2": {
+          "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot va avec « un » ?",
+      "visualRows": [],
+      "choices": ["pantalon", "jupe", "chemise"],
+      "answer": "pantalon",
+      "correctFeedback": "Oui, tu as trouvé le mot qui va avec « un » : un pantalon.",
+      "retryFeedback": "Dis « un » devant chaque mot. Garde celui que tu entends d’habitude.",
+      "variations": [
+        {
+          "prompt": "Quel mot va avec « une » ?",
+          "visualRows": [],
+          "choices": ["table", "pied", "cahier"],
+          "answer": "table",
+          "correctFeedback": "Oui, tu as trouvé le mot qui va avec « une » : une table.",
+          "retryFeedback": "Dis « une » devant chaque mot. Garde celui que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-c0e3408f52"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-2696645120"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-521b30b360"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-0d4fc4a78d"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-f65bdd0deb"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-c567233f53"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot va avec « un » ?",
+          "visualRows": [],
+          "choices": ["grenouille", "renard", "vache"],
+          "answer": "renard",
+          "correctFeedback": "Oui, tu as trouvé le mot qui va avec « un » : un renard.",
+          "retryFeedback": "Dis « un » devant chaque mot. Garde celui que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-614b23795f"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-9650caf9da"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-c864c892b8"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-760edcd395"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-7e9de07948"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-6a2cc7ee93"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot va avec « une » ?",
+          "visualRows": [],
+          "choices": ["toit", "porte", "tapis"],
+          "answer": "porte",
+          "correctFeedback": "Oui, tu as trouvé le mot qui va avec « une » : une porte.",
+          "retryFeedback": "Dis « une » devant chaque mot. Garde celui que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-c0e3408f52"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-b11242449e"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-521b30b360"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-8693a23084"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-002c16d9a8"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-3031e08ef5"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot va avec « un » ?",
+          "visualRows": [],
+          "choices": ["flute", "tambour", "guitare"],
+          "answer": "tambour",
+          "correctFeedback": "Oui, tu as trouvé le mot qui va avec « un » : un tambour.",
+          "retryFeedback": "Dis « un » devant chaque mot. Garde celui que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-614b23795f"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-7146f64e66"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-c864c892b8"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-c52c4fb889"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-723b9f0a3f"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-46a2c3e911"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-1-un-ou-une-clip-614b23795f"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-cce101648d"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-c864c892b8"
+        },
+        "choice-1": {
+          "clip": "game-genre-1-un-ou-une-clip-05387f952f"
+        },
+        "choice-2": {
+          "clip": "game-genre-1-un-ou-une-clip-b613d13884"
+        },
+        "choice-3": {
+          "clip": "game-genre-1-un-ou-une-clip-2e2899732c"
+        }
+      }
+    },
+    {
+      "prompt": "« Je mange un … . » Quel mot va à la place des points ?",
+      "visualRows": [],
+      "choices": ["croissant", "tartine", "gaufre"],
+      "answer": "croissant",
+      "correctFeedback": "Oui, tu as complété la phrase : « Je mange un croissant. »",
+      "retryFeedback": "Dis « un » devant chaque mot, puis relis la phrase avec ton choix.",
+      "variations": [
+        {
+          "prompt": "« Je vois une … . » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["canard", "pigeon", "mouette"],
+          "answer": "mouette",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je vois une mouette. »",
+          "retryFeedback": "Dis « une » devant chaque mot, puis relis la phrase avec ton choix.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-4193e81951"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-05624c5ef9"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3e67381244"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-cacf82d532"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-9f79fd6cdc"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-a040a73f19"
+            }
+          }
+        },
+        {
+          "prompt": "« Je dessine un … . » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["sirène", "dragon", "sorcière"],
+          "answer": "dragon",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je dessine un dragon. »",
+          "retryFeedback": "Dis « un » devant chaque mot, puis relis la phrase avec ton choix.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-e35a66e63b"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-386629f447"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3165fd527d"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-213c9154a1"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-a9c43be948"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-ddf613e182"
+            }
+          }
+        },
+        {
+          "prompt": "« Je range une … . » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["robot", "poupée", "puzzle"],
+          "answer": "poupée",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je range une poupée. »",
+          "retryFeedback": "Dis « une » devant chaque mot, puis relis la phrase avec ton choix.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-97491e0550"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-2f92f352af"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3e67381244"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-18d63be10a"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-0674ef28cc"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-d4fba09b85"
+            }
+          }
+        },
+        {
+          "prompt": "« Je cherche une … . » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["chaussure", "gant", "manteau"],
+          "answer": "chaussure",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je cherche une chaussure. »",
+          "retryFeedback": "Dis « une » devant chaque mot, puis relis la phrase avec ton choix.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-7ede5dd5d9"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-439c5aa9ec"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3e67381244"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-122781b434"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-9b795bbaf1"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-4201d6dada"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-1-un-ou-une-clip-53c77a3b76"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-6fe696bbb5"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-3165fd527d"
+        },
+        "choice-1": {
+          "clip": "game-genre-1-un-ou-une-clip-fbb1eeb89d"
+        },
+        "choice-2": {
+          "clip": "game-genre-1-un-ou-une-clip-23c5e88f7b"
+        },
+        "choice-3": {
+          "clip": "game-genre-1-un-ou-une-clip-a27069d909"
+        }
+      }
+    },
+    {
+      "prompt": "« Papa porte … panier. » Quel petit mot va à la place des points ?",
+      "visualRows": [],
+      "choices": ["un", "une"],
+      "answer": "un",
+      "correctFeedback": "Oui, tu as complété la phrase : « Papa porte un panier. »",
+      "retryFeedback": "Dis « panier » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+      "variations": [
+        {
+          "prompt": "« Sur mon lit, il y a … peluche. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["un", "une"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as complété la phrase : « Sur mon lit, il y a une peluche. »",
+          "retryFeedback": "Dis « peluche » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-e0e243d1fe"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-513176f4cd"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-94e5b522c6"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            }
+          }
+        },
+        {
+          "prompt": "« Mamie a … cadeau. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["un", "une"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as complété la phrase : « Mamie a un cadeau. »",
+          "retryFeedback": "Dis « cadeau » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-c07c61b487"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-1ed8e495f3"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-852a856ad0"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            }
+          }
+        },
+        {
+          "prompt": "« L’oiseau perd … plume. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["un", "une"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as complété la phrase : « L’oiseau perd une plume. »",
+          "retryFeedback": "Dis « plume » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-3a42ccc051"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3bc0325955"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-feb307bc2c"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            }
+          }
+        },
+        {
+          "prompt": "« Je trouve … coquillage. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["un", "une"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je trouve un coquillage. »",
+          "retryFeedback": "Dis « coquillage » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-b4dfe37f7b"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-7e8d31d5ac"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-34eebeb4d4"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-1-un-ou-une-clip-a25392a84b"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-2f6084a85e"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-df71160ac5"
+        },
+        "choice-1": {
+          "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+        },
+        "choice-2": {
+          "clip": "game-genre-1-un-ou-une-clip-52597892af"
+        }
+      }
+    },
+    {
+      "prompt": "« … glace » : quel petit mot va avec ce mot ?",
+      "visualRows": [],
+      "choices": ["une", "un"],
+      "answer": "une",
+      "correctFeedback": "Oui, tu as trouvé le petit mot : une glace.",
+      "retryFeedback": "Dis « glace » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+      "picture": {
+        "art": "games/cj-glace",
+        "description": "L’image du mot à compléter."
+      },
+      "variations": [
+        {
+          "prompt": "« … lapin » : quel petit mot va avec ce mot ?",
+          "visualRows": [],
+          "choices": ["un", "une"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as trouvé le petit mot : un lapin.",
+          "retryFeedback": "Dis « lapin » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "picture": {
+            "art": "games/pl-lapin-1",
+            "description": "L’image du mot à compléter."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-23188c8428"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-29518aad99"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-00d5b717aa"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            }
+          }
+        },
+        {
+          "prompt": "« … voiture » : quel petit mot va avec ce mot ?",
+          "visualRows": [],
+          "choices": ["un", "une"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as trouvé le petit mot : une voiture.",
+          "retryFeedback": "Dis « voiture » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "picture": {
+            "art": "games/cj-voiture",
+            "description": "L’image du mot à compléter."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-71f881077b"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-c82ca33680"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-505b0848e3"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            }
+          }
+        },
+        {
+          "prompt": "« … poisson » : quel petit mot va avec ce mot ?",
+          "visualRows": [],
+          "choices": ["une", "un"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as trouvé le petit mot : un poisson.",
+          "retryFeedback": "Dis « poisson » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "picture": {
+            "art": "games/pl-poisson-1",
+            "description": "L’image du mot à compléter."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-fa07dc1ceb"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-1f6b769ea2"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-ecfb36557a"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            }
+          }
+        },
+        {
+          "prompt": "« … clé » : quel petit mot va avec ce mot ?",
+          "visualRows": [],
+          "choices": ["un", "une"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as trouvé le petit mot : une clé.",
+          "retryFeedback": "Dis « clé » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "picture": {
+            "art": "games/pl-cle-1",
+            "description": "L’image du mot à compléter."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-f0329a40a8"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-40b75d2115"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-0361951a68"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-1-un-ou-une-clip-b6389f3e30"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-bdb9301741"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-04a1fa05e2"
+        },
+        "choice-1": {
+          "clip": "game-genre-1-un-ou-une-clip-52597892af"
+        },
+        "choice-2": {
+          "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot va avec « une » ?",
+      "visualRows": [],
+      "choices": ["soleil", "nuage", "lune"],
+      "answer": "lune",
+      "correctFeedback": "Oui, tu as trouvé le mot qui va avec « une » : une lune.",
+      "retryFeedback": "Dis « une » devant chaque mot. Garde celui que tu entends d’habitude.",
+      "variations": [
+        {
+          "prompt": "Quel mot va avec « un » ?",
+          "visualRows": [],
+          "choices": ["scie", "pelle", "marteau"],
+          "answer": "marteau",
+          "correctFeedback": "Oui, tu as trouvé le mot qui va avec « un » : un marteau.",
+          "retryFeedback": "Dis « un » devant chaque mot. Garde celui que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-614b23795f"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-fa1c33a1c6"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-c864c892b8"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-fcc56b6717"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-1010274faf"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-ff60b5146b"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot va avec « une » ?",
+          "visualRows": [],
+          "choices": ["boite", "sapin", "camion"],
+          "answer": "boite",
+          "correctFeedback": "Oui, tu as trouvé le mot qui va avec « une » : une boite.",
+          "retryFeedback": "Dis « une » devant chaque mot. Garde celui que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-c0e3408f52"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-cf561d1835"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-521b30b360"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-ebe7fbf453"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-69afdbd000"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-a46104d5a0"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot va avec « un » ?",
+          "visualRows": [],
+          "choices": ["bonnet", "botte", "ceinture"],
+          "answer": "bonnet",
+          "correctFeedback": "Oui, tu as trouvé le mot qui va avec « un » : un bonnet.",
+          "retryFeedback": "Dis « un » devant chaque mot. Garde celui que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-614b23795f"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-c7e35d01a8"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-c864c892b8"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-d6dcaeadc1"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-60e03089c1"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-c8c965b713"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot va avec « une » ?",
+          "visualRows": [],
+          "choices": ["couteau", "fourchette", "bol"],
+          "answer": "fourchette",
+          "correctFeedback": "Oui, tu as trouvé le mot qui va avec « une » : une fourchette.",
+          "retryFeedback": "Dis « une » devant chaque mot. Garde celui que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-c0e3408f52"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-04679b3204"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-521b30b360"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-ca5b88fd74"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-aaf9d04cb3"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-cd8b78cd37"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-1-un-ou-une-clip-c0e3408f52"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-11daa8073b"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-521b30b360"
+        },
+        "choice-1": {
+          "clip": "game-genre-1-un-ou-une-clip-e93e24c1b8"
+        },
+        "choice-2": {
+          "clip": "game-genre-1-un-ou-une-clip-79947181bf"
+        },
+        "choice-3": {
+          "clip": "game-genre-1-un-ou-une-clip-5c7f259c35"
+        }
+      }
+    },
+    {
+      "prompt": "« Je prends un … . » Quel mot va à la place des points ?",
+      "visualRows": [],
+      "choices": ["jus", "tisane", "limonade"],
+      "answer": "jus",
+      "correctFeedback": "Oui, tu as complété la phrase : « Je prends un jus. »",
+      "retryFeedback": "Dis « un » devant chaque mot, puis relis la phrase avec ton choix.",
+      "variations": [
+        {
+          "prompt": "« Dans mon sac, il y a une … . » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["mouchoir", "plumier", "gourde"],
+          "answer": "gourde",
+          "correctFeedback": "Oui, tu as complété la phrase : « Dans mon sac, il y a une gourde. »",
+          "retryFeedback": "Dis « une » devant chaque mot, puis relis la phrase avec ton choix.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-5962dc327b"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-ad594c658f"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3e67381244"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-d337ce067a"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-2a72902dab"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-11f8f0b366"
+            }
+          }
+        },
+        {
+          "prompt": "« Je range un … . » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["pull", "robe", "veste"],
+          "answer": "pull",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je range un pull. »",
+          "retryFeedback": "Dis « un » devant chaque mot, puis relis la phrase avec ton choix.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-1df89693be"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-7e1ddbcb7f"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3165fd527d"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-c5f5571c2c"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-9d0f44502d"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-7e7ec7fcb5"
+            }
+          }
+        },
+        {
+          "prompt": "« J’achète un … . » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["carotte", "tomate", "radis"],
+          "answer": "radis",
+          "correctFeedback": "Oui, tu as complété la phrase : « J’achète un radis. »",
+          "retryFeedback": "Dis « un » devant chaque mot, puis relis la phrase avec ton choix.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-ac065c95eb"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-f018974e68"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3165fd527d"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-7092fd8d6c"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-cea7055211"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-5929fdac51"
+            }
+          }
+        },
+        {
+          "prompt": "« Je porte une … . » Quel mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["bague", "collier", "gilet"],
+          "answer": "bague",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je porte une bague. »",
+          "retryFeedback": "Dis « une » devant chaque mot, puis relis la phrase avec ton choix.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-9222767181"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-8686f4685e"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-3e67381244"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-bcd0f9c601"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-0fd4b8bd79"
+            },
+            "choice-3": {
+              "clip": "game-genre-1-un-ou-une-clip-5c2f0d8522"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-1-un-ou-une-clip-62f895e584"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-b11ecc51b7"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-3165fd527d"
+        },
+        "choice-1": {
+          "clip": "game-genre-1-un-ou-une-clip-06db4ae193"
+        },
+        "choice-2": {
+          "clip": "game-genre-1-un-ou-une-clip-f3ea6ef994"
+        },
+        "choice-3": {
+          "clip": "game-genre-1-un-ou-une-clip-93385c4aa3"
+        }
+      }
+    },
+    {
+      "prompt": "« Il y a … feuille par terre. » Quel petit mot va à la place des points ?",
+      "visualRows": [],
+      "choices": ["un", "une"],
+      "answer": "une",
+      "correctFeedback": "Oui, tu as complété la phrase : « Il y a une feuille par terre. »",
+      "retryFeedback": "Dis « feuille » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+      "variations": [
+        {
+          "prompt": "« Je serre … coussin. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["une", "un"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je serre un coussin. »",
+          "retryFeedback": "Dis « coussin » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-7153b58896"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-b87c4cb434"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-9292b61bf8"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            }
+          }
+        },
+        {
+          "prompt": "« Elle ouvre … fenêtre. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["une", "un"],
+          "answer": "une",
+          "correctFeedback": "Oui, tu as complété la phrase : « Elle ouvre une fenêtre. »",
+          "retryFeedback": "Dis « fenêtre » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-e2e47a4bc8"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-6bbf054a88"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-2e180fd8dc"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            }
+          }
+        },
+        {
+          "prompt": "« Je prends … parapluie. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["un", "une"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je prends un parapluie. »",
+          "retryFeedback": "Dis « parapluie » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-3818a7e9d6"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-4c82608059"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-07b958e2c0"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            }
+          }
+        },
+        {
+          "prompt": "« Je colle … timbre. » Quel petit mot va à la place des points ?",
+          "visualRows": [],
+          "choices": ["un", "une"],
+          "answer": "un",
+          "correctFeedback": "Oui, tu as complété la phrase : « Je colle un timbre. »",
+          "retryFeedback": "Dis « timbre » avec « un », puis avec « une ». Garde ce que tu entends d’habitude.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-genre-1-un-ou-une-clip-96e3f8b49d"
+            },
+            "correctFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-aa53fcb424"
+            },
+            "retryFeedback": {
+              "clip": "game-genre-1-un-ou-une-clip-f727694a7a"
+            },
+            "choice-1": {
+              "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+            },
+            "choice-2": {
+              "clip": "game-genre-1-un-ou-une-clip-52597892af"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-genre-1-un-ou-une-clip-1f77b7be5b"
+        },
+        "correctFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-d8fcf2e79c"
+        },
+        "retryFeedback": {
+          "clip": "game-genre-1-un-ou-une-clip-7ed56ba5fe"
+        },
+        "choice-1": {
+          "clip": "game-genre-1-un-ou-une-clip-68bca10eea"
+        },
+        "choice-2": {
+          "clip": "game-genre-1-un-ou-une-clip-52597892af"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-genre-1-un-ou-une-clip-5a2a7bf48c"
+    }
+  }
+}

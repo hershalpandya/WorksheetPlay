@@ -51,6 +51,17 @@ def fingerprint(payload: dict[str, Any]) -> str:
     return hashlib.sha256(encoded(payload)).hexdigest()
 
 
+def asset_hashes(payload: dict[str, Any]) -> dict[str, str]:
+    """Return sorted SHA-256 digests of every present asset in a snapshot payload."""
+    return dict(
+        sorted(
+            (name, hashlib.sha256(base64.b64decode(value, validate=True)).hexdigest())
+            for name, value in payload["assets"].items()
+            if value is not None
+        )
+    )
+
+
 def capture(game: dict[str, Any], vocabulary: AppVocabulary) -> dict[str, Any]:
     """Produce canonical, self-contained bytes for a validated game and its assets."""
     game = validate_game(json.loads(encoded(game)), "preview snapshot", vocabulary)
