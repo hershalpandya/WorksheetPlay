@@ -40,6 +40,7 @@ from play_games import (  # noqa: E402
     question_forms,
     questions_shown,
     resolve_game_path,
+    series_title,
     sets_shown,
     silent_texts,
     slot_points,
@@ -540,6 +541,15 @@ class ResultTest(unittest.TestCase):
         self.assertEqual(1, report.exit_code)
         self.assertEqual({"g", "bad"}, set(report.to_json()["games"]))
         self.assertFalse(report.to_json()["ok"])
+
+
+class SeriesTitleTest(unittest.TestCase):
+    def test_finds_series_for_bundled_series_game_and_none_for_standalone(self) -> None:
+        self.assertEqual("Masculin et féminin", series_title(PETITS_PAS, "genre-1-un-ou-une"))
+        self.assertIsNone(series_title(PETITS_PAS, "compter-les-etoiles"))
+
+    def test_returns_none_when_series_file_is_missing(self) -> None:
+        self.assertIsNone(series_title(registry().app("kleine-stapjes"), "genre-1-un-ou-une"))
 
 
 if __name__ == "__main__":

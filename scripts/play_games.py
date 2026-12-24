@@ -187,6 +187,19 @@ def max_rounds(options: Options) -> int:
     return DEFAULT_FORM_ROUNDS if options.forms else 1
 
 
+def series_title(app: AppProfile, game_id: str) -> str | None:
+    """The title of the series containing ``game_id`` in ``series.json``, if any."""
+    path = app.assets / "series.json"
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for series in data.get("series", ()):
+        if game_id in series.get("games", ()):
+            title = series.get("title")
+            return str(title) if isinstance(title, str) and title else None
+    return None
+
+
 def resolve_game_path(reference: str, bundled: Path) -> Path:
     """A path to a definition when the reference is one, else the app's bundled game with that ID."""
     path = Path(reference)
@@ -994,6 +1007,16 @@ class Player:
             self.driver.restart_app()
             self.set_speaker_wait(self.wait_to_restore)
 
+    def reach_game_card(self) -> bool:
+        """Scroll to this game's card in the catalogue, opening its series folder if shown."""
+        title = self.game["title"]
+        series = series_title(self.app, self.game["id"])
+        if series:
+            snap = self.look(fresh=True)
+            if snap.bounds_of(title) is None and self.reach(series):
+                self.driver.tap(series)
+        return self.reach(title)
+
     def open_game(self) -> float:
         """Restart the app, choose the test child, find the game and open its instructions.
 
@@ -1012,7 +1035,7 @@ class Player:
             driver.choose_filter(
                 self.ui.text("year_filter", self.ui.text("all_years_short")), game["year"]
             )
-        if not self.reach(game["title"]):
+        if not self.reach_game_card():
             raise GameAborted(f"the catalogue does not show {game['title']!r}")
         self.shot("catalogue")
         if not self.options.silent and not self.focus.subset:
@@ -1326,7 +1349,7 @@ class Player:
 
     def best_on_card(self, best: RoundResult) -> None:
         ui = self.ui
-        texts = self.card_texts() if self.reach(self.game["title"]) else []
+        texts = self.card_texts() if self.reach_game_card() else []
         if not texts:
             self.problem("best score on the card: the game's card was not found")
             return
