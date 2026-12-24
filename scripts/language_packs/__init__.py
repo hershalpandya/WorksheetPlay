@@ -2,8 +2,9 @@
 
 Each module in this package (`fr`, `nl`, `en`) holds everything about its language in one place
 and exports it as `LANGUAGE`: the names a parent may give it, its typography rules, its
-read-aloud voices by regional locale and its plural rule. `languages.py` lists the packs and is the only module other
-tools ask; adding a language is one new pack plus one line there.
+read-aloud voices by regional locale and its plural rule. `french_numbers` is a helper of `fr`.
+`languages.py` lists the packs and is the only module other tools ask; adding a language is one new
+pack plus one line there.
 """
 
 import difflib
@@ -106,7 +107,13 @@ class SpeechLanguage:
     # Short natural phrase in the target language used to anchor stubborn lone words (--carrier).
     carrier_prefix: str
     # Spoken small number -> digits, compounds written with a space (« dix sept »).
-    number_words: Mapping[str, str]
+    number_words: Mapping[str, str] = field(default_factory=dict)
+    # The words to send to the voice; the displayed and saved text stays as it is.
+    spoken_text: Callable[[str], str] = str
+    # Every number a text says, for a pack that reads more than `number_words` up to 20.
+    said_numbers: Callable[[str], list[int]] | None = None
+    # The numbers said in a form this locale does not use (France's « soixante-dix » in Belgium).
+    foreign_numbers: Callable[[str], list[str]] | None = None
 
     @property
     def primary_language(self) -> str:
@@ -127,10 +134,16 @@ class SpeechLanguage:
                 return None
         return diffs[0]
 
-    def _small_numbers(self, text: str) -> Counter[int]:
-        """How often each number from 2 to 20 is said; 1 is also the article « un »."""
+    def _numbers(self, text: str) -> Counter[int]:
+        """How often each number from 2 up is said; 1 is also the article « un ».
+
+        Without `said_numbers`, only the numbers up to 20 count.
+        """
         # « 7/8 » is read « sept huitièmes »: only its first number is a number word.
-        plain = re.sub(r"(\d+)\s*/\s*\d+", r"\1", text.casefold()).replace("-", " ")
+        plain = re.sub(r"(\d+)\s*/\s*\d+", r"\1", text.casefold())
+        if self.said_numbers is not None:
+            return Counter(number for number in self.said_numbers(plain) if number >= 2)
+        plain = plain.replace("-", " ")
         longest_first = sorted(self.number_words, key=len, reverse=True)
         plain = re.sub(
             rf"\b(?:{'|'.join(map(re.escape, longest_first))})\b",
@@ -144,11 +157,17 @@ class SpeechLanguage:
         """A number of the text that was heard as another one, as (expected, heard).
 
         Needs both a missing and an extra number, since transcripts drop or merge numbers too.
-        Numbers above 20 are not compared.
         """
-        wanted, said = self._small_numbers(expected), self._small_numbers(heard)
+        wanted, said = self._numbers(expected), self._numbers(heard)
         missing, extra = wanted - said, said - wanted
         return (min(missing), min(extra)) if missing and extra else None
+
+    def foreign_number(self, expected: str, heard: str) -> str | None:
+        """A number heard in another locale's words, unless the text writes it that way."""
+        if self.foreign_numbers is None:
+            return None
+        written = set(self.foreign_numbers(expected))
+        return next((said for said in self.foreign_numbers(heard) if said not in written), None)
 
     def lookalike_finding(self, expected: str, heard: str) -> str | None:
         """Return a reason when `heard` contains a wrong-language look-alike for a word in `expected`."""
