@@ -17,6 +17,7 @@ import android.util.Log;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -434,6 +435,9 @@ public final class MainActivity extends Activity implements ScreenHost {
       case PARENTS:
         profileScreens.renderParents(content);
         break;
+      case AVATAR_PICKER:
+        profileScreens.renderAvatarPicker(content);
+        break;
       case HOME:
 
       case CATALOGUE:
@@ -463,6 +467,15 @@ public final class MainActivity extends Activity implements ScreenHost {
     session.setChild(null);
     session.close();
     show(Screen.CHOOSER);
+  }
+
+  @Override
+  public boolean chooseAvatar(String avatarId) {
+    if (selectedChild == null) return false;
+    if (!localData.setChildAvatar(selectedChild, avatarId)) return false;
+    selectedChild = localData.childById(selectedChild.id);
+    session.setChild(selectedChild);
+    return true;
   }
 
   @Override
@@ -705,9 +718,29 @@ public final class MainActivity extends Activity implements ScreenHost {
     TextView identity = views.text(appName, 26, c.brand());
     identity.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
     identity.setTag(LOGOTYPE);
-    LinearLayout.LayoutParams identityParams = new LinearLayout.LayoutParams(-2, -2);
+    LinearLayout.LayoutParams identityParams = new LinearLayout.LayoutParams(0, -2, 1f);
     identityParams.setMarginStart(views.dp(guide != null ? 12 : 0));
     brand.addView(identity, identityParams);
+    if (!BuildConfig.PREVIEW
+        && selectedChild != null
+        && (screen == Screen.HOME || screen == Screen.CATALOGUE)) {
+      ImageButton avatarButton = new ImageButton(this);
+      avatarButton.setContentDescription(getString(R.string.my_avatar));
+      avatarButton.setScaleType(ImageView.ScaleType.FIT_CENTER);
+      avatarButton.setBackground(views.raised(c.surface(), c.edge(), Look.RADIUS, Look.DEPTH, 2));
+      avatarButton.setPadding(views.dp(6), views.dp(6), views.dp(6), views.dp(6 + Look.DEPTH));
+      android.graphics.Bitmap avatarBitmap = pictures.get(Avatars.path(selectedChild.avatar));
+      if (avatarBitmap != null) {
+        avatarButton.setImageBitmap(avatarBitmap);
+      } else {
+        avatarButton.setImageResource(R.drawable.symbol_child);
+      }
+      avatarButton.setOnClickListener(v -> show(Screen.AVATAR_PICKER));
+      LinearLayout.LayoutParams avatarParams =
+          new LinearLayout.LayoutParams(views.dp(56), views.dp(56 + Look.DEPTH));
+      avatarParams.setMarginStart(views.dp(12));
+      brand.addView(avatarButton, avatarParams);
+    }
     if (BuildConfig.PREVIEW) {
       // On a plate like the panes, so it reads on every part of the clay backdrop (#210).
       TextView note = views.body(content, previewMessage);

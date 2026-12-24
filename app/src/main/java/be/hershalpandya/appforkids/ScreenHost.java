@@ -42,6 +42,9 @@ interface ScreenHost {
   /** Picks the child who plays and opens the catalogue. */
   void chooseChild(LocalData.Child child);
 
+  /** Updates the selected child's avatar; returns false if saving failed. */
+  boolean chooseAvatar(String avatarId);
+
   void show(Screen next);
 
   /** Draws the current screen again, as a rebuild: no cheer, no announcement. */
