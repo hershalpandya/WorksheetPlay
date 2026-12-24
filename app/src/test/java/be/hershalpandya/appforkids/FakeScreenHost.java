@@ -23,6 +23,12 @@ final class FakeScreenHost implements ScreenHost {
   /** Every screen asked for through {@link #show}, in order. */
   final List<Screen> shown = new ArrayList<>();
 
+  /** Every avatar ID passed to {@link #chooseAvatar}, in order. */
+  final List<String> chosenAvatars = new ArrayList<>();
+
+  /** When false, {@link #chooseAvatar} simulates a save failure. */
+  boolean avatarSaveSucceeds = true;
+
   /** Every game asked for through {@link #openGame}, in order. */
   final List<GameDefinition> opened = new ArrayList<>();
 
@@ -114,6 +120,14 @@ final class FakeScreenHost implements ScreenHost {
   public void chooseChild(LocalData.Child child) {
     selectedChild = child;
     show(Screen.CATALOGUE);
+  }
+
+  @Override
+  public boolean chooseAvatar(String avatarId) {
+    chosenAvatars.add(avatarId);
+    if (!avatarSaveSucceeds || selectedChild == null) return false;
+    selectedChild = new LocalData.Child(selectedChild.id, selectedChild.name, avatarId);
+    return true;
   }
 
   @Override

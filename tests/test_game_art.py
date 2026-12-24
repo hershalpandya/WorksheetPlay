@@ -359,6 +359,71 @@ class ApproveAndCardValidationTest(unittest.TestCase):
             self.assertEqual(1, game_art.main())
         self.assertIn("--rpm", err.getvalue())
 
+    def test_avatar_items_define_twelve_transparent_square_clay_avatars(self) -> None:
+        expected = [
+            "fox",
+            "owl",
+            "cat",
+            "panda",
+            "frog",
+            "bunny",
+            "penguin",
+            "lion",
+            "dino",
+            "unicorn",
+            "rocket",
+            "starfish",
+        ]
+        self.assertEqual(expected, list(game_art.AVATAR_PICTURES))
+        items = game_art.avatar_items(expected, model="gemini-nano-banana-3")
+        self.assertEqual([f"avatars/{name}.webp" for name in expected], list(items))
+        fox = items["avatars/fox.webp"]
+        self.assertEqual("1:1", fox["aspect"])
+        self.assertEqual("avatar", fox["kind"])
+        self.assertEqual(512, fox["size"])
+        self.assertTrue(fox["transparent"])
+        self.assertEqual("1K", fox["imageSize"])
+        self.assertIn("pâte à modeler", fox["prompt"])
+        self.assertIn("transparent background", fox["prompt"])
+
+    def test_main_parses_avatars_and_batch_submit_avatars(self) -> None:
+        argv = [
+            "game_art.py",
+            "avatars",
+            "--only",
+            "fox",
+            "--out",
+            str(self.review),
+            "--max-budget-usd",
+            "0.5",
+        ]
+        with (
+            patch.object(sys, "argv", argv),
+            patch.object(game_art, "api_key", return_value="paid-key"),
+            patch.object(game_art, "generate_avatars") as gen,
+        ):
+            self.assertEqual(0, game_art.main())
+        self.assertEqual(["fox"], gen.call_args.args[2])
+        self.assertEqual(0.5, gen.call_args.kwargs["max_budget_usd"])
+
+        batch_argv = [
+            "game_art.py",
+            "batch-submit",
+            "--avatars",
+            "--out",
+            str(self.review),
+            "--max-budget-usd",
+            "0.6",
+        ]
+        with (
+            patch.object(sys, "argv", batch_argv),
+            patch.object(game_art, "api_key", return_value="paid-key"),
+            patch.object(game_art, "batch_submit") as submit,
+        ):
+            self.assertEqual(0, game_art.main())
+        self.assertEqual(12, len(submit.call_args.args[0]))
+        self.assertEqual(0.6, submit.call_args.kwargs["max_budget_usd"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -17,6 +17,20 @@
     <string name="child_name_hint">First name or nickname</string>
     <string name="child_name_invalid">Enter a name of 1 to 40 characters.</string>
     <string name="child_name_duplicate">That name is already in use. Choose another first name or nickname.</string>
+    <string name="choose_avatar">Choose your avatar</string>
+    <string name="my_avatar">My avatar</string>
+    <string name="avatar_fox">Fox</string>
+    <string name="avatar_owl">Owl</string>
+    <string name="avatar_cat">Kitten</string>
+    <string name="avatar_panda">Panda</string>
+    <string name="avatar_frog">Frog</string>
+    <string name="avatar_bunny">Bunny</string>
+    <string name="avatar_penguin">Penguin</string>
+    <string name="avatar_lion">Lion cub</string>
+    <string name="avatar_dino">Dinosaur</string>
+    <string name="avatar_unicorn">Unicorn</string>
+    <string name="avatar_rocket">Rocket</string>
+    <string name="avatar_starfish">Starfish</string>
 
     <!-- Parents’ area -->
     <string name="parents_area">Parents’ Area</string>

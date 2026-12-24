@@ -705,16 +705,22 @@ class ApprovalTest(unittest.TestCase):
             for asset in game_art.ASSETS:
                 (art / "argile").mkdir(parents=True, exist_ok=True)
                 (art / f"argile/{asset}.webp").write_bytes(b"RIFF" + asset.encode())
-            (art / "manifest.json").write_text(
-                json.dumps(
-                    {
-                        f"argile/{asset}.webp": {
-                            "sha256": game_art.digest(art / f"argile/{asset}.webp")
-                        }
-                        for asset in game_art.ASSETS
+            for avatar in game_art.AVATAR_PICTURES:
+                (art / "avatars").mkdir(parents=True, exist_ok=True)
+                (art / f"avatars/{avatar}.webp").write_bytes(b"RIFF" + avatar.encode())
+            manifest_entries = {
+                f"argile/{asset}.webp": {"sha256": game_art.digest(art / f"argile/{asset}.webp")}
+                for asset in game_art.ASSETS
+            }
+            manifest_entries.update(
+                {
+                    f"avatars/{avatar}.webp": {
+                        "sha256": game_art.digest(art / f"avatars/{avatar}.webp")
                     }
-                )
+                    for avatar in game_art.AVATAR_PICTURES
+                }
             )
+            (art / "manifest.json").write_text(json.dumps(manifest_entries))
             source = root / "quart.py"
             source.write_text(PROGRAM.format(shaded=1))
             review = root / "review"

@@ -2,10 +2,14 @@ package be.hershalpandya.appforkids;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.graphics.Typeface;
+import android.os.Build;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -63,7 +67,13 @@ final class ProfileScreens {
               "ask-parent-to-add-child");
     for (LocalData.Child child : host.localData().children()) {
       views.button(
-          content, child.name, 30, true, R.drawable.symbol_child, () -> host.chooseChild(child));
+          content,
+          child.name,
+          30,
+          true,
+          Avatars.path(child.avatar),
+          R.drawable.symbol_child,
+          () -> host.chooseChild(child));
     }
     host.speakers()
         .add(
@@ -98,7 +108,27 @@ final class ProfileScreens {
       views.body(content, context.getString(R.string.no_child_profiles));
     for (LocalData.Child child : host.localData().children()) {
       LinearLayout card = views.card(content, c.surface());
-      views.heading(card, child.name, 28);
+      ImageView avatar = child.avatar == null ? null : views.picture(Avatars.path(child.avatar));
+      if (avatar == null) {
+        avatar = new ImageView(context);
+        avatar.setImageResource(R.drawable.symbol_child);
+        avatar.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        avatar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+      }
+      LinearLayout header = new LinearLayout(context);
+      header.setOrientation(LinearLayout.HORIZONTAL);
+      header.setGravity(Gravity.CENTER_VERTICAL);
+      LinearLayout.LayoutParams avatarParams =
+          new LinearLayout.LayoutParams(views.dp(56), views.dp(56));
+      avatarParams.setMarginEnd(views.dp(12));
+      header.addView(avatar, avatarParams);
+      TextView name = views.text(child.name, 28, c.ink());
+      name.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
+      if (Build.VERSION.SDK_INT >= 28) {
+        name.setAccessibilityHeading(true);
+      }
+      header.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
+      views.add(card, header, 6);
       addProgressSummary(card, child);
       views.button(
           card,
@@ -131,6 +161,62 @@ final class ProfileScreens {
     setting.setChecked(checked);
     setting.setOnCheckedChangeListener(save);
     views.add(content, setting, 12);
+  }
+
+  void renderAvatarPicker(LinearLayout content) {
+    views.heading(content, context.getString(R.string.choose_avatar), 38);
+    LocalData.Child current = host.selectedChild();
+    int columns = views.wideScreen() ? 4 : 3;
+    int gap = views.dp(12);
+    LinearLayout row = null;
+    for (int i = 0; i < Avatars.ALL.size(); i++) {
+      if (i % columns == 0) {
+        row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setBaselineAligned(false);
+        views.add(content, row, 12);
+      }
+      Avatars.Avatar avatar = Avatars.ALL.get(i);
+      boolean selected = current != null && avatar.id().equals(current.avatar);
+      String label = context.getString(avatar.labelRes());
+      LinearLayout tile = new LinearLayout(context);
+      tile.setOrientation(LinearLayout.VERTICAL);
+      tile.setGravity(Gravity.CENTER);
+      tile.setMinimumHeight(views.dp(96));
+      tile.setPadding(views.dp(10), views.dp(12), views.dp(10), views.dp(12 + Look.DEPTH));
+      tile.setBackground(
+          selected
+              ? views.raised(c.selection(), c.ink(), Look.RADIUS, Look.DEPTH, 4)
+              : views.raised(c.surface(), c.edge(), Look.RADIUS, Look.DEPTH, 2));
+      tile.setClickable(true);
+      tile.setFocusable(true);
+      tile.setSelected(selected);
+      tile.setContentDescription(label);
+      tile.setOnClickListener(
+          v -> {
+            if (host.chooseAvatar(avatar.id())) {
+              host.show(Screen.CATALOGUE);
+            } else {
+              dialogs.showMessageDialog(R.string.save_failed);
+            }
+          });
+      ImageView picture = views.picture(avatar.path());
+      if (picture != null) {
+        LinearLayout.LayoutParams imgParams =
+            new LinearLayout.LayoutParams(views.dp(72), views.dp(72));
+        imgParams.bottomMargin = views.dp(6);
+        tile.addView(picture, imgParams);
+      }
+      TextView caption = views.text(label, 18, selected ? android.graphics.Color.WHITE : c.ink());
+      caption.setGravity(Gravity.CENTER);
+      caption.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+      tile.addView(caption, new LinearLayout.LayoutParams(-1, -2));
+      LinearLayout.LayoutParams tileParams = new LinearLayout.LayoutParams(0, -1, 1f);
+      if (i % columns != columns - 1) tileParams.setMarginEnd(gap);
+      row.addView(tile, tileParams);
+    }
+    views.button(
+        content, context.getString(R.string.back), 20, false, () -> host.show(Screen.CATALOGUE));
   }
 
   /**
