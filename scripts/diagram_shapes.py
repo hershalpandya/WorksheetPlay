@@ -1461,10 +1461,13 @@ def cube(clay: Clay, x: float, y: float, size: float, colour: str = CUBE, **mark
     return piece
 
 
-def cross(x: float, y: float, reach: float, width: float, **marks: str) -> list[Any]:
-    """A red cross on a white edge, centred on (x, y): this one is taken away."""
+def cross(
+    x: float, y: float, reach: float, width: float, tall: float | None = None, **marks: str
+) -> list[Any]:
+    """A red cross on a white edge, centred on (x, y): this one is taken away. It reaches `reach`
+    each side, and `tall` up and down where that differs."""
     a, b = number(x - reach), number(x + reach)
-    c, d = number(y - reach), number(y + reach)
+    c, d = number(y - (tall or reach)), number(y + (tall or reach))
     path = f"M{a},{c} L{b},{d} M{b},{c} L{a},{d}"
     return [
         dw.Path(path, stroke="#ffffff", stroke_width=width * 1.8, stroke_linecap="round"),
@@ -1588,7 +1591,7 @@ def base_ten(
         name = "hundreds-added" if second else "hundreds"
         flat(picture, left, top, size, f"{name}:{k + 1}", ADDED if second else CUBE)
         if k >= totals[0] - crossed[0]:
-            marks += cross(left + 5 * size, top + 5 * size, 3.6 * size, size * 0.6, data_cross=name)
+            marks += cross(left + 5 * size, top + 5 * size, 4.6 * size, size * 0.6, data_cross=name)
     if across:
         x += across * (10 * size + between) + between  # a wider space before the rods
     for rod in range(totals[1]):
@@ -1626,8 +1629,9 @@ def base_ten(
             marks += cross(
                 left + size / 2,
                 top + 5 * size,
-                size * 0.75,
+                size * 0.5,  # narrow enough to stay clear of the next rod's cross
                 size * 0.24,
+                tall=4.6 * size,  # end to end, so the whole ten is taken and not a cube or two
                 data_cross=name,
             )
     start = x + totals[1] * (size + gap) + gap * 0.8
