@@ -32,6 +32,11 @@ def problems(svg: str, answer: str | None = None) -> list[str]:
         return measure(svg, facts_of(svg), answer)
 
 
+def all_problems(drawings: list[str]) -> list[list[str]]:
+    """Each drawing's problems, measured side by side."""
+    return list(diagram.in_processes(problems, [(svg,) for svg in drawings]))
+
+
 def on(width: float, draw: Callable[[Picture], None]) -> str:
     picture = Picture(width)
     draw(picture)
@@ -94,8 +99,7 @@ class HelperTest(unittest.TestCase):
             on(shapes.plates_width(7), lambda p: shapes.plates(p, "plates", 7, 10, new=1)),
             on(720, lambda p: shapes.polygon(p, "hexagon", 360, 360, 250, 6)),
         ]
-        for svg in drawings:
-            self.assertEqual(problems(svg), [])
+        self.assertEqual(all_problems(drawings), [[]] * len(drawings))
 
     def test_refuses_what_cannot_be_drawn_exactly(self) -> None:
         bad: list[Callable[[], object]] = [
@@ -168,6 +172,22 @@ class ArithmeticTest(unittest.TestCase):
         folded = moved(crossed, "data-palm", "hand-1", 600)
         self.assertTrue(problems(folded))
 
+    def test_a_wrong_sign_is_caught(self) -> None:
+        svg = fingers((4, 3), sign="+")
+        other = edited(svg, "data-sign", "hand", lambda e: setattr(e, "text", "−"))
+        self.assertIn("the sign reads", " ".join(problems(other)))
+        aside = edited(svg, "data-sign", "hand", lambda e: e.set("x", "10"))
+        self.assertIn("not between", " ".join(problems(aside)))
+
+    def test_a_jump_too_short_to_read_is_refused(self) -> None:
+        def line(width: int, end: int) -> str:
+            return on(width, lambda p: shapes.number_line(p, 0, end, jumps=((2, 3, "+1"),)))
+
+        for end in (10, 11, 12):
+            self.assertEqual(problems(line(900, end)), [])
+        with self.assertRaisesRegex(DiagramError, "too short"):
+            line(1440, 40)
+
     def test_number_lines_measure_clean_over_every_range(self) -> None:
         drawings = [
             jumps(jumps=((4, 7, "+3"),), mark=4),
@@ -219,21 +239,19 @@ class ArithmeticTest(unittest.TestCase):
             )
             return on(width, lambda p: shapes.base_ten(p, 40, 640, tens, ones, **options))
 
-        for svg in (
+        drawings = [
             blocks(1, 1, hundreds=9),
             blocks(2, 8, added=(1, 1, 5), hundreds=2),
             blocks(4, 7, hundreds=3, crossed=(1, 2, 3)),
             blocks(0, 18, row=10),
-        ):
-            self.assertEqual(problems(svg), [])
-        for unit in ("ten", "hundred"):
-            for reverse in (False, True):
-                with self.subTest(unit=unit, reverse=reverse):
-                    svg = on(
-                        1200,
-                        partial(shapes.exchange, cx=600, bottom=640, unit=unit, reverse=reverse),
-                    )
-                    self.assertEqual(problems(svg), [])
+        ] + [
+            on(1200, partial(shapes.exchange, cx=600, bottom=640, unit=unit, reverse=reverse))
+            for unit in ("ten", "hundred")
+            for reverse in (False, True)
+        ]
+        for index, found in enumerate(all_problems(drawings)):
+            with self.subTest(drawing=index):
+                self.assertEqual(found, [])
 
     def test_a_wrong_cross_or_exchange_is_caught(self) -> None:
         taken = on(900, lambda p: shapes.base_ten(p, 40, 640, 2, 5, crossed=(0, 1, 0)))
@@ -279,6 +297,40 @@ class ArithmeticTest(unittest.TestCase):
         self.assertIn("not in its column", " ".join(problems(shifted)))
         other = edited(svg, "data-place", "0,1", lambda e: setattr(e, "text", "3"))
         self.assertIn("do not read", " ".join(problems(other)))
+
+    def test_wrong_arithmetic_in_a_column_is_caught(self) -> None:
+        borrowed = {"struck": {"D": "4"}, "tens": ("U",)}
+        for svg, found in (
+            (column(302, 145, "−", "?9"), "U result digit is 9, not 7"),
+            (column(42, 35, "+", carries={"D": "1"}), "no carried 1 goes above D"),
+            (column(47, 35, "+", "82", worked=True), "D digit is written without its carry"),
+            (column(52, 27, "−", struck={"D": "4"}), "no ten is received"),
+            (column(57, 23, "−", **borrowed), "has no ten to give"),
+            (column(52, 17, "−", "3?"), "written without its reduced digit"),
+            (column(52, 27, "−", " 5"), "written without its borrowed ten"),
+        ):
+            with self.subTest(found=found):
+                self.assertIn(found, " ".join(problems(svg)))
+        # A final carry into an empty column needs no small 1.
+        self.assertEqual(problems(column(56, 67, "+", "1??")), [])
+
+    def test_a_mistake_must_be_asked_for_and_be_wrong(self) -> None:
+        svg = column(247, 135, "+", "372", mistake=True)
+        self.assertEqual(problems(svg), [])
+        unsaid = svg.replace('"mistake": true', '"mistake": false')
+        self.assertIn("D result digit is 7, not 8", " ".join(problems(unsaid)))
+        right = column(247, 135, "+", "382", carries={"D": "1"}, worked=True)
+        claimed = right.replace('"mistake": false', '"mistake": true')
+        self.assertIn("not a whole, wrong result", " ".join(problems(claimed)))
+        for result in ("382", "3?2", " 7 "):
+            with self.subTest(result=result), self.assertRaises(DiagramError):
+                column(247, 135, "+", result, mistake=True)
+
+    def test_a_column_step_never_spells_the_digit_hidden_by_a_question_mark(self) -> None:
+        carried = column(47, 34, "+", " ?", carries={"D": "1"})
+        self.assertIn("'1' gives", " ".join(problems(carried, answer="1")))
+        borrowed = column(63, 18, "−", " ?", struck={"D": "5"}, tens=("U",))
+        self.assertIn("'5' gives", " ".join(problems(borrowed, answer="5")))
 
     def test_a_column_never_gives_the_answer_but_its_givens_may_hold_it(self) -> None:
         self.assertEqual(problems(column(46, 23, "−", " ?"), answer="3"), [])
@@ -603,6 +655,23 @@ class ProgramTest(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()) as out, self.assertRaises(DiagramError):
                 diagram.verify(review)
             self.assertIn("program differs", out.getvalue())
+
+    def test_several_pictures_are_checked_in_processes_and_reported_in_order(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            sources = [
+                self.write(Path(folder), f"{name}.py", PROGRAM.format(shaded=1))
+                for name in ("un", "deux")
+            ]
+            review = Path(folder) / "review"
+            with contextlib.redirect_stdout(io.StringIO()):
+                diagram.draw(sources, review)
+            (review / "diagrams/un.webp").unlink()
+            with contextlib.redirect_stdout(io.StringIO()) as out, self.assertRaises(DiagramError):
+                diagram.verify(review)
+            report = out.getvalue()
+            self.assertLess(report.index("diagrams/deux.webp"), report.index("diagrams/un.webp"))
+            self.assertIn("  PROBLEM diagrams/un.webp: the WebP is missing", report)
+            self.assertIn("2 drawn picture(s) checked", report)
 
     @unittest.skipIf(
         os.environ.get("APPFORKIDS_FAST_TESTS") == "1",

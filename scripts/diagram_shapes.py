@@ -2025,6 +2025,10 @@ def table(
 # ---------------------------------------------------------------------------- number lines
 
 
+# Narrower, the arcs pile up and the heads swallow them (compared on renders from 20 to 100 px).
+SHORTEST_JUMP = 50
+
+
 def number_line(
     picture: Picture,
     start: int,
@@ -2128,6 +2132,11 @@ def number_line(
         if first == last:
             raise DiagramError("a jump goes from one value to another")
         a, b = at(first), at(last)
+        if abs(b - a) < SHORTEST_JUMP:
+            raise DiagramError(
+                f"the jump from {first} to {last} is {abs(b - a):.0f} px wide, too short to read:"
+                f" at least {SHORTEST_JUMP} px (widen the picture or shorten the line)"
+            )
         foot = y - 34
         rise = max(70, min(230, abs(b - a) * 0.5))
         middle, top = (a + b) / 2, foot - 2 * rise
@@ -2344,7 +2353,8 @@ def hands(
     `numbers` is the fingers raised on each hand, (4, 3) for two addends or (3,) for one hand; a
     single number from 0 to 10 fills two hands as 5 + n. `taken` crosses out that many of the
     raised fingers, the last counted, to take them away (or a number per hand). `sign` + or −
-    stands between two hands. Records a `fingers` fact per hand, `hand-1` and `hand-2`."""
+    stands between two hands. Records a `fingers` fact per hand, `hand-1` and `hand-2`, and a
+    `sign` fact for the sign."""
     if isinstance(numbers, int):
         whole(numbers, "fingers in all", 0, 10)
         numbers = (min(numbers, 5), max(numbers - 5, 0))
@@ -2378,7 +2388,8 @@ def hands(
         hand(picture, x, cy, size, side, up, gone, name)
         picture.fact("fingers", group=name, side=side, raised=up, taken=gone)
     if sign:
-        picture.label(cx, cy - 30 * size, sign, size=130 * size)
+        picture.label(cx, cy - 30 * size, sign, size=130 * size, data_sign=group)
+        picture.fact("sign", group=group, sign=sign)
 
 
 # ---------------------------------------------------------------------------- written columns
@@ -2397,6 +2408,7 @@ def written_columns(
     struck: dict[str, str] | None = None,
     tens: tuple[str, ...] = (),
     worked: bool = False,
+    mistake: bool = False,
     cx: float | None = None,
     group: str = "sum",
 ) -> None:
@@ -2406,7 +2418,10 @@ def written_columns(
     subtraction borrows (emprunt): `struck` strikes through the top digit of a column and writes
     the reduced digit above it ("" for none yet), and `tens` names the columns that received the
     ten, shown as a small 1 before the top digit. A result showing every digit needs
-    `worked=True`: it says the whole result is a given step. Records a `columns` fact."""
+    `worked=True`: it says the whole result is a given step. `mistake=True` draws a pupil's wrong
+    result to be spotted: a whole result that is not the right one (it implies `worked`). The
+    measurement checks every other drawn digit, carry and emprunt against the arithmetic. Records
+    a `columns` fact."""
     whole(top, "the top number", 0, 999)
     whole(bottom, "the bottom number", 0, 999)
     carries, struck = carries or {}, struck or {}
@@ -2436,6 +2451,11 @@ def written_columns(
         if digit == " " or reduced not in ("", "?", str(remains)):
             raise DiagramError(f"the struck {place} digit is reduced by one")
     needed = len(str(total))
+    if mistake:
+        shown = result.lstrip()
+        if not shown.isdigit() or int(shown) == total:
+            raise DiagramError("a mistake shows a whole result, and a wrong one")
+        worked = True
     if not worked and all(c.isdigit() for c in result[-needed:]):
         raise DiagramError("a whole result is shown only as a given step: worked=True")
 
@@ -2546,4 +2566,5 @@ def written_columns(
         struck=struck,
         tens=list(tens),
         worked=worked,
+        mistake=mistake,
     )

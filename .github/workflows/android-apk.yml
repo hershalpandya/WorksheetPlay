@@ -77,8 +77,8 @@ jobs:
     name: Python and Gradle wrapper quality
     runs-on: ubuntu-24.04
     # The shuffled suites run twice and read every bundled clip: about 10 minutes since the
-    # multiplication series.
-    timeout-minutes: 20
+    # multiplication series. They also redraw every diagram: about 16 minutes projected with 580.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0

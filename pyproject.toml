@@ -59,6 +59,8 @@ omit = [
     "scripts/play_games.py",
 ]
 patch = ["subprocess"]
+# scripts/diagram.py draws and measures pictures in a process pool.
+concurrency = ["multiprocessing", "thread"]
 
 [tool.coverage.report]
 omit = [

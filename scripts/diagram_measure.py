@@ -10,6 +10,7 @@ import re
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
 from fractions import Fraction
+from functools import lru_cache
 from typing import Any
 
 from clay import FONT_FAMILY, raster
@@ -49,6 +50,14 @@ def flat_colour(index: int) -> tuple[int, int, int]:
     return 20 + index, 250 - index, 128
 
 
+@lru_cache(maxsize=4096)
+def pixels(svg: str, scale: float) -> dict[tuple[int, int, int], int]:
+    """How many pixels of each colour the drawing has. The same flat drawing is asked for again
+    and again, mostly by tests that change one mark, and always renders the same."""
+    flat = raster(svg, scale).convert("RGB")
+    return {colour: count for count, colour in flat.getcolors(flat.width * flat.height)}
+
+
 class Areas:
     """Renders marked shapes flat, each in its own colour and with its ancestors' transforms, in
     document order, without smoothing, and counts each shape's pixels."""
@@ -80,8 +89,7 @@ class Areas:
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.root.get("width")}"'
             f' height="{self.root.get("height")}" shape-rendering="crispEdges">{body}</svg>'
         )
-        flat = raster(svg, scale).convert("RGB")
-        tally = {colour: count for count, colour in flat.getcolors(flat.width * flat.height)}
+        tally = pixels(svg, scale)
         return [tally.get(flat_colour(i), 0) for i in range(len(elements))]
 
 
@@ -606,9 +614,115 @@ def measure_exchange(fact: dict[str, Any], root: ET.Element) -> Report:
     return problems
 
 
+def measure_sign(fact: dict[str, Any], root: ET.Element) -> Report:
+    """One sign, reading as asked, between the two hands."""
+    group = fact["group"]
+    sign = one(root, "data-sign", group)
+    palms = [centre(points_of(one(root, "data-palm", f"{group}-{n}")))[0] for n in (1, 2)]
+    print(f"  {group}: the sign {text_of(sign)}")
+    problems = []
+    if text_of(sign) != fact["sign"]:
+        problems.append(f"{group}: the sign reads {text_of(sign)!r}, asked {fact['sign']!r}")
+    if not palms[0] < float(sign.get("x", 0)) < palms[1]:
+        problems.append(f"{group}: the sign is not between the hands")
+    return problems
+
+
+def column_needs(sign: str, top: str, low: str) -> list[bool]:
+    """For each column from the left, whether it receives a carried 1 (+), or must receive a
+    borrowed ten (−). `top` and `low` are the two rows, one character a column."""
+    needs = [False] * len(top)
+    moved = 0
+    for k in reversed(range(len(top))):
+        a, b = int(top[k].strip() or 0), int(low[k].strip() or 0)
+        if sign == "+":
+            needs[k] = bool(moved)
+            moved = (a + b + moved) // 10
+        else:
+            needs[k] = a - moved < b
+            moved = needs[k]
+    return needs
+
+
+def hidden_digits(root: ET.Element) -> set[str]:
+    """The right digit of every ? in the column calculations, worked out from the drawn rows."""
+    digits = set()
+    for sign_label in marked(root, "data-sign"):
+        group = sign_label.get("data-sign")
+        heads = sorted(marked(root, "data-head", group), key=lambda e: float(e.get("x", 0)))
+        if not heads:
+            continue
+        read = {
+            e.get("data-place", ""): text_of(e)
+            for e in root.iter()
+            if group in (e.get("data-given"), e.get("data-step"), e.get("data-result"))
+        }
+        sign, count = text_of(sign_label), len(heads)
+        top, low = ("".join(read.get(f"{n},{k}", " ") for k in range(count)) for n in (0, 1))
+        total = int(top) + int(low) if sign == "+" else int(top) - int(low)
+        needs = column_needs(sign, top, low)
+        for k in range(count):
+            if read.get(f"2,{k}") == "?":
+                digits.add(str(total).rjust(count, "0")[k])
+            if read.get(f"m,{k}") == "?":
+                reduced = int(top[k].strip() or 0) + 10 * needs[k] - 1
+                digits.add("1" if sign == "+" else str(reduced))
+    return digits
+
+
+def measure_arithmetic(
+    fact: dict[str, Any], read: dict[str, str], struck: list[str], total: int
+) -> Report:
+    """Every drawn result digit, carry and emprunt is right. A step not drawn yet is fine while
+    the result digits it affects are not written. A pupil's mistake is a whole, wrong result."""
+    group, heads, sign = fact["group"], fact["heads"], fact["sign"]
+    count = len(heads)
+    top, low, shown = (
+        "".join(read.get(f"{line},{k}", " ") for k in range(count)) for line in range(3)
+    )
+    if fact.get("mistake"):
+        if not shown.lstrip().isdigit() or int(shown) == total:
+            return [f"{group}: the mistake {shown!r} is not a whole, wrong result"]
+        return []
+    problems = []
+    right = str(total).rjust(count, "0")
+    needs = column_needs(sign, top, low)
+    for k, place in enumerate(heads):
+        written = shown[k].isdigit()
+        small, ten = read.get(f"m,{k}"), read.get(f"t,{k}")
+        if written and shown[k] != right[k]:
+            problems.append(f"{group}: the {place} result digit is {shown[k]}, not {right[k]}")
+        if sign == "+":
+            if small is not None and not (needs[k] and small in ("1", "?")):
+                problems.append(f"{group}: no carried {small} goes above {place}")
+            # A carry into a column with no number in it is written straight into the result.
+            if written and needs[k] and small is None and (top[k] + low[k]).strip():
+                problems.append(f"{group}: the {place} digit is written without its carry")
+            continue
+        gives = k + 1 < count and needs[k + 1]
+        remains = int(top[k].strip() or 0) + 10 * (ten is not None) - 1
+        if ten is not None and not (needs[k] and ten == "1" and k and heads[k - 1] in struck):
+            problems.append(f"{group}: {place} receives a ten it does not borrow")
+        if place in struck:
+            if not gives or remains < 0:
+                problems.append(f"{group}: the {place} digit has no ten to give")
+            elif small not in (None, "?", str(remains)):
+                problems.append(f"{group}: the struck {place} digit is {remains}, not {small}")
+            if small is not None and read.get(f"t,{k + 1}") is None:
+                problems.append(f"{group}: {place} is reduced but no ten is received")
+        elif small is not None:
+            problems.append(f"{group}: a digit above {place}, which is not struck")
+        if written and needs[k] and ten is None:
+            problems.append(f"{group}: the {place} digit is written without its borrowed ten")
+        if written and gives and (place not in struck or small is None):
+            problems.append(f"{group}: the {place} digit is written without its reduced digit")
+    return problems
+
+
 def measure_columns(fact: dict[str, Any], root: ET.Element) -> Report:
     """Every digit reads as asked, in its column under its heading; strikes cross the asked top
-    digits; and a result showing every digit is a stated worked step."""
+    digits; the result, carries and emprunts are right; and a result showing every digit is a
+    stated worked step."""
     group, count = fact["group"], len(fact["heads"])
     heads = sorted(marked(root, "data-head", group), key=lambda e: float(e.get("x", 0)))
     if [text_of(h) for h in heads] != fact["heads"]:
@@ -677,6 +791,7 @@ def measure_columns(fact: dict[str, Any], root: ET.Element) -> Report:
         problems.append(f"{group}: signs {signs}, asked {fact['sign']}")
     if not fact["worked"] and all(c.isdigit() for c in shown[-len(str(total)) :]):
         problems.append(f"{group}: the whole result is shown")
+    problems += measure_arithmetic(fact, read, struck, total)
     print(
         f"  {group}: {top.strip()} {fact['sign']} {low.strip()}, result cells {shown!r},"
         f" struck {', '.join(struck) or 'none'}"
@@ -703,6 +818,7 @@ MEASURERS: dict[str, Callable[[dict[str, Any], ET.Element], Report]] = {
     "crossed": measure_crossed,
     "exchange": measure_exchange,
     "columns": measure_columns,
+    "sign": measure_sign,
 }
 
 
@@ -718,8 +834,14 @@ def measure_labels(root: ET.Element, answer: str | None) -> Report:
     problems = []
     texts = [element for element in root.iter() if element.tag.split("}")[-1] == "text"]
     asked = None if answer is None else plain(answer)
-    # A ? shows where the answer goes, so a carried or borrowed 1 elsewhere does not give it.
+    # A ? shows where the answer goes, so a column's carry, emprunt or worked digit may equal the
+    # answer: unless that is the very digit hidden by a ?, and not already among the numbers.
     placed = any(text_of(t) == "?" for t in texts)
+    givens = {text_of(t) for t in texts if t.get("data-given") is not None}
+    try:
+        leaks = asked in hidden_digits(root) - givens
+    except ValueError:  # unreadable columns: their fact reports them
+        leaks = True
     rows: dict[str, list[ET.Element]] = {}
     for text in texts:
         content = "".join(text.itertext())
@@ -749,7 +871,7 @@ def measure_labels(root: ET.Element, answer: str | None) -> Report:
             )
         ) and (text.get("data-picked") is None)
         if text.get("data-step") is not None:
-            read_task = placed
+            read_task = placed and not leaks
         said = plain(content)
         if text.get("data-jump-label") is not None:
             said = said if said == asked else said.lstrip("+-")
