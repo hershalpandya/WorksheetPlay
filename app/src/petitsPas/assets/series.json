@@ -121,6 +121,20 @@
         "sens-figure-expressions-2",
         "sens-figure-je-me-teste"
       ]
+    },
+    {
+      "id": "calcul",
+      "title": "Addition et soustraction",
+      "description": "Apprends à additionner et soustraire, des doigts aux calculs posés en colonnes.",
+      "picture": "calcul-1-sur-les-doigts",
+      "games": [
+        "calcul-1-sur-les-doigts",
+        "calcul-2-sur-la-droite-des-nombres",
+        "calcul-3-dizaines-et-unites",
+        "calcul-4-on-echange-une-dizaine",
+        "calcul-5-les-centaines",
+        "calcul-6-les-retenues-en-colonnes"
+      ]
     }
   ]
 }

@@ -1,0 +1,1956 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "calcul-6-les-retenues-en-colonnes",
+  "revision": 1,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "Calcul 6 : les retenues en colonnes",
+  "objective": "Additionner et soustraire en colonnes jusqu’à 1000, avec une retenue ou une dizaine ouverte.",
+  "instructions": "C, D, U : centaines, dizaines, unités. Commence à droite. Avec 10 unités ou plus, retiens 1 : c’est la retenue. Pas assez d’unités ? Ouvre une dizaine. Un cube vaut 1, une barre 10, une plaque 100.",
+  "workedExample": "Exemple : 17 + 25. D’abord 7 + 5 = 12 : écris 2, retiens 1. Puis 1 + 1 + 2 = 4. On trouve 42.",
+  "completionMessage": "Bravo, tu as calculé en colonnes avec des retenues et des dizaines ouvertes.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 10,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["addition-subtraction"]
+    }
+  ],
+  "story": {
+    "intro": "Je range des nombres en colonnes. Aide-moi à calculer !",
+    "ending": "Nous avons calculé en colonnes, des unités aux centaines."
+  },
+  "questions": [
+    {
+      "prompt": "Tu calcules 325 + 143 en colonnes. Quel chiffre écris-tu en premier ?",
+      "visualRows": [],
+      "choices": ["4", "8", "6"],
+      "answer": "8",
+      "correctFeedback": "Oui, 5 + 3 = 8. Tu as commencé par les unités.",
+      "retryFeedback": "Commence à droite, dans la colonne U : additionne les deux chiffres des unités.",
+      "picture": {
+        "art": "diagrams/colonnes-325-plus-143-premier",
+        "description": "L’addition 325 + 143 posée en colonnes."
+      },
+      "variations": [
+        {
+          "prompt": "Tu calcules 214 + 362 en colonnes. Quel chiffre écris-tu en premier ?",
+          "visualRows": [],
+          "choices": ["7", "5", "6"],
+          "answer": "6",
+          "correctFeedback": "Oui, 4 + 2 = 6. Tu as commencé par les unités.",
+          "retryFeedback": "Commence à droite, dans la colonne U : additionne les deux chiffres des unités.",
+          "picture": {
+            "art": "diagrams/colonnes-214-plus-362-premier",
+            "description": "L’addition 214 + 362 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ef58fec936"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2c532fec7e"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-9726062098"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ef2d127de3"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-e7f6c01177"
+            }
+          }
+        },
+        {
+          "prompt": "Tu calcules 431 + 256 en colonnes. Quel chiffre écris-tu en premier ?",
+          "visualRows": [],
+          "choices": ["6", "7", "8"],
+          "answer": "7",
+          "correctFeedback": "Oui, 1 + 6 = 7. Tu as commencé par les unités.",
+          "retryFeedback": "Commence à droite, dans la colonne U : additionne les deux chiffres des unités.",
+          "picture": {
+            "art": "diagrams/colonnes-431-plus-256-premier",
+            "description": "L’addition 431 + 256 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2e3e492acb"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-35d6b82fa5"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-9726062098"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-e7f6c01177"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7902699be4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2c624232cd"
+            }
+          }
+        },
+        {
+          "prompt": "Tu calcules 512 + 345 en colonnes. Quel chiffre écris-tu en premier ?",
+          "visualRows": [],
+          "choices": ["5", "8", "7"],
+          "answer": "7",
+          "correctFeedback": "Oui, 2 + 5 = 7. Tu as commencé par les unités.",
+          "retryFeedback": "Commence à droite, dans la colonne U : additionne les deux chiffres des unités.",
+          "picture": {
+            "art": "diagrams/colonnes-512-plus-345-premier",
+            "description": "L’addition 512 + 345 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a5888e8040"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-e318468037"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-9726062098"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ef2d127de3"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2c624232cd"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7902699be4"
+            }
+          }
+        },
+        {
+          "prompt": "Tu calcules 126 + 452 en colonnes. Quel chiffre écris-tu en premier ?",
+          "visualRows": [],
+          "choices": ["5", "8", "7"],
+          "answer": "8",
+          "correctFeedback": "Oui, 6 + 2 = 8. Tu as commencé par les unités.",
+          "retryFeedback": "Commence à droite, dans la colonne U : additionne les deux chiffres des unités.",
+          "picture": {
+            "art": "diagrams/colonnes-126-plus-452-premier",
+            "description": "L’addition 126 + 452 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-3a8783592e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-5aac271356"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-9726062098"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ef2d127de3"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2c624232cd"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7902699be4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-9667aceb82"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-908ec35f3c"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-9726062098"
+        },
+        "choice-1": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4b227777d4"
+        },
+        "choice-2": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2c624232cd"
+        },
+        "choice-3": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-e7f6c01177"
+        }
+      }
+    },
+    {
+      "prompt": "Pour 47 + 35, tu trouves 7 + 5 = 12. Quel chiffre écris-tu sous les unités ?",
+      "visualRows": [],
+      "choices": ["12", "1", "2"],
+      "answer": "2",
+      "correctFeedback": "Oui, 12 unités, c’est 1 dizaine et 2 unités. Tu as retenu la dizaine.",
+      "retryFeedback": "Dans 12, cherche la dizaine et les unités. La dizaine monte : c’est la retenue. Les unités restent en bas.",
+      "picture": {
+        "art": "diagrams/colonnes-47-plus-35-unites",
+        "description": "L’addition 47 + 35 posée en colonnes."
+      },
+      "variations": [
+        {
+          "prompt": "Pour 58 + 26, tu trouves 8 + 6 = 14. Quel chiffre écris-tu sous les unités ?",
+          "visualRows": [],
+          "choices": ["4", "1", "14"],
+          "answer": "4",
+          "correctFeedback": "Oui, 14 unités, c’est 1 dizaine et 4 unités. Tu as retenu la dizaine.",
+          "retryFeedback": "Dans 14, cherche la dizaine et les unités. La dizaine monte : c’est la retenue. Les unités restent en bas.",
+          "picture": {
+            "art": "diagrams/colonnes-58-plus-26-unites",
+            "description": "L’addition 58 + 26 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4f50ea2682"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-288fc6186c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ecb31afd27"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4b227777d4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6b86b273ff"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-8527a891e2"
+            }
+          }
+        },
+        {
+          "prompt": "Pour 36 + 48, tu trouves 6 + 8 = 14. Quel chiffre écris-tu sous les unités ?",
+          "visualRows": [],
+          "choices": ["14", "1", "4"],
+          "answer": "4",
+          "correctFeedback": "Oui, 14 unités, c’est 1 dizaine et 4 unités. Tu as retenu la dizaine.",
+          "retryFeedback": "Dans 14, cherche la dizaine et les unités. La dizaine monte : c’est la retenue. Les unités restent en bas.",
+          "picture": {
+            "art": "diagrams/colonnes-36-plus-48-unites",
+            "description": "L’addition 36 + 48 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-14ea9d0eb5"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-288fc6186c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ecb31afd27"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-8527a891e2"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6b86b273ff"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4b227777d4"
+            }
+          }
+        },
+        {
+          "prompt": "Pour 29 + 53, tu trouves 9 + 3 = 12. Quel chiffre écris-tu sous les unités ?",
+          "visualRows": [],
+          "choices": ["2", "1", "12"],
+          "answer": "2",
+          "correctFeedback": "Oui, 12 unités, c’est 1 dizaine et 2 unités. Tu as retenu la dizaine.",
+          "retryFeedback": "Dans 12, cherche la dizaine et les unités. La dizaine monte : c’est la retenue. Les unités restent en bas.",
+          "picture": {
+            "art": "diagrams/colonnes-29-plus-53-unites",
+            "description": "L’addition 29 + 53 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-96843618c6"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-66845fcadc"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-72bc2a7376"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-d4735e3a26"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6b86b273ff"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6b51d431df"
+            }
+          }
+        },
+        {
+          "prompt": "Pour 64 + 19, tu trouves 4 + 9 = 13. Quel chiffre écris-tu sous les unités ?",
+          "visualRows": [],
+          "choices": ["13", "1", "3"],
+          "answer": "3",
+          "correctFeedback": "Oui, 13 unités, c’est 1 dizaine et 3 unités. Tu as retenu la dizaine.",
+          "retryFeedback": "Dans 13, cherche la dizaine et les unités. La dizaine monte : c’est la retenue. Les unités restent en bas.",
+          "picture": {
+            "art": "diagrams/colonnes-64-plus-19-unites",
+            "description": "L’addition 64 + 19 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-c8aa6516fc"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-26e86c328c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-edc0b46287"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-3fdba35f04"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6b86b273ff"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4e07408562"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f8311e2944"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-66845fcadc"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-72bc2a7376"
+        },
+        "choice-1": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6b51d431df"
+        },
+        "choice-2": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6b86b273ff"
+        },
+        "choice-3": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-d4735e3a26"
+        }
+      }
+    },
+    {
+      "prompt": "Dans 38 + 45, la retenue est écrite. Quel chiffre écris-tu sous les dizaines ?",
+      "visualRows": [],
+      "choices": ["8", "9", "7"],
+      "answer": "8",
+      "correctFeedback": "Oui, 1 + 3 + 4 = 8. Tu as compté la retenue.",
+      "retryFeedback": "Dans la colonne des dizaines, additionne les trois chiffres : la petite retenue compte aussi.",
+      "picture": {
+        "art": "diagrams/colonnes-38-plus-45-retenue",
+        "description": "38 + 45 en colonnes, avec le résultat des unités et une retenue au-dessus des dizaines."
+      },
+      "variations": [
+        {
+          "prompt": "Dans 29 + 47, la retenue est écrite. Quel chiffre écris-tu sous les dizaines ?",
+          "visualRows": [],
+          "choices": ["6", "7", "8"],
+          "answer": "7",
+          "correctFeedback": "Oui, 1 + 2 + 4 = 7. Tu as compté la retenue.",
+          "retryFeedback": "Dans la colonne des dizaines, additionne les trois chiffres : la petite retenue compte aussi.",
+          "picture": {
+            "art": "diagrams/colonnes-29-plus-47-retenue",
+            "description": "29 + 47 en colonnes, avec le résultat des unités et une retenue au-dessus des dizaines."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-291a9e65fc"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6c60e0ca14"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-8999a6b856"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-e7f6c01177"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7902699be4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2c624232cd"
+            }
+          }
+        },
+        {
+          "prompt": "Dans 56 + 26, la retenue est écrite. Quel chiffre écris-tu sous les dizaines ?",
+          "visualRows": [],
+          "choices": ["8", "9", "7"],
+          "answer": "8",
+          "correctFeedback": "Oui, 1 + 5 + 2 = 8. Tu as compté la retenue.",
+          "retryFeedback": "Dans la colonne des dizaines, additionne les trois chiffres : la petite retenue compte aussi.",
+          "picture": {
+            "art": "diagrams/colonnes-56-plus-26-retenue",
+            "description": "56 + 26 en colonnes, avec le résultat des unités et une retenue au-dessus des dizaines."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-3ef1cf831d"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-18af026eb2"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-8999a6b856"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2c624232cd"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-19581e27de"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7902699be4"
+            }
+          }
+        },
+        {
+          "prompt": "Dans 18 + 75, la retenue est écrite. Quel chiffre écris-tu sous les dizaines ?",
+          "visualRows": [],
+          "choices": ["8", "9", "1"],
+          "answer": "9",
+          "correctFeedback": "Oui, 1 + 1 + 7 = 9. Tu as compté la retenue.",
+          "retryFeedback": "Dans la colonne des dizaines, additionne les trois chiffres : la petite retenue compte aussi.",
+          "picture": {
+            "art": "diagrams/colonnes-18-plus-75-retenue",
+            "description": "18 + 75 en colonnes, avec le résultat des unités et une retenue au-dessus des dizaines."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ea1a2b2c43"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-1d9da68151"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-8999a6b856"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2c624232cd"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-19581e27de"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6b86b273ff"
+            }
+          }
+        },
+        {
+          "prompt": "Dans 27 + 37, la retenue est écrite. Quel chiffre écris-tu sous les dizaines ?",
+          "visualRows": [],
+          "choices": ["6", "7", "5"],
+          "answer": "6",
+          "correctFeedback": "Oui, 1 + 2 + 3 = 6. Tu as compté la retenue.",
+          "retryFeedback": "Dans la colonne des dizaines, additionne les trois chiffres : la petite retenue compte aussi.",
+          "picture": {
+            "art": "diagrams/colonnes-27-plus-37-retenue",
+            "description": "27 + 37 en colonnes, avec le résultat des unités et une retenue au-dessus des dizaines."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-9ad1039cdb"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-24cc639ed6"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-8999a6b856"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-e7f6c01177"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7902699be4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ef2d127de3"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-fa005a4002"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-07cac0b6e0"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-8999a6b856"
+        },
+        "choice-1": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2c624232cd"
+        },
+        "choice-2": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-19581e27de"
+        },
+        "choice-3": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7902699be4"
+        }
+      }
+    },
+    {
+      "prompt": "Calcule en colonnes : 247 + 136. Quel est le résultat ?",
+      "visualRows": [],
+      "choices": ["373", "383", "473"],
+      "answer": "383",
+      "correctFeedback": "Oui, 247 + 136 = 383. Tu as retenu une dizaine.",
+      "retryFeedback": "Commence par les unités. Si tu trouves 10 ou plus, écris les unités et retiens 1 au-dessus des dizaines.",
+      "picture": {
+        "art": "diagrams/colonnes-247-plus-136",
+        "description": "L’addition 247 + 136 posée en colonnes."
+      },
+      "variations": [
+        {
+          "prompt": "Calcule en colonnes : 325 + 248. Quel est le résultat ?",
+          "visualRows": [],
+          "choices": ["663", "563", "573"],
+          "answer": "573",
+          "correctFeedback": "Oui, le résultat est 573. Tu as retenu une dizaine.",
+          "retryFeedback": "Commence par les unités. Si tu trouves 10 ou plus, écris les unités et retiens 1 au-dessus des dizaines.",
+          "picture": {
+            "art": "diagrams/colonnes-325-plus-248",
+            "description": "L’addition 325 + 248 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-1a29e96ce9"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-36d09f5011"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-3877723c8a"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4b8ba4b130"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-fa4ddf29f4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-5b4afb8d2e"
+            }
+          }
+        },
+        {
+          "prompt": "Calcule en colonnes : 416 + 357. Quel est le résultat ?",
+          "visualRows": [],
+          "choices": ["773", "763", "863"],
+          "answer": "773",
+          "correctFeedback": "Oui, 416 + 357 = 773. Tu as retenu une dizaine.",
+          "retryFeedback": "Commence par les unités. Si tu trouves 10 ou plus, écris les unités et retiens 1 au-dessus des dizaines.",
+          "picture": {
+            "art": "diagrams/colonnes-416-plus-357",
+            "description": "L’addition 416 + 357 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-49d54881d5"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-316cca25aa"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-3877723c8a"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-d15e784396"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-df56bc061e"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-c62ce8b4e9"
+            }
+          }
+        },
+        {
+          "prompt": "Calcule en colonnes : 528 + 134. Quel est le résultat ?",
+          "visualRows": [],
+          "choices": ["752", "662", "652"],
+          "answer": "662",
+          "correctFeedback": "Oui, 528 + 134 = 662. Tu as retenu une dizaine.",
+          "retryFeedback": "Commence par les unités. Si tu trouves 10 ou plus, écris les unités et retiens 1 au-dessus des dizaines.",
+          "picture": {
+            "art": "diagrams/colonnes-528-plus-134",
+            "description": "L’addition 528 + 134 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-fd82706f78"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2b2c14948e"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-3877723c8a"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-8b80f49ec2"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-81f27f8a7d"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-83eaf4dc5e"
+            }
+          }
+        },
+        {
+          "prompt": "Calcule en colonnes : 139 + 452. Quel est le résultat ?",
+          "visualRows": [],
+          "choices": ["581", "681", "591"],
+          "answer": "591",
+          "correctFeedback": "Oui, 139 + 452 = 591. Tu as retenu une dizaine.",
+          "retryFeedback": "Commence par les unités. Si tu trouves 10 ou plus, écris les unités et retiens 1 au-dessus des dizaines.",
+          "picture": {
+            "art": "diagrams/colonnes-139-plus-452",
+            "description": "L’addition 139 + 452 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-fb513851db"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-82f95fb7fd"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-3877723c8a"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4299da7466"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-1c8dcc518b"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-60f070e339"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-5e4a7a350e"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-552c9fe318"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-3877723c8a"
+        },
+        "choice-1": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-e52d08747b"
+        },
+        "choice-2": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-48b361d466"
+        },
+        "choice-3": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-3a8f6d79cd"
+        }
+      }
+    },
+    {
+      "prompt": "Calcule en colonnes : 263 + 154. Combien trouves-tu ?",
+      "visualRows": [],
+      "choices": ["517", "317", "417"],
+      "answer": "417",
+      "correctFeedback": "Oui, 263 + 154 = 417. Tu as échangé 10 dizaines contre 1 centaine.",
+      "retryFeedback": "Calcule de droite à gauche. Avec 10 dizaines ou plus, retiens 1 au-dessus des centaines.",
+      "picture": {
+        "art": "diagrams/colonnes-263-plus-154",
+        "description": "L’addition 263 + 154 posée en colonnes."
+      },
+      "variations": [
+        {
+          "prompt": "Calcule en colonnes : 382 + 245. Combien trouves-tu ?",
+          "visualRows": [],
+          "choices": ["627", "527", "727"],
+          "answer": "627",
+          "correctFeedback": "Oui, 382 + 245 = 627. Tu as échangé 10 dizaines contre 1 centaine.",
+          "retryFeedback": "Calcule de droite à gauche. Avec 10 dizaines ou plus, retiens 1 au-dessus des centaines.",
+          "picture": {
+            "art": "diagrams/colonnes-382-plus-245",
+            "description": "L’addition 382 + 245 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-571715061e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-116a26f7bf"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-63f7529bc8"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-9a35532c74"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-e1bb74a779"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-30e4c02268"
+            }
+          }
+        },
+        {
+          "prompt": "Calcule en colonnes : 471 + 356. Combien trouves-tu ?",
+          "visualRows": [],
+          "choices": ["927", "827", "727"],
+          "answer": "827",
+          "correctFeedback": "Oui, 471 + 356 = 827. Tu as échangé 10 dizaines contre 1 centaine.",
+          "retryFeedback": "Calcule de droite à gauche. Avec 10 dizaines ou plus, retiens 1 au-dessus des centaines.",
+          "picture": {
+            "art": "diagrams/colonnes-471-plus-356",
+            "description": "L’addition 471 + 356 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-efe69eee24"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-93357b2eca"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-63f7529bc8"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-df156e8465"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ab16ce326c"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-30e4c02268"
+            }
+          }
+        },
+        {
+          "prompt": "Calcule en colonnes : 194 + 523. Combien trouves-tu ?",
+          "visualRows": [],
+          "choices": ["617", "817", "717"],
+          "answer": "717",
+          "correctFeedback": "Oui, 194 + 523 = 717. Tu as échangé 10 dizaines contre 1 centaine.",
+          "retryFeedback": "Calcule de droite à gauche. Avec 10 dizaines ou plus, retiens 1 au-dessus des centaines.",
+          "picture": {
+            "art": "diagrams/colonnes-194-plus-523",
+            "description": "L’addition 194 + 523 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-766558d598"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7ea9b12d39"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-63f7529bc8"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-85ea151b8c"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7b2c21ead1"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-d536a8c166"
+            }
+          }
+        },
+        {
+          "prompt": "Calcule en colonnes : 656 + 172. Combien trouves-tu ?",
+          "visualRows": [],
+          "choices": ["828", "928", "728"],
+          "answer": "828",
+          "correctFeedback": "Oui, 656 + 172 = 828. Tu as échangé 10 dizaines contre 1 centaine.",
+          "retryFeedback": "Calcule de droite à gauche. Avec 10 dizaines ou plus, retiens 1 au-dessus des centaines.",
+          "picture": {
+            "art": "diagrams/colonnes-656-plus-172",
+            "description": "L’addition 656 + 172 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a898f3fac2"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-88ea18c060"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-63f7529bc8"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-43d244581a"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-73c2e083e4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7c3d90003d"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-15b46bedb8"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-c71e7ee3a9"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-63f7529bc8"
+        },
+        "choice-1": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-5088c1bc42"
+        },
+        "choice-2": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-8d1ede4f88"
+        },
+        "choice-3": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-afcf8bc077"
+        }
+      }
+    },
+    {
+      "prompt": "Avant de calculer, estime 298 + 405. C’est proche de quel nombre ?",
+      "visualRows": [],
+      "choices": ["700", "500", "900"],
+      "answer": "700",
+      "correctFeedback": "Oui, 300 + 400 = 700. Tu as estimé avec des centaines.",
+      "retryFeedback": "Remplace chaque nombre par la centaine la plus proche, puis additionne ces centaines.",
+      "variations": [
+        {
+          "prompt": "Avant de calculer, estime 197 + 304. C’est proche de quel nombre ?",
+          "visualRows": [],
+          "choices": ["700", "500", "300"],
+          "answer": "500",
+          "correctFeedback": "Oui, 200 + 300 = 500. Tu as estimé avec des centaines.",
+          "retryFeedback": "Remplace chaque nombre par la centaine la plus proche, puis additionne ces centaines.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-1f87aec7cc"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-944ee6cbf4"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-87b9529f47"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-99ee502212"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-0604cd3138"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-983bd614bb"
+            }
+          }
+        },
+        {
+          "prompt": "Avant de calculer, estime 396 + 502. C’est proche de quel nombre ?",
+          "visualRows": [],
+          "choices": ["700", "1000", "900"],
+          "answer": "900",
+          "correctFeedback": "Oui, 400 + 500 = 900. Tu as estimé avec des centaines.",
+          "retryFeedback": "Remplace chaque nombre par la centaine la plus proche, puis additionne ces centaines.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f1bc180292"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-edeb7ddd60"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-87b9529f47"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-99ee502212"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4051017584"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-bdc5d8a48c"
+            }
+          }
+        },
+        {
+          "prompt": "Avant de calculer, estime 199 + 398. C’est proche de quel nombre ?",
+          "visualRows": [],
+          "choices": ["600", "800", "400"],
+          "answer": "600",
+          "correctFeedback": "Oui, 200 + 400 = 600. Tu as estimé avec des centaines.",
+          "retryFeedback": "Remplace chaque nombre par la centaine la plus proche, puis additionne ces centaines.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-1a5dcecb12"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ba5c2e0389"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-87b9529f47"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-284b7e6d78"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-1a1cf797fa"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-26d228663f"
+            }
+          }
+        },
+        {
+          "prompt": "Avant de calculer, estime 502 + 297. C’est proche de quel nombre ?",
+          "visualRows": [],
+          "choices": ["200", "800", "600"],
+          "answer": "800",
+          "correctFeedback": "Oui, 500 + 300 = 800. Tu as estimé avec des centaines.",
+          "retryFeedback": "Remplace chaque nombre par la centaine la plus proche, puis additionne ces centaines.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-26b1951258"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-1951d0d00a"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-87b9529f47"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-27badc983d"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-1a1cf797fa"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-284b7e6d78"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-44a4454b0e"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-50c6618360"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-87b9529f47"
+        },
+        "choice-1": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-99ee502212"
+        },
+        "choice-2": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-0604cd3138"
+        },
+        "choice-3": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-bdc5d8a48c"
+        }
+      }
+    },
+    {
+      "prompt": "Dans 52 − 27, tu as 2 unités. C’est trop peu pour enlever 7. Tu ouvres une dizaine. Combien d’unités as-tu alors ?",
+      "visualRows": [],
+      "choices": ["10", "12", "5"],
+      "answer": "12",
+      "correctFeedback": "Oui, 10 + 2 = 12. Tu as ouvert une dizaine.",
+      "retryFeedback": "Une dizaine ouverte donne 10 unités. Ajoute-les aux unités que tu as déjà en haut.",
+      "picture": {
+        "art": "diagrams/colonnes-52-moins-27",
+        "description": "La soustraction 52 − 27 posée en colonnes."
+      },
+      "variations": [
+        {
+          "prompt": "Dans 41 − 16, tu as 1 unité. C’est trop peu pour enlever 6. Tu ouvres une dizaine. Combien d’unités as-tu alors ?",
+          "visualRows": [],
+          "choices": ["11", "5", "10"],
+          "answer": "11",
+          "correctFeedback": "Oui, 10 + 1 = 11. Tu as ouvert une dizaine.",
+          "retryFeedback": "Une dizaine ouverte donne 10 unités. Ajoute-les aux unités que tu as déjà en haut.",
+          "picture": {
+            "art": "diagrams/colonnes-41-moins-16",
+            "description": "La soustraction 41 − 16 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-e3293b8fec"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a74cdee028"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f52a9ff825"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4fc82b26ae"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ef2d127de3"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4a44dc1536"
+            }
+          }
+        },
+        {
+          "prompt": "Dans 74 − 39, tu as 4 unités. C’est trop peu pour enlever 9. Tu ouvres une dizaine. Combien d’unités as-tu alors ?",
+          "visualRows": [],
+          "choices": ["5", "10", "14"],
+          "answer": "14",
+          "correctFeedback": "Oui, 10 + 4 = 14. Tu as ouvert une dizaine.",
+          "retryFeedback": "Une dizaine ouverte donne 10 unités. Ajoute-les aux unités que tu as déjà en haut.",
+          "picture": {
+            "art": "diagrams/colonnes-74-moins-39",
+            "description": "La soustraction 74 − 39 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-49ae03143b"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-d40fd8ab3f"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f52a9ff825"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ef2d127de3"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4a44dc1536"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-8527a891e2"
+            }
+          }
+        },
+        {
+          "prompt": "Dans 83 − 45, tu as 3 unités. C’est trop peu pour enlever 5. Tu ouvres une dizaine. Combien d’unités as-tu alors ?",
+          "visualRows": [],
+          "choices": ["10", "2", "13"],
+          "answer": "13",
+          "correctFeedback": "Oui, 10 + 3 = 13. Tu as ouvert une dizaine.",
+          "retryFeedback": "Une dizaine ouverte donne 10 unités. Ajoute-les aux unités que tu as déjà en haut.",
+          "picture": {
+            "art": "diagrams/colonnes-83-moins-45",
+            "description": "La soustraction 83 − 45 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-0a17edb5b2"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2ba514224a"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f52a9ff825"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4a44dc1536"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-d4735e3a26"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-3fdba35f04"
+            }
+          }
+        },
+        {
+          "prompt": "Dans 95 − 58, tu as 5 unités. C’est trop peu pour enlever 8. Tu ouvres une dizaine. Combien d’unités as-tu alors ?",
+          "visualRows": [],
+          "choices": ["15", "10", "3"],
+          "answer": "15",
+          "correctFeedback": "Oui, 10 + 5 = 15. Tu as ouvert une dizaine.",
+          "retryFeedback": "Une dizaine ouverte donne 10 unités. Ajoute-les aux unités que tu as déjà en haut.",
+          "picture": {
+            "art": "diagrams/colonnes-95-moins-58",
+            "description": "La soustraction 95 − 58 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-b780e993bb"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-54c86f83fd"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f52a9ff825"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-e629fa6598"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4a44dc1536"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4e07408562"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-50f6653699"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a5d7af701f"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f52a9ff825"
+        },
+        "choice-1": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4a44dc1536"
+        },
+        "choice-2": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6b51d431df"
+        },
+        "choice-3": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ef2d127de3"
+        }
+      }
+    },
+    {
+      "prompt": "Dans 64 − 28, la dizaine est déjà ouverte. Quel chiffre écris-tu sous les unités ?",
+      "visualRows": [],
+      "choices": ["4", "5", "6"],
+      "answer": "6",
+      "correctFeedback": "Oui, 14 − 8 = 6. Tu as utilisé la dizaine ouverte.",
+      "retryFeedback": "Le petit 1 ajoute 10 unités en haut. Lis le nombre d’unités en haut, puis enlève celles du bas.",
+      "picture": {
+        "art": "diagrams/colonnes-64-moins-28-ouverte",
+        "description": "64 − 28 en colonnes, avec une dizaine ouverte."
+      },
+      "variations": [
+        {
+          "prompt": "Dans 91 − 24, la dizaine est déjà ouverte. Quel chiffre écris-tu sous les unités ?",
+          "visualRows": [],
+          "choices": ["7", "6", "3"],
+          "answer": "7",
+          "correctFeedback": "Oui, 11 − 4 = 7. Tu as utilisé la dizaine ouverte.",
+          "retryFeedback": "Le petit 1 ajoute 10 unités en haut. Lis le nombre d’unités en haut, puis enlève celles du bas.",
+          "picture": {
+            "art": "diagrams/colonnes-91-moins-24-ouverte",
+            "description": "91 − 24 en colonnes, avec une dizaine ouverte."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-b43aa423fa"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-974d8ad0de"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-072ba3c073"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-e7f6c01177"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4e07408562"
+            }
+          }
+        },
+        {
+          "prompt": "Dans 63 − 29, la dizaine est déjà ouverte. Quel chiffre écris-tu sous les unités ?",
+          "visualRows": [],
+          "choices": ["6", "4", "5"],
+          "answer": "4",
+          "correctFeedback": "Oui, 13 − 9 = 4. Tu as utilisé la dizaine ouverte.",
+          "retryFeedback": "Le petit 1 ajoute 10 unités en haut. Lis le nombre d’unités en haut, puis enlève celles du bas.",
+          "picture": {
+            "art": "diagrams/colonnes-63-moins-29-ouverte",
+            "description": "63 − 29 en colonnes, avec une dizaine ouverte."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-fb9352df48"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-8c4bed6bd7"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-072ba3c073"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-e7f6c01177"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4b227777d4"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ef2d127de3"
+            }
+          }
+        },
+        {
+          "prompt": "Dans 76 − 38, la dizaine est déjà ouverte. Quel chiffre écris-tu sous les unités ?",
+          "visualRows": [],
+          "choices": ["7", "2", "8"],
+          "answer": "8",
+          "correctFeedback": "Oui, 16 − 8 = 8. Tu as utilisé la dizaine ouverte.",
+          "retryFeedback": "Le petit 1 ajoute 10 unités en haut. Lis le nombre d’unités en haut, puis enlève celles du bas.",
+          "picture": {
+            "art": "diagrams/colonnes-76-moins-38-ouverte",
+            "description": "76 − 38 en colonnes, avec une dizaine ouverte."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-8ef97cf2df"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f6d9f35f05"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-072ba3c073"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-d4735e3a26"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2c624232cd"
+            }
+          }
+        },
+        {
+          "prompt": "Dans 82 − 33, la dizaine est déjà ouverte. Quel chiffre écris-tu sous les unités ?",
+          "visualRows": [],
+          "choices": ["9", "1", "7"],
+          "answer": "9",
+          "correctFeedback": "Oui, 12 − 3 = 9. Tu as utilisé la dizaine ouverte.",
+          "retryFeedback": "Le petit 1 ajoute 10 unités en haut. Lis le nombre d’unités en haut, puis enlève celles du bas.",
+          "picture": {
+            "art": "diagrams/colonnes-82-moins-33-ouverte",
+            "description": "82 − 33 en colonnes, avec une dizaine ouverte."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f610374bca"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-5b192da058"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-072ba3c073"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-19581e27de"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6b86b273ff"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7902699be4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-9b619c0718"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f739d34c83"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-072ba3c073"
+        },
+        "choice-1": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4b227777d4"
+        },
+        "choice-2": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ef2d127de3"
+        },
+        "choice-3": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-e7f6c01177"
+        }
+      }
+    },
+    {
+      "prompt": "Calcule en colonnes : 453 − 127. Quel est le résultat ?",
+      "visualRows": [],
+      "choices": ["326", "336", "334"],
+      "answer": "326",
+      "correctFeedback": "Oui, 453 − 127 = 326. Tu as ouvert une dizaine.",
+      "retryFeedback": "Aux unités, ouvre une dizaine : tu as 10 unités de plus et une dizaine de moins.",
+      "picture": {
+        "art": "diagrams/colonnes-453-moins-127",
+        "description": "La soustraction 453 − 127 posée en colonnes."
+      },
+      "variations": [
+        {
+          "prompt": "Calcule en colonnes : 682 − 346. Quel est le résultat ?",
+          "visualRows": [],
+          "choices": ["344", "336", "346"],
+          "answer": "336",
+          "correctFeedback": "Oui, 682 − 346 = 336. Tu as ouvert une dizaine.",
+          "retryFeedback": "Aux unités, ouvre une dizaine : tu as 10 unités de plus et une dizaine de moins.",
+          "picture": {
+            "art": "diagrams/colonnes-682-moins-346",
+            "description": "La soustraction 682 − 346 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-72415e74db"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-c5d9fb06b7"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-14487b5a15"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-02e6295d8f"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-eaa0689a09"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6aac0cf87a"
+            }
+          }
+        },
+        {
+          "prompt": "Calcule en colonnes : 764 − 238. Quel est le résultat ?",
+          "visualRows": [],
+          "choices": ["536", "534", "526"],
+          "answer": "526",
+          "correctFeedback": "Oui, 764 − 238 = 526. Tu as ouvert une dizaine.",
+          "retryFeedback": "Aux unités, ouvre une dizaine : tu as 10 unités de plus et une dizaine de moins.",
+          "picture": {
+            "art": "diagrams/colonnes-764-moins-238",
+            "description": "La soustraction 764 − 238 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-03f3d47745"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-efa9024f7c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-14487b5a15"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-d11501b090"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-5ef6514ed3"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f7c2599681"
+            }
+          }
+        },
+        {
+          "prompt": "Calcule en colonnes : 893 − 457. Quel est le résultat ?",
+          "visualRows": [],
+          "choices": ["436", "444", "446"],
+          "answer": "436",
+          "correctFeedback": "Oui, 893 − 457 = 436. Tu as ouvert une dizaine.",
+          "retryFeedback": "Aux unités, ouvre une dizaine : tu as 10 unités de plus et une dizaine de moins.",
+          "picture": {
+            "art": "diagrams/colonnes-893-moins-457",
+            "description": "La soustraction 893 − 457 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-382da22b05"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-5aba2b8ae3"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-14487b5a15"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-155d1cf609"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-3538a1ef2e"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-75c3e22319"
+            }
+          }
+        },
+        {
+          "prompt": "Calcule en colonnes : 545 − 119. Quel est le résultat ?",
+          "visualRows": [],
+          "choices": ["436", "426", "434"],
+          "answer": "426",
+          "correctFeedback": "Oui, 545 − 119 = 426. Tu as ouvert une dizaine.",
+          "retryFeedback": "Aux unités, ouvre une dizaine : tu as 10 unités de plus et une dizaine de moins.",
+          "picture": {
+            "art": "diagrams/colonnes-545-moins-119",
+            "description": "La soustraction 545 − 119 posée en colonnes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-c0761a3b70"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-c8fac1a29d"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-14487b5a15"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-155d1cf609"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-9be3da431e"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ea415bf50e"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-11d863964e"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ae8c31249d"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-14487b5a15"
+        },
+        "choice-1": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a4e987d175"
+        },
+        "choice-2": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-eaa0689a09"
+        },
+        "choice-3": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-058d5d43bf"
+        }
+      }
+    },
+    {
+      "prompt": "Léa calcule 247 + 135 et trouve 372. Il y a une erreur. Que faut-il faire ?",
+      "visualRows": [],
+      "choices": [
+        "Ouvrir une dizaine",
+        "Ajouter la retenue",
+        "Enlever une dizaine"
+      ],
+      "answer": "Ajouter la retenue",
+      "correctFeedback": "Oui, 247 + 135 = 382. Tu as vu la retenue oubliée.",
+      "retryFeedback": "Refais le calcul colonne par colonne, en commençant par les unités. Compare avec le résultat de l’image.",
+      "picture": {
+        "art": "diagrams/colonnes-247-plus-135-resultat-372",
+        "description": "247 + 135 en colonnes, avec le résultat 372."
+      },
+      "variations": [
+        {
+          "prompt": "Yanis calcule 462 − 128 et trouve 344. Il y a une erreur. Que faut-il faire ?",
+          "visualRows": [],
+          "choices": [
+            "Ajouter la retenue",
+            "Ouvrir une dizaine",
+            "Enlever une dizaine"
+          ],
+          "answer": "Enlever une dizaine",
+          "correctFeedback": "Oui, 462 − 128 = 334. Tu as vu qu’il faut enlever la dizaine ouverte.",
+          "retryFeedback": "Refais le calcul colonne par colonne, en commençant par les unités. Compare avec le résultat de l’image.",
+          "picture": {
+            "art": "diagrams/colonnes-462-moins-128-resultat-344",
+            "description": "462 − 128 en colonnes, avec le résultat 344."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2125e9afb0"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-9dbb3b1cc1"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-90d9575d24"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a731419eb8"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a1382c9a5f"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-03124f400b"
+            }
+          }
+        },
+        {
+          "prompt": "Aïcha calcule 358 + 426 et trouve 794. Il y a une erreur. Que faut-il faire ?",
+          "visualRows": [],
+          "choices": [
+            "Enlever une dizaine",
+            "Ajouter la retenue",
+            "Ouvrir une dizaine"
+          ],
+          "answer": "Enlever une dizaine",
+          "correctFeedback": "Oui, 358 + 426 = 784. Tu as vu la dizaine comptée en trop.",
+          "retryFeedback": "Refais le calcul colonne par colonne, en commençant par les unités. Compare avec le résultat de l’image.",
+          "picture": {
+            "art": "diagrams/colonnes-358-plus-426-resultat-794",
+            "description": "358 + 426 en colonnes, avec le résultat 794."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f53ba09432"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-fce4823a3a"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-90d9575d24"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-03124f400b"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a731419eb8"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a1382c9a5f"
+            }
+          }
+        },
+        {
+          "prompt": "Noah calcule 581 − 237 et trouve 356. Il y a une erreur. Que faut-il faire ?",
+          "visualRows": [],
+          "choices": [
+            "Ajouter la retenue",
+            "Ouvrir une dizaine",
+            "Enlever une dizaine"
+          ],
+          "answer": "Ouvrir une dizaine",
+          "correctFeedback": "Oui, 581 − 237 = 344. Tu as vu qu’il faut ouvrir une dizaine.",
+          "retryFeedback": "Refais le calcul colonne par colonne, en commençant par les unités. Compare avec le résultat de l’image.",
+          "picture": {
+            "art": "diagrams/colonnes-581-moins-237-resultat-356",
+            "description": "581 − 237 en colonnes, avec le résultat 356."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-298335110a"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-52adaa2b96"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-90d9575d24"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a731419eb8"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a1382c9a5f"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-03124f400b"
+            }
+          }
+        },
+        {
+          "prompt": "Inès calcule 619 + 254 et trouve 863. Il y a une erreur. Que faut-il faire ?",
+          "visualRows": [],
+          "choices": [
+            "Ouvrir une dizaine",
+            "Enlever une dizaine",
+            "Ajouter la retenue"
+          ],
+          "answer": "Ajouter la retenue",
+          "correctFeedback": "Oui, 619 + 254 = 873. Tu as vu la retenue oubliée.",
+          "retryFeedback": "Refais le calcul colonne par colonne, en commençant par les unités. Compare avec le résultat de l’image.",
+          "picture": {
+            "art": "diagrams/colonnes-619-plus-254-resultat-863",
+            "description": "619 + 254 en colonnes, avec le résultat 863."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-793727d583"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-27f3b8c7b1"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-90d9575d24"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a1382c9a5f"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-03124f400b"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a731419eb8"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-680c08bb7e"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-7f9cad7be5"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-90d9575d24"
+        },
+        "choice-1": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a1382c9a5f"
+        },
+        "choice-2": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a731419eb8"
+        },
+        "choice-3": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-03124f400b"
+        }
+      }
+    },
+    {
+      "prompt": "Sami a 146 perles. On lui en donne 127. Combien de perles a-t-il en tout ?",
+      "visualRows": [],
+      "choices": ["19", "263", "273"],
+      "answer": "273",
+      "correctFeedback": "Oui, le résultat est 273. Tu as fait une barre avec 10 cubes.",
+      "retryFeedback": "Réunis les deux couleurs. Avec 10 cubes, fais une barre, puis compte tout.",
+      "picture": {
+        "art": "diagrams/blocs-146-et-127",
+        "description": "1 plaque, 4 barres et 6 cubes, puis 1 plaque, 2 barres et 7 cubes d’une autre couleur."
+      },
+      "variations": [
+        {
+          "prompt": "Une boite contient 253 jetons. On en retire 128. Combien de jetons reste-t-il ?",
+          "visualRows": [],
+          "choices": ["125", "135", "381"],
+          "answer": "125",
+          "correctFeedback": "Oui, 253 − 128 = 125. Tu as ouvert une barre.",
+          "retryFeedback": "Enlève d’abord les cubes. Pas assez de cubes ? Ouvre une barre : elle donne 10 cubes.",
+          "picture": {
+            "art": "diagrams/blocs-253",
+            "description": "2 plaques, 5 barres et 3 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-c6a138128e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-9f59e4a9e1"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-17dfa3045e"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-0f8ef3377b"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-13671077b6"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-392a52e4f7"
+            }
+          }
+        },
+        {
+          "prompt": "Nina colle 238 gommettes, puis encore 125. Combien de gommettes colle-t-elle en tout ?",
+          "visualRows": [],
+          "choices": ["113", "363", "353"],
+          "answer": "363",
+          "correctFeedback": "Oui, 238 + 125 = 363. Tu as fait une barre avec 10 cubes.",
+          "retryFeedback": "Réunis les deux couleurs. Avec 10 cubes, fais une barre, puis compte tout.",
+          "picture": {
+            "art": "diagrams/blocs-238-et-125",
+            "description": "2 plaques, 3 barres et 8 cubes, puis 1 plaque, 2 barres et 5 cubes d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-699c29c65e"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6d83e76d06"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-b625d29b2f"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6c658ee83f"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a43231c221"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-459535faa3"
+            }
+          }
+        },
+        {
+          "prompt": "Il y a 342 billes dans un bocal. Adam en prend 127. Combien de billes reste-t-il ?",
+          "visualRows": [],
+          "choices": ["225", "469", "215"],
+          "answer": "215",
+          "correctFeedback": "Oui, 342 − 127 = 215. Tu as ouvert une barre.",
+          "retryFeedback": "Enlève d’abord les cubes. Pas assez de cubes ? Ouvre une barre : elle donne 10 cubes.",
+          "picture": {
+            "art": "diagrams/blocs-342",
+            "description": "3 plaques, 4 barres et 2 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-3ed893ac81"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-518969bb0f"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-17dfa3045e"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-0e65238108"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-c6bd343ae0"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-d86580a57f"
+            }
+          }
+        },
+        {
+          "prompt": "Une classe plie 164 bateaux et 218 avions en papier. Combien de bateaux et d’avions y a-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["382", "54", "372"],
+          "answer": "382",
+          "correctFeedback": "Oui, 164 + 218 = 382. Tu as fait une barre avec 10 cubes.",
+          "retryFeedback": "Réunis les deux couleurs. Avec 10 cubes, fais une barre, puis compte tout.",
+          "picture": {
+            "art": "diagrams/blocs-164-et-218",
+            "description": "1 plaque, 6 barres et 4 cubes, puis 2 plaques, 1 barre et 8 cubes d’une autre couleur."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f73811b062"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-439e0e3c00"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-b625d29b2f"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f65ccfbfec"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-2fca346db6"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-62f77e7d61"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-60966080d7"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-3c394cdcc6"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-b625d29b2f"
+        },
+        "choice-1": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-9400f1b21c"
+        },
+        "choice-2": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4be84111a6"
+        },
+        "choice-3": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-303c8bd558"
+        }
+      }
+    },
+    {
+      "prompt": "Dans une école, il y a 318 élèves en bas et 207 à l’étage. Combien d’élèves y a-t-il en tout ?",
+      "visualRows": [],
+      "choices": ["525", "515", "111"],
+      "answer": "525",
+      "correctFeedback": "Oui, 318 + 207 = 525. Tu as choisi le bon calcul.",
+      "retryFeedback": "Cherche s’il faut ajouter ou enlever. Estime avec les centaines, puis calcule à partir des unités.",
+      "variations": [
+        {
+          "prompt": "Dans un train, il y a 582 places. Les voyageurs occupent 217 places. Combien de places sont libres ?",
+          "visualRows": [],
+          "choices": ["799", "365", "375"],
+          "answer": "365",
+          "correctFeedback": "Oui, 582 − 217 = 365. Tu as choisi le bon calcul.",
+          "retryFeedback": "Cherche s’il faut ajouter ou enlever. Estime avec les centaines, puis calcule à partir des unités.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-fc1030fe66"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-a117e93629"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-834b2f5a31"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ce02d4b6d1"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4e47eb5525"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-de5872c6bb"
+            }
+          }
+        },
+        {
+          "prompt": "Inès a rangé 426 cartes dans un classeur. Elle en ajoute 136. Combien de cartes a-t-elle en tout ?",
+          "visualRows": [],
+          "choices": ["552", "290", "562"],
+          "answer": "562",
+          "correctFeedback": "Oui, 426 + 136 = 562. Tu as choisi le bon calcul.",
+          "retryFeedback": "Cherche s’il faut ajouter ou enlever. Estime avec les centaines, puis calcule à partir des unités.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-1c217a4fd0"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6687cb1e7c"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-834b2f5a31"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-cc6bb91d4a"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-09895de040"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-4eef24c6b8"
+            }
+          }
+        },
+        {
+          "prompt": "Malik a 694 timbres. Il en donne 328 à sa sœur. Combien de timbres lui reste-t-il ?",
+          "visualRows": [],
+          "choices": ["366", "376", "374"],
+          "answer": "366",
+          "correctFeedback": "Oui, 694 − 328 = 366. Tu as choisi le bon calcul.",
+          "retryFeedback": "Cherche s’il faut ajouter ou enlever. Estime avec les centaines, puis calcule à partir des unités.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-e430356317"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ebe2ce33aa"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-834b2f5a31"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-600b4cdf20"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-12e2c8df50"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-01299ac657"
+            }
+          }
+        },
+        {
+          "prompt": "La bibliothèque a 237 romans et 425 albums. Combien de livres y a-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["652", "662", "188"],
+          "answer": "662",
+          "correctFeedback": "Oui, 237 + 425 = 662. Tu as choisi le bon calcul.",
+          "retryFeedback": "Cherche s’il faut ajouter ou enlever. Estime avec les centaines, puis calcule à partir des unités.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-b2e431c6b9"
+            },
+            "correctFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-6c9bda62ec"
+            },
+            "retryFeedback": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-834b2f5a31"
+            },
+            "choice-1": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-83eaf4dc5e"
+            },
+            "choice-2": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-81f27f8a7d"
+            },
+            "choice-3": {
+              "clip": "game-calcul-6-les-retenues-en-colonnes-clip-d6061bbee6"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-385e8f2cd3"
+        },
+        "correctFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-ea5a6fc73f"
+        },
+        "retryFeedback": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-834b2f5a31"
+        },
+        "choice-1": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-c32ffef1ae"
+        },
+        "choice-2": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-d4b9aead1d"
+        },
+        "choice-3": {
+          "clip": "game-calcul-6-les-retenues-en-colonnes-clip-f6e0a1e2ac"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-calcul-6-les-retenues-en-colonnes-clip-db7d36b81f"
+    }
+  }
+}

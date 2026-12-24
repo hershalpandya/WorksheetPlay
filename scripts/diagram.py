@@ -13,10 +13,15 @@ measures it again. `sheet` lays the pictures out at tablet size, beside any pict
 """
 
 import argparse
+import contextlib
 import hashlib
 import importlib.util
+import io
+import os
 import re
 import sys
+from collections.abc import Callable, Iterator, Sequence
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from types import ModuleType
@@ -31,6 +36,8 @@ REPO = Path(__file__).resolve().parents[1]
 ART = REPO / "app/src/main/assets/art"
 DRAWN_BY = "scripts/diagram.py"
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+# Rendering is nearly all the work and holds the GIL, so pictures are spread over processes.
+WORKERS = 4
 
 
 @dataclass
@@ -90,35 +97,55 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def in_processes[T](task: Callable[..., T], jobs: Sequence[tuple[Any, ...]]) -> Iterator[T]:
+    """`task(*job)` for each job, several at a time, with the results in the jobs' order."""
+    workers = min(WORKERS, os.process_cpu_count() or 1, len(jobs))
+    try:
+        pool = ProcessPoolExecutor(workers) if workers > 1 else None
+    except PermissionError:  # An agent's sandbox may refuse processes that share a lock.
+        pool = None
+    if pool is None:
+        yield from (task(*job) for job in jobs)
+        return
+    with pool:
+        yield from pool.map(task, *zip(*jobs, strict=True))
+
+
+def draw_one(path: Path, review: Path) -> tuple[str, dict[str, Any]]:
+    """Draw one program into the review folder; its log key and entry."""
+    program = load(path)
+    svg = program.draw()
+    target = review / f"{program.path}.webp"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.with_suffix(".py").write_bytes(program.source)
+    target.with_suffix(".svg").write_text(svg, encoding="utf-8")
+    target.write_bytes(webp(svg))
+    entry = {
+        "program": f"{program.path}.py",
+        "programSha256": sha256(program.source),
+        "asks": program.asks,
+        "drawnBy": DRAWN_BY,
+        "svgSha256": sha256(svg.encode()),
+    }
+    if program.year:
+        entry["year"] = program.year
+    if program.answer:
+        entry["answer"] = program.answer
+    return f"{program.path}.webp", entry
+
+
 def draw(paths: list[Path], review: Path) -> None:
     """Write each program's SVG and WebP, and a copy of the program, to the review folder, and
     log the program's hash."""
-    programs = [load(path) for path in paths]
-    names = [program.name for program in programs]
+    # Load them all first, so a bad program stops the run before anything is written.
+    names = [load(path).name for path in paths]
     if len(set(names)) != len(names):
         raise DiagramError("two programs share a name")
     log_path = review / "review.json"
     log: dict[str, Any] = read_json(log_path) if log_path.exists() else {}
-    for program in programs:
-        svg = program.draw()
-        target = review / f"{program.path}.webp"
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.with_suffix(".py").write_bytes(program.source)
-        target.with_suffix(".svg").write_text(svg, encoding="utf-8")
-        target.write_bytes(webp(svg))
-        entry = {
-            "program": f"{program.path}.py",
-            "programSha256": sha256(program.source),
-            "asks": program.asks,
-            "drawnBy": DRAWN_BY,
-            "svgSha256": sha256(svg.encode()),
-        }
-        if program.year:
-            entry["year"] = program.year
-        if program.answer:
-            entry["answer"] = program.answer
-        log[f"{program.path}.webp"] = entry
-        print(target)
+    for key, entry in in_processes(draw_one, [(path, review) for path in paths]):
+        log[key] = entry
+        print(review / key)
     log_path.write_bytes(encoded(log))
 
 
@@ -138,6 +165,21 @@ def check_one(path: str, entry: dict[str, Any], program_file: Path) -> list[str]
     return found
 
 
+def verify_one(
+    path: str, entry: dict[str, Any], root: Path, review: Path | None
+) -> tuple[str, list[str]]:
+    """What measuring one picture printed, and its problems."""
+    with contextlib.redirect_stdout(io.StringIO()) as printed:
+        found = check_one(path, entry, root / entry.get("program", ""))
+    if review is not None:
+        svg_path = (review / path).with_suffix(".svg")
+        if not svg_path.exists() or sha256(svg_path.read_bytes()) != entry.get("svgSha256"):
+            found.append(f"{path}: the SVG in the review folder differs from the logged one")
+        if not (review / path).exists():
+            found.append(f"{path}: the WebP is missing")
+    return printed.getvalue(), found
+
+
 def verify(review: Path | None) -> None:
     """Redraw every program in the review folder, or every bundled one, and measure it."""
     if review is None:
@@ -146,23 +188,18 @@ def verify(review: Path | None) -> None:
     else:
         log = read_json(review / "review.json")
         root = review
+    jobs = [
+        (path, entry, root, review)
+        for path, entry in sorted(log.items())
+        if entry.get("drawnBy") == DRAWN_BY
+    ]
     problems: list[str] = []
-    checked = 0
-    for path, entry in sorted(log.items()):
-        if entry.get("drawnBy") != DRAWN_BY:
-            continue
+    for (path, *_), (printed, found) in zip(jobs, in_processes(verify_one, jobs), strict=True):
         print(path)
-        checked += 1
-        found = check_one(path, entry, root / entry.get("program", ""))
-        if review is not None:
-            svg_path = (review / path).with_suffix(".svg")
-            if not svg_path.exists() or sha256(svg_path.read_bytes()) != entry.get("svgSha256"):
-                found.append(f"{path}: the SVG in the review folder differs from the logged one")
-            if not (review / path).exists():
-                found.append(f"{path}: the WebP is missing")
+        print(printed, end="")
         problems += found
         print("  ok" if not found else "\n".join(f"  PROBLEM {problem}" for problem in found))
-    print(f"{checked} drawn picture(s) checked")
+    print(f"{len(jobs)} drawn picture(s) checked")
     if problems:
         raise DiagramError(f"{len(problems)} problem(s)")
 
