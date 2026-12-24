@@ -7,6 +7,7 @@ enum Screen {
   AVATAR_PICKER,
   HOME,
   CATALOGUE,
+  SERIES,
   FILTERS,
   FILTER_YEAR,
   FILTER_SUBJECT,
@@ -33,6 +34,8 @@ enum Screen {
       case FILTER_SUBJECT:
       case FILTER_TOPIC:
         return FILTERS;
+      case SERIES:
+        return CATALOGUE;
       default:
         return CATALOGUE;
     }

@@ -103,6 +103,20 @@
     <string name="no_games_for_filter">Aucun jeu pour ce choix.</string>
     <string name="clear_filters">Effacer les filtres</string>
     <string name="back_to_filters">Retour aux filtres</string>
+    <string name="all_games_chip">Tous</string>
+    <string name="back_to_games">Retour aux jeux</string>
+    <string name="series_all_done">★ Série terminée</string>
+    <string name="series_in_progress">En cours\u00A0: %1$s</string>
+    <plurals name="series_game_count">
+        <item quantity="one">%1$d jeu</item>
+        <item quantity="many">%1$d jeux</item>
+        <item quantity="other">%1$d jeux</item>
+    </plurals>
+    <plurals name="series_done">
+        <item quantity="one">%1$d sur %2$d terminé</item>
+        <item quantity="many">%1$d sur %2$d terminés</item>
+        <item quantity="other">%1$d sur %2$d terminés</item>
+    </plurals>
     <string name="year">Année</string>
     <string name="year_filter">Année\u00A0: %1$s</string>
     <string name="all_years">Toutes les années</string>

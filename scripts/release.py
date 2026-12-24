@@ -214,6 +214,9 @@ def package_catalogue(
     for version in context.vocabulary.digests:
         vocabulary = context.vocabulary.verified(version)
         shutil.copyfile(vocabulary, output / vocabulary.name)
+    series_source = context.app.assets / "series.json"
+    if series_source.is_file():
+        shutil.copyfile(series_source, output / "series.json")
     assets = output / "games"
     assets.mkdir(parents=True, exist_ok=True)
     filenames = [f"{game_id}.json" for game_id in games]

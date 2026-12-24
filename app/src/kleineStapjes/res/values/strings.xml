@@ -102,6 +102,18 @@
     <string name="no_games_for_filter">Geen spelletjes voor deze keuze.</string>
     <string name="clear_filters">Filters wissen</string>
     <string name="back_to_filters">Terug naar de filters</string>
+    <string name="all_games_chip">Alle</string>
+    <string name="back_to_games">Terug naar de spelletjes</string>
+    <string name="series_all_done">★ Reeks klaar</string>
+    <string name="series_in_progress">Bezig: %1$s</string>
+    <plurals name="series_game_count">
+        <item quantity="one">%1$d spelletje</item>
+        <item quantity="other">%1$d spelletjes</item>
+    </plurals>
+    <plurals name="series_done">
+        <item quantity="one">%1$d van %2$d gedaan</item>
+        <item quantity="other">%1$d van %2$d gedaan</item>
+    </plurals>
     <string name="year">Leerjaar</string>
     <string name="year_filter">Leerjaar: %1$s</string>
     <string name="all_years">Alle leerjaren</string>

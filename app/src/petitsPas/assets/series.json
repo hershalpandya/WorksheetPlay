@@ -1,0 +1,126 @@
+{
+  "series": [
+    {
+      "id": "genre",
+      "title": "Masculin et féminin",
+      "description": "Choisis le bon petit mot et accorde les adjectifs au féminin.",
+      "picture": "genre-1-un-ou-une",
+      "games": [
+        "genre-1-un-ou-une",
+        "genre-2-le-la-ou-l",
+        "genre-3-les-familles",
+        "genre-4-l-adjectif-s-accorde",
+        "genre-5-tout-au-feminin"
+      ]
+    },
+    {
+      "id": "le-present",
+      "title": "Le présent",
+      "description": "Conjugue les verbes au présent avec tous les pronoms.",
+      "picture": "le-present-1-qui-parle",
+      "games": [
+        "le-present-1-qui-parle",
+        "le-present-2-etre-et-avoir",
+        "le-present-3-verbes-en-er",
+        "le-present-4-qui-va-avec-qui",
+        "le-present-5-aller-faire-dire",
+        "le-present-6-prendre-vouloir-voir",
+        "conjugaison-4-retrouve-l-infinitif",
+        "conjugaison-1-le-present"
+      ]
+    },
+    {
+      "id": "conjugaison",
+      "title": "Futur et passé composé",
+      "description": "Distingue le passé, le présent et le futur.",
+      "picture": "conjugaison-2-le-futur",
+      "games": [
+        "conjugaison-2-le-futur",
+        "conjugaison-3-le-passe-compose",
+        "conjugaison-5-hier-aujourd-hui-demain"
+      ]
+    },
+    {
+      "id": "fractions",
+      "title": "Les fractions",
+      "description": "Découpe, partage et compare des parts égales.",
+      "picture": "l-atelier-des-fractions",
+      "games": [
+        "les-fractions-autour-de-moi",
+        "ecrire-et-decouper-les-fractions",
+        "partager-et-comparer-les-parts",
+        "l-atelier-des-fractions"
+      ]
+    },
+    {
+      "id": "planetes",
+      "title": "Le système solaire",
+      "description": "Découvre le Soleil et les huit planètes.",
+      "picture": "les-planetes",
+      "games": [
+        "les-planetes",
+        "les-syllabes-des-planetes",
+        "qui-suis-je-dans-le-systeme-solaire"
+      ]
+    },
+    {
+      "id": "multiplication",
+      "title": "La multiplication",
+      "description": "Comprends le signe × et entraine-toi aux tables de multiplication.",
+      "picture": "multiplication-1-des-assiettes",
+      "games": [
+        "multiplication-1-des-assiettes",
+        "multiplication-2-une-assiette-de-plus",
+        "multiplication-3-le-signe-fois",
+        "multiplication-4-les-mots-en-images",
+        "multiplication-5-les-tables-de-2-5-10",
+        "multiplication-6-les-tables-de-3-4-6",
+        "multiplication-7-problemes-en-images",
+        "multiplication-8-les-tables-de-7-8-9",
+        "multiplication-9-problemes-sans-images"
+      ]
+    },
+    {
+      "id": "heure",
+      "title": "L’heure",
+      "description": "Apprends à lire les aiguilles et les heures de la journée.",
+      "picture": "heure-1-les-deux-aiguilles",
+      "games": [
+        "heure-1-les-deux-aiguilles",
+        "heure-2-les-heures-justes",
+        "heure-3-aiguilles-et-ecran",
+        "heure-4-et-demie",
+        "heure-5-et-quart-moins-le-quart",
+        "heure-6-de-cinq-en-cinq",
+        "heure-7-moins-vingt-moins-dix",
+        "heure-8-l-heure-dans-la-journee"
+      ]
+    },
+    {
+      "id": "pluriel",
+      "title": "Un ou plusieurs",
+      "description": "Repère le singulier et le pluriel et accorde les mots.",
+      "picture": "pluriel-1-un-ou-plusieurs",
+      "games": [
+        "pluriel-1-un-ou-plusieurs",
+        "pluriel-2-le-s-qui-se-tait",
+        "pluriel-3-tout-le-monde-s-accorde",
+        "pluriel-4-s-x-ou-rien",
+        "pluriel-5-al-aux-et-compagnie"
+      ]
+    },
+    {
+      "id": "sens-figure",
+      "title": "Sens propre et sens figuré",
+      "description": "Découvre les expressions imagées et leur vrai sens.",
+      "picture": "sens-figure-mots",
+      "games": [
+        "sens-figure-mots",
+        "sens-figure-decouvrir",
+        "sens-figure-expressions-1",
+        "sens-figure-expressions-2",
+        "sens-figure-je-me-teste"
+      ]
+    }
+  ]
+}

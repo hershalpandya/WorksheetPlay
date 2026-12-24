@@ -92,6 +92,18 @@
     <string name="no_games_for_filter">No games match these filters.</string>
     <string name="clear_filters">Clear filters</string>
     <string name="back_to_filters">Back to filters</string>
+    <string name="all_games_chip">All</string>
+    <string name="back_to_games">Back to games</string>
+    <string name="series_all_done">★ Series complete</string>
+    <string name="series_in_progress">In progress: %1$s</string>
+    <plurals name="series_game_count">
+        <item quantity="one">%1$d game</item>
+        <item quantity="other">%1$d games</item>
+    </plurals>
+    <plurals name="series_done">
+        <item quantity="one">%1$d of %2$d done</item>
+        <item quantity="other">%1$d of %2$d done</item>
+    </plurals>
     <string name="year">Class</string>
     <string name="year_filter">Filter by class: %1$s</string>
     <string name="all_years">All classes</string>

@@ -183,4 +183,73 @@ public final class CatalogueScreensTest {
     // The card with a saved place still shows its « En cours » line.
     assertTrue(texts.toString(), texts.contains(rig.views.progressLabel(place)));
   }
+
+  @Test
+  public void quickSubjectChipsFilterAndResetTheCatalogue() throws Exception {
+    ScreenRig rig = new ScreenRig();
+    CatalogueScreens catalogue = screens(rig);
+    GameDefinition stars = rig.game(AppScreens.P1_GAME);
+    GameDefinition words = rig.game(AppScreens.P3_GAME);
+    String mathLabel = stars.classifications.get(0).subjectLabel;
+    String frenchLabel = words.classifications.get(0).subjectLabel;
+    assertFalse("The two games must differ in subject", mathLabel.equals(frenchLabel));
+
+    catalogue.renderCatalogue(rig.content);
+    assertTrue(rig.hasText(rig.activity.getString(R.string.all_games_chip)));
+    assertTrue(rig.hasText(mathLabel));
+    assertTrue(rig.hasText(frenchLabel));
+
+    rig.tap(frenchLabel);
+    assertEquals(
+        words.classifications.get(0).subject, catalogue.filter().chosen(Facet.SUBJECT).id());
+    rig.page();
+    catalogue.renderCatalogue(rig.content);
+    assertTrue(rig.hasText(AppScreens.P3_GAME));
+    assertFalse(rig.hasText(AppScreens.P1_GAME));
+
+    rig.tap(rig.activity.getString(R.string.all_games_chip));
+    assertFalse(catalogue.filter().isSet(Facet.SUBJECT));
+    rig.page();
+    catalogue.renderCatalogue(rig.content);
+    assertTrue(rig.hasText(AppScreens.P1_GAME));
+    assertTrue(rig.hasText(AppScreens.P3_GAME));
+  }
+
+  @Test
+  public void seriesFolderCardShowsProgressAndOpensSeriesScreen() throws Exception {
+    ScreenRig rig = new ScreenRig();
+    CatalogueScreens catalogue = screens(rig);
+    assertEquals(LocalData.AddResult.ADDED, rig.host.localData.addChild("Léa"));
+    rig.host.selectedChild = rig.host.localData.children().get(0);
+    GameDefinition stars = rig.game(AppScreens.P1_GAME);
+    GameDefinition words = rig.game(AppScreens.P3_GAME);
+    rig.host.series =
+        List.of(
+            new GameSeries.Series(
+                "duo", "Ma série", "Deux jeux sympas", stars.id, List.of(words.id, stars.id)));
+    assertTrue(
+        rig.host.localData.finishRound(
+            rig.host.selectedChild, stars.id, stars.revision, stars.questions.size(), 6, 6));
+
+    catalogue.renderCatalogue(rig.content);
+    assertTrue(rig.hasText("Ma série"));
+    assertTrue(
+        rig.hasText(rig.activity.getResources().getQuantityString(R.plurals.series_done, 2, 1, 2)));
+    assertFalse(rig.hasText(stars.title));
+    assertFalse(rig.hasText(words.title));
+
+    rig.tap("Ma série");
+    assertEquals(Screen.SERIES, rig.host.screen);
+    assertEquals("duo", catalogue.openSeriesId());
+
+    rig.page();
+    catalogue.renderSeries(rig.content);
+    List<String> texts = rig.visibleTexts();
+    assertTrue(texts.indexOf(words.title) >= 0);
+    assertTrue(texts.indexOf(words.title) < texts.indexOf(stars.title));
+
+    rig.tap(rig.activity.getString(R.string.back_to_games));
+    assertEquals(Screen.CATALOGUE, rig.host.screen);
+    assertEquals(null, catalogue.openSeriesId());
+  }
 }
