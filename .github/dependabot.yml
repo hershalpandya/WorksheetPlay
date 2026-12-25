@@ -11,7 +11,9 @@ updates:
         versions: [">=1.20.0"]
 
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /
+      - /.github/actions/recordings
     schedule:
       interval: weekly
     open-pull-requests-limit: 5

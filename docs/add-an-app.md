@@ -33,6 +33,11 @@ app/src/myAppDebug/
 └── res/values/strings.xml        # app_name only: the preview's name, e.g. "My App · Preview"
 ```
 
+An app without recordings needs nothing more. Once it has clips, their MP3s stay out of git: run
+`python3 scripts/audio_bundles.py push --app my-app` and commit the `audio-bundles.json` it writes
+in the flavor folder ([where the recordings live](read-aloud.md#where-the-recordings-live)). A
+build of an app with clips and no such file fails.
+
 `strings.xml` must define every name in
 [`app/src/petitsPas/res/values/strings.xml`](../app/src/petitsPas/res/values/strings.xml),
 including the plurals: the shared engine has no fallback text, and

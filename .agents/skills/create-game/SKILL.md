@@ -51,7 +51,8 @@ the tiers take:
 | **Orchestrator** | Scope, the teaching sequence and split across parts, settling unsupported claims and review findings, the shared files, recording approvals, the merge                       |
 
 - **Parallel by game.** Drafts and content reviews of separate games run in parallel. The files games
-  share (catalogue, audio and art manifests, `starter-approvals.json`) have one writer: you.
+  share (catalogue, audio and art manifests, `audio-bundles.json`, `starter-approvals.json`) have one
+  writer: you.
 - **One at a time.** Emulator tasks take turns on the device lock. Tasks that call Gemini run one
   after another, each briefed with the budget left under the run's cap and reporting what it spent.
 - **Independent reviews.** Each reviewer is a fresh subagent that did not write or make what it
@@ -226,12 +227,24 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    `starter-approvals.json`. Verify with
    `python3 scripts/release.py package-catalogue --app "$app_id" --with-media "$output"`. Keep the
    prior private revisions and approval snapshots.
+   Then, before the PR opens, upload the new recordings with
+   `python3 scripts/audio_bundles.py push --app "$app_id"` and commit the `audio-bundles.json` it
+   updates with the audio manifest: the MP3s are not in git, so CI and every other checkout get them
+   only from [that release](../../../docs/read-aloud.md#where-the-recordings-live). Push again after
+   a later retake, before pushing the commit. A published bundle is never deleted, so push only
+   reviewed clips.
+   A new game adds no golden picture and no fingerprint: the screenshot tests draw two fixed test
+   games, and the [game layout check](../../../docs/quality-practices.md#game-layout-check) covers the
+   new game. Leave `screenshot-fingerprints.txt` alone unless the app's own screens change.
 2. **Checklists.** Run sections 1 to 5 of the
    [pre-publication checklist](../../../docs/pre-publication-checklist.md), with its
    [maths](../../../docs/pre-publication-checklist-maths.md) or
    [French](../../../docs/pre-publication-checklist-french.md) list, on every game: the scripts first,
    then one low-tier agent per game for the items left. Fix each REJECT.
-3. **PR and code review.** Merge the latest `origin/main`, commit through the hook, and open the PR
+3. **PR and code review.** Merge the latest `origin/main`. If another game changed
+   `audio-bundles.json` or the shared sounds, follow
+   [after merging main](../../../docs/read-aloud.md#after-merging-main): resolve, `pull`, then `push`.
+   Commit through the hook, and open the PR
    with the pr skill and the `enhancement` label, so new games appear under **New features & games**
    in release notes. CI runs while you continue. Run code-review. When the PR adds only games, media
    and catalogue entries, its Spec review is part of _Approve_ below: run the Standards review alone here.

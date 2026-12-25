@@ -35,6 +35,10 @@ defaults:
 permissions:
   contents: read
 
+env:
+  # A fork that pushes recordings to its own release names itself here; empty means this repository.
+  APPFORKIDS_RECORDINGS_REPOSITORY: ${{ vars.APPFORKIDS_RECORDINGS_REPOSITORY }}
+
 # A manual run that names games only plays them: every other job skips it (`!inputs.games`, which is
 # true for every other event).
 jobs:
@@ -64,7 +68,7 @@ jobs:
           if bash scripts/prose-only.sh "$BASE_SHA" HEAD; then
             echo "prose_only=true" >> "$GITHUB_OUTPUT"
           fi
-          windows_paths=$(git diff --name-only "$BASE_SHA" HEAD -- .gitattributes .github/workflows/android-apk.yml app/build.gradle app/src config/apps.json scripts docs/customize-your-own-app.md docs/setup-wizard.html)
+          windows_paths=$(git diff --name-only "$BASE_SHA" HEAD -- .gitattributes .github/workflows/android-apk.yml .github/actions app/build.gradle app/src config/apps.json scripts docs/customize-your-own-app.md docs/setup-wizard.html)
           if [[ -n $windows_paths ]]; then
             echo "windows_signing=true" >> "$GITHUB_OUTPUT"
           fi
@@ -86,6 +90,9 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      # .gitignore does not stop « git add -f » or the merge of an old branch.
+      - name: Check that git tracks no recording or golden picture
+        run: python3 scripts/tracked_media.py
       - name: Verify prose-only change detection
         run: bash tests/prose-only.sh
       - name: Verify pre-commit scope routing
@@ -101,6 +108,12 @@ jobs:
           enable-cache: false
       - name: Install the locked Python 3.14 and quality tools
         run: uv sync --locked
+      - uses: ./.github/actions/recordings
+      # `check` works without a network, so the release's file limit is watched here.
+      - name: Warn when the recordings release is nearly full
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --locked python scripts/audio_bundles.py count
       - name: Lint, format, type-check and test Python
         run: |
           uv run --locked python --version
@@ -135,6 +148,7 @@ jobs:
           Split-Path (uv python find --managed-python 3.14) | Out-File $env:GITHUB_PATH -Append -Encoding utf8
           $sdkmanager = Get-ChildItem "$env:ANDROID_HOME\cmdline-tools" -Filter sdkmanager.bat -Recurse | Select-Object -First 1
           & $sdkmanager.FullName --install "platforms;android-37.0" "build-tools;36.0.0"
+      - uses: ./.github/actions/recordings
       - name: Sign and validate an APK and its update
         env:
           APPFORKIDS_TEST_STARTERS: "1"
@@ -250,6 +264,7 @@ jobs:
           activate-environment: true
       - name: Check the Python version
         run: python3 --version
+      - uses: ./.github/actions/recordings
 
       - name: Lint all app flavors (Debug and Release)
         run: |
@@ -402,6 +417,7 @@ jobs:
           activate-environment: true
       - name: Check the Python version
         run: python3 --version
+      - uses: ./.github/actions/recordings
 
       - name: Build the preview and both CI-signed releases
         run: |
@@ -502,6 +518,7 @@ jobs:
           activate-environment: true
       - name: Check the Python version
         run: python3 --version
+      - uses: ./.github/actions/recordings
 
       - name: Build the instrumented coverage APK
         run: bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:assemblePetitsPasCoverage 2>&1 | tee build/ci/gradle-coverage.log
@@ -590,6 +607,10 @@ jobs:
           python3 scripts/publish_apks.py check-ref --ref "$GITHUB_REF" --sha "$GITHUB_SHA"
           # Above every hand-built APK, and rising with each run.
           echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"
+      # Straight from the release: like Gradle's, the shared cache stays out of a signed build.
+      - name: Download the recordings
+        if: steps.key.outputs.present
+        run: python3 scripts/audio_bundles.py pull
       - name: Build every app with the family key
         if: steps.key.outputs.present
         env:

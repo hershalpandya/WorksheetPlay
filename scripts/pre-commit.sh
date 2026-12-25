@@ -55,6 +55,17 @@ app_id_from_flavor() {
   printf '%s\n' "$flavor" | sed -E 's/([A-Z])/-\1/g' | tr '[:upper:]' '[:lower:]'
 }
 
+# The recordings check reads the files on disk, so a lock file that is not staged would pass it.
+require_staged() {
+  local path
+  for path in "$@"; do
+    if [[ $(git status --porcelain --untracked-files=all -- "$path") == ?[!\ ]* ]]; then
+      echo "$path has changes that are not staged. Run: git add $path" >&2
+      exit 1
+    fi
+  done
+}
+
 gradle_lint_task() {
   local flavor=$1
   local first rest
@@ -75,6 +86,7 @@ run_prose_only_test=0
 run_pre_commit_scope_test=0
 run_retry_test=0
 run_scan_skills_test=0
+run_media_check=0
 
 while IFS= read -r -d '' path; do
   case "$path" in
@@ -120,11 +132,12 @@ while IFS= read -r -d '' path; do
   esac
 
   case "$path" in
-    app/src/*/assets/audio/* | app/src/*/heard-clips.json)
+    app/src/*/assets/audio/* | app/src/*/audio-bundles.json | app/src/*/heard-clips.json)
       dir=$(src_dir_of "$path")
       if flavor=$(flavor_from_dir "$dir") && [[ -d app/src/$flavor ]]; then
         app_id=$(app_id_from_flavor "$flavor")
         if [[ ${#audio_apps[@]} -eq 0 ]] || ! contains "$app_id" "${audio_apps[@]}"; then
+          require_staged "app/src/$flavor/audio-bundles.json" "app/src/$flavor/assets/audio/manifest.json"
           audio_apps+=("$app_id")
         fi
       fi
@@ -135,6 +148,13 @@ while IFS= read -r -d '' path; do
     app/src/main/diagrams/*)
       run_game_art_check=1
       run_diagram_verify=1
+      ;;
+  esac
+
+  case "$path" in
+    app/src/*/assets/audio/* | app/src/test/screenshots/*)
+      # A deletion cannot add media back.
+      [[ -f $path ]] && run_media_check=1
       ;;
   esac
 
@@ -154,6 +174,9 @@ while IFS= read -r -d '' path; do
   esac
 done < <(git diff --cached --name-only --no-renames -z)
 
+if [[ $run_media_check == 1 ]]; then
+  run_cmd uv run --locked python scripts/tracked_media.py
+fi
 if [[ $run_prose_only_test == 1 ]]; then
   run_cmd bash tests/prose-only.sh
 fi
@@ -186,6 +209,8 @@ fi
 
 if [[ ${#audio_apps[@]} -gt 0 ]]; then
   for app_id in "${audio_apps[@]}"; do
+    # Refuses a manifest whose recordings are not pushed, and names the command for missing ones.
+    run_cmd uv run --locked python scripts/audio_bundles.py check --app "$app_id"
     run_cmd uv run --locked python scripts/read_aloud.py check --app "$app_id"
   done
 fi

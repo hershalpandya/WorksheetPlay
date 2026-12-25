@@ -198,10 +198,55 @@ and review folder through generation, collection and transcription.
    beside it only while it shows the approved text. Any text, settings or audio change requires a
    new listen and approval.
 
+6. **Upload the recordings** with `python3 scripts/audio_bundles.py push --app "$app"` once the
+   clips are final, and commit the `audio-bundles.json` it updates with `manifest.json` and
+   `heard-clips.json`. See [where the recordings live](#where-the-recordings-live).
+
 Run `python3 scripts/read_aloud.py check --app <app-id>` before committing. Gradle runs it for every app build.
 The check detects missing approved clips, mismatched approvals, missing or wrong-language
 `languageCheck` records, mismatched `settings.language`, clips too long for their text and
 sources left in the asset directory. The app reads the approved bundle entirely offline.
+
+## Where the recordings live
+
+Git holds `manifest.json`, the approvals and the saved hearings, but no MP3. The recordings are in
+the `recordings` pre-release of this repository: one bundle per game (`game-<id>-…` clips) and one
+for shared sounds, each named after its content
+([ADR 0017](adr/0017-keep-goldens-and-recordings-out-of-git.md)). `audio-bundles.json` in the
+flavor folder lists the bundles of that commit with their SHA-256.
+
+| Command (`python3 scripts/audio_bundles.py …`) | What it does                                                                |
+| ---------------------------------------------- | --------------------------------------------------------------------------- |
+| `pull`                                         | Downloads missing bundles (no account needed) and unpacks the clips         |
+| `check`                                        | Without a network: the clips on disk are exactly the manifest's and locked  |
+| `push --app <app-id>`                          | Uploads changed bundles with `gh`, verifies them and updates the lock file  |
+| `count`                                        | With `gh`: how many of the release's 1,000 files are used (CI warns at 900) |
+
+- Downloads are shared by every checkout on the computer, in `~/.cache/appforkids/recordings`
+  (or `$APPFORKIDS_RECORDINGS_DIR`).
+- A build accepts clips that are not pushed yet, so you can try them first. The commit hook and CI
+  do not.
+- A published bundle is never replaced or deleted, so older commits still build. Push when the
+  clips are final rather than after each retake.
+- `pull` makes `assets/audio/` match the manifest. A recording it would overwrite or delete that no
+  locked bundle holds is first copied to `replaced/` in the download folder.
+- A fork that uploads to its own releases sets `APPFORKIDS_RECORDINGS_REPOSITORY=owner/name`, on
+  the computer and as a repository variable on GitHub, which CI reads.
+
+### After merging main
+
+Two branches that both record change `audio-bundles.json`, always so when both add a shared sound.
+
+1. **Resolve.** In `manifest.json`, `heard-clips.json` and the other files, keep both sides' entries.
+   In `audio-bundles.json`, take either side whole (`git checkout --theirs -- <path>`): never edit
+   its names or hashes.
+2. **`pull`** before committing the merge. It adds the other branch's clips to yours, reading the
+   locks of both sides, and says that the lock does not list them all yet.
+3. **`push`**, which packs the merged clips into new bundles and rewrites the lock. Stage the lock and
+   commit through the hook.
+
+No recording is lost: `push` refuses a manifest clip that is missing from disk, published bundles
+stay, and `pull` copies any other recording it would replace to `replaced/`.
 
 ## A 🔊 beside each text and button
 

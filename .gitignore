@@ -17,5 +17,9 @@ node_modules/
 
 app/src/*/heard-clips.lock
 
+# Recordings live in GitHub Releases: `python3 scripts/audio_bundles.py pull` fetches them.
+app/src/*/assets/audio/*.mp3
+app/src/*/.recording-*.part
+
 # The screenshot tests draw into app/build/; git holds only screenshot-fingerprints.txt.
 app/src/test/screenshots/

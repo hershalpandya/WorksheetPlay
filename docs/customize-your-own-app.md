@@ -46,7 +46,11 @@ Start by [getting a copy of the project](../README.md#start-here).
 
    If Android Studio showed a different SDK location, use that instead.
 
-4. In Android Studio's **Device Manager**, create and start a virtual tablet
+4. Download the Petits Pas recordings, which are not in git: `python3 scripts/audio_bundles.py pull`
+   on macOS or `python scripts/audio_bundles.py pull` on Windows. A build that lacks them stops and
+   names this command.
+
+5. In Android Studio's **Device Manager**, create and start a virtual tablet
    with an API 36 image for your computer's processor. Run `adb devices` and use
    the emulator's serial instead of `emulator-5554` if yours differs.
 

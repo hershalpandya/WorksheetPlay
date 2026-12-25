@@ -26,11 +26,20 @@ Research for Android Gradle plugin 9.5.3, Gradle 9.9.2, JaCoCo 0.8.16 and Java 1
 - JaCoCo keeps execution data in memory and Android stops processes without a JVM shutdown, so `jacoco-agent.properties` disables the automatic dump. A coverage-only `CoverageDumpReceiver` writes the data on request, and `scripts/app_coverage.py` saves it before every force-stop or data clear in the test scripts. The denominator is every class in `be.hershalpandya.appforkids` except generated `BuildConfig`/`R` classes and the receiver itself; preview-only (`BuildConfig.PREVIEW`) branches count as uncovered.
 - Installed-app suites (review regressions and the starter smoke test) each start from cleared data and run in an order shuffled by `scripts/installed_suites.py`. CI seeds it with the run number and logs the order, so a failure caused by the order can be replayed. The signed-release job checks worksheet preview and release isolation, then plays one game in the signed starter to create the saved progress required by the in-place update check. Both emulator jobs log elapsed suite times.
 
+## Recordings
+
+The MP3s are not in git. `scripts/audio_bundles.py` keeps them in the `recordings` release and a
+lock file in git names each bundle's SHA-256
+([where the recordings live](read-aloud.md#where-the-recordings-live)). A build fails when a clip of
+the manifest is missing or differs, and names the `pull` command. The commit hook and CI's `pull`
+also fail when the lock does not list the clips, so a forgotten `push` cannot merge. CI caches the
+bundles and watches the release's limit of 1,000 files.
+
 ## Screenshot tests
 
 JVM screenshot tests check every screen's layout before an emulator or the tablet sees it. See [ADR 0003](adr/0003-jvm-screenshot-tests.md) for the tool, what it covers and what only a device can show. Other shipped apps and the test app `proef-app` run only `ShippedAppSmokeTest` (generated profile, app name, bundled catalogue, first screen) and, in Debug, `GameFormsLayoutTest` (every form of every bundled game at the tablet size).
 
-The pictures are not in git ([ADR 0017](adr/0017-keep-goldens-and-recordings-out-of-git.md)). The tests draw them into `app/build/outputs/screenshots/`, named `<state>-<device>.png`, and `app/src/test/screenshot-fingerprints.txt` holds one SHA-256 of each picture's decoded pixels. For example, `catalogue-end-tablet-200` is the end of the catalogue at the tablet size with 200% text. `tablet-largest` is the tablet at its largest display size with 200% text.
+The pictures are not in git ([ADR 0017](adr/0017-keep-goldens-and-recordings-out-of-git.md)), and CI and the commit hook fail on one that is, as on a tracked MP3 (`scripts/tracked_media.py`). A new game adds no picture and no fingerprint. The tests draw them into `app/build/outputs/screenshots/`, named `<state>-<device>.png`, and `app/src/test/screenshot-fingerprints.txt` holds one SHA-256 of each picture's decoded pixels. For example, `catalogue-end-tablet-200` is the end of the catalogue at the tablet size with 200% text. `tablet-largest` is the tablet at its largest display size with 200% text.
 
 ```bash
 # Draw every screen and compare it with its fingerprint (CI runs this).
@@ -49,7 +58,7 @@ The script sets `APPFORKIDS_TEST_STARTERS=1`, empties the folder, then runs `./g
 - A failing test lists its layout and accessibility faults in words, for example `Button « Jouer » cuts off its text: needs 98 px of height, has 96` or `EditText is a 519×45 dp touch target, under 48 dp`. `verify` and `record` then fail too, and `record` leaves the file as it was, so recording can't hide a fault.
 - A pull request that changes the UI on purpose commits the new fingerprints. `record` also drops the lines of renamed and deleted states. When two branches change the same screen, the file conflicts: update from `main`, then record again.
 - On a pull request, CI comments with a link to a page showing before, after and difference for each screen the branch changes, whether or not `verify` passed. Reviewers open it and check that every change was intended. Forks and Dependabot get no comment: the job summary lists the screens and the run's artifacts hold the page.
-- "Before" is the commit the branch started from. CI takes its pictures from the `screenshots-<commit>` artifact that each push to `main` saves for 90 days, or draws that commit again.
+- "Before" is the commit the branch started from. CI takes its pictures from the `screenshots-<commit>` artifact that each push to `main` saves for 90 days, or draws that commit again, after downloading its recordings.
 - These tests add to the device checks and don't replace them. The emulator jobs stay, and the `testing` skill says when a change also needs the tablet.
 
 ## Game layout check

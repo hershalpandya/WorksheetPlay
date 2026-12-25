@@ -38,7 +38,8 @@ You can also follow these steps directly.
 3. Open the WorksheetPlay folder as a project in your coding assistant. Ask it to run
    the bundled app on your emulator:
 
-   > Build the Petits Pas preview with `./gradlew :app:assemblePetitsPasDebug`
+   > Download the recordings with `python3 scripts/audio_bundles.py pull` (`python` on Windows).
+   > Then build the Petits Pas preview with `./gradlew :app:assemblePetitsPasDebug`
    > on macOS or `.\gradlew.bat :app:assemblePetitsPasDebug` on Windows.
    > Install the preview APK from `app/build/outputs/apk/petitsPas/debug/` on my
    > running Android emulator and open it. Use the emulator's serial from
@@ -69,7 +70,8 @@ app/src/main/             # shared engine: Java code, layouts, clay art, symbols
 app/src/petitsPas/        # French flavor: everything that is specific to one app
 ├── res/values/strings.xml    # all of its on-screen text
 ├── assets/games/             # its games and catalogue.json
-├── assets/audio/             # its read-aloud clips
+├── assets/audio/             # its read-aloud clips: manifest.json; the MP3s are downloaded
+├── audio-bundles.json        # the release bundles that hold those MP3s
 ├── assets/classification-v*.json  # its approved subject/topic vocabularies
 └── starter-approvals.json    # approvals for the games bundled with a fresh install
 app/src/petitsPasDebug/   # the preview name, "Jeux pour enfants · Aperçu"
@@ -111,6 +113,15 @@ Use [uv](https://docs.astral.sh/uv/), JDK 17, Android SDK 37, and Node.js 20.17 
 ```bash
 uv sync
 npm ci
+```
+
+The recordings are not in git: they live in the repository's `recordings` release
+([ADR 0017](docs/adr/0017-keep-goldens-and-recordings-out-of-git.md)). Before building or testing,
+and again after a change to `audio-bundles.json` arrives, download them. It needs no GitHub account,
+and every checkout on the computer shares the downloads:
+
+```bash
+python3 scripts/audio_bundles.py pull
 ```
 
 `uv sync` creates `.venv` with the Python version in `.python-version` (3.14, as in CI) and the tools pinned in `uv.lock`, downloading a standalone Python on first use. The npm scripts and the hook call `uv run --locked`, so no venv needs activating, in any shell or worktree. Change a tool version in `pyproject.toml`, then run `uv lock`. The release tool itself needs only the standard library, so `python3 scripts/release.py` works with any Python 3.14 or newer.
