@@ -55,7 +55,7 @@ def require_family_signature(apk: Path, certificates: list[str]) -> None:
 
 def built_apps() -> list[AppProfile]:
     """Return the apps to publish: those Gradle builds, except the testOnly ones."""
-    return [app for app in load_registry().built_apps() if not app.test_only]
+    return [app for app in load_registry().user_apps() if app.folder.is_dir()]
 
 
 def parse_semver(tag: str) -> tuple[int, int, int] | None:
