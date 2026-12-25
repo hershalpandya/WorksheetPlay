@@ -292,6 +292,8 @@ def play_starter(driver: InstalledApp = DRIVER) -> None:
     driver.tap(first["answer"])
     driver.visible(first["correctFeedback"], absent=(driver.switch_child,))
     driver.tap(driver.ui.text("back_to_catalogue"))
+    # Back in a round that is still closing would only close it.
+    driver.visible(driver.switch_child)
     driver.press_back()
     driver.visible(driver.ui.text("who_plays"))
     driver.tap("Bob")
