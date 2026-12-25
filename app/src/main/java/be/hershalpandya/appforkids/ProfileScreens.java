@@ -34,9 +34,6 @@ final class ProfileScreens {
   private String selectedParentChildId;
   private final Set<String> expandedGames = new HashSet<>();
 
-  /** Off the chooser, on its way to the parents' area; named here so its words are kept. */
-  static final int PROFILES_NOTE = R.string.profiles_on_device;
-
   ProfileScreens(Context context, ScreenHost host, Views views, Dialogs dialogs) {
     this.context = context;
     this.host = host;

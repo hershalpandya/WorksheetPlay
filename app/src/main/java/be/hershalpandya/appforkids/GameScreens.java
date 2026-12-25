@@ -42,10 +42,10 @@ final class GameScreens {
     // The example takes the panel's spare height, so no empty band is left under it.
     if (roomy) {
       ((LinearLayout.LayoutParams) example.getLayoutParams()).weight = 1;
-      example.setGravity(Gravity.CENTER);
+      example.setGravity(Gravity.CENTER_VERTICAL);
     }
     TextView task = views.body(example, host.game().instructions);
-    if (larger) task.setTextSize(30);
+    if (larger) task.setTextSize(26);
     host.speakers().add(task, ClipKeys.instructions(host.game().id));
     TextView workedExample = views.heading(example, host.game().workedExample, larger ? 40 : 28);
     present(workedExample, host.game().workedExamplePresentation);
@@ -84,6 +84,8 @@ final class GameScreens {
   void renderRoundScreen(LinearLayout content, boolean fresh) {
     trail = new TrailView(context, views, pictures.get(Look.mascot(false)));
     views.add(content, trail, 0);
+    ((LinearLayout.LayoutParams) trail.getLayoutParams()).bottomMargin =
+        views.dp(views.roomy() ? 10 : 6);
     refreshTrail();
     if (host.game().type == GameDefinition.Type.MATCHING) {
       new MatchingBoard(context, host, views, this, content);
@@ -245,8 +247,12 @@ final class GameScreens {
 
   /** Taller answers where there is room; more than three words in a column need the height. */
   private void growChoice(Button button, boolean stacked, int count) {
-    if (!stacked) views.grow(button, 140);
-    else if (count <= 3) views.grow(button, 88);
+    if (!stacked) {
+      views.grow(button, 180);
+      if (views.roomy()) button.setTextSize(56);
+    } else if (count <= 3) {
+      views.grow(button, 80);
+    }
   }
 
   /** Words longer than a short number would break mid-word in a row of three (#96). */

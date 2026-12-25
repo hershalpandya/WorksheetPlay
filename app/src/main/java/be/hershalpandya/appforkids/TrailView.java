@@ -16,10 +16,12 @@ import android.view.View;
  */
 @SuppressLint("ViewConstructor") // Made in code only, never from XML.
 final class TrailView extends View {
-  private static final int HEIGHT_DP = 64;
-
   private final Views views;
   private final Bitmap snail;
+
+  /** Slimmer where every dp counts, so the last answers stay on the first screen. */
+  private final int heightDp;
+
   private final Look.Palette c = Look.COLORS;
   private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
   private final RectF place = new RectF();
@@ -30,7 +32,8 @@ final class TrailView extends View {
     super(context);
     this.views = views;
     this.snail = snail;
-    setBackground(views.outlined(c.surface(), c.edge(), HEIGHT_DP / 2, 2));
+    heightDp = views.roomy() ? 64 : 56;
+    setBackground(views.outlined(c.surface(), c.edge(), heightDp / 2, 2));
     setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
   }
 
@@ -51,13 +54,13 @@ final class TrailView extends View {
 
   @Override
   protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-    setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), views.dp(HEIGHT_DP));
+    setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), views.dp(heightDp));
   }
 
   @Override
   protected void onDraw(Canvas canvas) {
     float middle = getHeight() / 2f;
-    float size = views.dp(52);
+    float size = views.dp(heightDp - 12);
     float first = views.dp(12) + size / 2;
     float gap = (getWidth() - 2 * first) / steps;
     // Stones shrink in a long round, so they never touch.
@@ -92,6 +95,10 @@ final class TrailView extends View {
     }
     float tall = size * snail.getHeight() / snail.getWidth();
     place.set(x - size / 2, middle - tall / 2, x + size / 2, middle + tall / 2);
+    // The picture looks left; the path runs right, so the snail is turned to face where it goes.
+    canvas.save();
+    canvas.scale(-1, 1, x, middle);
     canvas.drawBitmap(snail, null, place, paint);
+    canvas.restore();
   }
 }

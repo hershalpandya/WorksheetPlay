@@ -110,7 +110,6 @@ final class SortingBoard {
       words.add(basketTiles[b]);
       basketContents[b] = new LinearLayout(context);
       basketContents[b].setOrientation(LinearLayout.VERTICAL);
-      basketContents[b].setBackground(views.rounded(c.task(), Look.RADIUS));
       basketContents[b].setPadding(views.dp(6), views.dp(6), views.dp(6), views.dp(6));
       // Room for two one-line cards: their padding and margins, then their text, which grows with
       // the text size. More cards scroll (#285).
@@ -217,6 +216,7 @@ final class SortingBoard {
       basketTiles[b].setFocusable(available);
       basketTiles[b].setBackgroundResource(R.drawable.sorting_basket);
       basketContents[b].removeAllViews();
+      basketContents[b].setBackground(null);
     }
     for (int i = 0; i < items.size(); i++) {
       if (!sorting.isDone(i)) continue;
@@ -228,6 +228,8 @@ final class SortingBoard {
       chip.setPadding(views.dp(12), views.dp(6), views.dp(12), views.dp(6));
       chip.setGravity(Gravity.CENTER);
       chip.setContentDescription(sortedLabel(i));
+      // An empty basket shows no tray, only the room for its cards.
+      basketContents[item.basket].setBackground(views.rounded(c.task(), Look.RADIUS));
       views.add(basketContents[item.basket], chip, 6);
     }
     String message = sorting.feedbackMessage();
