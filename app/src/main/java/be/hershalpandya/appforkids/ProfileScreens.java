@@ -11,6 +11,7 @@ import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.Space;
 import android.widget.Switch;
 import android.widget.TextView;
 import java.text.DateFormat;
@@ -33,6 +34,9 @@ final class ProfileScreens {
   private String selectedParentChildId;
   private final Set<String> expandedGames = new HashSet<>();
 
+  /** Off the chooser, on its way to the parents' area; named here so its words are kept. */
+  static final int PROFILES_NOTE = R.string.profiles_on_device;
+
   ProfileScreens(Context context, ScreenHost host, Views views, Dialogs dialogs) {
     this.context = context;
     this.host = host;
@@ -51,7 +55,6 @@ final class ProfileScreens {
   void renderChooser(LinearLayout content) {
     host.speakers()
         .add(views.title(content, context.getString(R.string.who_plays), 42), "who-plays");
-    views.body(content, context.getString(R.string.profiles_on_device));
     if (host.localData().profilesDamaged()) {
       views.body(content, context.getString(R.string.profiles_unreadable));
       views.button(
@@ -81,16 +84,7 @@ final class ProfileScreens {
           .add(
               views.body(content, context.getString(R.string.ask_parent_to_add_child)),
               "ask-parent-to-add-child");
-    for (LocalData.Child child : host.localData().children()) {
-      views.button(
-          content,
-          child.name,
-          30,
-          true,
-          Avatars.path(child.avatar),
-          R.drawable.symbol_child,
-          () -> host.chooseChild(child));
-    }
+    childTiles(content, host.localData().children());
     host.speakers()
         .add(
             views.button(
@@ -101,6 +95,59 @@ final class ProfileScreens {
                 () -> dialogs.parentCheck(this::addChild)),
             "add-child");
     host.speakers().add(parentsButton(content), "parents-area");
+  }
+
+  /** The children as large avatar tiles, so a child finds theirs by the picture. */
+  private void childTiles(LinearLayout content, List<LocalData.Child> children) {
+    if (children.isEmpty()) return;
+    boolean wide = views.wideScreen();
+    boolean large = views.largeText();
+    int picture = wide ? 140 : 96;
+    int gap = views.dp(16);
+    List<Button> tiles = new ArrayList<>();
+    for (LocalData.Child child : children) {
+      Button tile = views.makeButton(child.name, 26, true, () -> host.chooseChild(child));
+      tile.setTypeface(views.displayFace());
+      tile.setCompoundDrawablesRelative(
+          null,
+          views.disc(Avatars.path(child.avatar), R.drawable.symbol_child, picture),
+          null,
+          null);
+      tile.setCompoundDrawablePadding(views.dp(8));
+      tile.setPadding(views.dp(10), views.dp(16), views.dp(10), views.dp(12 + Look.DEPTH));
+      tiles.add(tile);
+    }
+    // Fewer columns, then smaller words, until no name has to break inside a word.
+    int screen = context.getResources().getConfiguration().screenWidthDp;
+    int available = views.dp(Math.min(screen, 720) - 40);
+    int columns = wide && !large ? 3 : !wide && large ? 1 : 2;
+    float longest = 0;
+    for (Button tile : tiles) longest = Math.max(longest, Views.longestWord(tile));
+    while (columns > 1 && longest > textWidth(available, columns, gap)) columns--;
+    for (Button tile : tiles) Views.fitWords(tile, textWidth(available, columns, gap));
+    LinearLayout row = null;
+    for (int i = 0; i < tiles.size(); i++) {
+      if (i % columns == 0) {
+        row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setBaselineAligned(false);
+        views.add(content, row, 14);
+      }
+      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -1, 1);
+      if (i % columns > 0) params.setMarginStart(gap);
+      row.addView(tiles.get(i), params);
+    }
+    // A short last row keeps its tiles the same width as the others.
+    for (int i = tiles.size(); i % columns != 0; i++) {
+      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -1, 1);
+      params.setMarginStart(gap);
+      row.addView(new Space(context), params);
+    }
+  }
+
+  private float textWidth(int available, int columns, int gap) {
+    // Less the tile's side padding and a little for rounding.
+    return (available - gap * (columns - 1)) / (float) columns - views.dp(24);
   }
 
   void renderParents(LinearLayout content) {

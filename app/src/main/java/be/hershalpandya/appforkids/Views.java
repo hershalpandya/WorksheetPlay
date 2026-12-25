@@ -12,6 +12,7 @@ import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -215,6 +216,58 @@ final class Views {
     card.setPadding(dp(18), dp(12), dp(18), dp(18));
     add(parent, card, 14);
     return card;
+  }
+
+  /** A plate behind words on a wide page, where the backdrop's scenery reaches them (#210). */
+  void plate(View view) {
+    view.setBackground(rounded(c.surface(), 12));
+    view.setPadding(dp(12), dp(4), dp(12), dp(4));
+  }
+
+  /** A card laid out in a grid on the backdrop, so it keeps the outline a card there has (R2). */
+  LinearLayout gridCard(LinearLayout row, int color) {
+    LinearLayout card = card(row, color);
+    card.setBackground(outlined(color, c.edge(), Look.RADIUS + 4, 2));
+    return card;
+  }
+
+  /** Whether text is enlarged enough that rows stack and grids lose a column. */
+  boolean largeText() {
+    return activity.getResources().getConfiguration().fontScale >= LARGE_TEXT;
+  }
+
+  /** The width of the longest word, in pixels; a hyphenated name counts as one. */
+  static float longestWord(TextView view) {
+    float longest = 0;
+    for (String word : view.getText().toString().split("\\s+")) {
+      longest = Math.max(longest, view.getPaint().measureText(word));
+    }
+    return longest;
+  }
+
+  /** Shrinks words wider than {@code room} pixels, so a long name never breaks inside one. */
+  static void fitWords(TextView view, float room) {
+    float word = longestWord(view);
+    if (word <= room) return;
+    // A little extra: small text does not narrow exactly in step with its size.
+    view.setTextSize(TypedValue.COMPLEX_UNIT_PX, view.getTextSize() * room / word * 0.95f);
+  }
+
+  /** A picture on a white disc, {@code size} dp square, for the top of a tile. */
+  Drawable disc(String picturePath, int fallbackSymbol, int size) {
+    GradientDrawable disc = new GradientDrawable();
+    disc.setShape(GradientDrawable.OVAL);
+    disc.setColor(Color.WHITE);
+    android.graphics.Bitmap bitmap = picturePath == null ? null : pictures.get(picturePath);
+    Drawable picture =
+        bitmap == null
+            ? activity.getDrawable(fallbackSymbol)
+            : new BitmapDrawable(activity.getResources(), bitmap);
+    LayerDrawable badge = new LayerDrawable(new Drawable[] {disc, picture});
+    int inset = dp(size / 14);
+    badge.setLayerInset(1, inset, inset, inset, inset);
+    badge.setBounds(0, 0, dp(size), dp(size));
+    return badge;
   }
 
   /** A decorative picture from {@code assets/art}, or null when it is not bundled. */
