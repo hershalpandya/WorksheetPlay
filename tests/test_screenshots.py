@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
@@ -46,7 +46,7 @@ class Gradle:
 
     def __call__(self, command: list[str], **options: Any) -> subprocess.CompletedProcess[bytes]:
         self.environment = options["env"]
-        draw(options["cwd"] / screenshots.RENDERS, **self.pictures)
+        draw(options["cwd"] / screenshots.PARTS / "testDebug", **self.pictures)
         return subprocess.CompletedProcess(command, self.returncode)
 
 
@@ -132,6 +132,24 @@ class VerifyAndRecordTest(Folder):
             self.assertFalse((self.root / screenshots.COMPLETE).exists())
         with self.assertRaises(screenshots.ScreenshotError):
             screenshots.verify(self.root, Gradle({"a": png()}, returncode=1))
+
+    def test_a_folder_that_cannot_be_emptied_stops_the_run(self) -> None:
+        renders = self.root / screenshots.RENDERS
+        renders.parent.mkdir(parents=True)
+        renders.write_text("not a folder")
+        gradle = Gradle({"a": png()})
+        with self.assertRaisesRegex(screenshots.ScreenshotError, "Cannot empty"):
+            screenshots.render(self.root, gradle)
+        self.assertEqual({}, gradle.environment)
+
+    def test_a_screen_drawn_by_two_test_tasks_fails(self) -> None:
+        def two_tasks(command: list[str], **options: Any) -> subprocess.CompletedProcess[bytes]:
+            for task in ("testCoverage", "testDebug"):
+                draw(options["cwd"] / screenshots.PARTS / task, a=png())
+            return subprocess.CompletedProcess(command, 0)
+
+        with self.assertRaisesRegex(screenshots.ScreenshotError, "Two test tasks draw a"):
+            screenshots.verify(self.root, two_tasks)
 
 
 class ChangedScreensTest(unittest.TestCase):
@@ -242,23 +260,53 @@ class GitTest(Folder):
         screenshots.pr_report(self.root, base, base, report, "owner/name")
         self.assertFalse(report.exists())
 
-    def test_an_old_commit_can_be_rendered_again(self) -> None:
+    def old_commit(self, **recorded: str) -> str:
+        """A commit whose tests draw « a » and « b » and then fail, with this fingerprint file."""
         script = self.root / "scripts/screenshots.py"
         script.parent.mkdir()
         script.write_text(
             "from pathlib import Path\n"
             f"folder = Path({screenshots.RENDERS!r})\n"
             "folder.mkdir(parents=True)\n"
-            "(folder / 'a.png').write_bytes(b'drawn then')\n"
+            f"(folder / 'a.png').write_bytes({png()!r})\n"
+            f"(folder / 'b.png').write_bytes({png()!r})\n"
+            "raise SystemExit(1)\n"
         )
-        base = self.commit()
+        file = self.root / screenshots.FINGERPRINTS
+        file.parent.mkdir(parents=True)
+        file.write_text(screenshots.format_fingerprints(recorded))
+        commit = self.commit()
         script.write_text("raise SystemExit('today')\n")
         self.commit()
+        return commit
+
+    def test_a_render_again_keeps_only_what_that_commit_recorded(self) -> None:
+        wanted = {"a": screenshots.fingerprint(png()), "b": "0" * 64, "c": "0" * 64}
+        base = self.old_commit(**wanted)
         before = self.root / "build/before"
         before.mkdir(parents=True)
-        screenshots.pictures_from_render(self.root, base, ["a"], before)
-        self.assertEqual(b"drawn then", (before / "a.png").read_bytes())
+        unusable = screenshots.pictures_from_render(self.root, base, wanted, before)
+        self.assertEqual(["b", "c"], unusable)
+        self.assertEqual(["a.png"], [path.name for path in before.iterdir()])
         self.assertEqual(1, len(self.git("worktree", "list").splitlines()))
+
+    def test_without_a_usable_artifact_the_commit_is_rendered_again(self) -> None:
+        wanted = {"a": screenshots.fingerprint(png())}
+        base = self.old_commit(**wanted)
+        before = self.root / "build/before"
+        before.mkdir(parents=True)
+
+        def api(endpoint: str) -> bytes:
+            if endpoint.endswith("/zip"):
+                return b"not a zip"
+            return json.dumps({"artifacts": [{"id": 1, "expired": False}]}).encode()
+
+        with redirect_stderr(io.StringIO()):
+            unusable = screenshots.before_pictures(
+                self.root, base, wanted, before, "owner/name", api
+            )
+        self.assertEqual([], unusable)
+        self.assertEqual(png(), (before / "a.png").read_bytes())
 
 
 class ArtifactTest(Folder):
@@ -285,6 +333,14 @@ class ArtifactTest(Folder):
         self.assertFalse((self.root / "a.png").exists())
         self.assertTrue(self.fetch((png(), False), (png(BLACK), False)))
         self.assertEqual(png(), (self.root / "a.png").read_bytes())
+
+    def test_an_unreadable_artifact_gives_way_to_the_next(self) -> None:
+        # The newest is tried first: not a picture, then a cut-off one, then the good one.
+        with redirect_stderr(io.StringIO()):
+            self.assertTrue(
+                self.fetch((png(), False), (png()[:40], False), (b"not a picture", False))
+            )
+            self.assertFalse(self.fetch((b"not a picture", False)))
 
 
 if __name__ == "__main__":

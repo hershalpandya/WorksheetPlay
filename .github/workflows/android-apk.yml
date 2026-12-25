@@ -368,7 +368,7 @@ jobs:
             # The names come from the pull request's build: only plain file names are shown.
             names=$(tr ' ' '\n' <<< "$NAMES" | grep -Ex '[A-Za-z0-9._-]+' || true)
             text="Screens this pull request changes: $(wc -l <<< "$names" | tr -d ' ')."
-            if [[ -n $REPORT_URL ]]; then
+            if [[ $REPORT_URL == "https://github.com/$GITHUB_REPOSITORY/"* ]]; then
               text+=$'\n\n'"[Open the before, after and difference pictures]($REPORT_URL)"
             else
               text+=$'\n\nThe picture report could not be made; see the run.'
