@@ -19,6 +19,7 @@ import gemini_speech  # noqa: E402
 import languages  # noqa: E402
 import read_aloud  # noqa: E402
 from app_strings import AppStrings  # noqa: E402
+from heard_clips import FILE_NAME, LANGUAGE_CHECK, HeardClips  # noqa: E402
 from jsonio import DataError  # noqa: E402
 from language_packs.en import INDIAN_ENGLISH  # noqa: E402
 from release import context_for, package_catalogue, receipt  # noqa: E402
@@ -74,7 +75,8 @@ class SecondAppTest(unittest.TestCase):
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name)
+        # The real path, as macOS names a link and the audio check would not see an app's folder.
+        self.root = Path(temporary.name).resolve()
         self.registry_file = self.root / "apps.json"
         data = json.loads(app_registry.REGISTRY.read_text(encoding="utf-8"))
         data["apps"].append(
@@ -148,6 +150,13 @@ class SecondAppTest(unittest.TestCase):
         }
         clip = {"text": GAME["title"], "settings": settings, "approval": approval}
         write(audio / "manifest.json", {"required": {}, "clips": {CLIP: clip}})
+        hearing = {
+            "sha256": approval["sha256"],
+            "transcript": GAME["title"],
+            "language": heard,
+            "date": "2026-12-14",
+        }
+        HeardClips(self.app.folder / FILE_NAME).save(LANGUAGE_CHECK, {CLIP: hearing})
 
     def test_its_voice_typography_and_plurals_are_english(self) -> None:
         self.write_app()
