@@ -34,6 +34,15 @@ final class TrailView extends View {
     setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
   }
 
+  /** Stones walked so far, and in all. */
+  int done() {
+    return done;
+  }
+
+  int steps() {
+    return steps;
+  }
+
   void show(Round round) {
     done = round.answeredCount();
     steps = Math.max(1, round.itemCount());

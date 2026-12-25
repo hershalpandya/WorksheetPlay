@@ -64,6 +64,10 @@ public final class MatchingBoardTest {
     assertNotNull("No feedback « " + message + " » on screen", text);
     for (View view = text; view != null; view = (View) view.getParent()) {
       Drawable background = view.getBackground();
+      // A flat card is one shape; a tile standing up from the page is layers.
+      if (background instanceof GradientDrawable) {
+        return ((GradientDrawable) background).getColor().getDefaultColor();
+      }
       if (background instanceof LayerDrawable) {
         LayerDrawable layers = (LayerDrawable) background;
         Drawable top = layers.getDrawable(layers.getNumberOfLayers() - 1);

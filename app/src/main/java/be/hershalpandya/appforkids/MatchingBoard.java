@@ -66,6 +66,7 @@ final class MatchingBoard {
       int leftIndex = i;
       GameDefinition.Pair leftPair = boardRound.pairs().get(leftIndex);
       leftTiles[leftIndex] = views.makeButton(leftPair.left, 28, false, () -> select(leftIndex));
+      views.grow(leftTiles[leftIndex], 80);
       views.add(left, leftTiles[leftIndex], 8);
       gameScreens.presentTile(leftTiles[leftIndex], leftPair.left, leftPair.presentation("left"));
 
@@ -74,6 +75,7 @@ final class MatchingBoard {
       GameDefinition.Pair rightPair = boardRound.pairs().get(rightIndex);
       rightTiles[rightIndex] =
           views.makeButton(rightPair.right, 28, false, () -> match(rightIndex));
+      views.grow(rightTiles[rightIndex], 80);
       views.add(right, rightTiles[rightIndex], 8);
       gameScreens.presentTile(
           rightTiles[rightIndex], rightPair.right, rightPair.presentation("right"));
@@ -85,6 +87,8 @@ final class MatchingBoard {
     feedback = views.body(feedbackCard, "");
     BoardChrome.registerFeedbackSpeaker(host, boardRound, feedback);
     finish = BoardChrome.addFinishButton(context, host, views, status);
+    // The way out sits at the panel's end, well away from the words.
+    if (views.roomy()) views.spacer(status);
     BoardChrome.addCatalogueButton(context, host, views, status);
     refresh();
   }

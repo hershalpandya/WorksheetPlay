@@ -38,7 +38,6 @@ public final class SortingBoardTest {
     JSONObject seven = draft.getJSONArray("items").getJSONObject(1);
     AppScreens app = preview(draft);
     assertTrue(app.hasText("Touche une carte, puis son panier."));
-    assertTrue(app.hasText("1. Touche une carte. 2. Touche son panier."));
     assertTrue(app.hasText("Cartes rangées : 0 sur 4"));
 
     app.tap("7");

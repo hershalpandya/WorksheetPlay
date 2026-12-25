@@ -189,7 +189,6 @@
         <item quantity="one">Dit kaartje: %1$d punt · Score: %2$d/%3$d</item>
         <item quantity="other">Dit kaartje: %1$d punten · Score: %2$d/%3$d</item>
     </plurals>
-    <string name="sort_steps">1. Tik op een kaartje. 2. Tik op de mand.</string>
     <string name="pick_item">Tik op een kaartje en dan op zijn mand.</string>
     <string name="chosen_item">Gekozen kaartje: %1$s</string>
     <string name="sorted_item">%1$s, in de mand %2$s</string>
