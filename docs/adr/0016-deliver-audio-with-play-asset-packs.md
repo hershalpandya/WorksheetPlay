@@ -9,19 +9,21 @@ audio ships inside it. Families who install from Google Play will get the audio 
 [on-demand asset packs](https://developer.android.com/guide/playcore/asset-delivery), one per game,
 downloaded when the game is first opened. [Issue #335](https://github.com/hershalpandya/WorksheetPlay/issues/335)
 
-This amends [ADR 0010](0010-publish-signed-apks.md), which gives families one APK with everything
-inside, and the "bundled in the APK" part of
+This amends [ADR 0010](0010-publish-signed-apks.md), which publishes only APKs, on GitHub, and the "bundled in the APK" part of
 [ADR 0012](0012-speech-language-is-a-parameter.md). ADR 0012's checks on each clip stay.
 
 ## Decision
 
-1. **The base app keeps** the interface sounds, all game titles and one starter game for each year
-   from P1 to P4. The default starters are `compter-les-etoiles`, `genre-1-un-ou-une`,
-   `les-mots-de-meme-sens` and `conjugaison-2-le-futur`. It is expected to be about 58 MB.
-2. **The device keeps about 10 recently played games.** The least recently played are removed.
+1. **The base app keeps** the interface sounds, all game titles and one **built-in game** for each
+   year from P1 to P4, whose audio is always on the device: `compter-les-etoiles`, `genre-1-un-ou-une`,
+   `les-mots-de-meme-sens` and `conjugaison-2-le-futur`. The base app is expected to be about 58 MB.
+2. **The device keeps about 10 recently played games.** The least recently played are removed,
+   never the open game or a built-in game. A game's pack also holds the audio its archived revisions
+   need, so a saved place still resumes after the pack is downloaded again.
 3. **The existing family key is the Play app signing key,** so installed apps can update without
    losing progress. It is chosen in Play Console instead of Google's default. Google allows a
    [change only before an open testing or production release](https://support.google.com/googleplay/android-developer/answer/9842756).
+   Whether uploads use a separate upload key is still open ([#206](https://github.com/hershalpandya/WorksheetPlay/issues/206)).
 4. **The GitHub APK still holds all the audio,** because asset packs work only for installs from
    Google Play.
 
@@ -40,5 +42,5 @@ families' IP addresses.
   whose sound is not on the device and can't be downloaded.
 - The key that CI uses for the GitHub APKs is also the Play app signing key. ADR 0010 notes that
   anyone who can change `main` or push a `v*` tag can use it.
-- The permissions that Google's asset delivery library adds, and what Google Play handles during a
+- Any permission that Google's asset delivery library adds, and what Google Play handles during a
   download, have to be checked and reflected in the privacy text.

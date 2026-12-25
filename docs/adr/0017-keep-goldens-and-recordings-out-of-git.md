@@ -10,7 +10,8 @@ stored in git any more, and CI must still check both.
 [Issue #335](https://github.com/hershalpandya/WorksheetPlay/issues/335)
 
 This amends [ADR 0003](0003-jvm-screenshot-tests.md), which keeps golden images in git. What its
-tests cover does not change.
+tests cover does not change. It also amends [ADR 0010](0010-publish-signed-apks.md), which retains
+only APK releases: the recordings release is kept too.
 
 ## Goldens
 
@@ -30,7 +31,9 @@ tolerance; a fingerprint does not.
 
 The audio masters go in GitHub Releases of this repository: one bundle per game and one for shared
 sounds. A bundle's file name contains its fingerprint, and a bundle is never overwritten or
-deleted, so older commits still build. A lock file in git lists each bundle and its SHA-256; the
+deleted, so older commits still build. The one exception is a recording whose text must be withdrawn
+([content provenance](../content-provenance.md#later-rewrites)): the owner decides whether to delete
+its bundle, and older commits that name it then no longer build with audio. A lock file in git lists each bundle and its SHA-256; the
 text manifest and approval records stay in git too. The release is a pre-release whose tag does not
 start with `v`, so versioned releases and release notes ignore it. It is kept alongside the APK
 releases of [ADR 0010](0010-publish-signed-apks.md).
@@ -51,8 +54,9 @@ rewritten, because that changes commit IDs and breaks open branches; it needs it
 
 ## Consequences
 
-- A build that needs audio first has to download it, so it needs a network connection once. CI
-  caches the bundles.
+- A build that needs audio first has to download it, so it needs a network connection whenever
+  a bundle is new or changed. Worktrees share one download folder per computer, and CI caches the
+  bundles.
 - A new game uploads its bundle before its pull request.
 - A release holds up to 1,000 files. A second release is added when the first gets close.
 - The history stays at its present size until a rewrite is approved.

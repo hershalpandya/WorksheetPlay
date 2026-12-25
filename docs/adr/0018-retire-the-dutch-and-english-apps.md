@@ -26,5 +26,7 @@ new on-screen string still needs Dutch and English text.
 
 ## Consequences
 
+- Until the folders are removed, the freeze in ADR 0015 still holds: make no new games, ports,
+  rewrites, pictures or recordings for either app.
 - Once removed, shared changes no longer need Dutch or English text.
 - The test app, not two shipped apps, is what shows the engine is not tied to French.

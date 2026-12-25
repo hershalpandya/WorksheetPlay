@@ -6,6 +6,8 @@ status: accepted
 
 [ADR 0016](0016-deliver-audio-with-play-asset-packs.md) amends this: families are also to get the app
 from Google Play, with game audio in asset packs.
+[ADR 0017](0017-keep-goldens-and-recordings-out-of-git.md) also keeps a release for the audio
+recordings.
 
 Signing by hand on the Mac meant an update waited for someone to build it. CI now builds every
 app with the family key and publishes the APKs ([#105](https://github.com/hershalpandya/AppForKids/issues/105)).
