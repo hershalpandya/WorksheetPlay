@@ -8,6 +8,9 @@ AppForKids is meant to build several apps (Petits Pas, Kleine Stapjes, Little St
 other people make) that share one engine. Each app has its own language, grades, games and
 read-aloud clips.
 
+[ADR 0018](0018-retire-the-dutch-and-english-apps.md) has since retired Kleine Stapjes and Little
+Steps; this decision stands.
+
 Keep one Android project. Build each app as a product flavor generated from the registry, named
 after its app ID in camelCase. Put everything specific to an app in its flavor folder,
 `app/src/<flavor>/`: all on-screen text in `res/values/strings.xml`, and its games, audio,

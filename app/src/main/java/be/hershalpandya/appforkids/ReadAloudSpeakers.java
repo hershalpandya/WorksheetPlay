@@ -26,7 +26,9 @@ import java.util.Map;
  * layout nor the focus.
  *
  * <p>In P3 and later games each 🔊 waits {@link #READING_DELAY_MS} before it can be tapped, so the
- * child tries to read first (#124). A ring around the dimmed 🔊 fills while it waits (#191).
+ * child tries to read first (#124). A ring around the dimmed 🔊 fills while it waits (#191). The 🔊
+ * of the message after an answer does not wait while that message is also read by itself, so the
+ * child can replay it (the parent, 25 December 2026, #339).
  */
 final class ReadAloudSpeakers {
   private static final long READING_DELAY_MS = 15_000;
@@ -57,6 +59,7 @@ final class ReadAloudSpeakers {
     final Placement placement;
     View speaker;
     WaitRing waitRing;
+    boolean feedback;
 
     Spoken(TextView view, CurrentClips currentClips, Placement placement) {
       this.view = view;
@@ -91,6 +94,7 @@ final class ReadAloudSpeakers {
   private Map<List<Clip>, Long> availableAt = Map.of();
   private Map<List<Clip>, Long> pausedRemaining = Map.of();
   private boolean delaySpeakers;
+  private boolean readsFeedback;
   private boolean paused;
   private View marked;
   private Drawable mark;
@@ -115,14 +119,24 @@ final class ReadAloudSpeakers {
   }
 
   void add(TextView view, CurrentClip currentClip, Placement placement) {
-    spoken.add(
-        new Spoken(
-            view,
-            () -> {
-              Clip clip = currentClip.get();
-              return clip == null ? null : List.of(clip);
-            },
-            placement));
+    spoken.add(single(view, currentClip, placement));
+  }
+
+  /** The message after an answer: its 🔊 does not wait while the app also reads it by itself. */
+  void addFeedback(TextView view, CurrentClip currentClip) {
+    Spoken message = single(view, currentClip, placement);
+    message.feedback = true;
+    spoken.add(message);
+  }
+
+  private Spoken single(TextView view, CurrentClip currentClip, Placement placement) {
+    return new Spoken(
+        view,
+        () -> {
+          Clip clip = currentClip.get();
+          return clip == null ? null : List.of(clip);
+        },
+        placement);
   }
 
   /** Reads {@code view} as {@code clips} in turn; the 🔊 shows only if every clip is approved. */
@@ -144,8 +158,9 @@ final class ReadAloudSpeakers {
     spoken.clear();
   }
 
-  void startScreen(boolean delaySpeakers) {
+  void startScreen(boolean delaySpeakers, boolean readsFeedback) {
     this.delaySpeakers = delaySpeakers;
+    this.readsFeedback = readsFeedback;
     availableAt = Map.of();
     pausedRemaining = Map.of();
   }
@@ -209,7 +224,7 @@ final class ReadAloudSpeakers {
       if (playable) {
         Long existingDeadline = availableAt.get(clips);
         long deadline = now;
-        if (delaySpeakers) {
+        if (delaySpeakers && !(text.feedback && readsFeedback)) {
           deadline = existingDeadline == null ? now + READING_DELAY_MS : existingDeadline;
         }
         visible.put(clips, deadline);

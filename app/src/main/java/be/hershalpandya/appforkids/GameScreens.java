@@ -490,7 +490,14 @@ final class GameScreens {
       GamePresentation presentation,
       boolean announceFeedback) {
     if (message != null) {
-      present(views.body(feedbackCard(content, correct), message), presentation);
+      TextView text = views.body(feedbackCard(content, correct), message);
+      if (presentation.symbol() != 0) views.setSymbol(text, presentation.symbol());
+      if (presentation.clip() != null) {
+        host.speakers()
+            .addFeedback(
+                text,
+                () -> new ReadAloudPlayer.Clip(presentation.clip(), text.getText().toString()));
+      }
       if (announceFeedback) {
         host.announce(message);
       }

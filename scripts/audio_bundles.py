@@ -10,8 +10,8 @@ assets/audio/ on each computer, ignored by git. See docs/adr/0017.
   check   without a network: the clips on disk are exactly those of the manifest and the lock
   count   with `gh`: how many files the release holds, warning when it is nearly full
 
-pull and check take every app unless --app or APPFORKIDS_APP names one. An app without
-recordings needs no lock file.
+pull and check take every app that someone uses, unless --app or APPFORKIDS_APP names one. An
+app without recordings needs no lock file.
 
 Bundles are downloaded once per computer, into $APPFORKIDS_RECORDINGS_DIR (default
 ~/.cache/appforkids/recordings). Downloading needs no token; push uploads with `gh`.
@@ -689,7 +689,9 @@ def main(arguments: list[str] | None = None) -> int:
         if options.command == "push":
             push(registry().app(named or default_app_id()), GitHubRelease())
             return 0
-        for app in [registry().app(named)] if named else registry().built_apps():
+        # A testOnly app never has recordings to publish or audit.
+        every = [app for app in registry().user_apps() if app.folder.is_dir()]
+        for app in [registry().app(named)] if named else every:
             if options.command == "pull":
                 pull(app)
             else:

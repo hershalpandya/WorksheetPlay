@@ -100,6 +100,7 @@ class AppRegistryTest(unittest.TestCase):
 
     def test_only_the_test_app_is_test_only(self) -> None:
         self.assertEqual([app.id for app in registry().apps if app.test_only], ["proef-app"])
+        self.assertEqual([app.id for app in registry().user_apps()], ["petits-pas"])
         # Petits Pas's JSON must not gain a field: it is part of what intake reports.
         self.assertNotIn("testOnly", registry().app("petits-pas").to_json())
         self.assertIs(registry().app("proef-app").to_json()["testOnly"], True)
@@ -117,6 +118,21 @@ class AppRegistryTest(unittest.TestCase):
                 path.write_text(json.dumps(data), encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, message):
                     load_registry(path)
+
+    def test_a_test_only_app_needs_no_code_of_its_own(self) -> None:
+        for app in registry().apps:
+            if not app.test_only:
+                continue
+            # main, debug and test source sets: proefApp, proefAppDebug, testProefApp, and so on.
+            folders = [
+                folder
+                for folder in APP_SOURCES.iterdir()
+                if app.flavor.casefold() in folder.name.casefold()
+            ]
+            self.assertIn(app.folder, folders)
+            with self.subTest(app=app.id):
+                code = [p for f in folders for p in f.rglob("*") if p.suffix in (".java", ".kt")]
+                self.assertEqual(code, [])
 
     def test_built_apps_are_those_with_a_flavor_source_folder(self) -> None:
         self.assertEqual(

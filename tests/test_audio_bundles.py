@@ -794,7 +794,7 @@ class MainTest(BundleTestCase):
         unnamed = patch.dict(os.environ, {"APPFORKIDS_APP": ""})
         with unnamed, registry as found, redirect_stderr(errors):
             found.return_value.app.return_value = self.app
-            found.return_value.built_apps.return_value = [self.app]
+            found.return_value.user_apps.return_value = [self.app]
             return audio_bundles.main(list(arguments)), errors.getvalue()
 
     def test_commands(self) -> None:

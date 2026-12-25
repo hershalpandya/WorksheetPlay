@@ -44,8 +44,9 @@ def resolve_intake(request: object, registry: Path = REGISTRY) -> dict[str, Any]
             return None
         return value.strip()
 
-    # A testOnly app can be named, but is never offered to a parent.
-    available_apps = [app.name for app in apps.drafting_apps() if not app.test_only]
+    # A testOnly app can be named, but none of its values is offered to a parent.
+    offered = apps.user_apps()
+    available_apps = [app.name for app in offered if app.draft_grades]
     target_text = field("targetApp", available_apps)
     app: AppProfile | None = None
     if target_text is not None:
@@ -63,7 +64,7 @@ def resolve_intake(request: object, registry: Path = REGISTRY) -> dict[str, Any]
                 )
 
     source_options = sorted(
-        {r.source_language for r in apps.enabled_routes() if not apps.app(r.app).test_only}
+        {r.source_language for app in offered for r in apps.enabled_routes(app.id)}
     )
     source_text = field("sourceLanguage", source_options)
     source = None if source_text is None else source_language(source_text)
@@ -78,9 +79,7 @@ def resolve_intake(request: object, registry: Path = REGISTRY) -> dict[str, Any]
     grade_options = (
         list(app.draft_grades)
         if app is not None
-        else sorted(
-            {grade for item in apps.apps if not item.test_only for grade in item.draft_grades}
-        )
+        else sorted({grade for item in offered for grade in item.draft_grades})
     )
     grade_text = field("grade", grade_options)
     grade = None

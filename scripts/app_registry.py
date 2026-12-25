@@ -171,6 +171,11 @@ class Registry:
     def find_apps(self, text: str) -> list[AppProfile]:
         return [app for app in self.apps if app.is_named(text)]
 
+    def user_apps(self) -> list[AppProfile]:
+        """Apps that someone uses: all but the testOnly ones, which are never published,
+        offered to a parent or audited for recordings."""
+        return [app for app in self.apps if not app.test_only]
+
     def built_apps(self) -> list[AppProfile]:
         """Apps whose flavor source folder exists: the only ones app/build.gradle builds."""
         return [app for app in self.apps if app.folder.is_dir()]

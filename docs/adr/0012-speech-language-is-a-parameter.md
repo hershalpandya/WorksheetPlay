@@ -14,6 +14,8 @@ the French-prompted transcript check accepted English-pronounced clips (« elles
 
 [ADR 0016](0016-deliver-audio-with-play-asset-packs.md) amends the "bundled into each app's APK" part:
 in the Google Play version, most game audio is to arrive in asset packs.
+[ADR 0018](0018-retire-the-dutch-and-english-apps.md) has since retired _Kleine Stapjes_ and
+_Little Steps_; this decision stands for any language.
 
 ## Decision
 

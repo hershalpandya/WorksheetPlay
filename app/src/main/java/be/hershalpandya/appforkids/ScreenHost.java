@@ -88,7 +88,7 @@ interface ScreenHost {
   /** Goes back from a reviewed question to the question in play. */
   void endReview();
 
-  /** Reads a retry hint aloud by itself; a right answer stays quiet. */
+  /** Reads the message after an answer aloud by itself, right or wrong. */
   void readAnswer(boolean correct, int itemIndex, String feedback, GamePresentation presentation);
 
   /** The round a saved place resumes, from the archived revision it was played on if needed. */
