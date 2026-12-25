@@ -8,7 +8,7 @@ dependencies = []
 [dependency-groups]
 dev = [
     "ruff==0.17.8",
-    "mypy==2.4.1",
+    "mypy==2.5.0",
     "coverage==7.18.0",
     # Only scripts/game_art.py, which the maintainer runs to draw pictures.
     "pillow==13.0.0",
