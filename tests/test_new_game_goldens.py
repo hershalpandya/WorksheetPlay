@@ -26,7 +26,7 @@ import app_registry
 import release
 import screenshots
 
-NEW = "jeu-d-essai"
+NEW = "jeu-ajoute-par-le-test"
 
 
 @contextmanager
