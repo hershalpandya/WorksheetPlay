@@ -25,7 +25,10 @@ tolerance; a fingerprint does not.
 - **Any difference:** keep Roborazzi's image comparison. Each golden set is stored in GitHub
   Releases, and a lock file in the branch names the set it uses.
 
-**Result:** not measured yet. Step 1 of issue #335 records it here before any golden is removed.
+**Result:** all identical, so git keeps fingerprints. On 25 December 2026 all 177 goldens were recorded
+twice on the maintainer's Intel Mac and twice on the `ubuntu-24.04` runner
+([run](https://github.com/hershalpandya/WorksheetPlay/actions/runs/51815582566)); every pixel matched. Both
+machines are x86-64. An Apple Silicon Mac has not been measured.
 
 ## Recordings
 
