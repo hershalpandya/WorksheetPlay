@@ -290,6 +290,38 @@ class GitTest(Folder):
         self.assertEqual(["a.png"], [path.name for path in before.iterdir()])
         self.assertEqual(1, len(self.git("worktree", "list").splitlines()))
 
+    def locked_commit(self, pull_exit: int) -> str:
+        """A commit that keeps its recordings in bundles, and can draw « a » only once pulled."""
+        scripts = self.root / "scripts"
+        scripts.mkdir()
+        (scripts / "audio_bundles.py").write_text(
+            f"from pathlib import Path\nPath('pulled').touch()\nraise SystemExit({pull_exit})\n"
+        )
+        (scripts / "screenshots.py").write_text(
+            "from pathlib import Path\n"
+            "assert Path('pulled').exists()\n"
+            f"folder = Path({screenshots.RENDERS!r})\n"
+            "folder.mkdir(parents=True)\n"
+            f"(folder / 'a.png').write_bytes({png()!r})\n"
+        )
+        lock = self.root / "app/src/petitsPas/audio-bundles.json"
+        lock.parent.mkdir(parents=True)
+        lock.write_text("{}")
+        return self.commit()
+
+    def test_a_render_again_downloads_the_recordings_of_a_locked_commit(self) -> None:
+        wanted = {"a": screenshots.fingerprint(png())}
+        base = self.locked_commit(0)
+        before = self.root / "build/before"
+        before.mkdir(parents=True)
+        self.assertEqual([], screenshots.pictures_from_render(self.root, base, wanted, before))
+
+    def test_a_render_again_stops_when_the_recordings_cannot_be_downloaded(self) -> None:
+        base = self.locked_commit(1)
+        with self.assertRaisesRegex(screenshots.ScreenshotError, "recordings"):
+            screenshots.pictures_from_render(self.root, base, {}, self.root)
+        self.assertEqual(1, len(self.git("worktree", "list").splitlines()))
+
     def test_without_a_usable_artifact_the_commit_is_rendered_again(self) -> None:
         wanted = {"a": screenshots.fingerprint(png())}
         base = self.old_commit(**wanted)

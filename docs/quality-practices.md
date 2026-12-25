@@ -58,7 +58,7 @@ The script sets `APPFORKIDS_TEST_STARTERS=1`, empties the folder, then runs `./g
 - A failing test lists its layout and accessibility faults in words, for example `Button « Jouer » cuts off its text: needs 98 px of height, has 96` or `EditText is a 519×45 dp touch target, under 48 dp`. `verify` and `record` then fail too, and `record` leaves the file as it was, so recording can't hide a fault.
 - A pull request that changes the UI on purpose commits the new fingerprints. `record` also drops the lines of renamed and deleted states. When two branches change the same screen, the file conflicts: update from `main`, then record again.
 - On a pull request, CI comments with a link to a page showing before, after and difference for each screen the branch changes, whether or not `verify` passed. Reviewers open it and check that every change was intended. Forks and Dependabot get no comment: the job summary lists the screens and the run's artifacts hold the page.
-- "Before" is the commit the branch started from. CI takes its pictures from the `screenshots-<commit>` artifact that each push to `main` saves for 90 days, or draws that commit again.
+- "Before" is the commit the branch started from. CI takes its pictures from the `screenshots-<commit>` artifact that each push to `main` saves for 90 days, or draws that commit again, after downloading its recordings.
 - These tests add to the device checks and don't replace them. The emulator jobs stay, and the `testing` skill says when a change also needs the tablet.
 
 ## Game layout check

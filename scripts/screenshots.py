@@ -370,6 +370,19 @@ def pictures_from_artifact(
     return False
 
 
+def pull_recordings(worktree: Path, run: Runner = subprocess.run) -> None:
+    """Fetch an older commit's recordings, which its build needs, through the shared downloads.
+
+    A commit without a lock file still has its MP3s in git, or has none.
+    """
+    if not any(worktree.glob("app/src/*/audio-bundles.json")):
+        return
+    # That commit's own script, which reads that commit's lock.
+    result = run([sys.executable, str(worktree / "scripts/audio_bundles.py"), "pull"], cwd=worktree)
+    if result.returncode != 0:
+        raise ScreenshotError("Could not download that commit's recordings; see the output above.")
+
+
 def pictures_from_render(
     repo: Path,
     commit: str,
@@ -386,6 +399,7 @@ def pictures_from_render(
         worktree = Path(temporary) / "base"
         git(repo, "worktree", "add", "--detach", str(worktree), commit)
         try:
+            pull_recordings(worktree, run)
             # A failing test there still leaves the other pictures, each checked below.
             run([sys.executable, str(worktree / "scripts/screenshots.py"), "render"], cwd=worktree)
             for name, recorded in sorted(wanted.items()):
