@@ -565,7 +565,7 @@ final class CatalogueScreens {
   /** Game cards, two to a row on a wide screen at normal text, else one. */
   private final class Grid {
     private final LinearLayout content;
-    private final boolean paired = views.wideScreen() && !views.largeText();
+    private final boolean paired = views.fullWidth() && !views.largeText();
     private LinearLayout open;
 
     Grid(LinearLayout content) {

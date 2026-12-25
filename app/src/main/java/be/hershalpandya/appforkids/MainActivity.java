@@ -481,8 +481,12 @@ public final class MainActivity extends Activity implements ScreenHost {
     String playing = getString(R.string.playing_for, child.name);
     TextView who = views.text(playing, 22, c.ink());
     // A very long word in a name takes the second row too, where there is more room.
-    boolean oneRow = wide && !views.largeText() && Views.longestWord(who) <= views.dp(360);
     int screenDp = Math.min(getResources().getConfiguration().screenWidthDp, wide ? 1200 : 720);
+    // A smaller tablet has no room for the name between the app's name and the button.
+    boolean oneRow =
+        views.fullWidth()
+            && !views.largeText()
+            && Views.longestWord(who) <= views.dp(screenDp - 840);
     // Less the page's sides, the plate's and, beside it, the button.
     int roomDp = screenDp - (oneRow ? 800 : wide ? 560 : 64);
     Views.fitWords(who, views.dp(roomDp));

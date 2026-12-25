@@ -25,6 +25,9 @@ import androidx.core.content.res.ResourcesCompat;
 
 /** The shared view toolkit: text, buttons, cards, panes and read-aloud marks in the app's look. */
 final class Views {
+  /** Names shrink to fit, but never below this; a longer one breaks instead. */
+  static final float SMALLEST_NAME_SP = 14;
+
   /** From this text size, words need more room, so pictures shrink and rows stack. */
   static final float LARGE_TEXT = 1.3f;
 
@@ -92,6 +95,14 @@ final class Views {
    */
   boolean wideScreen() {
     return activity.getResources().getConfiguration().screenWidthDp >= 840;
+  }
+
+  /**
+   * Wide enough for the game list's header on one row and two cards beside each other; on a smaller
+   * tablet their words would break.
+   */
+  boolean fullWidth() {
+    return activity.getResources().getConfiguration().screenWidthDp >= 1100;
   }
 
   /**
@@ -259,12 +270,16 @@ final class Views {
     return longest;
   }
 
-  /** Shrinks words wider than {@code room} pixels, so a long name never breaks inside one. */
+  /** Shrinks words wider than {@code room} pixels, so a long name seldom breaks inside one. */
   static void fitWords(TextView view, float room) {
     float word = longestWord(view);
     if (word <= room) return;
     // A little extra: small text does not narrow exactly in step with its size.
-    view.setTextSize(TypedValue.COMPLEX_UNIT_PX, view.getTextSize() * room / word * 0.95f);
+    float smallest =
+        TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_SP, SMALLEST_NAME_SP, view.getResources().getDisplayMetrics());
+    view.setTextSize(
+        TypedValue.COMPLEX_UNIT_PX, Math.max(smallest, view.getTextSize() * room / word * 0.95f));
   }
 
   /** A picture on a white disc, {@code size} dp square, for the top of a tile. */
