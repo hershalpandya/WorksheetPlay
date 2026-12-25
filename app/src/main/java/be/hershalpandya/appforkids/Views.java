@@ -101,7 +101,7 @@ final class Views {
    * Wide enough for the game list's header on one row and two cards beside each other; on a smaller
    * tablet their words would break.
    */
-  boolean fullWidth() {
+  boolean extraWideScreen() {
     return activity.getResources().getConfiguration().screenWidthDp >= 1100;
   }
 

@@ -484,7 +484,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     int screenDp = Math.min(getResources().getConfiguration().screenWidthDp, wide ? 1200 : 720);
     // A smaller tablet has no room for the name between the app's name and the button.
     boolean oneRow =
-        views.fullWidth()
+        views.extraWideScreen()
             && !views.largeText()
             && Views.longestWord(who) <= views.dp(screenDp - 840);
     // Less the page's sides, the plate's and, beside it, the button.

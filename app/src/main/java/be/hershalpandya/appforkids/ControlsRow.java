@@ -7,7 +7,8 @@ import android.view.ViewGroup;
 
 /**
  * The catalogue's heading, subject chips and filters button on one row when they fit, so the games
- * start higher; else the chips take the next row. Children are added in that reading order.
+ * start higher; else the chips take the next row, and a button too long to stand beside the heading
+ * takes the last one. Children are added in that reading order.
  */
 @SuppressLint("ViewConstructor") // Only ever built from code.
 final class ControlsRow extends ViewGroup {
@@ -16,6 +17,7 @@ final class ControlsRow extends ViewGroup {
   private final View end;
   private final int gap;
   private boolean oneRow;
+  private boolean endBelow;
 
   /** {@code middle} may be null. */
   ControlsRow(Context context, View start, WrapRow middle, View end, int gap) {
@@ -36,8 +38,10 @@ final class ControlsRow extends ViewGroup {
     int childHeight = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
     for (int i = 0; i < getChildCount(); i++) getChildAt(i).measure(childWidth, childHeight);
     int ends = start.getMeasuredWidth() + gap + end.getMeasuredWidth();
-    int height = Math.max(start.getMeasuredHeight(), end.getMeasuredHeight());
-    oneRow = middle == null || ends + gap + middle.naturalWidth() <= width;
+    endBelow = ends > width;
+    int height = start.getMeasuredHeight();
+    if (!endBelow) height = Math.max(height, end.getMeasuredHeight());
+    oneRow = !endBelow && (middle == null || ends + gap + middle.naturalWidth() <= width);
     if (middle != null) {
       if (oneRow) {
         middle.measure(
@@ -47,16 +51,19 @@ final class ControlsRow extends ViewGroup {
         height += gap + middle.getMeasuredHeight();
       }
     }
+    if (endBelow) height += gap + end.getMeasuredHeight();
     setMeasuredDimension(width, height);
   }
 
   @Override
   protected void onLayout(boolean changed, int l, int t, int r, int b) {
     int width = r - l;
-    int first = Math.max(start.getMeasuredHeight(), end.getMeasuredHeight());
+    int first = start.getMeasuredHeight();
+    if (!endBelow) first = Math.max(first, end.getMeasuredHeight());
     if (middle != null && oneRow) first = Math.max(first, middle.getMeasuredHeight());
     place(start, 0, 0, first);
-    place(end, width - end.getMeasuredWidth(), 0, first);
+    if (endBelow) place(end, 0, b - t - end.getMeasuredHeight(), end.getMeasuredHeight());
+    else place(end, width - end.getMeasuredWidth(), 0, first);
     if (middle == null) return;
     if (oneRow) place(middle, start.getMeasuredWidth() + gap, 0, first);
     else place(middle, 0, first + gap, middle.getMeasuredHeight());
