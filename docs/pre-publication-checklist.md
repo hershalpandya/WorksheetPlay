@@ -1,7 +1,6 @@
 # Pre-publication checklist: all games
 
-Run this list on every new or changed game, in every app (Petits Pas, Kleine Stapjes, Little
-Steps), before the game goes to preview approval or into a pull request. It is the single runnable
+Run this list on every new or changed game, in every app, before the game goes to preview approval or into a pull request. It is the single runnable
 list: the skills and docs it links to define the rules, and this page says what to look at.
 Add the [mathematics list](pre-publication-checklist-maths.md) for a maths game and the
 [French list](pre-publication-checklist-french.md) for a game that teaches French grammar,
@@ -43,28 +42,28 @@ every item has an answer and every REJECT is fixed and rechecked.
 Each app words its controls itself. Read every « label » below as the app's own, from
 `app/src/$flavor/res/values/strings.xml`:
 
-| String name         | Petits Pas                    | Kleine Stapjes              | Little Steps                 |
-| ------------------- | ----------------------------- | --------------------------- | ---------------------------- |
-| `play`              | Jouer                         | Spelen                      | Play                         |
-| `next`              | Suivant                       | Volgende                    | Next                         |
-| `finish`            | Terminer                      | Klaar                       | Finish                       |
-| `replay`            | Rejouer                       | Opnieuw spelen              | Play again                   |
-| `back_to_catalogue` | Retour au catalogue           | Terug naar de spelletjes    | Back to the catalogue        |
-| `listen_to`         | Écouter : …                   | Luisteren: …                | Listen to …                  |
-| `game_done`         | ★ Jeu terminé                 | ★ Spel gedaan               | ★ Game complete              |
-| `best_score`        | Meilleur score : x/y          | Beste score: x/y            | Best score: x/y              |
-| `in_progress`       | En cours : x/y · a/b éléments | Bezig: x/y · a/b opdrachten | In progress: x/y · a/b items |
-| `round_score`       | Tes points : x/y              | Je punten: x/y              | Your points: x/y             |
-| `score_so_far`      | Score : x/y                   | Score: x/y                  | Score: x/y                   |
-| review back control | Question précédente           | Vorige vraag                | Previous question            |
-| review forward      | Question suivante             | Volgende vraag              | Next question                |
-| review return       | Retour à la question          | Terug naar de vraag         | Back to the question         |
+| String name         | Petits Pas                    |
+| ------------------- | ----------------------------- |
+| `play`              | Jouer                         |
+| `next`              | Suivant                       |
+| `finish`            | Terminer                      |
+| `replay`            | Rejouer                       |
+| `back_to_catalogue` | Retour au catalogue           |
+| `listen_to`         | Écouter : …                   |
+| `game_done`         | ★ Jeu terminé                 |
+| `best_score`        | Meilleur score : x/y          |
+| `in_progress`       | En cours : x/y · a/b éléments |
+| `round_score`       | Tes points : x/y              |
+| `score_so_far`      | Score : x/y                   |
+| review back control | Question précédente           |
+| review forward      | Question suivante             |
+| review return       | Retour à la question          |
 
 Set these first (`$app` is the app ID, such as `petits-pas`; `$id` the game ID):
 
 | Name       | Value                                                                                                  |
 | ---------- | ------------------------------------------------------------------------------------------------------ |
-| `$flavor`  | `python3 scripts/app_registry.py get "$app" flavor` (`petitsPas`, `kleineStapjes`, `littleSteps`)      |
+| `$flavor`  | `python3 scripts/app_registry.py get "$app" flavor` (`petitsPas` for `petits-pas`)                     |
 | `$assets`  | `app/src/$flavor/assets`                                                                               |
 | **Game**   | `$assets/games/$id.json`, listed in `$assets/games/catalogue.json`                                     |
 | **Audio**  | `$assets/audio/manifest.json` (`clips.<key>.text`, `.settings`, `.approval`) and `<key>.mp3`           |
@@ -126,8 +125,8 @@ Every key below is in `presentation` (`prompt`, `choice-1`…, `correctFeedback`
 - [ ] **A14** Does `python3 scripts/read_aloud.py check --app "$app"` exit 0?
 - [ ] **A15** Has each clip an `approval` with `by`, `date`, `sha256`, and `text` equal to the clip's
       `text`?
-- [ ] **A16** Is `approval.languageCheck.heard` the app's language code (`fr` Petits Pas, `nl`
-      Kleine Stapjes, `en` Little Steps) for every clip, and is `settings.language` (when present)
+- [ ] **A16** Is `approval.languageCheck.heard` the app's language code (`fr` for
+      Petits Pas) for every clip, and is `settings.language` (when present)
       the app's speech code (`fr-FR`, `nl-NL`, `en-IN`; [ADR 0012](adr/0012-speech-language-is-a-parameter.md))?
 - [ ] **A17** In `transcripts.json`, does each clip's `text` say the same words as the clip's text,
       allowing the same-sound spellings and number words the app's language review lists? The

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build every app with the family key and publish the APKs as GitHub Releases.
+"""Build every published app with the family key and publish the APKs as GitHub Releases.
 
 A build of main replaces the files of one rolling pre-release tagged `latest`. A build of a
 `vMAJOR.MINOR.PATCH` tag on `main` gets its own release marked Latest, which is kept. CI runs
@@ -54,8 +54,8 @@ def require_family_signature(apk: Path, certificates: list[str]) -> None:
 
 
 def built_apps() -> list[AppProfile]:
-    """Return registered apps that have a flavor source directory to build."""
-    return load_registry().built_apps()
+    """Return the apps to publish: those Gradle builds, except the testOnly ones."""
+    return [app for app in load_registry().user_apps() if app.folder.is_dir()]
 
 
 def parse_semver(tag: str) -> tuple[int, int, int] | None:

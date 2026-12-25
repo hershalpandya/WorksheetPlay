@@ -11,6 +11,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
 import read_aloud  # noqa: E402
 from language_packs.en import INDIAN_ENGLISH  # noqa: E402
+from language_packs.en import LANGUAGE as ENGLISH  # noqa: E402
 from language_packs.fr import FRENCH  # noqa: E402
 from language_packs.nl import DUTCH  # noqa: E402
 from languages import speech_for_app as for_app  # noqa: E402
@@ -28,17 +29,16 @@ def heard_records(heard: dict[str, str]) -> dict[str, dict[str, str]]:
 class SpeechLanguageTest(unittest.TestCase):
     def test_each_app_speaks_its_own_registered_language(self) -> None:
         self.assertIs(for_app("petits-pas"), FRENCH)
-        self.assertIs(for_app("kleine-stapjes"), DUTCH)
-        self.assertIs(for_app("little-steps"), INDIAN_ENGLISH)
+        self.assertIs(for_app("proef-app"), DUTCH)
+        self.assertIs(ENGLISH.speech_for("en-IN"), INDIAN_ENGLISH)
 
     def test_each_speech_language_defines_bcp47_code_and_verification_lists(self) -> None:
-        for app_id, expected_code, expected_primary in (
-            ("petits-pas", "fr-FR", "fr"),
-            ("kleine-stapjes", "nl-NL", "nl"),
-            ("little-steps", "en-IN", "en"),
+        for lang, expected_code, expected_primary in (
+            (for_app("petits-pas"), "fr-FR", "fr"),
+            (for_app("proef-app"), "nl-NL", "nl"),
+            (INDIAN_ENGLISH, "en-IN", "en"),
         ):
-            with self.subTest(app_id=app_id):
-                lang = for_app(app_id)
+            with self.subTest(language=expected_code):
                 self.assertRegex(lang.speech_code, r"^[a-z]{2,3}-[A-Z]{2}$")
                 self.assertEqual(lang.speech_code, expected_code)
                 self.assertEqual(lang.primary_language, expected_primary)
@@ -175,7 +175,7 @@ class SpeechLanguageTest(unittest.TestCase):
         "skipped in fast test mode: checks every bundled MP3 across all apps",
     )
     def test_check_command_uses_the_app_language_and_audio(self) -> None:
-        for app in ("petits-pas", "kleine-stapjes", "little-steps"):
+        for app in ("petits-pas", "proef-app"):
             with self.subTest(app=app):
                 result = subprocess.run(
                     [sys.executable, REPO / "scripts/read_aloud.py", "check", "--app", app],
@@ -184,8 +184,8 @@ class SpeechLanguageTest(unittest.TestCase):
                     check=False,
                 )
                 self.assertEqual(result.returncode, 0, result.stderr)
-        audio = read_aloud.audio_dir("kleine-stapjes")
-        self.assertEqual(audio, REPO / "app/src/kleineStapjes/assets/audio")
+        audio = read_aloud.audio_dir("proef-app")
+        self.assertEqual(audio, REPO / "app/src/proefApp/assets/audio")
         manifest = json.loads((audio / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(set(manifest), {"required", "clips"})
 

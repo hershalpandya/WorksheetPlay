@@ -41,9 +41,9 @@ screenshots. [Game mechanics](game-mechanics.md) defines the fields.
 ## Spoken notation
 
 The transcript is what the child hears. Open the transcript of every clip whose text has a symbol
-or digit. The words below are what a child of each app says.
+or digit. The words below are what a child says in each language.
 
-| Written                         | Petits Pas (`fr`)                   | Kleine Stapjes (`nl`)            | Little Steps (`en`)               |
+| Written                         | Petits Pas (`fr`)                   | Dutch (`nl`)                     | English (`en`)                    |
 | ------------------------------- | ----------------------------------- | -------------------------------- | --------------------------------- |
 | `×`                             | « fois »                            | « keer »                         | « times »                         |
 | `+` / `−`                       | « plus » / « moins »                | « plus » / « min »               | « plus » / « minus »              |

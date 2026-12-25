@@ -211,9 +211,21 @@ jobs:
     if: ${{ !cancelled() && !inputs.games && needs.change-scope.outputs.prose_only != 'true' }}
     name: Layout screenshots
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # A pull request whose "before" pictures have expired renders them again.
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      # Reads the screenshots main saved.
+      actions: read
+    outputs:
+      changed: ${{ steps.report.outputs.changed }}
+      names: ${{ steps.report.outputs.names }}
+      report_url: ${{ steps.upload-report.outputs.artifact-url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # A pull request's merge commit and both its parents, to compare with.
+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
@@ -245,15 +257,52 @@ jobs:
           bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:lintDebug :app:lintRelease 2>&1 \
             | tee build/ci/gradle-lint.log
 
-      - name: Compare every screen with its golden image
-        env:
-          APPFORKIDS_TEST_STARTERS: "1"
+      # Only this branch's fingerprint file decides. It also runs the test app's smoke tests.
+      - name: Compare every screen with its fingerprint
+        id: verify
         run: |
-          bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:verifyRoborazziCoverage :app:verifyRoborazziDebug 2>&1 \
+          bash scripts/retry-on-network-error.sh uv run --locked python scripts/screenshots.py verify 2>&1 \
             | tee build/ci/gradle-screenshots.log
 
-      - name: Build the coverage APK with the bundled catalogue
-        run: bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:assemblePetitsPasCoverage
+      - name: Keep main's screenshots, the "before" pictures of later pull requests
+        if: >-
+          !cancelled() && steps.verify.outcome != 'skipped' &&
+          github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: screenshots-${{ github.sha }}
+          path: app/build/outputs/screenshots/
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: warn
+
+      - name: Report the screens this pull request changes
+        id: report
+        if: >-
+          !cancelled() && steps.verify.outcome != 'skipped' && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The checkout is the merge commit: its parents are main's tip and the branch's head.
+          main=$(git rev-parse HEAD^1)
+          head=$(git rev-parse HEAD^2)
+          base=$(gh api "repos/$GITHUB_REPOSITORY/compare/$main...$head" --jq .merge_base_commit.sha)
+          git fetch --no-tags --depth=1 origin "$base"
+          uv run --locked python scripts/screenshots.py pr-report --base "$base" --main "$main" \
+            --repository "$GITHUB_REPOSITORY" --output build/ci/screenshot-report.html
+
+      - name: Upload the screenshot report, which opens in the browser
+        id: upload-report
+        if: ${{ !cancelled() && hashFiles('build/ci/screenshot-report.html') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          path: build/ci/screenshot-report.html
+          archive: false
+          retention-days: 30
+
+      # proefApp is the testOnly Dutch app: building it proves another language needs no Java.
+      - name: Build the coverage APK with the bundled catalogue, and the test app
+        run: bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:assemblePetitsPasCoverage :app:assembleProefAppDebug
 
       # Without the starters variable: the screenshots above see two fixtures, this the whole
       # catalogue of each app (every form of every question at the tablet's size). A --tests
@@ -261,21 +310,69 @@ jobs:
       - name: Check every form of every bundled game fits the tablet
         run: |
           set -o pipefail
-          bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:testPetitsPasDebugUnitTest --tests '*GameFormsLayoutTest' :app:testKleineStapjesDebugUnitTest --tests '*GameFormsLayoutTest' :app:testLittleStepsDebugUnitTest --tests '*GameFormsLayoutTest' 2>&1 \
+          bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:testPetitsPasDebugUnitTest --tests '*GameFormsLayoutTest' :app:testProefAppDebugUnitTest --tests '*GameFormsLayoutTest' 2>&1 \
             | tee build/ci/gradle-game-forms.log
 
-      - name: Upload image diffs and test reports
+      - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: screenshot-diffs
+          name: screenshot-test-reports
           path: |
-            app/build/outputs/roborazzi/
             app/build/reports/tests/
             app/build/reports/game-forms/
             app/build/reports/lint-results-*.xml
             build/ci/
           if-no-files-found: warn
+
+  # Apart from the screenshots job, so the token that may write comments never meets the pull
+  # request's code. Forks and Dependabot get a read-only token, so they are left out.
+  screenshot-comment:
+    name: Link the screenshot report
+    needs: screenshots
+    if: >-
+      !cancelled() && !inputs.games && github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      needs.screenshots.outputs.changed != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Add or update the pull request's screenshot comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          CHANGED: ${{ needs.screenshots.outputs.changed }}
+          NAMES: ${{ needs.screenshots.outputs.names }}
+          REPORT_URL: ${{ needs.screenshots.outputs.report_url }}
+        run: |
+          marker='<!-- screenshot-report -->'
+          comment=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" \
+            | sed -n 1p)
+          if [[ $CHANGED == 0 ]]; then
+            # Nothing to say, unless an earlier push did change a screen.
+            [[ -n $comment ]] || exit 0
+            text='This pull request now changes no screens.'
+          else
+            # The names come from the pull request's build: only plain file names are shown.
+            names=$(tr ' ' '\n' <<< "$NAMES" | grep -Ex '[A-Za-z0-9._-]+' || true)
+            text="Screens this pull request changes: $(wc -l <<< "$names" | tr -d ' ')."
+            if [[ $REPORT_URL == "https://github.com/$GITHUB_REPOSITORY/"* ]]; then
+              text+=$'\n\n'"[Open the before, after and difference pictures]($REPORT_URL)"
+            else
+              text+=$'\n\nThe picture report could not be made; see the run.'
+            fi
+            text+=$'\n\n<details><summary>Names</summary>\n\n```\n'"$names"$'\n```\n\n</details>'
+          fi
+          body="$marker"$'\n'"$text"
+          if [[ -n $comment ]]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment" -f body="$body" --silent
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$body" --silent
+          fi
 
   offline-tablet:
     if: github.event_name != 'pull_request' && !inputs.games

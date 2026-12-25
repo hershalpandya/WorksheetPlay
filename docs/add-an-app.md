@@ -48,12 +48,12 @@ including the plurals: the shared engine has no fallback text, and
 
 The JVM unit and screenshot tests run only for the apps in `jvmTestedApps` in `app/build.gradle`:
 they drive the French flavor’s screens. Add the app there once it has its own tests and
-goldens.
+screenshot fingerprints.
 
 ## 4. Take worksheet drafts
 
 An app accepts drafts for the grades in its `draftGrades`. Before listing any, give its language
-what drafting and review need ([Kleine Stapjes](../app/src/kleineStapjes/) is the worked example):
+what drafting and review need (the [test app](../app/src/proefApp/) is a minimal Dutch example):
 
 - `vocabulary-digests.json` in the flavor folder, with the SHA-256 of each
   `classification-v<n>.json`. Name the app's own language subject `language`, with the language's
@@ -76,25 +76,35 @@ and the vocabulary hashes to `vocabulary-digests.json` in the flavor folder.
 See the [sample starter and signing walkthrough](customize-your-own-app.md).
 
 Name the starters the APK smoke test plays in `smoke-test.json` in the flavor folder: a
-tap-to-choose starter, a matching starter, and a grade with no starters
-([Kleine Stapjes's](../app/src/kleineStapjes/smoke-test.json)):
+tap-to-choose starter, a matching starter, and a grade with no starters:
 
 ```json
 { "choices": "<game id>", "pairs": "<game id>", "emptyYear": "<grade>" }
 ```
 
+To have CI start the app and check its catalogue, add its ID to `shippedApps` in
+`app/build.gradle`.
+
+## The test app
+
+[`proef-app`](../app/src/proefApp/) is a very small app in Flemish Dutch that only the tests use. It
+shows in CI that another language builds, starts and needs no Java change. Its registry entry has
+`"testOnly": true`: it is checked like a shipped app, but `scripts/publish_apks.py` never publishes
+it, and it needs no read-aloud recordings. Leave `testOnly` out for an app that someone will use.
+
 ## Testing and preview limits
 
 These tools read the Petits Pas profile today and refuse or ignore other apps. Each has an issue:
 
-| Tool                           | Limitation                                                      | Issues |
-| ------------------------------ | --------------------------------------------------------------- | ------ |
-| `scripts/preview-worksheet.sh` | Drafts for an app without a typography check skip that check    | #152   |
-| Coverage gate                  | Measured on Petits Pas                                          | —      |
-| JVM unit and screenshot tests  | Drive the Petits Pas screens in French, with one set of goldens | —      |
+| Tool                           | Limitation                                                        | Issues |
+| ------------------------------ | ----------------------------------------------------------------- | ------ |
+| `scripts/preview-worksheet.sh` | Drafts for an app without a typography check skip that check      | #152   |
+| Coverage gate                  | Measured on Petits Pas                                            | —      |
+| JVM unit and screenshot tests  | Drive the Petits Pas screens in French, with one fingerprint file | —      |
 
-CI builds and tests only Petits Pas's APKs and runs `verifyRoborazzi*` for the
-apps in `jvmTestedApps`; `lint*` covers every flavor.
+CI runs the emulator jobs on Petits Pas's APKs only, builds the test app's preview APK and runs
+its smoke and game-layout tests, and checks screenshots for the apps in `jvmTestedApps`; `lint*`
+covers every flavor.
 
 For private display names and privacy-policy setup for a distribution build, see
 [Publisher setup](publisher-setup.md).

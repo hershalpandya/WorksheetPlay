@@ -143,7 +143,7 @@ class ReleaseSnapshotTest(unittest.TestCase):
     def test_tampering_and_wrong_app_are_rejected(self) -> None:
         snapshot = capture(self.game, self.context.vocabulary)
         with self.assertRaisesRegex(ReleaseError, "different app"):
-            verify(snapshot, "little-steps")
+            verify(snapshot, "proef-app")
         snapshot["snapshot"]["classification"] = "changed"
         with self.assertRaisesRegex(ReleaseError, "fingerprint"):
             verify(snapshot, "petits-pas")

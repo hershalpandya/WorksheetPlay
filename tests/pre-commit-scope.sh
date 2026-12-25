@@ -25,10 +25,10 @@ mkdir -p \
   app/src/main/diagrams \
   app/src/petitsPas/assets/games \
   app/src/petitsPas/assets/audio \
+  app/src/test \
   app/src/petitsPasDebug/res/values \
-  app/src/kleineStapjes/res/values \
-  app/src/kleineStapjes/assets/audio \
-  app/src/littleSteps/assets/audio \
+  app/src/proefApp/res/values \
+  app/src/proefApp/assets/audio \
   config \
   docs \
   scripts \
@@ -50,11 +50,11 @@ touch \
   app/src/petitsPas/starter-approvals.json \
   app/src/petitsPas/vocabulary-digests.json \
   app/src/petitsPas/assets/audio/clip.mp3 \
+  app/src/test/screenshot-fingerprints.txt \
   app/src/petitsPasDebug/res/values/strings.xml \
-  app/src/kleineStapjes/res/values/strings.xml \
-  app/src/kleineStapjes/assets/audio/clip.mp3 \
-  app/src/littleSteps/assets/audio/clip.mp3 \
-  app/src/littleSteps/heard-clips.json \
+  app/src/proefApp/res/values/strings.xml \
+  app/src/proefApp/assets/audio/clip.mp3 \
+  app/src/proefApp/heard-clips.json \
   config/apps.json \
   docs/guide.md \
   pyproject.toml \
@@ -96,6 +96,12 @@ git add .agents/skills/testing/SKILL.md
 assert_plan "skills-only" ""
 reset_index
 
+# Re-recorded fingerprints alone add no local check; pull request CI renders every screen.
+echo change >> app/src/test/screenshot-fingerprints.txt
+git add app/src/test/screenshot-fingerprints.txt
+assert_plan "screenshot-fingerprints" ""
+reset_index
+
 # Python-only commit runs lint:python, typecheck, and test:fast only.
 echo "# change" >> scripts/release.py
 git add scripts/release.py
@@ -124,9 +130,9 @@ assert_plan "deleted-java" './gradlew :app:lintPetitsPasDebug'
 reset_index
 
 # Flavor-only resource edit runs only that flavor's Debug lint.
-echo "<!-- change -->" >> app/src/kleineStapjes/res/values/strings.xml
-git add app/src/kleineStapjes/res/values/strings.xml
-assert_plan "kleineStapjes-res" './gradlew :app:lintKleineStapjesDebug'
+echo "<!-- change -->" >> app/src/proefApp/res/values/strings.xml
+git add app/src/proefApp/res/values/strings.xml
+assert_plan "proefApp-res" './gradlew :app:lintProefAppDebug'
 reset_index
 
 # Build-type-qualified flavor folder maps to its base flavor Debug lint.
@@ -149,16 +155,21 @@ assert_plan "config-apps" $'npm run lint:python\nnpm run typecheck\nnpm run test
 reset_index
 
 # Audio edits run targeted read_aloud check per touched app.
-echo clip >> app/src/littleSteps/assets/audio/clip.mp3
-echo clip >> app/src/kleineStapjes/assets/audio/clip.mp3
-git add app/src/littleSteps/assets/audio/clip.mp3 app/src/kleineStapjes/assets/audio/clip.mp3
-assert_plan "audio-edits" $'uv run --locked python scripts/read_aloud.py check --app kleine-stapjes\nuv run --locked python scripts/read_aloud.py check --app little-steps'
+echo clip >> app/src/petitsPas/assets/audio/clip.mp3
+echo clip >> app/src/proefApp/assets/audio/clip.mp3
+git add app/src/petitsPas/assets/audio/clip.mp3 app/src/proefApp/assets/audio/clip.mp3
+assert_plan "audio-edits" $'uv run --locked python scripts/read_aloud.py check --app petits-pas\nuv run --locked python scripts/read_aloud.py check --app proef-app'
 reset_index
 
 # Saved speech-to-text answers run the same check.
-echo heard >> app/src/littleSteps/heard-clips.json
-git add app/src/littleSteps/heard-clips.json
-assert_plan "saved-hearings" 'uv run --locked python scripts/read_aloud.py check --app little-steps'
+echo heard >> app/src/proefApp/heard-clips.json
+git add app/src/proefApp/heard-clips.json
+assert_plan "saved-hearings" 'uv run --locked python scripts/read_aloud.py check --app proef-app'
+reset_index
+
+# Removing an app's folder asks for none of its tasks, which no longer exist.
+git rm -rq app/src/proefApp
+assert_plan "removed-app" './gradlew :app:lintPetitsPasDebug'
 reset_index
 
 # Art edit runs game_art check; diagram edit runs game_art check and diagram verify.

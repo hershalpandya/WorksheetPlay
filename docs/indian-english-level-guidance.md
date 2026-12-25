@@ -1,6 +1,6 @@
-# Indian English level guidance for Little Steps
+# Indian English level guidance
 
-Little Steps uses fixed Indian English (`en-IN`) and Classes 1–5. Use the actual worksheet and
+An Indian English app uses fixed Indian English (`en-IN`) and Classes 1–5. Use the actual worksheet and
 the child’s current lessons to choose a topic. For original exercises, check the relevant NCERT
 class material before writing. Record the specific chapter or page, the reading load and any
 uncertainty in the private source review.

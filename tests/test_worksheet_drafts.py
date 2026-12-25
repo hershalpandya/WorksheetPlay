@@ -219,7 +219,7 @@ class WorksheetDraftTest(unittest.TestCase):
             "--review",
             self.review,
             "--target-app",
-            "Little Steps",
+            "Proefapp",
             ok=False,
         )
         self.assertIn("independent draft and new intake", wrong_app.stderr)
@@ -334,7 +334,7 @@ class WorksheetDraftTest(unittest.TestCase):
         self.assertFalse((self.root / "petits-pas/test-stars").exists())
 
 
-DUTCH_GAME = REPO / "tests/fixtures/kleine-stapjes/samen-tot-tien.json"
+DUTCH_GAME = REPO / "tests/fixtures/proef-app/samen-tot-tien.json"
 DUTCH_REVIEW = (
     "Splitsen en samen tot 10, researched without a worksheet.\n\n"
     "## Grade guidance\n\nFlemish minimumdoelen, kleuter 2.2.2 and 4th year 2.1.1.\n\n"
@@ -342,7 +342,7 @@ DUTCH_REVIEW = (
 )
 
 
-class KleineStapjesDraftTest(unittest.TestCase):
+class ProefAppDraftTest(unittest.TestCase):
     """A Flemish Dutch draft follows its own app's grades, vocabulary and typography."""
 
     def setUp(self) -> None:
@@ -355,7 +355,7 @@ class KleineStapjesDraftTest(unittest.TestCase):
             json.dumps(
                 {
                     "sourceLanguage": "nl",
-                    "targetApp": "Kleine Stapjes",
+                    "targetApp": "Proefapp",
                     "grade": "Leerjaar 1",
                     "learningGoal": "Samen tellen tot 10",
                 }
@@ -368,16 +368,16 @@ class KleineStapjesDraftTest(unittest.TestCase):
         self.review.write_text(DUTCH_REVIEW, encoding="utf-8")
 
     def test_the_draft_gate_checks_app_grade_and_typography(self) -> None:
-        game = checked_draft(self.game, "draft", "kleine-stapjes", "Leerjaar 1")
+        game = checked_draft(self.game, "draft", "proef-app", "Leerjaar 1")
         self.assertEqual(game["year"], "Leerjaar 1")
         with self.assertRaisesRegex(DraftError, "does not match the saved intake"):
-            checked_draft(self.game, "draft", "kleine-stapjes", "Leerjaar 2")
+            checked_draft(self.game, "draft", "proef-app", "Leerjaar 2")
         with self.assertRaisesRegex(GameError, "unsupported year 'P1'"):
-            checked_draft({**self.game, "year": "P1"}, "draft", "kleine-stapjes")
+            checked_draft({**self.game, "year": "P1"}, "draft", "proef-app")
         with self.assertRaisesRegex(GameError, "different app"):
-            checked_draft(self.game, "draft", "little-steps")
+            checked_draft(self.game, "draft", "petits-pas")
         with self.assertRaisesRegex(DraftError, "nl-BE typography check failed"):
-            checked_draft({**self.game, "title": "Samen tot tien !"}, "draft", "kleine-stapjes")
+            checked_draft({**self.game, "title": "Samen tot tien !"}, "draft", "proef-app")
 
     def create(self, ok: bool = True) -> subprocess.CompletedProcess[str]:
         self.game_file.write_text(json.dumps(self.game, ensure_ascii=False), encoding="utf-8")
@@ -405,9 +405,9 @@ class KleineStapjesDraftTest(unittest.TestCase):
     def test_a_flemish_draft_is_saved_under_its_app_and_checks_for_preview(self) -> None:
         saved = Path(self.create().stdout.strip())
         self.assertEqual(
-            saved.parent.parent.parent, (self.root / "kleine-stapjes/samen-tot-tien").resolve()
+            saved.parent.parent.parent, (self.root / "proef-app/samen-tot-tien").resolve()
         )
-        self.assertEqual(json.loads(saved.read_text(encoding="utf-8"))["app"], "kleine-stapjes")
+        self.assertEqual(json.loads(saved.read_text(encoding="utf-8"))["app"], "proef-app")
         key = (saved.parent / "answer-key.md").read_text(encoding="utf-8")
         self.assertIn("**Samen tot 10** · Leerjaar 1", key)
         self.assertIn("- Choices: 7 · **8** ✓ · 9", key)
@@ -426,7 +426,7 @@ class KleineStapjesDraftTest(unittest.TestCase):
                 self.game[field] = value
                 self.create(ok=False)
                 self.game[field] = original
-                self.assertFalse((self.root / "kleine-stapjes/samen-tot-tien").exists())
+                self.assertFalse((self.root / "proef-app/samen-tot-tien").exists())
         self.game["classification"] = [{"subject": "french", "topics": ["synonyms"]}]
         self.create(ok=False)
 

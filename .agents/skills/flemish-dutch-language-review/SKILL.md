@@ -1,6 +1,6 @@
 ---
 name: flemish-dutch-language-review
-description: Write and check child-facing Flemish Dutch in AppForKids. Use on every Kleine Stapjes worksheet game draft and parent correction before preview, and when adding or editing Kleine Stapjes's own buttons and messages.
+description: Write and check child-facing Flemish Dutch in AppForKids. Use on every Flemish Dutch worksheet game draft and parent correction before preview, and when adding or editing a Dutch app's own buttons and messages.
 ---
 
 Language accuracy matters as much as answer correctness: an error in a prompt, choice or hint teaches the child the wrong thing. Apply every rule below to every string in scope, then report each finding as **fixed** or **uncertain, for the parent**.
@@ -8,7 +8,7 @@ Language accuracy matters as much as answer correctness: an error in a prompt, c
 ## 1. List the strings
 
 - **Game draft:** every displayed string in the JSON: `title`, `objective`, `instructions`, `workedExample`, `completionMessage`, the `story` `intro` and `ending`, each `prompt`, `visualRows` entry and choice, or each `left` and `right` tile, and every `correctFeedback` and `retryFeedback`. The answer key's copies must match the JSON exactly.
-- **App strings:** `app/src/kleineStapjes/res/values/strings.xml` and the preview name in `app/src/kleineStapjesDebug/res/values/strings.xml`. Classification labels in `app/src/kleineStapjes/assets/classification-v*.json` are reviewed vocabulary: flag errors there instead of renaming them.
+- **App strings:** the Dutch app's `app/src/<flavor>/res/values/strings.xml` and the preview name in `app/src/<flavor>Debug/res/values/strings.xml` (the test app `proefApp` is the only one checked in). Classification labels in its `assets/classification-v*.json` are reviewed vocabulary: flag errors there instead of renaming them.
 
 Done when each string has its field path (or file and line) next to it.
 

@@ -1,6 +1,6 @@
 # Release Policy
 
-WorksheetPlay publishes family-signed APKs for every built app in `config/apps.json` via the
+WorksheetPlay publishes family-signed APKs for every built app in `config/apps.json`, except `testOnly` ones, via the
 `publish` job in [`.github/workflows/android-apk.yml`](../.github/workflows/android-apk.yml) and
 [`scripts/publish_apks.py`](../scripts/publish_apks.py). See
 [ADR 0010](adr/0010-publish-signed-apks.md) for the signing decision.
@@ -43,7 +43,7 @@ Release notes are configured in [`.github/release.yml`](../.github/release.yml) 
 3. **What's Changed:** Auto-generated via GitHub's Release Notes API comparing against the previous
    published versioned `v*` release (ignoring `latest`, drafts, and pre-releases; preferring the
    newest SemVer tag and falling back to the highest legacy `vN` tag such as `v2`).
-4. **Bundled games:** Collapsible `<details>` table per built app listing grade, game title, game
+4. **Bundled games:** Collapsible `<details>` table per published app listing grade, game title, game
    ID, and revision from each app's `catalogue.json`.
 
 If a tagged release already exists with non-empty custom release notes (for example a pre-written

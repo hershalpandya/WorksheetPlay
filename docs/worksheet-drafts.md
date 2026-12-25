@@ -33,7 +33,7 @@ Existing standalone draft files remain supported by the preview helper.
 Create a private evidence template for the exact saved game and complete it after the reviews:
 
 ```sh
-python3 scripts/preview_review.py --app kleine-stapjes --prepare \
+python3 scripts/preview_review.py --app petits-pas --prepare \
   --review /path/to/private-worksheets/review.json /path/to/private-worksheets/game.json
 bash scripts/preview-worksheet.sh --review /path/to/private-worksheets/review.json \
   --build /path/to/private-worksheets/game.json

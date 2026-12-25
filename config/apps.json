@@ -10,9 +10,9 @@
       "draftGrades": ["P1", "P2", "P3", "P4", "P5", "P6"]
     },
     {
-      "id": "kleine-stapjes",
-      "name": "Leerspelletjes",
-      "applicationId": "be.hershalpandya.appforkids.kleinestapjes",
+      "id": "proef-app",
+      "name": "Proefapp",
+      "applicationId": "be.hershalpandya.appforkids.testapp",
       "locale": "nl-BE",
       "schoolSystem": "flanders",
       "grades": [
@@ -30,16 +30,8 @@
         "Leerjaar 4",
         "Leerjaar 5",
         "Leerjaar 6"
-      ]
-    },
-    {
-      "id": "little-steps",
-      "name": "Learning Games",
-      "applicationId": "be.hershalpandya.appforkids.littlesteps",
-      "locale": "en-IN",
-      "schoolSystem": "cbse",
-      "grades": ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5"],
-      "draftGrades": ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5"]
+      ],
+      "testOnly": true
     }
   ],
   "routes": [
@@ -57,24 +49,12 @@
     },
     {
       "sourceLanguage": "nl",
-      "app": "kleine-stapjes",
+      "app": "proef-app",
       "enabled": true,
       "requiresAdaptation": false,
       "reviewRequirements": [
         "flemish-dutch-language-review",
         "flanders-grade-fit",
-        "subject-accuracy",
-        "answer-key"
-      ]
-    },
-    {
-      "sourceLanguage": "en",
-      "app": "little-steps",
-      "enabled": true,
-      "requiresAdaptation": false,
-      "reviewRequirements": [
-        "indian-english-language-review",
-        "cbse-grade-fit",
         "subject-accuracy",
         "answer-key"
       ]

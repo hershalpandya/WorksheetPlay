@@ -1,6 +1,6 @@
 ---
 name: indian-english-language-review
-description: Review every Little Steps worksheet draft or correction before preview and any new or changed Little Steps app text.
+description: Review every Indian English worksheet draft or correction before preview and any new or changed English app text.
 ---
 
 1. Read the [Indian English level guidance](../../../docs/indian-english-level-guidance.md).

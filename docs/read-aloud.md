@@ -12,9 +12,8 @@ Every command takes `--app` (default `APPFORKIDS_APP`, else `petits-pas`) and `-
 language and audio folder. What the script knows about a language (`speech_code`, style line,
 voice-instruction guard, transcription prompt, homophones, cross-language look-alikes, and
 `risky_alone` words) is one `SpeechLanguage` in its language pack in `scripts/language_packs/`:
-Belgian French (`speech_code="fr-FR"`) for Petits Pas, Flemish Dutch (`speech_code="nl-NL"`) for
-Kleine Stapjes, and Indian English (`speech_code="en-IN"`) for Little Steps. Both of those hold
-clips for the planet and fraction games; their app buttons have none yet.
+Belgian French (`speech_code="fr-FR"`) for Petits Pas, and ready for another app, Flemish Dutch
+(`speech_code="nl-NL"`) and Indian English (`speech_code="en-IN"`).
 `scripts/languages.py` picks it from the app's locale.
 Every TTS call and `gemini-transcribe-1` STT call sends `speech_code` as an API parameter
 (`speechConfig.languageCode` on Batch, `speech_config[].language` on live Interactions,
@@ -39,7 +38,7 @@ wizard (`scripts/setup-gemini-keys.sh`) and Windows commands, and
 
 ## Generate and approve
 
-Set `app` to the registered app ID for the recording, such as `little-steps`. Use the same ID
+Set `app` to the registered app ID for the recording, such as `petits-pas`. Use the same ID
 and review folder through generation, collection and transcription.
 
 1. Put the clips' keys and exact texts in a JSON file, such as `{"play": "Jouer"}`, and choose a
@@ -218,8 +217,10 @@ On the instructions, round and end screens of P3 and later games, each 🔊 stay
 and disabled for the first 15 seconds its text is shown, so the child tries to read first.
 A thin ring around the dimmed 🔊 fills clockwise from the top while it waits; when it is full,
 the ring goes and the 🔊 can be tapped. The ring has no numbers, and nothing plays when it fills
-(#191). A parent can turn the wait off in the parents’ area; it is on by default. New feedback gets its own wait. These games read nothing by themselves, whatever the
-parent’s automatic audio setting.
+(#191). One 🔊 does not wait: the one beside the message after a choice can be tapped at once
+while « Lecture audio automatique » is on, so the child can hear the message again (#339). With
+that setting off, it waits like the others. A parent can turn the wait off in the parents’ area; it
+is on by default.
 
 While a clip plays, a ring is drawn around its button, or plain text gets a light highlighter tint
 and an underline. Only one clip plays at a time: any tap, on another 🔊 or anywhere else, stops it,
@@ -264,20 +265,21 @@ ID (`mathematics-counting`). A new filter value gets a 🔊 once its clip is rec
 
 ## Automatic instructions and feedback
 
-This section applies to P1 and P2 games; P3 and later games stay silent until the child taps
-a 🔊 (#191).
+Opening the instructions of a P1 or P2 game reads just the instructions once. P3 and later games
+do not read their instructions by themselves (#191). Starting the round or moving to the next
+question is silent in every year.
 
-Opening a game's instructions reads just the instructions once. Starting the round or moving to the
-next question is silent. A correct answer is silent too, at the parent's request on 29 November 2026:
-its words stay on screen and its 🔊 reads them. A wrong answer reads the displayed correction if it
-has an approved clip. Matching plays a wrong pairing's feedback after the right-side choice.
+After a choice in a question, matching or sorting game, the message on screen is read once, for a
+right or a wrong answer, in every school year (#339). This replaces the decision of 29 November
+2026 that right answers stay silent. A message with no approved recording stays silent.
 The same player handles both automatic audio and 🔊, so clips replace one another. Leaving, turning
 the tablet or tapping elsewhere stops playback.
 
 « Lecture audio automatique » in Espace parents starts enabled and is saved on the device.
-Turning it off leaves 🔊 available. The written feedback stays visible in either setting.
+Turning it off stops all automatic audio and leaves 🔊 available. The written feedback stays
+visible in either setting.
 The starter games' corrections use `game-<id>-retry-<number>`, numbered from 1 in game order.
-The player checks the exact text against the approved clip, so a new worksheet correction stays
+The player checks the exact text against the approved clip, so a new worksheet message stays
 silent until it has a matching recording.
 
 ## Worksheet presentation

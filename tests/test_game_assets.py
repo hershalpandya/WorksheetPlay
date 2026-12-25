@@ -103,6 +103,9 @@ class GameAssetTest(unittest.TestCase):
                         (ART / "games" / f"{game['id']}.webp").is_file(),
                         f"{game['id']} has no card picture",
                     )
+                    if app.test_only:
+                        # No recordings for an app nobody is given; the next test keeps it so.
+                        continue
                     topics = {t for c in game.get("classification", []) for t in c["topics"]}
                     texts: list[tuple[str, str | None, str | None]] = [
                         (f"story {part}", game["story"][part], f"game-{game['id']}-story-{part}")
@@ -122,6 +125,16 @@ class GameAssetTest(unittest.TestCase):
                         elif not (app.assets / "audio" / f"{key}.mp3").is_file():
                             missing.append(f"{where}: {key}.mp3 is not bundled")
                     self.assertEqual([], missing)
+
+    def test_test_only_apps_have_no_recordings(self) -> None:
+        for app in registry().apps:
+            if not app.test_only:
+                continue
+            with self.subTest(app=app.id):
+                audio = app.assets / "audio"
+                self.assertEqual([path.name for path in audio.iterdir()], ["manifest.json"])
+                manifest = json.loads((audio / "manifest.json").read_text(encoding="utf-8"))
+                self.assertEqual(manifest, {"required": {}, "clips": {}})
 
 
 if __name__ == "__main__":

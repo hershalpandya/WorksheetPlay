@@ -1,12 +1,12 @@
 # Child selection and privacy
 
-Status: **describes shipped behaviour**, checked against the code on 25 December 2026. It replaces the planning proposal of 27 November 2026; the [original proposal](https://github.com/hershalpandya/WorksheetPlay/blob/a869f0b/docs/child-selection-privacy-proposal.md) stays in the history. It describes what the family apps (Petits Pas, Kleine Stapjes and Little Steps) do with child data. It is not a compliance determination or legal advice. The backup and transfer evidence is in [Child selection and local data](https://github.com/hershalpandya/WorksheetPlay/blob/54d0e0e9/docs/wiki/child-selection.md).
+Status: **describes shipped behaviour**, checked against the code on 25 December 2026. It replaces the planning proposal of 27 November 2026; the [original proposal](https://github.com/hershalpandya/WorksheetPlay/blob/a869f0b/docs/child-selection-privacy-proposal.md) stays in the history. It describes what the family app (Petits Pas) does with child data. It is not a compliance determination or legal advice. The backup and transfer evidence is in [Child selection and local data](https://github.com/hershalpandya/WorksheetPlay/blob/54d0e0e9/docs/wiki/child-selection.md).
 
 Family decisions of 27 November 2026, now implemented: save each child's best result/score and game completion locally on the tablet or phone, without an account or network, and require a simple arithmetic parent check to add or delete a child. Related: [#24](https://github.com/hershalpandya/AppForKids/issues/24), [#32](https://github.com/hershalpandya/AppForKids/issues/32), [#52](https://github.com/hershalpandya/AppForKids/issues/52), parent [#22](https://github.com/hershalpandya/AppForKids/issues/22).
 
 ## The family journey
 
-Labels are quoted from Petits Pas; Kleine Stapjes and Little Steps show the same screens in their own language.
+Labels are quoted from Petits Pas; an app in another language shows the same screens with its own strings.
 
 1. Every fresh launch opens « Qui va jouer ? », showing each child as a large tile with their avatar and name. **Espace parents** states that profiles stay on the device. With no children it asks the child to ask a parent to add one. The app restores the selected child only after a configuration change such as rotation; after any other restart the chooser opens again.
 2. **Ajouter un enfant** opens the parent check. After it passes, the parent types a first name or nickname. The app trims surrounding spaces and rejects an empty name, a name longer than 40 UTF-16 characters, a name with control characters, and a name that matches an existing one ignoring case; each rejection keeps the dialog open with a message.
@@ -18,7 +18,7 @@ The parent check asks an adult-level sum of two two-digit numbers, such as 38 + 
 
 ## What is stored
 
-Everything is in one app-private SharedPreferences file of the app's main screen. The family apps keep no database, no other file and no server.
+Everything is in one app-private SharedPreferences file of the app's main screen. The app keeps no database, no other file and no server.
 
 | Data                  | Contents                                                                                                                                                                                                          | Lifecycle                                                                                                                                                                                                                                                                                                                                            |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
