@@ -1,0 +1,245 @@
+{
+  "bundles": {
+    "petits-pas--calcul-1-sur-les-doigts--5a0a024ecaf6e9f2.zip": {
+      "sha256": "5a0a024ecaf6e9f2db6bfb48f8c696b835cb992ca2d755b02ba6498cfc34a748",
+      "size": 4368948
+    },
+    "petits-pas--calcul-2-sur-la-droite-des-nombres--4c868d8d3fff30e1.zip": {
+      "sha256": "4c868d8d3fff30e1ef5d88fb5920b7f18a00737f87166a285cb46043712e88a3",
+      "size": 5983100
+    },
+    "petits-pas--calcul-3-dizaines-et-unites--1e5e94ae6fc2e2e2.zip": {
+      "sha256": "1e5e94ae6fc2e2e2619fae1242f4b3bb9623b61ad6a2113e9e7a136e88bbe5ca",
+      "size": 4595164
+    },
+    "petits-pas--calcul-4-on-echange-une-dizaine--b5ce05093eb9f66e.zip": {
+      "sha256": "b5ce05093eb9f66edc629f0681d651fffb1ac83f34c46fa0db317bcf8f07ab31",
+      "size": 6047536
+    },
+    "petits-pas--calcul-5-les-centaines--6c8b42ea78a1fd39.zip": {
+      "sha256": "6c8b42ea78a1fd3921ffe9e92cbadd766fa29df4ecb26a0b4567ca9eded9a1e1",
+      "size": 5821480
+    },
+    "petits-pas--calcul-6-les-retenues-en-colonnes--2b85ccaa518c1ea2.zip": {
+      "sha256": "2b85ccaa518c1ea212641a366929eda34864a304a53c9ba8efc9def6769df557",
+      "size": 5795356
+    },
+    "petits-pas--compter-les-etoiles--bd1cbc51ffa7ec14.zip": {
+      "sha256": "bd1cbc51ffa7ec148eb6bc016fa00d2ceee92bc243e5e67b2d7cdbfd5cbc5b2b",
+      "size": 459988
+    },
+    "petits-pas--conjugaison-1-le-present--b7944e3b44d6618e.zip": {
+      "sha256": "b7944e3b44d6618eb4b38b4671a16c69304516a0ff79ce053e5b1afff2a5f4f0",
+      "size": 6019638
+    },
+    "petits-pas--conjugaison-2-le-futur--c31ea01ff71d05cd.zip": {
+      "sha256": "c31ea01ff71d05cdc8be577d9785a0c5dc2a25612917a421128252bd69c86537",
+      "size": 4057624
+    },
+    "petits-pas--conjugaison-3-le-passe-compose--1044f37d1558fa13.zip": {
+      "sha256": "1044f37d1558fa131e0256cb37238e546222e102ff557763eb7c1fcc831e095d",
+      "size": 3924848
+    },
+    "petits-pas--conjugaison-4-retrouve-l-infinitif--9f215288ca16e784.zip": {
+      "sha256": "9f215288ca16e78487e6ee3a4d2680d975fc9db202fdcbf301985bf0aead9c4b",
+      "size": 2422366
+    },
+    "petits-pas--conjugaison-5-hier-aujourd-hui-demain--aa4ae4f1668d1734.zip": {
+      "sha256": "aa4ae4f1668d1734f9334f93a04221cd2417f5ea6ac32b010e8e7ea4c247b331",
+      "size": 3344530
+    },
+    "petits-pas--ecrire-et-decouper-les-fractions--f06b30cf77e22243.zip": {
+      "sha256": "f06b30cf77e222436b729beebd3a98ea3517ef1c7079c62edf5b9af77188210b",
+      "size": 4427364
+    },
+    "petits-pas--genre-1-un-ou-une--f5c60fc46adf629e.zip": {
+      "sha256": "f5c60fc46adf629ea49449348e6e6a3d8db152837929dc1b63862de53ac3c82b",
+      "size": 4091100
+    },
+    "petits-pas--genre-2-le-la-ou-l--355b8110d3706eb7.zip": {
+      "sha256": "355b8110d3706eb7cdf40b83e3b8232b4861327a3b6ed4eb3ca6fe09e99c4553",
+      "size": 2285656
+    },
+    "petits-pas--genre-3-les-familles--6a88c13ae4f734ed.zip": {
+      "sha256": "6a88c13ae4f734edb6a1f31b21010be74a6f1e577ebd97245e9c9a7aa0ace8b3",
+      "size": 1800016
+    },
+    "petits-pas--genre-4-l-adjectif-s-accorde--d570ead59bf17503.zip": {
+      "sha256": "d570ead59bf175038584575561a31b33380e57e7082015f93e4948278c4f13f4",
+      "size": 4802468
+    },
+    "petits-pas--genre-5-tout-au-feminin--8458b2c8d8edca41.zip": {
+      "sha256": "8458b2c8d8edca41615245a9af8ac0b8085c3be3adeb793e86694e9923eaefb3",
+      "size": 5220768
+    },
+    "petits-pas--heure-1-les-deux-aiguilles--17ad765efc41e995.zip": {
+      "sha256": "17ad765efc41e995fde72dc0ef35b486c325b31d3eb40ff6c836c1d74d6e262b",
+      "size": 2177970
+    },
+    "petits-pas--heure-2-les-heures-justes--097e8fea70dff1b8.zip": {
+      "sha256": "097e8fea70dff1b8c1cd3d894b8441ffec581790932d1be2b4223475043b9c60",
+      "size": 2653486
+    },
+    "petits-pas--heure-3-aiguilles-et-ecran--69a1cfed716ea18d.zip": {
+      "sha256": "69a1cfed716ea18dc139952dc3b959ff713b965e75e574b3ab3fe3d3b362dc9d",
+      "size": 3147286
+    },
+    "petits-pas--heure-4-et-demie--404d3ec4502354f9.zip": {
+      "sha256": "404d3ec4502354f9c0209e2bec91bb849a88ea6c92900b896469e1d98050658b",
+      "size": 3620792
+    },
+    "petits-pas--heure-5-et-quart-moins-le-quart--4e30155677a932a2.zip": {
+      "sha256": "4e30155677a932a24265aae7e85695dc042d9ede8a308a7866ffcedf8d8f990d",
+      "size": 3330000
+    },
+    "petits-pas--heure-6-de-cinq-en-cinq--232b2b6313bf4bd7.zip": {
+      "sha256": "232b2b6313bf4bd7dbc3341ead32a4c7e3c2b295b27e7bb4e910da3d9723a1ba",
+      "size": 3882580
+    },
+    "petits-pas--heure-7-moins-vingt-moins-dix--d31460b3d445fb0d.zip": {
+      "sha256": "d31460b3d445fb0d758464385cf8ac62b2b4b7857da4b72022b4ca551581a589",
+      "size": 4701090
+    },
+    "petits-pas--heure-8-l-heure-dans-la-journee--541c0858478d6dbd.zip": {
+      "sha256": "541c0858478d6dbdb516b0f8fbfc0a139da5f33a92ac9c2bdea01dd0ab32e96d",
+      "size": 4495772
+    },
+    "petits-pas--l-atelier-des-fractions--a7b5d20f48bf60b9.zip": {
+      "sha256": "a7b5d20f48bf60b938562f46035f83c859f33254a5d95c0f31cd3a74b48e0596",
+      "size": 5828156
+    },
+    "petits-pas--le-present-1-qui-parle--a367b043488f95ae.zip": {
+      "sha256": "a367b043488f95aebb4090906c3ae0bcb2dc3435563ab0560efbe4cedafeea27",
+      "size": 5126364
+    },
+    "petits-pas--le-present-2-etre-et-avoir--479d86a0fb814461.zip": {
+      "sha256": "479d86a0fb81446111df919737536a0eb18fecb7af47fd9268bb4a594d5b2abd",
+      "size": 6556818
+    },
+    "petits-pas--le-present-3-verbes-en-er--ebd31fca8218391d.zip": {
+      "sha256": "ebd31fca8218391d201625c774790355536a9c0e3b33dd7a7731ff2caaee354a",
+      "size": 5871774
+    },
+    "petits-pas--le-present-4-qui-va-avec-qui--7c752970b2cd9b74.zip": {
+      "sha256": "7c752970b2cd9b748bdd64e54c05376c6e15bab312114570f1cd4751adfc98c1",
+      "size": 1409850
+    },
+    "petits-pas--le-present-5-aller-faire-dire--d583693ff4560275.zip": {
+      "sha256": "d583693ff4560275d22df26ff43bbf6e44b731a8fa49e432df38f01f0bf8ad8a",
+      "size": 7102798
+    },
+    "petits-pas--le-present-6-prendre-vouloir-voir--30122472892be7df.zip": {
+      "sha256": "30122472892be7df6e6a337a661f7e30913cd321ec8fa701934529a80dd54ad5",
+      "size": 7384302
+    },
+    "petits-pas--les-fractions-autour-de-moi--e142bbc17f3ce566.zip": {
+      "sha256": "e142bbc17f3ce56636a20feaddab24358fa23511eda9ca5f6ed1d36b7a26fc9f",
+      "size": 4999606
+    },
+    "petits-pas--les-mots-de-meme-sens--c4fc87fa29cebbed.zip": {
+      "sha256": "c4fc87fa29cebbed4d95baaa0e9bceeb87a3ce5c1dab3301b7f3b1ec4fd7e333",
+      "size": 572002
+    },
+    "petits-pas--les-nombres-a-ranger--7bc5abbf0797ed82.zip": {
+      "sha256": "7bc5abbf0797ed821fa397543fdeb1ee318174848b645b39de6dc08073968566",
+      "size": 711832
+    },
+    "petits-pas--les-planetes--11db7bb500953941.zip": {
+      "sha256": "11db7bb5009539412de8cd1330a92bbce1e4a1a4e000d09e52bfaa7c580ebdc1",
+      "size": 1903268
+    },
+    "petits-pas--les-syllabes-des-planetes--1a9e36f547fd6bbb.zip": {
+      "sha256": "1a9e36f547fd6bbb39bb7b071623bc543e3a8d35e1f6cfe95357e4ba6a1ba105",
+      "size": 1892182
+    },
+    "petits-pas--multiplication-1-des-assiettes--411f69cb2b4eaa20.zip": {
+      "sha256": "411f69cb2b4eaa20df2c44ac2dbaca0f4707fc4fd4909ffc614bd1881055dec4",
+      "size": 1624190
+    },
+    "petits-pas--multiplication-2-une-assiette-de-plus--6446b5c86b73952f.zip": {
+      "sha256": "6446b5c86b73952f34ea41aa8f1d8a9e93e2ebe4ebd111d90a24eb9b2a7441be",
+      "size": 3151792
+    },
+    "petits-pas--multiplication-3-le-signe-fois--ff3a0bf529b3b844.zip": {
+      "sha256": "ff3a0bf529b3b84419c27352e8f021bf5b2fbf9b4d62b1bcccdf0b82735b4639",
+      "size": 2255048
+    },
+    "petits-pas--multiplication-4-les-mots-en-images--4233622bacd1b493.zip": {
+      "sha256": "4233622bacd1b4932b9a83f4feb6e14c5429bd5e84181c13613b5d187a1cf3e2",
+      "size": 2344402
+    },
+    "petits-pas--multiplication-5-les-tables-de-2-5-10--dd879f35edf87e39.zip": {
+      "sha256": "dd879f35edf87e39515f5b870c744caf77592c3a0f016ff92d86ef1efaff9e3e",
+      "size": 2756334
+    },
+    "petits-pas--multiplication-6-les-tables-de-3-4-6--bb895c07de407834.zip": {
+      "sha256": "bb895c07de407834b99968b7c5c5d562206669974c4b136c63945e4429f5098c",
+      "size": 2321838
+    },
+    "petits-pas--multiplication-7-problemes-en-images--78173dbd2f260134.zip": {
+      "sha256": "78173dbd2f260134d79c03adcea431bc1e5a221455b31a5d33dfbd5b0d92ef94",
+      "size": 2549704
+    },
+    "petits-pas--multiplication-8-les-tables-de-7-8-9--bdfd68e10a01834c.zip": {
+      "sha256": "bdfd68e10a01834cb25eb0de7f8dde2a8a4c70217962fb8866ea00c1d629950e",
+      "size": 2631280
+    },
+    "petits-pas--multiplication-9-problemes-sans-images--c29439b00c230987.zip": {
+      "sha256": "c29439b00c23098786dcae4520a201c5cf3afaaec3bb2705ba23a4f4b18d3d65",
+      "size": 2756488
+    },
+    "petits-pas--partager-et-comparer-les-parts--58706127b1349e54.zip": {
+      "sha256": "58706127b1349e5425a3c407c839187460556c2644db5a9b69a869aef659b226",
+      "size": 5652652
+    },
+    "petits-pas--pluriel-1-un-ou-plusieurs--be34be287c895eec.zip": {
+      "sha256": "be34be287c895eec349b7c8b7f971ae7fea6952d5b43f28886a45473b9521257",
+      "size": 2782940
+    },
+    "petits-pas--pluriel-2-le-s-qui-se-tait--aa50e0145979b695.zip": {
+      "sha256": "aa50e0145979b6950763838bfd39eec84a9c89c06e16d721e92ccd1fac987834",
+      "size": 2277744
+    },
+    "petits-pas--pluriel-3-tout-le-monde-s-accorde--7096a7c5ea4a3297.zip": {
+      "sha256": "7096a7c5ea4a3297650e3135f841e7de8da28c4aa9bfa2152c6e8a15e288eaa9",
+      "size": 7116892
+    },
+    "petits-pas--pluriel-4-s-x-ou-rien--1b52c15a78b298c5.zip": {
+      "sha256": "1b52c15a78b298c5c4d6cb09ce8d6558b0d9048f5d56eec94b94199472a8b9bd",
+      "size": 3887404
+    },
+    "petits-pas--pluriel-5-al-aux-et-compagnie--ef3b9f412c04353a.zip": {
+      "sha256": "ef3b9f412c04353aaee6604129e26951ffcee6ef8b8aae2444481f8f03d5618c",
+      "size": 2191420
+    },
+    "petits-pas--qui-suis-je-dans-le-systeme-solaire--10f1e62649d865b2.zip": {
+      "sha256": "10f1e62649d865b27403aa4601b3cfd6f80a02932c4e84ee4e81e4508fec3bc5",
+      "size": 2557820
+    },
+    "petits-pas--sens-figure-decouvrir--5fb3f08d06c3c1bd.zip": {
+      "sha256": "5fb3f08d06c3c1bd6fcc1be3f0ab60eb9a87f096a6fc5a299fc4fdb81bc502df",
+      "size": 3033096
+    },
+    "petits-pas--sens-figure-expressions-1--fbb0df531a5b8daf.zip": {
+      "sha256": "fbb0df531a5b8daf621b6d5c6ce27d4a8555e2aed16fdfdbc249f14ec27bb5d8",
+      "size": 3505128
+    },
+    "petits-pas--sens-figure-expressions-2--acbf8415086d727f.zip": {
+      "sha256": "acbf8415086d727f36b9141eea929b1f58f724f1ed498a829806f677f2c807b5",
+      "size": 3511830
+    },
+    "petits-pas--sens-figure-je-me-teste--954a9e03efc45aa5.zip": {
+      "sha256": "954a9e03efc45aa51c049f1c5eb27d85317a6ad49d2fb5b8614af13157c0c748",
+      "size": 1412062
+    },
+    "petits-pas--sens-figure-mots--a6d9c7491809cdcb.zip": {
+      "sha256": "a6d9c7491809cdcbe278824e1cce8825ebb6a529f0c309850934a00b3ac2633f",
+      "size": 3344634
+    },
+    "petits-pas--shared--073d14b55c92e93b.zip": {
+      "sha256": "073d14b55c92e93bf25f3cca76612b449de08a653002304984eb686481855561",
+      "size": 1202712
+    }
+  },
+  "release": "recordings"
+}
