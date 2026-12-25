@@ -20,6 +20,9 @@ SYNONYMS = "Les mots de même sens"
 AUTOMATIC_AUDIO = "Lecture audio automatique"
 SPEAKER_WAIT = "Attendre 15 secondes avant d’écouter (à partir de la P3)"
 COUNTING_INSTRUCTIONS = "game-compter-les-etoiles-instructions"
+# The starter's message for « content » paired with a wrong word.
+SYNONYMS_HINT = "Sami est content de gagner. Quel mot dit aussi qu’il a de la joie\u202f?"
+SYNONYMS_HINT_CLIP = "game-les-mots-de-meme-sens-retry-1"
 
 
 def expect_clip(key: str) -> None:
@@ -62,7 +65,8 @@ def counting_game() -> None:
     expect_clip("game-compter-les-etoiles-retry-1")
     clear_log()
     DRIVER.tap("4")
-    # A right answer stays quiet; its words are on screen (parent, 29 November 2026).
+    # A right answer is read too (#339), but the starter's right messages have no recording
+    # yet (#304), so this one stays silent.
     DRIVER.visible("Bravo, il y a 4 étoiles !")
     expect_silence()
     clear_log()
@@ -72,7 +76,7 @@ def counting_game() -> None:
 
 
 def matching_game() -> None:
-    """A P3 game straight after a P1 game reads nothing by itself (#191)."""
+    """A P3 game reads no instructions by itself (#191), only the message after a choice (#339)."""
     clear_log()
     DRIVER.tap(SYNONYMS)
     expect_silence()
@@ -80,11 +84,15 @@ def matching_game() -> None:
     expect_silence()
     DRIVER.tap("content")
     expect_silence()
+    clear_log()
     DRIVER.tap("beau")
-    expect_silence()
+    # This starter names no recording for its hint, so it has no 🔊; ReadAloudAnswerTest covers that.
+    expect_clip(SYNONYMS_HINT_CLIP)
+    clear_log()
     DRIVER.tap("heureux")
-    expect_silence()
+    # No recording of a starter's right message yet (#304).
     DRIVER.visible("Oui ! Sami est content : il est heureux.")
+    expect_silence()
 
 
 def set_switch(label: str, enabled: bool) -> None:
@@ -119,6 +127,17 @@ def parent_switch() -> None:
     DRIVER.tap("3")
     expect_silence()
     DRIVER.tap("4")
+    expect_silence()
+
+    # A P3 message with a recording stays silent too.
+    DRIVER.restart_app()
+    DRIVER.tap("Noah")
+    DRIVER.tap(SYNONYMS)
+    DRIVER.tap(UI.text("play"))
+    DRIVER.tap("content")
+    clear_log()
+    DRIVER.tap("beau")
+    DRIVER.visible(SYNONYMS_HINT)
     expect_silence()
 
     DRIVER.restart_app()

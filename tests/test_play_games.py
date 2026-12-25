@@ -4,13 +4,15 @@ import json
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from app_registry import registry  # noqa: E402
-from installed_app import spaced  # noqa: E402
+from installed_app import InstalledApp, spaced  # noqa: E402
 from play_games import (  # noqa: E402
     ClipBook,
     Focus,
@@ -18,8 +20,10 @@ from play_games import (  # noqa: E402
     FormTracker,
     GameResult,
     Options,
+    Player,
     Report,
     RoundResult,
+    Snap,
     board_sets,
     choices_shown,
     delay_problem,
@@ -367,6 +371,31 @@ class SpeakerTest(unittest.TestCase):
         self.assertTrue(book.has("Oui !"))
         self.assertFalse(book.has("Non"))
         self.assertEqual(["Jouer", "mystery"], book.heard(["play", "mystery"]))
+
+
+class FeedbackTest(unittest.TestCase):
+    """The 🔊 of the message after a choice never waits."""
+
+    def player(self) -> Player:
+        options = Options(app="petits-pas", evidence=Path("unused"), games=("g",))
+        player = Player(options, PETITS_PAS, "p", InstalledApp(PETITS_PAS, "p"))
+        player.game = {"id": "g", "year": "P3"}
+        player.book = ClipBook({"right": "Oui !"})
+        player.scope = {"Oui !"}
+        return player
+
+    def test_a_feedback_speaker_that_waits_is_a_problem(self) -> None:
+        player = self.player()
+
+        def screen(enabled: str) -> Snap:
+            label = player.ui.text("listen_to", "Oui !")
+            node = {"content-desc": label, "enabled": enabled, "bounds": "[0,0][2,2]"}
+            return Snap([ET.Element("node", node)], set(), set(), 100, 0.0)
+
+        with mock.patch.object(player, "look", return_value=screen("true")):
+            player.wait_for_speaker("Oui !", "q", screen("false"), None, False, at_once=True)
+        self.assertEqual(1, len(player.result.problems))
+        self.assertIn("waited", player.result.problems[0])
 
 
 class LogTest(unittest.TestCase):

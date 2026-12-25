@@ -17,9 +17,12 @@ Full play (the default) covers the story, instructions and worked example, then 
 possible, then right, with the retry hint, the correct feedback and the points after each, the
 completion message and story ending, the best score on the card after returning to the
 catalogue, and a replay that starts at zero. Every 🔊 is tapped and the clip that starts must be
-the recording of that exact text (the ReadAloud log against the audio manifest). P1 and P2 read
-the hint by themselves; P3 and later stay silent until the 🔊 is tapped, which is dimmed for 15
-seconds after its text appears (docs/read-aloud.md, A23), so the player waits for it to be enabled.
+the recording of that exact text (the ReadAloud log against the audio manifest). Every year reads
+the hint and the correct feedback by itself, and a message without a recording stays silent. In P3
+and later games the other 🔊 are dimmed for 15 seconds after their text appears, so the player
+waits for them, while the feedback's 🔊 must be enabled at once (docs/read-aloud.md, A23). That is
+only tested with ``--speaker-wait``: without it, the player turns the wait off. The parents'
+automatic audio setting must be on, as it starts.
 
 ``--silent`` skips every 🔊 and clip check, for games before their recording.
 
@@ -63,7 +66,7 @@ from log_stream import LogStream
 # ---------------------------------------------------------------------------------------------
 
 FORM_LETTERS = "abcde"
-# P1 and P2 read the instructions and the hint by themselves; later years wait for a tap on 🔊.
+# P1 and P2 read the instructions by themselves and their 🔊 never wait.
 AUTOMATIC_YEARS = ("P1", "P2")
 SPEAKER_DELAY_SECONDS = 15
 # A form request with no round limit gets this many rounds to see every requested form.
@@ -330,8 +333,8 @@ def maximum_score(count: int) -> int:
 
 
 def delayed_speakers(year: str) -> bool:
-    """P3 and later games read nothing by themselves and, unless a parent turns the wait off, dim
-    each 🔊 for 15 seconds."""
+    """P3 and later games keep their instructions silent and, unless a parent turns the wait off,
+    dim each 🔊 for 15 seconds, except the one of the message after a choice."""
     return year not in AUTOMATIC_YEARS
 
 
@@ -891,18 +894,25 @@ class Player:
         return found
 
     def tap_and_hear(
-        self, texts: Iterable[str], where: str, snap: Snap, shown_at: float | None = None
+        self,
+        texts: Iterable[str],
+        where: str,
+        snap: Snap,
+        shown_at: float | None = None,
+        *,
+        feedback: bool = False,
     ) -> None:
         """Tap the 🔊 of each text on this screen and prove the clip that starts is its own.
 
         The one reading of the screen gives every 🔊's place, since a tap on a 🔊 moves nothing. A
         text without an approved clip is a problem unless exempt or silent on purpose; a silent
         text must show no 🔊. ``shown_at`` is when the first
-        text appeared, for the 15 second wait of P3 and later screens.
+        text appeared, for the 15 second wait of P3 and later screens. The 🔊 of a ``feedback``
+        message never waits.
         """
         if self.options.silent:
             return
-        delayed = self.options.speaker_wait and delayed_speakers(self.game["year"])
+        delayed = not feedback and self.options.speaker_wait and delayed_speakers(self.game["year"])
         for text in texts:
             if spaced(text) not in self.scope:
                 silent = text in self.silent
@@ -914,7 +924,9 @@ class Player:
                 else:
                     self.problem(f"{where}: no approved clip for {text!r}")
                 continue
-            found, snap = self.wait_for_speaker(text, where, snap, shown_at, delayed)
+            found, snap = self.wait_for_speaker(
+                text, where, snap, shown_at, delayed, at_once=feedback
+            )
             shown_at = None
             if found is None:
                 continue
@@ -931,7 +943,14 @@ class Player:
             self.expect_clip(text, f"{where}: 🔊 of {text!r}")
 
     def wait_for_speaker(
-        self, text: str, where: str, snap: Snap, shown_at: float | None, delayed: bool
+        self,
+        text: str,
+        where: str,
+        snap: Snap,
+        shown_at: float | None,
+        delayed: bool,
+        *,
+        at_once: bool = False,
     ) -> tuple[Speaker | None, Snap]:
         name = spaced(self.ui.text("listen_to", text))
         deadline = time.monotonic() + SPEAKER_WAIT_SECONDS
@@ -944,6 +963,8 @@ class Player:
                     complaint = delay_problem(delayed, found.enabled, snap.at - shown_at)
                     if complaint:
                         self.problem(f"{where}: {text!r}: {complaint}")
+                if first and at_once and not found.enabled:
+                    self.problem(f"{where}: the feedback 🔊 of {text!r} waited")
                 first = False
                 if found.enabled:
                     return found, snap
@@ -967,8 +988,18 @@ class Player:
 
     # --- steps shared by every kind of game --------------------------------------------------
 
-    def check_hint(self, snap: Snap, hint: str, where: str, shown_at: float) -> None:
-        """The hint is whole above the navigation bar, and read as the year requires."""
+    def check_feedback(self, text: str, where: str, snap: Snap) -> None:
+        """The message after a choice is read by itself in every year; its 🔊 reads it again."""
+        if self.options.silent:
+            return
+        if spaced(text) in self.scope:
+            self.expect_clip(text, f"{where} read by itself")
+        elif not self.book.has(text):
+            self.expect_silence(where)
+        self.tap_and_hear([text], where, snap, feedback=True)
+
+    def check_hint(self, snap: Snap, hint: str, where: str) -> None:
+        """The hint is whole above the navigation bar, and read by itself."""
         bounds = snap.bounds_of(hint)
         if bounds is None:
             self.check(f"{where}: hint", partial(self.driver.visible, hint))
@@ -978,14 +1009,7 @@ class Player:
             self.problem(
                 f"{where}: the hint ends at {bounds[3]} px, under the bar at {snap.limit} px"
             )
-        if self.options.silent:
-            return
-        if delayed_speakers(self.game["year"]):
-            self.expect_silence(f"{where}: hint", seconds=1.5)
-            self.tap_and_hear([hint], f"{where} hint", snap, shown_at)
-        else:
-            self.expect_clip(hint, f"{where}: hint read by itself")
-            self.tap_and_hear([hint], f"{where} hint", snap)
+        self.check_feedback(hint, f"{where} hint", snap)
 
     def set_speaker_wait(self, on: bool) -> None:
         """Turn the parents' 15 second wait on or off from the chooser, noting how it was."""
@@ -1135,12 +1159,11 @@ class Player:
                 self.tap_and_hear([form["prompt"], *form["choices"]], f"{label} question", snap)
                 wrongs = [choice for choice in form["choices"] if choice != form["answer"]]
                 self.reset_log()
-                shown_at = time.monotonic()
                 smoke.tap(wrongs[question % len(wrongs)])
                 points = ui.quantity("question_points", 1, 1, score, maximum)
                 snap = self.settle([form["retryFeedback"]], [points])
                 self.verify(f"{label}: retry hint", snap, [form["retryFeedback"]], [points])
-                self.check_hint(snap, form["retryFeedback"], label, shown_at)
+                self.check_hint(snap, form["retryFeedback"], label)
                 self.shot(f"{name}-2wrong")
             won = slot_points(1 if thorough else 0)
             self.reset_log()
@@ -1151,8 +1174,7 @@ class Player:
             self.verify(f"{label}: correct answer", snap, [form["correctFeedback"]], [points])
             if thorough:
                 self.shot(f"{name}-3right")
-                self.expect_silence(f"{label} correct answer", seconds=1.0)
-                self.tap_and_hear([form["correctFeedback"]], f"{label} correct feedback", snap)
+                self.check_feedback(form["correctFeedback"], f"{label} correct feedback", snap)
             smoke.tap(ui.text("next" if position < count else "finish"))
         return RoundResult(seen, score, maximum)
 
@@ -1201,7 +1223,6 @@ class Player:
             self.verify(where, snap, [chosen])
             if tries:
                 self.reset_log()
-                shown_at = time.monotonic()
                 smoke.tap(pairs[position]["right"])
                 points = ui.quantity("pair_points", 1, 1, score, maximum)
                 progress = ui.text("pair_progress", position - 1, count)
@@ -1209,8 +1230,9 @@ class Player:
                 self.verify(
                     f"{where}: retry hint", snap, [pair["retryFeedback"], progress], [points]
                 )
-                self.check_hint(snap, pair["retryFeedback"], where, shown_at)
+                self.check_hint(snap, pair["retryFeedback"], where)
                 self.shot(f"round{number}-pair{position:02}-2wrong")
+            self.reset_log()
             smoke.tap(pair["right"])
             won = slot_points(tries)
             score += won
@@ -1222,7 +1244,7 @@ class Player:
             )
             if thorough:
                 self.shot(f"round{number}-pair{position:02}-3right")
-                self.tap_and_hear([pair["correctFeedback"]], f"{where} correct feedback", snap)
+                self.check_feedback(pair["correctFeedback"], f"{where} correct feedback", snap)
         smoke.tap(ui.text("finish"))
         return RoundResult([label], score, maximum)
 
@@ -1253,13 +1275,13 @@ class Player:
             if tries:
                 wrong = next(basket for basket in baskets if basket != item["basket"])
                 self.reset_log()
-                shown_at = time.monotonic()
                 smoke.tap(wrong)
                 points = ui.quantity("item_points", 1, 1, score, maximum)
                 snap = self.settle([item["retryFeedback"]], [points])
                 self.verify(f"{where}: retry hint", snap, [item["retryFeedback"]], [points])
-                self.check_hint(snap, item["retryFeedback"], where, shown_at)
+                self.check_hint(snap, item["retryFeedback"], where)
                 self.shot(f"round{number}-card{position:02}-2wrong")
+            self.reset_log()
             smoke.tap(item["basket"])
             won = slot_points(tries)
             score += won
@@ -1271,7 +1293,7 @@ class Player:
             )
             if thorough:
                 self.shot(f"round{number}-card{position:02}-3right")
-                self.tap_and_hear([item["correctFeedback"]], f"{where} correct feedback", snap)
+                self.check_feedback(item["correctFeedback"], f"{where} correct feedback", snap)
         smoke.tap(ui.text("finish"))
         return RoundResult([label], score, maximum)
 
