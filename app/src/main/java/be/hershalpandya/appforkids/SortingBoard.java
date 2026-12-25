@@ -1,7 +1,6 @@
 package be.hershalpandya.appforkids;
 
 import android.content.Context;
-import android.content.res.Configuration;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -52,27 +51,29 @@ final class SortingBoard {
     // The cards and baskets on one side; the chosen card, feedback and the way out on the other.
     Views.Panes panes = views.panes(content, 2, 3);
     LinearLayout status = panes.start;
-    views.heading(status, host.game().title, 22);
+    views.title(status, host.game().title, 22);
     progress = views.body(status, "");
-    views.body(panes.end, context.getString(R.string.sort_steps));
     selection = views.body(panes.end, "");
 
     points = new PointsCard(context, views, status);
-    views.heading(panes.end, context.getString(R.string.items_to_sort), 20);
+    views.title(panes.end, context.getString(R.string.items_to_sort), 20);
     List<GameDefinition.Item> items = sorting.items();
     itemTiles = new Button[items.size()];
-    int perRow = views.wideScreen() ? 3 : 2;
+    int perRow = views.size().wide() ? 3 : 2;
     LinearLayout row = null;
     List<Button> words = new ArrayList<>();
     LinearLayout waiting = new LinearLayout(context);
     waiting.setOrientation(LinearLayout.VERTICAL);
     int rows = (items.size() + perRow - 1) / perRow;
+    // A third row of cards already fills the panel, so only shorter boards grow.
+    boolean grow = rows <= 2;
     views.boundedScroll(panes.end, waiting, waitingHeightDp(rows));
     for (int i = 0; i < items.size(); i++) {
       if (i % perRow == 0) row = tileRow(waiting);
       int index = i;
       GameDefinition.Item item = items.get(i);
       itemTiles[i] = views.makeButton(item.text, 28, false, () -> select(index));
+      if (grow) views.grow(itemTiles[i], 80);
       cell(row, itemTiles[i], i % perRow < perRow - 1);
       gameScreens.presentTile(itemTiles[i], item.text, item.presentation("text"));
       words.add(itemTiles[i]);
@@ -87,10 +88,8 @@ final class SortingBoard {
 
     // In portrait the panes have no card behind them: one keeps the heading's contrast there.
     LinearLayout basketArea =
-        context.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE
-            ? panes.end
-            : views.card(panes.end, c.surface());
-    views.heading(basketArea, context.getString(R.string.baskets), 20);
+        views.size().landscape() ? panes.end : views.card(panes.end, c.surface());
+    views.title(basketArea, context.getString(R.string.baskets), 20);
     LinearLayout basketRow = tileRow(basketArea);
     basketTiles = new Button[baskets.size()];
     basketContents = new LinearLayout[baskets.size()];
@@ -102,16 +101,16 @@ final class SortingBoard {
       cell(basketRow, column, b < baskets.size() - 1);
       if (basket.picture != null) views.picture(column, basket.picture, 90);
       basketTiles[b] = views.makeButton(basket.label, 26, false, () -> sort(index));
+      if (grow) views.grow(basketTiles[b], 80);
       views.add(column, basketTiles[b], 0);
       gameScreens.presentTile(basketTiles[b], basket.label, basket.presentation());
       words.add(basketTiles[b]);
       basketContents[b] = new LinearLayout(context);
       basketContents[b].setOrientation(LinearLayout.VERTICAL);
-      basketContents[b].setBackground(views.rounded(c.task(), Look.RADIUS));
       basketContents[b].setPadding(views.dp(6), views.dp(6), views.dp(6), views.dp(6));
       // Room for two one-line cards: their padding and margins, then their text, which grows with
       // the text size. More cards scroll (#285).
-      int cards = Math.round(68 + 60 * context.getResources().getConfiguration().fontScale);
+      int cards = Math.round(68 + 60 * views.size().fontScale());
       views.boundedScroll(column, basketContents[b], cards);
     }
     gameScreens.keepWordsWhole(panes.end, words);
@@ -126,15 +125,16 @@ final class SortingBoard {
     for (TextView feedback : List.of(goodFeedback, retryFeedback)) {
       BoardChrome.registerFeedbackSpeaker(host, sorting, feedback);
     }
-    finish = BoardChrome.addFinishButton(context, host, views, status);
-    BoardChrome.addCatalogueButton(context, host, views, status);
+    finish = BoardChrome.addStatusEnd(context, host, views, status);
     refresh();
   }
 
   /** On the tablet every row of up to nine cards shows, even with words on two lines. */
   private int waitingHeightDp(int rows) {
-    if (context.getResources().getConfiguration().screenWidthDp <= 1000) return 110;
-    return rows <= 2 ? 180 : 304;
+    if (views.size().sortingCardsScroll()) return 110;
+    // The taller cards of a short board need a little more.
+    if (rows <= 2) return views.size().roomy() ? 204 : 180;
+    return 304;
   }
 
   private LinearLayout tileRow(LinearLayout parent) {
@@ -159,9 +159,7 @@ final class SortingBoard {
   }
 
   private void select(int index) {
-    host.selectTile(index);
-    refresh();
-    selection.announceForAccessibility(selection.getText());
+    BoardChrome.select(host, index, this::refresh, selection);
   }
 
   private void sort(int basket) {
@@ -185,6 +183,7 @@ final class SortingBoard {
   }
 
   private void refresh() {
+    gameScreens.refreshTrail();
     int selected = sorting.selected();
     boolean complete = sorting.isComplete();
     List<GameDefinition.Item> items = sorting.items();
@@ -209,21 +208,25 @@ final class SortingBoard {
       basketTiles[b].setFocusable(available);
       basketTiles[b].setBackgroundResource(R.drawable.sorting_basket);
       basketContents[b].removeAllViews();
+      basketContents[b].setBackground(null);
     }
     for (int i = 0; i < items.size(); i++) {
       if (!sorting.isDone(i)) continue;
       GameDefinition.Item item = items.get(i);
       TextView chip =
           views.text(context.getString(R.string.matched_tile, item.text), 22, c.goodInk());
-      chip.setBackground(views.raised(c.goodSoft(), c.goodDepth(), Look.RADIUS, 2, 2));
+      // Flat: a sorted card can no longer be tapped.
+      chip.setBackground(views.outlined(c.goodSoft(), c.goodDepth(), Look.RADIUS, 2));
       chip.setPadding(views.dp(12), views.dp(6), views.dp(12), views.dp(6));
       chip.setGravity(Gravity.CENTER);
       chip.setContentDescription(sortedLabel(i));
+      // An empty basket shows no tray, only the room for its cards.
+      basketContents[item.basket].setBackground(views.rounded(c.task(), Look.RADIUS));
       views.add(basketContents[item.basket], chip, 6);
     }
     String message = sorting.feedbackMessage();
-    boolean hint = message != null && selected != BoardRound.NO_SELECTION;
-    boolean cheer = message != null && !hint;
+    boolean hint = sorting.verdict() == BoardRound.Verdict.RETRY;
+    boolean cheer = sorting.verdict() == BoardRound.Verdict.RIGHT;
     goodFeedback.setText(cheer ? message : null);
     retryFeedback.setText(hint ? message : null);
     int symbol = sorting.feedbackPresentation().symbol();
@@ -231,7 +234,6 @@ final class SortingBoard {
     views.setSymbol(retryFeedback, hint ? symbol : 0);
     goodCard.setVisibility(cheer ? View.VISIBLE : View.GONE);
     retryCard.setVisibility(hint ? View.VISIBLE : View.GONE);
-    finish.setVisibility(complete ? View.VISIBLE : View.GONE);
-    host.speakers().refresh();
+    BoardChrome.refreshFinish(host, sorting, finish);
   }
 }

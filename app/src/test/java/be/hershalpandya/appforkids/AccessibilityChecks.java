@@ -95,7 +95,7 @@ final class AccessibilityChecks {
     // WCAG exempts logotypes: the app's name beside the snail.
     if (view instanceof TextView
         && ((TextView) view).getText().length() > 0
-        && !MainActivity.LOGOTYPE.equals(view.getTag())) {
+        && !PageHeader.LOGOTYPE.equals(view.getTag())) {
       texts.add((TextView) view);
     }
     // WCAG exempts inactive controls, such as a 🔊 dimmed while it waits (#191).

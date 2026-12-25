@@ -12,8 +12,8 @@ import java.util.List;
 
 /**
  * A row of stars to count, drawn whole: more than five go in lines of five, like a five-frame, and
- * a card too narrow for the preferred size shrinks every star alike. A child counts only whole
- * stars, so none is ever cut off by its card.
+ * a card too narrow for the preferred size shrinks every star of the question alike. A child counts
+ * only whole stars, so none is ever cut off by its card.
  */
 // Created from validated worksheet data in Java, never inflated from XML.
 @SuppressLint("ViewConstructor")
@@ -22,6 +22,7 @@ final class StarFrame extends View {
 
   private final Bitmap star;
   private final int count;
+  private final int longest;
   private final int preferredSide;
   private final int across;
   private final int above;
@@ -31,13 +32,22 @@ final class StarFrame extends View {
   private int side;
 
   /**
-   * {@code preferredSide} is each star's size when the card is wide enough; {@code across} and
-   * {@code above} are the space beside and above each star, in pixels.
+   * {@code longest} is the most stars in any row of the question, so a short row's stars shrink as
+   * much as a long one's; {@code preferredSide} is each star's size when the card is wide enough;
+   * {@code across} and {@code above} are the space beside and above each star, in pixels.
    */
-  StarFrame(Context context, Bitmap star, int count, int preferredSide, int across, int above) {
+  StarFrame(
+      Context context,
+      Bitmap star,
+      int count,
+      int longest,
+      int preferredSide,
+      int across,
+      int above) {
     super(context);
     this.star = star;
     this.count = count;
+    this.longest = longest;
     this.preferredSide = preferredSide;
     this.across = across;
     this.above = above;
@@ -52,7 +62,7 @@ final class StarFrame extends View {
     int wanted = perLine * (preferredSide + 2 * across);
     int width = MeasureSpec.getMode(widthSpec) == MeasureSpec.UNSPECIFIED ? wanted : 0;
     if (width == 0) width = MeasureSpec.getSize(widthSpec);
-    side = Math.max(1, Math.min(preferredSide, width / perLine - 2 * across));
+    side = Math.max(1, Math.min(preferredSide, width / Math.min(longest, PER_LINE) - 2 * across));
     int lines = (count + PER_LINE - 1) / PER_LINE;
     int contentWidth = perLine * (side + 2 * across);
     int measuredWidth =

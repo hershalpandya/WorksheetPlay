@@ -5,7 +5,6 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -74,28 +73,25 @@ final class CatalogueScreens {
             : context.getString(R.string.active_filters, String.join(" · ", active));
     List<Option> subjects =
         CatalogueFilter.ALL.options(Facet.SUBJECT, host.games(), AppProfile.GRADES);
-    if (views.wideScreen()) {
-      LinearLayout titleRow = new LinearLayout(context);
-      titleRow.setOrientation(LinearLayout.HORIZONTAL);
-      titleRow.setGravity(Gravity.CENTER_VERTICAL);
-      titleRow.setBaselineAligned(false);
-      TextView heading = views.heading(titleRow, context.getString(R.string.games), 38);
-      LinearLayout.LayoutParams headingParams = new LinearLayout.LayoutParams(-2, -2);
-      headingParams.setMarginEnd(views.dp(12));
-      heading.setLayoutParams(headingParams);
-      View spacer = new View(context);
-      titleRow.addView(spacer, new LinearLayout.LayoutParams(0, 0, 1f));
+    WrapRow chips = subjects.size() >= 2 ? subjectChips(subjects) : null;
+    if (views.size().wide()) {
+      // Each in a row of its own, which its 🔊 joins.
+      LinearLayout start = new LinearLayout(context);
+      LinearLayout end = new LinearLayout(context);
+      TextView heading = views.title(start, context.getString(R.string.games), 38);
+      heading.setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
+      views.plate(start);
       Button filtersButton =
           views.withSymbol(
               views.makeButton(filtersLabel, 18, false, () -> host.show(Screen.FILTERS)),
               R.drawable.symbol_filters);
       filtersButton.setMinHeight(views.dp(48 + Look.DEPTH));
-      titleRow.addView(filtersButton, new LinearLayout.LayoutParams(-2, -2));
-      views.add(content, titleRow, 6);
+      end.addView(filtersButton, new LinearLayout.LayoutParams(-2, -2));
+      views.add(content, new ControlsRow(context, start, chips, end, views.dp(12)), 6);
       host.speakers().add(heading, "games");
       host.speakers().add(filtersButton, "filters");
     } else {
-      host.speakers().add(views.heading(content, context.getString(R.string.games), 38), "games");
+      host.speakers().add(views.title(content, context.getString(R.string.games), 38), "games");
       host.speakers()
           .add(
               views.button(
@@ -106,9 +102,7 @@ final class CatalogueScreens {
                   R.drawable.symbol_filters,
                   () -> host.show(Screen.FILTERS)),
               "filters");
-    }
-    if (subjects.size() >= 2) {
-      views.add(content, subjectChips(subjects), 8);
+      if (chips != null) views.add(content, chips, 8);
     }
     Map<String, ExerciseProgress> places =
         host.selectedChild() == null
@@ -124,26 +118,29 @@ final class CatalogueScreens {
       if (saved != null) resumable.put(entry.id, saved);
       ordered.add(entry);
     }
+    Grid grid = new Grid(content);
     for (GameSeries.CatalogueItem item : GameSeries.group(ordered, host.series())) {
       if (item instanceof GameSeries.SeriesItem group) {
-        renderSeriesCard(content, group.series(), group.games(), resumable);
+        renderSeriesCard(grid, group.series(), group.games(), resumable);
       } else if (item instanceof GameSeries.GameItem single) {
-        renderGameCard(content, single.game(), resumable.get(single.game().id));
+        renderGameCard(grid, single.game(), resumable.get(single.game().id));
       }
     }
+    grid.finish();
     if (ordered.isEmpty()) {
+      LinearLayout about = views.size().wide() ? views.card(content, c.surface()) : content;
       host.speakers()
-          .add(views.body(content, context.getString(R.string.no_games_for_filter)), "no-games");
-      host.speakers()
-          .add(
-              views.button(
-                  content,
-                  context.getString(R.string.clear_filters),
-                  20,
-                  false,
-                  R.drawable.symbol_clear_filters,
-                  this::clearFilters),
-              "clear-filters");
+          .add(views.body(about, context.getString(R.string.no_games_for_filter)), "no-games");
+      Button clear =
+          views.button(
+              content,
+              context.getString(R.string.clear_filters),
+              20,
+              false,
+              R.drawable.symbol_clear_filters,
+              this::clearFilters);
+      if (views.size().wide()) clear.getLayoutParams().width = -2;
+      host.speakers().add(clear, "clear-filters");
     }
   }
 
@@ -176,24 +173,31 @@ final class CatalogueScreens {
       renderCatalogue(content);
       return;
     }
-    views.button(
-        content,
-        context.getString(R.string.back_to_games),
-        20,
-        false,
-        R.drawable.symbol_back,
-        () -> {
-          openSeriesId = null;
-          host.show(Screen.CATALOGUE);
-        });
-    views.heading(content, series.title(), 38);
+    Button back =
+        views.button(
+            content,
+            context.getString(R.string.back_to_games),
+            20,
+            false,
+            R.drawable.symbol_back,
+            () -> {
+              openSeriesId = null;
+              host.show(Screen.CATALOGUE);
+            });
+    // Across the whole tablet a back button would look like the page's main action.
+    if (views.size().wide()) back.getLayoutParams().width = -2;
+    // On the wide page the words take a card, off the backdrop's scenery.
+    LinearLayout about = views.size().wide() ? views.card(content, c.surface()) : content;
+    views.title(about, series.title(), 38);
     if (!series.description().isEmpty()) {
-      views.body(content, series.description());
+      views.body(about, series.description());
     }
-    renderSeriesProgress(content, members, resumable);
+    renderSeriesProgress(about, members, resumable);
+    Grid grid = new Grid(content);
     for (GameDefinition entry : members) {
-      renderGameCard(content, entry, resumable.get(entry.id));
+      renderGameCard(grid, entry, resumable.get(entry.id));
     }
+    grid.finish();
   }
 
   private GameSeries.Series findSeries(String id) {
@@ -204,10 +208,10 @@ final class CatalogueScreens {
     return null;
   }
 
-  private void renderGameCard(LinearLayout content, GameDefinition entry, Round resumed) {
+  private void renderGameCard(Grid grid, GameDefinition entry, Round resumed) {
     GameCard card =
         gameCard(
-            content,
+            grid,
             entry.title,
             Look.gamePicture(entry.id),
             gamePicture(entry),
@@ -215,16 +219,21 @@ final class CatalogueScreens {
             () -> host.openGame(entry));
     host.speakers()
         .add(
-            views.button(
-                card.top(), entry.title, 26, true, gamePicture(entry), () -> host.openGame(entry)),
+            titleButton(card.top(), entry.title, () -> host.openGame(entry)),
             ClipKeys.title(entry.id));
     tags(card.details(), entry);
     views.body(card.details(), entry.objective);
     showResult(card.details(), entry, resumed);
   }
 
+  private Button titleButton(LinearLayout parent, String title, Runnable open) {
+    Button button = views.button(parent, title, 24, true, open);
+    button.setTypeface(views.displayFace());
+    return button;
+  }
+
   private void renderSeriesCard(
-      LinearLayout content,
+      Grid grid,
       GameSeries.Series series,
       List<GameDefinition> members,
       Map<String, Round> resumable) {
@@ -236,13 +245,13 @@ final class CatalogueScreens {
         };
     GameCard card =
         gameCard(
-            content,
+            grid,
             series.title(),
             Look.gamePicture(series.pictureGameId()),
             gamePicture(first),
             subjectColour(first),
             open);
-    views.button(card.top(), series.title(), 26, true, gamePicture(first), open);
+    titleButton(card.top(), series.title(), open);
     seriesTags(card.details(), first, members);
     if (!series.description().isEmpty()) {
       views.body(card.details(), series.description());
@@ -277,30 +286,23 @@ final class CatalogueScreens {
   }
 
   private void seriesTags(LinearLayout parent, GameDefinition first, List<GameDefinition> members) {
-    boolean wide = views.wideScreen();
-    LinearLayout row = new LinearLayout(context);
-    row.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-    row.setGravity(wide ? Gravity.CENTER_VERTICAL : Gravity.START);
-    views.add(parent, row, 10);
+    WrapRow row = tagRow(parent);
     String range = GameSeries.yearRange(members);
-    if (!range.isEmpty()) {
-      row.addView(views.tag(range, c.ink()), new LinearLayout.LayoutParams(-2, -2));
-    }
+    if (!range.isEmpty()) row.addView(views.tag(range));
     if (!first.classifications.isEmpty()) {
-      LinearLayout.LayoutParams subjectParams = new LinearLayout.LayoutParams(-2, -2);
-      if (wide) subjectParams.setMarginStart(views.dp(10));
-      else subjectParams.topMargin = views.dp(6);
-      row.addView(
-          views.tag(first.classifications.get(0).subjectLabel, subjectColour(first)),
-          subjectParams);
+      row.addView(views.tag(first.classifications.get(0).subjectLabel));
     }
     int count = members.size();
     String countLabel =
         context.getResources().getQuantityString(R.plurals.series_game_count, count, count);
-    LinearLayout.LayoutParams countParams = new LinearLayout.LayoutParams(-2, -2);
-    if (wide) countParams.setMarginStart(views.dp(10));
-    else countParams.topMargin = views.dp(6);
-    row.addView(views.tag(countLabel, c.selection()), countParams);
+    row.addView(views.tag(countLabel));
+  }
+
+  /** Labels side by side, wrapping in a narrow card so no word is split. */
+  private WrapRow tagRow(LinearLayout parent) {
+    WrapRow row = new WrapRow(context, views.dp(10), views.dp(6));
+    views.add(parent, row, 10);
+    return row;
   }
 
   private WrapRow subjectChips(List<Option> subjects) {
@@ -338,10 +340,13 @@ final class CatalogueScreens {
   private Button chip(String label, int symbol, boolean selected, int activeColor, Runnable tap) {
     Button button = new Button(context);
     button.setText(label);
-    button.setTextSize(views.wideScreen() ? 16 : 17);
+    button.setTextSize(views.size().wide() ? 16 : 17);
     button.setAllCaps(false);
     button.setSingleLine(true);
     button.setMinHeight(views.dp(48 + Look.DEPTH));
+    // As narrow as its word, but never under the 48 dp a finger needs.
+    button.setMinWidth(views.dp(48));
+    button.setMinimumWidth(views.dp(48));
     button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
     button.setSelected(selected);
     if (selected) {
@@ -350,86 +355,12 @@ final class CatalogueScreens {
       views.styleButton(button, false);
     }
     button.setPadding(views.dp(12), views.dp(6), views.dp(12), views.dp(6 + Look.DEPTH));
-    if (symbol != 0) {
+    // On a phone the words alone let the subjects share one row, so the games start higher.
+    if (symbol != 0 && views.size().wide()) {
       views.setSymbol(button, symbol);
     }
     button.setOnClickListener(view -> tap.run());
     return button;
-  }
-
-  /** Horizontal flow container that wraps child chips onto a new row instead of clipping them. */
-  private static final class WrapRow extends ViewGroup {
-    private final int hGap;
-    private final int vGap;
-
-    WrapRow(Context context, int hGap, int vGap) {
-      super(context);
-      this.hGap = hGap;
-      this.vGap = vGap;
-    }
-
-    @Override
-    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-      int maxWidth = MeasureSpec.getSize(widthMeasureSpec);
-      int childWidthSpec = MeasureSpec.makeMeasureSpec(maxWidth, MeasureSpec.AT_MOST);
-      int childHeightSpec = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
-      int x = 0;
-      int totalHeight = 0;
-      int rowHeight = 0;
-      for (int i = 0; i < getChildCount(); i++) {
-        View child = getChildAt(i);
-        if (child.getVisibility() == GONE) continue;
-        child.measure(childWidthSpec, childHeightSpec);
-        int w = child.getMeasuredWidth();
-        int h = child.getMeasuredHeight();
-        if (x > 0 && x + w > maxWidth) {
-          totalHeight += rowHeight + vGap;
-          x = 0;
-          rowHeight = 0;
-        }
-        x += w + hGap;
-        rowHeight = Math.max(rowHeight, h);
-      }
-      totalHeight += rowHeight;
-      setMeasuredDimension(maxWidth, totalHeight);
-    }
-
-    @Override
-    protected void onLayout(boolean changed, int l, int t, int r, int b) {
-      int maxWidth = r - l;
-      int count = getChildCount();
-      int y = 0;
-      int rowStart = 0;
-      while (rowStart < count) {
-        int x = 0;
-        int rowHeight = 0;
-        int rowEnd = rowStart;
-        while (rowEnd < count) {
-          View child = getChildAt(rowEnd);
-          if (child.getVisibility() == GONE) {
-            rowEnd++;
-            continue;
-          }
-          int w = child.getMeasuredWidth();
-          if (x > 0 && x + w > maxWidth) break;
-          rowHeight = Math.max(rowHeight, child.getMeasuredHeight());
-          x += w + hGap;
-          rowEnd++;
-        }
-        x = 0;
-        for (int i = rowStart; i < rowEnd; i++) {
-          View child = getChildAt(i);
-          if (child.getVisibility() == GONE) continue;
-          int w = child.getMeasuredWidth();
-          int h = child.getMeasuredHeight();
-          int top = y + (rowHeight - h) / 2;
-          child.layout(x, top, x + w, top + h);
-          x += w + hGap;
-        }
-        y += rowHeight + vGap;
-        rowStart = rowEnd;
-      }
-    }
   }
 
   private static CatalogueFilter selectSubject(CatalogueFilter current, Option subject) {
@@ -488,7 +419,7 @@ final class CatalogueScreens {
     switch (host.screen()) {
       case FILTERS:
         host.speakers()
-            .add(views.heading(content, context.getString(R.string.filters), 38), "filters");
+            .add(views.title(content, context.getString(R.string.filters), 38), "filters");
         filterButton(
             content,
             Facet.YEAR,
@@ -525,7 +456,7 @@ final class CatalogueScreens {
         BoardChrome.addCatalogueButton(context, host, views, content);
         break;
       case FILTER_YEAR:
-        host.speakers().add(views.heading(content, context.getString(R.string.year), 38), "year");
+        host.speakers().add(views.title(content, context.getString(R.string.year), 38), "year");
         filterChoices(
             content,
             Facet.YEAR,
@@ -535,7 +466,7 @@ final class CatalogueScreens {
         break;
       case FILTER_SUBJECT:
         host.speakers()
-            .add(views.heading(content, context.getString(R.string.subject), 38), "subject");
+            .add(views.title(content, context.getString(R.string.subject), 38), "subject");
         filterChoices(
             content,
             Facet.SUBJECT,
@@ -546,7 +477,7 @@ final class CatalogueScreens {
             option -> Symbols.forSubject(option.id()));
         break;
       case FILTER_TOPIC:
-        host.speakers().add(views.heading(content, context.getString(R.string.topic), 38), "topic");
+        host.speakers().add(views.title(content, context.getString(R.string.topic), 38), "topic");
         filterChoices(
             content,
             Facet.TOPIC,
@@ -634,41 +565,72 @@ final class CatalogueScreens {
   /** Where a game card's title button goes, and where its labels and result go. */
   private record GameCard(LinearLayout top, LinearLayout details) {}
 
+  /** Game cards, two to a row on a wide screen at normal text, else one. */
+  private final class Grid {
+    private final LinearLayout content;
+    private final boolean paired = views.size().extraWide() && !views.size().largeText();
+    private LinearLayout open;
+
+    Grid(LinearLayout content) {
+      this.content = content;
+    }
+
+    LinearLayout card() {
+      if (!paired) return views.card(content, c.surface());
+      boolean second = open != null;
+      LinearLayout row = open;
+      if (!second) {
+        row = CellRow.create(context);
+        views.add(content, row, 14);
+      }
+      LinearLayout card = views.gridCard(row, c.surface());
+      // Both cards of a row are as tall as the taller one.
+      CellRow.place(row, card, -1, views.dp(16));
+      open = second ? null : row;
+      return card;
+    }
+
+    /** An odd last card keeps its half width. */
+    void finish() {
+      if (open != null) CellRow.fill(open, 2, -1, views.dp(16));
+      open = null;
+    }
+  }
+
   /**
    * A game or series card with its picture on its subject's colour. On a wide screen the picture
-   * stands beside everything; on a phone the title comes first, with the picture beside the
-   * details.
+   * stands beside everything; on a phone it sits between the title and the details, so both keep
+   * the card's width.
    */
   private GameCard gameCard(
-      LinearLayout parent,
+      Grid grid,
       String cardTitle,
       String picturePath,
       int fallbackSymbol,
       int colour,
       Runnable onArtTap) {
-    LinearLayout card = views.card(parent, c.surface());
-    boolean wide = views.wideScreen();
-    LinearLayout title = card;
-    LinearLayout row = card;
+    LinearLayout card = grid.card();
+    boolean wide = views.size().wide();
+    LinearLayout title = null;
     if (wide) {
       card.setOrientation(LinearLayout.HORIZONTAL);
+      card.setBaselineAligned(false);
     } else {
       title = new LinearLayout(context);
       title.setOrientation(LinearLayout.VERTICAL);
       card.addView(title, new LinearLayout.LayoutParams(-1, -2));
-      row = new LinearLayout(context);
-      row.setOrientation(LinearLayout.HORIZONTAL);
-      card.addView(row, new LinearLayout.LayoutParams(-1, -2));
     }
-    row.setBaselineAligned(false);
     FrameLayout art = new FrameLayout(context);
-    art.setBackground(views.rounded(colour, Look.RADIUS));
-    int side = wide ? 176 : 96;
+    views.paintPicture(art, colour);
+    int side = wide ? 200 : 120;
     LinearLayout.LayoutParams artParams =
-        new LinearLayout.LayoutParams(views.dp(side), views.dp(side));
+        new LinearLayout.LayoutParams(views.dp(side), wide ? -1 : views.dp(side));
+    // Beside the words it is as tall as they are, so no gap is left under it.
+    art.setMinimumHeight(views.dp(side));
     artParams.topMargin = views.dp(wide ? 6 : 12);
-    artParams.setMarginEnd(views.dp(wide ? 18 : 14));
-    row.addView(art, artParams);
+    if (wide) artParams.setMarginEnd(views.dp(18));
+    else artParams.gravity = Gravity.CENTER_HORIZONTAL;
+    card.addView(art, artParams);
     ImageView picture = views.picture(picturePath);
     if (picture == null) {
       picture = new ImageView(context);
@@ -676,8 +638,10 @@ final class CatalogueScreens {
       picture.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
     int inset = views.dp(side / 24);
-    FrameLayout.LayoutParams pictureParams = new FrameLayout.LayoutParams(-1, -1);
-    pictureParams.setMargins(inset, inset, inset, inset);
+    FrameLayout.LayoutParams pictureParams =
+        new FrameLayout.LayoutParams(-1, views.dp(side) - 2 * inset - views.dp(Look.DEPTH));
+    pictureParams.gravity = Gravity.CENTER_VERTICAL;
+    pictureParams.setMargins(inset, inset, inset, inset + views.dp(Look.DEPTH));
     art.addView(picture, pictureParams);
     // The title is the single screen-reader target; the picture shares its tap action.
     art.setOnClickListener(view -> onArtTap.run());
@@ -686,7 +650,9 @@ final class CatalogueScreens {
     art.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     LinearLayout info = new LinearLayout(context);
     info.setOrientation(LinearLayout.VERTICAL);
-    row.addView(info, new LinearLayout.LayoutParams(0, -2, 1));
+    card.addView(
+        info,
+        wide ? new LinearLayout.LayoutParams(0, -2, 1) : new LinearLayout.LayoutParams(-1, -2));
     return new GameCard(wide ? info : title, info);
   }
 
@@ -694,19 +660,11 @@ final class CatalogueScreens {
     return c.subject(entry.classifications.isEmpty() ? "" : entry.classifications.get(0).subject);
   }
 
-  /** A game's year and subject as labels: the same words as before, on the subject's colour. */
+  /** A game's year and subject as labels: quiet, since the picture has its colour. */
   private void tags(LinearLayout parent, GameDefinition entry) {
-    // Side by side on a wide screen; stacked on a phone, so a long subject never splits a word.
-    boolean wide = views.wideScreen();
-    LinearLayout row = new LinearLayout(context);
-    row.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-    row.setGravity(wide ? Gravity.CENTER_VERTICAL : Gravity.START);
-    views.add(parent, row, 10);
-    row.addView(views.tag(entry.year, c.ink()), new LinearLayout.LayoutParams(-2, -2));
+    WrapRow row = tagRow(parent);
+    row.addView(views.tag(entry.year));
     if (entry.classificationLabel == null || entry.classificationLabel.isEmpty()) return;
-    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
-    if (wide) params.setMarginStart(views.dp(10));
-    else params.topMargin = views.dp(6);
-    row.addView(views.tag(entry.classificationLabel, subjectColour(entry)), params);
+    row.addView(views.tag(entry.classificationLabel));
   }
 }

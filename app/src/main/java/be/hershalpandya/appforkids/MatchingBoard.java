@@ -40,22 +40,26 @@ final class MatchingBoard {
     // The words on one side; what the child chose, feedback and the way out on the other.
     Views.Panes panes = views.panes(content, 2, 3);
     LinearLayout status = panes.start;
-    views.heading(status, host.game().title, 22);
+    views.title(status, host.game().title, 22);
     progress = views.body(status, "");
     selection = views.body(panes.end, "");
+    boolean roomy = views.size().roomy();
     // Read when it shows « Touche un mot à gauche. »; a chosen word has no clip.
     host.speakers().add(selection, "pick-left-word");
 
-    // Above the words, apart from the instructions: the left column would push « Terminer » off
-    // the first screen at 200% text.
-    points = new PointsCard(context, views, panes.end);
+    // Beside the progress where there is room, so the words get the height. Otherwise above the
+    // words: the left column would push « Terminer » off the first screen at 200% text.
+    points = new PointsCard(context, views, roomy ? status : panes.end);
+    // The fewer the pairs, the taller their words.
+    int tileHeight = Math.max(80, Math.min(112, 440 / leftTiles.length - 8));
+    int tileText = roomy && leftTiles.length <= 4 ? 32 : 28;
     LinearLayout board = new LinearLayout(context);
     board.setOrientation(LinearLayout.HORIZONTAL);
     // The French instructions refer to the physical left and right columns.
     board.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
     // At the tablet sizes all three rows fit without scrolling, including at 200% text. At the
     // tablet's maximum zoom (#238) the board scrolls, keeping the chosen word above it in view.
-    if (context.getResources().getConfiguration().screenWidthDp < 1000) {
+    if (views.size().matchingWordsScroll()) {
       views.boundedScroll(panes.end, board, 240);
     } else {
       views.add(panes.end, board, 6);
@@ -65,7 +69,9 @@ final class MatchingBoard {
     for (int i = 0; i < leftTiles.length; i++) {
       int leftIndex = i;
       GameDefinition.Pair leftPair = boardRound.pairs().get(leftIndex);
-      leftTiles[leftIndex] = views.makeButton(leftPair.left, 28, false, () -> select(leftIndex));
+      leftTiles[leftIndex] =
+          views.makeButton(leftPair.left, tileText, false, () -> select(leftIndex));
+      views.grow(leftTiles[leftIndex], tileHeight);
       views.add(left, leftTiles[leftIndex], 8);
       gameScreens.presentTile(leftTiles[leftIndex], leftPair.left, leftPair.presentation("left"));
 
@@ -73,7 +79,8 @@ final class MatchingBoard {
       int rightIndex = (i + 1) % rightTiles.length;
       GameDefinition.Pair rightPair = boardRound.pairs().get(rightIndex);
       rightTiles[rightIndex] =
-          views.makeButton(rightPair.right, 28, false, () -> match(rightIndex));
+          views.makeButton(rightPair.right, tileText, false, () -> match(rightIndex));
+      views.grow(rightTiles[rightIndex], tileHeight);
       views.add(right, rightTiles[rightIndex], 8);
       gameScreens.presentTile(
           rightTiles[rightIndex], rightPair.right, rightPair.presentation("right"));
@@ -84,8 +91,7 @@ final class MatchingBoard {
     feedbackCard = views.card(status, c.surface());
     feedback = views.body(feedbackCard, "");
     BoardChrome.registerFeedbackSpeaker(host, boardRound, feedback);
-    finish = BoardChrome.addFinishButton(context, host, views, status);
-    BoardChrome.addCatalogueButton(context, host, views, status);
+    finish = BoardChrome.addStatusEnd(context, host, views, status);
     refresh();
   }
 
@@ -100,9 +106,7 @@ final class MatchingBoard {
   }
 
   private void select(int index) {
-    host.selectTile(index);
-    refresh();
-    selection.announceForAccessibility(selection.getText());
+    BoardChrome.select(host, index, this::refresh, selection);
   }
 
   private void match(int index) {
@@ -121,6 +125,7 @@ final class MatchingBoard {
   }
 
   private void refresh() {
+    gameScreens.refreshTrail();
     int selected = boardRound.selected();
     boolean complete = boardRound.isComplete();
     progress.setText(
@@ -148,12 +153,10 @@ final class MatchingBoard {
     views.setSymbol(feedback, boardRound.feedbackPresentation().symbol());
     feedbackCard.setVisibility(message == null ? View.GONE : View.VISIBLE);
     if (message != null) {
-      // A retry hint keeps the word chosen; a right pair clears it. A rebuilt screen reads it so.
-      boolean correct = selected == BoardRound.NO_SELECTION;
+      boolean correct = boardRound.verdict() == BoardRound.Verdict.RIGHT;
       feedbackCard.setBackground(gameScreens.feedbackBackground(correct));
     }
-    finish.setVisibility(complete ? View.VISIBLE : View.GONE);
-    host.speakers().refresh();
+    BoardChrome.refreshFinish(host, boardRound, finish);
   }
 
   private void refreshTile(

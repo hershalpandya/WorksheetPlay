@@ -2,7 +2,6 @@ package be.hershalpandya.appforkids;
 
 import android.app.Activity;
 import android.content.res.ColorStateList;
-import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
@@ -12,6 +11,7 @@ import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -20,11 +20,12 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import androidx.core.content.res.ResourcesCompat;
 
 /** The shared view toolkit: text, buttons, cards, panes and read-aloud marks in the app's look. */
 final class Views {
-  /** From this text size, words need more room, so pictures shrink and rows stack. */
-  static final float LARGE_TEXT = 1.3f;
+  /** Names shrink to fit, but never below this; a longer one breaks instead. */
+  static final float SMALLEST_NAME_SP = 14;
 
   private final Activity activity;
   private final Look.Palette c;
@@ -43,23 +44,23 @@ final class Views {
     this.pageRoot = pageRoot;
   }
 
-  /** An approved clay picture, centred and whole; nothing if the APK lacks it. */
-  void picture(LinearLayout parent, GameDefinition.GamePicture picture, int heightDp) {
+  /** An approved clay picture, centred and whole; nothing, and null, if the APK lacks it. */
+  ImageView picture(LinearLayout parent, GameDefinition.GamePicture picture, int heightDp) {
     android.graphics.Bitmap bitmap = pictures.get(picture.path());
-    if (bitmap == null) return;
+    if (bitmap == null) return null;
     ImageView view = new ImageView(activity);
     view.setImageBitmap(bitmap);
     view.setScaleType(ImageView.ScaleType.FIT_CENTER);
     view.setContentDescription(picture.description());
     parent.addView(
         view, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(heightDp)));
+    return view;
   }
 
   /** Keep long boards scrollable without pushing their destination or selection away. */
   void boundedScroll(LinearLayout parent, View child, int maxHeightDp) {
     // In portrait the panes stack and the page itself scrolls.
-    if (activity.getResources().getConfiguration().orientation
-        != Configuration.ORIENTATION_LANDSCAPE) {
+    if (!size().landscape()) {
       add(parent, child, 6);
       return;
     }
@@ -84,18 +85,26 @@ final class Views {
     return false;
   }
 
-  /**
-   * A landscape tablet is wide but short, so game screens there use the width: {@link #panes} puts
-   * the task and the answers side by side instead of under each other.
-   */
-  boolean wideScreen() {
-    return activity.getResources().getConfiguration().screenWidthDp >= 840;
+  /** The room this screen has. Read each time: the text size may change under a running app. */
+  ScreenSize size() {
+    return ScreenSize.of(activity);
+  }
+
+  /** Makes a button at least {@code heightDp} tall, where there is room to spare. */
+  void grow(Button button, int heightDp) {
+    if (size().roomy()) button.setMinHeight(dp(heightDp));
   }
 
   /**
-   * Two columns side by side on a wide screen. Elsewhere both are {@code content}, so views added
-   * in reading order stay in that order in one column.
+   * Lets a view already in a panel take the height left over, where there is room to spare. A card
+   * then centres what it holds.
    */
+  void takeSpareHeight(View child) {
+    if (!size().roomy()) return;
+    ((LinearLayout.LayoutParams) child.getLayoutParams()).weight = 1;
+    if (child instanceof LinearLayout box) box.setGravity(Gravity.CENTER_VERTICAL);
+  }
+
   /** Where a game screen puts its views: side by side on a wide screen, else one column. */
   static final class Panes {
     final LinearLayout start;
@@ -107,12 +116,18 @@ final class Views {
     }
   }
 
+  /**
+   * Two columns side by side on a wide screen. Elsewhere both are {@code content}, so views added
+   * in reading order stay in that order in one column.
+   */
   Panes panes(LinearLayout content, float startWeight, float endWeight) {
-    if (!wideScreen()) return new Panes(content, content);
+    if (!size().wide()) return new Panes(content, content);
     LinearLayout row = new LinearLayout(activity);
     row.setOrientation(LinearLayout.HORIZONTAL);
     row.setBaselineAligned(false);
     add(content, row, 0);
+    // A game page is as tall as the screen, so its panels are too; longer ones scroll.
+    ((LinearLayout.LayoutParams) row.getLayoutParams()).weight = 1;
     return new Panes(pane(row, startWeight, 28), pane(row, endWeight, 0));
   }
 
@@ -120,9 +135,9 @@ final class Views {
   LinearLayout pane(LinearLayout row, float weight, int endMargin) {
     LinearLayout pane = new LinearLayout(activity);
     pane.setOrientation(LinearLayout.VERTICAL);
-    pane.setBackground(raised(c.surface(), c.edge(), Look.RADIUS + 8, 4, 2));
+    pane.setBackground(outlined(c.surface(), c.edge(), Look.RADIUS + 8, 2));
     pane.setPadding(dp(22), dp(14), dp(22), dp(26));
-    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, weight);
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -1, weight);
     params.setMarginEnd(dp(endMargin));
     row.addView(pane, params);
     return pane;
@@ -201,13 +216,68 @@ final class Views {
     return speaker;
   }
 
+  /**
+   * Information, never a control: it lies flat, because only things to tap stand up. On the
+   * backdrop it has an outline (R2); inside a panel its colour is enough.
+   */
   LinearLayout card(LinearLayout parent, int color) {
     LinearLayout card = new LinearLayout(activity);
     card.setOrientation(LinearLayout.VERTICAL);
-    card.setBackground(raised(color, c.edge(), Look.RADIUS + 4, 4, 2));
+    card.setBackground(outlined(color, c.edge(), Look.RADIUS + 4, parent == pageRoot ? 2 : 0));
     card.setPadding(dp(18), dp(12), dp(18), dp(18));
     add(parent, card, 14);
     return card;
+  }
+
+  /** A plate behind words on a wide page, where the backdrop's scenery reaches them (#210). */
+  void plate(View view) {
+    view.setBackground(rounded(c.surface(), 12));
+    view.setPadding(dp(12), dp(4), dp(12), dp(4));
+  }
+
+  /** A card laid out in a grid on the backdrop, so it keeps the outline a card there has (R2). */
+  LinearLayout gridCard(LinearLayout row, int color) {
+    LinearLayout card = card(row, color);
+    card.setBackground(outlined(color, c.edge(), Look.RADIUS + 4, 2));
+    return card;
+  }
+
+  /** The width of the longest word, in pixels; a hyphenated name counts as one. */
+  static float longestWord(TextView view) {
+    float longest = 0;
+    for (String word : view.getText().toString().split("\\s+")) {
+      longest = Math.max(longest, view.getPaint().measureText(word));
+    }
+    return longest;
+  }
+
+  /** Shrinks words wider than {@code room} pixels, so a long name seldom breaks inside one. */
+  static void fitWords(TextView view, float room) {
+    float word = longestWord(view);
+    if (word <= room) return;
+    // A little extra: small text does not narrow exactly in step with its size.
+    float smallest =
+        TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_SP, SMALLEST_NAME_SP, view.getResources().getDisplayMetrics());
+    view.setTextSize(
+        TypedValue.COMPLEX_UNIT_PX, Math.max(smallest, view.getTextSize() * room / word * 0.95f));
+  }
+
+  /** A picture on a white disc, {@code size} dp square, for the top of a tile. */
+  Drawable disc(String picturePath, int fallbackSymbol, int size) {
+    GradientDrawable disc = new GradientDrawable();
+    disc.setShape(GradientDrawable.OVAL);
+    disc.setColor(Color.WHITE);
+    android.graphics.Bitmap bitmap = picturePath == null ? null : pictures.get(picturePath);
+    Drawable picture =
+        bitmap == null
+            ? activity.getDrawable(fallbackSymbol)
+            : new BitmapDrawable(activity.getResources(), bitmap);
+    LayerDrawable badge = new LayerDrawable(new Drawable[] {disc, picture});
+    int inset = dp(size / 14);
+    badge.setLayerInset(1, inset, inset, inset, inset);
+    badge.setBounds(0, 0, dp(size), dp(size));
+    return badge;
   }
 
   /** A decorative picture from {@code assets/art}, or null when it is not bundled. */
@@ -221,10 +291,22 @@ final class Views {
     return view;
   }
 
-  TextView tag(String label, int color) {
-    TextView tag = text(label, 18, Color.WHITE);
-    tag.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-    tag.setBackground(rounded(color, 12));
+  /** A child's avatar at {@code path}, or the child symbol when there is none. Decorative. */
+  ImageView avatarPicture(String path) {
+    ImageView avatar = path == null ? null : picture(path);
+    if (avatar != null) return avatar;
+    avatar = new ImageView(activity);
+    avatar.setImageResource(R.drawable.symbol_child);
+    avatar.setScaleType(ImageView.ScaleType.FIT_CENTER);
+    avatar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    return avatar;
+  }
+
+  /** A quiet label on a card: information, so it stays behind the title and the picture. */
+  TextView tag(String label) {
+    TextView tag = text(label, 18, c.ink());
+    tag.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+    tag.setBackground(rounded(c.task(), 12));
     tag.setPadding(dp(12), dp(4), dp(12), dp(4));
     return tag;
   }
@@ -242,6 +324,18 @@ final class Views {
     return shape;
   }
 
+  /** A flat panel, with a {@code stroke} dp outline when it is above 0. */
+  GradientDrawable outlined(int face, int edge, int radius, int stroke) {
+    GradientDrawable shape = rounded(face, radius);
+    if (stroke > 0) shape.setStroke(dp(stroke), edge);
+    return shape;
+  }
+
+  /** Empty space that takes the height left over, so what follows sits at the panel's end. */
+  void spacer(LinearLayout parent) {
+    parent.addView(new View(activity), new LinearLayout.LayoutParams(0, 0, 1));
+  }
+
   /** Pressed, or not tappable yet: the face lies flat on the page, its rim hidden. */
   Drawable flat(int face, int rim, int radius, int depth, int stroke) {
     GradientDrawable top = rounded(face, radius);
@@ -249,6 +343,27 @@ final class Views {
     LayerDrawable shape = new LayerDrawable(new Drawable[] {top});
     shape.setLayerInset(0, 0, dp(depth), 0, 0);
     return shape;
+  }
+
+  /**
+   * A screen's, game's or panel's title, in the rounded display face. Words the child reads as part
+   * of a task, such as a question, use {@link #heading} and keep the plain face.
+   */
+  TextView title(LinearLayout parent, String label, int size) {
+    TextView title = heading(parent, label, size);
+    title.setTypeface(displayFace());
+    return title;
+  }
+
+  /** Baloo 2 Bold, or the system's bold if a device cannot load it. */
+  Typeface displayFace() {
+    try {
+      Typeface face = ResourcesCompat.getFont(activity, R.font.baloo2_bold);
+      if (face != null) return face;
+    } catch (android.content.res.Resources.NotFoundException ignored) {
+      // Shown in the system's bold.
+    }
+    return Typeface.DEFAULT_BOLD;
   }
 
   TextView heading(LinearLayout parent, String label, int size) {
@@ -293,41 +408,10 @@ final class Views {
     return button;
   }
 
-  Button button(
-      LinearLayout parent,
-      String label,
-      int size,
-      boolean main,
-      String picturePath,
-      int fallbackSymbol,
-      Runnable action) {
-    Button button = withPicture(makeButton(label, size, main, action), picturePath, fallbackSymbol);
-    add(parent, button, 12);
-    return button;
-  }
-
-  Button withPicture(Button button, String picturePath, int fallbackSymbol) {
-    android.graphics.Bitmap bitmap = pictures.get(picturePath);
-    if (bitmap == null) {
-      setSymbol(button, fallbackSymbol);
-      return button;
-    }
-    GradientDrawable disc = new GradientDrawable();
-    disc.setShape(GradientDrawable.OVAL);
-    disc.setColor(Color.WHITE);
-    Drawable picture = new BitmapDrawable(activity.getResources(), bitmap);
-    LayerDrawable badge = new LayerDrawable(new Drawable[] {disc, picture});
-    badge.setLayerInset(1, dp(3), dp(3), dp(3), dp(3));
-    badge.setBounds(0, 0, dp(48), dp(48));
-    button.setCompoundDrawablesRelative(badge, null, null, null);
-    button.setCompoundDrawablePadding(dp(10));
-    return button;
-  }
-
   /**
-   * Puts an OpenMoji symbol at the start of a control, on a white disc so it stands out on both
-   * button colours (R6). The symbol is decorative: the French words stay, and they remain the
-   * accessible name.
+   * Puts an OpenMoji symbol at the start of a control, on a disc in the panels' colour: it stands
+   * out on a main button and melts into a secondary one (R6). The symbol is decorative: the French
+   * words stay, and they remain the accessible name.
    */
   Button withSymbol(Button button, int symbol) {
     setSymbol(button, symbol);
@@ -344,7 +428,7 @@ final class Views {
     }
     GradientDrawable disc = new GradientDrawable();
     disc.setShape(GradientDrawable.OVAL);
-    disc.setColor(Color.WHITE);
+    disc.setColor(c.surface());
     LayerDrawable badge = new LayerDrawable(new Drawable[] {disc, activity.getDrawable(symbol)});
     badge.setLayerInset(1, dp(2), dp(2), dp(2), dp(2));
     badge.setBounds(0, 0, dp(48), dp(48));
@@ -370,6 +454,21 @@ final class Views {
     } else {
       paint(button, c.surface(), c.edge(), c.ink(), 2);
     }
+  }
+
+  /** A picture that opens something: raised like a button, and it sinks when pressed. */
+  void paintPicture(View view, int face) {
+    int rim = darker(face);
+    StateListDrawable states = new StateListDrawable();
+    states.addState(
+        new int[] {android.R.attr.state_pressed}, flat(face, rim, Look.RADIUS, Look.DEPTH, 0));
+    states.addState(new int[] {}, raised(face, rim, Look.RADIUS, Look.DEPTH, 0));
+    view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x44ffffff), states, null));
+  }
+
+  private static int darker(int color) {
+    return Color.rgb(
+        Color.red(color) * 2 / 3, Color.green(color) * 2 / 3, Color.blue(color) * 2 / 3);
   }
 
   /** How a matching tile looks: waiting in its column, the chosen word, or a found pair. */

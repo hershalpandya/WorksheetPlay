@@ -199,7 +199,6 @@
         <item quantity="one">This card: %1$d point · Score: %2$d/%3$d</item>
         <item quantity="other">This card: %1$d points · Score: %2$d/%3$d</item>
     </plurals>
-    <string name="sort_steps">1. Tap a card. 2. Tap its basket.</string>
     <string name="pick_item">Tap a card, then its basket.</string>
     <string name="chosen_item">Selected card: %1$s</string>
     <string name="sorted_item">%1$s, in the basket %2$s</string>

@@ -1,13 +1,13 @@
 # Symbols on Petits Pas controls
 
-The play loop's controls show an [OpenMoji](https://openmoji.org) symbol beside their French words ([#69](https://github.com/hershalpandya/AppForKids/issues/69), part of [#40](https://github.com/hershalpandya/AppForKids/issues/40)). The words always stay and are the control's accessible name. The symbol is decorative and sits on a white disc at the start of the button.
+The play loop's controls show an [OpenMoji](https://openmoji.org) symbol beside their French words ([#69](https://github.com/hershalpandya/AppForKids/issues/69), part of [#40](https://github.com/hershalpandya/AppForKids/issues/40)). The words always stay and are the control's accessible name. The symbol is decorative and sits at the start of the button, on a disc in the panels' colour.
 
 ## Rules (R6)
 
 - One meaning per symbol, used the same way on every screen. Before adding a control, reuse the symbol that already means its action. Pick a new one only for a new meaning, and add it to the table below.
 - Symbols are literal and simple, and never appear among counting objects or answer tiles.
 - A game card shows the symbol of its first subject (R9). A game in a subject with no symbol of its own, or a worksheet draft with no classification, shows the puzzle piece.
-- The filter screens use the same symbols: `symbol_back` for « Retour aux filtres », `symbol_clear_filters`, and each subject's own picture for its choice ([#71](https://github.com/hershalpandya/AppForKids/issues/71)). Espace parents and the parent dialogs have no symbols yet; see the question on #71.
+- The filter screens use the same symbols: `symbol_back` for « Retour aux filtres », `symbol_clear_filters`, and each subject's own picture for its choice ([#71](https://github.com/hershalpandya/AppForKids/issues/71)). On a phone the subject choices are words only, so the games start higher ([#327](https://github.com/hershalpandya/AppForKids/issues/327)). Espace parents and the parent dialogs have no symbols yet; see the question on #71.
 
 ## Symbols in use
 

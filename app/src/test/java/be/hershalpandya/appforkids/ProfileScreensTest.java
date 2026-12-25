@@ -54,6 +54,11 @@ public final class ProfileScreensTest {
   }
 
   @Test
+  public void switchesHaveTheMainButtonsColour() {
+    assertEquals(Look.COLORS.primary(), rig.activity.getColor(R.color.control));
+  }
+
+  @Test
   public void chooserWithNoChildAsksForAParent() {
     screens.renderChooser(rig.content);
 

@@ -221,7 +221,6 @@
         <item quantity="many">Cette carte\u00A0: %1$d points · Score\u00A0: %2$d/%3$d</item>
         <item quantity="other">Cette carte\u00A0: %1$d points · Score\u00A0: %2$d/%3$d</item>
     </plurals>
-    <string name="sort_steps">1. Touche une carte. 2. Touche son panier.</string>
     <string name="pick_item">Touche une carte, puis son panier.</string>
     <string name="chosen_item">Carte choisie\u00A0: %1$s</string>
     <string name="sorted_item">%1$s, dans le panier %2$s</string>
