@@ -16,20 +16,20 @@ makes the topic in that year, how little the app has on it, and how well it fits
 [three mechanics](game-mechanics.md) (tap-to-choose, matching and sorting). The order is our
 judgement; the référentiels do not rank topics.
 
-| #   | Series                         | Years | What the child does                                                                                                                       | What the app has today                                                    | Attendus                                 |
-| --- | ------------------------------ | ----- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------- |
-| 1   | **Sounds and letters**         | P1–P2 | Hear a sound and choose its spelling; match a word to its picture; recognise frequent words                                               | Syllables of the planet names                                             | [[FR]](#sources) p. 41–44, 57–60         |
-| 2   | **Numbers to 20, 100, 1000**   | P1–P3 | Compare with <, > and =; order; place on a number line; odd or even; continue a sequence                                                  | Counting to 10, « moins de 5 », place value and skip-counting inside sums | [[MA]](#sources) p. 31–32, 43–44, 58–59  |
-| 3   | **Understanding a short text** | P1–P3 | Read or hear a few sentences; find a fact, deduce something unsaid, say what happened first                                               | Riddles and one-line contexts for expressions                             | [[FR]](#sources) p. 45–46, 61–62, 78–79  |
-| 4   | **Words in the sentence**      | P3    | Sort nouns, verbs, determiners and adjectives; find the subject                                                                           | The terms appear in agreement games; no game asks which word is which     | [[FR]](#sources) p. 71, 75, 81           |
-| 5   | **Money**                      | P1–P3 | Recognise coins and notes; choose those that make a price; solve a purchase (up to 20 € in P1, 100 € in P2, euros and cents in P3)        | Prices in a few problems                                                  | [[MA]](#sources) p. 29, 41, 54           |
-| 6   | **Sharing and dividing**       | P1–P3 | Share objects equally; make packets; read the « : » sign (P3); link × and :                                                               | A few sharing and grouping problems in P3 and P4 games; no « : » sign     | [[MA]](#sources) p. 33, 45, 60–61        |
-| 7   | **Shapes and solids**          | P1–P3 | Name figures and solids; count sides, corners and faces; find an axis of symmetry (P3)                                                    | Nothing                                                                   | [[MA]](#sources) p. 27, 37, 50           |
-| 8   | **Measuring**                  | P1–P3 | Longer or shorter, heavier or lighter (P1); choose the unit and the likely size: m, cm, kg, l (P2), then dm, km, g, cl and perimeter (P3) | Units only inside fraction questions; durations in the clock games        | [[MA]](#sources) p. 28, 39–41, 52–55     |
-| 9   | **Tricky spellings**           | P3    | Choose between frequent homophones; c or ç, g, ge or gu, s between vowels, m before p, b and m                                            | Nothing                                                                   | [[FR]](#sources) p. 74, 80–81            |
-| 10  | **Where is it?**               | P1–P3 | Under, on, between, first, last (P1); left, right, squares in a grid (P2); coded grids and another person's view (P3)                     | Nothing                                                                   | [[MA]](#sources) p. 26, 36, 48–49        |
-| 11  | **Tables and bar charts**      | P1–P3 | Read a two-way table (P1), a bar chart (P2), two overlapping sets (P3)                                                                    | Nothing                                                                   | [[MA]](#sources) p. 34, 47, 62           |
-| 12  | **Living things and nature**   | P1–P3 | Living or not, animals and habitats (P1); life cycles, water and weather (P2); plants and the five senses (P3)                            | The solar system, which is not among the P1–P3 sciences attendus          | [[SC]](#sources) p. 29–31, 35–38, 42, 45 |
+| #   | Series                         | Years | What the child does                                                                                                                                                                                      | What the app has today                                                    | Attendus                                                         |
+| --- | ------------------------------ | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 1   | **Sounds and letters**         | P1–P2 | Hear a sound and choose its spelling; choose the word for a picture; recognise frequent words                                                                                                            | Syllables of the planet names                                             | [[FR]](#sources) p. 41–44, 57–60                                 |
+| 2   | **Numbers to 20, 100, 1000**   | P1–P3 | Compare with <, > and =; order; place on a number line; odd or even; continue a sequence                                                                                                                 | Counting to 10, « moins de 5 », place value and skip-counting inside sums | [[MA]](#sources) p. 31–32, 43–44, 58–59                          |
+| 3   | **Understanding a short text** | P1–P3 | Read or hear a few sentences; find a fact, deduce something unsaid, say what happened first                                                                                                              | Riddles and one-line contexts for expressions                             | [[FR]](#sources) p. 45–46, 61–62, 78–79                          |
+| 4   | **Words in the sentence**      | P3    | Sort nouns, verbs, determiners and adjectives; find the subject                                                                                                                                          | The terms appear in agreement games; no game asks which word is which     | [[FR]](#sources) p. 71, 75, 81                                   |
+| 5   | **Money**                      | P1–P3 | Recognise coins and notes; choose those that make a price; solve a purchase (up to 20 € in P1, 100 € in P2, euros and cents in P3)                                                                       | Prices in one P4 game                                                     | [[MA]](#sources) p. 29, 41, 54; [[HG]](#sources) p. 114, 117–118 |
+| 6   | **Sharing and dividing**       | P1–P3 | Share objects equally; make packets; read the « : » sign (P3); link × and :                                                                                                                              | A few sharing and grouping problems in P3 and P4 games; no « : » sign     | [[MA]](#sources) p. 33, 45, 60–61                                |
+| 7   | **Shapes and solids**          | P1–P3 | Name figures and solids; count sides, corners and faces; find an axis of symmetry (P3)                                                                                                                   | Nothing                                                                   | [[MA]](#sources) p. 27, 37, 50                                   |
+| 8   | **Measuring**                  | P1–P3 | Longer or shorter, heavier or lighter (P1); choose the unit and the likely size: m, cm, kg, l (P2), then dm, km, g, cl (P3); perimeter (P2, calculated in P3); area by counting squares (P3)             | Units only inside fraction questions; durations in the clock games        | [[MA]](#sources) p. 28, 39–41, 52–55                             |
+| 9   | **Tricky spellings**           | P3    | Choose between frequent homophones; c or ç, g, ge or gu, s between vowels, m before p, b and m                                                                                                           | Nothing                                                                   | [[FR]](#sources) p. 74, 80–81                                    |
+| 10  | **Where is it?**               | P1–P3 | Under, on, between, first, last (P1); left, right, squares in a grid (P2); coded grids and another person's view (P3)                                                                                    | Nothing                                                                   | [[MA]](#sources) p. 26, 36, 48–49                                |
+| 11  | **Tables and bar charts**      | P1–P3 | Read a two-way table (P1), a bar chart (P2), two overlapping sets (P3)                                                                                                                                   | Nothing                                                                   | [[MA]](#sources) p. 34, 47, 62                                   |
+| 12  | **Nature and science**         | P1–P3 | Living or not, animals and habitats, food families (P1); life cycles, solid, liquid or gas, weather, electrical appliances (P2); plants, drinking and waste water, the five senses, sound and light (P3) | The solar system, which is not among the P1–P3 sciences attendus          | [[SC]](#sources) p. 29–31, 35–39, 42–46                          |
 
 ### Later
 
@@ -41,8 +41,16 @@ Smaller gaps, or topics a child meets every day at school:
 - **Word families and silent letters**, P1–P3 ([[FR]](#sources) p. 42, 58, 74).
 - **Capital letters and punctuation**, P1–P3 ([[FR]](#sources) p. 42, 58, 74).
 - **Negation**, and statement, question or order, P3 ([[FR]](#sources) p. 81).
-- **Then and now**, P1–P3: objects from the past, stages of life, generations
+- **Who or what a word stands for** (« elle », « le petit chat »), and linking words such as
+  « ensuite » and « parce que », P3 ([[FR]](#sources) p. 75, 80).
+- **So many for so many**: 1 box holds 6 eggs, so 3 boxes hold…, P1–P3
+  ([[MA]](#sources) p. 30, 42, 54, 57). The multiplication problems cover part of it.
+- **Then and now**, P1–P3: objects from the past, stages of life, generations; in P3 also centuries,
+  the two world wars and the Belgian kings and queens of that time
   ([[HG]](#sources) p. 36–37, 39–41, 43–44).
+- **Living and buying together**, P1–P3: needs and shared things (P1), local shops, services and jobs
+  (P2), goods or services, needs or wants, advertising (P3) ([[HG]](#sources) p. 114–115, 117–118,
+  120–121).
 - **Town and countryside**, P2–P3: what each place is for ([[HG]](#sources) p. 80, 83).
 
 ## What the app covers
@@ -73,15 +81,15 @@ futur proche has a single question, in « Conjugaison 2 : le futur ».
 The child only taps, matches and sorts, and nothing is typed, spoken or drawn. These attendus stay
 with school and home:
 
-| Attendu                                                      | Years | Pages                                          | What a game can still do                          |
-| ------------------------------------------------------------ | ----- | ---------------------------------------------- | ------------------------------------------------- |
-| Handwriting                                                  | P1–P3 | [[FR]](#sources) p. 48, 65, 83                 | Nothing                                           |
-| Speaking, and reading aloud fluently                         | P1–P3 | [[FR]](#sources) p. 44, 48, 60, 64, 77         | Let the child hear a model                        |
-| Writing words and texts                                      | P1–P3 | [[FR]](#sources) p. 44, 47, 60, 62, 64, 77, 80 | Choose the right spelling, or put events in order |
-| Drawing with a ruler or set square, folding, building solids | P1–P3 | [[MA]](#sources) p. 27, 37, 50                 | Recognise the finished figure                     |
-| Measuring, weighing and pouring real things                  | P1–P3 | [[MA]](#sources) p. 28–29, 40–41, 53–54        | Read a drawn ruler or scale, choose an estimate   |
-| Moving in a real space                                       | P1–P3 | [[MA]](#sources) p. 26, 36, 49                 | Read a picture or a grid                          |
-| Experiments and observing nature                             | P1–P3 | [[SC]](#sources) p. 27–28, 34, 41              | Sort and order pictures of the result             |
+| Attendu                                                      | Years | Pages                                          | What a game can still do                        |
+| ------------------------------------------------------------ | ----- | ---------------------------------------------- | ----------------------------------------------- |
+| Handwriting                                                  | P1–P3 | [[FR]](#sources) p. 48, 65, 83                 | Nothing                                         |
+| Speaking, and reading aloud fluently                         | P1–P3 | [[FR]](#sources) p. 44, 48, 60, 64, 77         | Let the child hear a model                      |
+| Writing words and texts                                      | P1–P3 | [[FR]](#sources) p. 44, 47, 60, 62, 64, 77, 80 | Choose the right spelling, or what comes next   |
+| Drawing with a ruler or set square, folding, building solids | P1–P3 | [[MA]](#sources) p. 27, 37, 50                 | Recognise the finished figure                   |
+| Measuring, weighing and pouring real things                  | P1–P3 | [[MA]](#sources) p. 28–29, 40–41, 53–54        | Read a drawn ruler or scale, choose an estimate |
+| Moving in a real space                                       | P1–P3 | [[MA]](#sources) p. 26, 36, 49                 | Read a picture or a grid                        |
+| Experiments and observing nature                             | P1–P3 | [[SC]](#sources) p. 27–28, 34, 41              | Show the result in a picture and ask about it   |
 
 ## Before starting a series
 
@@ -91,8 +99,11 @@ with school and home:
 - **3, Understanding a short text:** check on the emulator how many lines fit above the choices.
 - **2, 5, 7, 8, 10 and 11** depend on exact pictures, so draw them with [code](diagrams.md) rather than
   generating them.
-- Every series except 6 needs a new topic, or a wider one, in the
-  [classification vocabulary](classification-contract.md). Division may need one too.
+- **Order questions**, in 2, 3 and 12, have to ask « which comes first? » or show several orders to
+  choose from. No mechanic lets the child drag things into order, and sorting cards hold text only.
+- Every series needs a new or wider topic in the
+  [classification vocabulary](classification-contract.md), except perhaps 6, which may fit under
+  « Multiplication ».
 
 ## How this was checked
 
