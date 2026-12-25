@@ -1,6 +1,6 @@
 # Symbols on Petits Pas controls
 
-The play loop's controls show an [OpenMoji](https://openmoji.org) symbol beside their French words ([#69](https://github.com/hershalpandya/AppForKids/issues/69), part of [#40](https://github.com/hershalpandya/AppForKids/issues/40)). The words always stay and are the control's accessible name. The symbol is decorative and sits on a white disc at the start of the button.
+The play loop's controls show an [OpenMoji](https://openmoji.org) symbol beside their French words ([#69](https://github.com/hershalpandya/AppForKids/issues/69), part of [#40](https://github.com/hershalpandya/AppForKids/issues/40)). The words always stay and are the control's accessible name. The symbol is decorative and sits at the start of the button, on a disc in the panels' colour.
 
 ## Rules (R6)
 

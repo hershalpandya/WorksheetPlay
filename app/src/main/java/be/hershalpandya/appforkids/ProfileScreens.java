@@ -99,7 +99,8 @@ final class ProfileScreens {
     if (children.isEmpty()) return;
     boolean wide = views.wideScreen();
     boolean large = views.largeText();
-    int picture = wide ? 140 : 96;
+    // One row of children leaves height for bigger faces.
+    int picture = views.roomy() && children.size() <= 3 ? 172 : wide ? 140 : 96;
     int gap = views.dp(16);
     List<Button> tiles = new ArrayList<>();
     for (LocalData.Child child : children) {

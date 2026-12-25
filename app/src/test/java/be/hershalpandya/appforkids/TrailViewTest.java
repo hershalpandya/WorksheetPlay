@@ -53,6 +53,22 @@ public final class TrailViewTest {
     assertTrail(rig, 1, round.itemCount());
   }
 
+  @Test
+  public void theSnailStandsAtTheEndOfThePathWhenTheGameIsOver() throws Exception {
+    ScreenRig rig = new ScreenRig();
+    rig.host.game = rig.game("Les étoiles à compter");
+    GameRound round = (GameRound) start(rig);
+    while (!round.isComplete()) {
+      round.answer(round.question().answer);
+      if (!round.isLastQuestion()) round.advanceToNextQuestion();
+    }
+    rig.host.screen = Screen.COMPLETE;
+
+    new GameScreens(rig.activity, rig.host, rig.views, rig.pictures).renderComplete(rig.content);
+
+    assertTrail(rig, round.itemCount(), round.itemCount());
+  }
+
   private static Round start(ScreenRig rig) {
     rig.host.round = Round.start(rig.host.game);
     rig.host.screen = Screen.ROUND;

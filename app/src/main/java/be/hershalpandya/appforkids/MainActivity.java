@@ -803,11 +803,12 @@ public final class MainActivity extends Activity implements ScreenHost {
     setContentView(scroll);
     views.pageRoot(content);
     // The app's name beside its guide: decoration only, outside every task.
-    // A round shows the snail's trail in its place.
+    // A round and its end show the snail's trail in its place.
     brand = new LinearLayout(this);
     brand.setOrientation(LinearLayout.HORIZONTAL);
     brand.setGravity(Gravity.CENTER_VERTICAL);
-    if (screen != Screen.ROUND) content.addView(brand, new LinearLayout.LayoutParams(-1, -2));
+    if (screen != Screen.ROUND && screen != Screen.COMPLETE)
+      content.addView(brand, new LinearLayout.LayoutParams(-1, -2));
     ImageView guide = views.picture(Look.mascot(false));
     if (guide != null)
       brand.addView(guide, new LinearLayout.LayoutParams(views.dp(64), views.dp(64)));

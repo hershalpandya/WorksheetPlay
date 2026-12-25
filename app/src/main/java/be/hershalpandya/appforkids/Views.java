@@ -310,10 +310,11 @@ final class Views {
     return view;
   }
 
-  TextView tag(String label, int color) {
-    TextView tag = text(label, 18, Color.WHITE);
-    tag.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-    tag.setBackground(rounded(color, 12));
+  /** A quiet label on a card: information, so it stays behind the title and the picture. */
+  TextView tag(String label) {
+    TextView tag = text(label, 18, c.ink());
+    tag.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+    tag.setBackground(rounded(c.task(), 12));
     tag.setPadding(dp(12), dp(4), dp(12), dp(4));
     return tag;
   }
@@ -447,9 +448,9 @@ final class Views {
   }
 
   /**
-   * Puts an OpenMoji symbol at the start of a control, on a white disc so it stands out on both
-   * button colours (R6). The symbol is decorative: the French words stay, and they remain the
-   * accessible name.
+   * Puts an OpenMoji symbol at the start of a control, on a disc in the panels' colour: it stands
+   * out on a main button and melts into a secondary one (R6). The symbol is decorative: the French
+   * words stay, and they remain the accessible name.
    */
   Button withSymbol(Button button, int symbol) {
     setSymbol(button, symbol);
@@ -466,7 +467,7 @@ final class Views {
     }
     GradientDrawable disc = new GradientDrawable();
     disc.setShape(GradientDrawable.OVAL);
-    disc.setColor(Color.WHITE);
+    disc.setColor(c.surface());
     LayerDrawable badge = new LayerDrawable(new Drawable[] {disc, activity.getDrawable(symbol)});
     badge.setLayerInset(1, dp(2), dp(2), dp(2), dp(2));
     badge.setBounds(0, 0, dp(48), dp(48));
@@ -492,6 +493,21 @@ final class Views {
     } else {
       paint(button, c.surface(), c.edge(), c.ink(), 2);
     }
+  }
+
+  /** A picture that opens something: raised like a button, and it sinks when pressed. */
+  void paintPicture(View view, int face) {
+    int rim = darker(face);
+    StateListDrawable states = new StateListDrawable();
+    states.addState(
+        new int[] {android.R.attr.state_pressed}, flat(face, rim, Look.RADIUS, Look.DEPTH, 0));
+    states.addState(new int[] {}, raised(face, rim, Look.RADIUS, Look.DEPTH, 0));
+    view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x44ffffff), states, null));
+  }
+
+  private static int darker(int color) {
+    return Color.rgb(
+        Color.red(color) * 2 / 3, Color.green(color) * 2 / 3, Color.blue(color) * 2 / 3);
   }
 
   /** How a matching tile looks: waiting in its column, the chosen word, or a found pair. */

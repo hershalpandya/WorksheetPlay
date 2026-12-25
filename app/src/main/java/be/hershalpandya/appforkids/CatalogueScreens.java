@@ -289,14 +289,14 @@ final class CatalogueScreens {
   private void seriesTags(LinearLayout parent, GameDefinition first, List<GameDefinition> members) {
     WrapRow row = tagRow(parent);
     String range = GameSeries.yearRange(members);
-    if (!range.isEmpty()) row.addView(views.tag(range, c.ink()));
+    if (!range.isEmpty()) row.addView(views.tag(range));
     if (!first.classifications.isEmpty()) {
-      row.addView(views.tag(first.classifications.get(0).subjectLabel, subjectColour(first)));
+      row.addView(views.tag(first.classifications.get(0).subjectLabel));
     }
     int count = members.size();
     String countLabel =
         context.getResources().getQuantityString(R.plurals.series_game_count, count, count);
-    row.addView(views.tag(countLabel, c.selection()));
+    row.addView(views.tag(countLabel));
   }
 
   /** Labels side by side, wrapping in a narrow card so no word is split. */
@@ -345,6 +345,9 @@ final class CatalogueScreens {
     button.setAllCaps(false);
     button.setSingleLine(true);
     button.setMinHeight(views.dp(48 + Look.DEPTH));
+    // As narrow as its word, but never under the 48 dp a finger needs.
+    button.setMinWidth(views.dp(48));
+    button.setMinimumWidth(views.dp(48));
     button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
     button.setSelected(selected);
     if (selected) {
@@ -353,7 +356,8 @@ final class CatalogueScreens {
       views.styleButton(button, false);
     }
     button.setPadding(views.dp(12), views.dp(6), views.dp(12), views.dp(6 + Look.DEPTH));
-    if (symbol != 0) {
+    // On a phone the words alone let the subjects share one row, so the games start higher.
+    if (symbol != 0 && views.wideScreen()) {
       views.setSymbol(button, symbol);
     }
     button.setOnClickListener(view -> tap.run());
@@ -626,10 +630,12 @@ final class CatalogueScreens {
       card.addView(title, new LinearLayout.LayoutParams(-1, -2));
     }
     FrameLayout art = new FrameLayout(context);
-    art.setBackground(views.rounded(colour, Look.RADIUS));
+    views.paintPicture(art, colour);
     int side = wide ? 200 : 120;
     LinearLayout.LayoutParams artParams =
-        new LinearLayout.LayoutParams(views.dp(side), views.dp(side));
+        new LinearLayout.LayoutParams(views.dp(side), wide ? -1 : views.dp(side));
+    // Beside the words it is as tall as they are, so no gap is left under it.
+    art.setMinimumHeight(views.dp(side));
     artParams.topMargin = views.dp(wide ? 6 : 12);
     if (wide) artParams.setMarginEnd(views.dp(18));
     else artParams.gravity = Gravity.CENTER_HORIZONTAL;
@@ -641,8 +647,10 @@ final class CatalogueScreens {
       picture.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
     int inset = views.dp(side / 24);
-    FrameLayout.LayoutParams pictureParams = new FrameLayout.LayoutParams(-1, -1);
-    pictureParams.setMargins(inset, inset, inset, inset);
+    FrameLayout.LayoutParams pictureParams =
+        new FrameLayout.LayoutParams(-1, views.dp(side) - 2 * inset - views.dp(Look.DEPTH));
+    pictureParams.gravity = Gravity.CENTER_VERTICAL;
+    pictureParams.setMargins(inset, inset, inset, inset + views.dp(Look.DEPTH));
     art.addView(picture, pictureParams);
     // The title is the single screen-reader target; the picture shares its tap action.
     art.setOnClickListener(view -> onArtTap.run());
@@ -661,11 +669,11 @@ final class CatalogueScreens {
     return c.subject(entry.classifications.isEmpty() ? "" : entry.classifications.get(0).subject);
   }
 
-  /** A game's year and subject as labels: the same words as before, on the subject's colour. */
+  /** A game's year and subject as labels: quiet, since the picture has its colour. */
   private void tags(LinearLayout parent, GameDefinition entry) {
     WrapRow row = tagRow(parent);
-    row.addView(views.tag(entry.year, c.ink()));
+    row.addView(views.tag(entry.year));
     if (entry.classificationLabel == null || entry.classificationLabel.isEmpty()) return;
-    row.addView(views.tag(entry.classificationLabel, subjectColour(entry)));
+    row.addView(views.tag(entry.classificationLabel));
   }
 }

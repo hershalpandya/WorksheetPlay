@@ -43,12 +43,16 @@ final class MatchingBoard {
     views.title(status, host.game().title, 22);
     progress = views.body(status, "");
     selection = views.body(panes.end, "");
+    boolean roomy = views.roomy();
     // Read when it shows « Touche un mot à gauche. »; a chosen word has no clip.
     host.speakers().add(selection, "pick-left-word");
 
-    // Above the words, apart from the instructions: the left column would push « Terminer » off
-    // the first screen at 200% text.
-    points = new PointsCard(context, views, panes.end);
+    // Beside the progress where there is room, so the words get the height. Otherwise above the
+    // words: the left column would push « Terminer » off the first screen at 200% text.
+    points = new PointsCard(context, views, roomy ? status : panes.end);
+    // The fewer the pairs, the taller their words.
+    int tileHeight = Math.max(80, Math.min(112, 440 / leftTiles.length - 8));
+    int tileText = roomy && leftTiles.length <= 4 ? 32 : 28;
     LinearLayout board = new LinearLayout(context);
     board.setOrientation(LinearLayout.HORIZONTAL);
     // The French instructions refer to the physical left and right columns.
@@ -65,8 +69,9 @@ final class MatchingBoard {
     for (int i = 0; i < leftTiles.length; i++) {
       int leftIndex = i;
       GameDefinition.Pair leftPair = boardRound.pairs().get(leftIndex);
-      leftTiles[leftIndex] = views.makeButton(leftPair.left, 28, false, () -> select(leftIndex));
-      views.grow(leftTiles[leftIndex], 80);
+      leftTiles[leftIndex] =
+          views.makeButton(leftPair.left, tileText, false, () -> select(leftIndex));
+      views.grow(leftTiles[leftIndex], tileHeight);
       views.add(left, leftTiles[leftIndex], 8);
       gameScreens.presentTile(leftTiles[leftIndex], leftPair.left, leftPair.presentation("left"));
 
@@ -74,8 +79,8 @@ final class MatchingBoard {
       int rightIndex = (i + 1) % rightTiles.length;
       GameDefinition.Pair rightPair = boardRound.pairs().get(rightIndex);
       rightTiles[rightIndex] =
-          views.makeButton(rightPair.right, 28, false, () -> match(rightIndex));
-      views.grow(rightTiles[rightIndex], 80);
+          views.makeButton(rightPair.right, tileText, false, () -> match(rightIndex));
+      views.grow(rightTiles[rightIndex], tileHeight);
       views.add(right, rightTiles[rightIndex], 8);
       gameScreens.presentTile(
           rightTiles[rightIndex], rightPair.right, rightPair.presentation("right"));
