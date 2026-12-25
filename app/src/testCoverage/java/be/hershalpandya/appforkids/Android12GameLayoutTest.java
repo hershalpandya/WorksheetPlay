@@ -18,10 +18,11 @@ import org.robolectric.annotation.GraphicsMode;
  * The game screens on Android 12, the family tablet's version, at the tablet size and text sizes.
  *
  * <p>Android 14 and later scale large text less than the font scale (a 34sp heading grows about 1.3
- * times at 200%), so the SDK 35 goldens understate the tablet, where text grows the full 2 times.
- * These checks have no goldens: they fail on layout and accessibility faults, and on a game control
- * that needs scrolling to reach. At the largest display size a scroll is allowed (#210), and at the
- * tablet's maximum zoom (360 dpi, about 889×533 dp, #238), where the selected word stays visible.
+ * times at 200%), so the SDK 35 screenshots understate the tablet, where text grows the full 2
+ * times. These checks record no screenshots: they fail on layout and accessibility faults, and on a
+ * game control that needs scrolling to reach. At the largest display size a scroll is allowed
+ * (#210), and at the tablet's maximum zoom (360 dpi, about 889×533 dp, #238), where the selected
+ * word stays visible.
  */
 @RunWith(ParameterizedRobolectricTestRunner.class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

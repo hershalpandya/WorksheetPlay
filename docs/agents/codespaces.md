@@ -79,7 +79,7 @@ The devcontainer lives in
   - Gate 1 deterministic checks:
     `npm run lint:python && npm run typecheck && npm run lint:java && npm test`
   - Android lint: `./gradlew :app:lintDebug :app:lintRelease`
-  - Roborazzi JVM screenshot tests: `./gradlew :app:verifyRoborazziDebug`
+  - Roborazzi JVM screenshot tests: `uv run --locked python scripts/screenshots.py verify`
   - APK builds: `./gradlew :app:assemblePetitsPasDebug`
 - **On GitHub Actions (emulator):**
   - Dispatch emulator smoke tests before merge:

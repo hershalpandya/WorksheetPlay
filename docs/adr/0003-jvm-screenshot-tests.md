@@ -4,16 +4,18 @@ status: accepted
 
 # Check layouts with Roborazzi screenshots on Robolectric
 
-Layout changes are checked first on the computer, by JVM screenshot tests, and only then on an emulator or the family tablet. [Roborazzi](https://github.com/takahirom/roborazzi) `1.79.0` captures the screens and compares them with golden images. [Robolectric](https://robolectric.org) `4.18.1` runs the real `MainActivity` on the JVM against Android 15 (SDK 35, `android-all-instrumented` `15-robolectric-14663667-2-i7`), with native graphics. JUnit is `4.13.2`. All three are test-only dependencies, so the APKs don't change. [Issue #54](https://github.com/hershalpandya/AppForKids/issues/54)
+Layout changes are checked first on the computer, by JVM screenshot tests, and only then on an emulator or the family tablet. [Roborazzi](https://github.com/takahirom/roborazzi) `1.79.0` captures the screens. [Robolectric](https://robolectric.org) `4.18.1` runs the real `MainActivity` on the JVM against Android 15 (SDK 35, `android-all-instrumented` `15-robolectric-14663667-2-i7`), with native graphics. JUnit is `4.13.2`. All three are test-only dependencies, so the APKs don't change. [Issue #54](https://github.com/hershalpandya/AppForKids/issues/54)
 
-[ADR 0017](0017-keep-goldens-and-recordings-out-of-git.md) amends where the golden images are
-stored: they are to move out of git.
+[ADR 0017](0017-keep-goldens-and-recordings-out-of-git.md) amends how the pictures are kept: git
+holds one fingerprint per screenshot, not golden images, and
+[`scripts/screenshots.py`](../../scripts/screenshots.py) compares them. The Roborazzi Gradle plugin
+is no longer used, only the library.
 
 ## Why Roborazzi on Robolectric
 
 - The app builds its screens in Java inside `MainActivity`, not in XML layouts. Robolectric launches that activity and the tests reach each state through the same taps and typed text a parent or child would use: the parent check, adding a profile, filters, a round, the results. Paparazzi renders isolated views or layouts, so it would need the screens split out of the activity first.
-- It works with what the project already has: AGP 9.5.3, compileSdk and targetSdk 35, minSdk 23, Java 17. No SDK or toolchain bump was needed. Since [#205](https://github.com/hershalpandya/AppForKids/issues/205) the app targets 36; the tests still run on the SDK 35 jar, the newest this Robolectric uses, so the goldens did not change.
-- It runs on a plain CI runner with no emulator. The whole suite takes about 40 seconds on the maintainer's Mac once Gradle and the SDK 35 jar are cached. The CI job took 1 min 40 s on `ubuntu-24.04` (1 min 21 s of Gradle, including the jar download), where each emulator job takes about 18 minutes. Goldens recorded on macOS matched the Linux renders exactly.
+- It works with what the project already has: AGP 9.5.3, compileSdk and targetSdk 35, minSdk 23, Java 17. No SDK or toolchain bump was needed. Since [#205](https://github.com/hershalpandya/AppForKids/issues/205) the app targets 36; the tests still run on the SDK 35 jar, the newest this Robolectric uses, so the screenshots did not change.
+- It runs on a plain CI runner with no emulator. The whole suite takes about 40 seconds on the maintainer's Mac once Gradle and the SDK 35 jar are cached. The CI job took 1 min 40 s on `ubuntu-24.04` (1 min 21 s of Gradle, including the jar download), where each emulator job takes about 18 minutes. Renders on macOS match the Linux ones exactly.
 
 ## What the tests cover
 
@@ -22,7 +24,7 @@ stored: they are to move out of git.
 - Robolectric shows no system bars by default. `SystemBars` gives the window the tablet's measured bars: a 24 dp status bar and a 48 dp navigation bar. Robolectric's bar simulation isn't public API yet, so it's reached by reflection, and the tests fail if a Robolectric upgrade changes it.
 - Alongside each image, `LayoutChecks` fails with a sentence when a tappable control is visible under a system bar or runs past the screen edge, or when a view's text is taller than the view, shortened with an ellipsis or split mid-word.
 - Alongside each image, `AccessibilityChecks` ([#210](https://github.com/hershalpandya/WorksheetPlay/issues/210)) fails with a sentence when an enabled control has no name a screen reader can announce, when a touch target is under 48 dp, when words fall below WCAG AA contrast (4.5:1, or 3:1 for large text) against the pixels actually drawn behind them, or when an enabled 🔊 falls below 3:1. The app's name beside the snail is a logotype, which WCAG exempts.
-- Android 14 and later scale large text less than the font scale: at 200%, a 34sp heading grows about 1.3 times on SDK 35 but the full 2 times on the family tablet's Android 12. So `Android12GameLayoutTest` also runs the P1 and P3 games on SDK 31 at the tablet size with 100%, 130% and 200% text, and at `tablet-largest`. It records no goldens. It fails on the layout and accessibility faults above and when an answer, tile or main button needs scrolling to reach (a scroll is allowed at `tablet-largest`) ([#36](https://github.com/hershalpandya/AppForKids/issues/36)). The SDK 31 jar is a second download of about 200 MB.
+- Android 14 and later scale large text less than the font scale: at 200%, a 34sp heading grows about 1.3 times on SDK 35 but the full 2 times on the family tablet's Android 12. So `Android12GameLayoutTest` also runs the P1 and P3 games on SDK 31 at the tablet size with 100%, 130% and 200% text, and at `tablet-largest`. It records no screenshots. It fails on the layout and accessibility faults above and when an answer, tile or main button needs scrolling to reach (a scroll is allowed at `tablet-largest`) ([#36](https://github.com/hershalpandya/AppForKids/issues/36)). The SDK 31 jar is a second download of about 200 MB.
 
 These are real-code tests. Nothing in the app is mocked or faked: the bars, screen size and text size are Robolectric's device configuration. The separate tests of single screen classes, which are not screenshot tests, replace only `MainActivity` ([ADR 0013](0013-screen-tests-behind-a-fake-host.md)).
 
@@ -32,7 +34,7 @@ These are real-code tests. Nothing in the app is mocked or faked: the bars, scre
 - **Clock and animations:** Robolectric's paused looper and fixed clock. Nothing advances unless a test idles the looper, so ripples, the text cursor and dialog animations stay in the same state on every run.
 - **Fonts:** the Roboto fonts inside the SDK 35 jar, the same on macOS and Linux. No system fonts are used.
 - **Rendering:** native graphics, with `robolectric.pixelCopyRenderMode=hardware` so button shadows are drawn.
-- **Comparison:** Roborazzi's default. No pixel may change beyond a small per-channel colour tolerance.
+- **Comparison:** the SHA-256 of each picture's size and decoded pixels. No pixel may change.
 
 ## Limits
 
@@ -47,7 +49,7 @@ A JVM render isn't the tablet. These still need the device check described in [A
 
 ## Consequences
 
-- An intentional UI change re-records its goldens in the same pull request, and reviewers look at the image diff. See [quality practices](../quality-practices.md#screenshot-tests).
-- The goldens add about 4 MB to the repository, and every re-recorded screen adds its new images to the history.
-- Upgrading Robolectric can change the rendering or the bar simulation. Re-record and review all the goldens in that upgrade's pull request.
+- An intentional UI change re-records its fingerprints in the same pull request, and reviewers look at the before and after pictures CI links. See [quality practices](../quality-practices.md#screenshot-tests).
+- A re-recorded screen adds one changed line to git's history, not a picture.
+- Upgrading Robolectric can change the rendering or the bar simulation. Re-record and review all the screenshots in that upgrade's pull request.
 - [Issue #63](https://github.com/hershalpandya/AppForKids/issues/63) uses the JVM screenshot tests for the pull request gate. Both emulator jobs run on pushes to `main`, nightly, and on manual dispatch. The installed-app suites run once on the coverage build, and the signed-release job checks the offline preview and in-place update. Use the tablet smoke test when a change warrants a physical check.

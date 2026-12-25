@@ -48,7 +48,7 @@ including the plurals: the shared engine has no fallback text, and
 
 The JVM unit and screenshot tests run only for the apps in `jvmTestedApps` in `app/build.gradle`:
 they drive the French flavor’s screens. Add the app there once it has its own tests and
-goldens.
+screenshot fingerprints.
 
 ## 4. Take worksheet drafts
 
@@ -87,14 +87,14 @@ tap-to-choose starter, a matching starter, and a grade with no starters
 
 These tools read the Petits Pas profile today and refuse or ignore other apps. Each has an issue:
 
-| Tool                           | Limitation                                                      | Issues |
-| ------------------------------ | --------------------------------------------------------------- | ------ |
-| `scripts/preview-worksheet.sh` | Drafts for an app without a typography check skip that check    | #152   |
-| Coverage gate                  | Measured on Petits Pas                                          | —      |
-| JVM unit and screenshot tests  | Drive the Petits Pas screens in French, with one set of goldens | —      |
+| Tool                           | Limitation                                                        | Issues |
+| ------------------------------ | ----------------------------------------------------------------- | ------ |
+| `scripts/preview-worksheet.sh` | Drafts for an app without a typography check skip that check      | #152   |
+| Coverage gate                  | Measured on Petits Pas                                            | —      |
+| JVM unit and screenshot tests  | Drive the Petits Pas screens in French, with one fingerprint file | —      |
 
-CI builds and tests only Petits Pas's APKs and runs `verifyRoborazzi*` for the
-apps in `jvmTestedApps`; `lint*` covers every flavor.
+CI builds and tests only Petits Pas's APKs and checks screenshots for the apps in
+`jvmTestedApps`; `lint*` covers every flavor.
 
 For private display names and privacy-policy setup for a distribution build, see
 [Publisher setup](publisher-setup.md).
