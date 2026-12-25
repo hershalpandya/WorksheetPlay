@@ -30,9 +30,11 @@ final class PointsCard {
     card = views.card(parent, c.surface());
     // It shows on every round screen, so on a short one, such as a zoomed tablet, it is lower to
     // keep the last row of words on the first screen (#285).
-    boolean compact = context.getResources().getConfiguration().screenHeightDp < 700;
+    boolean compact = views.size().low();
     int edge = views.dp(compact ? 6 : 10);
-    card.setPadding(views.dp(18), edge, views.dp(18), edge);
+    // In a panel it has no frame, so it lines up with the answers like any line of information.
+    int side = views.size().wide() ? 0 : views.dp(18);
+    card.setPadding(side, edge, side, edge);
     // TalkBack announces the new points after each answer (#238).
     card.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
     LinearLayout row = new LinearLayout(context);
@@ -54,12 +56,6 @@ final class PointsCard {
       ((LinearLayout.LayoutParams) tokens[i].getLayoutParams()).setMarginEnd(views.dp(6));
     }
     row.addView(new View(context), new LinearLayout.LayoutParams(0, 0, 1));
-    View divider = new View(context);
-    divider.setBackgroundColor(c.edge());
-    LinearLayout.LayoutParams dividerParams =
-        new LinearLayout.LayoutParams(views.dp(2), views.dp(compact ? 32 : 40));
-    dividerParams.setMarginEnd(views.dp(14));
-    row.addView(divider, dividerParams);
     token(row, compact ? 36 : 44);
     score = bold(views.text("", 26, c.ink()));
     LinearLayout.LayoutParams scoreParams = new LinearLayout.LayoutParams(-2, -2);

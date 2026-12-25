@@ -8,7 +8,7 @@ Family decisions of 27 November 2026, now implemented: save each child's best re
 
 Labels are quoted from Petits Pas; Kleine Stapjes and Little Steps show the same screens in their own language.
 
-1. Every fresh launch opens « Qui va jouer ? », listing each child's name as a large button and stating that profiles stay on the device. With no children it asks the child to ask a parent to add one. The app restores the selected child only after a configuration change such as rotation; after any other restart the chooser opens again.
+1. Every fresh launch opens « Qui va jouer ? », showing each child as a large tile with their avatar and name. **Espace parents** states that profiles stay on the device. With no children it asks the child to ask a parent to add one. The app restores the selected child only after a configuration change such as rotation; after any other restart the chooser opens again.
 2. **Ajouter un enfant** opens the parent check. After it passes, the parent types a first name or nickname. The app trims surrounding spaces and rejects an empty name, a name longer than 40 UTF-16 characters, a name with control characters, and a name that matches an existing one ignoring case; each rejection keeps the dialog open with a message.
 3. Choosing a name opens the game catalogue, which shows « Pour _name_ » and **Changer d'enfant**. That button appears only on the catalogue, never during a game.
 4. **Changer d'enfant** returns to the chooser and deletes nothing. A game left part-way keeps its saved place for that child only.

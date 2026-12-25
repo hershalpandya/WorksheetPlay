@@ -7,25 +7,22 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
- * Shared chrome and interaction wiring for {@link MatchingBoard} and {@link SortingBoard}: feedback
- * speaker registration, finish button, keyboard focus movement, selected-tile toggling, and the
- * back-to-catalogue button.
+ * Shared chrome and interaction wiring for {@link MatchingBoard} and {@link SortingBoard}: choosing
+ * a tile, feedback speaker registration, the end of the status column, keyboard focus movement,
+ * selected-tile toggling, and the back-to-catalogue button.
  */
 final class BoardChrome {
   private BoardChrome() {}
 
-  static int navigationSize(Context context) {
-    return context.getResources().getConfiguration().screenWidthDp <= 1000
-            && context.getResources().getConfiguration().fontScale >= 1.5f
-        ? 16
-        : 20;
+  static int navigationSize(Views views) {
+    return views.size().cramped() ? 16 : 20;
   }
 
   static Button catalogueButton(Context context, ScreenHost host, Views views) {
     return views.withSymbol(
         views.makeButton(
             context.getString(R.string.back_to_catalogue),
-            navigationSize(context),
+            navigationSize(views),
             false,
             () -> host.show(Screen.CATALOGUE)),
         R.drawable.symbol_back);
@@ -38,15 +35,35 @@ final class BoardChrome {
     host.speakers().add(back, "back-to-catalogue");
   }
 
-  static Button addFinishButton(
-      Context context, ScreenHost host, Views views, LinearLayout status) {
+  /** Chooses a tile, redraws the board and reads out what is now chosen. */
+  static void select(ScreenHost host, int tile, Runnable refresh, TextView selection) {
+    host.selectTile(tile);
+    refresh.run();
+    selection.announceForAccessibility(selection.getText());
+  }
+
+  /**
+   * Ends a board's status column with « Terminer » and the way back to the catalogue.
+   *
+   * @return the finish button, which {@link #refreshFinish} shows once the board is complete
+   */
+  static Button addStatusEnd(Context context, ScreenHost host, Views views, LinearLayout status) {
     Button finish =
         views.withSymbol(
             views.makeButton(context.getString(R.string.finish), 26, true, host::showEnd),
             R.drawable.symbol_finish);
     views.add(status, finish, 12);
     host.speakers().add(finish, "finish");
+    // The way out sits at the panel's end, well away from the tiles.
+    if (views.size().roomy()) views.spacer(status);
+    addCatalogueButton(context, host, views, status);
     return finish;
+  }
+
+  /** The last step of a board's redraw: « Terminer » once complete, then the speakers. */
+  static void refreshFinish(ScreenHost host, BoardRound round, Button finish) {
+    finish.setVisibility(round.isComplete() ? View.VISIBLE : View.GONE);
+    host.speakers().refresh();
   }
 
   static void registerFeedbackSpeaker(ScreenHost host, BoardRound round, TextView feedback) {

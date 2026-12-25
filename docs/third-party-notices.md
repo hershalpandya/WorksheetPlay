@@ -23,6 +23,10 @@ switch to GPL-3.0-or-later remain under the MIT License.
   SIL Open Font License 1.1. It stays an unmodified, separate file with its
   [license](../scripts/fonts/OFL.txt). Only the diagram script uses it; the APK ships the
   pictures it draws, not the font.
+- **Baloo 2 font** (`app/src/main/res/font/baloo2_bold.ttf`) comes from the Baloo 2 Project Authors
+  under the SIL Open Font License 1.1 ([license](licenses/OFL-Baloo2.txt),
+  [source](https://github.com/google/fonts/tree/main/ofl/baloo2)). Changes: only the bold weight and
+  the Latin letters are kept, and the line height is reduced. The APK ships it for titles.
 - **AndroidX and Kotlin runtime libraries** come from the Android Open Source
   Project and from JetBrains and its contributors. Include the Apache 2.0
   license with your APK and retain any upstream notices. [Apache License 2.0](licenses/Apache-2.0.txt),

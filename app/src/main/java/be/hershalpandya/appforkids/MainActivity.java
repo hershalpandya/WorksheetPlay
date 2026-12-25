@@ -8,7 +8,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -17,8 +16,6 @@ import android.util.Log;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.widget.FrameLayout;
-import android.widget.ImageButton;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -59,6 +56,7 @@ public final class MainActivity extends Activity implements ScreenHost {
   private Screen screen = Screen.CATALOGUE;
   private PlaySession session;
   private ScrollView scroll;
+
   private LocalData localData;
   private ReadAloudPlayer readAloud;
   private ReadAloudSpeakers speakers;
@@ -127,7 +125,7 @@ public final class MainActivity extends Activity implements ScreenHost {
       series = GameSeries.load(this);
     } catch (IOException | JSONException error) {
       Log.e("AppForKids", "Could not open the bundled catalogue", error);
-      views.heading(page(Width.READING), getString(R.string.games_unavailable), 28);
+      views.heading(page(Width.READING).content(), getString(R.string.games_unavailable), 28);
       return;
     }
 
@@ -420,21 +418,13 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   private void renderScreen(boolean fresh) {
     updateBackCallback();
-    LinearLayout content = screen.isGame() ? page(Width.GAME) : page(Width.READING);
+    boolean gameList =
+        screen == Screen.HOME || screen == Screen.CATALOGUE || screen == Screen.SERIES;
+    Page page = page(screen.isGame() ? Width.GAME : gameList ? Width.CATALOGUE : Width.READING);
+    LinearLayout content = page.content();
     // Only on the game list: during a game, a stray tap here would lose the round.
-    if (!BuildConfig.PREVIEW
-        && session.child() != null
-        && (screen == Screen.HOME || screen == Screen.CATALOGUE || screen == Screen.SERIES)) {
-      views.body(content, getString(R.string.playing_for, session.child().name));
-      speakers.add(
-          views.button(
-              content,
-              getString(R.string.change_child),
-              20,
-              false,
-              R.drawable.symbol_change_child,
-              this::changeChild),
-          "change-child");
+    if (!BuildConfig.PREVIEW && gameList) {
+      page.header().addChild(content, session.child());
     }
     switch (screen) {
       case CHOOSER:
@@ -659,9 +649,13 @@ public final class MainActivity extends Activity implements ScreenHost {
     scroll.announceForAccessibility(message);
   }
 
-  /** How wide a page may grow: a readable column, or the full tablet width for a game. */
+  /**
+   * How wide a page may grow: a readable column, or the full tablet width for the game list and for
+   * a game.
+   */
   private enum Width {
     READING,
+    CATALOGUE,
     GAME
   }
 
@@ -703,7 +697,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     return super.dispatchTouchEvent(event);
   }
 
-  private LinearLayout page(Width allowed) {
+  private Page page(Width allowed) {
     speakers.clear();
     scroll = new ScrollView(this);
     scroll.setBackground(new Pictures.Backdrop(pictures.get(Look.backdrop()), c.page()));
@@ -723,49 +717,26 @@ public final class MainActivity extends Activity implements ScreenHost {
     LinearLayout content = new LinearLayout(this);
     content.setOrientation(LinearLayout.VERTICAL);
     content.setPadding(views.dp(20), views.dp(24), views.dp(20), views.dp(24));
-    int width =
-        Math.min(
-            getResources().getConfiguration().screenWidthDp,
-            allowed == Width.GAME && views.wideScreen() ? 1200 : 720);
+    int width = allowed == Width.READING ? views.size().readingWidth() : views.size().fullWidth();
+    // On a wide screen a game page fills the height, so its panels can use all of it.
+    int height = allowed == Width.GAME && views.size().wide() ? -1 : -2;
     frame.addView(
-        content, new FrameLayout.LayoutParams(views.dp(width), -2, Gravity.CENTER_HORIZONTAL));
+        content, new FrameLayout.LayoutParams(views.dp(width), height, Gravity.CENTER_HORIZONTAL));
     setContentView(scroll);
     views.pageRoot(content);
-    // The app's name beside its guide: decoration only, outside every task.
-    LinearLayout brand = new LinearLayout(this);
-    brand.setOrientation(LinearLayout.HORIZONTAL);
-    brand.setGravity(Gravity.CENTER_VERTICAL);
-    content.addView(brand, new LinearLayout.LayoutParams(-1, -2));
-    ImageView guide = views.picture(Look.mascot(false));
-    if (guide != null)
-      brand.addView(guide, new LinearLayout.LayoutParams(views.dp(64), views.dp(64)));
-    String appName = getApplicationInfo().loadLabel(getPackageManager()).toString();
-    TextView identity = views.text(appName, 26, c.brand());
-    identity.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
-    identity.setTag(LOGOTYPE);
-    LinearLayout.LayoutParams identityParams = new LinearLayout.LayoutParams(0, -2, 1f);
-    identityParams.setMarginStart(views.dp(guide != null ? 12 : 0));
-    brand.addView(identity, identityParams);
-    LocalData.Child currentChild = selectedChild();
-    if (!BuildConfig.PREVIEW
-        && currentChild != null
-        && (screen == Screen.HOME || screen == Screen.CATALOGUE || screen == Screen.SERIES)) {
-      ImageButton avatarButton = new ImageButton(this);
-      avatarButton.setContentDescription(getString(R.string.my_avatar));
-      avatarButton.setScaleType(ImageView.ScaleType.FIT_CENTER);
-      avatarButton.setBackground(views.raised(c.surface(), c.edge(), Look.RADIUS, Look.DEPTH, 2));
-      avatarButton.setPadding(views.dp(6), views.dp(6), views.dp(6), views.dp(6 + Look.DEPTH));
-      android.graphics.Bitmap avatarBitmap = pictures.get(Avatars.path(currentChild.avatar));
-      if (avatarBitmap != null) {
-        avatarButton.setImageBitmap(avatarBitmap);
-      } else {
-        avatarButton.setImageResource(R.drawable.symbol_child);
-      }
-      avatarButton.setOnClickListener(v -> show(Screen.AVATAR_PICKER));
-      LinearLayout.LayoutParams avatarParams =
-          new LinearLayout.LayoutParams(views.dp(56), views.dp(56 + Look.DEPTH));
-      avatarParams.setMarginStart(views.dp(12));
-      brand.addView(avatarButton, avatarParams);
+    // A round and its end show the snail's trail in place of the app's name.
+    PageHeader header = null;
+    if (screen != Screen.ROUND && screen != Screen.COMPLETE) {
+      header =
+          new PageHeader(
+              this,
+              views,
+              pictures,
+              speakers,
+              getApplicationInfo().loadLabel(getPackageManager()).toString(),
+              () -> show(Screen.AVATAR_PICKER),
+              this::changeChild);
+      header.addNameRow(content);
     }
     if (BuildConfig.PREVIEW) {
       // On a plate like the panes, so it reads on every part of the clay backdrop (#210).
@@ -774,12 +745,9 @@ public final class MainActivity extends Activity implements ScreenHost {
       note.setPadding(views.dp(12), views.dp(4), views.dp(12), views.dp(4));
       note.getLayoutParams().width = LinearLayout.LayoutParams.WRAP_CONTENT;
     }
-    return content;
+    return new Page(content, header);
   }
 
-  /**
-   * Tags the app's name beside the snail: a logotype, which WCAG exempts from contrast (#210). The
-   * accessibility checks skip it.
-   */
-  static final String LOGOTYPE = "logotype";
+  /** A drawn page: its column, and its header, null where the app's name is not shown. */
+  private record Page(LinearLayout content, PageHeader header) {}
 }

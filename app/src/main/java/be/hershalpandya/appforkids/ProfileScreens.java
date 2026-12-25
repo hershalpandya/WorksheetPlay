@@ -5,7 +5,6 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.view.Gravity;
-import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.EditText;
@@ -50,8 +49,7 @@ final class ProfileScreens {
 
   void renderChooser(LinearLayout content) {
     host.speakers()
-        .add(views.heading(content, context.getString(R.string.who_plays), 42), "who-plays");
-    views.body(content, context.getString(R.string.profiles_on_device));
+        .add(views.title(content, context.getString(R.string.who_plays), 42), "who-plays");
     if (host.localData().profilesDamaged()) {
       views.body(content, context.getString(R.string.profiles_unreadable));
       views.button(
@@ -81,16 +79,7 @@ final class ProfileScreens {
           .add(
               views.body(content, context.getString(R.string.ask_parent_to_add_child)),
               "ask-parent-to-add-child");
-    for (LocalData.Child child : host.localData().children()) {
-      views.button(
-          content,
-          child.name,
-          30,
-          true,
-          Avatars.path(child.avatar),
-          R.drawable.symbol_child,
-          () -> host.chooseChild(child));
-    }
+    childTiles(content, host.localData().children());
     host.speakers()
         .add(
             views.button(
@@ -103,14 +92,59 @@ final class ProfileScreens {
     host.speakers().add(parentsButton(content), "parents-area");
   }
 
+  /** The children as large avatar tiles, so a child finds theirs by the picture. */
+  private void childTiles(LinearLayout content, List<LocalData.Child> children) {
+    if (children.isEmpty()) return;
+    boolean wide = views.size().wide();
+    boolean large = views.size().largeText();
+    // One row of children leaves height for bigger faces.
+    int picture = views.size().roomy() && children.size() <= 3 ? 172 : wide ? 140 : 96;
+    int gap = views.dp(16);
+    List<Button> tiles = new ArrayList<>();
+    for (LocalData.Child child : children) {
+      Button tile = views.makeButton(child.name, 26, true, () -> host.chooseChild(child));
+      tile.setTypeface(views.displayFace());
+      tile.setCompoundDrawablesRelative(
+          null,
+          views.disc(Avatars.path(child.avatar), R.drawable.symbol_child, picture),
+          null,
+          null);
+      tile.setCompoundDrawablePadding(views.dp(8));
+      tile.setPadding(views.dp(10), views.dp(16), views.dp(10), views.dp(12 + Look.DEPTH));
+      tiles.add(tile);
+    }
+    // Fewer columns, then smaller words, until no name has to break inside a word.
+    int available = views.dp(views.size().readingWidth() - 40);
+    int columns = wide && !large ? 3 : !wide && large ? 1 : 2;
+    float longest = 0;
+    for (Button tile : tiles) longest = Math.max(longest, Views.longestWord(tile));
+    while (columns > 1 && longest > textWidth(available, columns, gap)) columns--;
+    for (Button tile : tiles) Views.fitWords(tile, textWidth(available, columns, gap));
+    LinearLayout row = null;
+    for (int i = 0; i < tiles.size(); i++) {
+      if (i % columns == 0) {
+        row = CellRow.create(context);
+        views.add(content, row, 14);
+      }
+      CellRow.place(row, tiles.get(i), -1, gap);
+    }
+    // A short last row keeps its tiles the same width as the others.
+    CellRow.fill(row, columns, -1, gap);
+  }
+
+  private float textWidth(int available, int columns, int gap) {
+    // Less the tile's side padding and a little for rounding.
+    return (available - gap * (columns - 1)) / (float) columns - views.dp(24);
+  }
+
   void renderParents(LinearLayout content) {
-    views.heading(content, context.getString(R.string.parents_area), 38);
+    views.title(content, context.getString(R.string.parents_area), 38);
     if (!host.localData().resultsReadable() || !host.localData().progressReadable()) {
       LinearLayout recoveryCard = views.card(content, c.surface());
       dialogs.recoveryButton(recoveryCard, host.localData(), host::render);
     }
 
-    views.heading(content, context.getString(R.string.parents_children_section), 24);
+    views.title(content, context.getString(R.string.parents_children_section), 24);
     List<LocalData.Child> children = host.localData().children();
     if (children.isEmpty()) {
       LinearLayout emptyCard = views.card(content, c.surface());
@@ -140,7 +174,7 @@ final class ProfileScreens {
     }
 
     LinearLayout settingsCard = views.card(content, c.surface());
-    views.heading(settingsCard, context.getString(R.string.parents_settings_section), 24);
+    views.title(settingsCard, context.getString(R.string.parents_settings_section), 24);
     addSwitch(
         settingsCard,
         R.string.automatic_audio,
@@ -153,7 +187,7 @@ final class ProfileScreens {
         (button, enabled) -> host.localData().setSpeakerWaitEnabled(enabled));
 
     LinearLayout aboutCard = views.card(content, c.surface());
-    views.heading(aboutCard, context.getString(R.string.parents_about_section), 24);
+    views.title(aboutCard, context.getString(R.string.parents_about_section), 24);
     if (!BuildConfig.PRIVACY_POLICY_URL.isEmpty()) {
       views.button(
           aboutCard,
@@ -162,6 +196,7 @@ final class ProfileScreens {
           false,
           host::openPrivacyPolicy);
     }
+    views.body(aboutCard, context.getString(R.string.profiles_on_device));
     views.body(aboutCard, context.getString(R.string.symbols_credit));
 
     views.button(
@@ -181,15 +216,8 @@ final class ProfileScreens {
 
   private void renderChildSelector(
       LinearLayout content, List<LocalData.Child> children, LocalData.Child selected) {
-    boolean useRow =
-        children.size() <= 3
-            && context.getResources().getConfiguration().fontScale < Views.LARGE_TEXT
-            && (children.size() == 2
-                || context.getResources().getConfiguration().screenWidthDp >= 480);
-    if (useRow) {
-      LinearLayout row = new LinearLayout(context);
-      row.setOrientation(LinearLayout.HORIZONTAL);
-      row.setBaselineAligned(false);
+    if (views.size().fitsTabs(children.size())) {
+      LinearLayout row = CellRow.create(context);
       for (int i = 0; i < children.size(); i++) {
         LocalData.Child child = children.get(i);
         boolean active = child.id.equals(selected.id);
@@ -202,9 +230,7 @@ final class ProfileScreens {
                   selectedParentChildId = child.id;
                   host.render();
                 });
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1f);
-        if (i < children.size() - 1) params.setMarginEnd(views.dp(8));
-        row.addView(tab, params);
+        CellRow.place(row, tab, -2, views.dp(8));
       }
       views.add(content, row, 12);
     } else {
@@ -224,13 +250,7 @@ final class ProfileScreens {
   }
 
   private void renderChildHeader(LinearLayout card, LocalData.Child child) {
-    ImageView avatar = child.avatar == null ? null : views.picture(Avatars.path(child.avatar));
-    if (avatar == null) {
-      avatar = new ImageView(context);
-      avatar.setImageResource(R.drawable.symbol_child);
-      avatar.setScaleType(ImageView.ScaleType.FIT_CENTER);
-      avatar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    }
+    ImageView avatar = views.avatarPicture(Avatars.path(child.avatar));
     LinearLayout header = new LinearLayout(context);
     header.setOrientation(LinearLayout.HORIZONTAL);
     header.setGravity(Gravity.CENTER_VERTICAL);
@@ -263,16 +283,14 @@ final class ProfileScreens {
   }
 
   void renderAvatarPicker(LinearLayout content) {
-    views.heading(content, context.getString(R.string.choose_avatar), 38);
+    views.title(content, context.getString(R.string.choose_avatar), 38);
     LocalData.Child current = host.selectedChild();
-    int columns = views.wideScreen() ? 4 : 3;
+    int columns = views.size().wide() ? 4 : 3;
     int gap = views.dp(12);
     LinearLayout row = null;
     for (int i = 0; i < Avatars.ALL.size(); i++) {
       if (i % columns == 0) {
-        row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setBaselineAligned(false);
+        row = CellRow.create(context);
         views.add(content, row, 12);
       }
       Avatars.Avatar avatar = Avatars.ALL.get(i);
@@ -310,9 +328,7 @@ final class ProfileScreens {
       caption.setGravity(Gravity.CENTER);
       caption.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
       tile.addView(caption, new LinearLayout.LayoutParams(-1, -2));
-      LinearLayout.LayoutParams tileParams = new LinearLayout.LayoutParams(0, -1, 1f);
-      if (i % columns != columns - 1) tileParams.setMarginEnd(gap);
-      row.addView(tile, tileParams);
+      CellRow.place(row, tile, -1, gap);
     }
     views.button(
         content, context.getString(R.string.back), 20, false, () -> host.show(Screen.CATALOGUE));
