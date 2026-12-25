@@ -6,6 +6,9 @@ status: accepted
 
 Layout changes are checked first on the computer, by JVM screenshot tests, and only then on an emulator or the family tablet. [Roborazzi](https://github.com/takahirom/roborazzi) `1.79.0` captures the screens and compares them with golden images. [Robolectric](https://robolectric.org) `4.18.1` runs the real `MainActivity` on the JVM against Android 15 (SDK 35, `android-all-instrumented` `15-robolectric-14663667-2-i7`), with native graphics. JUnit is `4.13.2`. All three are test-only dependencies, so the APKs don't change. [Issue #54](https://github.com/hershalpandya/AppForKids/issues/54)
 
+[ADR 0017](0017-keep-goldens-and-recordings-out-of-git.md) amends where the golden images are
+stored: they are to move out of git.
+
 ## Why Roborazzi on Robolectric
 
 - The app builds its screens in Java inside `MainActivity`, not in XML layouts. Robolectric launches that activity and the tests reach each state through the same taps and typed text a parent or child would use: the parent check, adding a profile, filters, a round, the results. Paparazzi renders isolated views or layouts, so it would need the screens split out of the activity first.
