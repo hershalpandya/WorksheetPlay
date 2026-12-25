@@ -176,7 +176,9 @@ class Take:
 def takes(folder: Path, language: SpeechLanguage) -> dict[str, Take]:
     """A review folder's clips with the hearings of exactly those recordings."""
     review = read_json(folder / "review.json")
-    hearings = [read_json(folder / name) if (folder / name).exists() else {} for name in HEARINGS]
+    hearings: list[dict[str, Any]] = [
+        read_json(folder / name) if (folder / name).exists() else {} for name in HEARINGS
+    ]
     found = {}
     for key, entry in review.items():
         digest = hashlib.sha256((folder / f"{key}.mp3").read_bytes()).hexdigest()
