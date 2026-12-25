@@ -110,7 +110,7 @@ final class ProfileScreens {
           null,
           null);
       tile.setCompoundDrawablePadding(views.dp(8));
-      tile.setPadding(views.dp(10), views.dp(16), views.dp(10), views.dp(12 + Look.DEPTH));
+      tile.setPadding(views.dp(10), views.dp(24), views.dp(10), views.dp(12 + Look.DEPTH));
       tiles.add(tile);
     }
     // Fewer columns, then smaller words, until no name has to break inside a word.
