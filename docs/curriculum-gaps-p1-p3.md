@@ -122,7 +122,7 @@ Accessed on 25 December 2026.
 - **[MA]** FWB, _Référentiel de mathématiques, tronc commun_.
   <https://ifpc.cfwb.be/v5/documents/tc/refMATH.pdf>
 - **[FR]** FWB, _Référentiel de français et langues anciennes, tronc commun_.
-  <https://ifpc-fwb.be/v5/documents/tc/refFRALA.pdf>
+  <https://ifpc.cfwb.be/v5/documents/tc/refFRALA.pdf>
 - **[SC]** FWB, _Référentiel de sciences, tronc commun_.
   <https://ifpc.cfwb.be/v5/documents/tc/refSCIENCES.pdf>
 - **[HG]** FWB, _Référentiel de formation historique, géographique, économique et sociale, tronc
