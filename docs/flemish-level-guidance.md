@@ -1,4 +1,4 @@
-# Flemish Dutch level guidance for Kleine Stapjes (Leerjaar 1–6)
+# Flemish Dutch level guidance (Leerjaar 1–6)
 
 Notes for writing in-app Flemish Dutch (instructions, prompts, feedback, retry hints) at the right
 level for Flemish primary pupils, and for checking a game's grade fit. Each claim links to its

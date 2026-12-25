@@ -15,7 +15,11 @@ DETAILED_WALKS = {"petits-pas"}
 class SmokePlanTest(unittest.TestCase):
     def test_each_packaged_app_names_bundled_starters_and_an_empty_year(self) -> None:
         for app in registry().apps:
-            if app.id in DETAILED_WALKS or not (app.folder / "starter-approvals.json").is_file():
+            if (
+                app.id in DETAILED_WALKS
+                or app.test_only
+                or not (app.folder / "starter-approvals.json").is_file()
+            ):
                 continue
             with self.subTest(app=app.id):
                 plan = json.loads((app.folder / "smoke-test.json").read_text(encoding="utf-8"))

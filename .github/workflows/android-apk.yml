@@ -257,7 +257,7 @@ jobs:
           bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:lintDebug :app:lintRelease 2>&1 \
             | tee build/ci/gradle-lint.log
 
-      # Only this branch's fingerprint file decides. It also runs the other apps' smoke tests.
+      # Only this branch's fingerprint file decides. It also runs the test app's smoke tests.
       - name: Compare every screen with its fingerprint
         id: verify
         run: |
@@ -300,8 +300,9 @@ jobs:
           archive: false
           retention-days: 30
 
-      - name: Build the coverage APK with the bundled catalogue
-        run: bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:assemblePetitsPasCoverage
+      # proefApp is the testOnly Dutch app: building it proves another language needs no Java.
+      - name: Build the coverage APK with the bundled catalogue, and the test app
+        run: bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:assemblePetitsPasCoverage :app:assembleProefAppDebug
 
       # Without the starters variable: the screenshots above see two fixtures, this the whole
       # catalogue of each app (every form of every question at the tablet's size). A --tests
@@ -309,7 +310,7 @@ jobs:
       - name: Check every form of every bundled game fits the tablet
         run: |
           set -o pipefail
-          bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:testPetitsPasDebugUnitTest --tests '*GameFormsLayoutTest' :app:testKleineStapjesDebugUnitTest --tests '*GameFormsLayoutTest' :app:testLittleStepsDebugUnitTest --tests '*GameFormsLayoutTest' 2>&1 \
+          bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:testPetitsPasDebugUnitTest --tests '*GameFormsLayoutTest' :app:testProefAppDebugUnitTest --tests '*GameFormsLayoutTest' 2>&1 \
             | tee build/ci/gradle-game-forms.log
 
       - name: Upload test reports

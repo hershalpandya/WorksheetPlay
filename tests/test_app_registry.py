@@ -46,7 +46,7 @@ class AppRegistryTest(unittest.TestCase):
         self.assertEqual(apps.find_apps("Petit"), [])
         self.assertEqual(
             [app.id for app in apps.drafting_apps()],
-            ["petits-pas", "kleine-stapjes", "little-steps"],
+            ["petits-pas", "proef-app"],
         )
         route = apps.route("petits-pas", "fr")
         self.assertIsNotNone(route)
@@ -90,14 +90,33 @@ class AppRegistryTest(unittest.TestCase):
         self.assertIn("app_name", expected)
         built = [app for app in registry().apps if app.folder.is_dir()]
         self.assertIn("petits-pas", [app.id for app in built])
-        self.assertIn("kleine-stapjes", [app.id for app in built])
-        self.assertIn("little-steps", [app.id for app in built])
+        self.assertIn("proef-app", [app.id for app in built])
         for app in built:
             with self.subTest(app=app.id):
                 self.assertEqual(names(app.folder), expected)
                 self.assertTrue((app.assets / "games/catalogue.json").is_file())
                 preview = APP_SOURCES / f"{app.flavor}Debug"
                 self.assertEqual(names(preview), {"app_name"}, "preview needs its own name")
+
+    def test_only_the_test_app_is_test_only(self) -> None:
+        self.assertEqual([app.id for app in registry().apps if app.test_only], ["proef-app"])
+        # Petits Pas's JSON must not gain a field: it is part of what intake reports.
+        self.assertNotIn("testOnly", registry().app("petits-pas").to_json())
+        self.assertIs(registry().app("proef-app").to_json()["testOnly"], True)
+
+    def test_test_only_is_a_boolean_that_petits_pas_cannot_set(self) -> None:
+        original = REGISTRY.read_text(encoding="utf-8")
+        for index, value, message in (
+            (0, True, "cannot be testOnly"),
+            (1, "yes", "true or false"),
+        ):
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as directory:
+                data = json.loads(original)
+                data["apps"][index]["testOnly"] = value
+                path = Path(directory) / "registry.json"
+                path.write_text(json.dumps(data), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, message):
+                    load_registry(path)
 
     def test_built_apps_are_those_with_a_flavor_source_folder(self) -> None:
         self.assertEqual(
@@ -106,9 +125,9 @@ class AppRegistryTest(unittest.TestCase):
         )
 
     def test_flavor_and_folder_follow_the_app_id(self) -> None:
-        app = registry().app("kleine-stapjes")
-        self.assertEqual(app.flavor, "kleineStapjes")
-        self.assertEqual(app.folder, APP_SOURCES / "kleineStapjes")
+        app = registry().app("proef-app")
+        self.assertEqual(app.flavor, "proefApp")
+        self.assertEqual(app.folder, APP_SOURCES / "proefApp")
         self.assertEqual(app.preview_application_id, app.application_id + ".preview")
 
     def test_gradle_names_match_the_build(self) -> None:
@@ -119,7 +138,7 @@ class AppRegistryTest(unittest.TestCase):
             app.apk(Path("build"), "release"),
             Path("build/outputs/apk/petitsPas/release/app-petitsPas-release.apk"),
         )
-        self.assertEqual(registry().app("little-steps").gradle_variant("debug"), "LittleStepsDebug")
+        self.assertEqual(registry().app("proef-app").gradle_variant("debug"), "ProefAppDebug")
         # build.gradle derives the same flavor names with its own one-line rule.
         gradle = (REPO / "app/build.gradle").read_text(encoding="utf-8")
         rule = "id.replaceAll(/-([a-z])/) { all, letter -> letter.toUpperCase() }"

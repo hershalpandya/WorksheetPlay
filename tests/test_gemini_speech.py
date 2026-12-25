@@ -30,7 +30,7 @@ from speech_engine import Heard  # noqa: E402
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 MP3_FRAME = bytes.fromhex("fff364c4") + bytes(140)
 FR = languages.speech_for_app("petits-pas")
-NL = languages.speech_for_app("kleine-stapjes")
+NL = languages.speech_for_app("proef-app")
 
 
 class RequestPacingTest(unittest.TestCase):

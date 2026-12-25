@@ -39,6 +39,9 @@ APP_FIELDS = (
     "grades",
     "draftGrades",
 )
+# Optional: true for an app only the tests use. It is built and checked, never published, and
+# needs no read-aloud recordings.
+TEST_ONLY = "testOnly"
 ROUTE_FIELDS = ("sourceLanguage", "app", "enabled", "requiresAdaptation", "reviewRequirements")
 
 
@@ -70,6 +73,7 @@ class AppProfile:
     school_system: str
     grades: tuple[str, ...]
     draft_grades: tuple[str, ...]
+    test_only: bool = False
 
     @property
     def language(self) -> str:
@@ -131,6 +135,7 @@ class AppProfile:
             "schoolSystem": self.school_system,
             "grades": list(self.grades),
             "draftGrades": list(self.draft_grades),
+            **({TEST_ONLY: True} if self.test_only else {}),
         }
 
 
@@ -201,7 +206,11 @@ def _exact_fields(value: object, names: Iterable[str], what: str) -> dict[str, A
 
 
 def _parse_app(value: object) -> AppProfile:
-    raw = _exact_fields(value, APP_FIELDS, "app profile")
+    optional = {TEST_ONLY} if isinstance(value, dict) and TEST_ONLY in value else set()
+    raw = _exact_fields(value, {*APP_FIELDS, *optional}, "app profile")
+    test_only = raw.get(TEST_ONLY, False)
+    if not isinstance(test_only, bool):
+        raise ValueError("testOnly must be true or false")
     for key in ("id", "name", "applicationId", "locale", "schoolSystem"):
         if not isinstance(raw[key], str) or not raw[key].strip():
             raise ValueError(f"Invalid app {key}")
@@ -217,7 +226,7 @@ def _parse_app(value: object) -> AppProfile:
     if not set(draft_grades) <= set(grades):
         raise ValueError(f"Invalid draft grades for {app_id}")
     return AppProfile(
-        app_id, raw["name"], package, locale, raw["schoolSystem"], grades, draft_grades
+        app_id, raw["name"], package, locale, raw["schoolSystem"], grades, draft_grades, test_only
     )
 
 
@@ -263,6 +272,8 @@ def load_registry(path: Path = REGISTRY) -> Registry:
     if native != set(apps):
         raise ValueError("Every app needs a route")
     petits_pas = apps.get(PETITS_PAS)
+    if petits_pas is not None and petits_pas.test_only:
+        raise ValueError("Petits Pas is shipped, so it cannot be testOnly")
     if petits_pas is None or any(
         petits_pas.to_json()[key] != value for key, value in PETITS_PAS_IDENTITY.items()
     ):

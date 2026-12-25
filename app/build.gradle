@@ -79,12 +79,12 @@ def buildTypeNames = ['debug', 'release', 'coverage']
 def releaseSelection = providers.gradleProperty('appforkidsReleaseSelection')
 def pythonCommand = System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3'
 // Keep shipped apps on the checked path even if a starter approvals file goes missing.
-def shippedApps = ['petits-pas', 'kleine-stapjes', 'little-steps']
+def shippedApps = ['petits-pas']
 // The JVM unit and screenshot tests drive the French Petits Pas screens and have one set of
-// screenshot fingerprints, so they run only for these apps. Every other shipped app runs just
-// ShippedAppSmokeTest (its generated profile, app name and bundled catalogue) and, in Debug,
-// GameFormsLayoutTest, wired into renderScreenshots; its strings are also checked by the Python
-// tests and its own lint.
+// screenshot fingerprints, so they run only for these apps. Every other shipped app, and every
+// testOnly app (never published), runs just ShippedAppSmokeTest (its generated profile, first
+// screen and bundled catalogue) and, in Debug, GameFormsLayoutTest, wired into renderScreenshots;
+// its strings are also checked by the Python tests and its own lint.
 def jvmTestedApps = ['petits-pas']
 
 // The looks' and games' pictures, drawn with scripts/game_art.py and approved by the parent.
@@ -136,7 +136,8 @@ builtApps.each { app ->
     def catalogue = layout.buildDirectory.dir("generated/approved-release-assets/${flavor}")
     def audio = file("src/${flavor}/assets/audio")
     def stagedAudio = layout.buildDirectory.dir("generated/approved-audio-assets/${flavor}")
-    def packaged = app.id in shippedApps || file("src/${flavor}/starter-approvals.json").isFile()
+    def packaged = app.id in shippedApps || app.testOnly
+            || file("src/${flavor}/starter-approvals.json").isFile()
     def generateProfile = tasks.register("generate${name}AppProfile", Exec) {
         inputs.files(appRegistryFile, rootProject.file('scripts/app_registry.py'))
         inputs.file(file("src/${flavor}/vocabulary-digests.json"))
@@ -386,11 +387,11 @@ androidComponents {
     }
 }
 
-// Other shipped apps run only the flavor-agnostic tests, never the French screen tests: the smoke
-// test (Debug and Coverage) and, in Debug, GameFormsLayoutTest, which plays every form of every
-// bundled game of the app at the tablet's size.
+// Other shipped and testOnly apps run only the flavor-agnostic tests, never the French screen tests:
+// the smoke test (Debug and Coverage) and, in Debug, GameFormsLayoutTest, which plays every form of
+// every bundled game of the app at the tablet's size.
 def smokeOnlyFlavors = appStaging.findAll { flavor, staged ->
-    staged.app.id in shippedApps && !(staged.app.id in jvmTestedApps)
+    (staged.app.id in shippedApps || staged.app.testOnly) && !(staged.app.id in jvmTestedApps)
 }.keySet()
 smokeOnlyFlavors.each { flavor ->
     ['Debug', 'Coverage'].each { buildType ->
@@ -412,7 +413,7 @@ tasks.matching { it.name in screenshotTests }.configureEach {
     outputs.upToDateWhen { false }
     outputs.doNotCacheIf('it renders the screenshots') { true }
 }
-// Every JVM-tested app's screenshots, and the smoke and game-forms tests of the other shipped apps.
+// Every JVM-tested app's screenshots, and the smoke and game-forms tests of the other apps above.
 tasks.register('renderScreenshots') {
     dependsOn screenshotTests
     dependsOn smokeOnlyFlavors.collectMany { flavor ->

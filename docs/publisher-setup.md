@@ -16,9 +16,7 @@ keys. All values here are examples.
   "email": "privacy@example.org",
   "privacy_policy_url": "https://example.org/privacy-policy.html",
   "app_names": {
-    "petits-pas": "Jeux du quartier",
-    "kleine-stapjes": "Spelletjes in de buurt",
-    "little-steps": "Neighbourhood Games"
+    "petits-pas": "Jeux du quartier"
   }
 }
 ```
@@ -43,7 +41,7 @@ gh secret set APPFORKIDS_PRIVACY_POLICY_TEMPLATE < "$publisher_dir/privacy-polic
 The policy draft is your full HTML page. Write your own disclosures and use
 optional placeholders for display values. Use `__PRIVACY_PUBLISHER__` and
 `__PRIVACY_EMAIL__` in text, `mailto:__PRIVACY_EMAIL_URI__` for the email link,
-and app ID placeholders such as `__APP_LITTLE_STEPS__` for names. Add language
+and app ID placeholders such as `__APP_PETITS_PAS__` for names. Add language
 anchors such as `en`, `fr` and `nl` if you offer translated sections. The upload
 contains rendered, public HTML. Review it before deploying.
 

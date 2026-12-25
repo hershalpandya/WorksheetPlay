@@ -14,7 +14,7 @@ showed the points only after a try.
 
 1. **A `PlaySession` is the only writer of saved places and results.** It holds one child's play of
    one game: the round, its play time and the question being reviewed. Every screen reports the
-   child's move to it, whatever the mechanic, and never saves the round itself. All three apps
+   child's move to it, whatever the mechanic, and never saves the round itself. Every app
    share it.
 2. **A game finishes on its last answer.** The session saves the result as soon as the round is
    complete, keeping the best score as [ADR 0007](0007-score-first-tries-keep-the-best.md) says, and

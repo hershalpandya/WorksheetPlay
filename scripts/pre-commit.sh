@@ -102,7 +102,10 @@ while IFS= read -r -d '' path; do
         app/src/*/*)
           dir=$(src_dir_of "$path")
           if flavor=$(flavor_from_dir "$dir"); then
-            if [[ ${#touched_flavors[@]} -eq 0 ]] || ! contains "$flavor" "${touched_flavors[@]}"; then
+            # A removed app has no tasks left to run: check the shared build instead.
+            if [[ ! -d app/src/$flavor ]]; then
+              shared_android_lint=1
+            elif [[ ${#touched_flavors[@]} -eq 0 ]] || ! contains "$flavor" "${touched_flavors[@]}"; then
               touched_flavors+=("$flavor")
             fi
           else
@@ -119,7 +122,7 @@ while IFS= read -r -d '' path; do
   case "$path" in
     app/src/*/assets/audio/* | app/src/*/heard-clips.json)
       dir=$(src_dir_of "$path")
-      if flavor=$(flavor_from_dir "$dir"); then
+      if flavor=$(flavor_from_dir "$dir") && [[ -d app/src/$flavor ]]; then
         app_id=$(app_id_from_flavor "$flavor")
         if [[ ${#audio_apps[@]} -eq 0 ]] || ! contains "$app_id" "${audio_apps[@]}"; then
           audio_apps+=("$app_id")
