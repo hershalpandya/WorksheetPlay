@@ -18,7 +18,6 @@ buildscript {
 plugins {
     id 'com.android.application' version '9.5.3'
     id 'jacoco'
-    id 'io.github.takahirom.roborazzi' version '1.82.0'
 }
 
 def jacocoVersion = '0.8.16'
@@ -81,10 +80,10 @@ def releaseSelection = providers.gradleProperty('appforkidsReleaseSelection')
 def pythonCommand = System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3'
 // Keep shipped apps on the checked path even if a starter approvals file goes missing.
 def shippedApps = ['petits-pas', 'kleine-stapjes', 'little-steps']
-// The JVM unit and screenshot tests drive the French Petits Pas screens and compare them with one
-// set of goldens, so they run only for these apps. Every other shipped app runs just
+// The JVM unit and screenshot tests drive the French Petits Pas screens and have one set of
+// screenshot fingerprints, so they run only for these apps. Every other shipped app runs just
 // ShippedAppSmokeTest (its generated profile, app name and bundled catalogue) and, in Debug,
-// GameFormsLayoutTest, wired into verifyRoborazzi*; its strings are also checked by the Python
+// GameFormsLayoutTest, wired into renderScreenshots; its strings are also checked by the Python
 // tests and its own lint.
 def jvmTestedApps = ['petits-pas']
 
@@ -327,7 +326,8 @@ android {
             // Robolectric loads the merged resources and assets of the variant under test.
             includeAndroidResources = true
             all {
-                // See docs/adr/0003-jvm-screenshot-tests.md.
+                // See docs/adr/0003-jvm-screenshot-tests.md. Without this, Roborazzi saves no picture.
+                systemProperty 'roborazzi.test.record', 'true'
                 systemProperty 'robolectric.pixelCopyRenderMode', 'hardware'
                 systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2'
                 systemProperty 'robolectric.dependency.repo.id', 'google-maven-central-mirror'
@@ -371,10 +371,6 @@ dependencies {
     }
 }
 
-roborazzi {
-    outputDir = file('src/test/screenshots')
-}
-
 // AGP 9 creates unit tests only for testBuildType (coverage, which behaves like a release).
 // The worksheet preview exists only in debug, so its screenshot test needs debug unit tests too.
 androidComponents {
@@ -405,19 +401,27 @@ smokeOnlyFlavors.each { flavor ->
     }
 }
 
-// Whole-project commands run every JVM-tested app's variant (and the smoke and game-forms tests of
-// the other shipped apps); lint runs every built app's.
-['Debug', 'Coverage'].each { buildType ->
-    ['verifyRoborazzi', 'recordRoborazzi'].each { action ->
-        tasks.register("${action}${buildType}") {
-            dependsOn appStaging.findAll { flavor, staged -> staged.app.id in jvmTestedApps }
-                .keySet().collect { "${action}${it.capitalize()}${buildType}" }
-            if (action == 'verifyRoborazzi') {
-                dependsOn smokeOnlyFlavors.collect { "test${it.capitalize()}${buildType}UnitTest" }
-            }
-        }
+// The screenshot tests draw their pictures into build/outputs/screenshot-parts/<task>/, which
+// scripts/screenshots.py empties before it runs renderScreenshots, then gathers. They always run
+// again: an up-to-date or cached result would leave those folders empty.
+def unitTestsOf = { flavors ->
+    flavors.collectMany { flavor ->
+        ['Debug', 'Coverage'].collect { "test${flavor.capitalize()}${it}UnitTest".toString() }
     }
 }
+def screenshotTests = unitTestsOf(
+    appStaging.findAll { flavor, staged -> staged.app.id in jvmTestedApps }.keySet())
+tasks.matching { it.name in screenshotTests }.configureEach {
+    systemProperty 'appforkids.screenshots', "build/outputs/screenshot-parts/${name}/"
+    outputs.upToDateWhen { false }
+    outputs.doNotCacheIf('it renders the screenshots') { true }
+}
+// Every JVM-tested app's screenshots, and the smoke and game-forms tests of the other shipped apps.
+tasks.register('renderScreenshots') {
+    dependsOn screenshotTests
+    dependsOn unitTestsOf(smokeOnlyFlavors)
+}
+// Lint runs every built app's variant.
 ['Debug', 'Release'].each { buildType ->
     tasks.register("lint${buildType}") {
         dependsOn appStaging.keySet().collect { "lint${it.capitalize()}${buildType}" }

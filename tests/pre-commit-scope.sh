@@ -25,6 +25,7 @@ mkdir -p \
   app/src/main/diagrams \
   app/src/petitsPas/assets/games \
   app/src/petitsPas/assets/audio \
+  app/src/test \
   app/src/petitsPasDebug/res/values \
   app/src/kleineStapjes/res/values \
   app/src/kleineStapjes/assets/audio \
@@ -50,6 +51,7 @@ touch \
   app/src/petitsPas/starter-approvals.json \
   app/src/petitsPas/vocabulary-digests.json \
   app/src/petitsPas/assets/audio/clip.mp3 \
+  app/src/test/screenshot-fingerprints.txt \
   app/src/petitsPasDebug/res/values/strings.xml \
   app/src/kleineStapjes/res/values/strings.xml \
   app/src/kleineStapjes/assets/audio/clip.mp3 \
@@ -94,6 +96,12 @@ reset_index
 echo change >> .agents/skills/testing/SKILL.md
 git add .agents/skills/testing/SKILL.md
 assert_plan "skills-only" ""
+reset_index
+
+# Re-recorded fingerprints alone add no local check; pull request CI renders every screen.
+echo change >> app/src/test/screenshot-fingerprints.txt
+git add app/src/test/screenshot-fingerprints.txt
+assert_plan "screenshot-fingerprints" ""
 reset_index
 
 # Python-only commit runs lint:python, typecheck, and test:fast only.
