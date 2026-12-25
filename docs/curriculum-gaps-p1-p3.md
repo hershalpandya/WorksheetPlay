@@ -51,7 +51,8 @@ Smaller gaps, or topics a child meets every day at school:
 - **Living and buying together**, P1–P3: needs and shared things (P1), local shops, services and jobs
   (P2), goods or services, needs or wants, advertising (P3) ([[HG]](#sources) p. 114–115, 117–118,
   120–121).
-- **Town and countryside**, P2–P3: what each place is for ([[HG]](#sources) p. 80, 83).
+- **Landscapes**, P1–P3: the season in a picture, what people do in a place (P1), town and countryside
+  (P2–P3) ([[HG]](#sources) p. 78, 80, 83).
 
 ## What the app covers
 
@@ -107,9 +108,9 @@ with school and home:
 
 ## How this was checked
 
-- The P1–P3 attendus of the four référentiels were read, except the P3 pages on writing and speaking
-  skills after p. 84 of the French one. Languages, arts, sport, technology and philosophy have
-  their own référentiels and were left out.
+- The P1–P3 pages of the four référentiels were read for topics that fit a game, not copied out
+  attendu by attendu, so a small one may be missing. The French pages after p. 84 were not read.
+  Languages, arts, sport, technology and philosophy have their own référentiels and were left out.
 - The questions of all 59 games were compared with the attendus. Alternative forms of the questions
   were searched by keyword, not read one by one.
 - No later change to the P1–P3 attendus was found. The June 2026 circular presents the référentiels
