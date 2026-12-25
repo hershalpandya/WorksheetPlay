@@ -101,6 +101,7 @@ game, and build and install a signed APK. It includes a practice run with a
 
 - [P1 counting workflow](docs/p1-worksheet-preview.md) and [P3 matching workflow](docs/p3-worksheet-preview.md) for game definitions and sample prompts.
 - [Game mechanics extension guide](docs/game-mechanics.md) for the portable format and how to add an interaction.
+- [Games missing from the P1–P3 curriculum](docs/curriculum-gaps-p1-p3.md) for which games to make next.
 - [Release policy](docs/release-policy.md) for SemVer tagging, release channels, and generated release notes.
 - [GitHub Actions](docs/parent-handoff.md#find-ci-results-and-diagnostic-files) for the tested starter and update APKs and failure diagnostics.
 
