@@ -120,7 +120,7 @@ while IFS= read -r -d '' path; do
   esac
 
   case "$path" in
-    app/src/*/assets/audio/* | app/src/*/heard-clips.json)
+    app/src/*/assets/audio/* | app/src/*/audio-bundles.json | app/src/*/heard-clips.json)
       dir=$(src_dir_of "$path")
       if flavor=$(flavor_from_dir "$dir") && [[ -d app/src/$flavor ]]; then
         app_id=$(app_id_from_flavor "$flavor")
@@ -186,6 +186,8 @@ fi
 
 if [[ ${#audio_apps[@]} -gt 0 ]]; then
   for app_id in "${audio_apps[@]}"; do
+    # Refuses a manifest whose recordings are not pushed, and names the command for missing ones.
+    run_cmd uv run --locked python scripts/audio_bundles.py check --app "$app_id"
     run_cmd uv run --locked python scripts/read_aloud.py check --app "$app_id"
   done
 fi

@@ -455,7 +455,7 @@
         };
 
         code("try-app", [
-          `Build the bundled Petits Pas preview with ${gradle} :app:assemblePetitsPasDebug. Install the APK from app/build/outputs/apk/petitsPas/debug/ on ${emulator} and open it. Tell me how to find « Les étoiles à compter » in P1.`,
+          `Download the recordings with ${python} scripts/audio_bundles.py pull --app petits-pas, then build the bundled Petits Pas preview with ${gradle} :app:assemblePetitsPasDebug. Install the APK from app/build/outputs/apk/petitsPas/debug/ on ${emulator} and open it. Tell me how to find « Les étoiles à compter » in P1.`,
           toolPaths,
         ]);
         code("create-app", [

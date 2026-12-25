@@ -51,7 +51,8 @@ the tiers take:
 | **Orchestrator** | Scope, the teaching sequence and split across parts, settling unsupported claims and review findings, the shared files, recording approvals, the merge                       |
 
 - **Parallel by game.** Drafts and content reviews of separate games run in parallel. The files games
-  share (catalogue, audio and art manifests, `starter-approvals.json`) have one writer: you.
+  share (catalogue, audio and art manifests, `audio-bundles.json`, `starter-approvals.json`) have one
+  writer: you.
 - **One at a time.** Emulator tasks take turns on the device lock. Tasks that call Gemini run one
   after another, each briefed with the budget left under the run's cap and reporting what it spent.
 - **Independent reviews.** Each reviewer is a fresh subagent that did not write or make what it
@@ -226,6 +227,12 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    `starter-approvals.json`. Verify with
    `python3 scripts/release.py package-catalogue --app "$app_id" --with-media "$output"`. Keep the
    prior private revisions and approval snapshots.
+   Then, before the PR opens, upload the new recordings with
+   `python3 scripts/audio_bundles.py push --app "$app_id"` and commit the `audio-bundles.json` it
+   updates with the audio manifest: the MP3s are not in git, so CI and every other checkout get them
+   only from [that release](../../../docs/read-aloud.md#where-the-recordings-live). Push again after
+   a later retake, before pushing the commit. A published bundle is never deleted, so push only
+   reviewed clips.
 2. **Checklists.** Run sections 1 to 5 of the
    [pre-publication checklist](../../../docs/pre-publication-checklist.md), with its
    [maths](../../../docs/pre-publication-checklist-maths.md) or

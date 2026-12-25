@@ -1,0 +1,23 @@
+name: Fetch the recordings
+description: >-
+  Download the read-aloud recordings git names in app/src/<flavor>/audio-bundles.json
+  (docs/adr/0017). Run it after checkout and Python, before anything reads a clip. The release is
+  public, so it needs no token.
+
+runs:
+  using: composite
+  steps:
+    # pull checks every cached bundle's SHA-256 against the lock, so a stale or altered cache
+    # only costs a download.
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/appforkids/recordings
+        key: recordings-${{ runner.os }}-${{ hashFiles('app/src/*/audio-bundles.json') }}
+        restore-keys: recordings-${{ runner.os }}-
+    - name: Download what the cache lacks and unpack the clips
+      shell: bash
+      # Windows has only « python » for the version the job installed.
+      run: |
+        python=python3
+        if [[ $RUNNER_OS == Windows ]]; then python=python; fi
+        "$python" scripts/audio_bundles.py pull

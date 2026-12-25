@@ -26,6 +26,15 @@ Research for Android Gradle plugin 9.5.3, Gradle 9.9.2, JaCoCo 0.8.16 and Java 1
 - JaCoCo keeps execution data in memory and Android stops processes without a JVM shutdown, so `jacoco-agent.properties` disables the automatic dump. A coverage-only `CoverageDumpReceiver` writes the data on request, and `scripts/app_coverage.py` saves it before every force-stop or data clear in the test scripts. The denominator is every class in `be.hershalpandya.appforkids` except generated `BuildConfig`/`R` classes and the receiver itself; preview-only (`BuildConfig.PREVIEW`) branches count as uncovered.
 - Installed-app suites (review regressions and the starter smoke test) each start from cleared data and run in an order shuffled by `scripts/installed_suites.py`. CI seeds it with the run number and logs the order, so a failure caused by the order can be replayed. The signed-release job checks worksheet preview and release isolation, then plays one game in the signed starter to create the saved progress required by the in-place update check. Both emulator jobs log elapsed suite times.
 
+## Recordings
+
+The MP3s are not in git. `scripts/audio_bundles.py` keeps them in the `recordings` release and a
+lock file in git names each bundle's SHA-256
+([where the recordings live](read-aloud.md#where-the-recordings-live)). A build fails when a clip of
+the manifest is missing or differs, and names the `pull` command. The commit hook and CI's `pull`
+also fail when the lock does not list the clips, so a forgotten `push` cannot merge. CI caches the
+bundles and watches the release's limit of 1,000 files.
+
 ## Screenshot tests
 
 JVM screenshot tests check every screen's layout before an emulator or the tablet sees it. See [ADR 0003](adr/0003-jvm-screenshot-tests.md) for the tool, what it covers and what only a device can show. Other shipped apps and the test app `proef-app` run only `ShippedAppSmokeTest` (generated profile, app name, bundled catalogue, first screen) and, in Debug, `GameFormsLayoutTest` (every form of every bundled game at the tablet size).

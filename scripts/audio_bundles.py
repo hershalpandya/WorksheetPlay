@@ -8,6 +8,10 @@ assets/audio/ on each computer, ignored by git. See docs/adr/0017.
   pull    download the bundles this computer lacks and unpack them into assets/audio/
   push    pack the clips, upload the bundles the release lacks and update the lock file
   check   without a network: the clips on disk are exactly those of the manifest and the lock
+  count   with `gh`: how many files the release holds, warning when it is nearly full
+
+pull and check take every app unless --app or APPFORKIDS_APP names one. An app without
+recordings needs no lock file.
 
 Bundles are downloaded once per computer, into $APPFORKIDS_RECORDINGS_DIR (default
 ~/.cache/appforkids/recordings). Downloading needs no token; push uploads with `gh`.
@@ -70,7 +74,8 @@ Runner = Callable[..., "subprocess.CompletedProcess[str]"]
 
 
 def command(name: str, app: AppProfile) -> str:
-    return f"python3 scripts/audio_bundles.py {name} --app {app.id}"
+    python = "python" if sys.platform == "win32" else "python3"
+    return f"{python} scripts/audio_bundles.py {name} --app {app.id}"
 
 
 def cache_folder() -> Path:
@@ -299,12 +304,23 @@ def entries(packed: Mapping[str, bytes]) -> dict[str, Entry]:
     return {name: Entry(sha256(data), len(data)) for name, data in packed.items()}
 
 
-def check(app: AppProfile) -> int:
-    """Raise unless the clips match the manifest and the lock; return how many there are."""
+def has_no_recordings(app: AppProfile) -> bool:
+    """Whether there is nothing to lock: no lock file, no manifest clip and no MP3."""
+    return not lock_path(app).is_file() and not approved_clips(app) and not files_on_disk(app)
+
+
+def check(app: AppProfile, *, unpushed_ok: bool = False) -> int:
+    """Raise unless the clips match the manifest and the lock; return how many there are.
+
+    With unpushed_ok the lock must exist but may be behind: a build may use recordings that are
+    not uploaded yet.
+    """
+    if has_no_recordings(app):
+        return 0
     lock = read_lock(app)
     packed = pack(app)
     current = entries(packed)
-    if current != lock.bundles:
+    if current != lock.bundles and not unpushed_ok:
         differing = {name.split("--")[1] for name, _ in current.items() ^ lock.bundles.items()}
         raise BundleError(
             f"{lock_path(app)} is out of date for: {listed_keys(differing)}."
@@ -396,6 +412,9 @@ def set_aside(path: Path, in_bundles: set[str], app: AppProfile, cache: Path) ->
 
 def pull(app: AppProfile, cache: Path | None = None, base: str | None = None) -> None:
     """Download what is missing, make assets/audio/ match the manifest, then check it."""
+    if has_no_recordings(app):
+        print(f"{app.id} has no recordings")
+        return
     lock = read_lock(app)
     cache = cache or cache_folder()
     cache.mkdir(parents=True, exist_ok=True)
@@ -531,8 +550,31 @@ def verify_asset(name: str, asset: Asset | None, entry: Entry, base: str) -> Non
         download(base + name, entry)
 
 
+def warn_if_nearly_full(tag: str, files: int) -> None:
+    if files < RELEASE_WARNING:
+        return
+    # GitHub Actions shows such a line on the run's summary.
+    prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "WARNING: "
+    print(
+        f"{prefix}Release {tag} holds {files} of {RELEASE_LIMIT} files;"
+        " a second release will be needed (docs/adr/0017).",
+        file=sys.stderr,
+    )
+
+
+def count(release: GitHubRelease) -> None:
+    assets = release.assets()
+    if assets is None:
+        raise BundleError(f"There is no release {release.tag}")
+    print(f"Release {release.tag} holds {len(assets)} of {RELEASE_LIMIT} files")
+    warn_if_nearly_full(release.tag, len(assets))
+
+
 def push(app: AppProfile, release: GitHubRelease, cache: Path | None = None) -> None:
     """Upload the bundles the release lacks, verify them, and only then update the lock."""
+    if has_no_recordings(app):
+        print(f"{app.id} has no recordings")
+        return
     packed = pack(app)
     wanted = entries(packed)
     assets = release.assets()
@@ -547,12 +589,7 @@ def push(app: AppProfile, release: GitHubRelease, cache: Path | None = None) -> 
             f"Release {release.tag} would hold {total} files; the limit is {RELEASE_LIMIT}."
             " Add a second release (docs/adr/0017)."
         )
-    if total >= RELEASE_WARNING:
-        print(
-            f"WARNING: release {release.tag} holds {total} of {RELEASE_LIMIT} files;"
-            " a second release will be needed.",
-            file=sys.stderr,
-        )
+    warn_if_nearly_full(release.tag, total)
     cache = cache or cache_folder()
     cache.mkdir(parents=True, exist_ok=True)
     for name in missing:
@@ -581,18 +618,28 @@ def main(arguments: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("command", choices=("pull", "push", "check"))
-    parser.add_argument("--app", default=default_app_id(), help="registered app ID")
+    parser.add_argument("command", choices=("pull", "push", "check", "count"))
+    parser.add_argument("--app", help="registered app ID")
+    parser.add_argument(
+        "--unpushed-ok",
+        action="store_true",
+        help="check: accept recordings the lock does not list yet, as builds do",
+    )
     options = parser.parse_args(arguments)
     try:
-        app = registry().app(options.app)
-        if options.command == "pull":
-            pull(app)
-        elif options.command == "push":
-            push(app, GitHubRelease())
-        else:
-            count = check(app)
-            print(f"All {count} clips of {app.id} match the manifest and the lock")
+        if options.command == "count":
+            count(GitHubRelease())
+            return 0
+        named = options.app or os.environ.get("APPFORKIDS_APP")
+        if options.command == "push":
+            push(registry().app(named or default_app_id()), GitHubRelease())
+            return 0
+        for app in [registry().app(named)] if named else registry().built_apps():
+            if options.command == "pull":
+                pull(app)
+            else:
+                clips = check(app, unpushed_ok=options.unpushed_ok)
+                print(f"{app.id}: {clips} recordings match")
     except (BundleError, DataError, OSError, ValueError) as error:
         print(error, file=sys.stderr)
         return 1

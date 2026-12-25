@@ -50,7 +50,7 @@ class TempApp(AppProfile):
 
 
 def checkout(root: Path, clips: dict[str, bytes] = CLIPS, *, audio: bool = True) -> TempApp:
-    app = TempApp("petits-pas", "Petits Pas", "be.example", "fr-BE", "fwb", ("p1",), (), root)
+    app = TempApp("petits-pas", "Petits Pas", "be.example", "fr-BE", "fwb", ("p1",), (), root=root)
     games = app.assets / "games"
     games.mkdir(parents=True)
     (games / "catalogue.json").write_text('{"games": []}')
@@ -513,6 +513,38 @@ class CheckTest(BundleTestCase):
             path.unlink()
         self.assert_fails(r"missing: 5 (?s:.*)audio_bundles.py pull")
 
+    def test_unpushed_recording_passes_a_build_check_only(self) -> None:
+        write_manifest(self.app, CLIPS | {"new": b"just recorded"})
+        clip(self.app, "new").write_bytes(b"just recorded")
+        self.assert_fails("out of date")
+        self.assertEqual(len(CLIPS) + 1, audio_bundles.check(self.app, unpushed_ok=True))
+        clip(self.app, "new").unlink()
+        with self.assertRaisesRegex(BundleError, "missing: 1 .new.(?s:.*)pull"):
+            audio_bundles.check(self.app, unpushed_ok=True)
+
+    def test_recordings_without_a_lock_fail(self) -> None:
+        audio_bundles.lock_path(self.app).unlink()
+        for unpushed_ok in (False, True):
+            with self.assertRaisesRegex(BundleError, "is missing. Run: .*push --app petits-pas"):
+                audio_bundles.check(self.app, unpushed_ok=unpushed_ok)
+
+    def test_app_without_recordings_needs_no_lock(self) -> None:
+        app = checkout(self.temporary / "silent", {})
+        self.assertEqual(0, audio_bundles.check(app))
+        audio_bundles.pull(app, self.cache)
+        with self.server() as server:
+            release = FakeRelease(server)
+            audio_bundles.push(app, release, self.cache)
+        self.assertFalse(release.exists)
+        self.assertFalse(audio_bundles.lock_path(app).exists())
+        clip(app, "stray").write_bytes(b"x")
+        with self.assertRaisesRegex(BundleError, "is missing"):
+            audio_bundles.check(app)
+
+    def test_command_names_windows_python(self) -> None:
+        with patch.object(sys, "platform", "win32"):
+            self.assertTrue(audio_bundles.command("pull", self.app).startswith("python scripts/"))
+
     def test_stale_lock(self) -> None:
         (self.app.assets / "games/compter.json").write_text('{"id": "renamed"}')
         self.assert_fails("out of date for: 2 .compter, shared.(?s:.*)audio_bundles.py push")
@@ -572,6 +604,19 @@ class PushTest(BundleTestCase):
             with redirect_stderr(warning):
                 audio_bundles.push(self.app, release, self.cache)
         self.assertIn("901 of 1000", warning.getvalue())
+
+    def test_count_warns_when_nearly_full(self) -> None:
+        with self.server() as server:
+            release = FakeRelease(server)
+            with self.assertRaisesRegex(BundleError, "no release"):
+                audio_bundles.count(release)
+            release.exists = True
+            for files, warned in ((899, False), (900, True)):
+                release.listed = {str(i): Asset(1, "uploaded", None) for i in range(files)}
+                warning = io.StringIO()
+                with patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), redirect_stderr(warning):
+                    audio_bundles.count(release)
+                self.assertEqual(warned, warning.getvalue().startswith("::warning::Release"))
 
     def test_verify_asset(self) -> None:
         entry = Entry(digest(b"data"), 4)
@@ -643,8 +688,10 @@ class MainTest(BundleTestCase):
     def run_main(self, *arguments: str) -> tuple[int, str]:
         errors = io.StringIO()
         registry = patch.object(audio_bundles, "registry")
-        with registry as found, redirect_stderr(errors):
+        unnamed = patch.dict(os.environ, {"APPFORKIDS_APP": ""})
+        with unnamed, registry as found, redirect_stderr(errors):
             found.return_value.app.return_value = self.app
+            found.return_value.built_apps.return_value = [self.app]
             return audio_bundles.main(list(arguments)), errors.getvalue()
 
     def test_commands(self) -> None:
@@ -658,8 +705,9 @@ class MainTest(BundleTestCase):
                 patch.object(audio_bundles, "download_base", return_value=server.base),
                 patch.dict(os.environ, {"APPFORKIDS_RECORDINGS_DIR": str(self.cache)}),
             ):
-                for name in ("push", "pull", "check"):
+                for name in ("push", "pull", "check", "count"):
                     self.assertEqual((0, ""), self.run_main(name), name)
+                self.assertEqual((0, ""), self.run_main("check", "--app", "petits-pas"))
 
     def test_defaults(self) -> None:
         with patch.dict(os.environ, {"APPFORKIDS_RECORDINGS_DIR": ""}):

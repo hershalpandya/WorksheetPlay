@@ -49,11 +49,12 @@ touch \
   app/src/petitsPas/assets/classification-v1.json \
   app/src/petitsPas/starter-approvals.json \
   app/src/petitsPas/vocabulary-digests.json \
-  app/src/petitsPas/assets/audio/clip.mp3 \
+  app/src/petitsPas/assets/audio/manifest.json \
+  app/src/petitsPas/audio-bundles.json \
   app/src/test/screenshot-fingerprints.txt \
   app/src/petitsPasDebug/res/values/strings.xml \
   app/src/proefApp/res/values/strings.xml \
-  app/src/proefApp/assets/audio/clip.mp3 \
+  app/src/proefApp/assets/audio/manifest.json \
   app/src/proefApp/heard-clips.json \
   config/apps.json \
   docs/guide.md \
@@ -154,17 +155,23 @@ git add config/apps.json
 assert_plan "config-apps" $'npm run lint:python\nnpm run typecheck\nnpm run test:fast\n./gradlew :app:lintPetitsPasDebug'
 reset_index
 
-# Audio edits run targeted read_aloud check per touched app.
-echo clip >> app/src/petitsPas/assets/audio/clip.mp3
-echo clip >> app/src/proefApp/assets/audio/clip.mp3
-git add app/src/petitsPas/assets/audio/clip.mp3 app/src/proefApp/assets/audio/clip.mp3
-assert_plan "audio-edits" $'uv run --locked python scripts/read_aloud.py check --app petits-pas\nuv run --locked python scripts/read_aloud.py check --app proef-app'
+# Manifest edits check each touched app's recordings; the MP3s themselves are not in git.
+echo "{}" >> app/src/petitsPas/assets/audio/manifest.json
+echo "{}" >> app/src/proefApp/assets/audio/manifest.json
+git add app/src/petitsPas/assets/audio/manifest.json app/src/proefApp/assets/audio/manifest.json
+assert_plan "audio-edits" $'uv run --locked python scripts/audio_bundles.py check --app petits-pas\nuv run --locked python scripts/read_aloud.py check --app petits-pas\nuv run --locked python scripts/audio_bundles.py check --app proef-app\nuv run --locked python scripts/read_aloud.py check --app proef-app'
+reset_index
+
+# So does a new lock file.
+echo "{}" >> app/src/petitsPas/audio-bundles.json
+git add app/src/petitsPas/audio-bundles.json
+assert_plan "bundle-lock" $'uv run --locked python scripts/audio_bundles.py check --app petits-pas\nuv run --locked python scripts/read_aloud.py check --app petits-pas'
 reset_index
 
 # Saved speech-to-text answers run the same check.
 echo heard >> app/src/proefApp/heard-clips.json
 git add app/src/proefApp/heard-clips.json
-assert_plan "saved-hearings" 'uv run --locked python scripts/read_aloud.py check --app proef-app'
+assert_plan "saved-hearings" $'uv run --locked python scripts/audio_bundles.py check --app proef-app\nuv run --locked python scripts/read_aloud.py check --app proef-app'
 reset_index
 
 # Removing an app's folder asks for none of its tasks, which no longer exist.

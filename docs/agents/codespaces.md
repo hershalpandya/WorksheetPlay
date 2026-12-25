@@ -76,6 +76,8 @@ The devcontainer lives in
 ## Testing split (what to run where)
 
 - **Inside the Codespace:**
+  - Recordings, which the setup script fetches and a later change to `audio-bundles.json` needs
+    again: `python3 scripts/audio_bundles.py pull`
   - Gate 1 deterministic checks:
     `npm run lint:python && npm run typecheck && npm run lint:java && npm test`
   - Android lint: `./gradlew :app:lintDebug :app:lintRelease`

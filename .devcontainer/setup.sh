@@ -137,3 +137,6 @@ trap - EXIT
 cd "$repo_root"
 uv sync --locked
 npm ci
+
+# 5. Download the recordings, which are not in git.
+uv run --locked python scripts/audio_bundles.py pull

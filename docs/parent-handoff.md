@@ -16,7 +16,13 @@ sdkmanager "platforms;android-37.0" "build-tools;36.0.0" "platform-tools"
 sdkmanager --licenses
 ```
 
-4. In Android Studio’s **Device Manager**, create and start a Pixel Tablet virtual device with an API 36 image for your computer’s processor. Wait for its home screen. Run `adb devices` and find the emulator serial, such as `emulator-5554`. Before running the preview commands, set `ANDROID_SERIAL` with `export ANDROID_SERIAL=emulator-5554`, using your emulator’s serial. [Android virtual device setup](https://developer.android.com/studio/run/managing-avds)
+4. Download the recordings, which are not in git. Repeat this after you update your checkout; it only downloads what changed. A build that lacks them stops and names this command.
+
+```bash
+python3 scripts/audio_bundles.py pull
+```
+
+5. In Android Studio’s **Device Manager**, create and start a Pixel Tablet virtual device with an API 36 image for your computer’s processor. Wait for its home screen. Run `adb devices` and find the emulator serial, such as `emulator-5554`. Before running the preview commands, set `ANDROID_SERIAL` with `export ANDROID_SERIAL=emulator-5554`, using your emulator’s serial. [Android virtual device setup](https://developer.android.com/studio/run/managing-avds)
 
 ## Prepare the worksheets and ask for a draft
 
