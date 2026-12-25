@@ -54,11 +54,9 @@ You can also follow these steps directly.
 5. To generate game pictures or read-aloud clips later, run `scripts/setup-gemini-keys.sh` on macOS
    or follow [Set up a Gemini API key](docs/customize-your-own-app.md#set-up-a-gemini-api-key).
 
-| App                   | Language                 | School system                        | Status                      |
-| --------------------- | ------------------------ | ------------------------------------ | --------------------------- |
-| **Jeux pour enfants** | Belgian French (`fr-BE`) | Fédération Wallonie-Bruxelles, P1–P6 | Shipped: 14 games           |
-| Leerspelletjes        | Flemish Dutch (`nl-BE`)  | Flanders, Leerjaar 1–6               | Worksheet preview available |
-| Learning Games        | Indian English (`en-IN`) | CBSE, Class 1–5                      | Worksheet preview available |
+| App                   | Language                 | School system                        | Status            |
+| --------------------- | ------------------------ | ------------------------------------ | ----------------- |
+| **Jeux pour enfants** | Belgian French (`fr-BE`) | Fédération Wallonie-Bruxelles, P1–P6 | Shipped: 14 games |
 
 Terms such as _app_, _flavor_, _draft_, _revision_ and _catalogue_ are defined in the
 [glossary](GLOSSARY.md).
@@ -75,6 +73,7 @@ app/src/petitsPas/        # French flavor: everything that is specific to one ap
 ├── assets/classification-v*.json  # its approved subject/topic vocabularies
 └── starter-approvals.json    # approvals for the games bundled with a fresh install
 app/src/petitsPasDebug/   # the preview name, "Jeux pour enfants · Aperçu"
+app/src/proefApp/         # a tiny Dutch app for tests only, never published
 scripts/                  # drafting, preview, release and read-aloud tools
 ```
 

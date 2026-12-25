@@ -12,9 +12,8 @@ Every command takes `--app` (default `APPFORKIDS_APP`, else `petits-pas`) and `-
 language and audio folder. What the script knows about a language (`speech_code`, style line,
 voice-instruction guard, transcription prompt, homophones, cross-language look-alikes, and
 `risky_alone` words) is one `SpeechLanguage` in its language pack in `scripts/language_packs/`:
-Belgian French (`speech_code="fr-FR"`) for Petits Pas, Flemish Dutch (`speech_code="nl-NL"`) for
-Kleine Stapjes, and Indian English (`speech_code="en-IN"`) for Little Steps. Both of those hold
-clips for the planet and fraction games; their app buttons have none yet.
+Belgian French (`speech_code="fr-FR"`) for Petits Pas, and ready for another app, Flemish Dutch
+(`speech_code="nl-NL"`) and Indian English (`speech_code="en-IN"`).
 `scripts/languages.py` picks it from the app's locale.
 Every TTS call and `gemini-transcribe-1` STT call sends `speech_code` as an API parameter
 (`speechConfig.languageCode` on Batch, `speech_config[].language` on live Interactions,
@@ -39,7 +38,7 @@ wizard (`scripts/setup-gemini-keys.sh`) and Windows commands, and
 
 ## Generate and approve
 
-Set `app` to the registered app ID for the recording, such as `little-steps`. Use the same ID
+Set `app` to the registered app ID for the recording, such as `petits-pas`. Use the same ID
 and review folder through generation, collection and transcription.
 
 1. Put the clips' keys and exact texts in a JSON file, such as `{"play": "Jouer"}`, and choose a
