@@ -52,10 +52,12 @@ final class AppScreens {
   static final String[] P3_TILES = {"content", "commencer", "joli", "heureux", "débuter", "beau"};
 
   /**
-   * Where the pictures are drawn, relative to the app module. scripts/screenshots.py compares them
-   * with src/test/screenshot-fingerprints.txt.
+   * Where the pictures are drawn, relative to the app module: a folder per test task, set by
+   * build.gradle. scripts/screenshots.py gathers them and compares them with
+   * src/test/screenshot-fingerprints.txt.
    */
-  private static final String SCREENSHOTS = "build/outputs/screenshots/";
+  private static final String SCREENSHOTS =
+      System.getProperty("appforkids.screenshots", "build/outputs/screenshot-parts/other/");
 
   private static final Pattern PARENT_QUESTION =
       Pattern.compile("Combien font (\\d+)\u00A0([+×]) (\\d+)\u202F\\?");

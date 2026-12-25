@@ -403,23 +403,25 @@ smokeOnlyFlavors.each { flavor ->
     }
 }
 
-// The screenshot tests write their pictures to build/outputs/screenshots/, which
-// scripts/screenshots.py empties before it runs renderScreenshots. They always run again: an
-// up-to-date or cached result would leave that folder empty.
-def screenshotTests = appStaging.findAll { flavor, staged -> staged.app.id in jvmTestedApps }
-    .keySet().collectMany { flavor ->
+// The screenshot tests draw their pictures into build/outputs/screenshot-parts/<task>/, which
+// scripts/screenshots.py empties before it runs renderScreenshots, then gathers. They always run
+// again: an up-to-date or cached result would leave those folders empty.
+def unitTestsOf = { flavors ->
+    flavors.collectMany { flavor ->
         ['Debug', 'Coverage'].collect { "test${flavor.capitalize()}${it}UnitTest".toString() }
     }
+}
+def screenshotTests = unitTestsOf(
+    appStaging.findAll { flavor, staged -> staged.app.id in jvmTestedApps }.keySet())
 tasks.matching { it.name in screenshotTests }.configureEach {
+    systemProperty 'appforkids.screenshots', "build/outputs/screenshot-parts/${name}/"
     outputs.upToDateWhen { false }
     outputs.doNotCacheIf('it renders the screenshots') { true }
 }
 // Every JVM-tested app's screenshots, and the smoke and game-forms tests of the other apps above.
 tasks.register('renderScreenshots') {
     dependsOn screenshotTests
-    dependsOn smokeOnlyFlavors.collectMany { flavor ->
-        ['Debug', 'Coverage'].collect { "test${flavor.capitalize()}${it}UnitTest" }
-    }
+    dependsOn unitTestsOf(smokeOnlyFlavors)
 }
 // Lint runs every built app's variant.
 ['Debug', 'Release'].each { buildType ->

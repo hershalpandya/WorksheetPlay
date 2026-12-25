@@ -25,6 +25,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+import zlib
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -36,6 +37,8 @@ FINGERPRINTS = "app/src/test/screenshot-fingerprints.txt"
 # Where the screenshots were before git held only their fingerprints.
 GOLDENS = "app/src/test/screenshots"
 RENDERS = "app/build/outputs/screenshots"
+# Each test task draws into its own folder here, so two tasks cannot overwrite one screen.
+PARTS = "app/build/outputs/screenshot-parts"
 # Written only when every screenshot test passed, so a missing picture means a removed screen.
 COMPLETE = "app/build/outputs/screenshots.complete"
 
@@ -51,6 +54,19 @@ class ScreenshotError(Exception):
 
 
 Runner = Callable[..., "subprocess.CompletedProcess[bytes]"]
+Api = Callable[[str], bytes]
+
+# What reading a downloaded zip and its pictures raises when the data is bad.
+UNREADABLE = (
+    OSError,  # includes PIL.UnidentifiedImageError and truncated pictures
+    ValueError,
+    SyntaxError,
+    RuntimeError,
+    zipfile.BadZipFile,
+    zlib.error,
+    Image.DecompressionBombError,
+    subprocess.CalledProcessError,
+)
 
 
 def fingerprint(picture: bytes) -> str:
@@ -101,6 +117,13 @@ class Differences:
     def __bool__(self) -> bool:
         return bool(self.changed or self.missing or self.extra)
 
+    def groups(self) -> list[tuple[str, list[str]]]:
+        """For a pull request's report, where extra screens are new and missing ones removed."""
+        return [("Changed", self.changed), ("New", self.extra), ("Removed", self.missing)]
+
+    def names(self) -> list[str]:
+        return [name for _, names in self.groups() for name in names]
+
 
 def compare(expected: dict[str, str], actual: dict[str, str]) -> Differences:
     return Differences(
@@ -131,16 +154,38 @@ def changed_screens(
     )
 
 
+def remove_folder(folder: Path) -> None:
+    """Delete a folder of pictures. A picture left behind would pass for a freshly drawn one."""
+    try:
+        shutil.rmtree(folder)
+    except FileNotFoundError:
+        pass
+    except OSError as error:
+        raise ScreenshotError(f"Cannot empty {folder}: {error}") from error
+
+
+def gather(parts: Path, renders: Path) -> None:
+    """Put every test task's pictures in one folder."""
+    renders.mkdir(parents=True, exist_ok=True)
+    for picture in sorted(parts.glob("*/*.png")):
+        if (renders / picture.name).exists():
+            raise ScreenshotError(f"Two test tasks draw {picture.stem}; rename one of the screens")
+        shutil.copy(picture, renders)
+
+
 def render(repo: Path, run: Runner = subprocess.run) -> Path:
-    """Run the screenshot tests into an empty folder and return it; raise if any test fails."""
+    """Run the screenshot tests into empty folders and return one; raise if any test fails."""
     renders = repo / RENDERS
-    shutil.rmtree(renders, ignore_errors=True)
+    remove_folder(renders)
+    remove_folder(repo / PARTS)
     (repo / COMPLETE).unlink(missing_ok=True)
     wrapper = "gradlew.bat" if os.name == "nt" else "gradlew"
     command = [str(repo / wrapper), ":app:renderScreenshots", "--continue"]
     if os.environ.get("CI"):
         command.append("--no-daemon")
     result = run(command, cwd=repo, env={**os.environ, "APPFORKIDS_TEST_STARTERS": "1"})
+    # Also after a failure: a pull request's report shows what was drawn.
+    gather(repo / PARTS, renders)
     if result.returncode != 0:
         raise ScreenshotError("The screenshot tests failed; see Gradle's output above.")
     if not any(renders.glob("*.png")):
@@ -229,7 +274,7 @@ def report(
     before: Path, after: Path, differences: Differences, output: Path, note: str = ""
 ) -> None:
     """Write one self-contained page: before, after and difference of each changed screen."""
-    total = len(differences.changed) + len(differences.extra) + len(differences.missing)
+    total = len(differences.names())
     parts = [
         '<!doctype html><html lang="en"><meta charset="utf-8">',
         "<title>Screenshot changes</title>",
@@ -240,12 +285,7 @@ def report(
     ]
     if note:
         parts.append(f"<p><strong>{html.escape(note)}</strong></p>")
-    sections = [
-        ("Changed", differences.changed),
-        ("New", differences.extra),
-        ("Removed", differences.missing),
-    ]
-    for title, names in sections:
+    for title, names in differences.groups():
         for name in names:
             parts.append(f"<h2>{title}: {html.escape(name)}</h2><div>")
             old = read_picture(before / f"{name}.png")
@@ -302,11 +342,7 @@ def gh_api(endpoint: str) -> bytes:
 
 
 def pictures_from_artifact(
-    repository: str,
-    commit: str,
-    wanted: dict[str, str],
-    folder: Path,
-    api: Callable[[str], bytes] = gh_api,
+    repository: str, commit: str, wanted: dict[str, str], folder: Path, api: Api = gh_api
 ) -> bool:
     """Take the pictures from the artifact main's run saved, if it still holds exactly these."""
     listing = json.loads(
@@ -318,14 +354,16 @@ def pictures_from_artifact(
         reverse=True,
     )
     for artifact in artifacts:
-        archive = api(f"repos/{repository}/actions/artifacts/{int(artifact['id'])}/zip")
-        with zipfile.ZipFile(io.BytesIO(archive)) as files:
-            members = set(files.namelist())
-            pictures = {
-                name: files.read(f"{name}.png") for name in wanted if f"{name}.png" in members
-            }
-        # Anyone's workflow can name an artifact, so only the recorded pixels are believed.
-        if {name: fingerprint(data) for name, data in pictures.items()} == wanted:
+        try:
+            archive = api(f"repos/{repository}/actions/artifacts/{int(artifact['id'])}/zip")
+            with zipfile.ZipFile(io.BytesIO(archive)) as files:
+                pictures = {name: files.read(f"{name}.png") for name in wanted}
+            # Anyone's workflow can name an artifact, so only the recorded pixels are believed.
+            usable = {name: fingerprint(data) for name, data in pictures.items()} == wanted
+        except (KeyError, *UNREADABLE) as error:
+            print(f"Artifact {artifact['id']} is unusable: {error!r}", file=sys.stderr)
+            continue
+        if usable:
             for name, data in pictures.items():
                 (folder / f"{name}.png").write_bytes(data)
             return True
@@ -333,41 +371,59 @@ def pictures_from_artifact(
 
 
 def pictures_from_render(
-    repo: Path, commit: str, names: list[str], folder: Path, run: Runner = subprocess.run
-) -> None:
-    """Draw an older commit's screens again, in a temporary worktree with its own tests."""
+    repo: Path,
+    commit: str,
+    wanted: dict[str, str],
+    folder: Path,
+    run: Runner = subprocess.run,
+) -> list[str]:
+    """Draw an older commit's screens again, in a temporary worktree with its own tests.
+
+    Returns the screens that could not be drawn as that commit recorded them.
+    """
+    unusable = []
     with tempfile.TemporaryDirectory() as temporary:
         worktree = Path(temporary) / "base"
         git(repo, "worktree", "add", "--detach", str(worktree), commit)
         try:
-            script = worktree / "scripts/screenshots.py"
-            result = run([sys.executable, str(script), "render"], cwd=worktree)
-            if result.returncode != 0:
-                raise ScreenshotError(f"Could not render {commit}")
-            for name in names:
+            # A failing test there still leaves the other pictures, each checked below.
+            run([sys.executable, str(worktree / "scripts/screenshots.py"), "render"], cwd=worktree)
+            for name, recorded in sorted(wanted.items()):
                 picture = worktree / RENDERS / f"{name}.png"
-                if picture.is_file():
+                try:
+                    matches = fingerprint(picture.read_bytes()) == recorded
+                except UNREADABLE:
+                    matches = False
+                if matches:
                     shutil.copy(picture, folder)
+                else:
+                    unusable.append(name)
         finally:
             git(repo, "worktree", "remove", "--force", str(worktree))
+    return unusable
 
 
 def before_pictures(
-    repo: Path, commit: str, wanted: dict[str, str], folder: Path, repository: str
-) -> None:
-    names = sorted(wanted)
-    if not names:
-        return
+    repo: Path,
+    commit: str,
+    wanted: dict[str, str],
+    folder: Path,
+    repository: str,
+    api: Api = gh_api,
+) -> list[str]:
+    """Fill the folder with a commit's pictures; return the screens that have none."""
+    if not wanted:
+        return []
     if not has_fingerprint_file(repo, commit):
-        pictures_from_git(repo, commit, names, folder)
-        return
+        pictures_from_git(repo, commit, sorted(wanted), folder)
+        return []
     try:
-        if pictures_from_artifact(repository, commit, wanted, folder):
-            return
-    except (subprocess.CalledProcessError, zipfile.BadZipFile) as error:
-        print(f"Could not read the artifact of {commit}: {error}", file=sys.stderr)
+        if pictures_from_artifact(repository, commit, wanted, folder, api):
+            return []
+    except (KeyError, *UNREADABLE) as error:
+        print(f"Could not list the artifacts of {commit}: {error!r}", file=sys.stderr)
     print(f"No usable artifact for {commit}; rendering it again", flush=True)
-    pictures_from_render(repo, commit, names, folder)
+    return pictures_from_render(repo, commit, wanted, folder)
 
 
 def append(variable: str, text: str) -> None:
@@ -379,14 +435,9 @@ def append(variable: str, text: str) -> None:
 
 
 def summary(differences: Differences) -> str:
-    total = len(differences.changed) + len(differences.extra) + len(differences.missing)
-    lines = [f"### Screens this pull request changes: {total}", ""]
-    for title, names in [
-        ("changed", differences.changed),
-        ("new", differences.extra),
-        ("removed", differences.missing),
-    ]:
-        lines += [f"- {title}: `{name}`" for name in names]
+    lines = [f"### Screens this pull request changes: {len(differences.names())}", ""]
+    for title, names in differences.groups():
+        lines += [f"- {title.lower()}: `{name}`" for name in names]
     return "\n".join(lines) + "\n"
 
 
@@ -403,7 +454,7 @@ def pr_report(repo: Path, base: str, main: str, output: Path, repository: str) -
         folder_fingerprints(renders),
         complete,
     )
-    names = differences.changed + differences.extra + differences.missing
+    names = differences.names()
     append("GITHUB_OUTPUT", f"changed={len(names)}\nnames={' '.join(names)}\n")
     append("GITHUB_STEP_SUMMARY", summary(differences))
     print(summary(differences))
@@ -416,7 +467,9 @@ def pr_report(repo: Path, base: str, main: str, output: Path, repository: str) -
             name: base_fingerprints[name] for name in differences.changed + differences.missing
         }
         try:
-            before_pictures(repo, base, wanted, before, repository)
+            unusable = before_pictures(repo, base, wanted, before, repository)
+            if unusable:
+                note += f" No “before” picture matching its fingerprint: {', '.join(unusable)}."
         except ScreenshotError as error:
             print(error, file=sys.stderr)
             note += " Some “before” pictures could not be made; see the job log."
