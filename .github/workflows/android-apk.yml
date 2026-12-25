@@ -134,7 +134,7 @@ jobs:
           uv python install 3.14
           Split-Path (uv python find --managed-python 3.14) | Out-File $env:GITHUB_PATH -Append -Encoding utf8
           $sdkmanager = Get-ChildItem "$env:ANDROID_HOME\cmdline-tools" -Filter sdkmanager.bat -Recurse | Select-Object -First 1
-          & $sdkmanager.FullName --install "platforms;android-36" "build-tools;36.0.0"
+          & $sdkmanager.FullName --install "platforms;android-37.0" "build-tools;36.0.0"
       - name: Sign and validate an APK and its update
         env:
           APPFORKIDS_TEST_STARTERS: "1"

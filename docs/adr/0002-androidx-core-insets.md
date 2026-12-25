@@ -22,8 +22,8 @@ Compose would rewrite the screen that #35 is about to change and would touch pro
 
 - Build layouts with Views in `MainActivity`. Read insets only through `ViewCompat.setOnApplyWindowInsetsListener` and `WindowInsetsCompat.Type.systemBars() | displayCutout()`. Do not add `Build.VERSION` branches for the system bars.
 - When a screen splits into panes, for example filters beside a game grid, give each pane only the inset sides it touches.
-- Add another AndroidX library only when it removes a version branch or a workaround. Check its `minCompileSdk` and `minSdkVersion` in the AAR metadata against compileSdk 36 and API 23 first.
-- Raising compileSdk past 36, which a newer AndroidX Core release may need, is a separate decision, made with the Google Play target-API requirement. Check a Dependabot update's `minCompileSdk` before merging it.
+- Add another AndroidX library only when it removes a version branch or a workaround. Check its `minCompileSdk` and `minSdkVersion` in the AAR metadata against compileSdk 37 and API 23 first.
+- Raising compileSdk past 37, which a newer AndroidX Core release may need, is a separate decision, made with the Google Play target-API requirement. Check a Dependabot update's `minCompileSdk` before merging it.
 
 ## When a device check is warranted
 
@@ -47,6 +47,14 @@ The full before/after comparison is recorded on [issue #49](https://github.com/h
 - **Cost.** No new manifest components or permissions: the merged manifest is the same as with 1.16.0. The release-isolation checks pass unchanged.
 - **Rollback.** Revert the version line to 1.16.0 and restore the Dependabot ignore rule. compileSdk 36 can stay, because 1.16.0 compiles against it.
 - **Back.** Targeting 36 means Android 16 no longer calls `onBackPressed`. AndroidX Activity's `OnBackPressedDispatcher` would hide the version check, but it needs `ComponentActivity`, which this ADR already rules out because it makes `onRetainNonConfigurationInstance` final. So `SystemBack` registers the platform `OnBackInvokedCallback` on Android 13 and later, only while Back stays inside the app, and `onBackPressed` stays for older Android. That one `Build.VERSION` check is for Back, not the system bars.
+
+## AndroidX Core 1.19.1 with compileSdk 37
+
+AndroidX Core 1.19 needs compileSdk 37, so compileSdk moved to 37 with it. targetSdk stays at 36: raising it opts the app in to new system behavior and is still decided with the Google Play target-API requirement.
+
+- **Why 1.19.1.** It is the newest release that supports Android 6 (API 23). 1.20.0 needs minSdk 24, so Dependabot ignores 1.20.0 and later until the maintainer decides to drop Android 6. The app still uses only `ViewCompat` and `WindowInsetsCompat`, and the inset code did not change.
+- **Cost.** Every build machine needs the `platforms;android-37.0` SDK package. Build tools stay at 36.0.0.
+- **Rollback.** Revert the version line to 1.17.0. compileSdk 37 can stay, because 1.17.0 compiles against it.
 
 ## Rollback
 

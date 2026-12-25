@@ -6,7 +6,7 @@ Code and strictly within GitHub Free's **\$0** allowance.
 
 The devcontainer lives in
 [`.devcontainer/`](../../.devcontainer/devcontainer.json) and installs Ubuntu
-24.04, `sshd`, JDK 17 (Temurin), Node.js 22, `gh`, `uv` 0.12.17 (`uv sync --locked`), `npm ci`, and Android SDK 36 (`platforms;android-36`,
+24.04, `sshd`, JDK 17 (Temurin), Node.js 22, `gh`, `uv` 0.12.17 (`uv sync --locked`), `npm ci`, and Android SDK 37 (`platforms;android-37.0`,
 `build-tools;36.0.0`, `platform-tools`) with **no emulator or system image**.
 
 ## Operating rules (\$0 GitHub Free tier)
