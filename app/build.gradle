@@ -188,7 +188,8 @@ builtApps.each { app ->
     // The recordings are not in git (docs/adr/0017). Say how to fetch them before anything reads them.
     def checkRecordings = tasks.register("check${name}Recordings", Exec) {
         inputs.dir(audio)
-        inputs.file(file("src/${flavor}/audio-bundles.json")).optional()
+        // files, not file: an app without recordings has no lock, which file rejects even as optional.
+        inputs.files(file("src/${flavor}/audio-bundles.json"))
         inputs.files(fileTree(dir: "src/${flavor}/assets", include: ['games/*.json', 'game-archives/*.json']))
         inputs.files(
             rootProject.file('scripts/audio_bundles.py'),
