@@ -33,7 +33,9 @@ class TrackedMediaTest(unittest.TestCase):
             root = Path(temporary)
             git = ["git", "-C", temporary]
             subprocess.run([*git, "init", "-q"], check=True)
-            (root / ".gitignore").write_text("*.mp3\n*.png\n")
+            # As on Linux; macOS ignores case and would hide a pattern that does not match.
+            subprocess.run([*git, "config", "core.ignorecase", "false"], check=True)
+            (root / ".gitignore").write_text("*.mp3\n*.PNG\n")
             media = [
                 "app/src/petitsPas/assets/audio/play.mp3",
                 "app/src/test/screenshots/home.PNG",
