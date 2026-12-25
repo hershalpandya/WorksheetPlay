@@ -232,6 +232,21 @@ flavor folder lists the bundles of that commit with their SHA-256.
   locked bundle holds is first copied to `replaced/` in the download folder.
 - A fork that uploads to its own releases sets `APPFORKIDS_RECORDINGS_REPOSITORY=owner/name`.
 
+### After merging main
+
+Two branches that both record change `audio-bundles.json`, always so when both add a shared sound.
+
+1. **Resolve.** In `manifest.json`, `heard-clips.json` and the other files, keep both sides' entries.
+   In `audio-bundles.json`, take either side whole (`git checkout --theirs -- <path>`): never edit
+   its names or hashes.
+2. **`pull`** before committing the merge. It adds the other branch's clips to yours, reading the
+   locks of both sides, and says that the lock does not list them all yet.
+3. **`push`**, which packs the merged clips into new bundles and rewrites the lock. Stage the lock and
+   commit through the hook.
+
+No recording is lost: `push` refuses a manifest clip that is missing from disk, published bundles
+stay, and `pull` copies any other recording it would replace to `replaced/`.
+
 ## A 🔊 beside each text and button
 
 On the play-loop screens (chooser, catalogue, instructions, round and end of game), each text and

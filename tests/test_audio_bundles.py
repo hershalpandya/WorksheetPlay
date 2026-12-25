@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import audio_bundles
 from app_registry import AppProfile
 from audio_bundles import Asset, BundleError, Entry, GitHubRelease, Lock
+from git_env import without_git_variables
 
 CLIPS = {
     "play": b"shared play",
@@ -159,6 +160,10 @@ class BundleTestCase(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.temporary = Path(temporary.name)
+        # pull reads the committed lock with git, and MergeTest commits: never in this repository.
+        environment = patch.dict(os.environ, without_git_variables(os.environ), clear=True)
+        environment.start()
+        self.addCleanup(environment.stop)
         self.cache = self.temporary / "cache"
         self.app = checkout(self.temporary / "first")
         for target, value in (("RETRY_SECONDS", 0), ("TIMEOUT_SECONDS", 10)):
@@ -463,8 +468,12 @@ class PullTest(BundleTestCase):
             added = CLIPS | {"new": b"just recorded"}
             write_manifest(self.app, added)
             clip(self.app, "new").write_bytes(added["new"])
-            with self.assertRaisesRegex(BundleError, "out of date for: 1 .shared.*\n.*push"):
+            said = io.StringIO()
+            with redirect_stdout(said):
                 self.pull(self.app, server)
+            self.assertRegex(said.getvalue(), "does not list 1 .new.*\n.*push")
+            with self.assertRaisesRegex(BundleError, "out of date"):
+                audio_bundles.check(self.app)
             self.assertEqual(added, clips_on_disk(self.app))
             second = self.fresh()
             write_manifest(second, added)
@@ -550,7 +559,101 @@ class CheckTest(BundleTestCase):
         self.assert_fails("out of date for: 2 .compter, shared.(?s:.*)audio_bundles.py push")
 
 
+class MergeTest(BundleTestCase):
+    """Two branches each add a game and a shared sound, so both change the shared bundle."""
+
+    def git(self, *arguments: str, check: bool = True) -> None:
+        identity = ("-c", "user.name=t", "-c", "user.email=t@example.org")
+        subprocess.run(
+            ["git", "-C", str(self.repo), *identity, *arguments], check=check, capture_output=True
+        )
+
+    def commit_game(self, release: FakeRelease, game: str) -> dict[str, bytes]:
+        """Record a game and a shared sound on a branch of the base commit, push and commit."""
+        self.git("checkout", "-q", "-b", game, "base")
+        clips_on_base = {path.stem for path in (self.merged.assets / "audio").glob("*.mp3")}
+        for key in clips_on_base - CLIPS.keys():
+            clip(self.merged, key).unlink()
+        added = {f"game-{game}-title": f"{game} title".encode(), f"said-{game}": game.encode()}
+        (self.merged.assets / f"games/{game}.json").write_text(json.dumps({"id": game}))
+        write_manifest(self.merged, CLIPS | added)
+        for key, data in added.items():
+            clip(self.merged, key).write_bytes(data)
+        audio_bundles.push(self.merged, release, self.cache)
+        self.git("add", "-A")
+        self.git("commit", "-qm", game)
+        return added
+
+    def merge(self, side: str, same_computer: bool) -> None:
+        self.repo = self.temporary / f"{side}-{same_computer}"
+        self.merged = checkout(self.repo)
+        self.cache = self.temporary / f"cache-{side}-{same_computer}"
+        (self.repo / ".gitignore").write_text("*.mp3\n")
+        lock = audio_bundles.lock_path(self.merged)
+        with self.server() as server:
+            release = self.publish(server, self.merged)
+            self.git("init", "-q")
+            self.git("add", "-A")
+            self.git("commit", "-qm", "base")
+            self.git("branch", "-m", "base")
+            theirs = self.commit_game(release, "lire")
+            ours = self.commit_game(release, "heure")
+            self.git("merge", "lire", check=False)
+            # Resolve: keep both sides' clips in the manifest, and one side of the lock.
+            everything = CLIPS | theirs | ours
+            write_manifest(self.merged, everything)
+            self.git("checkout", f"--{side}", "--", str(lock.relative_to(self.repo)))
+            if not same_computer:
+                for path in (self.merged.assets / "audio").glob("*.mp3"):
+                    path.unlink()
+                self.cache = self.temporary / f"other-{side}"
+            self.pull(self.merged, server)
+            self.assertEqual(everything, clips_on_disk(self.merged))
+            self.assertFalse((self.cache / "replaced").exists())
+            audio_bundles.push(self.merged, release, self.cache)
+            audio_bundles.check(self.merged)
+            fresh = checkout(self.temporary / f"fresh-{side}-{same_computer}", audio=False)
+            write_manifest(fresh, everything)
+            for game in ("lire", "heure"):
+                (fresh.assets / f"games/{game}.json").write_text(json.dumps({"id": game}))
+            audio_bundles.lock_path(fresh).write_bytes(lock.read_bytes())
+            audio_bundles.pull(fresh, self.temporary / f"empty-{side}-{same_computer}", server.base)
+            self.assertEqual(everything, clips_on_disk(fresh))
+
+    def test_no_recording_is_lost_whichever_side_of_the_lock_is_kept(self) -> None:
+        for side in ("ours", "theirs"):
+            for same_computer in (True, False):
+                with self.subTest(side=side, same_computer=same_computer):
+                    self.merge(side, same_computer)
+
+
 class PushTest(BundleTestCase):
+    def test_improving_a_game_uploads_its_bundle_again_and_keeps_the_old_ones(self) -> None:
+        with self.server() as server:
+            release = self.publish(server)
+            published = set(server.files)
+            for take in (b"improved", b"retaken later"):
+                release.uploads.clear()
+                write_manifest(self.app, CLIPS | {"game-compter-title": take})
+                clip(self.app, "game-compter-title").write_bytes(take)
+                audio_bundles.push(self.app, release, self.cache)
+                self.assertEqual(["compter"], [name.split("--")[1] for name in release.uploads])
+                self.assertLess(published, set(server.files))
+                published = set(server.files)
+        audio_bundles.check(self.app)
+
+    def test_moving_a_game_to_another_year_uploads_nothing(self) -> None:
+        with self.server() as server:
+            release = self.publish(server)
+            lock = audio_bundles.lock_path(self.app).read_bytes()
+            release.uploads.clear()
+            game = self.app.assets / "games/compter.json"
+            (self.app.assets / "game-archives/compter@1.json").write_bytes(game.read_bytes())
+            game.write_text(json.dumps({"id": "compter", "revision": 2, "grade": "p2"}))
+            audio_bundles.push(self.app, release, self.cache)
+        self.assertEqual([], release.uploads)
+        self.assertEqual(lock, audio_bundles.lock_path(self.app).read_bytes())
+
     def test_push_uploads_only_changes_and_keeps_old_bundles(self) -> None:
         with self.server() as server:
             release = self.publish(server)

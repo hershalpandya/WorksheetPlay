@@ -19,6 +19,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import screenshots
+from git_env import without_git_variables
 
 WHITE = (255, 255, 255, 255)
 BLACK = (0, 0, 0, 255)
@@ -56,7 +57,7 @@ class Folder(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         # The commit hook runs the tests with GIT_DIR set to this repository.
-        clean = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+        clean = without_git_variables(os.environ)
         for name in ("GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY"):
             clean.pop(name, None)
         environment = patch.dict(os.environ, clean, clear=True)

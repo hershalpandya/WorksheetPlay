@@ -159,7 +159,14 @@ reset_index
 echo "{}" >> app/src/petitsPas/assets/audio/manifest.json
 echo "{}" >> app/src/proefApp/assets/audio/manifest.json
 git add app/src/petitsPas/assets/audio/manifest.json app/src/proefApp/assets/audio/manifest.json
-assert_plan "audio-edits" $'uv run --locked python scripts/audio_bundles.py check --app petits-pas\nuv run --locked python scripts/read_aloud.py check --app petits-pas\nuv run --locked python scripts/audio_bundles.py check --app proef-app\nuv run --locked python scripts/read_aloud.py check --app proef-app'
+assert_plan "audio-edits" $'uv run --locked python scripts/tracked_media.py\nuv run --locked python scripts/audio_bundles.py check --app petits-pas\nuv run --locked python scripts/read_aloud.py check --app petits-pas\nuv run --locked python scripts/audio_bundles.py check --app proef-app\nuv run --locked python scripts/read_aloud.py check --app proef-app'
+reset_index
+
+# A forced recording or golden picture is refused.
+mkdir -p app/src/test/screenshots
+echo picture > app/src/test/screenshots/home.png
+git add -f app/src/test/screenshots/home.png
+assert_plan "forced-picture" 'uv run --locked python scripts/tracked_media.py'
 reset_index
 
 # So does a new lock file.

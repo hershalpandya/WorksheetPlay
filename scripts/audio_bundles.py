@@ -231,7 +231,10 @@ def read_lock(app: AppProfile) -> Lock:
     path = lock_path(app)
     if not path.is_file():
         raise BundleError(f"{path} is missing. Run: {command('push', app)}")
-    data = read_json(path)
+    return parse_lock(app, read_json(path), path)
+
+
+def parse_lock(app: AppProfile, data: object, path: Path) -> Lock:
     if not isinstance(data, dict) or set(data) != {"release", "bundles"}:
         raise BundleError(f"{path}: expected release and bundles")
     tag, listed = data["release"], data["bundles"]
@@ -410,6 +413,38 @@ def set_aside(path: Path, in_bundles: set[str], app: AppProfile, cache: Path) ->
     print(f"Set aside {path.name}: {copy}")
 
 
+def committed_bundles(app: AppProfile) -> dict[str, Entry]:
+    """The bundles of the lock in HEAD and, during a merge, in MERGE_HEAD.
+
+    Resolving a conflict in the lock keeps one side's entries, and the other side's recordings,
+    already published, are still listed there.
+    """
+    bundles: dict[str, Entry] = {}
+    for revision in ("HEAD", "MERGE_HEAD"):
+        shown = subprocess.run(
+            ["git", "-C", str(app.folder), "show", f"{revision}:./{LOCK_NAME}"],
+            capture_output=True,
+            check=False,
+        )
+        if shown.returncode == 0:
+            with contextlib.suppress(BundleError, ValueError):
+                lock = parse_lock(app, json.loads(shown.stdout), lock_path(app))
+                bundles.update(lock.bundles)
+    return bundles
+
+
+def fetch_clips(
+    bundles: Mapping[str, Entry], base: str, cache: Path
+) -> tuple[dict[str, bytes], int]:
+    """The clips of these bundles by key, and how many bundles had to be downloaded."""
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(lambda item: fetch(item[0], item[1], base, cache), bundles.items()))
+    clips: dict[str, bytes] = {}
+    for name, (data, _) in zip(bundles, results, strict=True):
+        clips.update(unzip(name, data))
+    return clips, sum(new for _, new in results)
+
+
 def pull(app: AppProfile, cache: Path | None = None, base: str | None = None) -> None:
     """Download what is missing, make assets/audio/ match the manifest, then check it."""
     if has_no_recordings(app):
@@ -420,21 +455,32 @@ def pull(app: AppProfile, cache: Path | None = None, base: str | None = None) ->
     cache.mkdir(parents=True, exist_ok=True)
     remove_abandoned_parts(cache)
     base = base or download_base(lock.release)
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        results = list(
-            pool.map(lambda item: fetch(item[0], item[1], base, cache), lock.bundles.items())
-        )
-    bundled: dict[str, bytes] = {}
-    for name, (data, _) in zip(lock.bundles, results, strict=True):
-        bundled.update(unzip(name, data))
-    print(
-        f"Downloaded {sum(new for _, new in results)} of {len(lock.bundles)} bundles into {cache}"
-    )
+    try:
+        bundled, downloaded = fetch_clips(lock.bundles, base, cache)
+    except BundleError as error:
+        raise BundleError(
+            f"{error}\nIf the release lacks it, run on a computer with the clips:"
+            f" {command('push', app)}"
+        ) from error
+    print(f"Downloaded {downloaded} of {len(lock.bundles)} bundles into {cache}")
 
     audio = audio_folder(app)
     remove_abandoned_parts(app.folder)
     approved, present = approved_clips(app), files_on_disk(app)
-    in_bundles = {sha256(data) for data in bundled.values()}
+    locked = {sha256(data) for data in bundled.values()}
+    in_bundles = set(locked)
+    lacking = {
+        key: digest
+        for key, digest in approved.items()
+        if not (key in present and sha256(present[key].read_bytes()) == digest)
+        and not (key in bundled and sha256(bundled[key]) == digest)
+    }
+    if lacking:
+        others = {n: e for n, e in committed_bundles(app).items() if n not in lock.bundles}
+        for key, data in fetch_clips(others, base, cache)[0].items():
+            in_bundles.add(sha256(data))
+            if lacking.get(key) == sha256(data):
+                bundled[key] = data
     written = removed = 0
     lost = []
     for key, digest in approved.items():
@@ -460,6 +506,15 @@ def pull(app: AppProfile, cache: Path | None = None, base: str | None = None) ->
             f"No locked bundle holds the approved recording of {listed_keys(lost)}."
             f"\nRun on the computer that recorded them: {command('push', app)}"
         )
+    # A clip the lock does not list came from this computer or, after a merge, from the other
+    # side's lock: the clips are complete and push brings the lock up to date.
+    unlisted = [key for key, digest in approved.items() if digest not in locked]
+    if unlisted:
+        print(
+            f"The clips are complete, but {lock_path(app).name} does not list"
+            f" {listed_keys(unlisted)}.\nRun: {command('push', app)}"
+        )
+        return
     check(app)
     print(f"All {len(approved)} clips of {app.id} match the manifest and the lock")
 

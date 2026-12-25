@@ -9,6 +9,8 @@ import unittest
 from collections.abc import Iterator
 from pathlib import Path
 
+from git_env import without_git_variables
+
 
 def cases(suite: unittest.TestSuite) -> Iterator[unittest.TestCase]:
     for test in suite:
@@ -27,6 +29,10 @@ def main() -> int:
         help="skip slow whole-corpus media and diagram re-audit tests",
     )
     args = parser.parse_args()
+    # The commit hook runs the tests with git pointed at this repository; see git_env.
+    clean = without_git_variables(os.environ)
+    os.environ.clear()
+    os.environ.update(clean)
     # No test may reach a real Gemini key: it would spend money here and fail in CI (#285).
     for name in ("GEMINI_API_KEY", "GEMINI_FREE_API_KEY"):
         os.environ.pop(name, None)

@@ -75,6 +75,7 @@ run_prose_only_test=0
 run_pre_commit_scope_test=0
 run_retry_test=0
 run_scan_skills_test=0
+run_media_check=0
 
 while IFS= read -r -d '' path; do
   case "$path" in
@@ -139,6 +140,13 @@ while IFS= read -r -d '' path; do
   esac
 
   case "$path" in
+    app/src/*/assets/audio/* | app/src/test/screenshots/*)
+      # A deletion cannot add media back.
+      [[ -f $path ]] && run_media_check=1
+      ;;
+  esac
+
+  case "$path" in
     scripts/prose-only.sh | tests/prose-only.sh)
       run_prose_only_test=1
       ;;
@@ -154,6 +162,9 @@ while IFS= read -r -d '' path; do
   esac
 done < <(git diff --cached --name-only --no-renames -z)
 
+if [[ $run_media_check == 1 ]]; then
+  run_cmd uv run --locked python scripts/tracked_media.py
+fi
 if [[ $run_prose_only_test == 1 ]]; then
   run_cmd bash tests/prose-only.sh
 fi

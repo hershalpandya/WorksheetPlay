@@ -86,6 +86,9 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      # .gitignore does not stop « git add -f » or the merge of an old branch.
+      - name: Check that git tracks no recording or golden picture
+        run: python3 scripts/tracked_media.py
       - name: Verify prose-only change detection
         run: bash tests/prose-only.sh
       - name: Verify pre-commit scope routing
