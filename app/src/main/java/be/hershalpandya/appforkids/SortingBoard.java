@@ -54,7 +54,6 @@ final class SortingBoard {
     LinearLayout status = panes.start;
     views.title(status, host.game().title, 22);
     progress = views.body(status, "");
-    views.body(panes.end, context.getString(R.string.sort_steps));
     selection = views.body(panes.end, "");
 
     points = new PointsCard(context, views, status);
@@ -67,12 +66,15 @@ final class SortingBoard {
     LinearLayout waiting = new LinearLayout(context);
     waiting.setOrientation(LinearLayout.VERTICAL);
     int rows = (items.size() + perRow - 1) / perRow;
+    // A third row of cards already fills the panel, so only shorter boards grow.
+    boolean grow = rows <= 2;
     views.boundedScroll(panes.end, waiting, waitingHeightDp(rows));
     for (int i = 0; i < items.size(); i++) {
       if (i % perRow == 0) row = tileRow(waiting);
       int index = i;
       GameDefinition.Item item = items.get(i);
       itemTiles[i] = views.makeButton(item.text, 28, false, () -> select(index));
+      if (grow) views.grow(itemTiles[i], 80);
       cell(row, itemTiles[i], i % perRow < perRow - 1);
       gameScreens.presentTile(itemTiles[i], item.text, item.presentation("text"));
       words.add(itemTiles[i]);
@@ -102,6 +104,7 @@ final class SortingBoard {
       cell(basketRow, column, b < baskets.size() - 1);
       if (basket.picture != null) views.picture(column, basket.picture, 90);
       basketTiles[b] = views.makeButton(basket.label, 26, false, () -> sort(index));
+      if (grow) views.grow(basketTiles[b], 80);
       views.add(column, basketTiles[b], 0);
       gameScreens.presentTile(basketTiles[b], basket.label, basket.presentation());
       words.add(basketTiles[b]);
@@ -127,6 +130,8 @@ final class SortingBoard {
       BoardChrome.registerFeedbackSpeaker(host, sorting, feedback);
     }
     finish = BoardChrome.addFinishButton(context, host, views, status);
+    // The way out sits at the panel's end, well away from the cards.
+    if (views.roomy()) views.spacer(status);
     BoardChrome.addCatalogueButton(context, host, views, status);
     refresh();
   }
@@ -134,7 +139,9 @@ final class SortingBoard {
   /** On the tablet every row of up to nine cards shows, even with words on two lines. */
   private int waitingHeightDp(int rows) {
     if (context.getResources().getConfiguration().screenWidthDp <= 1000) return 110;
-    return rows <= 2 ? 180 : 304;
+    // The taller cards of a short board need a little more.
+    if (rows <= 2) return views.roomy() ? 204 : 180;
+    return 304;
   }
 
   private LinearLayout tileRow(LinearLayout parent) {
@@ -216,7 +223,8 @@ final class SortingBoard {
       GameDefinition.Item item = items.get(i);
       TextView chip =
           views.text(context.getString(R.string.matched_tile, item.text), 22, c.goodInk());
-      chip.setBackground(views.raised(c.goodSoft(), c.goodDepth(), Look.RADIUS, 2, 2));
+      // Flat: a sorted card can no longer be tapped.
+      chip.setBackground(views.outlined(c.goodSoft(), c.goodDepth(), Look.RADIUS, 2));
       chip.setPadding(views.dp(12), views.dp(6), views.dp(12), views.dp(6));
       chip.setGravity(Gravity.CENTER);
       chip.setContentDescription(sortedLabel(i));

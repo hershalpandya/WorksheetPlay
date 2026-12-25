@@ -95,6 +95,20 @@ final class Views {
   }
 
   /**
+   * A wide, tall screen at normal text, so there is height to spare for bigger things to tap. A
+   * phone, a zoomed tablet or enlarged text needs every dp to keep the answers on the first screen.
+   */
+  boolean roomy() {
+    Configuration screen = activity.getResources().getConfiguration();
+    return wideScreen() && screen.screenHeightDp >= 700 && screen.fontScale < LARGE_TEXT;
+  }
+
+  /** Makes a button at least {@code heightDp} tall, where there is room to spare. */
+  void grow(Button button, int heightDp) {
+    if (roomy()) button.setMinHeight(dp(heightDp));
+  }
+
+  /**
    * Two columns side by side on a wide screen. Elsewhere both are {@code content}, so views added
    * in reading order stay in that order in one column.
    */
