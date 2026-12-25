@@ -14,15 +14,6 @@ REPO = Path(__file__).resolve().parents[1]
 COMMAND = REPO / "scripts/release.py"
 PETITS_PAS = REPO / "app/src/petitsPas/assets/games"
 
-# The planet and fraction games adapted from Petits Pas, under the same IDs and card pictures.
-ADAPTED = {
-    "l-atelier-des-fractions.json",
-    "les-fractions-autour-de-moi.json",
-    "les-planetes.json",
-    "les-syllabes-des-planetes.json",
-    "qui-suis-je-dans-le-systeme-solaire.json",
-}
-
 
 class StarterRelease(unittest.TestCase):
     """The checks every non-Petits Pas app with starters must pass; subclasses name the app."""
@@ -117,42 +108,19 @@ class StarterRelease(unittest.TestCase):
         self.assertIn("is not approved", result.stderr)
 
 
-class KleineStapjesReleaseTest(StarterRelease):
-    app = "kleine-stapjes"
-    flavor = "kleineStapjes"
-    starters = {"splitsen-en-optellen-tot-10.json", "tel-en-koppel.json", *ADAPTED}
+class ProefAppReleaseTest(StarterRelease):
+    app = "proef-app"
+    flavor = "proefApp"
+    starters = {"tel-en-koppel.json"}
     matching = "tel-en-koppel.json"
 
-    @unittest.skipIf(
-        os.environ.get("APPFORKIDS_FAST_TESTS") == "1",
-        "skipped in fast test mode: packages and audits all Dutch starter MP3s",
-    )
-    def test_the_starters_bring_their_dutch_clips_and_card_picture(self) -> None:
-        self.assertEqual(self.package("--with-media").returncode, 0)
+    def test_the_starter_brings_its_card_picture_and_no_recordings(self) -> None:
+        result = self.package("--with-media")
+        self.assertEqual(result.returncode, 0, result.stderr)
         out = self.workspace / "out"
         manifest = json.loads((out / "audio/manifest.json").read_text(encoding="utf-8"))
-        self.assertIn("game-tel-en-koppel-retry", manifest["clips"])
-        self.assertTrue((out / "audio/game-tel-en-koppel-retry.mp3").is_file())
+        self.assertEqual(manifest["clips"], {})
         self.assertTrue((out / "art/games/tel-en-koppel.webp").is_file())
-
-
-class LittleStepsReleaseTest(StarterRelease):
-    app = "little-steps"
-    flavor = "littleSteps"
-    starters = {"tens-and-ones.json", "opposite-words.json", *ADAPTED}
-    matching = "opposite-words.json"
-
-    @unittest.skipIf(
-        os.environ.get("APPFORKIDS_FAST_TESTS") == "1",
-        "skipped in fast test mode: packages and audits all English starter MP3s",
-    )
-    def test_the_adapted_games_bring_their_english_clips(self) -> None:
-        self.assertEqual(self.package("--with-media").returncode, 0)
-        out = self.workspace / "out"
-        manifest = json.loads((out / "audio/manifest.json").read_text(encoding="utf-8"))
-        self.assertIn("game-les-planetes-instructions", manifest["clips"])
-        self.assertTrue((out / "audio/game-les-planetes-instructions.mp3").is_file())
-        self.assertTrue((out / "art/games/les-planetes.webp").is_file())
 
 
 # The shared checks run only through the apps above.

@@ -28,7 +28,7 @@ Research for Android Gradle plugin 9.5.3, Gradle 9.9.2, JaCoCo 0.8.16 and Java 1
 
 ## Screenshot tests
 
-JVM screenshot tests check every screen's layout before an emulator or the tablet sees it. See [ADR 0003](adr/0003-jvm-screenshot-tests.md) for the tool, what it covers and what only a device can show. Kleine Stapjes and Little Steps run only `ShippedAppSmokeTest` (generated profile, app name, bundled catalogue) and, in Debug, `GameFormsLayoutTest` (every form of every bundled game at the tablet size).
+JVM screenshot tests check every screen's layout before an emulator or the tablet sees it. See [ADR 0003](adr/0003-jvm-screenshot-tests.md) for the tool, what it covers and what only a device can show. Other shipped apps and the test app `proef-app` run only `ShippedAppSmokeTest` (generated profile, app name, bundled catalogue, first screen) and, in Debug, `GameFormsLayoutTest` (every form of every bundled game at the tablet size).
 
 The pictures are not in git ([ADR 0017](adr/0017-keep-goldens-and-recordings-out-of-git.md)). The tests draw them into `app/build/outputs/screenshots/`, named `<state>-<device>.png`, and `app/src/test/screenshot-fingerprints.txt` holds one SHA-256 of each picture's decoded pixels. For example, `catalogue-end-tablet-200` is the end of the catalogue at the tablet size with 200% text. `tablet-largest` is the tablet at its largest display size with 200% text.
 

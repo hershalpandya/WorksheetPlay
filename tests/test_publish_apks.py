@@ -12,7 +12,10 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import publish_apks
-from app_registry import REPO
+from app_registry import (
+    REPO,
+    load_registry,  # noqa: E402
+)
 from release import ApkInfo
 
 SHA = "0123456789abcdef0123456789abcdef01234567"
@@ -103,7 +106,7 @@ class PreviousTagSelectionTest(unittest.TestCase):
 
 
 class NotesGenerationTest(unittest.TestCase):
-    def test_bundled_games_markdown_renders_all_built_apps_in_grade_order(self) -> None:
+    def test_bundled_games_markdown_renders_the_published_apps_in_grade_order(self) -> None:
         repo = Path(__file__).resolve().parents[1]
         etoiles = json.loads(
             (repo / "app/src/petitsPas/assets/games/compter-les-etoiles.json").read_text(
@@ -113,8 +116,7 @@ class NotesGenerationTest(unittest.TestCase):
         markdown = publish_apks.bundled_games_markdown()
         self.assertIn("## Bundled games", markdown)
         self.assertIn("<code>petits-pas.apk</code>", markdown)
-        self.assertIn("<code>kleine-stapjes.apk</code>", markdown)
-        self.assertIn("<code>little-steps.apk</code>", markdown)
+        self.assertNotIn("proef-app", markdown)
         self.assertIn(
             f"| P1 | Les étoiles à compter (`compter-les-etoiles`) | r{etoiles['revision']} |",
             markdown,
@@ -171,6 +173,31 @@ class BuildAndPublishTest(unittest.TestCase):
         publish_apks.require_family_signature(Path("a.apk"), [family])
         with self.assertRaisesRegex(publish_apks.PublishError, "family key"):
             publish_apks.require_family_signature(Path("a.apk"), ["0" * 64])
+
+    def test_a_test_only_app_is_built_by_gradle_but_never_published(self) -> None:
+        self.assertIn("proef-app", [app.id for app in load_registry().built_apps()])
+        self.assertEqual(["petits-pas"], [app.id for app in publish_apks.built_apps()])
+
+        family = publish_apks.family_certificate()
+        calls: list[list[str | Path]] = []
+
+        def fake_run(cmd: list[str | Path], **_: object) -> subprocess.CompletedProcess[str]:
+            calls.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0)
+
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch.dict("os.environ", {"ANDROID_HOME": "/sdk"}),
+            patch.object(
+                publish_apks,
+                "inspect_apk_details",
+                return_value=ApkInfo("be.hershalpandya.appforkids", 610, "1.0.0", [family]),
+            ),
+        ):
+            publish_apks.build(Path(directory), 610, "refs/tags/v1.0.0", SHA, run=fake_run)
+
+        built = [str(cmd[cmd.index("--app") + 1]) for cmd in calls]
+        self.assertEqual(["petits-pas"], built)
 
     def test_build_passes_version_name_and_skips_unbuilt_apps(self) -> None:
         repo = Path(__file__).resolve().parents[1]

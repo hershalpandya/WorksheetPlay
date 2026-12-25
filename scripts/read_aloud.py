@@ -1845,7 +1845,7 @@ def audit(state_dir: Path, *, max_budget_usd: float | None, second_model: str) -
     The first run queues those, later runs with the same `state_dir` collect them. Returns 0 only
     when every app is collected and all its clips passed.
     """
-    app_ids = [app.id for app in registry().apps]
+    app_ids = [app.id for app in registry().user_apps()]
     left = max_budget_usd
     status = 0
     for position, app_id in enumerate(app_ids):

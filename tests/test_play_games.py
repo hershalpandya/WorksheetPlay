@@ -578,7 +578,7 @@ class SeriesTitleTest(unittest.TestCase):
         self.assertIsNone(series_title(PETITS_PAS, "compter-les-etoiles"))
 
     def test_returns_none_when_series_file_is_missing(self) -> None:
-        self.assertIsNone(series_title(registry().app("kleine-stapjes"), "genre-1-un-ou-une"))
+        self.assertIsNone(series_title(registry().app("proef-app"), "genre-1-un-ou-une"))
 
 
 if __name__ == "__main__":

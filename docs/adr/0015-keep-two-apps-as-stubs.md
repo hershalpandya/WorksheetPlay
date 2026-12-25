@@ -4,8 +4,8 @@ status: superseded by ADR-0018
 
 # Keep Kleine Stapjes and Little Steps as stubs
 
-[ADR 0018](0018-retire-the-dutch-and-english-apps.md) supersedes this. The stubs remain until their
-folders are removed.
+[ADR 0018](0018-retire-the-dutch-and-english-apps.md) supersedes this. Their folders are now removed;
+ADR 0018 names the last commit that contains them.
 
 Each new or rewritten game multiplies into three languages, and every version needs its own text,
 reviews, pictures and recordings. The family's effort goes into Petits Pas. Kleine Stapjes and

@@ -1,4 +1,4 @@
-"""Flemish Dutch, as Kleine Stapjes speaks it: names, typography and read-aloud voice."""
+"""Flemish Dutch (nl-BE): names, typography and read-aloud voice."""
 
 import re
 

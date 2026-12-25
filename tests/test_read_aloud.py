@@ -31,6 +31,7 @@ from gemini_limits import (  # noqa: E402
 from heard_clips import LANGUAGE_CHECK, TRANSCRIBE, HeardClips  # noqa: E402
 from jsonio import DataError  # noqa: E402
 from language_packs import SPOKEN_WORDS_CHECK, SpeechLanguage  # noqa: E402
+from language_packs.en import INDIAN_ENGLISH  # noqa: E402
 from release import ReleaseError, read_json  # noqa: E402
 from speech_engine import Heard, NoVerdict  # noqa: E402
 
@@ -1043,12 +1044,11 @@ class FakeSpeechEngine:
 
 class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
     def test_fake_engine_receives_each_apps_speech_code_end_to_end(self) -> None:
-        for app_id, expected_code in (
-            ("petits-pas", "fr-FR"),
-            ("kleine-stapjes", "nl-NL"),
-            ("little-steps", "en-IN"),
+        for lang, expected_code in (
+            (languages.speech_for_app("petits-pas"), "fr-FR"),
+            (languages.speech_for_app("proef-app"), "nl-NL"),
+            (INDIAN_ENGLISH, "en-IN"),
         ):
-            lang = languages.speech_for_app(app_id)
             engine = FakeSpeechEngine(
                 {"hello": Heard(text="Bonjour.", language=lang.primary_language)}
             )
@@ -1377,7 +1377,7 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
         self.assertTrue(all(fr.carrier_prefix in item for item in seen_inputs))
 
     def test_ambiguous_short_word_exception_is_strictly_guarded(self) -> None:
-        nl = languages.speech_for_app("kleine-stapjes")
+        nl = languages.speech_for_app("proef-app")
         with tempfile.TemporaryDirectory() as directory:
             audio = Path(directory)
             clip = audio / "mars.mp3"
@@ -1538,7 +1538,7 @@ class SpeechEngineAndLanguageCheckTest(unittest.TestCase):
 
     def test_batch_collect_commands_reject_mismatched_app_language_and_bad_keys(self) -> None:
         fr = languages.speech_for_app("petits-pas")
-        nl = languages.speech_for_app("kleine-stapjes")
+        nl = languages.speech_for_app("proef-app")
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "batch.json").write_text(
@@ -1637,8 +1637,8 @@ class ChangedNumberTest(unittest.TestCase):
 
     def test_only_a_replaced_number_is_a_finding(self) -> None:
         fr = languages.speech_for_app("petits-pas")
-        nl = languages.speech_for_app("kleine-stapjes")
-        en = languages.speech_for_app("little-steps")
+        nl = languages.speech_for_app("proef-app")
+        en = INDIAN_ENGLISH
         for language, text, heard, expected in (
             (fr, "5 + 5 + 5 = 15", "quatre plus cinq plus cinq égale quinze", (5, 4)),
             (fr, "3 × 10, c’est 3 assiettes", "douze fois dix, c'est trois assiettes", (3, 12)),
@@ -2539,7 +2539,7 @@ class SpokenWordsCheckTest(unittest.TestCase):
             self.assertNotIn("check", clips["bad"]["approval"]["languageCheck"])
 
     def test_language_names_are_normalised_before_comparing(self) -> None:
-        nl = languages.speech_for_app("kleine-stapjes")
+        nl = languages.speech_for_app("proef-app")
         heard = Heard(
             text="vijf plus vijf",
             language="Dutch",
