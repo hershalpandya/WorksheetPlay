@@ -41,7 +41,7 @@ In every symbol, black outlines and shapes become `text_primary` and white stays
 2. Change its colours as above: black to `text_primary`, OpenMoji accents to the nearest Petits Pas colour, and give unfilled shapes the `text_primary` fill they get by default.
 3. Turn `<polygon>`, `<polyline>`, `<line>`, `<rect>`, `<circle>` and `<ellipse>` into `<path>` elements (apply any `transform` to the coordinates), then convert with [svg2vectordrawable](https://www.npmjs.com/package/svg2vectordrawable) 2.x (`s2v -i in.svg -o out.xml`). The converter silently drops polygons and lines, so compare the shape count with the SVG.
 4. Replace palette hex colours with `@color/…` references, and start the file with a comment naming the OpenMoji code and version.
-5. Add a row above, and re-record the screenshot goldens.
+5. Add a row above, and [re-record the screenshot fingerprints](quality-practices.md#screenshot-tests).
 
 ## Counting pictures
 

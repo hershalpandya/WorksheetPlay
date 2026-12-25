@@ -28,19 +28,28 @@ Research for Android Gradle plugin 9.5.3, Gradle 9.9.2, JaCoCo 0.8.16 and Java 1
 
 ## Screenshot tests
 
-JVM screenshot tests check every screen's layout before an emulator or the tablet sees it. See [ADR 0003](adr/0003-jvm-screenshot-tests.md) for the tool, what it covers and what only a device can show. Kleine Stapjes and Little Steps run only `ShippedAppSmokeTest` (generated profile, app name, bundled catalogue) and, in Debug, `GameFormsLayoutTest` (every form of every bundled game at the tablet size) through `verifyRoborazziDebug` and `verifyRoborazziCoverage`. The golden images are in `app/src/test/screenshots/`, named `<state>-<device>.png`. For example, `catalogue-end-tablet-200.png` is the end of the catalogue at the tablet size with 200% text. `tablet-largest` is the tablet at its largest display size with 200% text.
+JVM screenshot tests check every screen's layout before an emulator or the tablet sees it. See [ADR 0003](adr/0003-jvm-screenshot-tests.md) for the tool, what it covers and what only a device can show. Kleine Stapjes and Little Steps run only `ShippedAppSmokeTest` (generated profile, app name, bundled catalogue) and, in Debug, `GameFormsLayoutTest` (every form of every bundled game at the tablet size).
+
+The pictures are not in git ([ADR 0017](adr/0017-keep-goldens-and-recordings-out-of-git.md)). The tests draw them into `app/build/outputs/screenshots/`, named `<state>-<device>.png`, and `app/src/test/screenshot-fingerprints.txt` holds one SHA-256 of each picture's decoded pixels. For example, `catalogue-end-tablet-200` is the end of the catalogue at the tablet size with 200% text. `tablet-largest` is the tablet at its largest display size with 200% text.
 
 ```bash
-# Compare every screen with its golden image (CI runs this).
-APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:verifyRoborazziCoverage :app:verifyRoborazziDebug
+# Draw every screen and compare it with its fingerprint (CI runs this).
+uv run --locked python scripts/screenshots.py verify
 
-# Re-record the goldens after an intentional UI change.
-APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:recordRoborazziCoverage :app:recordRoborazziDebug
+# After an intentional UI change: draw every screen and rewrite the fingerprints.
+uv run --locked python scripts/screenshots.py record
+
+# Before, after and difference of two folders of pictures, as one HTML page.
+uv run --locked python scripts/screenshots.py report --before <folder> --after <folder> --output <file.html>
 ```
 
-- A failure lists its layout and accessibility faults in words first, for example `Button « Jouer » cuts off its text: needs 98 px of height, has 96` or `EditText is a 519×45 dp touch target, under 48 dp`. When only the image changed, `app/build/outputs/roborazzi/` holds a `_compare.png` for each changed screen, showing the golden, the new render and the difference. In CI, the `screenshot-diffs` artifact holds the same files.
-- A pull request that changes the UI on purpose re-records its goldens in the same pull request. Re-recording doesn't remove the golden of a state that was renamed or deleted, so delete it by hand.
-- Reviewers open each changed PNG in GitHub's image diff (swipe or onion skin) and check that every change was intended. A re-recorded golden that still breaks a layout check doesn't pass, so recording can't hide a fault.
+The script sets `APPFORKIDS_TEST_STARTERS=1`, empties the folder, then runs `./gradlew :app:renderScreenshots`. To see a change locally, copy `app/build/outputs/screenshots/` elsewhere before making it and pass both folders to `report`.
+
+- `verify` names every changed, missing and extra screenshot. No pixel may differ: there is no colour tolerance.
+- A failing test lists its layout and accessibility faults in words, for example `Button « Jouer » cuts off its text: needs 98 px of height, has 96` or `EditText is a 519×45 dp touch target, under 48 dp`. `verify` and `record` then fail too, and `record` leaves the file as it was, so recording can't hide a fault.
+- A pull request that changes the UI on purpose commits the new fingerprints. `record` also drops the lines of renamed and deleted states. When two branches change the same screen, the file conflicts: update from `main`, then record again.
+- On a pull request, CI comments with a link to a page showing before, after and difference for each screen the branch changes, whether or not `verify` passed. Reviewers open it and check that every change was intended. Forks and Dependabot get no comment: the job summary lists the screens and the run's artifacts hold the page.
+- "Before" is the commit the branch started from. CI takes its pictures from the `screenshots-<commit>` artifact that each push to `main` saves for 90 days, or draws that commit again.
 - These tests add to the device checks and don't replace them. The emulator jobs stay, and the `testing` skill says when a change also needs the tablet.
 
 ## Game layout check

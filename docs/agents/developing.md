@@ -36,7 +36,7 @@ replaced revision is not archived ([content provenance](../content-provenance.md
 
 ## Layout changes
 
-- Check a layout change with the [screenshot tests](../quality-practices.md#screenshot-tests). Look at the failing `_compare.png` files in `app/build/outputs/roborazzi/` (shrink them with `sips -Z 1000`). Re-record after an intended change and commit the new goldens in the same pull request.
+- Check a layout change with the [screenshot tests](../quality-practices.md#screenshot-tests). Look at the pictures `verify` names in `app/build/outputs/screenshots/` (shrink them with `sips -Z 1000`). After an intended change, run `scripts/screenshots.py record` and commit the new fingerprints in the same pull request.
 - Iterate on the computer, then on the emulator. The `testing` skill lists what only the tablet can show, such as the Samsung keyboard, real touch and the cover sleep ([ADR 0003](../adr/0003-jvm-screenshot-tests.md#limits)), and when a tablet session is needed.
 - The first run downloads Robolectric's SDK 35 and SDK 31 jars (about 200 MB each) into `~/.m2`. After that the whole suite takes under a minute.
 - `sips` and Gradle can't write their temporary files inside the Claude Code sandbox, so run both outside it.
