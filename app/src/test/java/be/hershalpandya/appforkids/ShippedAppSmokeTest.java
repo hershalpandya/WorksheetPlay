@@ -5,18 +5,23 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
 /**
- * Checks that every shipped app's generated profile and bundled catalogue are usable. It does not
- * assume a language, so it runs for each app's variant, not only the French Petits Pas screens.
+ * Checks that every shipped and testOnly app starts with a usable generated profile and bundled
+ * catalogue. It does not assume a language, so it runs for each app's variant, not only the French
+ * Petits Pas screens.
  */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35)
@@ -44,6 +49,28 @@ public final class ShippedAppSmokeTest {
   public void appNameIsSet() {
     Context context = RuntimeEnvironment.getApplication();
     assertFalse(context.getString(R.string.app_name).trim().isEmpty());
+  }
+
+  @Test
+  public void appStartsWithItsCatalogue() {
+    MainActivity activity = Robolectric.buildActivity(MainActivity.class).setup().get();
+    assertFalse(activity.games().isEmpty());
+    View screen = activity.getWindow().getDecorView();
+    assertFalse(shows(screen, activity.getString(R.string.games_unavailable)));
+    // The preview opens its catalogue; a release first asks who plays.
+    if (!BuildConfig.PREVIEW) {
+      assertTrue(shows(screen, activity.getString(R.string.who_plays)));
+    }
+  }
+
+  private static boolean shows(View view, String text) {
+    if (view instanceof TextView label && label.getText().toString().equals(text)) return true;
+    if (view instanceof ViewGroup group) {
+      for (int index = 0; index < group.getChildCount(); index++) {
+        if (shows(group.getChildAt(index), text)) return true;
+      }
+    }
+    return false;
   }
 
   @Test

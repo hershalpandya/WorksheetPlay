@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from app_registry import registry  # noqa: E402
 from app_strings import AppStrings, formatted, unescaped  # noqa: E402
 from jsonio import DataError  # noqa: E402
+from language_packs.en import LANGUAGE as ENGLISH  # noqa: E402
 
 
 class AppStringsTest(unittest.TestCase):
@@ -40,18 +41,15 @@ class AppStringsTest(unittest.TestCase):
         self.assertEqual(
             "+0 point · Score\u00a0: 4/20", self.petits_pas.quantity("points_won", 0, 0, 4, 20)
         )
-        english = AppStrings.load(registry().app("little-steps"))
-        self.assertEqual("+0 points · Score: 4/20", english.quantity("points_won", 0, 0, 4, 20))
-        self.assertEqual("+1 point · Score: 5/20", english.quantity("points_won", 1, 1, 5, 20))
+        # English counts 0 as many; its pack says so without any English app.
+        self.assertEqual(["other", "one", "other"], [ENGLISH.plural(count) for count in (0, 1, 2)])
         with self.assertRaises(DataError):
             self.petits_pas.quantity("question_progress", 1)
 
     def test_a_build_type_overrides_the_app_name(self) -> None:
-        app = registry().app("kleine-stapjes")
-        self.assertEqual("Leerspelletjes", AppStrings.load(app).text("app_name"))
-        self.assertEqual(
-            "Leerspelletjes · Proefversie", AppStrings.load(app, "debug").text("app_name")
-        )
+        app = registry().app("proef-app")
+        self.assertEqual("Proefapp", AppStrings.load(app).text("app_name"))
+        self.assertEqual("Proefapp · Proefversie", AppStrings.load(app, "debug").text("app_name"))
 
     def test_a_missing_string_or_argument_is_an_error(self) -> None:
         with self.assertRaises(DataError):

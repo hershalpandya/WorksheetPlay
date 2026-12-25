@@ -42,9 +42,8 @@ class PreviewReviewTest(unittest.TestCase):
         with self.assertRaises(ReleaseError):
             check(self.draft, self.review, "petits-pas")
         # A Petits Pas draft cannot be reviewed or previewed as another app's game.
-        for app in ("kleine-stapjes", "little-steps"):
-            with self.subTest(app=app), self.assertRaisesRegex(ReleaseError, "different app"):
-                check(self.draft, self.review, app)
+        with self.assertRaisesRegex(ReleaseError, "different app"):
+            check(self.draft, self.review, "proef-app")
 
     def test_findings_and_assets(self) -> None:
         self.data["findings"] = [
@@ -103,18 +102,16 @@ class PreviewReviewTest(unittest.TestCase):
             prepare(self.draft, self.root / "new-review.json")
 
 
-class KleineStapjesPreviewReviewTest(unittest.TestCase):
+class ProefAppPreviewReviewTest(unittest.TestCase):
     def test_a_flemish_draft_is_reviewed_for_its_own_app(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             draft = root / "game.json"
             review = root / "review.json"
-            draft.write_bytes(
-                (REPO / "tests/fixtures/kleine-stapjes/samen-tot-tien.json").read_bytes()
-            )
-            prepare(draft, review, "kleine-stapjes")
+            draft.write_bytes((REPO / "tests/fixtures/proef-app/samen-tot-tien.json").read_bytes())
+            prepare(draft, review, "proef-app")
             data = json.loads(review.read_text(encoding="utf-8"))
-            self.assertEqual(data["app"], "kleine-stapjes")
+            self.assertEqual(data["app"], "proef-app")
             self.assertEqual(data["grade"], "Leerjaar 1")
             self.assertEqual(
                 set(data["assets"]), {"classification-v1.json", "art/argile/star.webp"}
@@ -122,7 +119,7 @@ class KleineStapjesPreviewReviewTest(unittest.TestCase):
             for entry in data["reviews"].values():
                 entry.update(reviewer="Reviewer", notes="Checked each item.")
             review.write_text(json.dumps(data), encoding="utf-8")
-            check(draft, review, "kleine-stapjes")
+            check(draft, review, "proef-app")
             with self.assertRaisesRegex(ReleaseError, "different app"):
                 check(draft, review, "petits-pas")
             with ZipFile(root / "preview.apk", "w") as archive:
@@ -139,7 +136,7 @@ class KleineStapjesPreviewReviewTest(unittest.TestCase):
             with self.assertRaisesRegex(
                 DraftError, "different asset bytes: classification-v1.json"
             ):
-                check(draft, review, "kleine-stapjes", root / "preview.apk")
+                check(draft, review, "proef-app", root / "preview.apk")
 
 
 if __name__ == "__main__":

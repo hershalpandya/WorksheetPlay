@@ -1,4 +1,4 @@
-"""Indian English, as Little Steps speaks it: names, typography and read-aloud voice."""
+"""Indian English (en-IN): names, typography and read-aloud voice."""
 
 import re
 
