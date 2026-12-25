@@ -17,7 +17,7 @@ if ! command -v uv >/dev/null 2>&1; then
     | env UV_UNMANAGED_INSTALL="$local_bin" sh
 fi
 
-# 2. Install pinned Android command-line tools and SDK 36 (no emulator/system image).
+# 2. Install pinned Android command-line tools and SDK 37 (no emulator/system image).
 sudo mkdir -p "$android_home"
 sudo chown -R "$(id -u):$(id -g)" "$android_home"
 
@@ -42,7 +42,7 @@ fi
 # sdkmanager closes stdin once it finishes reading license responses.
 (set +o pipefail; yes | "$tools_dir/sdkmanager" --sdk_root="$android_home" --licenses)
 "$tools_dir/sdkmanager" --sdk_root="$android_home" --install \
-  "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+  "platforms;android-37.0" "build-tools;36.0.0" "platform-tools"
 
 # 3. Persist env vars for interactive login shells and non-interactive SSH commands.
 q_android_home=$(printf '%q' "$android_home")

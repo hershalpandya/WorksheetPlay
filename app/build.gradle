@@ -209,7 +209,7 @@ builtApps.each { app ->
 
 android {
     namespace 'be.hershalpandya.appforkids'
-    compileSdk 36
+    compileSdk 37
     buildToolsVersion '36.0.0'
 
     compileOptions {
@@ -356,8 +356,8 @@ android {
 }
 
 dependencies {
-    // 1.17.0 needs compileSdk 36. See docs/adr/0002-androidx-core-insets.md before changing it.
-    implementation 'androidx.core:core:1.17.0'
+    // 1.19.1 needs compileSdk 37; 1.20.0 drops API 23. See docs/adr/0002-androidx-core-insets.md before changing it.
+    implementation 'androidx.core:core:1.19.1'
 
     // JVM screenshot tests: see docs/adr/0003-jvm-screenshot-tests.md before changing these.
     testImplementation 'junit:junit:4.13.2'

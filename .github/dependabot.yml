@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # 1.20.0 needs minSdk 24 and would drop Android 6. See docs/adr/0002-androidx-core-insets.md.
+      - dependency-name: "androidx.core:core"
+        versions: [">=1.20.0"]
 
   - package-ecosystem: github-actions
     directory: /

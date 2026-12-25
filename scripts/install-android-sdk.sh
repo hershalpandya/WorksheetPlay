@@ -3,7 +3,7 @@
 # and tablet image when ANDROID_TABLET_IMAGE names one. Screenshot tests need no emulator.
 set -euo pipefail
 
-packages=("platforms;android-36" "build-tools;36.0.0" "platform-tools")
+packages=("platforms;android-37.0" "build-tools;36.0.0" "platform-tools")
 if [[ -n ${ANDROID_TABLET_IMAGE:-} ]]; then
   packages+=("emulator" "$ANDROID_TABLET_IMAGE")
 fi
