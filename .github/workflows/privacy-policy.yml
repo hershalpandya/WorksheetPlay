@@ -57,7 +57,7 @@ jobs:
           APPFORKIDS_PUBLISHER_CONFIG: ${{ secrets.APPFORKIDS_PUBLISHER_CONFIG }}
           APPFORKIDS_PRIVACY_POLICY_TEMPLATE: ${{ secrets.APPFORKIDS_PRIVACY_POLICY_TEMPLATE }}
         run: python3 scripts/render_privacy_policy.py _site/privacy-policy.html
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: steps.inputs.outputs.configured == 'true'
 
   publish:
