@@ -1,7 +1,6 @@
 package be.hershalpandya.appforkids;
 
 import android.content.Context;
-import android.content.res.Configuration;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -60,7 +59,7 @@ final class SortingBoard {
     views.title(panes.end, context.getString(R.string.items_to_sort), 20);
     List<GameDefinition.Item> items = sorting.items();
     itemTiles = new Button[items.size()];
-    int perRow = views.wideScreen() ? 3 : 2;
+    int perRow = views.size().wide() ? 3 : 2;
     LinearLayout row = null;
     List<Button> words = new ArrayList<>();
     LinearLayout waiting = new LinearLayout(context);
@@ -89,9 +88,7 @@ final class SortingBoard {
 
     // In portrait the panes have no card behind them: one keeps the heading's contrast there.
     LinearLayout basketArea =
-        context.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE
-            ? panes.end
-            : views.card(panes.end, c.surface());
+        views.size().landscape() ? panes.end : views.card(panes.end, c.surface());
     views.title(basketArea, context.getString(R.string.baskets), 20);
     LinearLayout basketRow = tileRow(basketArea);
     basketTiles = new Button[baskets.size()];
@@ -113,7 +110,7 @@ final class SortingBoard {
       basketContents[b].setPadding(views.dp(6), views.dp(6), views.dp(6), views.dp(6));
       // Room for two one-line cards: their padding and margins, then their text, which grows with
       // the text size. More cards scroll (#285).
-      int cards = Math.round(68 + 60 * context.getResources().getConfiguration().fontScale);
+      int cards = Math.round(68 + 60 * views.size().fontScale());
       views.boundedScroll(column, basketContents[b], cards);
     }
     gameScreens.keepWordsWhole(panes.end, words);
@@ -128,18 +125,15 @@ final class SortingBoard {
     for (TextView feedback : List.of(goodFeedback, retryFeedback)) {
       BoardChrome.registerFeedbackSpeaker(host, sorting, feedback);
     }
-    finish = BoardChrome.addFinishButton(context, host, views, status);
-    // The way out sits at the panel's end, well away from the cards.
-    if (views.roomy()) views.spacer(status);
-    BoardChrome.addCatalogueButton(context, host, views, status);
+    finish = BoardChrome.addStatusEnd(context, host, views, status);
     refresh();
   }
 
   /** On the tablet every row of up to nine cards shows, even with words on two lines. */
   private int waitingHeightDp(int rows) {
-    if (context.getResources().getConfiguration().screenWidthDp <= 1000) return 110;
+    if (views.size().sortingCardsScroll()) return 110;
     // The taller cards of a short board need a little more.
-    if (rows <= 2) return views.roomy() ? 204 : 180;
+    if (rows <= 2) return views.size().roomy() ? 204 : 180;
     return 304;
   }
 
@@ -165,9 +159,7 @@ final class SortingBoard {
   }
 
   private void select(int index) {
-    host.selectTile(index);
-    refresh();
-    selection.announceForAccessibility(selection.getText());
+    BoardChrome.select(host, index, this::refresh, selection);
   }
 
   private void sort(int basket) {
@@ -233,8 +225,8 @@ final class SortingBoard {
       views.add(basketContents[item.basket], chip, 6);
     }
     String message = sorting.feedbackMessage();
-    boolean hint = message != null && selected != BoardRound.NO_SELECTION;
-    boolean cheer = message != null && !hint;
+    boolean hint = sorting.verdict() == BoardRound.Verdict.RETRY;
+    boolean cheer = sorting.verdict() == BoardRound.Verdict.RIGHT;
     goodFeedback.setText(cheer ? message : null);
     retryFeedback.setText(hint ? message : null);
     int symbol = sorting.feedbackPresentation().symbol();
@@ -242,7 +234,6 @@ final class SortingBoard {
     views.setSymbol(retryFeedback, hint ? symbol : 0);
     goodCard.setVisibility(cheer ? View.VISIBLE : View.GONE);
     retryCard.setVisibility(hint ? View.VISIBLE : View.GONE);
-    finish.setVisibility(complete ? View.VISIBLE : View.GONE);
-    host.speakers().refresh();
+    BoardChrome.refreshFinish(host, sorting, finish);
   }
 }

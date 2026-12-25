@@ -30,10 +30,10 @@ final class PointsCard {
     card = views.card(parent, c.surface());
     // It shows on every round screen, so on a short one, such as a zoomed tablet, it is lower to
     // keep the last row of words on the first screen (#285).
-    boolean compact = context.getResources().getConfiguration().screenHeightDp < 700;
+    boolean compact = views.size().low();
     int edge = views.dp(compact ? 6 : 10);
     // In a panel it has no frame, so it lines up with the answers like any line of information.
-    int side = views.wideScreen() ? 0 : views.dp(18);
+    int side = views.size().wide() ? 0 : views.dp(18);
     card.setPadding(side, edge, side, edge);
     // TalkBack announces the new points after each answer (#238).
     card.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);

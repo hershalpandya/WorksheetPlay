@@ -9,7 +9,6 @@ import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.Space;
 import android.widget.TextView;
 import androidx.core.util.Function;
 import be.hershalpandya.appforkids.CatalogueFilter.Facet;
@@ -75,7 +74,7 @@ final class CatalogueScreens {
     List<Option> subjects =
         CatalogueFilter.ALL.options(Facet.SUBJECT, host.games(), AppProfile.GRADES);
     WrapRow chips = subjects.size() >= 2 ? subjectChips(subjects) : null;
-    if (views.wideScreen()) {
+    if (views.size().wide()) {
       // Each in a row of its own, which its 🔊 joins.
       LinearLayout start = new LinearLayout(context);
       LinearLayout end = new LinearLayout(context);
@@ -129,7 +128,7 @@ final class CatalogueScreens {
     }
     grid.finish();
     if (ordered.isEmpty()) {
-      LinearLayout about = views.wideScreen() ? views.card(content, c.surface()) : content;
+      LinearLayout about = views.size().wide() ? views.card(content, c.surface()) : content;
       host.speakers()
           .add(views.body(about, context.getString(R.string.no_games_for_filter)), "no-games");
       Button clear =
@@ -140,7 +139,7 @@ final class CatalogueScreens {
               false,
               R.drawable.symbol_clear_filters,
               this::clearFilters);
-      if (views.wideScreen()) clear.getLayoutParams().width = -2;
+      if (views.size().wide()) clear.getLayoutParams().width = -2;
       host.speakers().add(clear, "clear-filters");
     }
   }
@@ -186,9 +185,9 @@ final class CatalogueScreens {
               host.show(Screen.CATALOGUE);
             });
     // Across the whole tablet a back button would look like the page's main action.
-    if (views.wideScreen()) back.getLayoutParams().width = -2;
+    if (views.size().wide()) back.getLayoutParams().width = -2;
     // On the wide page the words take a card, off the backdrop's scenery.
-    LinearLayout about = views.wideScreen() ? views.card(content, c.surface()) : content;
+    LinearLayout about = views.size().wide() ? views.card(content, c.surface()) : content;
     views.title(about, series.title(), 38);
     if (!series.description().isEmpty()) {
       views.body(about, series.description());
@@ -341,7 +340,7 @@ final class CatalogueScreens {
   private Button chip(String label, int symbol, boolean selected, int activeColor, Runnable tap) {
     Button button = new Button(context);
     button.setText(label);
-    button.setTextSize(views.wideScreen() ? 16 : 17);
+    button.setTextSize(views.size().wide() ? 16 : 17);
     button.setAllCaps(false);
     button.setSingleLine(true);
     button.setMinHeight(views.dp(48 + Look.DEPTH));
@@ -357,7 +356,7 @@ final class CatalogueScreens {
     }
     button.setPadding(views.dp(12), views.dp(6), views.dp(12), views.dp(6 + Look.DEPTH));
     // On a phone the words alone let the subjects share one row, so the games start higher.
-    if (symbol != 0 && views.wideScreen()) {
+    if (symbol != 0 && views.size().wide()) {
       views.setSymbol(button, symbol);
     }
     button.setOnClickListener(view -> tap.run());
@@ -569,7 +568,7 @@ final class CatalogueScreens {
   /** Game cards, two to a row on a wide screen at normal text, else one. */
   private final class Grid {
     private final LinearLayout content;
-    private final boolean paired = views.extraWideScreen() && !views.largeText();
+    private final boolean paired = views.size().extraWide() && !views.size().largeText();
     private LinearLayout open;
 
     Grid(LinearLayout content) {
@@ -581,28 +580,20 @@ final class CatalogueScreens {
       boolean second = open != null;
       LinearLayout row = open;
       if (!second) {
-        row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setBaselineAligned(false);
+        row = CellRow.create(context);
         views.add(content, row, 14);
       }
       LinearLayout card = views.gridCard(row, c.surface());
       // Both cards of a row are as tall as the taller one.
-      card.setLayoutParams(half(-1, second));
+      CellRow.place(row, card, -1, views.dp(16));
       open = second ? null : row;
       return card;
     }
 
     /** An odd last card keeps its half width. */
     void finish() {
-      if (open != null) open.addView(new Space(context), half(-1, true));
+      if (open != null) CellRow.fill(open, 2, -1, views.dp(16));
       open = null;
-    }
-
-    private LinearLayout.LayoutParams half(int height, boolean second) {
-      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, height, 1);
-      if (second) params.setMarginStart(views.dp(16));
-      return params;
     }
   }
 
@@ -619,7 +610,7 @@ final class CatalogueScreens {
       int colour,
       Runnable onArtTap) {
     LinearLayout card = grid.card();
-    boolean wide = views.wideScreen();
+    boolean wide = views.size().wide();
     LinearLayout title = null;
     if (wide) {
       card.setOrientation(LinearLayout.HORIZONTAL);

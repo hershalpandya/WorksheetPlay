@@ -2,7 +2,6 @@ package be.hershalpandya.appforkids;
 
 import android.app.Activity;
 import android.content.res.ColorStateList;
-import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
@@ -28,9 +27,6 @@ final class Views {
   /** Names shrink to fit, but never below this; a longer one breaks instead. */
   static final float SMALLEST_NAME_SP = 14;
 
-  /** From this text size, words need more room, so pictures shrink and rows stack. */
-  static final float LARGE_TEXT = 1.3f;
-
   private final Activity activity;
   private final Look.Palette c;
   private final Pictures pictures;
@@ -48,23 +44,23 @@ final class Views {
     this.pageRoot = pageRoot;
   }
 
-  /** An approved clay picture, centred and whole; nothing if the APK lacks it. */
-  void picture(LinearLayout parent, GameDefinition.GamePicture picture, int heightDp) {
+  /** An approved clay picture, centred and whole; nothing, and null, if the APK lacks it. */
+  ImageView picture(LinearLayout parent, GameDefinition.GamePicture picture, int heightDp) {
     android.graphics.Bitmap bitmap = pictures.get(picture.path());
-    if (bitmap == null) return;
+    if (bitmap == null) return null;
     ImageView view = new ImageView(activity);
     view.setImageBitmap(bitmap);
     view.setScaleType(ImageView.ScaleType.FIT_CENTER);
     view.setContentDescription(picture.description());
     parent.addView(
         view, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(heightDp)));
+    return view;
   }
 
   /** Keep long boards scrollable without pushing their destination or selection away. */
   void boundedScroll(LinearLayout parent, View child, int maxHeightDp) {
     // In portrait the panes stack and the page itself scrolls.
-    if (activity.getResources().getConfiguration().orientation
-        != Configuration.ORIENTATION_LANDSCAPE) {
+    if (!size().landscape()) {
       add(parent, child, 6);
       return;
     }
@@ -89,40 +85,26 @@ final class Views {
     return false;
   }
 
-  /**
-   * A landscape tablet is wide but short, so game screens there use the width: {@link #panes} puts
-   * the task and the answers side by side instead of under each other.
-   */
-  boolean wideScreen() {
-    return activity.getResources().getConfiguration().screenWidthDp >= 840;
-  }
-
-  /**
-   * Wide enough for the game list's header on one row and two cards beside each other; on a smaller
-   * tablet their words would break.
-   */
-  boolean extraWideScreen() {
-    return activity.getResources().getConfiguration().screenWidthDp >= 1100;
-  }
-
-  /**
-   * A wide, tall screen at normal text, so there is height to spare for bigger things to tap. A
-   * phone, a zoomed tablet or enlarged text needs every dp to keep the answers on the first screen.
-   */
-  boolean roomy() {
-    Configuration screen = activity.getResources().getConfiguration();
-    return wideScreen() && screen.screenHeightDp >= 700 && screen.fontScale < LARGE_TEXT;
+  /** The room this screen has. Read each time: the text size may change under a running app. */
+  ScreenSize size() {
+    return ScreenSize.of(activity);
   }
 
   /** Makes a button at least {@code heightDp} tall, where there is room to spare. */
   void grow(Button button, int heightDp) {
-    if (roomy()) button.setMinHeight(dp(heightDp));
+    if (size().roomy()) button.setMinHeight(dp(heightDp));
   }
 
   /**
-   * Two columns side by side on a wide screen. Elsewhere both are {@code content}, so views added
-   * in reading order stay in that order in one column.
+   * Lets a view already in a panel take the height left over, where there is room to spare. A card
+   * then centres what it holds.
    */
+  void takeSpareHeight(View child) {
+    if (!size().roomy()) return;
+    ((LinearLayout.LayoutParams) child.getLayoutParams()).weight = 1;
+    if (child instanceof LinearLayout box) box.setGravity(Gravity.CENTER_VERTICAL);
+  }
+
   /** Where a game screen puts its views: side by side on a wide screen, else one column. */
   static final class Panes {
     final LinearLayout start;
@@ -134,8 +116,12 @@ final class Views {
     }
   }
 
+  /**
+   * Two columns side by side on a wide screen. Elsewhere both are {@code content}, so views added
+   * in reading order stay in that order in one column.
+   */
   Panes panes(LinearLayout content, float startWeight, float endWeight) {
-    if (!wideScreen()) return new Panes(content, content);
+    if (!size().wide()) return new Panes(content, content);
     LinearLayout row = new LinearLayout(activity);
     row.setOrientation(LinearLayout.HORIZONTAL);
     row.setBaselineAligned(false);
@@ -256,11 +242,6 @@ final class Views {
     return card;
   }
 
-  /** Whether text is enlarged enough that rows stack and grids lose a column. */
-  boolean largeText() {
-    return activity.getResources().getConfiguration().fontScale >= LARGE_TEXT;
-  }
-
   /** The width of the longest word, in pixels; a hyphenated name counts as one. */
   static float longestWord(TextView view) {
     float longest = 0;
@@ -308,6 +289,17 @@ final class Views {
     view.setScaleType(ImageView.ScaleType.FIT_CENTER);
     view.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     return view;
+  }
+
+  /** A child's avatar at {@code path}, or the child symbol when there is none. Decorative. */
+  ImageView avatarPicture(String path) {
+    ImageView avatar = path == null ? null : picture(path);
+    if (avatar != null) return avatar;
+    avatar = new ImageView(activity);
+    avatar.setImageResource(R.drawable.symbol_child);
+    avatar.setScaleType(ImageView.ScaleType.FIT_CENTER);
+    avatar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    return avatar;
   }
 
   /** A quiet label on a card: information, so it stays behind the title and the picture. */
@@ -413,37 +405,6 @@ final class Views {
       LinearLayout parent, String label, int size, boolean main, int symbol, Runnable action) {
     Button button = withSymbol(makeButton(label, size, main, action), symbol);
     add(parent, button, 12);
-    return button;
-  }
-
-  Button button(
-      LinearLayout parent,
-      String label,
-      int size,
-      boolean main,
-      String picturePath,
-      int fallbackSymbol,
-      Runnable action) {
-    Button button = withPicture(makeButton(label, size, main, action), picturePath, fallbackSymbol);
-    add(parent, button, 12);
-    return button;
-  }
-
-  Button withPicture(Button button, String picturePath, int fallbackSymbol) {
-    android.graphics.Bitmap bitmap = pictures.get(picturePath);
-    if (bitmap == null) {
-      setSymbol(button, fallbackSymbol);
-      return button;
-    }
-    GradientDrawable disc = new GradientDrawable();
-    disc.setShape(GradientDrawable.OVAL);
-    disc.setColor(Color.WHITE);
-    Drawable picture = new BitmapDrawable(activity.getResources(), bitmap);
-    LayerDrawable badge = new LayerDrawable(new Drawable[] {disc, picture});
-    badge.setLayerInset(1, dp(3), dp(3), dp(3), dp(3));
-    badge.setBounds(0, 0, dp(48), dp(48));
-    button.setCompoundDrawablesRelative(badge, null, null, null);
-    button.setCompoundDrawablePadding(dp(10));
     return button;
   }
 

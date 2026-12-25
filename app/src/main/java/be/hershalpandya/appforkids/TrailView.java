@@ -32,7 +32,7 @@ final class TrailView extends View {
     super(context);
     this.views = views;
     this.snail = snail;
-    heightDp = views.roomy() ? 64 : 56;
+    heightDp = views.size().roomy() ? 64 : 56;
     setBackground(views.outlined(c.surface(), c.edge(), heightDp / 2, 2));
     setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
   }

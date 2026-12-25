@@ -13,6 +13,16 @@ import java.util.List;
 final class BoardRound implements Round {
   static final int NO_SELECTION = -1;
 
+  /** What the message now showing says about the last try. */
+  enum Verdict {
+    /** No message shows. */
+    NONE,
+    /** The message is for a tile just done. */
+    RIGHT,
+    /** The message is the chosen tile's hint after a wrong target. */
+    RETRY
+  }
+
   /**
    * The messages a tile shows, which games keep per pair or per item. A plain interface rather than
    * java.util.function, which needs API 24 (the app supports 23).
@@ -383,9 +393,16 @@ final class BoardRound implements Round {
     return feedback;
   }
 
+  /** A retry hint keeps its tile chosen and a right try clears it, so a restored board agrees. */
+  Verdict verdict() {
+    if (feedback == null) return Verdict.NONE;
+    return selected == NO_SELECTION ? Verdict.RIGHT : Verdict.RETRY;
+  }
+
   GamePresentation feedbackPresentation() {
-    if (feedback == null) return GamePresentation.NONE;
-    if (selected != NO_SELECTION) return hints.presentation(selected, "retryFeedback");
+    Verdict verdict = verdict();
+    if (verdict == Verdict.NONE) return GamePresentation.NONE;
+    if (verdict == Verdict.RETRY) return hints.presentation(selected, "retryFeedback");
     if (done.isEmpty()) return GamePresentation.NONE;
     return hints.presentation(lastDone(), "correctFeedback");
   }

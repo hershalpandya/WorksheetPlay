@@ -294,6 +294,48 @@ public final class BoardRoundTest {
     assertNotNull(sorting.resume(read));
   }
 
+  @Test
+  public void theVerdictFollowsTheLastTry() throws Exception {
+    for (Kind kind : kinds()) {
+      Round round = kind.play();
+      assertVerdict(BoardRound.Verdict.NONE, kind, round);
+      ((BoardRound) round).select(0);
+      assertVerdict(BoardRound.Verdict.NONE, kind, round);
+      kind.answerWrong(round, 0);
+      assertVerdict(BoardRound.Verdict.RETRY, kind, round);
+      kind.answerRight(round, 0);
+      assertVerdict(BoardRound.Verdict.RIGHT, kind, round);
+    }
+  }
+
+  @Test
+  public void choosingATileClearsTheVerdictUnlessTheTileIsDone() throws Exception {
+    for (Kind kind : kinds()) {
+      Round round = kind.play();
+      BoardRound board = (BoardRound) round;
+      kind.answerWrong(round, 0);
+      board.select(0);
+      assertVerdict(BoardRound.Verdict.NONE, kind, round);
+
+      kind.answerWrong(round, 1);
+      assertVerdict(BoardRound.Verdict.RETRY, kind, round);
+      board.select(0);
+      assertVerdict(BoardRound.Verdict.NONE, kind, round);
+
+      kind.answerRight(round, 0);
+      board.select(0);
+      assertVerdict(BoardRound.Verdict.RIGHT, kind, round);
+      board.select(1);
+      assertVerdict(BoardRound.Verdict.NONE, kind, round);
+    }
+  }
+
+  private static void assertVerdict(BoardRound.Verdict expected, Kind kind, Round round)
+      throws Exception {
+    assertEquals(expected, ((BoardRound) round).verdict());
+    assertEquals(expected, ((BoardRound) kind.resume(saved(round))).verdict());
+  }
+
   private static ExerciseProgress saved(Round round) throws Exception {
     return ExerciseProgress.fromJson(new JSONObject(round.progress().toJson().toString()));
   }

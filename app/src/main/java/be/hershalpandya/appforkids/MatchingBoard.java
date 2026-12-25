@@ -43,7 +43,7 @@ final class MatchingBoard {
     views.title(status, host.game().title, 22);
     progress = views.body(status, "");
     selection = views.body(panes.end, "");
-    boolean roomy = views.roomy();
+    boolean roomy = views.size().roomy();
     // Read when it shows « Touche un mot à gauche. »; a chosen word has no clip.
     host.speakers().add(selection, "pick-left-word");
 
@@ -59,7 +59,7 @@ final class MatchingBoard {
     board.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
     // At the tablet sizes all three rows fit without scrolling, including at 200% text. At the
     // tablet's maximum zoom (#238) the board scrolls, keeping the chosen word above it in view.
-    if (context.getResources().getConfiguration().screenWidthDp < 1000) {
+    if (views.size().matchingWordsScroll()) {
       views.boundedScroll(panes.end, board, 240);
     } else {
       views.add(panes.end, board, 6);
@@ -91,10 +91,7 @@ final class MatchingBoard {
     feedbackCard = views.card(status, c.surface());
     feedback = views.body(feedbackCard, "");
     BoardChrome.registerFeedbackSpeaker(host, boardRound, feedback);
-    finish = BoardChrome.addFinishButton(context, host, views, status);
-    // The way out sits at the panel's end, well away from the words.
-    if (views.roomy()) views.spacer(status);
-    BoardChrome.addCatalogueButton(context, host, views, status);
+    finish = BoardChrome.addStatusEnd(context, host, views, status);
     refresh();
   }
 
@@ -109,9 +106,7 @@ final class MatchingBoard {
   }
 
   private void select(int index) {
-    host.selectTile(index);
-    refresh();
-    selection.announceForAccessibility(selection.getText());
+    BoardChrome.select(host, index, this::refresh, selection);
   }
 
   private void match(int index) {
@@ -158,12 +153,10 @@ final class MatchingBoard {
     views.setSymbol(feedback, boardRound.feedbackPresentation().symbol());
     feedbackCard.setVisibility(message == null ? View.GONE : View.VISIBLE);
     if (message != null) {
-      // A retry hint keeps the word chosen; a right pair clears it. A rebuilt screen reads it so.
-      boolean correct = selected == BoardRound.NO_SELECTION;
+      boolean correct = boardRound.verdict() == BoardRound.Verdict.RIGHT;
       feedbackCard.setBackground(gameScreens.feedbackBackground(correct));
     }
-    finish.setVisibility(complete ? View.VISIBLE : View.GONE);
-    host.speakers().refresh();
+    BoardChrome.refreshFinish(host, boardRound, finish);
   }
 
   private void refreshTile(
