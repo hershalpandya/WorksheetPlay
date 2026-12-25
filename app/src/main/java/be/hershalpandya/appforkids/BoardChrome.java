@@ -68,7 +68,7 @@ final class BoardChrome {
 
   static void registerFeedbackSpeaker(ScreenHost host, BoardRound round, TextView feedback) {
     host.speakers()
-        .add(
+        .addFeedback(
             feedback,
             () -> {
               String clip = round.feedbackPresentation().clip();

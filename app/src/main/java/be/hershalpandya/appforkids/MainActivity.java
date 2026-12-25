@@ -343,12 +343,15 @@ public final class MainActivity extends Activity implements ScreenHost {
   }
 
   private void startSpeakerScreen() {
-    speakers.startScreen(readFirst() && localData.speakerWaitEnabled());
+    speakers.startScreen(
+        readFirst() && localData.speakerWaitEnabled(), localData.automaticAudioEnabled());
   }
 
   /**
    * P3 and later games ask the child to read first: each 🔊 waits before it can be tapped, unless a
-   * parent turned the wait off, and nothing is read by itself (#124, #191).
+   * parent turned the wait off, and the instructions are not read by themselves (#124, #191). The
+   * message after an answer is read in every year, and its 🔊 does not wait while automatic audio
+   * is on (the parent, 25 December 2026, #339).
    */
   private boolean readFirst() {
     return screen.isGame()
@@ -370,29 +373,28 @@ public final class MainActivity extends Activity implements ScreenHost {
     startSpeakerScreen();
     // Only a finished round reaches the end screen through show(), so its snail cheers once.
     render(next == Screen.COMPLETE);
-    if (next == Screen.INSTRUCTIONS) {
+    if (next == Screen.INSTRUCTIONS && !readFirst()) {
       playAutomatically(ClipKeys.instructions(session.game().id), session.game().instructions);
     }
   }
 
   private void playAutomatically(String key, String text) {
-    if (localData.automaticAudioEnabled() && !readFirst()) {
+    if (localData.automaticAudioEnabled()) {
       readAloud.play(new ReadAloudPlayer.Clip(key, text));
     }
   }
 
   /**
-   * Reads a retry hint aloud by itself, so a child who is stuck hears what to try. A right answer
-   * stays quiet (the parent, 29 November 2026): its words are on screen and its \uD83D\uDD0A still
-   * reads them.
+   * Reads the message after an answer aloud by itself, right or wrong, in every year (the parent,
+   * 25 December 2026, #339). A wrong answer without an approved clip of its own falls back to the
+   * question's retry clip; a right answer without one stays quiet.
    */
   @Override
   public void readAnswer(
       boolean correct, int itemIndex, String feedback, GamePresentation presentation) {
-    if (correct) return;
     if (readAloud.hasApprovedClip(presentation, feedback)) {
       playAutomatically(presentation.clip(), feedback);
-    } else {
+    } else if (!correct) {
       playAutomatically(ClipKeys.retry(session.game().id, itemIndex + 1), feedback);
     }
   }
