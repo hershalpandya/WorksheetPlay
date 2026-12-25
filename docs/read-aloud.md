@@ -230,7 +230,8 @@ flavor folder lists the bundles of that commit with their SHA-256.
   clips are final rather than after each retake.
 - `pull` makes `assets/audio/` match the manifest. A recording it would overwrite or delete that no
   locked bundle holds is first copied to `replaced/` in the download folder.
-- A fork that uploads to its own releases sets `APPFORKIDS_RECORDINGS_REPOSITORY=owner/name`.
+- A fork that uploads to its own releases sets `APPFORKIDS_RECORDINGS_REPOSITORY=owner/name`, on
+  the computer and as a repository variable on GitHub, which CI reads.
 
 ### After merging main
 

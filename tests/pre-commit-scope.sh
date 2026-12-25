@@ -79,6 +79,18 @@ assert_plan() {
   fi
 }
 
+assert_refused() {
+  local label=$1 expected=$2 output
+  if output=$(bash "$pre_commit" --dry-run 2>&1); then
+    printf 'Expected %s to be refused, got:\n%s\n' "$label" "$output" >&2
+    exit 1
+  fi
+  if [[ $output != *"$expected"* ]]; then
+    printf 'Expected %s to name « %s », got:\n%s\n' "$label" "$expected" "$output" >&2
+    exit 1
+  fi
+}
+
 reset_index() {
   git reset -q --hard HEAD
   git clean -qfd
@@ -173,6 +185,18 @@ reset_index
 echo "{}" >> app/src/petitsPas/audio-bundles.json
 git add app/src/petitsPas/audio-bundles.json
 assert_plan "bundle-lock" $'uv run --locked python scripts/audio_bundles.py check --app petits-pas\nuv run --locked python scripts/read_aloud.py check --app petits-pas'
+reset_index
+
+# A lock file, changed or new, that is left out of the commit is refused.
+echo "{}" >> app/src/petitsPas/assets/audio/manifest.json
+echo "{}" >> app/src/petitsPas/audio-bundles.json
+git add app/src/petitsPas/assets/audio/manifest.json
+assert_refused "unstaged-lock" "git add app/src/petitsPas/audio-bundles.json"
+reset_index
+echo "{}" >> app/src/proefApp/assets/audio/manifest.json
+echo "{}" > app/src/proefApp/audio-bundles.json
+git add app/src/proefApp/assets/audio/manifest.json
+assert_refused "new-unstaged-lock" "git add app/src/proefApp/audio-bundles.json"
 reset_index
 
 # Saved speech-to-text answers run the same check.

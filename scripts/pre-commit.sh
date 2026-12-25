@@ -55,6 +55,17 @@ app_id_from_flavor() {
   printf '%s\n' "$flavor" | sed -E 's/([A-Z])/-\1/g' | tr '[:upper:]' '[:lower:]'
 }
 
+# The recordings check reads the files on disk, so a lock file that is not staged would pass it.
+require_staged() {
+  local path
+  for path in "$@"; do
+    if [[ $(git status --porcelain --untracked-files=all -- "$path") == ?[!\ ]* ]]; then
+      echo "$path has changes that are not staged. Run: git add $path" >&2
+      exit 1
+    fi
+  done
+}
+
 gradle_lint_task() {
   local flavor=$1
   local first rest
@@ -126,6 +137,7 @@ while IFS= read -r -d '' path; do
       if flavor=$(flavor_from_dir "$dir") && [[ -d app/src/$flavor ]]; then
         app_id=$(app_id_from_flavor "$flavor")
         if [[ ${#audio_apps[@]} -eq 0 ]] || ! contains "$app_id" "${audio_apps[@]}"; then
+          require_staged "app/src/$flavor/audio-bundles.json" "app/src/$flavor/assets/audio/manifest.json"
           audio_apps+=("$app_id")
         fi
       fi

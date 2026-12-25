@@ -25,10 +25,11 @@ WorksheetPlay publishes family-signed APKs for every built app in `config/apps.j
 
 ## Release Channels
 
-| Channel               | Git ref                                    | GitHub Release status                           | Retention                                |
-| --------------------- | ------------------------------------------ | ----------------------------------------------- | ---------------------------------------- |
-| **Versioned release** | `refs/tags/vMAJOR.MINOR.PATCH` (on `main`) | **Latest** (`--prerelease=false --latest`)      | Kept permanently                         |
-| **Rolling build**     | `refs/heads/main` (tag `latest`)           | **Pre-release** (`--prerelease --latest=false`) | Replaced on every passing push to `main` |
+| Channel               | Git ref                                    | GitHub Release status                           | Retention                                                                             |
+| --------------------- | ------------------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------------- |
+| **Versioned release** | `refs/tags/vMAJOR.MINOR.PATCH` (on `main`) | **Latest** (`--prerelease=false --latest`)      | Kept permanently                                                                      |
+| **Rolling build**     | `refs/heads/main` (tag `latest`)           | **Pre-release** (`--prerelease --latest=false`) | Replaced on every passing push to `main`                                              |
+| **Recordings**        | none (tag `recordings`)                    | **Pre-release**                                 | Files are only added ([ADR 0017](adr/0017-keep-goldens-and-recordings-out-of-git.md)) |
 
 ## Release Notes
 

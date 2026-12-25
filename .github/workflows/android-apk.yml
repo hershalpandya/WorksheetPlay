@@ -35,6 +35,10 @@ defaults:
 permissions:
   contents: read
 
+env:
+  # A fork that pushes recordings to its own release names itself here; empty means this repository.
+  APPFORKIDS_RECORDINGS_REPOSITORY: ${{ vars.APPFORKIDS_RECORDINGS_REPOSITORY }}
+
 # A manual run that names games only plays them: every other job skips it (`!inputs.games`, which is
 # true for every other event).
 jobs:
@@ -595,8 +599,6 @@ jobs:
           require-checksums: true
           enable-cache: false
           activate-environment: true
-      - uses: ./.github/actions/recordings
-        if: steps.key.outputs.present
       - name: Refuse an invalid or off-main tag, before using the key
         if: steps.key.outputs.present
         env:
@@ -605,6 +607,10 @@ jobs:
           python3 scripts/publish_apks.py check-ref --ref "$GITHUB_REF" --sha "$GITHUB_SHA"
           # Above every hand-built APK, and rising with each run.
           echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"
+      # Straight from the release: like Gradle's, the shared cache stays out of a signed build.
+      - name: Download the recordings
+        if: steps.key.outputs.present
+        run: python3 scripts/audio_bundles.py pull
       - name: Build every app with the family key
         if: steps.key.outputs.present
         env:

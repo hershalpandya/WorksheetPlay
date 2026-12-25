@@ -29,6 +29,7 @@ env:
   PLAY_GAMES: ${{ inputs.games }}
   PLAY_QUESTIONS: ${{ inputs.questions }}
   PLAY_FORMS: ${{ inputs.forms }}
+  APPFORKIDS_RECORDINGS_REPOSITORY: ${{ vars.APPFORKIDS_RECORDINGS_REPOSITORY }}
 
 jobs:
   build:
