@@ -127,7 +127,7 @@ public final class SnailCheerTest {
     app.tap("4");
     assertNull(app.cheer());
     assertFalse(app.pictureMoves());
-    // The same golden as the right-answer screenshot: the feedback card's layout is unchanged.
+    // The same picture as the right-answer screenshot: the feedback card's layout is unchanged.
     app.capture("p1-right-answer");
   }
 }

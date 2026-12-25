@@ -10,7 +10,7 @@ dev = [
     "ruff==0.17.8",
     "mypy==2.5.0",
     "coverage==7.18.0",
-    # Only scripts/game_art.py, which the maintainer runs to draw pictures.
+    # scripts/game_art.py, which draws pictures, and scripts/screenshots.py, which reads them.
     "pillow==13.0.0",
     # Only scripts/diagram.py, which draws worksheet diagrams from exact values.
     "drawsvg==2.5.1",

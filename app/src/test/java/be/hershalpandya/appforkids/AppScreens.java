@@ -17,6 +17,12 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import com.github.takahirom.roborazzi.RoborazziKt;
 import com.github.takahirom.roborazzi.RoborazziOptions;
+import java.io.File;
+import java.io.IOException;
+import java.math.BigInteger;
+import java.nio.file.Files;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -45,8 +51,11 @@ final class AppScreens {
   /** Every word of the P3 starter, left column first. */
   static final String[] P3_TILES = {"content", "commencer", "joli", "heureux", "débuter", "beau"};
 
-  /** Goldens live beside the tests; the path is relative to the app module. */
-  private static final String GOLDENS = "src/test/screenshots/";
+  /**
+   * Where the pictures are drawn, relative to the app module. scripts/screenshots.py compares them
+   * with src/test/screenshot-fingerprints.txt.
+   */
+  private static final String SCREENSHOTS = "build/outputs/screenshots/";
 
   private static final Pattern PARENT_QUESTION =
       Pattern.compile("Combien font (\\d+)\u00A0([+×]) (\\d+)\u202F\\?");
@@ -423,31 +432,45 @@ final class AppScreens {
   }
 
   /**
-   * Records or verifies the screenshot of every open window, then fails with the layout faults in
-   * words, so a failure says why and not only that the image changed.
+   * Saves the screenshot of every open window, then fails with the layout faults in words, so a
+   * failure says why and not only that the picture changed.
    */
   void capture(String state) {
     List<String> problems = layoutProblems();
-    AssertionError imageChanged = null;
-    try {
-      RoborazziKt.captureScreenRoboImage(
-          GOLDENS + state + "-" + device.folder + ".png", new RoborazziOptions());
-    } catch (AssertionError error) {
-      imageChanged = error;
-    }
+    File picture = new File(SCREENSHOTS + state + "-" + device.folder + ".png");
+    RoborazziKt.captureScreenRoboImage(picture.getPath(), new RoborazziOptions());
     if (!problems.isEmpty()) {
-      AssertionError fault =
-          new AssertionError(
-              state + " on " + device + " has layout faults:\n  " + String.join("\n  ", problems));
-      if (imageChanged != null) fault.addSuppressed(imageChanged);
-      throw fault;
+      throw new AssertionError(
+          state + " on " + device + " has layout faults:\n  " + String.join("\n  ", problems));
     }
-    if (imageChanged != null) throw imageChanged;
+    requireSamePicture(picture);
+  }
+
+  /**
+   * Two tests may record one state, as SnailCheerTest does: they must draw the same picture, or the
+   * one that ran last would decide the fingerprint. The system properties are shared by all of
+   * Robolectric's class loaders.
+   */
+  private static void requireSamePicture(File picture) {
+    String drawn;
+    try {
+      drawn =
+          new BigInteger(
+                  1,
+                  MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(picture.toPath())))
+              .toString(16);
+    } catch (IOException | NoSuchAlgorithmException error) {
+      throw new AssertionError("Cannot read the screenshot " + picture, error);
+    }
+    Object earlier = System.getProperties().putIfAbsent("screenshot." + picture.getName(), drawn);
+    if (earlier != null && !earlier.equals(drawn)) {
+      throw new AssertionError(picture.getName() + " differs from another test's picture of it");
+    }
   }
 
   /**
    * Fails with the layout faults in words, without an image: for Android versions whose rendering
-   * the goldens do not record.
+   * the screenshots do not record.
    */
   void checkLayout(String state) {
     List<String> problems = layoutProblems();

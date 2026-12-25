@@ -16,3 +16,6 @@ node_modules/
 .mypy_cache/
 
 app/src/*/heard-clips.lock
+
+# The screenshot tests draw into app/build/; git holds only screenshot-fingerprints.txt.
+app/src/test/screenshots/
