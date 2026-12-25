@@ -12,6 +12,9 @@ French clips had been generated via Gemini Batch rows with bare text and no lang
 the French-prompted transcript check accepted English-pronounced clips (« elles » for _else_,
 « est » for _east_).
 
+[ADR 0016](0016-deliver-audio-with-play-asset-packs.md) amends the "bundled into each app's APK" part:
+in the Google Play version, most game audio is to arrive in asset packs.
+
 ## Decision
 
 1. **Speech language is a structured parameter, never prompt text.** Every `SpeechLanguage` in

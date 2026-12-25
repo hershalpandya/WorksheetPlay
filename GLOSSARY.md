@@ -9,7 +9,7 @@ depends on.
   apps. Not an app itself.
 - **App** — one installable learning app for one language and school system, identified by its _app ID_ (for example `petits-pas`).
 - **Stub** — an app that is still built, tested and published, but gets no new games, ports,
-  rewrites, pictures or recordings. Kleine Stapjes and Little Steps are stubs ([ADR 0015](docs/adr/0015-keep-two-apps-as-stubs.md)).
+  rewrites, pictures or recordings. Kleine Stapjes and Little Steps are stubs until they are removed ([ADR 0018](docs/adr/0018-retire-the-dutch-and-english-apps.md)).
 - **Publisher** — the person or organisation responsible for a distributed app, including its display name, signing key and published privacy policy.
 - **Registry** — `config/apps.json`: the list of apps and routes. The only source of an app's
   identity; read through `scripts/app_registry.py`.
@@ -58,6 +58,11 @@ depends on.
   _vocabulary_ (`classification-v<n>.json`).
 - **Language subject** — the subject ID `language`: the app's own language (« Français »,
   « Nederlands »), whatever the app. Petits Pas's frozen vocabularies call it `french`.
+- **Built-in game** — a game whose read-aloud clips always ship inside the Google Play base app. Not the
+  same as a _starter_ ([ADR 0016](docs/adr/0016-deliver-audio-with-play-asset-packs.md)).
+- **Asset pack** — one game's read-aloud clips as Google Play downloads them.
+- **Audio bundle** — one game's read-aloud clips, or the shared ones, as a file in GitHub Releases
+  ([ADR 0017](docs/adr/0017-keep-goldens-and-recordings-out-of-git.md)). Not an Android App Bundle.
 - **Read-aloud clip** — a verified recording of one piece of on-screen text, bundled in the APK.
 - **Speech engine** — a pluggable synthesis and transcription backend behind the `SpeechEngine`
   contract (`scripts/speech_engine.py`), initialized from each app's `SpeechLanguage.speech_code`.

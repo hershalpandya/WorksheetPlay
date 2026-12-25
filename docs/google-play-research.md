@@ -1,6 +1,6 @@
 # Google Play requirements for Petits Pas
 
-Research checked 2 December 2026 against Google's published guidance. Recheck the linked policies and Play Console requirements before release: they can change. This is a publishing investigation, not a compliance determination or a decision to publish. The app currently serves one family tablet ([ADR 0001](adr/0001-single-family-tablet.md)); public distribution would change that assumption.
+Research checked 2 December 2026 against Google's published guidance. Recheck the linked policies and Play Console requirements before release: they can change. This is a publishing investigation, not a compliance determination or a decision to publish. The app currently serves one family tablet ([ADR 0001](adr/0001-single-family-tablet.md)); public distribution would change that assumption. Since then, [ADR 0016](adr/0016-deliver-audio-with-play-asset-packs.md) has decided to publish on Google Play.
 
 ## What the current app needs
 

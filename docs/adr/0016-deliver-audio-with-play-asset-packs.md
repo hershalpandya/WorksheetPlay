@@ -1,0 +1,46 @@
+---
+status: accepted
+---
+
+# Deliver game audio through Google Play asset packs
+
+Petits Pas is going to Google Play for about 200 families. The app is 259 MB because all recorded
+audio ships inside it. Families who install from Google Play will get the audio as
+[on-demand asset packs](https://developer.android.com/guide/playcore/asset-delivery), one per game,
+downloaded when the game is first opened. [Issue #335](https://github.com/hershalpandya/WorksheetPlay/issues/335)
+
+This amends [ADR 0010](0010-publish-signed-apks.md), which publishes only APKs, on GitHub, and the "bundled in the APK" part of
+[ADR 0012](0012-speech-language-is-a-parameter.md). ADR 0012's checks on each clip stay.
+
+## Decision
+
+1. **The base app keeps** the interface sounds, all game titles and one **built-in game** for each
+   year from P1 to P4, whose audio is always on the device: `compter-les-etoiles`, `genre-1-un-ou-une`,
+   `les-mots-de-meme-sens` and `conjugaison-2-le-futur`. The base app is expected to be about 58 MB.
+2. **The device keeps about 10 recently played games.** The least recently played are removed,
+   never the open game or a built-in game. A game's pack also holds the audio its archived revisions
+   need, so a saved place still resumes after the pack is downloaded again.
+3. **The existing family key is the Play app signing key,** so installed apps can update without
+   losing progress. It is chosen in Play Console instead of Google's default. Google allows a
+   [change only before an open testing or production release](https://support.google.com/googleplay/android-developer/answer/9842756).
+   Whether uploads use a separate upload key is still open ([#206](https://github.com/hershalpandya/WorksheetPlay/issues/206)).
+4. **The GitHub APK still holds all the audio,** because asset packs work only for installs from
+   Google Play.
+
+Google Play [allows 100 asset packs](https://support.google.com/googleplay/android-developer/answer/9859372),
+and Petits Pas has 59 games. The build will warn at 90. Near the limit, group 2 to 5 games of the
+same series in a pack. Avoid groups of 10, which would mean downloading about 40 MB to open one
+game.
+
+Rejected: our own host (such as Cloudflare). It would also cost about $0 and could download less
+than a whole game, but we would have to build and maintain a downloader, and a new company would see
+families' IP addresses.
+
+## Consequences
+
+- The app needs two audio sources, inside the app and in downloaded packs, and must cope with a game
+  whose sound is not on the device and can't be downloaded.
+- The key that CI uses for the GitHub APKs is also the Play app signing key. ADR 0010 notes that
+  anyone who can change `main` or push a `v*` tag can use it.
+- Any permission that Google's asset delivery library adds, and what Google Play handles during a
+  download, have to be checked and reflected in the privacy text.
