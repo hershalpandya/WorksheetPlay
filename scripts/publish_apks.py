@@ -3,7 +3,8 @@
 
 A build of main replaces the files of one rolling pre-release tagged `latest`. A build of a
 `vMAJOR.MINOR.PATCH` tag on `main` gets its own release marked Latest, which is kept. CI runs
-both; see docs/release-policy.md and docs/adr/0010-publish-signed-apks.md.
+both; see docs/release-policy.md and docs/adr/0010-publish-signed-apks.md. `build-play` makes the
+app bundle for Google Play, which the maintainer uploads.
 """
 
 import argparse
@@ -21,7 +22,8 @@ from typing import Any
 
 from app_registry import REPO, AppProfile, load_registry
 from jsonio import read_json
-from release import ReleaseError, inspect_apk_details
+from play_packs import CONFIG as PLAY_CONFIG
+from release import ReleaseError, bundle_certificates, inspect_apk_details
 
 CERTIFICATE = REPO / "config/release-certificate.sha256"
 ROLLING = "latest"
@@ -109,6 +111,24 @@ def build(
             raise PublishError(
                 f"{apk}: expected versionName {version_name!r}, got {info.version_name!r}"
             )
+
+
+def build_play(
+    output: Path, version_code: int, ref: str, sha: str, run: Runner = subprocess.run
+) -> None:
+    """Build the bundle that the maintainer uploads to Google Play, for each app that has one.
+
+    It is never published on GitHub: families install the APK from there.
+    """
+    version_name = version_name_for_ref(ref, sha)
+    for app in built_apps():
+        if not (app.folder / PLAY_CONFIG).is_file():
+            continue
+        bundle = output / f"{app.id}.aab"
+        command = [sys.executable, REPO / "scripts/release.py", "bundle", "--app", app.id]
+        command += ["--version-code", str(version_code), "--version-name", version_name]
+        run([*command, "--output", bundle], check=True)
+        require_family_signature(bundle, bundle_certificates(bundle))
 
 
 def check_ref(ref: str, sha: str) -> None:
@@ -430,18 +450,21 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     building = commands.add_parser("build")
+    playing = commands.add_parser("build-play")
     publishing = commands.add_parser("publish")
     checking = commands.add_parser("check-ref")
-    for command in (building, publishing):
+    for command in (building, playing, publishing):
         command.add_argument("directory", type=Path)
         command.add_argument("--version-code", required=True, type=int)
-    for command in (building, checking, publishing):
+    for command in (building, playing, checking, publishing):
         command.add_argument("--ref", required=True)
         command.add_argument("--sha", required=True)
     args = parser.parse_args()
     try:
         if args.command == "build":
             build(args.directory.resolve(), args.version_code, args.ref, args.sha)
+        elif args.command == "build-play":
+            build_play(args.directory.resolve(), args.version_code, args.ref, args.sha)
         elif args.command == "check-ref":
             check_ref(args.ref, args.sha)
         else:

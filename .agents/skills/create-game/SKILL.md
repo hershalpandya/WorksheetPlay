@@ -233,6 +233,11 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    only from [that release](../../../docs/read-aloud.md#where-the-recordings-live). Push again after
    a later retake, before pushing the commit. A published bundle is never deleted, so push only
    reviewed clips.
+   For Google Play the new game gets its own asset pack from the catalogue, with nothing to add. Only
+   two cases need a choice ([Google Play version](../../../docs/release-policy.md#google-play-version)):
+   the first game of a school year becomes that year's built-in game, and at 90 packs the build
+   warns that games of a series must be grouped. `python3 scripts/play_packs.py names --app "$app_id"`
+   checks both, for an app that has a `play-packs.json`.
    A new game adds no golden picture and no fingerprint: the screenshot tests draw two fixed test
    games, and the [game layout check](../../../docs/quality-practices.md#game-layout-check) covers the
    new game. Leave `screenshot-fingerprints.txt` alone unless the app's own screens change.

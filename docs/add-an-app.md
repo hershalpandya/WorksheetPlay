@@ -90,6 +90,10 @@ tap-to-choose starter, a matching starter, and a grade with no starters:
 To have CI start the app and check its catalogue, add its ID to `shippedApps` in
 `app/build.gradle`.
 
+For a Google Play version, name one built-in game for each school year that has games in
+`play-packs.json` in the flavor folder
+([Google Play version](release-policy.md#google-play-version)).
+
 ## The test app
 
 [`proef-app`](../app/src/proefApp/) is a very small app in Flemish Dutch that only the tests use. It

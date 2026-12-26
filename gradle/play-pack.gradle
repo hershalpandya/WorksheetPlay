@@ -1,0 +1,12 @@
+// One game's recordings as an on-demand Google Play asset pack. settings.gradle makes a project of
+// each pack under build/play-packs/, and :app:splitPlayAudio fills its src/main/assets.
+plugins {
+    id 'com.android.asset-pack'
+}
+
+assetPack {
+    packName = project.name
+    dynamicDelivery {
+        deliveryType = 'on-demand'
+    }
+}

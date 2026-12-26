@@ -674,6 +674,8 @@ class ReleaseTest(unittest.TestCase):
             "game_format",
             "jsonio",
             "languages",
+            "audio_bundles",
+            "play_packs",
             "release_snapshot",
             "typography",
         )

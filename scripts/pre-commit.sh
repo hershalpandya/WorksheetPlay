@@ -92,7 +92,7 @@ while IFS= read -r -d '' path; do
   case "$path" in
     scripts/* | tests/* | pyproject.toml | uv.lock | config/* | \
     app/src/*/assets/games/* | app/src/*/assets/game-archives/* | \
-    app/src/*/starter-approvals.json | app/src/*/vocabulary-digests.json | \
+    app/src/*/play-packs.json | app/src/*/starter-approvals.json | app/src/*/vocabulary-digests.json | \
     app/src/*/classification-v*.json)
       run_python=1
       ;;
@@ -108,7 +108,7 @@ while IFS= read -r -d '' path; do
 
   case "$path" in
     app/src/*.java | app/src/*/res/* | app/src/*/AndroidManifest.xml | \
-    app/build.gradle | app/lint-baseline.xml | settings.gradle | gradle.properties | config/apps.json)
+    app/build.gradle | app/lint-baseline.xml | build.gradle | gradle/*.gradle | settings.gradle | gradle.properties | config/apps.json)
       run_android_lint=1
       case "$path" in
         app/src/*/*)
