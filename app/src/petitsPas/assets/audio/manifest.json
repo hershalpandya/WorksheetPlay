@@ -350522,40 +350522,6 @@
         }
       }
     },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-83937571fc": {
-      "text": "Oui, tu as choisi le mot « gâteau », bien écrit.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, tu as choisi le mot « gâteau », bien écrit.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "a37b3d6a44f0a6b0b536736c846fedc0a853d169a97d7a92483509839cd879fe",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-sons-4-un-son-plusieurs-ecritures-clip-1cdb4d2881": {
       "text": "Dans le parc, Sam roule à … . Quel mot est bien écrit ?",
       "settings": {
@@ -350581,40 +350547,6 @@
         "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
         "date": "2026-12-26",
         "sha256": "05cdbbe9359de56a77dab9b4c367f2a7604e67ab99387436c598f565ecc20005",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-13d68f13d2": {
-      "text": "Oui, tu as choisi le mot « vélo », bien écrit.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, tu as choisi le mot « vélo », bien écrit.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "3470bfae719c1655377ba487cc6727d8bfa33d27e64019195b365ad96940eced",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -350658,40 +350590,6 @@
         }
       }
     },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-efed0fc051": {
-      "text": "Oui, tu as choisi le mot « plateau », bien écrit.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, tu as choisi le mot « plateau », bien écrit.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "72885b5ad67cffab889fca807d6ecdac50af6a797ed8a3cf93a95cfc04d25d65",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-sons-4-un-son-plusieurs-ecritures-clip-3e4c8d95d8": {
       "text": "Papa tape sur le clou avec un … . Quel mot est bien écrit ?",
       "settings": {
@@ -350726,40 +350624,6 @@
         }
       }
     },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-31066d8536": {
-      "text": "Oui, tu as choisi le mot « marteau », bien écrit.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, tu as choisi le mot « marteau », bien écrit.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "bb50e72d7d32eb195e54326054130e2302a16e9dbd8acc796b3bc47f59225763",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-sons-4-un-son-plusieurs-ecritures-clip-ec3438e5e0": {
       "text": "Mamy met un casque pour rouler à … . Quel mot est bien écrit ?",
       "settings": {
@@ -350785,40 +350649,6 @@
         "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
         "date": "2026-12-26",
         "sha256": "e036d1bda5e410140aa3583a9e061455723e6b51af5a761b845e6cdea6bbb871",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-8ace8604f9": {
-      "text": "Oui, tu as choisi le mot « moto », bien écrit.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, tu as choisi le mot « moto », bien écrit.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "b9ea5ef609bcfd89feba42622674e301c1d984330e289f243039692871e7e8ae",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -352052,40 +351882,6 @@
         }
       }
     },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-0993b54044": {
-      "text": "Oui, après « vous », tu as choisi le mot « ramassez ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « vous », tu as choisi le mot « ramassez ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "8bcefbad0cf1831b08035562c456b8eb3584e636e42fc53062b2db885e34ec82",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-sons-4-un-son-plusieurs-ecritures-clip-36cab115cf": {
       "text": "Regarde le petit mot juste avant le blanc. Quelle fin va avec lui ?",
       "settings": {
@@ -352154,40 +351950,6 @@
         }
       }
     },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-f9c5b5694d": {
-      "text": "Oui, après « vous », tu as choisi le mot « jouez ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « vous », tu as choisi le mot « jouez ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "cd5bfa8226613337213c61cbb98669a4f6bf3e7f82a4e59ae2887e2d36cbb2e6",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-sons-4-un-son-plusieurs-ecritures-clip-13d72886e3": {
       "text": "Vous … un gros chat. Quel mot est bien écrit ?",
       "settings": {
@@ -352213,40 +351975,6 @@
         "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
         "date": "2026-12-26",
         "sha256": "a16639317cfb0187e04b962907113f945fcf7c9659ffc67e738e5341ea2e449e",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-f60edf0bba": {
-      "text": "Oui, après « vous », tu as choisi le mot « dessinez ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « vous », tu as choisi le mot « dessinez ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "a1a92751b74e05626a2878ed2b3d7baab9c42272e4930abd1505531f83ea327f",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -352290,40 +352018,6 @@
         }
       }
     },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-5dd522339b": {
-      "text": "Oui, après « vous », tu as choisi le mot « sautez ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « vous », tu as choisi le mot « sautez ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "8e414043f671673ec521708ff932ef74d38540382e107013210c637fdb46df37",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-sons-4-un-son-plusieurs-ecritures-clip-c5dc11e60b": {
       "text": "Vous … une pomme. Quel mot est bien écrit ?",
       "settings": {
@@ -352358,40 +352052,6 @@
         }
       }
     },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-a81a5c4e50": {
-      "text": "Oui, après « vous », tu as choisi le mot « mangez ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « vous », tu as choisi le mot « mangez ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "2702abc20295aec873e7cbfac71af1c34968a6af57584383c16bbf10bbc90267",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-sons-4-un-son-plusieurs-ecritures-clip-cd5c4bdef2": {
       "text": "Léa va … au parc. Quel mot est bien écrit ?",
       "settings": {
@@ -352417,40 +352077,6 @@
         "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
         "date": "2026-12-26",
         "sha256": "d006cd11d1ce9ab6987c2cc25f92aa6cb6f06d2482d835ee19d3a039623bfa67",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-b9f4892849": {
-      "text": "Oui, après « va », tu as choisi le mot « marcher ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « va », tu as choisi le mot « marcher ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "50901146fd3a2f10c4631ff24795d1c6440b0456f9ecb77d011cab9be2117b1d",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -352528,40 +352154,6 @@
         }
       }
     },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-1f7dd65082": {
-      "text": "Oui, après « pour », tu as choisi le mot « skier ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « pour », tu as choisi le mot « skier ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "ef789854a04f79e592f28fe39331003cef06cd7fd053fbecac9a6b38ea1311ac",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-sons-4-un-son-plusieurs-ecritures-clip-a43bb8124c": {
       "text": "Regarde le mot « pour » avant le blanc. Quelle fin demande-t-il ?",
       "settings": {
@@ -352630,40 +352222,6 @@
         }
       }
     },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-8ab46045f6": {
-      "text": "Oui, après « va », tu as choisi le mot « préparer ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « va », tu as choisi le mot « préparer ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "10e6a129d65ed2c86384e2d814975236051de133582ef4d5cd937b54d7fa4ea0",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-sons-4-un-son-plusieurs-ecritures-clip-82b0e07982": {
       "text": "Sam met son maillot pour … dans l’eau. Quel mot est bien écrit ?",
       "settings": {
@@ -352689,40 +352247,6 @@
         "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
         "date": "2026-12-26",
         "sha256": "11c58020b3d127bf6cc04e207d57fea6a49364172ff0d7865ae63b60891063b7",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-dca4c162d1": {
-      "text": "Oui, après « pour », tu as choisi le mot « plonger ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « pour », tu as choisi le mot « plonger ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "628d309ad7e2577a87a369f111c1b326bda85c6a6b780afda9e67ae698996382",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -352760,40 +352284,6 @@
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-f7bdc6925d": {
-      "text": "Oui, après « veut », tu as choisi le mot « ranger ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « veut », tu as choisi le mot « ranger ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "0e1870acd04b98a7f4df62528144fda2bf6f4ad3371fe2787b1c3149f62b11af",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2026-12-26",
           "check": "spoken-words-v2"
@@ -352859,40 +352349,6 @@
         "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
         "date": "2026-12-26",
         "sha256": "81807b995ee14223dd27cfb62d1fb493d753bc909d1ca03551cfdc0ca4a12d1f",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-685d72b2a5": {
-      "text": "Oui, après « pour », tu as choisi le mot « fermer ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « pour », tu as choisi le mot « fermer ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "9c92d3e1e6a161734834387a31c48f29d4a95af6ec350dde34b1671813e75877",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -352970,40 +352426,6 @@
         }
       }
     },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-057446dfed": {
-      "text": "Oui, après « vous », tu as choisi le mot « écoutez ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « vous », tu as choisi le mot « écoutez ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "e99c60896cd7b348732b0457317be8201520ce1e0c95f3db56726e97b3f432e3",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-sons-4-un-son-plusieurs-ecritures-clip-bcdd95ac82": {
       "text": "Tom prend ses crayons pour … le dessin. Quel mot est bien écrit ?",
       "settings": {
@@ -353029,40 +352451,6 @@
         "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
         "date": "2026-12-26",
         "sha256": "6df7c0aae5ec5636dbd8cfe9eed57c6ea65ed98c94cddf3b395e43851044c834",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-3863ae3946": {
-      "text": "Oui, après « pour », tu as choisi le mot « colorier ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « pour », tu as choisi le mot « colorier ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "f3a6285edb9e967f277c9c993ca00e372239c1ff7c528a69b6005d7ec2f406d2",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -353106,40 +352494,6 @@
         }
       }
     },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-a125ae5216": {
-      "text": "Oui, après « vous », tu as choisi le mot « lavez ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « vous », tu as choisi le mot « lavez ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "1efae4276f5a23c877aae48c2cd799b771d6587bae8c0dc459178e2699351c31",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-sons-4-un-son-plusieurs-ecritures-clip-825bc42648": {
       "text": "Vous … vite l’escalier. Quel mot est bien écrit ?",
       "settings": {
@@ -353168,40 +352522,6 @@
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.8-flash",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-886cd51cdf": {
-      "text": "Oui, après « vous », tu as choisi le mot « montez ».",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, après « vous », tu as choisi le mot « montez ».",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "423b66489e0b6f4230ad39fac1f459a0e095425cd7f561fd8cc379d6affbabf9",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
           "heard": "fr",
           "date": "2026-12-26",
           "check": "spoken-words-v2"
@@ -353480,40 +352800,6 @@
         }
       }
     },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-af82441c96": {
-      "text": "Oui, tu as choisi le mot « agneau », bien écrit.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, tu as choisi le mot « agneau », bien écrit.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "0a52aaf47bef9d6ca62ff8c4228a6915916a1ec6ce9133394418bcc417569f14",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-sons-4-un-son-plusieurs-ecritures-clip-3067cd2362": {
       "text": "Un … chante dans l’arbre. Quel mot est bien écrit ?",
       "settings": {
@@ -353539,40 +352825,6 @@
         "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
         "date": "2026-12-26",
         "sha256": "3e903034bbc38931b10a3e823b6dfe2cbaae8bde5cfd950a49077019b47a461c",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-1f236accf9": {
-      "text": "Oui, tu as choisi le mot « oiseau », bien écrit.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, tu as choisi le mot « oiseau », bien écrit.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "13f4b1330050cc98dd4540f6876f5c5a75ab4a0dc6e8aae409c36b64c19a9d2a",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -353616,40 +352868,6 @@
         }
       }
     },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-6a971a97ea": {
-      "text": "Oui, tu as choisi le mot « ruisseau », bien écrit.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, tu as choisi le mot « ruisseau », bien écrit.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "7a739d24de6a23a4a2846ceedd183fdeaa39f51942d028d88e13139d0ffba494",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-sons-4-un-son-plusieurs-ecritures-clip-d988e3dd4c": {
       "text": "Tom construit un … avec du bois. Quel mot est bien écrit ?",
       "settings": {
@@ -353684,40 +352902,6 @@
         }
       }
     },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-91301ab0a6": {
-      "text": "Oui, tu as choisi le mot « radeau », bien écrit.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, tu as choisi le mot « radeau », bien écrit.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "8ac7f494041e0e6c9f5134ef21f3fc4fb804a148bb24db39d01638f29d5151c5",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-sons-4-un-son-plusieurs-ecritures-clip-c50e95de26": {
       "text": "Dehors, Nora fait rouler son … . Quel mot est bien écrit ?",
       "settings": {
@@ -353743,40 +352927,6 @@
         "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
         "date": "2026-12-26",
         "sha256": "9d1556d27e5f1a9c04179fb13907f6974f731dfcef46d8bcdfeda7780c8bc8a3",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
-    "game-sons-4-un-son-plusieurs-ecritures-clip-5188772c3c": {
-      "text": "Oui, tu as choisi le mot « cerceau », bien écrit.",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Oui, tu as choisi le mot « cerceau », bien écrit.",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a916b6d4, aab9385d)",
-        "date": "2026-12-26",
-        "sha256": "18b2ce5c9ab7f732b4ecaff03fdf04a8d8bf1e1b099ef2e9a89dea5fca0960da",
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
@@ -358957,6 +358107,856 @@
           "check": "spoken-words-v2",
           "status": "ambiguous-short-word",
           "note": "One-word clip: the French-hinted hearing is « thé », the unhinted one « t » labelled en. It sounds right for « thé »; not heard by a person, for the parent's ear."
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-9f1b8f7e63": {
+      "text": "Oui, tu as choisi « gâteau » : Nora coupe le gâteau pour la fête.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as choisi « gâteau » : Nora coupe le gâteau pour la fête.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "5c56371c18fcd6c4bba4989139578209c69e5240d789a786e67785459ecb9abe",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-719ea39fc1": {
+      "text": "Oui, tu as choisi « vélo » : Dans le parc, Sam roule à vélo.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as choisi « vélo » : Dans le parc, Sam roule à vélo.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "ae984537870222723014e8bc8e87b90381cfc8d15cff6894bec56f1c7ec1266b",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-218b3129bd": {
+      "text": "Oui, tu as choisi « plateau » : Papa pose les verres sur le plateau.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as choisi « plateau » : Papa pose les verres sur le plateau.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "0ed8deb2afc1c21c5a0ddacee91c3146247ba1535f778c345d5a47c030bfc85c",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-0ec50b821a": {
+      "text": "Oui, tu as choisi « marteau » : Papa tape sur le clou avec un marteau.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as choisi « marteau » : Papa tape sur le clou avec un marteau.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "a26d2d504f9ab1ab6b0edfc78de52c768c74a0513f02ed803e6fc1ffbc868c5a",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-91ca927565": {
+      "text": "Oui, tu as choisi « moto » : Mamy met un casque pour rouler à moto.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as choisi « moto » : Mamy met un casque pour rouler à moto.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "0a66e181460b87a2c9f5cc530b493663ef7a511a8eca179a50c804d26f81bb35",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-98e49a7e9f": {
+      "text": "Oui, après « vous », tu as choisi « ramassez » : Vous ramassez des feuilles.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « vous », tu as choisi « ramassez » : Vous ramassez des feuilles.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "03427b0f01f850a1552013f8ce0e70707e81c09d48220b2f9c34699fc41ba642",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-45065df8ac": {
+      "text": "Oui, après « vous », tu as choisi « jouez » : Vous jouez dans la cour.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « vous », tu as choisi « jouez » : Vous jouez dans la cour.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "3dfe8826f424bc5aca14508f9b4c1a5db1a3905d0ddafca30adbeedb61eb162d",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-bc490f7238": {
+      "text": "Oui, après « vous », tu as choisi « dessinez » : Vous dessinez un gros chat.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « vous », tu as choisi « dessinez » : Vous dessinez un gros chat.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "e6c8345d35bb39e62a297035470d4698f22ffc8889314a4c4a3a2ea00377c669",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-99ae35a26b": {
+      "text": "Oui, après « vous », tu as choisi « sautez » : Vous sautez à la corde.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « vous », tu as choisi « sautez » : Vous sautez à la corde.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "cdc891f4f9bed8837fb39765ca6fd5e0d034c24219289c129af208e4cd82def6",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-fc37445677": {
+      "text": "Oui, après « vous », tu as choisi « mangez » : Vous mangez une pomme.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « vous », tu as choisi « mangez » : Vous mangez une pomme.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "80025c5ae35806ba407ece9e073034da303c4ee00087e92ac288164bae625d9b",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-aac942791a": {
+      "text": "Oui, après « va », tu as choisi « marcher » : Léa va marcher au parc.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « va », tu as choisi « marcher » : Léa va marcher au parc.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "a930cc9b4ce3e61e3ea86b8de5f8af98074d46dfa9f9c077a73fdc80ac642add",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-77035fe043": {
+      "text": "Oui, après « pour », tu as choisi « skier » : Nora met ses bottes pour skier sur la neige.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « pour », tu as choisi « skier » : Nora met ses bottes pour skier sur la neige.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "23ab554cde346835476e56d946a44d1b39fa05a572ef25117b9f0c974bd19447",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-1b5e087b73": {
+      "text": "Oui, après « va », tu as choisi « préparer » : Papa va préparer le repas.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « va », tu as choisi « préparer » : Papa va préparer le repas.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "27c6045d73825600eba589c591b2961b561d1b7606c4ff67f908570ee9e15b74",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-839e706a3d": {
+      "text": "Oui, après « pour », tu as choisi « plonger » : Sam met son maillot pour plonger dans l’eau.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « pour », tu as choisi « plonger » : Sam met son maillot pour plonger dans l’eau.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "670c26d858d9dd911d5b4cb99c4dd519bb250e8bae6d04a60893700b72bb08f0",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-189f5973bc": {
+      "text": "Oui, après « veut », tu as choisi « ranger » : Tom veut ranger sa chambre.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « veut », tu as choisi « ranger » : Tom veut ranger sa chambre.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "a17d19efda292edff21c31aa3713a88aa623c4a8c46f8f82899a2a22278f4861",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-adc912afad": {
+      "text": "Oui, après « pour », tu as choisi « fermer » : Tu prends la clé pour fermer la porte.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « pour », tu as choisi « fermer » : Tu prends la clé pour fermer la porte.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "cc3ae74abbec69587c2113ae0285080d6453e8ac4f298d799097c926bc9ab477",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-d5724f038f": {
+      "text": "Oui, après « vous », tu as choisi « écoutez » : Les amis, vous écoutez bien la maitresse.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « vous », tu as choisi « écoutez » : Les amis, vous écoutez bien la maitresse.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "20fb63b3ead7e4a304d3649b3070974d0c386bc1d768ded93899138ab016dc1c",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-99d29be909": {
+      "text": "Oui, après « pour », tu as choisi « colorier » : Tom prend ses crayons pour colorier le dessin.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « pour », tu as choisi « colorier » : Tom prend ses crayons pour colorier le dessin.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "4f805f029b3f94a764eaebdc5b5210f6039decaa68fabeee9e1c882080eb7fd3",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-be4895717e": {
+      "text": "Oui, après « vous », tu as choisi « lavez » : Avant le repas, vous lavez les tomates.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « vous », tu as choisi « lavez » : Avant le repas, vous lavez les tomates.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "0d41d04bb9e54fc8f498e92682cb0a8333ea030cd3d4324633823edd9573fa08",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-5fd894c122": {
+      "text": "Oui, après « vous », tu as choisi « montez » : Vous montez vite l’escalier.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, après « vous », tu as choisi « montez » : Vous montez vite l’escalier.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "16958ddf55c39ac48a1d254a9ee8866cbbe8383d7c15767e01022362651738f4",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-5604cfd537": {
+      "text": "Oui, tu as choisi « agneau » : Un agneau est un petit mouton.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as choisi « agneau » : Un agneau est un petit mouton.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "d65f3dbbd188019e829d3b2ecc816e69c6fb6fd31829f867a90c8d650ef0cb9f",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-b4310b34b8": {
+      "text": "Oui, tu as choisi « oiseau » : Un oiseau chante dans l’arbre.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as choisi « oiseau » : Un oiseau chante dans l’arbre.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "d773d47b027580066250d7839e8f873c75589a5be5b736ffb9ab01a070017ca6",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-c3b5b4d22d": {
+      "text": "Oui, tu as choisi « ruisseau » : Les canards nagent sur le ruisseau.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as choisi « ruisseau » : Les canards nagent sur le ruisseau.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "6258b8a8eeea04814f451a5bb336f08fb3e0d198b8b0242c63b205524c640d0f",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-eb594b7548": {
+      "text": "Oui, tu as choisi « radeau » : Tom construit un radeau avec du bois.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as choisi « radeau » : Tom construit un radeau avec du bois.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "fa6ca65486a31af3f4f11f9903572847e95ef2b7ebe35b5e78f64898150995ec",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "game-sons-4-un-son-plusieurs-ecritures-clip-0a8e9b1256": {
+      "text": "Oui, tu as choisi « cerceau » : Dehors, Nora fait rouler son cerceau.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as choisi « cerceau » : Dehors, Nora fait rouler son cerceau.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agent (a4ab069d)",
+        "date": "2026-12-27",
+        "sha256": "f3baf42b587f82d1f8b0522f1ff07478db037f9082ec69157f5d101906700079",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
         }
       }
     }

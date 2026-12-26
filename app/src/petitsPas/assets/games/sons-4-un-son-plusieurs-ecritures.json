@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "sons-4-un-son-plusieurs-ecritures",
-  "revision": 1,
+  "revision": 2,
   "year": "P2",
   "type": "tap-to-choose",
   "title": "Les sons 4 : un son, plusieurs écritures",
@@ -384,7 +384,7 @@
       "visualRows": [],
       "choices": ["gâto", "gâteau", "gâtau"],
       "answer": "gâteau",
-      "correctFeedback": "Oui, tu as choisi le mot « gâteau », bien écrit.",
+      "correctFeedback": "Oui, tu as choisi « gâteau » : Nora coupe le gâteau pour la fête.",
       "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
       "variations": [
         {
@@ -392,17 +392,17 @@
           "visualRows": [],
           "choices": ["vélo", "véleau", "vélau"],
           "answer": "vélo",
-          "correctFeedback": "Oui, tu as choisi le mot « vélo », bien écrit.",
+          "correctFeedback": "Oui, tu as choisi « vélo » : Dans le parc, Sam roule à vélo.",
           "retryFeedback": "Ce mot est écrit dans la consigne. Rappelle-toi sa fin.",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-1cdb4d2881"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-13d68f13d2"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-4a13c943af"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-719ea39fc1"
             }
           }
         },
@@ -411,17 +411,17 @@
           "visualRows": [],
           "choices": ["plato", "plateau", "platau"],
           "answer": "plateau",
-          "correctFeedback": "Oui, tu as choisi le mot « plateau », bien écrit.",
+          "correctFeedback": "Oui, tu as choisi « plateau » : Papa pose les verres sur le plateau.",
           "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-43d87de622"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-efed0fc051"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-218b3129bd"
             }
           }
         },
@@ -430,17 +430,17 @@
           "visualRows": [],
           "choices": ["marteau", "marto", "martau"],
           "answer": "marteau",
-          "correctFeedback": "Oui, tu as choisi le mot « marteau », bien écrit.",
+          "correctFeedback": "Oui, tu as choisi « marteau » : Papa tape sur le clou avec un marteau.",
           "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3e4c8d95d8"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-31066d8536"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-0ec50b821a"
             }
           }
         },
@@ -449,17 +449,17 @@
           "visualRows": [],
           "choices": ["moteau", "moto", "motau"],
           "answer": "moto",
-          "correctFeedback": "Oui, tu as choisi le mot « moto », bien écrit.",
+          "correctFeedback": "Oui, tu as choisi « moto » : Mamy met un casque pour rouler à moto.",
           "retryFeedback": "Ce mot est écrit dans la consigne. Rappelle-toi sa fin.",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-ec3438e5e0"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-8ace8604f9"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-4a13c943af"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-91ca927565"
             }
           }
         }
@@ -468,11 +468,11 @@
         "prompt": {
           "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-0d363f51c6"
         },
-        "correctFeedback": {
-          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-83937571fc"
-        },
         "retryFeedback": {
           "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9f1b8f7e63"
         }
       }
     },
@@ -837,7 +837,7 @@
       "visualRows": [],
       "choices": ["ramasser", "ramassez", "ramassé"],
       "answer": "ramassez",
-      "correctFeedback": "Oui, après « vous », tu as choisi le mot « ramassez ».",
+      "correctFeedback": "Oui, après « vous », tu as choisi « ramassez » : Vous ramassez des feuilles.",
       "retryFeedback": "Regarde le petit mot juste avant le blanc. Quelle fin va avec lui ?",
       "variations": [
         {
@@ -845,17 +845,17 @@
           "visualRows": [],
           "choices": ["jouer", "joué", "jouez"],
           "answer": "jouez",
-          "correctFeedback": "Oui, après « vous », tu as choisi le mot « jouez ».",
+          "correctFeedback": "Oui, après « vous », tu as choisi « jouez » : Vous jouez dans la cour.",
           "retryFeedback": "Regarde le petit mot juste avant le blanc. Quelle fin va avec lui ?",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-fddaa86a1d"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-f9c5b5694d"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-36cab115cf"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-45065df8ac"
             }
           }
         },
@@ -864,17 +864,17 @@
           "visualRows": [],
           "choices": ["dessiner", "dessiné", "dessinez"],
           "answer": "dessinez",
-          "correctFeedback": "Oui, après « vous », tu as choisi le mot « dessinez ».",
+          "correctFeedback": "Oui, après « vous », tu as choisi « dessinez » : Vous dessinez un gros chat.",
           "retryFeedback": "Regarde le petit mot juste avant le blanc. Quelle fin va avec lui ?",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-13d72886e3"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-f60edf0bba"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-36cab115cf"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-bc490f7238"
             }
           }
         },
@@ -883,17 +883,17 @@
           "visualRows": [],
           "choices": ["sauter", "sautez", "sauté"],
           "answer": "sautez",
-          "correctFeedback": "Oui, après « vous », tu as choisi le mot « sautez ».",
+          "correctFeedback": "Oui, après « vous », tu as choisi « sautez » : Vous sautez à la corde.",
           "retryFeedback": "Regarde le petit mot juste avant le blanc. Quelle fin va avec lui ?",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-2c6a9ee24d"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-5dd522339b"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-36cab115cf"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-99ae35a26b"
             }
           }
         },
@@ -902,17 +902,17 @@
           "visualRows": [],
           "choices": ["manger", "mangez", "mangé"],
           "answer": "mangez",
-          "correctFeedback": "Oui, après « vous », tu as choisi le mot « mangez ».",
+          "correctFeedback": "Oui, après « vous », tu as choisi « mangez » : Vous mangez une pomme.",
           "retryFeedback": "Regarde le petit mot juste avant le blanc. Quelle fin va avec lui ?",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-c5dc11e60b"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a81a5c4e50"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-36cab115cf"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-fc37445677"
             }
           }
         }
@@ -921,11 +921,11 @@
         "prompt": {
           "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-e251ae12a8"
         },
-        "correctFeedback": {
-          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-0993b54044"
-        },
         "retryFeedback": {
           "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-36cab115cf"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-98e49a7e9f"
         }
       }
     },
@@ -934,7 +934,7 @@
       "visualRows": [],
       "choices": ["marchez", "marché", "marcher"],
       "answer": "marcher",
-      "correctFeedback": "Oui, après « va », tu as choisi le mot « marcher ».",
+      "correctFeedback": "Oui, après « va », tu as choisi « marcher » : Léa va marcher au parc.",
       "retryFeedback": "Après « va », on met la même fin qu’après « pour ». Laquelle ?",
       "variations": [
         {
@@ -942,17 +942,17 @@
           "visualRows": [],
           "choices": ["skier", "skiez", "skié"],
           "answer": "skier",
-          "correctFeedback": "Oui, après « pour », tu as choisi le mot « skier ».",
+          "correctFeedback": "Oui, après « pour », tu as choisi « skier » : Nora met ses bottes pour skier sur la neige.",
           "retryFeedback": "Regarde le mot « pour » avant le blanc. Quelle fin demande-t-il ?",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-c6b97a131c"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-1f7dd65082"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a43bb8124c"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-77035fe043"
             }
           }
         },
@@ -961,17 +961,17 @@
           "visualRows": [],
           "choices": ["préparer", "préparez", "préparé"],
           "answer": "préparer",
-          "correctFeedback": "Oui, après « va », tu as choisi le mot « préparer ».",
+          "correctFeedback": "Oui, après « va », tu as choisi « préparer » : Papa va préparer le repas.",
           "retryFeedback": "Après « va », on met la même fin qu’après « pour ». Laquelle ?",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a2d3825690"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-8ab46045f6"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7cdb3971e0"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-1b5e087b73"
             }
           }
         },
@@ -980,17 +980,17 @@
           "visualRows": [],
           "choices": ["plongez", "plongé", "plonger"],
           "answer": "plonger",
-          "correctFeedback": "Oui, après « pour », tu as choisi le mot « plonger ».",
+          "correctFeedback": "Oui, après « pour », tu as choisi « plonger » : Sam met son maillot pour plonger dans l’eau.",
           "retryFeedback": "Regarde le mot « pour » avant le blanc. Quelle fin demande-t-il ?",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-82b0e07982"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-dca4c162d1"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a43bb8124c"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-839e706a3d"
             }
           }
         },
@@ -999,17 +999,17 @@
           "visualRows": [],
           "choices": ["rangez", "rangé", "ranger"],
           "answer": "ranger",
-          "correctFeedback": "Oui, après « veut », tu as choisi le mot « ranger ».",
+          "correctFeedback": "Oui, après « veut », tu as choisi « ranger » : Tom veut ranger sa chambre.",
           "retryFeedback": "Après « veut », on met la même fin qu’après « pour ». Laquelle ?",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-78a5a081e2"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-f7bdc6925d"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-199a4be0d9"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-189f5973bc"
             }
           }
         }
@@ -1018,11 +1018,11 @@
         "prompt": {
           "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-cd5c4bdef2"
         },
-        "correctFeedback": {
-          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-b9f4892849"
-        },
         "retryFeedback": {
           "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7cdb3971e0"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-aac942791a"
         }
       }
     },
@@ -1031,7 +1031,7 @@
       "visualRows": [],
       "choices": ["fermer", "fermez", "fermé"],
       "answer": "fermer",
-      "correctFeedback": "Oui, après « pour », tu as choisi le mot « fermer ».",
+      "correctFeedback": "Oui, après « pour », tu as choisi « fermer » : Tu prends la clé pour fermer la porte.",
       "retryFeedback": "Regarde le mot juste avant le blanc. Puis choisis la fin qui va avec lui.",
       "variations": [
         {
@@ -1039,17 +1039,17 @@
           "visualRows": [],
           "choices": ["écouter", "écoutez", "écouté"],
           "answer": "écoutez",
-          "correctFeedback": "Oui, après « vous », tu as choisi le mot « écoutez ».",
+          "correctFeedback": "Oui, après « vous », tu as choisi « écoutez » : Les amis, vous écoutez bien la maitresse.",
           "retryFeedback": "Regarde le mot juste avant le blanc. Puis choisis la fin qui va avec lui.",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-09a523500f"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-057446dfed"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3e6a2918c0"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-d5724f038f"
             }
           }
         },
@@ -1058,17 +1058,17 @@
           "visualRows": [],
           "choices": ["colorier", "coloriez", "colorié"],
           "answer": "colorier",
-          "correctFeedback": "Oui, après « pour », tu as choisi le mot « colorier ».",
+          "correctFeedback": "Oui, après « pour », tu as choisi « colorier » : Tom prend ses crayons pour colorier le dessin.",
           "retryFeedback": "Regarde le mot juste avant le blanc. Puis choisis la fin qui va avec lui.",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-bcdd95ac82"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3863ae3946"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3e6a2918c0"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-99d29be909"
             }
           }
         },
@@ -1077,17 +1077,17 @@
           "visualRows": [],
           "choices": ["laver", "lavez", "lavé"],
           "answer": "lavez",
-          "correctFeedback": "Oui, après « vous », tu as choisi le mot « lavez ».",
+          "correctFeedback": "Oui, après « vous », tu as choisi « lavez » : Avant le repas, vous lavez les tomates.",
           "retryFeedback": "Regarde le mot juste avant le blanc. Puis choisis la fin qui va avec lui.",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-009a0b9d4a"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a125ae5216"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3e6a2918c0"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-be4895717e"
             }
           }
         },
@@ -1096,17 +1096,17 @@
           "visualRows": [],
           "choices": ["monter", "montez", "monté"],
           "answer": "montez",
-          "correctFeedback": "Oui, après « vous », tu as choisi le mot « montez ».",
+          "correctFeedback": "Oui, après « vous », tu as choisi « montez » : Vous montez vite l’escalier.",
           "retryFeedback": "Regarde le mot juste avant le blanc. Puis choisis la fin qui va avec lui.",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-825bc42648"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-886cd51cdf"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3e6a2918c0"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-5fd894c122"
             }
           }
         }
@@ -1115,11 +1115,11 @@
         "prompt": {
           "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a80c2f0136"
         },
-        "correctFeedback": {
-          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-685d72b2a5"
-        },
         "retryFeedback": {
           "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3e6a2918c0"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-adc912afad"
         }
       }
     },
@@ -1245,7 +1245,7 @@
       "visualRows": [],
       "choices": ["agneau", "agno", "agnau"],
       "answer": "agneau",
-      "correctFeedback": "Oui, tu as choisi le mot « agneau », bien écrit.",
+      "correctFeedback": "Oui, tu as choisi « agneau » : Un agneau est un petit mouton.",
       "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
       "variations": [
         {
@@ -1253,17 +1253,17 @@
           "visualRows": [],
           "choices": ["oiseau", "oiso", "oisau"],
           "answer": "oiseau",
-          "correctFeedback": "Oui, tu as choisi le mot « oiseau », bien écrit.",
+          "correctFeedback": "Oui, tu as choisi « oiseau » : Un oiseau chante dans l’arbre.",
           "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3067cd2362"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-1f236accf9"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-b4310b34b8"
             }
           }
         },
@@ -1272,17 +1272,17 @@
           "visualRows": [],
           "choices": ["ruisso", "ruisseau", "ruissau"],
           "answer": "ruisseau",
-          "correctFeedback": "Oui, tu as choisi le mot « ruisseau », bien écrit.",
+          "correctFeedback": "Oui, tu as choisi « ruisseau » : Les canards nagent sur le ruisseau.",
           "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7c9d10fae6"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-6a971a97ea"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-c3b5b4d22d"
             }
           }
         },
@@ -1291,17 +1291,17 @@
           "visualRows": [],
           "choices": ["radau", "rado", "radeau"],
           "answer": "radeau",
-          "correctFeedback": "Oui, tu as choisi le mot « radeau », bien écrit.",
+          "correctFeedback": "Oui, tu as choisi « radeau » : Tom construit un radeau avec du bois.",
           "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-d988e3dd4c"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-91301ab0a6"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-eb594b7548"
             }
           }
         },
@@ -1310,17 +1310,17 @@
           "visualRows": [],
           "choices": ["cerceau", "cerco", "cercau"],
           "answer": "cerceau",
-          "correctFeedback": "Oui, tu as choisi le mot « cerceau », bien écrit.",
+          "correctFeedback": "Oui, tu as choisi « cerceau » : Dehors, Nora fait rouler son cerceau.",
           "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
           "presentation": {
             "prompt": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-c50e95de26"
             },
-            "correctFeedback": {
-              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-5188772c3c"
-            },
             "retryFeedback": {
               "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-0a8e9b1256"
             }
           }
         }
@@ -1329,11 +1329,11 @@
         "prompt": {
           "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-16f5366128"
         },
-        "correctFeedback": {
-          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-af82441c96"
-        },
         "retryFeedback": {
           "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-5604cfd537"
         }
       }
     }
