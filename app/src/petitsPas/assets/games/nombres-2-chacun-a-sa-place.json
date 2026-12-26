@@ -1,0 +1,1160 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "nombres-2-chacun-a-sa-place",
+  "revision": 1,
+  "year": "P1",
+  "type": "tap-to-choose",
+  "title": "Les nombres 2 : chacun à sa place",
+  "objective": "Situer, ordonner et compter les nombres jusqu’à 20.",
+  "instructions": "Compte les nombres dans l’ordre. Cherche la place de chacun. Touche la bonne réponse.",
+  "workedExample": "Exemple : quel nombre vient juste après 3 ? Compte : 1, 2, 3. Ensuite vient 4.",
+  "completionMessage": "Bravo, tu as placé des nombres et compté dans l’ordre.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 11,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["numbers"]
+    }
+  ],
+  "story": {
+    "intro": "L’escargot range les nombres. Aide-le à trouver leur place.",
+    "ending": "L’escargot a fini de ranger. Tu as trouvé les places avec lui."
+  },
+  "questions": [
+    {
+      "prompt": "Quel nombre est caché sur la bande ?",
+      "visualRows": [],
+      "choices": ["5", "4", "6"],
+      "answer": "5",
+      "correctFeedback": "Oui, c’est 5. Tu as compté dans l’ordre.",
+      "retryFeedback": "Compte à voix haute, depuis le début de la bande. Arrête-toi à la case cachée.",
+      "picture": {
+        "art": "diagrams/bande-2-3-4-x-6-7",
+        "description": "La bande montre 2, 3, 4, une case cachée, puis 6 et 7."
+      },
+      "variations": [
+        {
+          "prompt": "Quel nombre est caché sur la bande ?",
+          "visualRows": [],
+          "choices": ["6", "7", "8"],
+          "answer": "7",
+          "correctFeedback": "Oui, c’est 7. Tu as compté dans l’ordre.",
+          "retryFeedback": "Compte à voix haute, depuis le début de la bande. Arrête-toi à la case cachée.",
+          "picture": {
+            "art": "diagrams/bande-4-5-6-x-8-9",
+            "description": "La bande montre 4, 5, 6, une case cachée, puis 8 et 9."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-9c4997dcc2"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-8a368470d7"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-3d13c57c84"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-e7f6c01177"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-7902699be4"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-2c624232cd"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est caché sur la bande ?",
+          "visualRows": [],
+          "choices": ["3", "2", "4"],
+          "answer": "3",
+          "correctFeedback": "Oui, c’est 3. Tu as compté dans l’ordre.",
+          "retryFeedback": "Compte à voix haute, depuis le début de la bande. Arrête-toi à la case cachée.",
+          "picture": {
+            "art": "diagrams/bande-1-2-x-4-5-6",
+            "description": "La bande montre 1, 2, une case cachée, puis 4, 5 et 6."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-9c4997dcc2"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-b23f1d3504"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-3d13c57c84"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4e07408562"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-d4735e3a26"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4b227777d4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-9c4997dcc2"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-5c8345e465"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-3d13c57c84"
+        },
+        "choice-1": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-ef2d127de3"
+        },
+        "choice-2": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-4b227777d4"
+        },
+        "choice-3": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-e7f6c01177"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre est caché sur la bande ?",
+      "visualRows": [],
+      "choices": ["12", "13", "14"],
+      "answer": "13",
+      "correctFeedback": "Oui, c’est 13. Tu as compté dans l’ordre.",
+      "retryFeedback": "Compte à voix haute, depuis le début de la bande. Arrête-toi à la case cachée.",
+      "picture": {
+        "art": "diagrams/bande-11-12-x-14-15-16",
+        "description": "La bande montre 11, 12, une case cachée, puis 14, 15 et 16."
+      },
+      "variations": [
+        {
+          "prompt": "Quel nombre est caché sur la bande ?",
+          "visualRows": [],
+          "choices": ["16", "18", "17"],
+          "answer": "17",
+          "correctFeedback": "Oui, c’est 17. Tu as compté dans l’ordre.",
+          "retryFeedback": "Compte à voix haute, depuis le début de la bande. Arrête-toi à la case cachée.",
+          "picture": {
+            "art": "diagrams/bande-14-15-16-x-18-19",
+            "description": "La bande montre 14, 15, 16, une case cachée, puis 18 et 19."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-9c4997dcc2"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-150c82f940"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-3d13c57c84"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-b17ef6d19c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4ec9599fc2"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4523540f15"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est caché sur la bande ?",
+          "visualRows": [],
+          "choices": ["13", "14", "16"],
+          "answer": "14",
+          "correctFeedback": "Oui, c’est 14. Tu as compté dans l’ordre.",
+          "retryFeedback": "Compte à voix haute, depuis le début de la bande. Arrête-toi à la case cachée.",
+          "picture": {
+            "art": "diagrams/bande-10-11-12-13-x-15",
+            "description": "La bande montre 10, 11, 12, 13, une case cachée, puis 15."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-9c4997dcc2"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-25c974ea93"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-3d13c57c84"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-3fdba35f04"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-8527a891e2"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-b17ef6d19c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-9c4997dcc2"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-9787e2ab36"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-3d13c57c84"
+        },
+        "choice-1": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-6b51d431df"
+        },
+        "choice-2": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-3fdba35f04"
+        },
+        "choice-3": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-8527a891e2"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre vient juste avant 14 ?",
+      "visualRows": [],
+      "choices": ["15", "12", "13"],
+      "answer": "13",
+      "correctFeedback": "Oui, 13 vient juste avant 14. Tu as reculé d’un pas.",
+      "retryFeedback": "Compte à voix haute jusqu’à 14. Retiens le nombre juste avant.",
+      "picture": {
+        "art": "diagrams/bande-x-14-15",
+        "description": "Une bande des nombres avec une case cachée."
+      },
+      "variations": [
+        {
+          "prompt": "Quel nombre vient juste avant 17 ?",
+          "visualRows": [],
+          "choices": ["16", "18", "15"],
+          "answer": "16",
+          "correctFeedback": "Oui, 16 vient juste avant 17. Tu as reculé d’un pas.",
+          "retryFeedback": "Compte à voix haute jusqu’à 17. Retiens le nombre juste avant.",
+          "picture": {
+            "art": "diagrams/bande-x-17-18",
+            "description": "Une bande des nombres avec une case cachée."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-782be8f3c7"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-32c354c9b1"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-2bcd9e7242"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-b17ef6d19c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4ec9599fc2"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-e629fa6598"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre vient juste avant 12 ?",
+          "visualRows": [],
+          "choices": ["13", "10", "11"],
+          "answer": "11",
+          "correctFeedback": "Oui, 11 vient juste avant 12. Tu as reculé d’un pas.",
+          "retryFeedback": "Compte à voix haute jusqu’à 12. Retiens le nombre juste avant.",
+          "picture": {
+            "art": "diagrams/bande-x-12-13",
+            "description": "Une bande des nombres avec une case cachée."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-42f143c332"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-588916b622"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-5064c421dc"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-3fdba35f04"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4a44dc1536"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4fc82b26ae"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-5964c5c62d"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-c5e8bad4b9"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-838bb34741"
+        },
+        "choice-1": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-e629fa6598"
+        },
+        "choice-2": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-6b51d431df"
+        },
+        "choice-3": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-3fdba35f04"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre vient juste après 9 ?",
+      "visualRows": [],
+      "choices": ["8", "10", "11"],
+      "answer": "10",
+      "correctFeedback": "Oui, 10 vient juste après 9. Tu as avancé d’un pas.",
+      "retryFeedback": "Compte à voix haute jusqu’à 9. Puis avance d’un seul nombre.",
+      "picture": {
+        "art": "diagrams/bande-8-9-x",
+        "description": "Une bande des nombres avec une case cachée."
+      },
+      "variations": [
+        {
+          "prompt": "Quel nombre vient juste après 19 ?",
+          "visualRows": [],
+          "choices": ["20", "18", "10"],
+          "answer": "20",
+          "correctFeedback": "Oui, 20 vient juste après 19. Tu as avancé d’un pas.",
+          "retryFeedback": "Compte à voix haute jusqu’à 19. Puis avance d’un seul nombre.",
+          "picture": {
+            "art": "diagrams/bande-18-19-x",
+            "description": "Une bande des nombres avec une case cachée."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-7f639e5163"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-7516ed6702"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-434ac0c00b"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-f5ca38f748"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4ec9599fc2"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4a44dc1536"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre vient juste après 10 ?",
+          "visualRows": [],
+          "choices": ["9", "20", "11"],
+          "answer": "11",
+          "correctFeedback": "Oui, 11 vient juste après 10. Tu as avancé d’un pas.",
+          "retryFeedback": "Compte à voix haute jusqu’à 10. Puis avance d’un seul nombre.",
+          "picture": {
+            "art": "diagrams/bande-9-10-x",
+            "description": "Une bande des nombres avec une case cachée."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-bb25fafc47"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-2066e670dc"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-812ed72cd8"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-19581e27de"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-f5ca38f748"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4fc82b26ae"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-be0635f00a"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-370830b4cf"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-dd781e46fe"
+        },
+        "choice-1": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-2c624232cd"
+        },
+        "choice-2": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-4a44dc1536"
+        },
+        "choice-3": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-4fc82b26ae"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre est entre 6 et 8 ?",
+      "visualRows": [],
+      "choices": ["7", "9", "5"],
+      "answer": "7",
+      "correctFeedback": "Oui, 7 est entre 6 et 8. Tu as compté dans l’ordre.",
+      "retryFeedback": "Compte à voix haute de 6 à 8. Cherche le nombre du milieu.",
+      "variations": [
+        {
+          "prompt": "Quel nombre est entre 11 et 13 ?",
+          "visualRows": [],
+          "choices": ["14", "10", "12"],
+          "answer": "12",
+          "correctFeedback": "Oui, 12 est entre 11 et 13. Tu as compté dans l’ordre.",
+          "retryFeedback": "Compte à voix haute de 11 à 13. Cherche le nombre du milieu.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-623a86e7ad"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-364d6b9eab"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-6b68574526"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-8527a891e2"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4a44dc1536"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-6b51d431df"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est entre 16 et 18 ?",
+          "visualRows": [],
+          "choices": ["17", "19", "15"],
+          "answer": "17",
+          "correctFeedback": "Oui, 17 est entre 16 et 18. Tu as compté dans l’ordre.",
+          "retryFeedback": "Compte à voix haute de 16 à 18. Cherche le nombre du milieu.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-ca5ab797e1"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-ad87049461"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-7068b195ff"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4523540f15"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-9400f1b21c"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-e629fa6598"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-d1ac010c3e"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-3df2911e81"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-4ec0e8a129"
+        },
+        "choice-1": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-7902699be4"
+        },
+        "choice-2": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-19581e27de"
+        },
+        "choice-3": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-ef2d127de3"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle liste va du plus petit au plus grand ?",
+      "visualRows": [],
+      "choices": ["9, 5, 14", "5, 14, 9", "5, 9, 14"],
+      "answer": "5, 9, 14",
+      "correctFeedback": "Oui : 5, puis 9, puis 14. Tu as trouvé des nombres de plus en plus grands.",
+      "retryFeedback": "Cherche d’abord le plus petit nombre. Puis cherche le plus petit des deux autres.",
+      "variations": [
+        {
+          "prompt": "Quelle liste va du plus petit au plus grand ?",
+          "visualRows": [],
+          "choices": ["12, 7, 18", "7, 12, 18", "7, 18, 12"],
+          "answer": "7, 12, 18",
+          "correctFeedback": "Oui : 7, puis 12, puis 18. Tu as trouvé des nombres de plus en plus grands.",
+          "retryFeedback": "Cherche d’abord le plus petit nombre. Puis cherche le plus petit des deux autres.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-ae774ca7c2"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-07f279a741"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-971fa5240d"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-edfe6689df"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-36c80f1812"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-388fe7bd3b"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle liste va du plus petit au plus grand ?",
+          "visualRows": [],
+          "choices": ["11, 8, 17", "8, 17, 11", "8, 11, 17"],
+          "answer": "8, 11, 17",
+          "correctFeedback": "Oui : 8, puis 11, puis 17. Tu as trouvé des nombres de plus en plus grands.",
+          "retryFeedback": "Cherche d’abord le plus petit nombre. Puis cherche le plus petit des deux autres.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-ae774ca7c2"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-3f57279ab3"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-971fa5240d"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-3a7bc456fd"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-7c541a0b85"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-8cbfce4d5f"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-ae774ca7c2"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-e23ce8e3ab"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-971fa5240d"
+        },
+        "choice-1": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-f2817d8a03"
+        },
+        "choice-2": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-ba78e0133a"
+        },
+        "choice-3": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-88ea11bfcd"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle liste va du plus grand au plus petit ?",
+      "visualRows": [],
+      "choices": ["12, 16, 7", "16, 12, 7", "16, 7, 12"],
+      "answer": "16, 12, 7",
+      "correctFeedback": "Oui : 16, puis 12, puis 7. Tu as trouvé des nombres de plus en plus petits.",
+      "retryFeedback": "Cherche d’abord le plus grand nombre. Puis cherche le plus grand des deux autres.",
+      "variations": [
+        {
+          "prompt": "Quelle liste va du plus grand au plus petit ?",
+          "visualRows": [],
+          "choices": ["19, 11, 6", "11, 19, 6", "19, 6, 11"],
+          "answer": "19, 11, 6",
+          "correctFeedback": "Oui : 19, puis 11, puis 6. Tu as trouvé des nombres de plus en plus petits.",
+          "retryFeedback": "Cherche d’abord le plus grand nombre. Puis cherche le plus grand des deux autres.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-268f0f28e4"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-3d06c17d65"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-80cf97c089"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-28d5c7d339"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-11caecfb05"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-90a534559a"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle liste va du plus grand au plus petit ?",
+          "visualRows": [],
+          "choices": ["13, 15, 8", "15, 13, 8", "15, 8, 13"],
+          "answer": "15, 13, 8",
+          "correctFeedback": "Oui : 15, puis 13, puis 8. Tu as trouvé des nombres de plus en plus petits.",
+          "retryFeedback": "Cherche d’abord le plus grand nombre. Puis cherche le plus grand des deux autres.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-268f0f28e4"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4e86b9aa3b"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-80cf97c089"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-d5f660a09d"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-f42fe135f0"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-33a92479ea"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-268f0f28e4"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-04bb388a45"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-80cf97c089"
+        },
+        "choice-1": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-d89d3a0c31"
+        },
+        "choice-2": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-547b117884"
+        },
+        "choice-3": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-0a9d52e299"
+        }
+      }
+    },
+    {
+      "prompt": "Sur quel nombre est le point vert ?",
+      "visualRows": [],
+      "choices": ["7", "6", "8"],
+      "answer": "7",
+      "correctFeedback": "Oui, le point est sur 7. Tu as compté les traits depuis 5.",
+      "retryFeedback": "Mets ton doigt sur 5. À chaque trait, dis le nombre suivant, jusqu’au point.",
+      "picture": {
+        "art": "diagrams/droite-0-20-point-7",
+        "description": "Une ligne des nombres de 0 à 20. Le point vert est deux traits après 5."
+      },
+      "variations": [
+        {
+          "prompt": "Sur quel nombre est le point vert ?",
+          "visualRows": [],
+          "choices": ["13", "11", "12"],
+          "answer": "12",
+          "correctFeedback": "Oui, le point est sur 12. Tu as compté les traits depuis 10.",
+          "retryFeedback": "Mets ton doigt sur 10. À chaque trait, dis le nombre suivant, jusqu’au point.",
+          "picture": {
+            "art": "diagrams/droite-0-20-point-12",
+            "description": "Une ligne des nombres de 0 à 20. Le point vert est deux traits après 10."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-2f93161ff4"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-564f72407f"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-0bcd216660"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-3fdba35f04"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4fc82b26ae"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-6b51d431df"
+            }
+          }
+        },
+        {
+          "prompt": "Sur quel nombre est le point vert ?",
+          "visualRows": [],
+          "choices": ["16", "17", "18"],
+          "answer": "17",
+          "correctFeedback": "Oui, le point est sur 17. Tu as compté les traits depuis 15.",
+          "retryFeedback": "Mets ton doigt sur 15. À chaque trait, dis le nombre suivant, jusqu’au point.",
+          "picture": {
+            "art": "diagrams/droite-0-20-point-17",
+            "description": "Une ligne des nombres de 0 à 20. Le point vert est deux traits après 15."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-2f93161ff4"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4de63d3ad9"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-5315a18743"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-b17ef6d19c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4523540f15"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4ec9599fc2"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-2f93161ff4"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-5043456227"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-95772f65c7"
+        },
+        "choice-1": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-7902699be4"
+        },
+        "choice-2": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-e7f6c01177"
+        },
+        "choice-3": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-2c624232cd"
+        }
+      }
+    },
+    {
+      "prompt": "Le point vert est sur 13. De quel nombre est-il le plus près : 0, 10 ou 20 ?",
+      "visualRows": [],
+      "choices": ["près de 0", "près de 10", "près de 20"],
+      "answer": "près de 10",
+      "correctFeedback": "Oui, 13 est plus près de 10. Tu as trouvé le chemin le plus court.",
+      "retryFeedback": "Regarde le chemin du point jusqu’à 0, 10 et 20. Cherche le plus court.",
+      "picture": {
+        "art": "diagrams/droite-0-20-point-13",
+        "description": "Une ligne des nombres de 0 à 20 avec un point vert."
+      },
+      "variations": [
+        {
+          "prompt": "Le point vert est sur 3. De quel nombre est-il le plus près : 0, 10 ou 20 ?",
+          "visualRows": [],
+          "choices": ["près de 0", "près de 10", "près de 20"],
+          "answer": "près de 0",
+          "correctFeedback": "Oui, 3 est plus près de 0. Tu as trouvé le chemin le plus court.",
+          "retryFeedback": "Regarde le chemin du point jusqu’à 0, 10 et 20. Cherche le plus court.",
+          "picture": {
+            "art": "diagrams/droite-0-20-point-3",
+            "description": "Une ligne des nombres de 0 à 20 avec un point vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-6fcd63d521"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-8f6b6b01cc"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-729ddb5ff7"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-cd6f837928"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-de6575f1c5"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-8b299940d5"
+            }
+          }
+        },
+        {
+          "prompt": "Le point vert est sur 18. De quel nombre est-il le plus près : 0, 10 ou 20 ?",
+          "visualRows": [],
+          "choices": ["près de 0", "près de 10", "près de 20"],
+          "answer": "près de 20",
+          "correctFeedback": "Oui, 18 est plus près de 20. Tu as trouvé le chemin le plus court.",
+          "retryFeedback": "Regarde le chemin du point jusqu’à 0, 10 et 20. Cherche le plus court.",
+          "picture": {
+            "art": "diagrams/droite-0-20-point-18",
+            "description": "Une ligne des nombres de 0 à 20 avec un point vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-9edb9ecbdd"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-33dddce991"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-729ddb5ff7"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-cd6f837928"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-de6575f1c5"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-8b299940d5"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-83a7e6b4b2"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-3ccf238a52"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-729ddb5ff7"
+        },
+        "choice-1": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-cd6f837928"
+        },
+        "choice-2": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-de6575f1c5"
+        },
+        "choice-3": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-8b299940d5"
+        }
+      }
+    },
+    {
+      "prompt": "Lina est sixième dans la file. Sami est juste derrière. Quelle est la place de Sami ?",
+      "visualRows": [],
+      "choices": ["cinquième", "sixième", "septième"],
+      "answer": "septième",
+      "correctFeedback": "Oui, Sami est septième. Tu as compté une place de plus.",
+      "retryFeedback": "Compte les places : première, deuxième, troisième, et continue. Derrière, c’est la place d’après.",
+      "variations": [
+        {
+          "prompt": "Noé est quatrième dans la file. Aya est juste derrière. Quelle est la place d’Aya ?",
+          "visualRows": [],
+          "choices": ["cinquième", "troisième", "quatrième"],
+          "answer": "cinquième",
+          "correctFeedback": "Oui, Aya est cinquième. Tu as compté une place de plus.",
+          "retryFeedback": "Compte les places : première, deuxième, troisième, et continue. Derrière, c’est la place d’après.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-423328dc86"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-948f2bc4b3"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-301db684d1"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-e8aa2b1732"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4f978a113d"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-242697c857"
+            }
+          }
+        },
+        {
+          "prompt": "Yanis est huitième dans la file. Emma est juste derrière. Quelle est la place d’Emma ?",
+          "visualRows": [],
+          "choices": ["septième", "neuvième", "huitième"],
+          "answer": "neuvième",
+          "correctFeedback": "Oui, Emma est neuvième. Tu as compté une place de plus.",
+          "retryFeedback": "Compte les places : première, deuxième, troisième, et continue. Derrière, c’est la place d’après.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-747a2d8f2a"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-6d5ee23745"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-301db684d1"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-29269c37dd"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-eaae2db34b"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-14767a9ea4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-93b2a269eb"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-73e8250db9"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-301db684d1"
+        },
+        "choice-1": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-e8aa2b1732"
+        },
+        "choice-2": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-da7eb97961"
+        },
+        "choice-3": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-29269c37dd"
+        }
+      }
+    },
+    {
+      "prompt": "On compte par 2. Quel nombre est caché ?",
+      "visualRows": [],
+      "choices": ["10", "9", "11"],
+      "answer": "10",
+      "correctFeedback": "Oui, c’est 10. Tu as compté par 2.",
+      "retryFeedback": "Regarde le nombre avant la case cachée. Après lui, saute un nombre.",
+      "picture": {
+        "art": "diagrams/bande-4-6-8-x-12-14",
+        "description": "La bande montre 4, 6, 8, une case cachée, puis 12 et 14."
+      },
+      "variations": [
+        {
+          "prompt": "On compte par 2. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["13", "14", "15"],
+          "answer": "14",
+          "correctFeedback": "Oui, c’est 14. Tu as compté par 2.",
+          "retryFeedback": "Regarde le nombre avant la case cachée. Après lui, saute un nombre.",
+          "picture": {
+            "art": "diagrams/bande-8-10-12-x-16-18",
+            "description": "La bande montre 8, 10, 12, une case cachée, puis 16 et 18."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-844a3c89fd"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-a6d3ec7c26"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-1b59fd6cec"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-3fdba35f04"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-8527a891e2"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-e629fa6598"
+            }
+          }
+        },
+        {
+          "prompt": "On compte par 2. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["15", "17", "16"],
+          "answer": "16",
+          "correctFeedback": "Oui, c’est 16. Tu as compté par 2.",
+          "retryFeedback": "Regarde le nombre avant la case cachée. Après lui, saute un nombre.",
+          "picture": {
+            "art": "diagrams/bande-10-12-14-x-18-20",
+            "description": "La bande montre 10, 12, 14, une case cachée, puis 18 et 20."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-844a3c89fd"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-c709edabd0"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-1b59fd6cec"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-e629fa6598"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4523540f15"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-b17ef6d19c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-844a3c89fd"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-a6d6e41e8d"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-1b59fd6cec"
+        },
+        "choice-1": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-4a44dc1536"
+        },
+        "choice-2": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-19581e27de"
+        },
+        "choice-3": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-4fc82b26ae"
+        }
+      }
+    },
+    {
+      "prompt": "On compte par 5. Quel nombre est caché ?",
+      "visualRows": [],
+      "choices": ["11", "10", "7"],
+      "answer": "10",
+      "correctFeedback": "Oui, c’est 10. Tu as compté par 5.",
+      "retryFeedback": "Regarde le nombre avant la case cachée. Compte encore 5 sur une main.",
+      "picture": {
+        "art": "diagrams/bande-0-5-x-15-20",
+        "description": "La bande montre 0, 5, une case cachée, puis 15 et 20."
+      },
+      "variations": [
+        {
+          "prompt": "On compte par 5. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["11", "12", "15"],
+          "answer": "15",
+          "correctFeedback": "Oui, c’est 15. Tu as compté par 5.",
+          "retryFeedback": "Regarde le nombre avant la case cachée. Compte encore 5 sur une main.",
+          "picture": {
+            "art": "diagrams/bande-0-5-10-x-20",
+            "description": "La bande montre 0, 5, 10, une case cachée, puis 20."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-68fecfbb43"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4b1409a565"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-2e8ac239c9"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4fc82b26ae"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-6b51d431df"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-e629fa6598"
+            }
+          }
+        },
+        {
+          "prompt": "On compte par 5. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["20", "16", "17"],
+          "answer": "20",
+          "correctFeedback": "Oui, c’est 20. Tu as compté par 5.",
+          "retryFeedback": "Regarde le nombre avant la case cachée. Compte encore 5 sur une main.",
+          "picture": {
+            "art": "diagrams/bande-0-5-10-15-x",
+            "description": "La bande montre 0, 5, 10, 15, puis une case cachée."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-68fecfbb43"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-fb8d83862c"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-2e8ac239c9"
+            },
+            "choice-1": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-f5ca38f748"
+            },
+            "choice-2": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-b17ef6d19c"
+            },
+            "choice-3": {
+              "clip": "game-nombres-2-chacun-a-sa-place-clip-4523540f15"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-68fecfbb43"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-90e0743251"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-2e8ac239c9"
+        },
+        "choice-1": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-4fc82b26ae"
+        },
+        "choice-2": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-4a44dc1536"
+        },
+        "choice-3": {
+          "clip": "game-nombres-2-chacun-a-sa-place-clip-7902699be4"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-nombres-2-chacun-a-sa-place-clip-5af55660e9"
+    }
+  }
+}

@@ -110,10 +110,12 @@ Every key below is in `presentation` (`prompt`, `choice-1`…, `correctFeedback`
 - [ ] **A10** Does every displayed text of the game have a clip key: title, instructions, worked
       example, story lines, completion message, and for each form the prompt, every choice (or tile,
       basket and card), `correctFeedback` and `retryFeedback`? In a tap-to-choose
-      or matching game, a choice or tile may stay silent only when no recording can match it: the
+      or matching game, a choice or tile may stay silent when no recording can match it: the
       voice says the whole word where the screen shows it cut (_journ…_ read as _journaux_), it
       corrects a deliberate mistake in every take, or no take passes the checks after a second
-      recording with the stronger voice. Then every choice of that form, or every tile of
+      recording with the stronger voice. A choice may also stay silent when reading or spelling it is
+      the very task (the sign between two numbers, the letters of a sound, a number written in
+      digits for its name), because hearing it gives the answer. Then every choice of that form, or every tile of
       that game, is silent, so a missing 🔊 is no hint. The PR lists the silent texts, and they are
       exactly the texts without a clip. Everything else, sorting cards and baskets included, has a
       clip: replace a word the voice cannot say.

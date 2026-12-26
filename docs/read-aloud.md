@@ -136,7 +136,8 @@ and review folder through generation, collection and transcription.
    transcribes each clip 1 per request with **no language hint**, verbatim, returning
    `{transcript, language, numbers}`, and flags any clip heard in another language (`🌐`), with a
    number or symbol spoken in another language, with another number than the text's (up to 20; French
-   up to 9999), with a French 70–79 or 90–99 said the way France says it, without one of
+   up to 9999; a list heard without commas passes when `numbers` matches the text and accounts for
+   every number heard), with a French 70–79 or 90–99 said the way France says it, without one of
    its sentences, or matching a cross-language look-alike in the
    language pack. The transcript writes numbers and symbols as spoken words and `numbers` lists
    each with its language; passing records carry `check: "spoken-words-v2"`. A clip whose text has a

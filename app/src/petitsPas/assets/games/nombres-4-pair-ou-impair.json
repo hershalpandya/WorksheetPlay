@@ -1,0 +1,1856 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "nombres-4-pair-ou-impair",
+  "revision": 1,
+  "year": "P2",
+  "type": "tap-to-choose",
+  "title": "Les nombres 4 : pair ou impair",
+  "objective": "Reconnaitre les nombres pairs et impairs et compter de 2 en 2, de 5 en 5 et de 10 en 10.",
+  "instructions": "Un nombre est pair quand on peut tout mettre deux par deux. Il est impair quand il en reste 1. Écoute la question. Puis touche la bonne réponse.",
+  "workedExample": "Exemple : 64 finit par 4. C’est un nombre pair : deux par deux, personne ne reste seul.",
+  "completionMessage": "Bravo, tu as cherché des nombres pairs et impairs, puis tu as compté de 2 en 2, de 5 en 5 et de 10 en 10.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 11,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["numbers"]
+    }
+  ],
+  "story": {
+    "intro": "L’escargot range des jetons deux par deux. Cherche avec lui les nombres pairs.",
+    "ending": "Nous avons rangé des jetons deux par deux. Puis nous avons compté par bonds."
+  },
+  "questions": [
+    {
+      "prompt": "Peut-on mettre tous les jetons deux par deux ?",
+      "visualRows": [],
+      "choices": [
+        "non, il en reste 1",
+        "oui, il n’en reste pas",
+        "non, il en reste 2"
+      ],
+      "answer": "non, il en reste 1",
+      "correctFeedback": "Bravo, il en reste 1. Tu as vérifié chaque paire.",
+      "retryFeedback": "Suis les paires une à une avec ton doigt. Regarde bien au bout : un jeton est-il seul ?",
+      "picture": {
+        "art": "diagrams/paires-7",
+        "description": "7 jetons rangés deux par deux."
+      },
+      "variations": [
+        {
+          "prompt": "Peut-on mettre tous les jetons deux par deux ?",
+          "visualRows": [],
+          "choices": [
+            "non, il en reste 1",
+            "oui, il n’en reste pas",
+            "non, il en reste 2"
+          ],
+          "answer": "oui, il n’en reste pas",
+          "correctFeedback": "Oui, il n’en reste pas. Tu as vérifié chaque paire.",
+          "retryFeedback": "Suis les paires une à une avec ton doigt. Regarde bien au bout : un jeton est-il seul ?",
+          "picture": {
+            "art": "diagrams/paires-8",
+            "description": "8 jetons rangés deux par deux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-1a4678fad7"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-eaa5620fd1"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6da237e7ab"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-c6b8d0b286"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-289f7624cc"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-26063ee3d6"
+            }
+          }
+        },
+        {
+          "prompt": "Peut-on mettre tous les jetons deux par deux ?",
+          "visualRows": [],
+          "choices": [
+            "non, il en reste 1",
+            "oui, il n’en reste pas",
+            "non, il en reste 2"
+          ],
+          "answer": "non, il en reste 1",
+          "correctFeedback": "Bravo, il en reste 1. Tu as vérifié chaque paire.",
+          "retryFeedback": "Suis les paires une à une avec ton doigt. Regarde bien au bout : un jeton est-il seul ?",
+          "picture": {
+            "art": "diagrams/paires-5",
+            "description": "5 jetons rangés deux par deux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-1a4678fad7"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-bb4f8835b8"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6da237e7ab"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-c6b8d0b286"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-289f7624cc"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-26063ee3d6"
+            }
+          }
+        },
+        {
+          "prompt": "Peut-on mettre tous les jetons deux par deux ?",
+          "visualRows": [],
+          "choices": [
+            "non, il en reste 1",
+            "oui, il n’en reste pas",
+            "non, il en reste 2"
+          ],
+          "answer": "oui, il n’en reste pas",
+          "correctFeedback": "Oui, il n’en reste pas. Tu as vérifié chaque paire.",
+          "retryFeedback": "Suis les paires une à une avec ton doigt. Regarde bien au bout : un jeton est-il seul ?",
+          "picture": {
+            "art": "diagrams/paires-4",
+            "description": "4 jetons rangés deux par deux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-1a4678fad7"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-eaa5620fd1"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6da237e7ab"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-c6b8d0b286"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-289f7624cc"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-26063ee3d6"
+            }
+          }
+        },
+        {
+          "prompt": "Peut-on mettre tous les jetons deux par deux ?",
+          "visualRows": [],
+          "choices": [
+            "non, il en reste 1",
+            "oui, il n’en reste pas",
+            "non, il en reste 2"
+          ],
+          "answer": "non, il en reste 1",
+          "correctFeedback": "Bravo, il en reste 1. Tu as vérifié chaque paire.",
+          "retryFeedback": "Suis les paires une à une avec ton doigt. Regarde bien au bout : un jeton est-il seul ?",
+          "picture": {
+            "art": "diagrams/paires-9",
+            "description": "9 jetons rangés deux par deux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-1a4678fad7"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-bb4f8835b8"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6da237e7ab"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-c6b8d0b286"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-289f7624cc"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-26063ee3d6"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-1a4678fad7"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-bb4f8835b8"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-6da237e7ab"
+        },
+        "choice-1": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-c6b8d0b286"
+        },
+        "choice-2": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-289f7624cc"
+        },
+        "choice-3": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-26063ee3d6"
+        }
+      }
+    },
+    {
+      "prompt": "Combien y a-t-il de jetons ? Est-ce un nombre pair ou impair ?",
+      "visualRows": [],
+      "choices": ["11, pair", "11, impair", "12, pair"],
+      "answer": "11, impair",
+      "correctFeedback": "Oui, 11 jetons, c’est impair. Tu as vu 1 jeton seul.",
+      "retryFeedback": "Compte les jetons deux par deux. Puis regarde si un jeton reste seul.",
+      "picture": {
+        "art": "diagrams/paires-11",
+        "description": "Des jetons rangés deux par deux."
+      },
+      "variations": [
+        {
+          "prompt": "Combien y a-t-il de jetons ? Est-ce un nombre pair ou impair ?",
+          "visualRows": [],
+          "choices": ["12, impair", "11, impair", "12, pair"],
+          "answer": "12, pair",
+          "correctFeedback": "Oui, 12 jetons, c’est pair. Tu as vu qu’aucun jeton ne reste seul.",
+          "retryFeedback": "Compte les jetons deux par deux. Puis regarde si un jeton reste seul.",
+          "picture": {
+            "art": "diagrams/paires-12",
+            "description": "Des jetons rangés deux par deux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-8680808732"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-52752b3e21"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-ccbe811bd4"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-a9a4c809b3"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-8569f1fd33"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-e02ca9cfe3"
+            }
+          }
+        },
+        {
+          "prompt": "Combien y a-t-il de jetons ? Est-ce un nombre pair ou impair ?",
+          "visualRows": [],
+          "choices": ["15, pair", "15, impair", "14, pair"],
+          "answer": "15, impair",
+          "correctFeedback": "Oui, 15 jetons, c’est impair. Tu as vu 1 jeton seul.",
+          "retryFeedback": "Compte les jetons deux par deux. Puis regarde si un jeton reste seul.",
+          "picture": {
+            "art": "diagrams/paires-15",
+            "description": "Des jetons rangés deux par deux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-8680808732"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-d42f5cd96a"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-ccbe811bd4"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-21be087dfc"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4eb1305384"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-a2012d3580"
+            }
+          }
+        },
+        {
+          "prompt": "Combien y a-t-il de jetons ? Est-ce un nombre pair ou impair ?",
+          "visualRows": [],
+          "choices": ["16, impair", "17, impair", "16, pair"],
+          "answer": "16, pair",
+          "correctFeedback": "Oui, 16 jetons, c’est pair. Tu as vu qu’aucun jeton ne reste seul.",
+          "retryFeedback": "Compte les jetons deux par deux. Puis regarde si un jeton reste seul.",
+          "picture": {
+            "art": "diagrams/paires-16",
+            "description": "Des jetons rangés deux par deux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-8680808732"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-7abe87e1d5"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-ccbe811bd4"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6bc8c003e3"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-000c284b03"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3759daa371"
+            }
+          }
+        },
+        {
+          "prompt": "Combien y a-t-il de jetons ? Est-ce un nombre pair ou impair ?",
+          "visualRows": [],
+          "choices": ["13, pair", "13, impair", "14, pair"],
+          "answer": "13, impair",
+          "correctFeedback": "Oui, 13 jetons, c’est impair. Tu as vu 1 jeton seul.",
+          "retryFeedback": "Compte les jetons deux par deux. Puis regarde si un jeton reste seul.",
+          "picture": {
+            "art": "diagrams/paires-13",
+            "description": "Des jetons rangés deux par deux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-8680808732"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6a12c4ca43"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-ccbe811bd4"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-b1d9998a57"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-965c0e41cf"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-a2012d3580"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-8680808732"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-b8dc9aab96"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-ccbe811bd4"
+        },
+        "choice-1": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-419891d8d7"
+        },
+        "choice-2": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-8569f1fd33"
+        },
+        "choice-3": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-e02ca9cfe3"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre est pair ?",
+      "visualRows": [],
+      "choices": ["5", "9", "6"],
+      "answer": "6",
+      "correctFeedback": "Oui, 6 est pair. Tu as trouvé un nombre qui fait des paires.",
+      "retryFeedback": "Compte deux par deux à partir de 0. Lequel des trois nombres dis-tu ?",
+      "variations": [
+        {
+          "prompt": "Quel nombre est pair ?",
+          "visualRows": [],
+          "choices": ["4", "3", "7"],
+          "answer": "4",
+          "correctFeedback": "Oui, 4 est pair. Tu as trouvé un nombre qui fait des paires.",
+          "retryFeedback": "Compte deux par deux à partir de 0. Lequel des trois nombres dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3d999df503"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-5b2901bf00"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-0609dbf257"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4b227777d4"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4e07408562"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-7902699be4"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est pair ?",
+          "visualRows": [],
+          "choices": ["7", "1", "8"],
+          "answer": "8",
+          "correctFeedback": "Oui, 8 est pair. Tu as trouvé un nombre qui fait des paires.",
+          "retryFeedback": "Compte deux par deux à partir de 0. Lequel des trois nombres dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3d999df503"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-11a17a1389"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-0609dbf257"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6b86b273ff"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-2c624232cd"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est pair ?",
+          "visualRows": [],
+          "choices": ["10", "9", "5"],
+          "answer": "10",
+          "correctFeedback": "Oui, 10 est pair. Tu as trouvé un nombre qui fait des paires.",
+          "retryFeedback": "Compte deux par deux à partir de 0. Lequel des trois nombres dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3d999df503"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-ba0d8a5b04"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-0609dbf257"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4a44dc1536"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-19581e27de"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-ef2d127de3"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est pair ?",
+          "visualRows": [],
+          "choices": ["1", "3", "2"],
+          "answer": "2",
+          "correctFeedback": "Oui, 2 est pair. Tu as trouvé un nombre qui fait des paires.",
+          "retryFeedback": "Compte deux par deux à partir de 0. Lequel des trois nombres dis-tu ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3d999df503"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-301ff61dad"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-0609dbf257"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6b86b273ff"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4e07408562"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-d4735e3a26"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-3d999df503"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-12c2e259d0"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-0609dbf257"
+        },
+        "choice-1": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-ef2d127de3"
+        },
+        "choice-2": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-19581e27de"
+        },
+        "choice-3": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-e7f6c01177"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre est impair ?",
+      "visualRows": [],
+      "choices": ["4", "7", "8"],
+      "answer": "7",
+      "correctFeedback": "Oui, 7 est impair. Tu as trouvé le nombre où il en reste 1.",
+      "retryFeedback": "Pour chaque choix, montre autant de doigts que le nombre. Mets-les deux par deux : un doigt reste-t-il seul ?",
+      "variations": [
+        {
+          "prompt": "Quel nombre est impair ?",
+          "visualRows": [],
+          "choices": ["5", "6", "10"],
+          "answer": "5",
+          "correctFeedback": "Oui, 5 est impair. Tu as trouvé le nombre où il en reste 1.",
+          "retryFeedback": "Pour chaque choix, montre autant de doigts que le nombre. Mets-les deux par deux : un doigt reste-t-il seul ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-32397f7f84"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-c08d567231"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-1ba4efc7aa"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-ef2d127de3"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-e7f6c01177"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4a44dc1536"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est impair ?",
+          "visualRows": [],
+          "choices": ["2", "9", "6"],
+          "answer": "9",
+          "correctFeedback": "Oui, 9 est impair. Tu as trouvé le nombre où il en reste 1.",
+          "retryFeedback": "Pour chaque choix, montre autant de doigts que le nombre. Mets-les deux par deux : un doigt reste-t-il seul ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-32397f7f84"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-8c80343149"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-1ba4efc7aa"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-d4735e3a26"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-19581e27de"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-e7f6c01177"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est impair ?",
+          "visualRows": [],
+          "choices": ["3", "4", "10"],
+          "answer": "3",
+          "correctFeedback": "Oui, 3 est impair. Tu as trouvé le nombre où il en reste 1.",
+          "retryFeedback": "Pour chaque choix, montre autant de doigts que le nombre. Mets-les deux par deux : un doigt reste-t-il seul ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-32397f7f84"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4d377580c6"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-1ba4efc7aa"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4e07408562"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4b227777d4"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4a44dc1536"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est impair ?",
+          "visualRows": [],
+          "choices": ["2", "1", "8"],
+          "answer": "1",
+          "correctFeedback": "Oui, 1 est impair. Tu as trouvé le nombre où il en reste 1.",
+          "retryFeedback": "Pour chaque choix, montre autant de doigts que le nombre. Mets-les deux par deux : un doigt reste-t-il seul ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-32397f7f84"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-d98efd6e07"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-1ba4efc7aa"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-d4735e3a26"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6b86b273ff"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-2c624232cd"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-32397f7f84"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-74892a4f99"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-1ba4efc7aa"
+        },
+        "choice-1": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-4b227777d4"
+        },
+        "choice-2": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-7902699be4"
+        },
+        "choice-3": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-2c624232cd"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre est pair ?",
+      "visualRows": [],
+      "choices": ["63", "27", "36"],
+      "answer": "36",
+      "correctFeedback": "Oui, 36 est pair. Tu as regardé le chiffre des unités.",
+      "retryFeedback": "Regarde seulement le chiffre des unités. Pour un nombre pair, c’est 0, 2, 4, 6 ou 8.",
+      "variations": [
+        {
+          "prompt": "Quel nombre est pair ?",
+          "visualRows": [],
+          "choices": ["85", "58", "41"],
+          "answer": "58",
+          "correctFeedback": "Oui, 58 est pair. Tu as regardé le chiffre des unités.",
+          "retryFeedback": "Regarde seulement le chiffre des unités. Pour un nombre pair, c’est 0, 2, 4, 6 ou 8.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3d999df503"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-e477ab595a"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4b49c80ac0"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-b4944c6ff0"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6208ef0f77"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3d914f9348"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est pair ?",
+          "visualRows": [],
+          "choices": ["47", "83", "48"],
+          "answer": "48",
+          "correctFeedback": "Oui, 48 est pair. Tu as regardé le chiffre des unités.",
+          "retryFeedback": "Regarde seulement le chiffre des unités. Pour un nombre pair, c’est 0, 2, 4, 6 ou 8.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3d999df503"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-25834da02f"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4b49c80ac0"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-31489056e0"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-bbb965ab0c"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-98010bd927"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est pair ?",
+          "visualRows": [],
+          "choices": ["29", "92", "65"],
+          "answer": "92",
+          "correctFeedback": "Oui, 92 est pair. Tu as regardé le chiffre des unités.",
+          "retryFeedback": "Regarde seulement le chiffre des unités. Pour un nombre pair, c’est 0, 2, 4, 6 ou 8.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3d999df503"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-a4bcb4ea90"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4b49c80ac0"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-35135aaa6c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-8241649609"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-108c995b95"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est pair ?",
+          "visualRows": [],
+          "choices": ["43", "61", "30"],
+          "answer": "30",
+          "correctFeedback": "Oui, 30 est pair. Tu as regardé le chiffre des unités.",
+          "retryFeedback": "Regarde seulement le chiffre des unités. Pour un nombre pair, c’est 0, 2, 4, 6 ou 8.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3d999df503"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-cbb98e9762"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4b49c80ac0"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-44cb730c42"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-d029fa3a95"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-624b60c58c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-3d999df503"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-dce5f55f8f"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-4b49c80ac0"
+        },
+        "choice-1": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-da4ea2a550"
+        },
+        "choice-2": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-670671cd97"
+        },
+        "choice-3": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-76a50887d8"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre est impair ?",
+      "visualRows": [],
+      "choices": ["23", "32", "56"],
+      "answer": "23",
+      "correctFeedback": "Oui, 23 est impair. Tu as regardé le chiffre des unités.",
+      "retryFeedback": "Regarde seulement le chiffre des unités. Pour un nombre impair, c’est 1, 3, 5, 7 ou 9.",
+      "variations": [
+        {
+          "prompt": "Quel nombre est impair ?",
+          "visualRows": [],
+          "choices": ["54", "78", "45"],
+          "answer": "45",
+          "correctFeedback": "Oui, 45 est impair. Tu as regardé le chiffre des unités.",
+          "retryFeedback": "Regarde seulement le chiffre des unités. Pour un nombre impair, c’est 1, 3, 5, 7 ou 9.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-32397f7f84"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-370392111d"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-72b4b0008d"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-2fca346db6"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-349c41201b"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-811786ad1a"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est impair ?",
+          "visualRows": [],
+          "choices": ["67", "76", "90"],
+          "answer": "67",
+          "correctFeedback": "Oui, 67 est impair. Tu as regardé le chiffre des unités.",
+          "retryFeedback": "Regarde seulement le chiffre des unités. Pour un nombre impair, c’est 1, 3, 5, 7 ou 9.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-32397f7f84"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-e2b629a672"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-72b4b0008d"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-49d180ecf5"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-f74efabef1"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-69f59c273b"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est impair ?",
+          "visualRows": [],
+          "choices": ["18", "34", "81"],
+          "answer": "81",
+          "correctFeedback": "Oui, 81 est impair. Tu as regardé le chiffre des unités.",
+          "retryFeedback": "Regarde seulement le chiffre des unités. Pour un nombre impair, c’est 1, 3, 5, 7 ou 9.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-32397f7f84"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-2ae0dacdda"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-72b4b0008d"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4ec9599fc2"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-86e5014965"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-5316ca1c5d"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est impair ?",
+          "visualRows": [],
+          "choices": ["49", "94", "50"],
+          "answer": "49",
+          "correctFeedback": "Oui, 49 est impair. Tu as regardé le chiffre des unités.",
+          "retryFeedback": "Regarde seulement le chiffre des unités. Pour un nombre impair, c’est 1, 3, 5, 7 ou 9.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-32397f7f84"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-8f0432aae3"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-72b4b0008d"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-0e17daca5f"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-e3d6c4d459"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-1a6562590e"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-32397f7f84"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-221edeb069"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-72b4b0008d"
+        },
+        "choice-1": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-535fa30d7e"
+        },
+        "choice-2": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-e29c9c180c"
+        },
+        "choice-3": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-7688b6ef52"
+        }
+      }
+    },
+    {
+      "prompt": "Quel est le prochain nombre pair après 12 ?",
+      "visualRows": [],
+      "choices": ["14", "13", "10"],
+      "answer": "14",
+      "correctFeedback": "Oui, après 12 vient le nombre pair 14. Tu as avancé de 2.",
+      "retryFeedback": "Pars de 12. Compte deux nombres de plus, un par un.",
+      "variations": [
+        {
+          "prompt": "Quel est le prochain nombre pair après 22 ?",
+          "visualRows": [],
+          "choices": ["23", "24", "26"],
+          "answer": "24",
+          "correctFeedback": "Oui, après 22 vient le nombre pair 24. Tu as avancé de 2.",
+          "retryFeedback": "Pars de 22. Compte deux nombres de plus, un par un.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-9dab9c69ce"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-78ef0fc20e"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-89c10c54ab"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-535fa30d7e"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-c2356069e9"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-5f9c4ab08c"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le prochain nombre pair après 34 ?",
+          "visualRows": [],
+          "choices": ["36", "35", "32"],
+          "answer": "36",
+          "correctFeedback": "Oui, après 34 vient le nombre pair 36. Tu as avancé de 2.",
+          "retryFeedback": "Pars de 34. Compte deux nombres de plus, un par un.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-8435867f05"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-bbb0c8b3cb"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3af30bce14"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-76a50887d8"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-9f14025af0"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-e29c9c180c"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le prochain nombre pair après 42 ?",
+          "visualRows": [],
+          "choices": ["43", "44", "46"],
+          "answer": "44",
+          "correctFeedback": "Oui, après 42 vient le nombre pair 44. Tu as avancé de 2.",
+          "retryFeedback": "Pars de 42. Compte deux nombres de plus, un par un.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-a42f1bac73"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-1ccc319aa5"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-d71258074d"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-44cb730c42"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-71ee45a3c0"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-25fc0e7096"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le prochain nombre pair après 54 ?",
+          "visualRows": [],
+          "choices": ["56", "55", "52"],
+          "answer": "56",
+          "correctFeedback": "Oui, après 54 vient le nombre pair 56. Tu as avancé de 2.",
+          "retryFeedback": "Pars de 54. Compte deux nombres de plus, un par un.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-09349aeb98"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-08aae3a0de"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-5f908d2720"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-7688b6ef52"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-02d20bbd7e"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-41cfc0d1f2"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-cb83c936ec"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-812db92f66"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-2f368a34f5"
+        },
+        "choice-1": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-8527a891e2"
+        },
+        "choice-2": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-3fdba35f04"
+        },
+        "choice-3": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-4a44dc1536"
+        }
+      }
+    },
+    {
+      "prompt": "On compte de 2 en 2. Quel nombre est caché ?",
+      "visualRows": [],
+      "choices": ["5", "6", "7"],
+      "answer": "6",
+      "correctFeedback": "Oui, c’est 6. Tu as compté de 2 en 2.",
+      "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Compte encore deux nombres.",
+      "picture": {
+        "art": "diagrams/bande-2-4-x-8-10",
+        "description": "Une bande : 2, 4, point d’interrogation, 8, 10."
+      },
+      "variations": [
+        {
+          "prompt": "On compte de 2 en 2. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["9", "11", "10"],
+          "answer": "10",
+          "correctFeedback": "Oui, c’est 10. Tu as compté de 2 en 2.",
+          "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Compte encore deux nombres.",
+          "picture": {
+            "art": "diagrams/bande-4-6-8-x-12",
+            "description": "Une bande : 4, 6, 8, point d’interrogation, 12."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-462ac1d1d2"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-22dc760738"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-5d6091b9e2"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-19581e27de"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4fc82b26ae"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4a44dc1536"
+            }
+          }
+        },
+        {
+          "prompt": "On compte de 2 en 2. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["11", "12", "13"],
+          "answer": "12",
+          "correctFeedback": "Oui, c’est 12. Tu as compté de 2 en 2.",
+          "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Compte encore deux nombres.",
+          "picture": {
+            "art": "diagrams/bande-8-10-x-14-16",
+            "description": "Une bande : 8, 10, point d’interrogation, 14, 16."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-462ac1d1d2"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-bc6afad991"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-5d6091b9e2"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4fc82b26ae"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6b51d431df"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3fdba35f04"
+            }
+          }
+        },
+        {
+          "prompt": "On compte de 2 en 2. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["15", "17", "16"],
+          "answer": "16",
+          "correctFeedback": "Oui, c’est 16. Tu as compté de 2 en 2.",
+          "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Compte encore deux nombres.",
+          "picture": {
+            "art": "diagrams/bande-10-12-14-x-18",
+            "description": "Une bande : 10, 12, 14, point d’interrogation, 18."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-462ac1d1d2"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-e50819d8d7"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-5d6091b9e2"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-e629fa6598"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4523540f15"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-b17ef6d19c"
+            }
+          }
+        },
+        {
+          "prompt": "On compte de 2 en 2. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["13", "14", "15"],
+          "answer": "14",
+          "correctFeedback": "Oui, c’est 14. Tu as compté de 2 en 2.",
+          "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Compte encore deux nombres.",
+          "picture": {
+            "art": "diagrams/bande-12-x-16-18-20",
+            "description": "Une bande : 12, point d’interrogation, 16, 18, 20."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-462ac1d1d2"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-37a3e3144d"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-5d6091b9e2"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3fdba35f04"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-8527a891e2"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-e629fa6598"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-462ac1d1d2"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-4cbe56c506"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-5d6091b9e2"
+        },
+        "choice-1": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-ef2d127de3"
+        },
+        "choice-2": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-e7f6c01177"
+        },
+        "choice-3": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-7902699be4"
+        }
+      }
+    },
+    {
+      "prompt": "On compte de 5 en 5. Quel nombre est caché ?",
+      "visualRows": [],
+      "choices": ["11", "20", "15"],
+      "answer": "15",
+      "correctFeedback": "Oui, c’est 15. Tu as compté de 5 en 5.",
+      "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Compte encore 5 sur tes doigts.",
+      "picture": {
+        "art": "diagrams/bande-5-10-x-20-25",
+        "description": "Une bande : 5, 10, point d’interrogation, 20, 25."
+      },
+      "variations": [
+        {
+          "prompt": "On compte de 5 en 5. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["25", "21", "30"],
+          "answer": "25",
+          "correctFeedback": "Oui, c’est 25. Tu as compté de 5 en 5.",
+          "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Compte encore 5 sur tes doigts.",
+          "picture": {
+            "art": "diagrams/bande-10-15-20-x-30",
+            "description": "Une bande : 10, 15, 20, point d’interrogation, 30."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-af3e2f8ee1"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-11b3fb61c5"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-73183f76a9"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-b7a56873cd"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6f4b661212"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-624b60c58c"
+            }
+          }
+        },
+        {
+          "prompt": "On compte de 5 en 5. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["16", "25", "20"],
+          "answer": "20",
+          "correctFeedback": "Oui, c’est 20. Tu as compté de 5 en 5.",
+          "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Compte encore 5 sur tes doigts.",
+          "picture": {
+            "art": "diagrams/bande-15-x-25-30-35",
+            "description": "Une bande : 15, point d’interrogation, 25, 30, 35."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-af3e2f8ee1"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-bf01d84d0c"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-73183f76a9"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-b17ef6d19c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-b7a56873cd"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-f5ca38f748"
+            }
+          }
+        },
+        {
+          "prompt": "On compte de 5 en 5. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["35", "31", "40"],
+          "answer": "35",
+          "correctFeedback": "Oui, c’est 35. Tu as compté de 5 en 5.",
+          "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Compte encore 5 sur tes doigts.",
+          "picture": {
+            "art": "diagrams/bande-20-25-30-x-40",
+            "description": "Une bande : 20, 25, 30, point d’interrogation, 40."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-af3e2f8ee1"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-b2b0564591"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-73183f76a9"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-9f14025af0"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-eb1e33e8a8"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-d59eced1de"
+            }
+          }
+        },
+        {
+          "prompt": "On compte de 5 en 5. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["36", "45", "40"],
+          "answer": "40",
+          "correctFeedback": "Oui, c’est 40. Tu as compté de 5 en 5.",
+          "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Compte encore 5 sur tes doigts.",
+          "picture": {
+            "art": "diagrams/bande-30-35-x-45-50",
+            "description": "Une bande : 30, 35, point d’interrogation, 45, 50."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-af3e2f8ee1"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6dc7cca0c3"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-73183f76a9"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-76a50887d8"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-811786ad1a"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-d59eced1de"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-af3e2f8ee1"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-3ac0a611cb"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-73183f76a9"
+        },
+        "choice-1": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-4fc82b26ae"
+        },
+        "choice-2": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-f5ca38f748"
+        },
+        "choice-3": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-e629fa6598"
+        }
+      }
+    },
+    {
+      "prompt": "On compte de 10 en 10. Quel nombre est caché ?",
+      "visualRows": [],
+      "choices": ["21", "30", "40"],
+      "answer": "30",
+      "correctFeedback": "Oui, c’est 30. Tu as compté de 10 en 10.",
+      "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Ajoute une dizaine.",
+      "picture": {
+        "art": "diagrams/bande-10-20-x-40-50",
+        "description": "Une bande : 10, 20, point d’interrogation, 40, 50."
+      },
+      "variations": [
+        {
+          "prompt": "On compte de 10 en 10. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["60", "51", "70"],
+          "answer": "60",
+          "correctFeedback": "Oui, c’est 60. Tu as compté de 10 en 10.",
+          "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Ajoute une dizaine.",
+          "picture": {
+            "art": "diagrams/bande-30-40-50-x-70",
+            "description": "Une bande : 30, 40, 50, point d’interrogation, 70."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4c883969e1"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-c6cd723812"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-21d439cc77"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-39fa9ec190"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-031b4af519"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-ff5a1ae012"
+            }
+          }
+        },
+        {
+          "prompt": "On compte de 10 en 10. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["41", "50", "60"],
+          "answer": "50",
+          "correctFeedback": "Oui, c’est 50. Tu as compté de 10 en 10.",
+          "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Ajoute une dizaine.",
+          "picture": {
+            "art": "diagrams/bande-40-x-60-70-80",
+            "description": "Une bande : 40, point d’interrogation, 60, 70, 80."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4c883969e1"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-c35aa5884d"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-21d439cc77"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3d914f9348"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-1a6562590e"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-39fa9ec190"
+            }
+          }
+        },
+        {
+          "prompt": "On compte de 10 en 10. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["80", "71", "90"],
+          "answer": "80",
+          "correctFeedback": "Oui, c’est 80. Tu as compté de 10 en 10.",
+          "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Ajoute une dizaine.",
+          "picture": {
+            "art": "diagrams/bande-50-60-70-x-90",
+            "description": "Une bande : 50, 60, 70, point d’interrogation, 90."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4c883969e1"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-37dd779058"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-21d439cc77"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-48449a14a4"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-7f2253d7e2"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-69f59c273b"
+            }
+          }
+        },
+        {
+          "prompt": "On compte de 10 en 10. Quel nombre est caché ?",
+          "visualRows": [],
+          "choices": ["61", "70", "80"],
+          "answer": "70",
+          "correctFeedback": "Oui, c’est 70. Tu as compté de 10 en 10.",
+          "retryFeedback": "Pars du nombre juste avant le point d’interrogation. Ajoute une dizaine.",
+          "picture": {
+            "art": "diagrams/bande-60-x-80-90-100",
+            "description": "Une bande : 60, point d’interrogation, 80, 90, 100."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4c883969e1"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-f475dbe001"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-21d439cc77"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-d029fa3a95"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-ff5a1ae012"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-48449a14a4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-4c883969e1"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-fdb9425d08"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-21d439cc77"
+        },
+        "choice-1": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-6f4b661212"
+        },
+        "choice-2": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-624b60c58c"
+        },
+        "choice-3": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-d59eced1de"
+        }
+      }
+    },
+    {
+      "prompt": "Tu comptes de 5 en 5 à partir de 0. Lequel de ces trois nombres vas-tu dire ?",
+      "visualRows": [],
+      "choices": ["53", "32", "35"],
+      "answer": "35",
+      "correctFeedback": "Oui, tu vas dire 35. Tu as regardé le chiffre des unités.",
+      "retryFeedback": "Regarde le chiffre des unités. Quand on compte de 5 en 5, c’est 0 ou 5.",
+      "variations": [
+        {
+          "prompt": "Tu comptes de 5 en 5 à partir de 0. Lequel de ces trois nombres vas-tu dire ?",
+          "visualRows": [],
+          "choices": ["22", "20", "52"],
+          "answer": "20",
+          "correctFeedback": "Oui, tu vas dire 20. Tu as regardé le chiffre des unités.",
+          "retryFeedback": "Regarde le chiffre des unités. Quand on compte de 5 en 5, c’est 0 ou 5.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-005b3b15dc"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-2f2ea1ef27"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-f4e378b449"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-785f3ec7eb"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-f5ca38f748"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-41cfc0d1f2"
+            }
+          }
+        },
+        {
+          "prompt": "Tu comptes de 5 en 5 à partir de 0. Lequel de ces trois nombres vas-tu dire ?",
+          "visualRows": [],
+          "choices": ["54", "42", "45"],
+          "answer": "45",
+          "correctFeedback": "Oui, tu vas dire 45. Tu as regardé le chiffre des unités.",
+          "retryFeedback": "Regarde le chiffre des unités. Quand on compte de 5 en 5, c’est 0 ou 5.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-005b3b15dc"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6e1533b371"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-f4e378b449"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-2fca346db6"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-73475cb40a"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-811786ad1a"
+            }
+          }
+        },
+        {
+          "prompt": "Tu comptes de 5 en 5 à partir de 0. Lequel de ces trois nombres vas-tu dire ?",
+          "visualRows": [],
+          "choices": ["51", "15", "12"],
+          "answer": "15",
+          "correctFeedback": "Oui, tu vas dire 15. Tu as regardé le chiffre des unités.",
+          "retryFeedback": "Regarde le chiffre des unités. Quand on compte de 5 en 5, c’est 0 ou 5.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-005b3b15dc"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-d21adb07bf"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-f4e378b449"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-031b4af519"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-e629fa6598"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6b51d431df"
+            }
+          }
+        },
+        {
+          "prompt": "Tu comptes de 5 en 5 à partir de 0. Lequel de ces trois nombres vas-tu dire ?",
+          "visualRows": [],
+          "choices": ["41", "54", "40"],
+          "answer": "40",
+          "correctFeedback": "Oui, tu vas dire 40. Tu as regardé le chiffre des unités.",
+          "retryFeedback": "Regarde le chiffre des unités. Quand on compte de 5 en 5, c’est 0 ou 5.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-005b3b15dc"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-06aa29e1ba"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-f4e378b449"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-3d914f9348"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-2fca346db6"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-d59eced1de"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-005b3b15dc"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-27add0b9cb"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-f4e378b449"
+        },
+        "choice-1": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-2858dcd105"
+        },
+        "choice-2": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-e29c9c180c"
+        },
+        "choice-3": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-9f14025af0"
+        }
+      }
+    },
+    {
+      "prompt": "Des enfants jouent deux par deux. Avec quel nombre d’enfants personne ne reste seul ?",
+      "visualRows": [],
+      "choices": ["14", "13", "17"],
+      "answer": "14",
+      "correctFeedback": "Oui, avec 14 enfants, personne ne reste seul. Tu as choisi un nombre pair.",
+      "retryFeedback": "Regarde le chiffre des unités de chaque choix. S’il est 0, 2, 4, 6 ou 8, personne ne reste seul.",
+      "variations": [
+        {
+          "prompt": "Des enfants jouent deux par deux. Avec quel nombre d’enfants personne ne reste seul ?",
+          "visualRows": [],
+          "choices": ["15", "19", "16"],
+          "answer": "16",
+          "correctFeedback": "Oui, avec 16 enfants, personne ne reste seul. Tu as choisi un nombre pair.",
+          "retryFeedback": "Regarde le chiffre des unités de chaque choix. S’il est 0, 2, 4, 6 ou 8, personne ne reste seul.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-f53e2de685"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-e612e92d8f"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-00de4e179f"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-e629fa6598"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-9400f1b21c"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-b17ef6d19c"
+            }
+          }
+        },
+        {
+          "prompt": "Des enfants jouent deux par deux. Avec quel nombre d’enfants personne ne reste seul ?",
+          "visualRows": [],
+          "choices": ["18", "11", "21"],
+          "answer": "18",
+          "correctFeedback": "Oui, avec 18 enfants, personne ne reste seul. Tu as choisi un nombre pair.",
+          "retryFeedback": "Regarde le chiffre des unités de chaque choix. S’il est 0, 2, 4, 6 ou 8, personne ne reste seul.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-f53e2de685"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-ff9deedecb"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-00de4e179f"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4ec9599fc2"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-4fc82b26ae"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-6f4b661212"
+            }
+          }
+        },
+        {
+          "prompt": "Des enfants jouent deux par deux. Avec quel nombre d’enfants personne ne reste seul ?",
+          "visualRows": [],
+          "choices": ["19", "25", "20"],
+          "answer": "20",
+          "correctFeedback": "Oui, avec 20 enfants, personne ne reste seul. Tu as choisi un nombre pair.",
+          "retryFeedback": "Regarde le chiffre des unités de chaque choix. S’il est 0, 2, 4, 6 ou 8, personne ne reste seul.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-f53e2de685"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-67bdb24e16"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-00de4e179f"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-9400f1b21c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-b7a56873cd"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-f5ca38f748"
+            }
+          }
+        },
+        {
+          "prompt": "Des enfants jouent deux par deux. Avec quel nombre d’enfants personne ne reste seul ?",
+          "visualRows": [],
+          "choices": ["26", "23", "27"],
+          "answer": "26",
+          "correctFeedback": "Oui, avec 26 enfants, personne ne reste seul. Tu as choisi un nombre pair.",
+          "retryFeedback": "Regarde le chiffre des unités de chaque choix. S’il est 0, 2, 4, 6 ou 8, personne ne reste seul.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-f53e2de685"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-61df3ab468"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-00de4e179f"
+            },
+            "choice-1": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-5f9c4ab08c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-535fa30d7e"
+            },
+            "choice-3": {
+              "clip": "game-nombres-4-pair-ou-impair-clip-670671cd97"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-f53e2de685"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-5c482b310c"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-00de4e179f"
+        },
+        "choice-1": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-8527a891e2"
+        },
+        "choice-2": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-3fdba35f04"
+        },
+        "choice-3": {
+          "clip": "game-nombres-4-pair-ou-impair-clip-4523540f15"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-nombres-4-pair-ou-impair-clip-9bf0b75ea7"
+    }
+  }
+}

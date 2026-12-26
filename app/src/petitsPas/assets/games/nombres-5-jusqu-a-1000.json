@@ -1,0 +1,1791 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "nombres-5-jusqu-a-1000",
+  "revision": 1,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "Les nombres 5 : jusqu’à 1000",
+  "objective": "Lire, comparer et ordonner les nombres jusqu’à 1000.",
+  "instructions": "Une plaque vaut 100. Une barre vaut 10. Un cube vaut 1. Compare d’abord les centaines, puis les dizaines, puis les unités. Touche la bonne réponse.",
+  "workedExample": "Exemple : 364 et 346 ont 3 centaines. 6 dizaines, c’est plus que 4 dizaines : 364 est plus grand.",
+  "completionMessage": "Bravo, tu as comparé, rangé et placé des nombres jusqu’à 1000.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 11,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["numbers"]
+    }
+  ],
+  "story": {
+    "intro": "L’escargot range de grands nombres. Aide-le à les comparer.",
+    "ending": "Avec l’escargot, tu as comparé des nombres jusqu’à 1000."
+  },
+  "questions": [
+    {
+      "prompt": "Quel nombre les blocs montrent-ils ?",
+      "visualRows": [],
+      "choices": ["245", "254", "205"],
+      "answer": "245",
+      "correctFeedback": "Oui, c’est 245 : 2 centaines, 4 dizaines et 5 unités.",
+      "retryFeedback": "Compte les plaques pour les centaines, les barres pour les dizaines, puis les cubes pour les unités.",
+      "picture": {
+        "art": "diagrams/blocs-245",
+        "description": "2 plaques, 4 barres et 5 cubes."
+      },
+      "variations": [
+        {
+          "prompt": "Quel nombre les blocs montrent-ils ?",
+          "visualRows": [],
+          "choices": ["326", "362", "302"],
+          "answer": "362",
+          "correctFeedback": "Oui, c’est 362 : 3 centaines, 6 dizaines et 2 unités.",
+          "retryFeedback": "Compte les plaques pour les centaines, les barres pour les dizaines, puis les cubes pour les unités.",
+          "picture": {
+            "art": "diagrams/blocs-362",
+            "description": "3 plaques, 6 barres et 2 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-cd1b96c3b9"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-db13853b05"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-c293831300"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a4e987d175"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-3963317a2b"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f32828acec"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre les blocs montrent-ils ?",
+          "visualRows": [],
+          "choices": ["427", "472", "407"],
+          "answer": "427",
+          "correctFeedback": "Oui, c’est 427 : 4 centaines, 2 dizaines et 7 unités.",
+          "retryFeedback": "Compte les plaques pour les centaines, les barres pour les dizaines, puis les cubes pour les unités.",
+          "picture": {
+            "art": "diagrams/blocs-427",
+            "description": "4 plaques, 2 barres et 7 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-cd1b96c3b9"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-3c29942427"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-c293831300"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-42f25adecf"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-b6cb293891"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a5abb1500b"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre les blocs montrent-ils ?",
+          "visualRows": [],
+          "choices": ["235", "253", "203"],
+          "answer": "253",
+          "correctFeedback": "Oui, c’est 253 : 2 centaines, 5 dizaines et 3 unités.",
+          "retryFeedback": "Compte les plaques pour les centaines, les barres pour les dizaines, puis les cubes pour les unités.",
+          "picture": {
+            "art": "diagrams/plaques-2-barres-5-cubes-3",
+            "description": "2 plaques, 5 barres et 3 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-cd1b96c3b9"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-65bcfab333"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-c293831300"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-0a2d643bfd"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-e7866fdc66"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-4621c1d55f"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre les blocs montrent-ils ?",
+          "visualRows": [],
+          "choices": ["363", "336", "306"],
+          "answer": "336",
+          "correctFeedback": "Oui, c’est 336 : 3 centaines, 3 dizaines et 6 unités.",
+          "retryFeedback": "Compte les plaques pour les centaines, les barres pour les dizaines, puis les cubes pour les unités.",
+          "picture": {
+            "art": "diagrams/blocs-336",
+            "description": "3 plaques, 3 barres et 6 cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-cd1b96c3b9"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-caee6ea730"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-c293831300"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a43231c221"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-eaa0689a09"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-38b83caefa"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-cd1b96c3b9"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-a8b60ec09c"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-c293831300"
+        },
+        "choice-1": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-011af72a91"
+        },
+        "choice-2": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-9512d95d00"
+        },
+        "choice-3": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-f8809aff4d"
+        }
+      }
+    },
+    {
+      "prompt": "Quel est le plus grand de ces trois nombres ?",
+      "visualRows": [],
+      "choices": ["398", "489", "512"],
+      "answer": "512",
+      "correctFeedback": "Oui, 512 est le plus grand : tu as trouvé le nombre qui a le plus de centaines.",
+      "retryFeedback": "Regarde d’abord le chiffre des centaines de chaque nombre.",
+      "variations": [
+        {
+          "prompt": "Quel est le plus grand de ces trois nombres ?",
+          "visualRows": [],
+          "choices": ["603", "579", "498"],
+          "answer": "603",
+          "correctFeedback": "Oui, 603 est le plus grand : tu as trouvé le nombre qui a le plus de centaines.",
+          "retryFeedback": "Regarde d’abord le chiffre des centaines de chaque nombre.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a47fdd8486"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-b98c730079"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-43b1297396"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-97468f679a"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-59b524f8de"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f138665c5a"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le plus grand de ces trois nombres ?",
+          "visualRows": [],
+          "choices": ["689", "714", "596"],
+          "answer": "714",
+          "correctFeedback": "Oui, 714 est le plus grand : tu as trouvé le nombre qui a le plus de centaines.",
+          "retryFeedback": "Regarde d’abord le chiffre des centaines de chaque nombre.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a47fdd8486"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-59fc866991"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-43b1297396"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-fc4fb94d36"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-c66bbe9d11"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-be6b5b7140"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le plus grand de ces trois nombres ?",
+          "visualRows": [],
+          "choices": ["798", "687", "805"],
+          "answer": "805",
+          "correctFeedback": "Oui, 805 est le plus grand : tu as trouvé le nombre qui a le plus de centaines.",
+          "retryFeedback": "Regarde d’abord le chiffre des centaines de chaque nombre.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a47fdd8486"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-fcd5fea940"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-43b1297396"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-4d5e5deb03"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-c2077253a9"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-d1c78c9aa5"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le plus grand de ces trois nombres ?",
+          "visualRows": [],
+          "choices": ["421", "389", "298"],
+          "answer": "421",
+          "correctFeedback": "Oui, 421 est le plus grand : tu as trouvé le nombre qui a le plus de centaines.",
+          "retryFeedback": "Regarde d’abord le chiffre des centaines de chaque nombre.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a47fdd8486"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-5a25e67de6"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-43b1297396"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-5092c37bcb"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-b98880883f"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-76ebdb6d45"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-a47fdd8486"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-18eb554530"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-43b1297396"
+        },
+        "choice-1": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-188c1fdca7"
+        },
+        "choice-2": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-e4be97ce76"
+        },
+        "choice-3": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-94f8607915"
+        }
+      }
+    },
+    {
+      "prompt": "Ces trois nombres ont autant de centaines. Quel est le plus grand ?",
+      "visualRows": [],
+      "choices": ["439", "472", "458"],
+      "answer": "472",
+      "correctFeedback": "Oui, 472 est le plus grand : tu as vu qu’il a 7 dizaines.",
+      "retryFeedback": "Les centaines sont les mêmes. Compare le chiffre des dizaines.",
+      "variations": [
+        {
+          "prompt": "Ces trois nombres ont autant de centaines. Quel est le plus grand ?",
+          "visualRows": [],
+          "choices": ["629", "648", "683"],
+          "answer": "683",
+          "correctFeedback": "Oui, 683 est le plus grand : tu as vu qu’il a 8 dizaines.",
+          "retryFeedback": "Les centaines sont les mêmes. Compare le chiffre des dizaines.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-0cc1540fb4"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-dd57e1e036"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-be8900c881"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-1ad269a743"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-c86a2932e1"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-07bed92aab"
+            }
+          }
+        },
+        {
+          "prompt": "Ces trois nombres ont autant de centaines. Quel est le plus grand ?",
+          "visualRows": [],
+          "choices": ["309", "338", "354"],
+          "answer": "354",
+          "correctFeedback": "Oui, 354 est le plus grand : tu as vu qu’il a 5 dizaines.",
+          "retryFeedback": "Les centaines sont les mêmes. Compare le chiffre des dizaines.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-0cc1540fb4"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-4fd2ce96af"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-be8900c881"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-43c727ee4f"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-5d8f6cce53"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-09a1b036b8"
+            }
+          }
+        },
+        {
+          "prompt": "Ces trois nombres ont autant de centaines. Quel est le plus grand ?",
+          "visualRows": [],
+          "choices": ["819", "867", "848"],
+          "answer": "867",
+          "correctFeedback": "Oui, 867 est le plus grand : tu as vu qu’il a 6 dizaines.",
+          "retryFeedback": "Les centaines sont les mêmes. Compare le chiffre des dizaines.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-0cc1540fb4"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a3249f1f1a"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-be8900c881"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-bc57590a33"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-7c4e3e519f"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-de498b9901"
+            }
+          }
+        },
+        {
+          "prompt": "Ces trois nombres ont autant de centaines. Quel est le plus grand ?",
+          "visualRows": [],
+          "choices": ["591", "548", "569"],
+          "answer": "591",
+          "correctFeedback": "Oui, 591 est le plus grand : tu as vu qu’il a 9 dizaines.",
+          "retryFeedback": "Les centaines sont les mêmes. Compare le chiffre des dizaines.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-0cc1540fb4"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-aefe95626c"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-be8900c881"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-60f070e339"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-6e2d4d3a3d"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-c7ce483fd1"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-0cc1540fb4"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-3816568700"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-be8900c881"
+        },
+        "choice-1": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-050a010ce2"
+        },
+        "choice-2": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-b6cb293891"
+        },
+        "choice-3": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-ad21a2b810"
+        }
+      }
+    },
+    {
+      "prompt": "Quel est le plus petit de ces trois nombres ?",
+      "visualRows": [],
+      "choices": ["507", "570", "705"],
+      "answer": "507",
+      "correctFeedback": "Oui, 507 est le plus petit : 5 centaines et 0 dizaine.",
+      "retryFeedback": "Compare d’abord les centaines, puis les dizaines. Un 0 au milieu veut dire qu’il n’y a aucune dizaine.",
+      "variations": [
+        {
+          "prompt": "Quel est le plus petit de ces trois nombres ?",
+          "visualRows": [],
+          "choices": ["340", "403", "304"],
+          "answer": "304",
+          "correctFeedback": "Oui, 304 est le plus petit : 3 centaines et 0 dizaine.",
+          "retryFeedback": "Compare d’abord les centaines, puis les dizaines. Un 0 au milieu veut dire qu’il n’y a aucune dizaine.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-57e2ed1554"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-d64013db5a"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-cbb284de7e"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9644294ac4"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-d26eae8782"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-d874e4e4a5"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le plus petit de ces trois nombres ?",
+          "visualRows": [],
+          "choices": ["608", "680", "806"],
+          "answer": "608",
+          "correctFeedback": "Oui, 608 est le plus petit : 6 centaines et 0 dizaine.",
+          "retryFeedback": "Compare d’abord les centaines, puis les dizaines. Un 0 au milieu veut dire qu’il n’y a aucune dizaine.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-57e2ed1554"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-6e6b45ffbe"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-cbb284de7e"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-1de4d95a81"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a4c6af0cb6"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f0ccd8e78b"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le plus petit de ces trois nombres ?",
+          "visualRows": [],
+          "choices": ["290", "902", "209"],
+          "answer": "209",
+          "correctFeedback": "Oui, 209 est le plus petit : 2 centaines et 0 dizaine.",
+          "retryFeedback": "Compare d’abord les centaines, puis les dizaines. Un 0 au milieu veut dire qu’il n’y a aucune dizaine.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-57e2ed1554"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-3f1f324b2e"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-cbb284de7e"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-09895de040"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-6a97982dcc"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-83f814f7a9"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le plus petit de ces trois nombres ?",
+          "visualRows": [],
+          "choices": ["460", "604", "406"],
+          "answer": "406",
+          "correctFeedback": "Oui, 406 est le plus petit : 4 centaines et 0 dizaine.",
+          "retryFeedback": "Compare d’abord les centaines, puis les dizaines. Un 0 au milieu veut dire qu’il n’y a aucune dizaine.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-57e2ed1554"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f2b40f9dd0"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-cbb284de7e"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-841a05fd37"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-3b86df3ff9"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f64f410744"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-57e2ed1554"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-ffbb40aca0"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-cbb284de7e"
+        },
+        "choice-1": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-a435270b90"
+        },
+        "choice-2": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-085b2a3887"
+        },
+        "choice-3": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-bd94717d91"
+        }
+      }
+    },
+    {
+      "prompt": "Quel signe va entre 347 et 374 ?",
+      "visualRows": [],
+      "choices": ["<", ">", "="],
+      "answer": "<",
+      "correctFeedback": "Oui, 347 est plus petit que 374 : tu as comparé les dizaines.",
+      "retryFeedback": "Trouve le plus grand nombre. Le signe s’ouvre de son côté.",
+      "picture": {
+        "art": "diagrams/signe-347-374",
+        "description": "Les nombres 347 et 374, avec une case à remplir entre eux."
+      },
+      "variations": [
+        {
+          "prompt": "Quel signe va entre 562 et 526 ?",
+          "visualRows": [],
+          "choices": ["<", ">", "="],
+          "answer": ">",
+          "correctFeedback": "Oui, 562 est plus grand que 526 : tu as comparé les dizaines.",
+          "retryFeedback": "Trouve le plus grand nombre. Le signe s’ouvre de son côté.",
+          "picture": {
+            "art": "diagrams/signe-562-526",
+            "description": "Les nombres 562 et 526, avec une case à remplir entre eux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a8729d2ac3"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-1ea1c09786"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-5ba75d0e91"
+            }
+          }
+        },
+        {
+          "prompt": "Quel signe va entre 819 et 891 ?",
+          "visualRows": [],
+          "choices": [">", "=", "<"],
+          "answer": "<",
+          "correctFeedback": "Oui, 819 est plus petit que 891 : tu as comparé les dizaines.",
+          "retryFeedback": "Trouve le plus grand nombre. Le signe s’ouvre de son côté.",
+          "picture": {
+            "art": "diagrams/signe-819-891",
+            "description": "Les nombres 819 et 891, avec une case à remplir entre eux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-b227dafd38"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9eff2cd730"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-5ba75d0e91"
+            }
+          }
+        },
+        {
+          "prompt": "Quel signe va entre 453 et 435 ?",
+          "visualRows": [],
+          "choices": [">", "<", "="],
+          "answer": ">",
+          "correctFeedback": "Oui, 453 est plus grand que 435 : tu as comparé les dizaines.",
+          "retryFeedback": "Trouve le plus grand nombre. Le signe s’ouvre de son côté.",
+          "picture": {
+            "art": "diagrams/signe-453-435",
+            "description": "Les nombres 453 et 435, avec une case à remplir entre eux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-5a79cfff99"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-cf89e8a5c4"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-5ba75d0e91"
+            }
+          }
+        },
+        {
+          "prompt": "Quel signe va entre 278 et 287 ?",
+          "visualRows": [],
+          "choices": [">", "<", "="],
+          "answer": "<",
+          "correctFeedback": "Oui, 278 est plus petit que 287 : tu as comparé les dizaines.",
+          "retryFeedback": "Trouve le plus grand nombre. Le signe s’ouvre de son côté.",
+          "picture": {
+            "art": "diagrams/signe-278-287",
+            "description": "Les nombres 278 et 287, avec une case à remplir entre eux."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-aa971ebbbc"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a958cac9d7"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-5ba75d0e91"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-11c5c169c9"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-8bdf7a3c23"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-5ba75d0e91"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle liste est dans l’ordre croissant, du plus petit au plus grand ?",
+      "visualRows": [],
+      "choices": ["813, 381, 318", "318, 381, 813", "381, 318, 813"],
+      "answer": "318, 381, 813",
+      "correctFeedback": "Oui, tu as rangé du plus petit au plus grand : 318, puis 381, puis 813.",
+      "retryFeedback": "Cherche le plus petit nombre : il vient en premier. Ensuite, les nombres deviennent de plus en plus grands.",
+      "variations": [
+        {
+          "prompt": "Quelle liste est dans l’ordre croissant, du plus petit au plus grand ?",
+          "visualRows": [],
+          "choices": ["426, 264, 246", "246, 426, 264", "246, 264, 426"],
+          "answer": "246, 264, 426",
+          "correctFeedback": "Oui, tu as rangé du plus petit au plus grand : 246, puis 264, puis 426.",
+          "retryFeedback": "Cherche le plus petit nombre : il vient en premier. Ensuite, les nombres deviennent de plus en plus grands.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-328a5b9fb1"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-d31252d6ea"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f8587d6c8a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-ad2a9736ce"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-2fdabdf917"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-dc27b840cc"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle liste est dans l’ordre croissant, du plus petit au plus grand ?",
+          "visualRows": [],
+          "choices": ["517, 175, 157", "157, 175, 517", "175, 157, 517"],
+          "answer": "157, 175, 517",
+          "correctFeedback": "Oui, tu as rangé du plus petit au plus grand : 157, puis 175, puis 517.",
+          "retryFeedback": "Cherche le plus petit nombre : il vient en premier. Ensuite, les nombres deviennent de plus en plus grands.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-328a5b9fb1"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-b16c882fc4"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f8587d6c8a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-491341c40c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-1de53e5e05"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-bccf195f89"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle liste est dans l’ordre croissant, du plus petit au plus grand ?",
+          "visualRows": [],
+          "choices": ["849, 498, 489", "498, 489, 849", "489, 498, 849"],
+          "answer": "489, 498, 849",
+          "correctFeedback": "Oui, tu as rangé du plus petit au plus grand : 489, puis 498, puis 849.",
+          "retryFeedback": "Cherche le plus petit nombre : il vient en premier. Ensuite, les nombres deviennent de plus en plus grands.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-328a5b9fb1"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-387edd05a9"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f8587d6c8a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-ad0ac1ca20"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-044d535e30"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-bf1375c3c2"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle liste est dans l’ordre croissant, du plus petit au plus grand ?",
+          "visualRows": [],
+          "choices": ["362, 263, 236", "236, 263, 362", "263, 236, 362"],
+          "answer": "236, 263, 362",
+          "correctFeedback": "Oui, tu as rangé du plus petit au plus grand : 236, puis 263, puis 362.",
+          "retryFeedback": "Cherche le plus petit nombre : il vient en premier. Ensuite, les nombres deviennent de plus en plus grands.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-328a5b9fb1"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f8a35aa1a7"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f8587d6c8a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-b1e3e86396"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-4edca7dda2"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-d8a3d2a2e5"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-328a5b9fb1"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-5a51535559"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-f8587d6c8a"
+        },
+        "choice-1": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-e44846f206"
+        },
+        "choice-2": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-b51c02e3bf"
+        },
+        "choice-3": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-961d7fa199"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle liste est dans l’ordre décroissant, du plus grand au plus petit ?",
+      "visualRows": [],
+      "choices": ["491, 914, 941", "914, 941, 491", "941, 914, 491"],
+      "answer": "941, 914, 491",
+      "correctFeedback": "Oui, tu as rangé du plus grand au plus petit : 941, puis 914, puis 491.",
+      "retryFeedback": "Cherche le plus grand nombre : il vient en premier. Ensuite, les nombres deviennent de plus en plus petits.",
+      "variations": [
+        {
+          "prompt": "Quelle liste est dans l’ordre décroissant, du plus grand au plus petit ?",
+          "visualRows": [],
+          "choices": ["752, 725, 572", "572, 725, 752", "725, 752, 572"],
+          "answer": "752, 725, 572",
+          "correctFeedback": "Oui, tu as rangé du plus grand au plus petit : 752, puis 725, puis 572.",
+          "retryFeedback": "Cherche le plus grand nombre : il vient en premier. Ensuite, les nombres deviennent de plus en plus petits.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-380da34717"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-753e1f8d5b"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9596e35be9"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-050278b6dd"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-56f7a171f8"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-dec1c623a4"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle liste est dans l’ordre décroissant, du plus grand au plus petit ?",
+          "visualRows": [],
+          "choices": ["683, 836, 863", "863, 836, 683", "836, 863, 683"],
+          "answer": "863, 836, 683",
+          "correctFeedback": "Oui, tu as rangé du plus grand au plus petit : 863, puis 836, puis 683.",
+          "retryFeedback": "Cherche le plus grand nombre : il vient en premier. Ensuite, les nombres deviennent de plus en plus petits.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-380da34717"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-026f3aa2c8"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9596e35be9"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-b06a91d6a2"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-08e9874029"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-3793cea7b5"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle liste est dans l’ordre décroissant, du plus grand au plus petit ?",
+          "visualRows": [],
+          "choices": ["654, 645, 564", "564, 645, 654", "645, 654, 564"],
+          "answer": "654, 645, 564",
+          "correctFeedback": "Oui, tu as rangé du plus grand au plus petit : 654, puis 645, puis 564.",
+          "retryFeedback": "Cherche le plus grand nombre : il vient en premier. Ensuite, les nombres deviennent de plus en plus petits.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-380da34717"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-591540cd55"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9596e35be9"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9709e58ed8"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-54caabdc8d"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-cd30ebf5d8"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle liste est dans l’ordre décroissant, du plus grand au plus petit ?",
+          "visualRows": [],
+          "choices": ["728, 827, 872", "827, 872, 728", "872, 827, 728"],
+          "answer": "872, 827, 728",
+          "correctFeedback": "Oui, tu as rangé du plus grand au plus petit : 872, puis 827, puis 728.",
+          "retryFeedback": "Cherche le plus grand nombre : il vient en premier. Ensuite, les nombres deviennent de plus en plus petits.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-380da34717"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f495d55067"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9596e35be9"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-c468abad3d"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-908b36df3d"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-4dc00ca3c9"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-380da34717"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-6088754b59"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-9596e35be9"
+        },
+        "choice-1": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-bef48b42f7"
+        },
+        "choice-2": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-e10f95b4dc"
+        },
+        "choice-3": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-af8361942f"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre manque dans ce morceau de tableau ?",
+      "visualRows": [],
+      "choices": ["540", "531", "640"],
+      "answer": "540",
+      "correctFeedback": "Oui, c’est 540 : tu as ajouté 10 à 530.",
+      "retryFeedback": "Dans une ligne, on ajoute 10. Dans une colonne, on ajoute 100. Pars du nombre à gauche de la case vide.",
+      "picture": {
+        "art": "diagrams/tableau-430-a-550",
+        "description": "Un tableau de deux lignes. En haut : 430, 440, 450. En bas : 530, une case vide, 550."
+      },
+      "variations": [
+        {
+          "prompt": "Quel nombre manque dans ce morceau de tableau ?",
+          "visualRows": [],
+          "choices": ["261", "270", "370"],
+          "answer": "270",
+          "correctFeedback": "Oui, c’est 270 : tu as ajouté 10 à 260.",
+          "retryFeedback": "Dans une ligne, on ajoute 10. Dans une colonne, on ajoute 100. Pars du nombre à gauche de la case vide.",
+          "picture": {
+            "art": "diagrams/tableau-260-a-380",
+            "description": "Un tableau de deux lignes. En haut : 260, une case vide, 280. En bas : 360, 370, 380."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-3123865a6b"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-159de06fea"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9f3717a79a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-e888a676e1"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-d8d1790737"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f1607c19a0"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre manque dans ce morceau de tableau ?",
+          "visualRows": [],
+          "choices": ["711", "820", "720"],
+          "answer": "720",
+          "correctFeedback": "Oui, c’est 720 : tu as ajouté 10 à 710.",
+          "retryFeedback": "Dans une ligne, on ajoute 10. Dans une colonne, on ajoute 100. Pars du nombre à gauche de la case vide.",
+          "picture": {
+            "art": "diagrams/tableau-610-a-730",
+            "description": "Un tableau de deux lignes. En haut : 610, 620, 630. En bas : 710, une case vide, 730."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-3123865a6b"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-01713ead15"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9f3717a79a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-2499d69064"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-edbad80a93"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-d829857eb1"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre manque dans ce morceau de tableau ?",
+          "visualRows": [],
+          "choices": ["141", "150", "250"],
+          "answer": "150",
+          "correctFeedback": "Oui, c’est 150 : tu as ajouté 10 à 140.",
+          "retryFeedback": "Dans une ligne, on ajoute 10. Dans une colonne, on ajoute 100. Pars du nombre à gauche de la case vide.",
+          "picture": {
+            "art": "diagrams/tableau-140-a-260",
+            "description": "Un tableau de deux lignes. En haut : 140, une case vide, 160. En bas : 240, 250, 260."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-3123865a6b"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-27b727a9f6"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9f3717a79a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-2c7d5490e6"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9ae2bdd7be"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-1e472b39b1"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre manque dans ce morceau de tableau ?",
+          "visualRows": [],
+          "choices": ["630", "621", "730"],
+          "answer": "630",
+          "correctFeedback": "Oui, c’est 630 : tu as ajouté 10 à 620.",
+          "retryFeedback": "Dans une ligne, on ajoute 10. Dans une colonne, on ajoute 100. Pars du nombre à gauche de la case vide.",
+          "picture": {
+            "art": "diagrams/tableau-520-a-640",
+            "description": "Un tableau de deux lignes. En haut : 520, 530, 540. En bas : 620, une case vide, 640."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-3123865a6b"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a064ebb882"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9f3717a79a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-21900f41ec"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-90b0ce469f"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-61182f3985"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-3123865a6b"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-42e2db0b93"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-9f3717a79a"
+        },
+        "choice-1": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-84f01dd97c"
+        },
+        "choice-2": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-891d46993a"
+        },
+        "choice-3": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-3f1bb7c0da"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre le point vert montre-t-il ?",
+      "visualRows": [],
+      "choices": ["306", "350", "360"],
+      "answer": "360",
+      "correctFeedback": "Oui, c’est 360 : tu as compté de 10 en 10 à partir de 300.",
+      "retryFeedback": "Pars du nombre à gauche. Compte de 10 en 10, un trait à la fois.",
+      "picture": {
+        "art": "diagrams/droite-300-a-400-point",
+        "description": "Une droite des nombres de 300 à 400, avec un trait tous les 10. Le point vert est au 6e trait après 300."
+      },
+      "variations": [
+        {
+          "prompt": "Quel nombre le point vert montre-t-il ?",
+          "visualRows": [],
+          "choices": ["504", "540", "550"],
+          "answer": "540",
+          "correctFeedback": "Oui, c’est 540 : tu as compté de 10 en 10 à partir de 500.",
+          "retryFeedback": "Pars du nombre à gauche. Compte de 10 en 10, un trait à la fois.",
+          "picture": {
+            "art": "diagrams/droite-500-a-600-point",
+            "description": "Une droite des nombres de 500 à 600, avec un trait tous les 10. Le point vert est au 4e trait après 500."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a0c8a25ee8"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-dcecfc0cac"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-48741f4a87"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-ba689abd93"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-84f01dd97c"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f89f8d0e73"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre le point vert montre-t-il ?",
+          "visualRows": [],
+          "choices": ["270", "207", "260"],
+          "answer": "270",
+          "correctFeedback": "Oui, c’est 270 : tu as compté de 10 en 10 à partir de 200.",
+          "retryFeedback": "Pars du nombre à gauche. Compte de 10 en 10, un trait à la fois.",
+          "picture": {
+            "art": "diagrams/droite-200-a-300-point",
+            "description": "Une droite des nombres de 200 à 300, avec un trait tous les 10. Le point vert est au 7e trait après 200."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a0c8a25ee8"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-287a661019"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-48741f4a87"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-d8d1790737"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-968076be2e"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-39bb88f40d"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre le point vert montre-t-il ?",
+          "visualRows": [],
+          "choices": ["703", "740", "730"],
+          "answer": "730",
+          "correctFeedback": "Oui, c’est 730 : tu as compté de 10 en 10 à partir de 700.",
+          "retryFeedback": "Pars du nombre à gauche. Compte de 10 en 10, un trait à la fois.",
+          "picture": {
+            "art": "diagrams/droite-700-a-800-point",
+            "description": "Une droite des nombres de 700 à 800, avec un trait tous les 10. Le point vert est au 3e trait après 700."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a0c8a25ee8"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-db4e4cb61c"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-48741f4a87"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-769e881d85"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-234666d765"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-61182f3985"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre le point vert montre-t-il ?",
+          "visualRows": [],
+          "choices": ["408", "480", "470"],
+          "answer": "480",
+          "correctFeedback": "Oui, c’est 480 : tu as compté de 10 en 10 à partir de 400.",
+          "retryFeedback": "Pars du nombre à gauche. Compte de 10 en 10, un trait à la fois.",
+          "picture": {
+            "art": "diagrams/droite-400-a-500-point",
+            "description": "Une droite des nombres de 400 à 500, avec un trait tous les 10. Le point vert est au 8e trait après 400."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-a0c8a25ee8"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-d94edb8f47"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-48741f4a87"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-e6f47e008c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-ddfe0e8d46"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-30eec89ddd"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-a0c8a25ee8"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-7a975ef7c0"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-48741f4a87"
+        },
+        "choice-1": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-38b83caefa"
+        },
+        "choice-2": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-deeeb5df3f"
+        },
+        "choice-3": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-838f461c2f"
+        }
+      }
+    },
+    {
+      "prompt": "Entre quelles centaines se trouve 638 ?",
+      "visualRows": [],
+      "choices": ["500 et 600", "600 et 700", "700 et 800"],
+      "answer": "600 et 700",
+      "correctFeedback": "Oui, tu as trouvé : 638 est entre 600 et 700.",
+      "retryFeedback": "Regarde le chiffre des centaines. Le nombre vient après la centaine que montre ce chiffre, et avant la suivante.",
+      "variations": [
+        {
+          "prompt": "Entre quelles centaines se trouve 274 ?",
+          "visualRows": [],
+          "choices": ["200 et 300", "100 et 200", "300 et 400"],
+          "answer": "200 et 300",
+          "correctFeedback": "Oui, tu as trouvé : 274 est entre 200 et 300.",
+          "retryFeedback": "Regarde le chiffre des centaines. Le nombre vient après la centaine que montre ce chiffre, et avant la suivante.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-d774cfc205"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-3a57c6069e"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-08e143b963"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-7d77a83c06"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-d946afdfec"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-ab1a428de1"
+            }
+          }
+        },
+        {
+          "prompt": "Entre quelles centaines se trouve 859 ?",
+          "visualRows": [],
+          "choices": ["700 et 800", "900 et 1000", "800 et 900"],
+          "answer": "800 et 900",
+          "correctFeedback": "Oui, tu as trouvé : 859 est entre 800 et 900.",
+          "retryFeedback": "Regarde le chiffre des centaines. Le nombre vient après la centaine que montre ce chiffre, et avant la suivante.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-ecf203e976"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-8e02de1d2f"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-08e143b963"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-673ce23cec"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-e2ecaa1a0d"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-3e3178fcdf"
+            }
+          }
+        },
+        {
+          "prompt": "Entre quelles centaines se trouve 417 ?",
+          "visualRows": [],
+          "choices": ["400 et 500", "300 et 400", "500 et 600"],
+          "answer": "400 et 500",
+          "correctFeedback": "Oui, tu as trouvé : 417 est entre 400 et 500.",
+          "retryFeedback": "Regarde le chiffre des centaines. Le nombre vient après la centaine que montre ce chiffre, et avant la suivante.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-d126bb9b8d"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-049a51ad0c"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-08e143b963"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9c2ffdea5f"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-ab1a428de1"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-75480670e5"
+            }
+          }
+        },
+        {
+          "prompt": "Entre quelles centaines se trouve 562 ?",
+          "visualRows": [],
+          "choices": ["400 et 500", "500 et 600", "600 et 700"],
+          "answer": "500 et 600",
+          "correctFeedback": "Oui, tu as trouvé : 562 est entre 500 et 600.",
+          "retryFeedback": "Regarde le chiffre des centaines. Le nombre vient après la centaine que montre ce chiffre, et avant la suivante.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-79af74a7f8"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f307f9f914"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-08e143b963"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9c2ffdea5f"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-75480670e5"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-51d050ee73"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-ebf4c1c202"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-3bfa789fd9"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-08e143b963"
+        },
+        "choice-1": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-75480670e5"
+        },
+        "choice-2": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-51d050ee73"
+        },
+        "choice-3": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-673ce23cec"
+        }
+      }
+    },
+    {
+      "prompt": "Le point vert est sur 680. Quelle est la centaine la plus proche ?",
+      "visualRows": [],
+      "choices": ["700", "600", "800"],
+      "answer": "700",
+      "correctFeedback": "Oui, tu as vu que 680 est le plus près de 700.",
+      "retryFeedback": "Les grands traits sont les centaines juste avant et juste après ce nombre. Regarde de quel grand trait le point est le plus près.",
+      "picture": {
+        "art": "diagrams/droite-point-680",
+        "description": "Une droite des nombres avec un grand trait à chaque bout et un point vert sur 680."
+      },
+      "variations": [
+        {
+          "prompt": "Le point vert est sur 230. Quelle est la centaine la plus proche ?",
+          "visualRows": [],
+          "choices": ["300", "100", "200"],
+          "answer": "200",
+          "correctFeedback": "Oui, tu as vu que 230 est le plus près de 200.",
+          "retryFeedback": "Les grands traits sont les centaines juste avant et juste après ce nombre. Regarde de quel grand trait le point est le plus près.",
+          "picture": {
+            "art": "diagrams/droite-point-230",
+            "description": "Une droite des nombres avec un grand trait à chaque bout et un point vert sur 230."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-1012ee227c"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-20983ed8e0"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-2f4b9f268b"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-983bd614bb"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-ad57366865"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-27badc983d"
+            }
+          }
+        },
+        {
+          "prompt": "Le point vert est sur 470. Quelle est la centaine la plus proche ?",
+          "visualRows": [],
+          "choices": ["400", "500", "700"],
+          "answer": "500",
+          "correctFeedback": "Oui, tu as vu que 470 est le plus près de 500.",
+          "retryFeedback": "Les grands traits sont les centaines juste avant et juste après ce nombre. Regarde de quel grand trait le point est le plus près.",
+          "picture": {
+            "art": "diagrams/droite-point-470",
+            "description": "Une droite des nombres avec un grand trait à chaque bout et un point vert sur 470."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-25db7686c3"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9895dca74a"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-2f4b9f268b"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-26d228663f"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-0604cd3138"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-99ee502212"
+            }
+          }
+        },
+        {
+          "prompt": "Le point vert est sur 820. Quelle est la centaine la plus proche ?",
+          "visualRows": [],
+          "choices": ["900", "200", "800"],
+          "answer": "800",
+          "correctFeedback": "Oui, tu as vu que 820 est le plus près de 800.",
+          "retryFeedback": "Les grands traits sont les centaines juste avant et juste après ce nombre. Regarde de quel grand trait le point est le plus près.",
+          "picture": {
+            "art": "diagrams/droite-point-820",
+            "description": "Une droite des nombres avec un grand trait à chaque bout et un point vert sur 820."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f4d12158f0"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9f9b3d5910"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-2f4b9f268b"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-bdc5d8a48c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-27badc983d"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-1a1cf797fa"
+            }
+          }
+        },
+        {
+          "prompt": "Le point vert est sur 360. Quelle est la centaine la plus proche ?",
+          "visualRows": [],
+          "choices": ["400", "300", "600"],
+          "answer": "400",
+          "correctFeedback": "Oui, tu as vu que 360 est le plus près de 400.",
+          "retryFeedback": "Les grands traits sont les centaines juste avant et juste après ce nombre. Regarde de quel grand trait le point est le plus près.",
+          "picture": {
+            "art": "diagrams/droite-point-360",
+            "description": "Une droite des nombres avec un grand trait à chaque bout et un point vert sur 360."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-428b6aa89e"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-fca1aaae4e"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-2f4b9f268b"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-26d228663f"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-983bd614bb"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-284b7e6d78"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-2cf1ca63a2"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-1a78ee6546"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-2f4b9f268b"
+        },
+        "choice-1": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-99ee502212"
+        },
+        "choice-2": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-284b7e6d78"
+        },
+        "choice-3": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-1a1cf797fa"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre vient juste après 399 ?",
+      "visualRows": [],
+      "choices": ["398", "390", "400"],
+      "answer": "400",
+      "correctFeedback": "Oui, tu as ajouté 1 : juste après 399 vient 400.",
+      "retryFeedback": "Juste après, c’est 1 de plus. 10 unités font une dizaine, et 10 dizaines font une centaine.",
+      "variations": [
+        {
+          "prompt": "Quel nombre vient juste après 599 ?",
+          "visualRows": [],
+          "choices": ["600", "598", "590"],
+          "answer": "600",
+          "correctFeedback": "Oui, tu as ajouté 1 : juste après 599 vient 600.",
+          "retryFeedback": "Juste après, c’est 1 de plus. 10 unités font une dizaine, et 10 dizaines font une centaine.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-ba92716392"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-82fc961edb"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-b451fb9953"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-284b7e6d78"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-bf7db3a1fe"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-e6fcc0253e"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre vient juste après 299 ?",
+          "visualRows": [],
+          "choices": ["298", "300", "290"],
+          "answer": "300",
+          "correctFeedback": "Oui, tu as ajouté 1 : juste après 299 vient 300.",
+          "retryFeedback": "Juste après, c’est 1 de plus. 10 unités font une dizaine, et 10 dizaines font une centaine.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-c08dc44b5d"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-9b14c8b9d7"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-b451fb9953"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-76ebdb6d45"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-983bd614bb"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-09895de040"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre vient juste après 699 ?",
+          "visualRows": [],
+          "choices": ["698", "700", "690"],
+          "answer": "700",
+          "correctFeedback": "Oui, tu as ajouté 1 : juste après 699 vient 700.",
+          "retryFeedback": "Juste après, c’est 1 de plus. 10 unités font une dizaine, et 10 dizaines font une centaine.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-94328d438f"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-0d91bcd2ad"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-b451fb9953"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-e4c6a9f38e"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-99ee502212"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f6103ca1e0"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre vient juste après 499 ?",
+          "visualRows": [],
+          "choices": ["498", "490", "500"],
+          "answer": "500",
+          "correctFeedback": "Oui, tu as ajouté 1 : juste après 499 vient 500.",
+          "retryFeedback": "Juste après, c’est 1 de plus. 10 unités font une dizaine, et 10 dizaines font une centaine.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-654a933ec5"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-430aed060d"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-b451fb9953"
+            },
+            "choice-1": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-f138665c5a"
+            },
+            "choice-2": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-cbd02d97b0"
+            },
+            "choice-3": {
+              "clip": "game-nombres-5-jusqu-a-1000-clip-0604cd3138"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-6a1dc67267"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-3af3f50a57"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-b451fb9953"
+        },
+        "choice-1": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-188c1fdca7"
+        },
+        "choice-2": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-48a1a756f2"
+        },
+        "choice-3": {
+          "clip": "game-nombres-5-jusqu-a-1000-clip-26d228663f"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-nombres-5-jusqu-a-1000-clip-ace1cdd1c8"
+    }
+  }
+}
