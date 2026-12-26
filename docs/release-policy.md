@@ -58,7 +58,7 @@ Agents never push `v*` release tags unless explicitly instructed. To cut a versi
 When audio changed since the last release, first check every clip with `read_aloud.py audit`
 ([read-aloud](read-aloud.md)) and re-record what fails.
 
-1. Ensure `main` is up to date and the latest **Android APK smoke test** run on `main` is green:
+1. Ensure `main` is up to date and the latest **CI** run on `main` is green:
    ```bash
    git fetch origin
    git checkout main && git pull --ff-only
@@ -71,7 +71,7 @@ When audio changed since the last release, first check every clip with `read_alo
    ```bash
    git push origin v1.0.0
    ```
-4. Wait for the `publish` job in **Android APK smoke test** to finish and verify the GitHub
+4. Wait for the **Publish signed APKs** job in **CI** to finish and verify the GitHub
    Release page (`Latest` badge, APKs attached, and generated notes).
 
 ## Upgrade Caveats

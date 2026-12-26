@@ -116,7 +116,7 @@ list with the one in the PR.
 
 ### On GitHub Actions
 
-A manual run of **Android APK smoke test** that names games only plays them, one machine per Petits Pas game in
+A manual run of **CI** that names games only plays them, one machine per Petits Pas game in
 parallel, with the branch's version of the games and the player
 ([play-games.yml](../.github/workflows/play-games.yml)). The other jobs, publishing included, skip it.
 

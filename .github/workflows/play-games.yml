@@ -39,12 +39,14 @@ jobs:
     outputs:
       games: ${{ steps.matrix.outputs.games }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       # The runner's python3 is older than the project minimum; this puts the
       # locked Python from .python-version first on PATH as python3.
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.17"
           require-checksums: true
@@ -53,17 +55,21 @@ jobs:
       - name: Check the requested games
         id: matrix
         run: python3 scripts/play_games_ci.py >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
           java-version: "17"
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Install the SDK platform, without an emulator
         run: bash scripts/install-android-sdk.sh
-      - uses: ./.github/actions/recordings
+      - name: Fetch the recordings
+        uses: ./.github/actions/recordings
       - name: Build the coverage APK with the bundled catalogue
         run: bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:assemblePetitsPasCoverage
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      - name: Upload the APK to play
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: apk-to-play
           path: app/build/outputs/apk/petitsPas/coverage/app-petitsPas-coverage.apk
@@ -84,23 +90,27 @@ jobs:
       ANDROID_TABLET_IMAGE: "system-images;android-36;default;x86_64"
       PLAY_GAME: ${{ matrix.game }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       # avdmanager needs Java.
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
           java-version: "17"
       - name: Install SDK and tablet system image
         run: bash scripts/install-android-sdk.sh
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.17"
           require-checksums: true
           enable-cache: false
           activate-environment: true
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - name: Download the APK to play
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: apk-to-play
           path: build/apk
