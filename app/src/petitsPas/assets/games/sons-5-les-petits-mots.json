@@ -1,0 +1,1240 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "sons-5-les-petits-mots",
+  "revision": 1,
+  "year": "P2",
+  "type": "tap-to-choose",
+  "title": "Les sons 5 : les petits mots",
+  "objective": "Lire d’un coup d’œil des petits mots fréquents.",
+  "instructions": "Lis la phrase : un petit mot manque. S’il y a une image, regarde-la. Essaie les trois mots, puis touche le bon.",
+  "workedExample": "Exemple : « La tasse est … la table. » La tasse est posée dessus. Le bon mot est « sur ».",
+  "completionMessage": "Bravo, tu as lu des petits mots dans des phrases.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 11,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["sounds-letters"]
+    }
+  ],
+  "story": {
+    "intro": "L’escargot lit des phrases. Trouve avec lui les petits mots cachés.",
+    "ending": "Tu as lu de petits mots avec l’escargot."
+  },
+  "questions": [
+    {
+      "prompt": "Quel petit mot manque ? « Le poisson rouge nage … son bocal. »",
+      "visualRows": [],
+      "choices": ["dans", "sur", "sous"],
+      "answer": "dans",
+      "correctFeedback": "Oui, tu as choisi « dans » : Le poisson rouge nage dans son bocal.",
+      "retryFeedback": "Regarde l’image. Où se trouve le poisson ? Essaie chaque mot.",
+      "picture": {
+        "art": "games/sf-poisson-rouge",
+        "description": "Un poisson rouge et un bocal d’eau."
+      },
+      "variations": [
+        {
+          "prompt": "Quel petit mot manque ? « Les oiseaux sont posés … la branche. »",
+          "visualRows": [],
+          "choices": ["dans", "sur", "sous"],
+          "answer": "sur",
+          "correctFeedback": "Oui, tu as choisi « sur » : Les oiseaux sont posés sur la branche.",
+          "retryFeedback": "Regarde l’image. Où se trouve chaque oiseau ? Essaie chaque mot.",
+          "picture": {
+            "art": "games/cj-oiseaux",
+            "description": "Trois oiseaux et une branche."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-fe6fe76a08"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-f53c76d834"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-1a95948cff"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « La fille s’abrite … son parapluie. »",
+          "visualRows": [],
+          "choices": ["sous", "dans", "sur"],
+          "answer": "sous",
+          "correctFeedback": "Oui, tu as choisi « sous » : La fille s’abrite sous son parapluie.",
+          "retryFeedback": "Regarde l’image. Où se trouve la fille ? Essaie chaque mot.",
+          "picture": {
+            "art": "games/sf-cordes",
+            "description": "Une fille, un parapluie et un nuage avec des cordes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-8fb949c523"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-a8fe877cfd"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-aa357f5091"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Les enfants sont serrés … la boite. »",
+          "visualRows": [],
+          "choices": ["sur", "dans", "sous"],
+          "answer": "dans",
+          "correctFeedback": "Oui, tu as choisi « dans » : Les enfants sont serrés dans la boite.",
+          "retryFeedback": "Regarde l’image. Où se trouve le groupe d’enfants ? Essaie chaque mot.",
+          "picture": {
+            "art": "games/sf-sardines",
+            "description": "Des enfants et une boite à sardines."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-07b24b46f7"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-05a8cf1684"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-1a5cd8eaaf"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Le téléphone est posé … la petite table. »",
+          "visualRows": [],
+          "choices": ["sur", "dans", "sous"],
+          "answer": "sur",
+          "correctFeedback": "Oui, tu as choisi « sur » : Le téléphone est posé sur la petite table.",
+          "retryFeedback": "Regarde l’image. Où se trouve le téléphone ? Essaie chaque mot.",
+          "picture": {
+            "art": "games/cj-telephone",
+            "description": "Un téléphone et une petite table."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-4b18839b14"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-b952f5ad73"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-8b3de8e71f"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-5-les-petits-mots-clip-2d8dfa6c0c"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-aae7fc043e"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-66bdfbff77"
+        }
+      }
+    },
+    {
+      "prompt": "Quel petit mot manque ? « Le chien reste … le gros nuage. »",
+      "visualRows": [],
+      "choices": ["dans", "sous", "sur"],
+      "answer": "sous",
+      "correctFeedback": "Oui, tu as choisi « sous » : Le chien reste sous le gros nuage.",
+      "retryFeedback": "Regarde l’image. Où se trouve le chien ? Essaie chaque mot.",
+      "picture": {
+        "art": "games/sf-temps-chien",
+        "description": "Un chien, un nuage et de la pluie."
+      },
+      "variations": [
+        {
+          "prompt": "Quel petit mot manque ? « La fille nage … le grand verre. »",
+          "visualRows": [],
+          "choices": ["sur", "sous", "dans"],
+          "answer": "dans",
+          "correctFeedback": "Oui, tu as choisi « dans » : La fille nage dans le grand verre.",
+          "retryFeedback": "Regarde l’image. Où se trouve la fille ? Essaie chaque mot.",
+          "picture": {
+            "art": "games/sf-verre-eau",
+            "description": "Une fille et un grand verre d’eau."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-a5a8495e42"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-f41ab17484"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-aa357f5091"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Regarde les crêpes. Toute la pile est … la table. »",
+          "visualRows": [],
+          "choices": ["dans", "sur", "sous"],
+          "answer": "sur",
+          "correctFeedback": "Oui, tu as choisi « sur » : Regarde les crêpes. Toute la pile est sur la table.",
+          "retryFeedback": "Regarde l’image. Où se trouve la pile de crêpes ? Essaie chaque mot.",
+          "picture": {
+            "art": "games/sf-faim-loup",
+            "description": "Un loup, une table et des crêpes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-ee72ac2db4"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-390d1a432b"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-9d693d094b"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « L’enfant nage … la piscine. »",
+          "visualRows": [],
+          "choices": ["sur", "sous", "dans"],
+          "answer": "dans",
+          "correctFeedback": "Oui, tu as choisi « dans » : L’enfant nage dans la piscine.",
+          "retryFeedback": "Regarde l’image. Où se trouve l’enfant ? Essaie chaque mot.",
+          "picture": {
+            "art": "games/cj-piscine",
+            "description": "Un enfant qui nage et une piscine."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-0b6673cc7a"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-1ebc12a8b8"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-6e184908ee"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « La fille est assise … le gros coussin. »",
+          "visualRows": [],
+          "choices": ["dans", "sur", "sous"],
+          "answer": "sur",
+          "correctFeedback": "Oui, tu as choisi « sur » : La fille est assise sur le gros coussin.",
+          "retryFeedback": "Regarde l’image. Où se trouve la fille ? Essaie chaque mot.",
+          "picture": {
+            "art": "games/cj-fille-lit",
+            "description": "Une fille qui lit et un gros coussin."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-eeae84ef13"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c3d6cb6ee2"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-aa357f5091"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-5-les-petits-mots-clip-bf91f9f29b"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-f51a856ce2"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-4426204930"
+        }
+      }
+    },
+    {
+      "prompt": "Quel petit mot manque ? « Les casseroles sont posées … la cuisinière. »",
+      "visualRows": [],
+      "choices": ["dans", "sous", "sur"],
+      "answer": "sur",
+      "correctFeedback": "Oui, tu as choisi « sur » : Les casseroles sont posées sur la cuisinière.",
+      "retryFeedback": "Regarde l’image. Où se trouve chaque casserole ? Essaie chaque mot.",
+      "picture": {
+        "art": "games/cj-cuisine",
+        "description": "Une cuisinière et des casseroles."
+      },
+      "variations": [
+        {
+          "prompt": "Quel petit mot manque ? « La rivière passe … le pont. Les autos roulent au-dessus. »",
+          "visualRows": [],
+          "choices": ["sous", "dans", "sur"],
+          "answer": "sous",
+          "correctFeedback": "Oui, tu as choisi « sous » : La rivière passe sous le pont.",
+          "retryFeedback": "Imagine la scène. Où se trouve la rivière ? Essaie chaque mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-8255a7ead0"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-1cd3a5e6a5"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-7d5274e70b"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Le toit est … la maison. Il la protège de la pluie. »",
+          "visualRows": [],
+          "choices": ["dans", "sous", "sur"],
+          "answer": "sur",
+          "correctFeedback": "Oui, tu as choisi « sur » : Le toit est sur la maison.",
+          "retryFeedback": "Imagine la scène. Où se trouve le toit ? Essaie chaque mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-df55932ddc"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-67f9f8742f"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-4907eda9af"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Je verse l’eau … la bouteille. Puis je mets le bouchon. »",
+          "visualRows": [],
+          "choices": ["dans", "sur", "sous"],
+          "answer": "dans",
+          "correctFeedback": "Oui, tu as choisi « dans » : Je verse l’eau dans la bouteille.",
+          "retryFeedback": "Imagine la scène. Où se trouve l’eau ? Essaie chaque mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-62e620905d"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-986792bc9b"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-e0ffad382d"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Le bateau flotte sur la mer. Le poisson nage … le bateau. »",
+          "visualRows": [],
+          "choices": ["dans", "sur", "sous"],
+          "answer": "sous",
+          "correctFeedback": "Oui, tu as choisi « sous » : Le poisson nage sous le bateau.",
+          "retryFeedback": "Imagine la scène. Où se trouve le poisson ? Essaie chaque mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-c6b69a7b4d"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-af162ef057"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-08ba411c8f"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-5-les-petits-mots-clip-8c1d94e774"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-2e352896af"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-3294c5ca41"
+        }
+      }
+    },
+    {
+      "prompt": "Quel petit mot manque ? « Je prends un parapluie … rester au sec. »",
+      "visualRows": [],
+      "choices": ["avec", "pour", "sans"],
+      "answer": "pour",
+      "correctFeedback": "Oui, tu as choisi « pour » : Je prends un parapluie pour rester au sec.",
+      "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+      "variations": [
+        {
+          "prompt": "Quel petit mot manque ? « Il pleut et Noah sort … manteau. Il est tout mouillé. »",
+          "visualRows": [],
+          "choices": ["sans", "avec", "pour"],
+          "answer": "sans",
+          "correctFeedback": "Oui, tu as choisi « sans » : Il pleut et Noah sort sans manteau. Il est tout mouillé.",
+          "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-35c2b19a81"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-128f68870b"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Lina dessine … son crayon rouge. Son dessin est tout rouge. »",
+          "visualRows": [],
+          "choices": ["sans", "avec", "pour"],
+          "answer": "avec",
+          "correctFeedback": "Oui, tu as choisi « avec » : Lina dessine avec son crayon rouge. Son dessin est tout rouge.",
+          "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-e2a4cb81ff"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-55bdb66936"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Amir prend du savon … se laver les mains. »",
+          "visualRows": [],
+          "choices": ["pour", "sans", "avec"],
+          "answer": "pour",
+          "correctFeedback": "Oui, tu as choisi « pour » : Amir prend du savon pour se laver les mains.",
+          "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-6730f2e434"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-bc419ff7a9"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Chut ! Je marche … faire de bruit. Le bébé dort. »",
+          "visualRows": [],
+          "choices": ["pour", "sans", "avec"],
+          "answer": "sans",
+          "correctFeedback": "Oui, tu as choisi « sans » : Chut ! Je marche sans faire de bruit. Le bébé dort.",
+          "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-6bfe9962b8"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-956ac60507"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-5-les-petits-mots-clip-26dcb6f780"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-b6ba77e8b1"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+        }
+      }
+    },
+    {
+      "prompt": "Quel petit mot manque ? « Je rentre … moi, à ma maison. »",
+      "visualRows": [],
+      "choices": ["avec", "dans", "chez"],
+      "answer": "chez",
+      "correctFeedback": "Oui, tu as choisi « chez » : Je rentre chez moi, à ma maison.",
+      "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+      "variations": [
+        {
+          "prompt": "Quel petit mot manque ? « Je coupe le papier … des ciseaux. »",
+          "visualRows": [],
+          "choices": ["chez", "avec", "dans"],
+          "answer": "avec",
+          "correctFeedback": "Oui, tu as choisi « avec » : Je coupe le papier avec des ciseaux.",
+          "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-e0290bcc22"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-d218888ec4"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Mon pull est rangé … l’armoire. »",
+          "visualRows": [],
+          "choices": ["chez", "avec", "dans"],
+          "answer": "dans",
+          "correctFeedback": "Oui, tu as choisi « dans » : Mon pull est rangé dans l’armoire.",
+          "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-f7cafbfef7"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-1bfc4e51a9"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Rosa n’est pas à l’école : elle est restée … elle. »",
+          "visualRows": [],
+          "choices": ["avec", "chez", "dans"],
+          "answer": "chez",
+          "correctFeedback": "Oui, tu as choisi « chez » : Rosa n’est pas à l’école : elle est restée chez elle.",
+          "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-f22384ba6b"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-32d647e3cb"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « J’écris mon prénom … un crayon. »",
+          "visualRows": [],
+          "choices": ["chez", "dans", "avec"],
+          "answer": "avec",
+          "correctFeedback": "Oui, tu as choisi « avec » : J’écris mon prénom avec un crayon.",
+          "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-6a0fc16564"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-62523295eb"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-5-les-petits-mots-clip-5b8f94a1a8"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-11734e893d"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+        }
+      }
+    },
+    {
+      "prompt": "Quel petit mot manque ? « Le ciel … tout bleu. »",
+      "visualRows": [],
+      "choices": ["est", "et", "il"],
+      "answer": "est",
+      "correctFeedback": "Oui, tu as choisi « est » : Le ciel est tout bleu.",
+      "retryFeedback": "Mets « était » dans le blanc : la phrase va bien. Quel petit mot dit la même chose maintenant ?",
+      "variations": [
+        {
+          "prompt": "Quel petit mot manque ? « J’ai un chat … un chien. »",
+          "visualRows": [],
+          "choices": ["est", "il", "et"],
+          "answer": "et",
+          "correctFeedback": "Oui, tu as choisi « et » : J’ai un chat et un chien.",
+          "retryFeedback": "On ajoute une chose à une autre. Quel petit mot va entre les deux ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-fe8654e746"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-85ded93d00"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c10bee680e"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Voici Karim. … a sept ans. »",
+          "visualRows": [],
+          "choices": ["il", "et", "est"],
+          "answer": "il",
+          "correctFeedback": "Oui, tu as choisi « il » : Voici Karim. Il a sept ans.",
+          "retryFeedback": "On parle encore de Karim. Quel petit mot remplace son prénom ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-431990e3b8"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-93777c950a"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-87b8ae42e2"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Ma soupe … trop chaude. »",
+          "visualRows": [],
+          "choices": ["il", "et", "est"],
+          "answer": "est",
+          "correctFeedback": "Oui, tu as choisi « est » : Ma soupe est trop chaude.",
+          "retryFeedback": "Mets « était » dans le blanc : la phrase va bien. Quel petit mot dit la même chose maintenant ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-e38fa5c2b3"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-4df652fefa"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-164c2e9cd4"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Sara prend sa pelle … son seau. »",
+          "visualRows": [],
+          "choices": ["et", "est", "il"],
+          "answer": "et",
+          "correctFeedback": "Oui, tu as choisi « et » : Sara prend sa pelle et son seau.",
+          "retryFeedback": "On ajoute une chose à une autre. Quel petit mot va entre les deux ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-5cdf73b948"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-d75c91f29c"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c10bee680e"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-5-les-petits-mots-clip-fedf1be8f9"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-6a36ea0549"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-164c2e9cd4"
+        }
+      }
+    },
+    {
+      "prompt": "Quel petit mot manque ? « Je ne mets pas le pull rouge, … le bleu. J’ai le bleu sur moi. »",
+      "visualRows": [],
+      "choices": ["mais", "et", "ou"],
+      "answer": "mais",
+      "correctFeedback": "Oui, tu as choisi « mais » : Je ne mets pas le pull rouge, mais le bleu.",
+      "retryFeedback": "Cherche ce que fait la phrase : ajouter, choisir, dire non au premier.",
+      "variations": [
+        {
+          "prompt": "Quel petit mot manque ? « J’ai une gomme … une latte : j’ai les deux. »",
+          "visualRows": [],
+          "choices": ["mais", "et", "ou"],
+          "answer": "et",
+          "correctFeedback": "Oui, tu as choisi « et » : J’ai une gomme et une latte : j’ai les deux.",
+          "retryFeedback": "Cherche ce que fait la phrase : ajouter, choisir, dire non au premier.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-b02ab4beee"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-96a9cff23a"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-0d7a55bad4"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Tu en choisis un seul : le vélo … la trottinette ? »",
+          "visualRows": [],
+          "choices": ["ou", "et", "mais"],
+          "answer": "ou",
+          "correctFeedback": "Oui, tu as choisi « ou » : Tu en choisis un seul : le vélo ou la trottinette ?",
+          "retryFeedback": "Cherche ce que fait la phrase : ajouter, choisir, dire non au premier.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-4ed5c2e6a2"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-5945a3d4de"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-0d7a55bad4"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Je n’ai pas un chien, … un chat. Il miaule. »",
+          "visualRows": [],
+          "choices": ["ou", "mais", "et"],
+          "answer": "mais",
+          "correctFeedback": "Oui, tu as choisi « mais » : Je n’ai pas un chien, mais un chat. Il miaule.",
+          "retryFeedback": "Cherche ce que fait la phrase : ajouter, choisir, dire non au premier.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-a6aa46abe3"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-85daa1a416"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-0d7a55bad4"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Le bébé de Nina, c’est un garçon … une fille ? »",
+          "visualRows": [],
+          "choices": ["ou", "mais", "et"],
+          "answer": "ou",
+          "correctFeedback": "Oui, tu as choisi « ou » : Le bébé de Nina, c’est un garçon ou une fille ?",
+          "retryFeedback": "Cherche ce que fait la phrase : ajouter, choisir, dire non au premier.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-b49e65d72b"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-2857ef08f7"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-0d7a55bad4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-5-les-petits-mots-clip-a01a1bc4fe"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-086d78dcc4"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-0d7a55bad4"
+        }
+      }
+    },
+    {
+      "prompt": "Quel petit mot manque ? « Je mets mes chaussettes … mes chaussures. »",
+      "visualRows": [],
+      "choices": ["après", "avant", "pendant"],
+      "answer": "avant",
+      "correctFeedback": "Oui, tu as choisi « avant » : Je mets mes chaussettes avant mes chaussures.",
+      "retryFeedback": "Imagine la scène. Est-ce plus tôt, plus tard ou en même temps ?",
+      "variations": [
+        {
+          "prompt": "Quel petit mot manque ? « Je sors de l’eau tout mouillé. Je me sèche … le bain. »",
+          "visualRows": [],
+          "choices": ["avant", "pendant", "après"],
+          "answer": "après",
+          "correctFeedback": "Oui, tu as choisi « après » : Je sors de l’eau tout mouillé. Je me sèche après le bain.",
+          "retryFeedback": "Imagine la scène. Est-ce plus tôt, plus tard ou en même temps ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-80063b7bdb"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-2b81c8761f"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-4f7c6b905b"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Les étoiles brillent … la nuit. Le jour, on ne les voit pas. »",
+          "visualRows": [],
+          "choices": ["avant", "pendant", "après"],
+          "answer": "pendant",
+          "correctFeedback": "Oui, tu as choisi « pendant » : Les étoiles brillent pendant la nuit.",
+          "retryFeedback": "Imagine la scène. Est-ce plus tôt, plus tard ou en même temps ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-089a3f6cd9"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-80e241e629"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-4f7c6b905b"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Je regarde bien la rue … de traverser. »",
+          "visualRows": [],
+          "choices": ["pendant", "après", "avant"],
+          "answer": "avant",
+          "correctFeedback": "Oui, tu as choisi « avant » : Je regarde bien la rue avant de traverser.",
+          "retryFeedback": "Imagine la scène. Est-ce plus tôt, plus tard ou en même temps ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-d8f1a16428"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-6d0995f4d7"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-4f7c6b905b"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Je range mes jouets … avoir joué. »",
+          "visualRows": [],
+          "choices": ["avant", "après", "pendant"],
+          "answer": "après",
+          "correctFeedback": "Oui, tu as choisi « après » : Je range mes jouets après avoir joué.",
+          "retryFeedback": "Imagine la scène. Est-ce plus tôt, plus tard ou en même temps ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-1a5fe48de9"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-d7bc1387bf"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-4f7c6b905b"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-5-les-petits-mots-clip-d37a893f00"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-efeed7e28a"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-4f7c6b905b"
+        }
+      }
+    },
+    {
+      "prompt": "Quel petit mot manque ? « J’ai sept ans, Léa en a dix. Elle est … âgée que moi. »",
+      "visualRows": [],
+      "choices": ["très", "aussi", "plus"],
+      "answer": "plus",
+      "correctFeedback": "Oui, tu as choisi « plus » : J’ai sept ans, Léa en a dix. Elle est plus âgée que moi.",
+      "retryFeedback": "Cherche : est-ce qu’on compare deux choses ? Si oui, sont-elles pareilles ?",
+      "variations": [
+        {
+          "prompt": "Quel petit mot manque ? « Nous avons sept ans tous les deux. Je suis … âgé que toi. »",
+          "visualRows": [],
+          "choices": ["aussi", "plus", "très"],
+          "answer": "aussi",
+          "correctFeedback": "Oui, tu as choisi « aussi » : Nous avons sept ans tous les deux. Je suis aussi âgé que toi.",
+          "retryFeedback": "Cherche : est-ce qu’on compare deux choses ? Si oui, sont-elles pareilles ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-73ca7de331"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-16d6a1853e"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-aad2a090e9"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Les dinosaures vivaient il y a … longtemps. »",
+          "visualRows": [],
+          "choices": ["pour", "comme", "très"],
+          "answer": "très",
+          "correctFeedback": "Oui, tu as choisi « très » : Les dinosaures vivaient il y a très longtemps.",
+          "retryFeedback": "Ici, on ne compare rien : c’était il y a vraiment beaucoup de temps. Essaie chaque mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-3d7fcbcc46"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-e4d6396544"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-969baed302"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Ta pile a trois billes, ma pile en a cinq. Elle est … grande que ta pile. »",
+          "visualRows": [],
+          "choices": ["plus", "aussi", "très"],
+          "answer": "plus",
+          "correctFeedback": "Oui, tu as choisi « plus » : Ta pile a trois billes, ma pile en a cinq. Elle est plus grande que ta pile.",
+          "retryFeedback": "Cherche : est-ce qu’on compare deux choses ? Si oui, sont-elles pareilles ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-8be91146f0"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-3c6e35a08c"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-aad2a090e9"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Nos tours de cubes ont la même hauteur. La mienne est … haute que la tienne. »",
+          "visualRows": [],
+          "choices": ["très", "plus", "aussi"],
+          "answer": "aussi",
+          "correctFeedback": "Oui, tu as choisi « aussi » : Nos tours de cubes ont la même hauteur. La mienne est aussi haute que la tienne.",
+          "retryFeedback": "Cherche : est-ce qu’on compare deux choses ? Si oui, sont-elles pareilles ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-5bd635fa47"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-1238a9a0eb"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-aad2a090e9"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-5-les-petits-mots-clip-8479ae03cc"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-783a4eb80d"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-aad2a090e9"
+        }
+      }
+    },
+    {
+      "prompt": "Quel petit mot manque ? « Sami court vite … un lapin. »",
+      "visualRows": [],
+      "choices": ["quand", "comme", "et"],
+      "answer": "comme",
+      "correctFeedback": "Oui, tu as choisi « comme » : Sami court vite comme un lapin.",
+      "retryFeedback": "Parle-t-on d’un moment, d’une chose pareille, ou de ce qu’on veut faire ?",
+      "variations": [
+        {
+          "prompt": "Quel petit mot manque ? « Dis-moi … tu viendras chez moi. Demain ? »",
+          "visualRows": [],
+          "choices": ["quand", "comme", "pour"],
+          "answer": "quand",
+          "correctFeedback": "Oui, tu as choisi « quand » : Dis-moi quand tu viendras chez moi. Demain ?",
+          "retryFeedback": "Parle-t-on d’un moment, d’une chose pareille, ou de ce qu’on veut faire ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-20c96a9314"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-ff98c6fcde"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-7297d25c25"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Je prends une chaise … m’assoir. »",
+          "visualRows": [],
+          "choices": ["quand", "pour", "comme"],
+          "answer": "pour",
+          "correctFeedback": "Oui, tu as choisi « pour » : Je prends une chaise pour m’assoir.",
+          "retryFeedback": "Parle-t-on d’un moment, d’une chose pareille, ou de ce qu’on veut faire ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-95da881d01"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-9e89723de8"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-7297d25c25"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Sa joue est rouge … une tomate. »",
+          "visualRows": [],
+          "choices": ["comme", "pour", "quand"],
+          "answer": "comme",
+          "correctFeedback": "Oui, tu as choisi « comme » : Sa joue est rouge comme une tomate.",
+          "retryFeedback": "Parle-t-on d’un moment, d’une chose pareille, ou de ce qu’on veut faire ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-69dea64c05"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-5e14f6d028"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-7297d25c25"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Dis-moi … tu pars en vacances. En été ? »",
+          "visualRows": [],
+          "choices": ["pour", "quand", "comme"],
+          "answer": "quand",
+          "correctFeedback": "Oui, tu as choisi « quand » : Dis-moi quand tu pars en vacances. En été ?",
+          "retryFeedback": "Parle-t-on d’un moment, d’une chose pareille, ou de ce qu’on veut faire ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-eac626d40f"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-bc66d551a8"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-7297d25c25"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-5-les-petits-mots-clip-cbf0f8122f"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-101914efae"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-7297d25c25"
+        }
+      }
+    },
+    {
+      "prompt": "Qu’est-ce qui manque ? « Je me brosse les dents tous les soirs. Je les brosse … avant de dormir. »",
+      "visualRows": [],
+      "choices": ["jamais", "très", "toujours"],
+      "answer": "toujours",
+      "correctFeedback": "Oui, tu as choisi « toujours » : Je les brosse toujours avant de dormir.",
+      "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+      "variations": [
+        {
+          "prompt": "Qu’est-ce qui manque ? « Dans le nid, … trois œufs. »",
+          "visualRows": [],
+          "choices": ["sous", "il y a", "leur"],
+          "answer": "il y a",
+          "correctFeedback": "Oui, tu as choisi « il y a » : Dans le nid, il y a trois œufs.",
+          "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-f2d4c29744"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-fba9781014"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+            }
+          }
+        },
+        {
+          "prompt": "Qu’est-ce qui manque ? « Les deux oiseaux nourrissent … petit. »",
+          "visualRows": [],
+          "choices": ["il", "elle", "leur"],
+          "answer": "leur",
+          "correctFeedback": "Oui, tu as choisi « leur » : Les deux oiseaux nourrissent leur petit.",
+          "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-9ed3d54c36"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-a2dafd70d0"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+            }
+          }
+        },
+        {
+          "prompt": "Qu’est-ce qui manque ? « Après chaque jour, il y a une nuit. La nuit vient … après le jour. »",
+          "visualRows": [],
+          "choices": ["jamais", "toujours", "très"],
+          "answer": "toujours",
+          "correctFeedback": "Oui, tu as choisi « toujours » : La nuit vient toujours après le jour.",
+          "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-881c784a4c"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-7bd7544177"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+            }
+          }
+        },
+        {
+          "prompt": "Qu’est-ce qui manque ? « Regarde, … un escargot sur le mur. »",
+          "visualRows": [],
+          "choices": ["chez", "leur", "il y a"],
+          "answer": "il y a",
+          "correctFeedback": "Oui, tu as choisi « il y a » : Regarde, il y a un escargot sur le mur.",
+          "retryFeedback": "Dis la phrase avec chaque mot, tout bas. Laquelle a du sens ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-d327134a1d"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-e9a30bce96"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-5-les-petits-mots-clip-80f059baf2"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-97c7941feb"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-c4a2ddb7d0"
+        }
+      }
+    },
+    {
+      "prompt": "Quel petit mot manque ? « Mon ballon a roulé … le lit. Je me couche par terre pour le voir. »",
+      "visualRows": [],
+      "choices": ["sous", "sur", "avec"],
+      "answer": "sous",
+      "correctFeedback": "Oui, tu as choisi « sous » : Mon ballon a roulé sous le lit.",
+      "retryFeedback": "Relis les deux phrases. La deuxième t’aide à choisir.",
+      "variations": [
+        {
+          "prompt": "Quel petit mot manque ? « Noé est parti … son sac. Le sac est resté à la maison. »",
+          "visualRows": [],
+          "choices": ["avec", "dans", "sans"],
+          "answer": "sans",
+          "correctFeedback": "Oui, tu as choisi « sans » : Noé est parti sans son sac.",
+          "retryFeedback": "Relis les deux phrases. La deuxième t’aide à choisir.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-a8bc5483bd"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-d94e5d07ad"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-217d1d5b80"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Ce soir, je dors … mamie. Elle prépare un lit dans sa maison. »",
+          "visualRows": [],
+          "choices": ["chez", "sans", "sur"],
+          "answer": "chez",
+          "correctFeedback": "Oui, tu as choisi « chez » : Ce soir, je dors chez mamie.",
+          "retryFeedback": "Relis les deux phrases. La deuxième t’aide à choisir.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-58dc92bdcf"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-a479a22dfc"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-217d1d5b80"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Je me lave les mains … de manger. Ensuite, je passe à table. »",
+          "visualRows": [],
+          "choices": ["chez", "pendant", "avant"],
+          "answer": "avant",
+          "correctFeedback": "Oui, tu as choisi « avant » : Je me lave les mains avant de manger.",
+          "retryFeedback": "Relis les deux phrases. La deuxième t’aide à choisir.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-4bdc34548c"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-06e03e7458"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-217d1d5b80"
+            }
+          }
+        },
+        {
+          "prompt": "Quel petit mot manque ? « Léa prend l’arrosoir … arroser les fleurs. Elles ont soif. »",
+          "visualRows": [],
+          "choices": ["pour", "sans", "chez"],
+          "answer": "pour",
+          "correctFeedback": "Oui, tu as choisi « pour » : Léa prend l’arrosoir pour arroser les fleurs.",
+          "retryFeedback": "Relis les deux phrases. La deuxième t’aide à choisir.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-5-les-petits-mots-clip-e4fa752df7"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-930047ed47"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-5-les-petits-mots-clip-217d1d5b80"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-5-les-petits-mots-clip-170b359d83"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-5b2f8f1338"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-5-les-petits-mots-clip-217d1d5b80"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-sons-5-les-petits-mots-clip-09695920ce"
+    }
+  }
+}
