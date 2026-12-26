@@ -663,7 +663,7 @@ jobs:
       - name: Download the recordings
         if: steps.key.outputs.present
         run: python3 scripts/audio_bundles.py pull
-      - name: Build every app with the family key, and the Google Play bundle
+      - name: Build every app with the family key
         if: steps.key.outputs.present
         env:
           KEYSTORE: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
@@ -677,14 +677,38 @@ jobs:
           (umask 077; base64 --decode <<< "$KEYSTORE" > "$APPFORKIDS_KEYSTORE")
           bash scripts/retry-on-network-error.sh python3 scripts/publish_apks.py build "$RUNNER_TEMP/apks" \
             --version-code "$VERSION_CODE" --ref "$GITHUB_REF" --sha "$GITHUB_SHA"
+      - name: Check whether the Google Play upload key has been set up
+        id: upload-key
+        if: steps.key.outputs.present
+        run: |
+          if [[ -f config/upload-certificate.sha256 ]]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No Google Play bundle. Run scripts/setup-upload-key.sh once."
+          fi
+      # Google signs what families install, so the family key stays out of this step.
+      - name: Build the Google Play bundle with the upload key
+        if: steps.upload-key.outputs.present
+        env:
+          KEYSTORE: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+          APPFORKIDS_KEY_ALIAS: appforkids-upload
+          APPFORKIDS_PUBLISHER_CONFIG: ${{ secrets.APPFORKIDS_PUBLISHER_CONFIG }}
+          APPFORKIDS_STORE_PASSWORD: ${{ secrets.UPLOAD_STORE_PASSWORD }}
+          APPFORKIDS_KEY_PASSWORD: ${{ secrets.UPLOAD_STORE_PASSWORD }}
+        run: |
+          export APPFORKIDS_KEYSTORE="$RUNNER_TEMP/upload.p12"
+          trap 'rm -f "$APPFORKIDS_KEYSTORE"' EXIT
+          (umask 077; base64 --decode <<< "$KEYSTORE" > "$APPFORKIDS_KEYSTORE")
           bash scripts/retry-on-network-error.sh python3 scripts/publish_apks.py build-play "$RUNNER_TEMP/play" \
             --version-code "$VERSION_CODE" --ref "$GITHUB_REF" --sha "$GITHUB_SHA"
       - name: Compare the permissions with config/permissions.json
         if: steps.key.outputs.present
-        run: python3 scripts/app_permissions.py "$RUNNER_TEMP"/apks/*.apk "$RUNNER_TEMP"/play/*.aab
+        run: |
+          shopt -s nullglob
+          python3 scripts/app_permissions.py "$RUNNER_TEMP"/apks/*.apk "$RUNNER_TEMP"/play/*.aab
       # Not on the release page, where families look for the APK: the maintainer uploads it to Google Play.
       - name: Keep the Google Play bundle for the maintainer
-        if: steps.key.outputs.present
+        if: steps.upload-key.outputs.present
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: google-play-bundle

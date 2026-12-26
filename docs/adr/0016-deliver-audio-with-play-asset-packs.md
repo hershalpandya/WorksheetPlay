@@ -20,10 +20,11 @@ This amends [ADR 0010](0010-publish-signed-apks.md), which publishes only APKs, 
 2. **The device keeps about 10 recently played games.** The least recently played are removed,
    never the open game or a built-in game. A game's pack also holds the audio its archived revisions
    need, so a saved place still resumes after the pack is downloaded again.
-3. **The existing family key is the Play app signing key,** so installed apps can update without
-   losing progress. It is chosen in Play Console instead of Google's default. Google allows a
-   [change only before an open testing or production release](https://support.google.com/googleplay/android-developer/answer/9842756).
-   Whether uploads use a separate upload key is still open ([#206](https://github.com/hershalpandya/WorksheetPlay/issues/206)).
+3. **Google creates and keeps the app signing key,** the default of Play App Signing. We sign only
+   uploads, with a separate upload key that Google can replace if it is lost or stolen. The family key
+   signs nothing for Google Play. This replaces the first decision, of 25 December 2026, to give Google
+   the family key so that installed apps could update. The maintainer installed the app only for their
+   own family and doesn't need that ([#206](https://github.com/hershalpandya/WorksheetPlay/issues/206)).
 4. **The GitHub APK still holds all the audio,** because asset packs work only for installs from
    Google Play.
 
@@ -40,8 +41,12 @@ families' IP addresses.
 
 - The app needs two audio sources, inside the app and in downloaded packs, and must cope with a game
   whose sound is not on the device and can't be downloaded.
-- The key that CI uses for the GitHub APKs is also the Play app signing key. ADR 0010 notes that
-  anyone who can change `main` or push a `v*` tag can use it.
+- The Google Play version can't install over the GitHub APK, or the other way round: the keys differ.
+  Changing means uninstalling, which deletes the children's profiles and results. The family's
+  devices stay on the GitHub APK; other families are pointed only to Google Play.
+- Anyone who can change `main` or push a `v*` tag can use the upload key, as ADR 0010 notes for the
+  family key. A person still uploads and releases each version in Play Console, so using that key does
+  not by itself reach families.
 - Google's asset delivery library (2.3.0) adds five permissions, none of which Android asks the family
   about: `ACCESS_NETWORK_STATE`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`,
   `RECEIVE_BOOT_COMPLETED` and `WAKE_LOCK`. It does not add `INTERNET`: Google Play downloads, not the

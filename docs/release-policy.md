@@ -33,10 +33,11 @@ WorksheetPlay publishes family-signed APKs for every built app in `config/apps.j
 
 ## Google Play Version
 
-Every run that publishes, for `main` or a `v*` tag, also builds a signed app bundle with the same version code, for
-apps that have an `app/src/<flavor>/play-packs.json`. It is kept for 30 days as the run's
-`google-play-bundle` artifact, not on the release page: families install the APK from there, and the
-maintainer uploads the bundle in Play Console ([ADR 0016](adr/0016-deliver-audio-with-play-asset-packs.md)).
+Every run that publishes, for `main` or a `v*` tag, also builds an app bundle with the same version code, for
+apps that have an `app/src/<flavor>/play-packs.json`. It is signed with the Google Play upload key, and Google
+signs what families install. Until `bash scripts/setup-upload-key.sh` has created that key and
+`config/upload-certificate.sha256` is on `main`, no signed bundle is built. The bundle is kept for 30 days as the run's
+`google-play-bundle` artifact, not on the release page: the maintainer uploads it in Play Console ([ADR 0016](adr/0016-deliver-audio-with-play-asset-packs.md)).
 
 The Google Play version downloads a game's sound when the game is first opened
 ([read-aloud](read-aloud.md#where-the-app-finds-a-recording)). Before the first upload, publish the

@@ -228,18 +228,28 @@ class BuildAndPublishTest(unittest.TestCase):
         self.assertIn("--version-name", cmd)
         self.assertEqual("1.0.0", cmd[cmd.index("--version-name") + 1])
 
-    def test_the_play_bundle_continues_the_version_codes_and_needs_the_family_key(self) -> None:
+    def test_the_play_bundle_continues_the_version_codes_and_needs_the_upload_key(self) -> None:
         calls: list[list[str]] = []
 
         def fake_run(cmd: list[str | Path], **_: object) -> subprocess.CompletedProcess[str]:
             calls.append([str(part) for part in cmd])
             return subprocess.CompletedProcess(cmd, 0)
 
-        for certificate, message in ((publish_apks.family_certificate(), None), ("0" * 64, "key")):
+        upload = "a" * 64
+        cases = (
+            (upload, upload, None),
+            (upload, publish_apks.family_certificate(), "upload key"),
+            (None, upload, "setup-upload-key"),
+        )
+        for pinned, certificate, message in cases:
             with (
-                self.subTest(certificate=certificate),
+                self.subTest(pinned=pinned, certificate=certificate),
+                tempfile.TemporaryDirectory() as folder,
+                patch.object(publish_apks, "UPLOAD_CERTIFICATE", Path(folder) / "upload.sha256"),
                 patch.object(publish_apks, "bundle_certificates", return_value=[certificate]),
             ):
+                if pinned:
+                    publish_apks.UPLOAD_CERTIFICATE.write_text(f"{pinned}\n", encoding="ascii")
                 if message is None:
                     publish_apks.build_play(Path("/out"), 610, "refs/heads/main", SHA, fake_run)
                 else:

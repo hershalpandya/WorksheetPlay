@@ -26,6 +26,8 @@ from play_packs import CONFIG as PLAY_CONFIG
 from release import ReleaseError, bundle_certificates, inspect_apk_details
 
 CERTIFICATE = REPO / "config/release-certificate.sha256"
+# Google signs what families install from Google Play; ours only signs the upload (docs/adr/0016).
+UPLOAD_CERTIFICATE = REPO / "config/upload-certificate.sha256"
 ROLLING = "latest"
 SEMVER_TAG = re.compile(r"^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
 LEGACY_TAG = re.compile(r"^v([1-9][0-9]*)$")
@@ -53,6 +55,15 @@ def family_certificate() -> str:
 def require_family_signature(apk: Path, certificates: list[str]) -> None:
     if certificates != [family_certificate()]:
         raise PublishError(f"{apk}: not signed with the family key, so it cannot update the tablet")
+
+
+def require_upload_signature(bundle: Path, certificates: list[str]) -> None:
+    if not UPLOAD_CERTIFICATE.is_file():
+        raise PublishError(
+            f"{UPLOAD_CERTIFICATE} is missing. Run scripts/setup-upload-key.sh once."
+        )
+    if certificates != [UPLOAD_CERTIFICATE.read_text(encoding="ascii").strip()]:
+        raise PublishError(f"{bundle}: not signed with the upload key, so Google Play refuses it")
 
 
 def built_apps() -> list[AppProfile]:
@@ -128,7 +139,7 @@ def build_play(
         command = [sys.executable, REPO / "scripts/release.py", "bundle", "--app", app.id]
         command += ["--version-code", str(version_code), "--version-name", version_name]
         run([*command, "--output", bundle], check=True)
-        require_family_signature(bundle, bundle_certificates(bundle))
+        require_upload_signature(bundle, bundle_certificates(bundle))
 
 
 def check_ref(ref: str, sha: str) -> None:
