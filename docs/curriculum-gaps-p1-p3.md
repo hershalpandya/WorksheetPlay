@@ -18,7 +18,6 @@ judgement; the référentiels do not rank topics.
 
 | #   | Series                         | Years | What the child does                                                                                                                                                                                      | What the app has today                                                | Attendus                                                         |
 | --- | ------------------------------ | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| 1   | **Sounds and letters**         | P1–P2 | Hear a sound and choose its spelling; choose the word for a picture; recognise frequent words                                                                                                            | Syllables of the planet names                                         | [[FR]](#sources) p. 41–44, 57–60                                 |
 | 3   | **Understanding a short text** | P1–P3 | Read or hear a few sentences; find a fact, deduce something unsaid, say what happened first                                                                                                              | Riddles and one-line contexts for expressions                         | [[FR]](#sources) p. 45–46, 61–62, 78–79                          |
 | 4   | **Words in the sentence**      | P3    | Sort nouns, verbs, determiners and adjectives; find the subject                                                                                                                                          | The terms appear in agreement games; no game asks which word is which | [[FR]](#sources) p. 71, 75, 81                                   |
 | 5   | **Money**                      | P1–P3 | Recognise coins and notes; choose those that make a price; solve a purchase (up to 20 € in P1, 100 € in P2, euros and cents in P3)                                                                       | Prices in one P4 game                                                 | [[MA]](#sources) p. 29, 41, 54; [[HG]](#sources) p. 114, 117–118 |
@@ -55,7 +54,7 @@ Smaller gaps, or topics a child meets every day at school:
 
 ## What the app covers
 
-65 games on 26 December 2026, 6 of them for P4.
+70 games on 26 December 2026, 6 of them for P4.
 
 | Topic                          | P1  | P2  | P3  | P4  |
 | ------------------------------ | --- | --- | --- | --- |
@@ -65,6 +64,7 @@ Smaller gaps, or topics a child meets every day at school:
 | Multiplication                 | 2   | 3   | 2   | 2   |
 | Fractions                      |     |     | 4   |     |
 | Time and durations             | 2   | 3   | 3   |     |
+| Sounds and letters             | 3   | 2   |     |     |
 | Syllables, planets             | 3   |     |     |     |
 | Masculine and feminine         |     | 3   | 2   |     |
 | Singular and plural            | 1   | 1   | 2   | 1   |
@@ -94,9 +94,6 @@ with school and home:
 
 ## Before starting a series
 
-- **1, Sounds and letters:** a recording must carry the sound, and the written or spoken choices must
-  not give it away. Lone words and sounds are the hardest clips to get right
-  ([conjugation lessons](conjugation-games.md#lessons-learnt)). Try one game first.
 - **3, Understanding a short text:** check on the emulator how many lines fit above the choices.
 - **5, 7, 8, 10 and 11** depend on exact pictures, so draw them with [code](diagrams.md) rather than
   generating them.

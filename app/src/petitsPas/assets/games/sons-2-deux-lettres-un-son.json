@@ -1,0 +1,959 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "sons-2-deux-lettres-un-son",
+  "revision": 1,
+  "year": "P1",
+  "type": "tap-to-choose",
+  "title": "Les sons 2 : deux lettres, un son",
+  "objective": "Reconnaitre les sons écrits ou, ch, oi, on et an, puis lire des mots simples.",
+  "instructions": "Écoute ou lis la question. Deux lettres peuvent faire un seul son. S’il y a une image, dis tout bas son nom. Touche la bonne réponse.",
+  "workedExample": "Exemple : « four ». La lettre o et la lettre u font un seul son.",
+  "completionMessage": "Bravo, tu as écouté des sons et lu des mots.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 11,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["sounds-letters"]
+    }
+  ],
+  "story": {
+    "intro": "L’escargot écoute les sons. Cherche avec lui les lettres qui vont ensemble.",
+    "ending": "Tu as écouté des sons avec l’escargot. Tu as aussi lu des mots."
+  },
+  "questions": [
+    {
+      "prompt": "Dans « loup », les lettres o, u font un son. Quel mot a ce son ?",
+      "visualRows": [],
+      "choices": ["rue", "roue", "roi"],
+      "answer": "roue",
+      "correctFeedback": "Oui, « roue » a le même son que « loup ».",
+      "retryFeedback": "Dis le mot « loup » sans te presser. Puis compare avec chaque mot.",
+      "variations": [
+        {
+          "prompt": "Dans « boule », les lettres o, u font un son. Quel mot a ce son ?",
+          "visualRows": [],
+          "choices": ["soupe", "bol", "bulle"],
+          "answer": "soupe",
+          "correctFeedback": "Oui, « soupe » a le même son que « boule ».",
+          "retryFeedback": "Dis le mot « boule » sans te presser. Puis compare avec chaque mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-3d34727282"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-19719e61d2"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-3e93563350"
+            },
+            "choice-1": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-dca7572e4f"
+            },
+            "choice-2": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-cd8b78cd37"
+            },
+            "choice-3": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-51862f943c"
+            }
+          }
+        },
+        {
+          "prompt": "Dans « cou », les lettres o, u font un son. Quel mot a ce son ?",
+          "visualRows": [],
+          "choices": ["clé", "col", "clou"],
+          "answer": "clou",
+          "correctFeedback": "Oui, « clou » a le même son que « cou ».",
+          "retryFeedback": "Dis le mot « cou » sans te presser. Puis compare avec chaque mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-af6f5353b9"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-c5bfdfb845"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-5aab32ab6b"
+            },
+            "choice-1": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-51cbcf3051"
+            },
+            "choice-2": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-57cda59414"
+            },
+            "choice-3": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-b647893661"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-f4056f637f"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-7ffdde07bb"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-8ea47882c7"
+        },
+        "choice-1": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-1b0460762c"
+        },
+        "choice-2": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-7e3af5674d"
+        },
+        "choice-3": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-23c8f1bdd4"
+        }
+      }
+    },
+    {
+      "prompt": "Dis le mot de l’image. Quelles lettres vont ensemble dans ce mot ?",
+      "visualRows": [],
+      "choices": ["ou", "oi", "ch"],
+      "answer": "ch",
+      "correctFeedback": "Oui, dans « chat », il y a la lettre c puis la lettre h.",
+      "retryFeedback": "Dis le mot sans te presser. Compare avec « loup », « roi » et « chien ».",
+      "picture": {
+        "art": "games/pl-chat-1",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Dis le mot de l’image. Quelles lettres vont ensemble dans ce mot ?",
+          "visualRows": [],
+          "choices": ["ou", "oi", "ch"],
+          "answer": "oi",
+          "correctFeedback": "Oui, dans « étoiles », il y a la lettre o puis la lettre i.",
+          "retryFeedback": "Dis le mot sans te presser. Compare avec « loup », « roi » et « chien ».",
+          "picture": {
+            "art": "games/pl-etoile-3",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-97d9599406"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-222c56a5e4"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-3b955cff05"
+            }
+          }
+        },
+        {
+          "prompt": "Dis le mot de l’image. Quelles lettres vont ensemble dans ce mot ?",
+          "visualRows": [],
+          "choices": ["ou", "oi", "ch"],
+          "answer": "ou",
+          "correctFeedback": "Oui, dans « bougie », il y a la lettre o puis la lettre u.",
+          "retryFeedback": "Dis le mot sans te presser. Compare avec « loup », « roi » et « chien ».",
+          "picture": {
+            "art": "games/sl-bougie",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-97d9599406"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-76b22a789a"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-3b955cff05"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-97d9599406"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-9075559eb8"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-3b955cff05"
+        }
+      }
+    },
+    {
+      "prompt": "Il manque deux lettres au mot de l’image. Lesquelles faut-il mettre ?",
+      "visualRows": ["v_ _ture"],
+      "choices": ["oi", "ou", "on"],
+      "answer": "oi",
+      "correctFeedback": "Oui, dans « voiture », il y a la lettre o puis la lettre i.",
+      "retryFeedback": "Mets chaque choix dans le trou. Puis dis tout le mot.",
+      "picture": {
+        "art": "games/cj-voiture",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Il manque deux lettres au mot de l’image. Lesquelles faut-il mettre ?",
+          "visualRows": ["d_ _che"],
+          "choices": ["ou", "oi", "on"],
+          "answer": "ou",
+          "correctFeedback": "Oui, dans « douche », il y a la lettre o puis la lettre u.",
+          "retryFeedback": "Mets chaque choix dans le trou. Puis dis tout le mot.",
+          "picture": {
+            "art": "games/sl-douche",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-5fb2783104"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-1c700f8998"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-4183395bc4"
+            }
+          }
+        },
+        {
+          "prompt": "Il manque deux lettres au mot de l’image. Lesquelles faut-il mettre ?",
+          "visualRows": ["p_ _re"],
+          "choices": ["ou", "oi", "on"],
+          "answer": "oi",
+          "correctFeedback": "Oui, dans « poire », il y a la lettre o puis la lettre i.",
+          "retryFeedback": "Mets chaque choix dans le trou. Puis dis tout le mot.",
+          "picture": {
+            "art": "games/sl-poire",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-5fb2783104"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-ec7211dca4"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-4183395bc4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-5fb2783104"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-86b0b34840"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-4183395bc4"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot commence comme « chat » ?",
+      "visualRows": [],
+      "choices": ["sou", "chou", "joue"],
+      "answer": "chou",
+      "correctFeedback": "Oui, « chou » commence comme « chat ».",
+      "retryFeedback": "Dis le mot « chat » sans te presser. Écoute le début.",
+      "variations": [
+        {
+          "prompt": "Quel mot commence comme « chien » ?",
+          "visualRows": [],
+          "choices": ["singe", "jupe", "chaise"],
+          "answer": "chaise",
+          "correctFeedback": "Oui, « chaise » commence comme « chien ».",
+          "retryFeedback": "Dis le mot « chien » sans te presser. Écoute le début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-b42d9955bb"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-797127a320"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-88b4335ce3"
+            },
+            "choice-1": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-a1ddc2dd3a"
+            },
+            "choice-2": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-b613d13884"
+            },
+            "choice-3": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-04bfaa592a"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot commence comme « chapeau » ?",
+          "visualRows": [],
+          "choices": ["sapin", "chanson", "jardin"],
+          "answer": "chanson",
+          "correctFeedback": "Oui, « chanson » commence comme « chapeau ».",
+          "retryFeedback": "Dis le mot « chapeau » sans te presser. Écoute le début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-da3f869340"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-9c5ca23f3b"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-1d2ee38b8b"
+            },
+            "choice-1": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-69afdbd000"
+            },
+            "choice-2": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-53e797227c"
+            },
+            "choice-3": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-44a8bb1d0a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-0927a50f4b"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-19a6c61348"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-1a83d31219"
+        },
+        "choice-1": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-92a0e70799"
+        },
+        "choice-2": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-a1c2fb75a7"
+        },
+        "choice-3": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-de4b90d9b5"
+        }
+      }
+    },
+    {
+      "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+      "visualRows": [],
+      "choices": ["vase", "vague", "vache"],
+      "answer": "vache",
+      "correctFeedback": "Oui, tu as lu le mot « vache ».",
+      "retryFeedback": "Regarde chaque lettre, du début jusqu’à la fin.",
+      "picture": {
+        "art": "games/pl-vache-1",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+          "visualRows": [],
+          "choices": ["balle", "boule", "bulle"],
+          "answer": "balle",
+          "correctFeedback": "Oui, tu as lu le mot « balle ».",
+          "retryFeedback": "Regarde chaque lettre, du début jusqu’à la fin.",
+          "picture": {
+            "art": "games/pl-balle-1",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-49f91b23dc"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-e8ffd48c56"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-51f9eda537"
+            }
+          }
+        },
+        {
+          "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+          "visualRows": [],
+          "choices": ["bouche", "buche", "bus"],
+          "answer": "bus",
+          "correctFeedback": "Oui, tu as lu le mot « bus ».",
+          "retryFeedback": "Regarde chaque lettre, du début jusqu’à la fin.",
+          "picture": {
+            "art": "games/sl-bus",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-49f91b23dc"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-2c9c594055"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-51f9eda537"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-49f91b23dc"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-3bd41df47f"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-51f9eda537"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot finit comme « ballon » ?",
+      "visualRows": [],
+      "choices": ["ruban", "melon", "bateau"],
+      "answer": "melon",
+      "correctFeedback": "Oui, « melon » finit comme « ballon ».",
+      "retryFeedback": "Dis le mot « ballon » sans te presser. Écoute la fin.",
+      "variations": [
+        {
+          "prompt": "Quel mot finit comme « avion » ?",
+          "visualRows": [],
+          "choices": ["volant", "piano", "citron"],
+          "answer": "citron",
+          "correctFeedback": "Oui, « citron » finit comme « avion ».",
+          "retryFeedback": "Dis le mot « avion » sans te presser. Écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-5c8561cd8c"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-6f9e79f6d2"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-d11126b764"
+            },
+            "choice-1": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-557f539612"
+            },
+            "choice-2": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-1d78e018e4"
+            },
+            "choice-3": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-191f148d3d"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot finit comme « camion » ?",
+          "visualRows": [],
+          "choices": ["violon", "maman", "chameau"],
+          "answer": "violon",
+          "correctFeedback": "Oui, « violon » finit comme « camion ».",
+          "retryFeedback": "Dis le mot « camion » sans te presser. Écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-fd683ab2d0"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-6100f0faaa"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-5d1532014a"
+            },
+            "choice-1": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-320e8e0a03"
+            },
+            "choice-2": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-d271a04383"
+            },
+            "choice-3": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-f08f4551f2"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-8516d6c927"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-5e9bacc276"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-68be8d51de"
+        },
+        "choice-1": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-5e34d5179c"
+        },
+        "choice-2": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-a73860a05e"
+        },
+        "choice-3": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-25c9ec1ed3"
+        }
+      }
+    },
+    {
+      "prompt": "Dis le mot de l’image. Quelles lettres vont ensemble dans ce mot ?",
+      "visualRows": [],
+      "choices": ["on", "an", "ou"],
+      "answer": "on",
+      "correctFeedback": "Oui, dans « lion », il y a la lettre o puis la lettre n.",
+      "retryFeedback": "Dis le mot sans te presser. Compare avec « pont », « banc » et « loup ».",
+      "picture": {
+        "art": "games/pl-lion-1",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Dis le mot de l’image. Quelles lettres vont ensemble dans ce mot ?",
+          "visualRows": [],
+          "choices": ["on", "ou", "an"],
+          "answer": "an",
+          "correctFeedback": "Oui, dans « volcan », il y a la lettre a puis la lettre n.",
+          "retryFeedback": "Dis le mot sans te presser. Compare avec « pont », « banc » et « loup ».",
+          "picture": {
+            "art": "games/sl-volcan",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-97d9599406"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-b411ad9460"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-2312f631da"
+            }
+          }
+        },
+        {
+          "prompt": "Dis le mot de l’image. Quelles lettres vont ensemble dans ce mot ?",
+          "visualRows": [],
+          "choices": ["on", "ou", "an"],
+          "answer": "ou",
+          "correctFeedback": "Oui, dans « mouche », il y a la lettre o puis la lettre u.",
+          "retryFeedback": "Dis le mot sans te presser. Compare avec « pont », « banc » et « loup ».",
+          "picture": {
+            "art": "games/sl-mouche",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-97d9599406"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-8d9a2ad8e4"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-2312f631da"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-97d9599406"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-49b1196931"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-2312f631da"
+        }
+      }
+    },
+    {
+      "prompt": "Il manque deux lettres au mot de l’image. Lesquelles faut-il mettre ?",
+      "visualRows": ["mais_ _"],
+      "choices": ["on", "an", "ou"],
+      "answer": "on",
+      "correctFeedback": "Oui, dans « maison », il y a la lettre o puis la lettre n.",
+      "retryFeedback": "Mets chaque choix dans le trou. Puis dis tout le mot.",
+      "picture": {
+        "art": "games/cj-maison",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Il manque deux lettres au mot de l’image. Lesquelles faut-il mettre ?",
+          "visualRows": ["f_ _tôme"],
+          "choices": ["on", "an", "ou"],
+          "answer": "an",
+          "correctFeedback": "Oui, dans « fantôme », il y a la lettre a puis la lettre n.",
+          "retryFeedback": "Mets chaque choix dans le trou. Puis dis tout le mot.",
+          "picture": {
+            "art": "games/sl-fantome",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-5fb2783104"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-b89ea96812"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-4183395bc4"
+            }
+          }
+        },
+        {
+          "prompt": "Il manque deux lettres au mot de l’image. Lesquelles faut-il mettre ?",
+          "visualRows": ["sav_ _"],
+          "choices": ["an", "ou", "on"],
+          "answer": "on",
+          "correctFeedback": "Oui, dans « savon », il y a la lettre o puis la lettre n.",
+          "retryFeedback": "Mets chaque choix dans le trou. Puis dis tout le mot.",
+          "picture": {
+            "art": "games/sl-savon",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-5fb2783104"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-00ef61fcda"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-4183395bc4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-5fb2783104"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-03c78d19cc"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-4183395bc4"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot finit comme « maman » ?",
+      "visualRows": [],
+      "choices": ["pont", "gant", "chat"],
+      "answer": "gant",
+      "correctFeedback": "Oui, « gant » finit comme « maman ».",
+      "retryFeedback": "Dis le mot « maman » sans te presser. Écoute la fin.",
+      "variations": [
+        {
+          "prompt": "Quel mot finit comme « volant » ?",
+          "visualRows": [],
+          "choices": ["ruban", "bidon", "cheval"],
+          "answer": "ruban",
+          "correctFeedback": "Oui, « ruban » finit comme « volant ».",
+          "retryFeedback": "Dis le mot « volant » sans te presser. Écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-6f98a9545b"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-d188cbf808"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-0187a4edfc"
+            },
+            "choice-1": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-5e34d5179c"
+            },
+            "choice-2": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-322011103f"
+            },
+            "choice-3": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-1d72b6d932"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot finit comme « blanc » ?",
+          "visualRows": [],
+          "choices": ["rond", "plat", "écran"],
+          "answer": "écran",
+          "correctFeedback": "Oui, « écran » finit comme « blanc ».",
+          "retryFeedback": "Dis le mot « blanc » sans te presser. Écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-ac6ab03dd7"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-609f5687db"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-2a6ccad01b"
+            },
+            "choice-1": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-65711adccf"
+            },
+            "choice-2": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-ce69118d25"
+            },
+            "choice-3": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-62975fe3f9"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-29139fc4fc"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-afacc27574"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-a7bd99a1d2"
+        },
+        "choice-1": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-59e5c3319a"
+        },
+        "choice-2": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-9b795bbaf1"
+        },
+        "choice-3": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-31e06f7d89"
+        }
+      }
+    },
+    {
+      "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+      "visualRows": [],
+      "choices": ["balcon", "boulon", "ballon"],
+      "answer": "ballon",
+      "correctFeedback": "Oui, tu as lu le mot « ballon ».",
+      "retryFeedback": "Lis chaque mot en entier. Puis regarde encore l’image.",
+      "picture": {
+        "art": "games/cj-ballon",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+          "visualRows": [],
+          "choices": ["monte", "moto", "moule"],
+          "answer": "moto",
+          "correctFeedback": "Oui, tu as lu le mot « moto ».",
+          "retryFeedback": "Lis chaque mot en entier. Puis regarde encore l’image.",
+          "picture": {
+            "art": "games/pl-moto-1",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-49f91b23dc"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-50fd54ebe0"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-4032b75639"
+            }
+          }
+        },
+        {
+          "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+          "visualRows": [],
+          "choices": ["lit", "long", "loup"],
+          "answer": "lit",
+          "correctFeedback": "Oui, tu as lu le mot « lit ».",
+          "retryFeedback": "Lis chaque mot en entier. Puis regarde encore l’image.",
+          "picture": {
+            "art": "games/sl-lit",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-49f91b23dc"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-ee459a4a10"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-4032b75639"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-49f91b23dc"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-1c590e2ec2"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-4032b75639"
+        }
+      }
+    },
+    {
+      "prompt": "Dans « moi », les lettres o, i font un son. Quel mot a ce son ?",
+      "visualRows": [],
+      "choices": ["noix", "nous", "note"],
+      "answer": "noix",
+      "correctFeedback": "Oui, « noix » a le même son que « moi ».",
+      "retryFeedback": "Dis le mot « moi » sans te presser. Puis compare avec chaque mot.",
+      "variations": [
+        {
+          "prompt": "Dans « moi », les lettres o, i font un son. Quel mot a ce son ?",
+          "visualRows": [],
+          "choices": ["boue", "balle", "bois"],
+          "answer": "bois",
+          "correctFeedback": "Oui, « bois » a le même son que « moi ».",
+          "retryFeedback": "Dis le mot « moi » sans te presser. Puis compare avec chaque mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-70a4781bba"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-db874880d8"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-f862c4e336"
+            },
+            "choice-1": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-3286fddda5"
+            },
+            "choice-2": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-a89481fe84"
+            },
+            "choice-3": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-51eb76423a"
+            }
+          }
+        },
+        {
+          "prompt": "Dans « moi », les lettres o, i font un son. Quel mot a ce son ?",
+          "visualRows": [],
+          "choices": ["école", "étoile", "étage"],
+          "answer": "étoile",
+          "correctFeedback": "Oui, « étoile » a le même son que « moi ».",
+          "retryFeedback": "Dis le mot « moi » sans te presser. Puis compare avec chaque mot.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-70a4781bba"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-dc0fa6ef97"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-f862c4e336"
+            },
+            "choice-1": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-f0f772e182"
+            },
+            "choice-2": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-e4729c715e"
+            },
+            "choice-3": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-cc2fb34f29"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-70a4781bba"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-d6fc397d8a"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-f862c4e336"
+        },
+        "choice-1": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-e4acf3f0f9"
+        },
+        "choice-2": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-60dc2d5aed"
+        },
+        "choice-3": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-edb4656242"
+        }
+      }
+    },
+    {
+      "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+      "visualRows": [],
+      "choices": ["boisson", "poisson", "poussin"],
+      "answer": "poisson",
+      "correctFeedback": "Oui, tu as lu le mot « poisson ».",
+      "retryFeedback": "Cherche les lettres qui vont par deux. Dis ensuite chaque mot.",
+      "picture": {
+        "art": "games/pl-poisson-1",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+          "visualRows": [],
+          "choices": ["cochon", "coton", "cocon"],
+          "answer": "cochon",
+          "correctFeedback": "Oui, tu as lu le mot « cochon ».",
+          "retryFeedback": "Cherche les lettres qui vont par deux. Dis ensuite chaque mot.",
+          "picture": {
+            "art": "games/sl-cochon",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-49f91b23dc"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-71096b74df"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-b310bb5d79"
+            }
+          }
+        },
+        {
+          "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+          "visualRows": [],
+          "choices": ["montre", "bouton", "mouton"],
+          "answer": "mouton",
+          "correctFeedback": "Oui, tu as lu le mot « mouton ».",
+          "retryFeedback": "Cherche les lettres qui vont par deux. Dis ensuite chaque mot.",
+          "picture": {
+            "art": "games/sl-mouton",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-49f91b23dc"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-a40d5f66a3"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-2-deux-lettres-un-son-clip-b310bb5d79"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-49f91b23dc"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-8315f78e7f"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-2-deux-lettres-un-son-clip-b310bb5d79"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-sons-2-deux-lettres-un-son-clip-f2be034678"
+    }
+  }
+}

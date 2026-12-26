@@ -263,6 +263,26 @@
     "petits-pas--shared--9b2336d492259b2d.zip": {
       "sha256": "9b2336d492259b2df38aef3865dba5a50b5b2354114be4714ed8f14399cafc4f",
       "size": 1416732
+    },
+    "petits-pas--sons-1-le-premier-son--bc001eef8de5a6de.zip": {
+      "sha256": "bc001eef8de5a6dec1b85969864a2bbb700ebb202de7f96aa47c328158c96e5c",
+      "size": 1513968
+    },
+    "petits-pas--sons-2-deux-lettres-un-son--05fba84f0b7e4fc9.zip": {
+      "sha256": "05fba84f0b7e4fc92b484a1963df1145149961e6330f953f4d1d51124db9ba81",
+      "size": 1869758
+    },
+    "petits-pas--sons-3-les-sons-qui-se-ressemblent--27e177b7cdc411fe.zip": {
+      "sha256": "27e177b7cdc411feaedac91c4c13ec02c7ea35a7a49c51de55b808f62122601f",
+      "size": 1824168
+    },
+    "petits-pas--sons-4-un-son-plusieurs-ecritures--08f2b949dcf638d6.zip": {
+      "sha256": "08f2b949dcf638d68cc21c0a0c26179419ad39a9fc901a94c9f7ba3b17d62d5a",
+      "size": 2641660
+    },
+    "petits-pas--sons-5-les-petits-mots--950da0eeb248b9d1.zip": {
+      "sha256": "950da0eeb248b9d119dcbf43778ba53fa4ed8111be117d4677cb97241720eabf",
+      "size": 4619630
     }
   },
   "release": "recordings"

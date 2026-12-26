@@ -1,0 +1,1346 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "sons-4-un-son-plusieurs-ecritures",
+  "revision": 1,
+  "year": "P2",
+  "type": "tap-to-choose",
+  "title": "Les sons 4 : un son, plusieurs écritures",
+  "objective": "Entendre un son, le retrouver dans des mots, choisir sa bonne écriture et lire des mots.",
+  "instructions": "Retiens « moto », « vélo », « café » et « bébé ». Comme dans « bateau », la fin s’écrit souvent e, a, u. Après « vous », la fin est e, z. Après « pour », « va » ou « veut », c’est e, r.",
+  "workedExample": "Exemple : « chaussure ». Au début, on écrit c, h, puis a, u.",
+  "completionMessage": "Bravo, tu as choisi des écritures pour des sons.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 11,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["sounds-letters"]
+    }
+  ],
+  "story": {
+    "intro": "L’escargot aime les mots. Choisis avec lui la bonne écriture.",
+    "ending": "Tu as choisi des écritures avec l’escargot."
+  },
+  "questions": [
+    {
+      "prompt": "Quel mot finit comme « gâteau » ?",
+      "visualRows": [],
+      "choices": ["bureau", "genou", "sapin"],
+      "answer": "bureau",
+      "correctFeedback": "Oui, « bureau » finit comme « gâteau ».",
+      "retryFeedback": "Écoute bien la fin des trois mots. Compare avec « gâteau ».",
+      "variations": [
+        {
+          "prompt": "Quel mot finit comme « gâteau » ?",
+          "visualRows": [],
+          "choices": ["ballon", "piano", "hibou"],
+          "answer": "piano",
+          "correctFeedback": "Oui, « piano » finit comme « gâteau ».",
+          "retryFeedback": "Écoute bien la fin des trois mots. Compare avec « gâteau ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-edce9d5092"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-77764b7b50"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-cd3791b617"
+            },
+            "choice-1": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-371be57697"
+            },
+            "choice-2": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-1d78e018e4"
+            },
+            "choice-3": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-45e24a004e"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot finit comme « gâteau » ?",
+          "visualRows": [],
+          "choices": ["rideau", "radis", "cheveu"],
+          "answer": "rideau",
+          "correctFeedback": "Oui, « rideau » finit comme « gâteau ».",
+          "retryFeedback": "Écoute bien la fin des trois mots. Compare avec « gâteau ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-edce9d5092"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a24fa44caa"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-cd3791b617"
+            },
+            "choice-1": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-b6584c5bc4"
+            },
+            "choice-2": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-5929fdac51"
+            },
+            "choice-3": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-684c1150bf"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot finit comme « gâteau » ?",
+          "visualRows": [],
+          "choices": ["pyjama", "stylo", "bijou"],
+          "answer": "stylo",
+          "correctFeedback": "Oui, « stylo » finit comme « gâteau ».",
+          "retryFeedback": "Écoute bien la fin des trois mots. Compare avec « gâteau ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-edce9d5092"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7ba22ffd70"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-cd3791b617"
+            },
+            "choice-1": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-1d8b316f77"
+            },
+            "choice-2": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-c9c24ee44d"
+            },
+            "choice-3": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7e04f4777d"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot finit comme « gâteau » ?",
+          "visualRows": [],
+          "choices": ["numéro", "menton", "cinéma"],
+          "answer": "numéro",
+          "correctFeedback": "Oui, « numéro » finit comme « gâteau ».",
+          "retryFeedback": "Écoute bien la fin des trois mots. Compare avec « gâteau ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-edce9d5092"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-6007a27201"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-cd3791b617"
+            },
+            "choice-1": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-d6a52369c6"
+            },
+            "choice-2": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7b9b3712ef"
+            },
+            "choice-3": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-e38136c9c5"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-edce9d5092"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-8a91109e39"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-cd3791b617"
+        },
+        "choice-1": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-210760fba8"
+        },
+        "choice-2": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-781be99880"
+        },
+        "choice-3": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-69afdbd000"
+        }
+      }
+    },
+    {
+      "prompt": "Il manque la fin du mot de l’image. Comment l’écrire ?",
+      "visualRows": ["chât___"],
+      "choices": ["o", "au", "eau"],
+      "answer": "eau",
+      "correctFeedback": "Oui, « château » finit par les lettres e, a, u.",
+      "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
+      "picture": {
+        "art": "games/sl-chateau",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Il manque la fin du mot de l’image. Comment l’écrire ?",
+          "visualRows": ["mot___"],
+          "choices": ["eau", "o", "au"],
+          "answer": "o",
+          "correctFeedback": "Oui, « moto » finit par la lettre o.",
+          "retryFeedback": "Ce mot est écrit dans la consigne. Rappelle-toi sa fin.",
+          "picture": {
+            "art": "games/pl-moto-1",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-24391433c8"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-6d66cd96d2"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-4a13c943af"
+            }
+          }
+        },
+        {
+          "prompt": "Il manque la fin du mot de l’image. Comment l’écrire ?",
+          "visualRows": ["cout___"],
+          "choices": ["o", "au", "eau"],
+          "answer": "eau",
+          "correctFeedback": "Oui, « couteau » finit par les lettres e, a, u.",
+          "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
+          "picture": {
+            "art": "games/sl-couteau",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-24391433c8"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-27a85383de"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+            }
+          }
+        },
+        {
+          "prompt": "Il manque la fin du mot de l’image. Comment l’écrire ?",
+          "visualRows": ["vél___"],
+          "choices": ["eau", "o", "au"],
+          "answer": "o",
+          "correctFeedback": "Oui, « vélo » finit par la lettre o.",
+          "retryFeedback": "Ce mot est écrit dans la consigne. Rappelle-toi sa fin.",
+          "picture": {
+            "art": "games/cj-velo",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-24391433c8"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-4400eb2441"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-4a13c943af"
+            }
+          }
+        },
+        {
+          "prompt": "Il manque la fin du mot de l’image. Comment l’écrire ?",
+          "visualRows": ["chap___"],
+          "choices": ["o", "au", "eau"],
+          "answer": "eau",
+          "correctFeedback": "Oui, « chapeau » finit par les lettres e, a, u.",
+          "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
+          "picture": {
+            "art": "games/sl-chapeau",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-24391433c8"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-440bb2edf2"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-24391433c8"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-50d3ee230c"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+        }
+      }
+    },
+    {
+      "prompt": "Dans quel mot entends-tu le même son qu’à la fin de « gâteau » ?",
+      "visualRows": [],
+      "choices": ["peau", "pou", "pas"],
+      "answer": "peau",
+      "correctFeedback": "Oui, dans « peau », tu entends la fin de « gâteau ».",
+      "retryFeedback": "Dis chaque mot tout bas. Attention : les lettres o, u ensemble font un autre son.",
+      "variations": [
+        {
+          "prompt": "Dans quel mot entends-tu le même son qu’à la fin de « gâteau » ?",
+          "visualRows": [],
+          "choices": ["chat", "chou", "chaud"],
+          "answer": "chaud",
+          "correctFeedback": "Oui, dans « chaud », tu entends la fin de « gâteau ».",
+          "retryFeedback": "Dis chaque mot tout bas. Attention : les lettres o, u ensemble font un autre son.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-46ee51a01f"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9e4996d6ea"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-26801b116e"
+            }
+          }
+        },
+        {
+          "prompt": "Dans quel mot entends-tu le même son qu’à la fin de « gâteau » ?",
+          "visualRows": [],
+          "choices": ["taupe", "tape", "toupie"],
+          "answer": "taupe",
+          "correctFeedback": "Oui, dans « taupe », tu entends la fin de « gâteau ».",
+          "retryFeedback": "Dis chaque mot tout bas. Attention : les lettres o, u ensemble font un autre son.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-46ee51a01f"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a44cba32ba"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-26801b116e"
+            }
+          }
+        },
+        {
+          "prompt": "Dans quel mot entends-tu le même son qu’à la fin de « gâteau » ?",
+          "visualRows": [],
+          "choices": ["rage", "roue", "rose"],
+          "answer": "rose",
+          "correctFeedback": "Oui, dans « rose », tu entends la fin de « gâteau ».",
+          "retryFeedback": "Dis chaque mot tout bas. Attention : les lettres o, u ensemble font un autre son.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-46ee51a01f"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-ed43702df7"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-26801b116e"
+            }
+          }
+        },
+        {
+          "prompt": "Dans quel mot entends-tu le même son qu’à la fin de « gâteau » ?",
+          "visualRows": [],
+          "choices": ["dos", "doux", "dame"],
+          "answer": "dos",
+          "correctFeedback": "Oui, dans « dos », tu entends la fin de « gâteau ».",
+          "retryFeedback": "Dis chaque mot tout bas. Attention : les lettres o, u ensemble font un autre son.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-46ee51a01f"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9e2795cb56"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-26801b116e"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-46ee51a01f"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-ccc5dc29ac"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-26801b116e"
+        }
+      }
+    },
+    {
+      "prompt": "Nora coupe le … pour la fête. Quel mot est bien écrit ?",
+      "visualRows": [],
+      "choices": ["gâto", "gâteau", "gâtau"],
+      "answer": "gâteau",
+      "correctFeedback": "Oui, tu as choisi le mot « gâteau », bien écrit.",
+      "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
+      "variations": [
+        {
+          "prompt": "Dans le parc, Sam roule à … . Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["vélo", "véleau", "vélau"],
+          "answer": "vélo",
+          "correctFeedback": "Oui, tu as choisi le mot « vélo », bien écrit.",
+          "retryFeedback": "Ce mot est écrit dans la consigne. Rappelle-toi sa fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-1cdb4d2881"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-13d68f13d2"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-4a13c943af"
+            }
+          }
+        },
+        {
+          "prompt": "Papa pose les verres sur le … . Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["plato", "plateau", "platau"],
+          "answer": "plateau",
+          "correctFeedback": "Oui, tu as choisi le mot « plateau », bien écrit.",
+          "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-43d87de622"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-efed0fc051"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+            }
+          }
+        },
+        {
+          "prompt": "Papa tape sur le clou avec un … . Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["marteau", "marto", "martau"],
+          "answer": "marteau",
+          "correctFeedback": "Oui, tu as choisi le mot « marteau », bien écrit.",
+          "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3e4c8d95d8"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-31066d8536"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+            }
+          }
+        },
+        {
+          "prompt": "Mamy met un casque pour rouler à … . Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["moteau", "moto", "motau"],
+          "answer": "moto",
+          "correctFeedback": "Oui, tu as choisi le mot « moto », bien écrit.",
+          "retryFeedback": "Ce mot est écrit dans la consigne. Rappelle-toi sa fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-ec3438e5e0"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-8ace8604f9"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-4a13c943af"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-0d363f51c6"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-83937571fc"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+        }
+      }
+    },
+    {
+      "prompt": "Dans quel mot faut-il écrire les lettres a, u ?",
+      "visualRows": [],
+      "choices": ["bat___", "ép___le", "mant___"],
+      "answer": "ép___le",
+      "correctFeedback": "Oui, tu as trouvé le mot « épaule ».",
+      "retryFeedback": "Regarde où est le trou. Les lettres a, u sont rarement à la fin.",
+      "variations": [
+        {
+          "prompt": "Dans quel mot faut-il écrire les lettres a, u ?",
+          "visualRows": [],
+          "choices": ["rid___", "berc___", "s___cisse"],
+          "answer": "s___cisse",
+          "correctFeedback": "Oui, tu as trouvé le mot « saucisse ».",
+          "retryFeedback": "Regarde où est le trou. Les lettres a, u sont rarement à la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3a8f2ac0c0"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-f4f2b20619"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-38e319b3d5"
+            }
+          }
+        },
+        {
+          "prompt": "Dans quel mot faut-il écrire les lettres a, u ?",
+          "visualRows": [],
+          "choices": ["tabl___", "g___che", "pinc___"],
+          "answer": "g___che",
+          "correctFeedback": "Oui, tu as trouvé le mot « gauche ».",
+          "retryFeedback": "Regarde où est le trou. Les lettres a, u sont rarement à la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3a8f2ac0c0"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-fe328f9cfc"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-38e319b3d5"
+            }
+          }
+        },
+        {
+          "prompt": "Dans quel mot faut-il écrire les lettres a, u ?",
+          "visualRows": [],
+          "choices": ["poir___", "ann___", "f___te"],
+          "answer": "f___te",
+          "correctFeedback": "Oui, tu as trouvé le mot « faute ».",
+          "retryFeedback": "Regarde où est le trou. Les lettres a, u sont rarement à la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3a8f2ac0c0"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-323673ed77"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-38e319b3d5"
+            }
+          }
+        },
+        {
+          "prompt": "Dans quel mot faut-il écrire les lettres a, u ?",
+          "visualRows": [],
+          "choices": ["mus___", "___tre", "ram___"],
+          "answer": "___tre",
+          "correctFeedback": "Oui, tu as trouvé le mot « autre ».",
+          "retryFeedback": "Regarde où est le trou. Les lettres a, u sont rarement à la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3a8f2ac0c0"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-cdb939ec10"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-38e319b3d5"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3a8f2ac0c0"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-cf66b38d6f"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-38e319b3d5"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot finit comme « café » ?",
+      "visualRows": [],
+      "choices": ["canard", "tapis", "canapé"],
+      "answer": "canapé",
+      "correctFeedback": "Oui, « canapé » finit comme « café ».",
+      "retryFeedback": "Écoute bien la fin des trois mots. Compare avec « café ».",
+      "variations": [
+        {
+          "prompt": "Quel mot finit comme « café » ?",
+          "visualRows": [],
+          "choices": ["thé", "table", "tulipe"],
+          "answer": "thé",
+          "correctFeedback": "Oui, « thé » finit comme « café ».",
+          "retryFeedback": "Écoute bien la fin des trois mots. Compare avec « café ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7cf761c23f"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-f1ca7710dc"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a8c41109c4"
+            },
+            "choice-1": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-da45b8e2d4"
+            },
+            "choice-2": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-0d4fc4a78d"
+            },
+            "choice-3": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-d90255fdc2"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot finit comme « café » ?",
+          "visualRows": [],
+          "choices": ["bol", "bleu", "blé"],
+          "answer": "blé",
+          "correctFeedback": "Oui, « blé » finit comme « café ».",
+          "retryFeedback": "Écoute bien la fin des trois mots. Compare avec « café ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7cf761c23f"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-370767108e"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a8c41109c4"
+            },
+            "choice-1": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-cd8b78cd37"
+            },
+            "choice-2": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-50ab0299c6"
+            },
+            "choice-3": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-c7d73e92c2"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot finit comme « café » ?",
+          "visualRows": [],
+          "choices": ["côté", "coton", "copain"],
+          "answer": "côté",
+          "correctFeedback": "Oui, « côté » finit comme « café ».",
+          "retryFeedback": "Écoute bien la fin des trois mots. Compare avec « café ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7cf761c23f"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-cf794c1d57"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a8c41109c4"
+            },
+            "choice-1": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-b1f32dc66d"
+            },
+            "choice-2": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-8db5e961ad"
+            },
+            "choice-3": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-96f9151f5a"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot finit comme « café » ?",
+          "visualRows": [],
+          "choices": ["marteau", "mardi", "marché"],
+          "answer": "marché",
+          "correctFeedback": "Oui, « marché » finit comme « café ».",
+          "retryFeedback": "Écoute bien la fin des trois mots. Compare avec « café ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7cf761c23f"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-eac7b1e8af"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a8c41109c4"
+            },
+            "choice-1": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-ff60b5146b"
+            },
+            "choice-2": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-41559c72e9"
+            },
+            "choice-3": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-4b83139def"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7cf761c23f"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-5431703c2a"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a8c41109c4"
+        },
+        "choice-1": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-cacf82d532"
+        },
+        "choice-2": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3031e08ef5"
+        },
+        "choice-3": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9814cbddc8"
+        }
+      }
+    },
+    {
+      "prompt": "Il manque la fin du mot de l’image. Comment l’écrire ?",
+      "visualRows": ["béb___"],
+      "choices": ["é", "er", "ez"],
+      "answer": "é",
+      "correctFeedback": "Oui, « bébé » finit par é, e accent aigu.",
+      "retryFeedback": "Ce mot est écrit dans la consigne. Rappelle-toi sa fin.",
+      "picture": {
+        "art": "games/sl-bebe",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Après « pour », il manque la fin du mot de l’image. Comment l’écrire ?",
+          "visualRows": ["pour nag___"],
+          "choices": ["é", "er", "ez"],
+          "answer": "er",
+          "correctFeedback": "Oui, « nager » finit par les lettres e, r.",
+          "retryFeedback": "Regarde le petit mot « pour ». Quelle fin va avec lui ?",
+          "picture": {
+            "art": "games/cj-piscine",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-19696e33ed"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-fd2abea2d8"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-4bfb1cc129"
+            }
+          }
+        },
+        {
+          "prompt": "Il manque la fin du mot de l’image. Comment l’écrire ?",
+          "visualRows": ["caf___"],
+          "choices": ["er", "é", "ez"],
+          "answer": "é",
+          "correctFeedback": "Oui, « café » finit par é, e accent aigu.",
+          "retryFeedback": "Ce mot est écrit dans la consigne. Rappelle-toi sa fin.",
+          "picture": {
+            "art": "games/sl-cafe",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-24391433c8"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-fd157e9f12"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-4a13c943af"
+            }
+          }
+        },
+        {
+          "prompt": "Après « pour », il manque la fin du mot de l’image. Comment l’écrire ?",
+          "visualRows": ["pour chant___"],
+          "choices": ["er", "é", "ez"],
+          "answer": "er",
+          "correctFeedback": "Oui, « chanter » finit par les lettres e, r.",
+          "retryFeedback": "Regarde le petit mot « pour ». Quelle fin va avec lui ?",
+          "picture": {
+            "art": "games/cj-fille-garcon-chantent",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-19696e33ed"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3b7df53ca0"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-4bfb1cc129"
+            }
+          }
+        },
+        {
+          "prompt": "Après « pour », il manque la fin du mot de l’image. Comment l’écrire ?",
+          "visualRows": ["pour dans___"],
+          "choices": ["er", "é", "ez"],
+          "answer": "er",
+          "correctFeedback": "Oui, « danser » finit par les lettres e, r.",
+          "retryFeedback": "Regarde le petit mot « pour ». Quelle fin va avec lui ?",
+          "picture": {
+            "art": "games/cj-fille-garcon-dansent",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-19696e33ed"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-ca2f6e0170"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-4bfb1cc129"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-24391433c8"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-211ae9ba46"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-4a13c943af"
+        }
+      }
+    },
+    {
+      "prompt": "Vous … des feuilles. Quel mot est bien écrit ?",
+      "visualRows": [],
+      "choices": ["ramasser", "ramassez", "ramassé"],
+      "answer": "ramassez",
+      "correctFeedback": "Oui, après « vous », tu as choisi le mot « ramassez ».",
+      "retryFeedback": "Regarde le petit mot juste avant le blanc. Quelle fin va avec lui ?",
+      "variations": [
+        {
+          "prompt": "Vous … dans la cour. Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["jouer", "joué", "jouez"],
+          "answer": "jouez",
+          "correctFeedback": "Oui, après « vous », tu as choisi le mot « jouez ».",
+          "retryFeedback": "Regarde le petit mot juste avant le blanc. Quelle fin va avec lui ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-fddaa86a1d"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-f9c5b5694d"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-36cab115cf"
+            }
+          }
+        },
+        {
+          "prompt": "Vous … un gros chat. Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["dessiner", "dessiné", "dessinez"],
+          "answer": "dessinez",
+          "correctFeedback": "Oui, après « vous », tu as choisi le mot « dessinez ».",
+          "retryFeedback": "Regarde le petit mot juste avant le blanc. Quelle fin va avec lui ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-13d72886e3"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-f60edf0bba"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-36cab115cf"
+            }
+          }
+        },
+        {
+          "prompt": "Vous … à la corde. Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["sauter", "sautez", "sauté"],
+          "answer": "sautez",
+          "correctFeedback": "Oui, après « vous », tu as choisi le mot « sautez ».",
+          "retryFeedback": "Regarde le petit mot juste avant le blanc. Quelle fin va avec lui ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-2c6a9ee24d"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-5dd522339b"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-36cab115cf"
+            }
+          }
+        },
+        {
+          "prompt": "Vous … une pomme. Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["manger", "mangez", "mangé"],
+          "answer": "mangez",
+          "correctFeedback": "Oui, après « vous », tu as choisi le mot « mangez ».",
+          "retryFeedback": "Regarde le petit mot juste avant le blanc. Quelle fin va avec lui ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-c5dc11e60b"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a81a5c4e50"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-36cab115cf"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-e251ae12a8"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-0993b54044"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-36cab115cf"
+        }
+      }
+    },
+    {
+      "prompt": "Léa va … au parc. Quel mot est bien écrit ?",
+      "visualRows": [],
+      "choices": ["marchez", "marché", "marcher"],
+      "answer": "marcher",
+      "correctFeedback": "Oui, après « va », tu as choisi le mot « marcher ».",
+      "retryFeedback": "Après « va », on met la même fin qu’après « pour ». Laquelle ?",
+      "variations": [
+        {
+          "prompt": "Nora met ses bottes pour … sur la neige. Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["skier", "skiez", "skié"],
+          "answer": "skier",
+          "correctFeedback": "Oui, après « pour », tu as choisi le mot « skier ».",
+          "retryFeedback": "Regarde le mot « pour » avant le blanc. Quelle fin demande-t-il ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-c6b97a131c"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-1f7dd65082"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a43bb8124c"
+            }
+          }
+        },
+        {
+          "prompt": "Papa va … le repas. Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["préparer", "préparez", "préparé"],
+          "answer": "préparer",
+          "correctFeedback": "Oui, après « va », tu as choisi le mot « préparer ».",
+          "retryFeedback": "Après « va », on met la même fin qu’après « pour ». Laquelle ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a2d3825690"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-8ab46045f6"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7cdb3971e0"
+            }
+          }
+        },
+        {
+          "prompt": "Sam met son maillot pour … dans l’eau. Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["plongez", "plongé", "plonger"],
+          "answer": "plonger",
+          "correctFeedback": "Oui, après « pour », tu as choisi le mot « plonger ».",
+          "retryFeedback": "Regarde le mot « pour » avant le blanc. Quelle fin demande-t-il ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-82b0e07982"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-dca4c162d1"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a43bb8124c"
+            }
+          }
+        },
+        {
+          "prompt": "Tom veut … sa chambre. Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["rangez", "rangé", "ranger"],
+          "answer": "ranger",
+          "correctFeedback": "Oui, après « veut », tu as choisi le mot « ranger ».",
+          "retryFeedback": "Après « veut », on met la même fin qu’après « pour ». Laquelle ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-78a5a081e2"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-f7bdc6925d"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-199a4be0d9"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-cd5c4bdef2"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-b9f4892849"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7cdb3971e0"
+        }
+      }
+    },
+    {
+      "prompt": "Tu prends la clé pour … la porte. Quel mot est bien écrit ?",
+      "visualRows": [],
+      "choices": ["fermer", "fermez", "fermé"],
+      "answer": "fermer",
+      "correctFeedback": "Oui, après « pour », tu as choisi le mot « fermer ».",
+      "retryFeedback": "Regarde le mot juste avant le blanc. Puis choisis la fin qui va avec lui.",
+      "variations": [
+        {
+          "prompt": "Les amis, vous … bien la maitresse. Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["écouter", "écoutez", "écouté"],
+          "answer": "écoutez",
+          "correctFeedback": "Oui, après « vous », tu as choisi le mot « écoutez ».",
+          "retryFeedback": "Regarde le mot juste avant le blanc. Puis choisis la fin qui va avec lui.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-09a523500f"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-057446dfed"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3e6a2918c0"
+            }
+          }
+        },
+        {
+          "prompt": "Tom prend ses crayons pour … le dessin. Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["colorier", "coloriez", "colorié"],
+          "answer": "colorier",
+          "correctFeedback": "Oui, après « pour », tu as choisi le mot « colorier ».",
+          "retryFeedback": "Regarde le mot juste avant le blanc. Puis choisis la fin qui va avec lui.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-bcdd95ac82"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3863ae3946"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3e6a2918c0"
+            }
+          }
+        },
+        {
+          "prompt": "Avant le repas, vous … les tomates. Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["laver", "lavez", "lavé"],
+          "answer": "lavez",
+          "correctFeedback": "Oui, après « vous », tu as choisi le mot « lavez ».",
+          "retryFeedback": "Regarde le mot juste avant le blanc. Puis choisis la fin qui va avec lui.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-009a0b9d4a"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a125ae5216"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3e6a2918c0"
+            }
+          }
+        },
+        {
+          "prompt": "Vous … vite l’escalier. Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["monter", "montez", "monté"],
+          "answer": "montez",
+          "correctFeedback": "Oui, après « vous », tu as choisi le mot « montez ».",
+          "retryFeedback": "Regarde le mot juste avant le blanc. Puis choisis la fin qui va avec lui.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-825bc42648"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-886cd51cdf"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3e6a2918c0"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a80c2f0136"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-685d72b2a5"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3e6a2918c0"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot dit ce que montre l’image ?",
+      "visualRows": [],
+      "choices": ["drap", "crapaud", "drapeau"],
+      "answer": "drapeau",
+      "correctFeedback": "Oui, tu as lu le mot « drapeau ».",
+      "retryFeedback": "Lis chaque mot jusqu’au bout, lettre après lettre. Puis regarde l’image.",
+      "picture": {
+        "art": "games/sl-drapeau",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Quel mot dit ce que montre l’image ?",
+          "visualRows": [],
+          "choices": ["sac", "seau", "sou"],
+          "answer": "seau",
+          "correctFeedback": "Oui, tu as lu le mot « seau ».",
+          "retryFeedback": "Lis chaque mot jusqu’au bout, lettre après lettre. Puis regarde l’image.",
+          "picture": {
+            "art": "games/sl-seau",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7a4152446a"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-fbcdd5edd7"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-f36b9902d4"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot dit ce que montre l’image ?",
+          "visualRows": [],
+          "choices": ["fumée", "fusée", "fuseau"],
+          "answer": "fusée",
+          "correctFeedback": "Oui, tu as lu le mot « fusée ».",
+          "retryFeedback": "Lis chaque mot jusqu’au bout, lettre après lettre. Puis regarde l’image.",
+          "picture": {
+            "art": "games/sl-fusee",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7a4152446a"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-8966a5f01c"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-f36b9902d4"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot dit ce que montre l’image ?",
+          "visualRows": [],
+          "choices": ["rabot", "robe", "robot"],
+          "answer": "robot",
+          "correctFeedback": "Oui, tu as lu le mot « robot ».",
+          "retryFeedback": "Lis chaque mot jusqu’au bout, lettre après lettre. Puis regarde l’image.",
+          "picture": {
+            "art": "games/sl-robot",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7a4152446a"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-b28e435f55"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-f36b9902d4"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot dit ce que montre l’image ?",
+          "visualRows": [],
+          "choices": ["cadre", "cacao", "cadeau"],
+          "answer": "cadeau",
+          "correctFeedback": "Oui, tu as lu le mot « cadeau ».",
+          "retryFeedback": "Lis chaque mot jusqu’au bout, lettre après lettre. Puis regarde l’image.",
+          "picture": {
+            "art": "games/sl-cadeau",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7a4152446a"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-a72222d28d"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-f36b9902d4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7a4152446a"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-0c22910e9f"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-f36b9902d4"
+        }
+      }
+    },
+    {
+      "prompt": "Un … est un petit mouton. Quel mot est bien écrit ?",
+      "visualRows": [],
+      "choices": ["agneau", "agno", "agnau"],
+      "answer": "agneau",
+      "correctFeedback": "Oui, tu as choisi le mot « agneau », bien écrit.",
+      "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
+      "variations": [
+        {
+          "prompt": "Un … chante dans l’arbre. Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["oiseau", "oiso", "oisau"],
+          "answer": "oiseau",
+          "correctFeedback": "Oui, tu as choisi le mot « oiseau », bien écrit.",
+          "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-3067cd2362"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-1f236accf9"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+            }
+          }
+        },
+        {
+          "prompt": "Les canards nagent sur le … . Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["ruisso", "ruisseau", "ruissau"],
+          "answer": "ruisseau",
+          "correctFeedback": "Oui, tu as choisi le mot « ruisseau », bien écrit.",
+          "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-7c9d10fae6"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-6a971a97ea"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+            }
+          }
+        },
+        {
+          "prompt": "Tom construit un … avec du bois. Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["radau", "rado", "radeau"],
+          "answer": "radeau",
+          "correctFeedback": "Oui, tu as choisi le mot « radeau », bien écrit.",
+          "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-d988e3dd4c"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-91301ab0a6"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+            }
+          }
+        },
+        {
+          "prompt": "Dehors, Nora fait rouler son … . Quel mot est bien écrit ?",
+          "visualRows": [],
+          "choices": ["cerceau", "cerco", "cercau"],
+          "answer": "cerceau",
+          "correctFeedback": "Oui, tu as choisi le mot « cerceau », bien écrit.",
+          "retryFeedback": "C’est la fin du mot. Pense à la fin de « bateau » dans la consigne.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-c50e95de26"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-5188772c3c"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-16f5366128"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-af82441c96"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-9648f26472"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-sons-4-un-son-plusieurs-ecritures-clip-678b11945b"
+    }
+  }
+}

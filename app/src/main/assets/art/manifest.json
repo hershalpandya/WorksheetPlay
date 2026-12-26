@@ -8844,6 +8844,343 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "623c199adbe5f601621211d92bde72794204ab30c650cef898881296bf4640a5"
   },
+  "games/sl-balai.webp": {
+    "prompt": "OpenMoji 1F9F9 (balai), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F9F9.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F9F9",
+    "sha256": "10f3e66614f7dc3a9b4b1c932014723e8090ee0040620f370ab98dfd29d5e8c9"
+  },
+  "games/sl-bebe.webp": {
+    "prompt": "OpenMoji 1F476 (bébé), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F476.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F476",
+    "sha256": "ffb08dc312f71e9b284755242b14f4888d347ef369cf7e2bd263ef9090f0f612"
+  },
+  "games/sl-biberon.webp": {
+    "prompt": "OpenMoji 1F37C (biberon), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F37C.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F37C",
+    "sha256": "12a981d7a1dd2744648929390f9b5548ac49465bd30e303fdbbe66550ff4767c"
+  },
+  "games/sl-bougie.webp": {
+    "prompt": "OpenMoji 1F56F (bougie), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F56F.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F56F",
+    "sha256": "b20c48cb2b94d198c75c0e774fc4f2b52a71a6c7b6f83c2cd20b166e38af8ea3"
+  },
+  "games/sl-bus.webp": {
+    "prompt": "OpenMoji 1F68D (bus), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F68D.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F68D",
+    "sha256": "ac6550d3f8e662a59a18d3cc70ee5fd439a28922a991756ca109af50146651d3"
+  },
+  "games/sl-cadeau.webp": {
+    "prompt": "OpenMoji 1F381 (cadeau), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F381.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F381",
+    "sha256": "78064f561946c1c147a7bb75e996bcc99fe25f924967669cb33f8706bcf3c2ba"
+  },
+  "games/sl-cafe.webp": {
+    "prompt": "OpenMoji 2615 (café), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/2615.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "2615",
+    "sha256": "651e700b5351790c100e23a84692d2ae342dcf96efbd689348ddefcaa35cc1f6"
+  },
+  "games/sl-chapeau.webp": {
+    "prompt": "OpenMoji 1F452 (chapeau), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F452.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F452",
+    "sha256": "92067de03e2bd67a70ecd00b0ccf946e4a9349fceb533678ab3159e294202c84"
+  },
+  "games/sl-chateau.webp": {
+    "prompt": "OpenMoji 1F3F0 (château), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F3F0.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F3F0",
+    "sha256": "62bd8f2dc37be8334cbc61af5073a86d3fe08f883366ef191b856afd8f98b05b"
+  },
+  "games/sl-cochon.webp": {
+    "prompt": "OpenMoji 1F416 (cochon), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F416.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F416",
+    "sha256": "5d6912637fb6113a1cf35978b9121f4c40e3830e3cfd50fdf1bfdbcc8b8bcb1b"
+  },
+  "games/sl-couteau.webp": {
+    "prompt": "OpenMoji 1F52A (couteau), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F52A.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F52A",
+    "sha256": "6bf27d10322d153915d9a140739e014133c73253f49606eb082a4232777cd5d7"
+  },
+  "games/sl-dauphin.webp": {
+    "prompt": "OpenMoji 1F42C (dauphin), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F42C.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F42C",
+    "sha256": "3e5f63a4a21505c70b83ee4fdd2f039ff0a07115d98b3391ec9470f5c49ffeee"
+  },
+  "games/sl-de.webp": {
+    "prompt": "OpenMoji 1F3B2 (dé), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F3B2.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F3B2",
+    "sha256": "35c95da52f0d0f713d03d4e8ef77e2d3bf495f2528ba5a536290eff52224dfb4"
+  },
+  "games/sl-dent.webp": {
+    "prompt": "OpenMoji 1F9B7 (dent), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F9B7.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F9B7",
+    "sha256": "24dc7c5acea12a834dea042009cb7f892b2afaf6251c57330723f40e3f30bd97"
+  },
+  "games/sl-dinosaure.webp": {
+    "prompt": "OpenMoji 1F995 (dinosaure), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F995.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F995",
+    "sha256": "9b42b3dfc80e69cdb76542600c873cf23405f45627367ad291a742d4f691736e"
+  },
+  "games/sl-douche.webp": {
+    "prompt": "OpenMoji 1F6BF (douche), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F6BF.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F6BF",
+    "sha256": "867640ec720e56291174eaeb4f9868719db55911fb6b5d9b66ccc9a6b7fe192d"
+  },
+  "games/sl-dragon.webp": {
+    "prompt": "OpenMoji 1F409 (dragon), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F409.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F409",
+    "sha256": "5fcb2d7f3107be410b1d52bb4eaed3253bc5a963ad993880c4983c15bfc8875d"
+  },
+  "games/sl-drapeau.webp": {
+    "prompt": "OpenMoji 1F6A9 (drapeau), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F6A9.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F6A9",
+    "sha256": "239dddc897cc64f6ccab591c1be5eba3395cf5fdc222756e5530cdcdb212fcb5"
+  },
+  "games/sl-elephant.webp": {
+    "prompt": "OpenMoji 1F418 (éléphant), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F418.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F418",
+    "sha256": "b366e0f88905e4e0be487708e238230dbc6cb0497177d49160f720e4cb72547f"
+  },
+  "games/sl-fantome.webp": {
+    "prompt": "OpenMoji 1F47B (fantôme), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F47B.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F47B",
+    "sha256": "f5cd2678373cb19546688f01bd1931c9fe61d01cb84d9f6bb1818faf4d72185b"
+  },
+  "games/sl-fusee.webp": {
+    "prompt": "OpenMoji 1F680 (fusée), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F680.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F680",
+    "sha256": "a344ad6e12a822c633d968f8e290bfc9f2116c47df324815e580a58dc3645a59"
+  },
+  "games/sl-lama.webp": {
+    "prompt": "OpenMoji 1F999 (lama), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F999.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F999",
+    "sha256": "1de2bab9854f6a54fbfab5125d5e3798ed1b4fee5954219a0c24af3d241bbf3f"
+  },
+  "games/sl-licorne.webp": {
+    "prompt": "OpenMoji 1F984 (licorne), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F984.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F984",
+    "sha256": "7f506066eebbebab053700542584fa7938ab8736e2d80fccc9f62e50955e4e43"
+  },
+  "games/sl-lit.webp": {
+    "prompt": "OpenMoji 1F6CF (lit), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F6CF.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F6CF",
+    "sha256": "26748b48c9754e5e4de71f4a55a7bf91725deefffea903a5a589d097228ac662"
+  },
+  "games/sl-lunettes.webp": {
+    "prompt": "OpenMoji 1F453 (lunettes), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F453.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F453",
+    "sha256": "781990c322cfd5ca77b845bac93368ddacf7507a49e5c24547b273633ceafd95"
+  },
+  "games/sl-main.webp": {
+    "prompt": "OpenMoji 270B (main), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/270B.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "270B",
+    "sha256": "bb3dbed679c127b02551827e4b20ba4bdefc247aa33613353d6827abd37bee4a"
+  },
+  "games/sl-micro.webp": {
+    "prompt": "OpenMoji 1F3A4 (micro), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F3A4.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F3A4",
+    "sha256": "54267f8f314964de63f068c9115d1c545d0b5a92caaebb33c9aa071ae0fd7167"
+  },
+  "games/sl-mouche.webp": {
+    "prompt": "OpenMoji 1FAB0 (mouche), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1FAB0.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1FAB0",
+    "sha256": "452fa848941fce09de9cfd1e7c62ad264a4164dc4da961eaa03676c7fd69af9f"
+  },
+  "games/sl-mouton.webp": {
+    "prompt": "OpenMoji 1F411 (mouton), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F411.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F411",
+    "sha256": "71fb622ec358d075c7a9a659d5faf8329f26c9637684662907d659a8c7fe6207"
+  },
+  "games/sl-os.webp": {
+    "prompt": "OpenMoji 1F9B4 (os), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F9B4.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F9B4",
+    "sha256": "bbdf2cef19e2c2f79182b49307e5abd05d18a88db4556166bdb920a147e9e84d"
+  },
+  "games/sl-pain.webp": {
+    "prompt": "OpenMoji 1F35E (pain), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F35E.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F35E",
+    "sha256": "76206b496cb8ee0c709b661db59b3a3890399ab4d1d0e819ec5ade7cecb184c1"
+  },
+  "games/sl-poire.webp": {
+    "prompt": "OpenMoji 1F350 (poire), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F350.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F350",
+    "sha256": "7ddf10235ce903c34a862496245243a2345ca89aa60d0253bee94ec3aaac889f"
+  },
+  "games/sl-robe.webp": {
+    "prompt": "OpenMoji 1F457 (robe), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F457.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F457",
+    "sha256": "64e32df7180e3032c87dcf3c12dbde05c04848a831e90556bb324a93dcb750e2"
+  },
+  "games/sl-robot.webp": {
+    "prompt": "OpenMoji 1F916 (robot), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F916.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F916",
+    "sha256": "47c41efb5349de41a4b229b18a1045c0668de638a68b8f8f40efbb6b336b8a10"
+  },
+  "games/sl-savon.webp": {
+    "prompt": "OpenMoji 1F9FC (savon), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F9FC.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F9FC",
+    "sha256": "7aeb1c331626a1e7b9fc3b777f5691261819821eb87b2631ba229d6887320ac7"
+  },
+  "games/sl-seau.webp": {
+    "prompt": "OpenMoji 1FAA3 (seau), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1FAA3.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1FAA3",
+    "sha256": "fe8523dd863cda5df3fb45806a61d302de88c77301c663695df749e7515e742f"
+  },
+  "games/sl-soleil.webp": {
+    "prompt": "OpenMoji 2600 (soleil), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/2600.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "2600",
+    "sha256": "1adf183c56c070e3f129abbe7b5aadc1e45661e7c487a26fe6e419ae7a6de9c2"
+  },
+  "games/sl-valise.webp": {
+    "prompt": "OpenMoji 1F9F3 (valise), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F9F3.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F9F3",
+    "sha256": "b1e6499e5de8d1db7dcf203719beb3d4fe1fa1c675d193b431561060cc4c24c1"
+  },
+  "games/sl-volcan.webp": {
+    "prompt": "OpenMoji 1F30B (volcan), cropped and scaled in code, no Gemini",
+    "model": "OpenMoji 17.0.0 colour set (CC BY-SA 4.0), composed in code",
+    "source": "https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F30B.svg",
+    "licence": "CC BY-SA 4.0",
+    "codepoint": "1F30B",
+    "sha256": "cd25ed2efb5f39b879bf267e9e04f73aa271bfd4eddc389476bd31026239f22c"
+  },
+  "games/sons-1-le-premier-son.webp": {
+    "prompt": "A picture for a children's learning game card: a small cute clay snail listening carefully, a little hand cupped beside its head, next to one large clay ear in peach. Three small smooth round pebbles, mint, butter yellow and lavender, lie in a row in front, and only the first one is bigger and lifted up. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "2ed05bc8c4488f8e10fd2252c959639ea1c381f3f8452300dda3cb6ebe39b336"
+  },
+  "games/sons-2-deux-lettres-un-son.webp": {
+    "prompt": "A picture for a children's learning game card: two smooth clay puzzle pieces, one mint and one peach, that fit into each other and touch, blank and without any marks. One single butter yellow clay bell hangs above the place where they join. A small cute clay snail looks up at the bell. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "51a1b0ac9da32ab75324c37c98170fbd839014288575e338604d220236b6bf28"
+  },
+  "games/sons-3-les-sons-qui-se-ressemblent.webp": {
+    "prompt": "A picture for a children's learning game card: two clay bells side by side, almost the same shape and the same size, one mint and one lavender, with space between them. A small cute clay snail sits in the middle in front of them and looks from one bell to the other, curious. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "48190beb703f9ce325a2d72b466eb1f02e9bc22fedc43d62c5995005953b5da6"
+  },
+  "games/sons-4-un-son-plusieurs-ecritures.webp": {
+    "prompt": "A picture for a children's learning game card: one butter yellow clay bell at the top, and below it three short ribbons of clay, mint, peach and lavender, fanning out from the bell like three little paths. Each ribbon is a whole separate piece with a soft rounded end, and all three ends lie well inside the picture with wide empty space around them, nothing touches the edges. A small cute clay snail sits on the rounded end of the middle ribbon and looks up at the bell. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "04b4f734d51f59dc35803d5fbe898782ad7652454e9b413f46740291c5be4312"
+  },
+  "games/sons-5-les-petits-mots.webp": {
+    "prompt": "A picture for a children's learning game card: a little clay train seen from the side: one peach engine and three wagons in mint, butter yellow and lavender, all blank and without marks. The middle wagon is a very small one. A small cute clay snail rides on the engine. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "955d49717100fa6d51cfb65668812d005af665b0c653f39afacdab5715207fcc"
+  },
   "games/splitsen-en-optellen-tot-10.webp": {
     "prompt": "A picture for a children's learning game card: colourful blocks split into two small towers. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
