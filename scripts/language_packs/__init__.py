@@ -11,7 +11,7 @@ import difflib
 import re
 import unicodedata
 from collections import Counter
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -161,6 +161,10 @@ class SpeechLanguage:
         wanted, said = self._numbers(expected), self._numbers(heard)
         missing, extra = wanted - said, said - wanted
         return (min(missing), min(extra)) if missing and extra else None
+
+    def same_numbers(self, expected: str, spoken: Iterable[str]) -> bool:
+        """Whether numbers reported one by one are exactly those of the text."""
+        return self._numbers(expected) == self._numbers(" . ".join(spoken))
 
     def foreign_number(self, expected: str, heard: str) -> str | None:
         """A number heard in another locale's words, unless the text writes it that way."""

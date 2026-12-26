@@ -1,0 +1,1766 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "nombres-3-jusqu-a-100",
+  "revision": 1,
+  "year": "P2",
+  "type": "tap-to-choose",
+  "title": "Les nombres 3 : jusqu’à 100",
+  "objective": "Comparer, ranger et placer les nombres jusqu’à 100.",
+  "instructions": "Une barre vaut 1 dizaine, c’est 10. Un petit cube vaut 1 unité. Regarde d’abord les dizaines, puis les unités. Touche la bonne réponse.",
+  "workedExample": "Exemple : 1 barre et 8 cubes, c’est 1 dizaine et 8 unités. On écrit 18.",
+  "completionMessage": "Bravo, tu as comparé, rangé et placé des nombres jusqu’à 100.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 11,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["numbers"]
+    }
+  ],
+  "story": {
+    "intro": "L’escargot veut ranger des nombres jusqu’à 100. Aide-le avec les dizaines.",
+    "ending": "L’escargot a comparé et rangé les nombres avec toi."
+  },
+  "questions": [
+    {
+      "prompt": "Les blocs montrent un nombre. Est-il plus petit ou plus grand que 61 ?",
+      "visualRows": [],
+      "choices": [
+        "plus grand que 61",
+        "plus petit que 61",
+        "c’est le même nombre"
+      ],
+      "answer": "plus petit que 61",
+      "correctFeedback": "Oui, 53 est plus petit que 61. Tu as comparé les dizaines.",
+      "retryFeedback": "Compte les barres : ce sont les dizaines. Puis compare avec les dizaines de 61.",
+      "picture": {
+        "art": "diagrams/barres-5-cubes-3",
+        "description": "5 barres de 10 et 3 petits cubes."
+      },
+      "variations": [
+        {
+          "prompt": "Les blocs montrent un nombre. Est-il plus petit ou plus grand que 24 ?",
+          "visualRows": [],
+          "choices": [
+            "plus petit que 24",
+            "c’est le même nombre",
+            "plus grand que 24"
+          ],
+          "answer": "plus grand que 24",
+          "correctFeedback": "Oui, 42 est plus grand que 24. Tu as comparé les dizaines.",
+          "retryFeedback": "Compte les barres : ce sont les dizaines. Puis compare avec les dizaines de 24.",
+          "picture": {
+            "art": "diagrams/blocs-4b-2c",
+            "description": "4 barres de 10 et 2 petits cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-55245303ed"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-20369462f0"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-4eb3c06732"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-cfd23e71a7"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-4f2218a8d6"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-96efbf019b"
+            }
+          }
+        },
+        {
+          "prompt": "Les blocs montrent un nombre. Est-il plus petit ou plus grand que 46 ?",
+          "visualRows": [],
+          "choices": [
+            "plus petit que 46",
+            "c’est le même nombre",
+            "plus grand que 46"
+          ],
+          "answer": "plus grand que 46",
+          "correctFeedback": "Oui, 64 est plus grand que 46. Tu as comparé les dizaines.",
+          "retryFeedback": "Compte les barres : ce sont les dizaines. Puis compare avec les dizaines de 46.",
+          "picture": {
+            "art": "diagrams/blocs-6b-4c",
+            "description": "6 barres de 10 et 4 petits cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-fd89669a11"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-35a656c149"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-1654314d37"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-123f3241b1"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-4f2218a8d6"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-537026470f"
+            }
+          }
+        },
+        {
+          "prompt": "Les blocs montrent un nombre. Est-il plus petit ou plus grand que 83 ?",
+          "visualRows": [],
+          "choices": [
+            "plus grand que 83",
+            "plus petit que 83",
+            "c’est le même nombre"
+          ],
+          "answer": "plus petit que 83",
+          "correctFeedback": "Oui, 75 est plus petit que 83. Tu as comparé les dizaines.",
+          "retryFeedback": "Compte les barres : ce sont les dizaines. Puis compare avec les dizaines de 83.",
+          "picture": {
+            "art": "diagrams/blocs-7b-5c",
+            "description": "7 barres de 10 et 5 petits cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f12ddb426c"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-815544dff4"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f78cb88582"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-e325ece0fa"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-99823310f8"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-4f2218a8d6"
+            }
+          }
+        },
+        {
+          "prompt": "Les blocs montrent un nombre. Est-il plus petit ou plus grand que 41 ?",
+          "visualRows": [],
+          "choices": [
+            "plus grand que 41",
+            "plus petit que 41",
+            "c’est le même nombre"
+          ],
+          "answer": "plus petit que 41",
+          "correctFeedback": "Oui, 32 est plus petit que 41. Tu as comparé les dizaines.",
+          "retryFeedback": "Compte les barres : ce sont les dizaines. Puis compare avec les dizaines de 41.",
+          "picture": {
+            "art": "diagrams/blocs-3b-2c",
+            "description": "3 barres de 10 et 2 petits cubes."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-99c87d11bb"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-3e72b21415"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f12846128d"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-4800c661ec"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-4bcfdfad6c"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-4f2218a8d6"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-4f8724f39f"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-b038902fa0"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-8b0d81d2f4"
+        },
+        "choice-1": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-7f8625428f"
+        },
+        "choice-2": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-e84f319c73"
+        },
+        "choice-3": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-4f2218a8d6"
+        }
+      }
+    },
+    {
+      "prompt": "Quel est le plus grand de ces trois nombres ?",
+      "visualRows": [],
+      "choices": ["72", "27", "59"],
+      "answer": "72",
+      "correctFeedback": "Oui, 72 est le plus grand. Tu as comparé les dizaines.",
+      "retryFeedback": "Regarde d’abord le chiffre des dizaines, à gauche. Cherche le nombre qui a le plus de dizaines.",
+      "variations": [
+        {
+          "prompt": "Quel est le plus grand de ces trois nombres ?",
+          "visualRows": [],
+          "choices": ["83", "38", "69"],
+          "answer": "83",
+          "correctFeedback": "Oui, 83 est le plus grand. Tu as comparé les dizaines.",
+          "retryFeedback": "Regarde d’abord le chiffre des dizaines, à gauche. Cherche le nombre qui a le plus de dizaines.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-a47fdd8486"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-8e7d83ec5f"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-2339ec8327"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-bbb965ab0c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-aea92132c4"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-c75cb66ae2"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le plus grand de ces trois nombres ?",
+          "visualRows": [],
+          "choices": ["16", "48", "61"],
+          "answer": "61",
+          "correctFeedback": "Oui, 61 est le plus grand. Tu as comparé les dizaines.",
+          "retryFeedback": "Regarde d’abord le chiffre des dizaines, à gauche. Cherche le nombre qui a le plus de dizaines.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-a47fdd8486"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-4d95dbeba5"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-2339ec8327"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-b17ef6d19c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-98010bd927"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-d029fa3a95"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le plus grand de ces trois nombres ?",
+          "visualRows": [],
+          "choices": ["29", "78", "92"],
+          "answer": "92",
+          "correctFeedback": "Oui, 92 est le plus grand. Tu as comparé les dizaines.",
+          "retryFeedback": "Regarde d’abord le chiffre des dizaines, à gauche. Cherche le nombre qui a le plus de dizaines.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-a47fdd8486"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-684042e468"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-2339ec8327"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-35135aaa6c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-349c41201b"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-8241649609"
+            }
+          }
+        },
+        {
+          "prompt": "Quel est le plus grand de ces trois nombres ?",
+          "visualRows": [],
+          "choices": ["52", "25", "49"],
+          "answer": "52",
+          "correctFeedback": "Oui, 52 est le plus grand. Tu as comparé les dizaines.",
+          "retryFeedback": "Regarde d’abord le chiffre des dizaines, à gauche. Cherche le nombre qui a le plus de dizaines.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-a47fdd8486"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-13c4b10865"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-2339ec8327"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-41cfc0d1f2"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-b7a56873cd"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-0e17daca5f"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-a47fdd8486"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-76d604d546"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-2339ec8327"
+        },
+        "choice-1": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-8722616204"
+        },
+        "choice-2": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-670671cd97"
+        },
+        "choice-3": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-3e1e967e9b"
+        }
+      }
+    },
+    {
+      "prompt": "Ces trois nombres ont les mêmes dizaines. Quel est le plus petit ?",
+      "visualRows": [],
+      "choices": ["43", "45", "48"],
+      "answer": "43",
+      "correctFeedback": "Oui, 43 est le plus petit. Tu as comparé les unités.",
+      "retryFeedback": "Les dizaines sont pareilles. Compare les unités, le chiffre de droite. Cherche le nombre qui a le moins d’unités.",
+      "variations": [
+        {
+          "prompt": "Ces trois nombres ont les mêmes dizaines. Quel est le plus petit ?",
+          "visualRows": [],
+          "choices": ["67", "62", "69"],
+          "answer": "62",
+          "correctFeedback": "Oui, 62 est le plus petit. Tu as comparé les unités.",
+          "retryFeedback": "Les dizaines sont pareilles. Compare les unités, le chiffre de droite. Cherche le nombre qui a le moins d’unités.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-9b8f62f29a"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-85bad8e141"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-df2443a694"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-49d180ecf5"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-81b8a03f97"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-c75cb66ae2"
+            }
+          }
+        },
+        {
+          "prompt": "Ces trois nombres ont les mêmes dizaines. Quel est le plus petit ?",
+          "visualRows": [],
+          "choices": ["86", "84", "89"],
+          "answer": "84",
+          "correctFeedback": "Oui, 84 est le plus petit. Tu as comparé les unités.",
+          "retryFeedback": "Les dizaines sont pareilles. Compare les unités, le chiffre de droite. Cherche le nombre qui a le moins d’unités.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-9b8f62f29a"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-5e804cc2ef"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-df2443a694"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-434c9b5ae5"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-44c8031cb0"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-cd70bea023"
+            }
+          }
+        },
+        {
+          "prompt": "Ces trois nombres ont les mêmes dizaines. Quel est le plus petit ?",
+          "visualRows": [],
+          "choices": ["34", "38", "37"],
+          "answer": "34",
+          "correctFeedback": "Oui, 34 est le plus petit. Tu as comparé les unités.",
+          "retryFeedback": "Les dizaines sont pareilles. Compare les unités, le chiffre de droite. Cherche le nombre qui a le moins d’unités.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-9b8f62f29a"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f1f8ff754e"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-df2443a694"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-86e5014965"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-aea92132c4"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-7a61b53701"
+            }
+          }
+        },
+        {
+          "prompt": "Ces trois nombres ont les mêmes dizaines. Quel est le plus petit ?",
+          "visualRows": [],
+          "choices": ["72", "75", "79"],
+          "answer": "72",
+          "correctFeedback": "Oui, 72 est le plus petit. Tu as comparé les unités.",
+          "retryFeedback": "Les dizaines sont pareilles. Compare les unités, le chiffre de droite. Cherche le nombre qui a le moins d’unités.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-9b8f62f29a"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-70b6719680"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-df2443a694"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-8722616204"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f369cb89fc"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-98a3ab7c34"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-9b8f62f29a"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-fc995f307a"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-df2443a694"
+        },
+        "choice-1": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-44cb730c42"
+        },
+        "choice-2": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-811786ad1a"
+        },
+        "choice-3": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-98010bd927"
+        }
+      }
+    },
+    {
+      "prompt": "Quel signe va entre 47 et 74 ?",
+      "visualRows": [],
+      "choices": [">", "=", "<"],
+      "answer": "<",
+      "correctFeedback": "Oui, 47 est plus petit que 74. Tu as comparé les dizaines.",
+      "retryFeedback": "Compare les dizaines des deux nombres. Le signe s’ouvre du côté du plus grand nombre.",
+      "picture": {
+        "art": "diagrams/signe-47-74",
+        "description": "Le nombre 47, une case vide avec un point d’interrogation, puis le nombre 74."
+      },
+      "variations": [
+        {
+          "prompt": "Quel signe va entre 82 et 28 ?",
+          "visualRows": [],
+          "choices": ["<", "=", ">"],
+          "answer": ">",
+          "correctFeedback": "Oui, 82 est plus grand que 28. Tu as comparé les dizaines.",
+          "retryFeedback": "Compare les dizaines des deux nombres. Le signe s’ouvre du côté du plus grand nombre.",
+          "picture": {
+            "art": "diagrams/signe-82-28",
+            "description": "Le nombre 82, une case vide avec un point d’interrogation, puis le nombre 28."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-015a223960"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f3664e617c"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ba28091d84"
+            }
+          }
+        },
+        {
+          "prompt": "Quel signe va entre 36 et 63 ?",
+          "visualRows": [],
+          "choices": [">", "<", "="],
+          "answer": "<",
+          "correctFeedback": "Oui, 36 est plus petit que 63. Tu as comparé les dizaines.",
+          "retryFeedback": "Compare les dizaines des deux nombres. Le signe s’ouvre du côté du plus grand nombre.",
+          "picture": {
+            "art": "diagrams/signe-36-63",
+            "description": "Le nombre 36, une case vide avec un point d’interrogation, puis le nombre 63."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-effe264a71"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-704b82de1f"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ba28091d84"
+            }
+          }
+        },
+        {
+          "prompt": "Quel signe va entre 91 et 19 ?",
+          "visualRows": [],
+          "choices": ["<", ">", "="],
+          "answer": ">",
+          "correctFeedback": "Oui, 91 est plus grand que 19. Tu as comparé les dizaines.",
+          "retryFeedback": "Compare les dizaines des deux nombres. Le signe s’ouvre du côté du plus grand nombre.",
+          "picture": {
+            "art": "diagrams/signe-91-19",
+            "description": "Le nombre 91, une case vide avec un point d’interrogation, puis le nombre 19."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-8da4352932"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-be0e6c1a86"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ba28091d84"
+            }
+          }
+        },
+        {
+          "prompt": "Quel signe va entre 57 et 75 ?",
+          "visualRows": [],
+          "choices": [">", "=", "<"],
+          "answer": "<",
+          "correctFeedback": "Oui, 57 est plus petit que 75. Tu as comparé les dizaines.",
+          "retryFeedback": "Compare les dizaines des deux nombres. Le signe s’ouvre du côté du plus grand nombre.",
+          "picture": {
+            "art": "diagrams/signe-57-75",
+            "description": "Le nombre 57, une case vide avec un point d’interrogation, puis le nombre 75."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-96637bb0cf"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-6e4da60612"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ba28091d84"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-0b30841df8"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-43e23b2f21"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-ba28091d84"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre est entre 60 et 70 ?",
+      "visualRows": [],
+      "choices": ["46", "74", "64"],
+      "answer": "64",
+      "correctFeedback": "Oui, 64 est entre 60 et 70. Tu as regardé les dizaines.",
+      "retryFeedback": "Juste après 60, les nombres ont 6 dizaines. Regarde le chiffre de gauche.",
+      "variations": [
+        {
+          "prompt": "Quel nombre est entre 30 et 40 ?",
+          "visualRows": [],
+          "choices": ["37", "73", "27"],
+          "answer": "37",
+          "correctFeedback": "Oui, 37 est entre 30 et 40. Tu as regardé les dizaines.",
+          "retryFeedback": "Juste après 30, les nombres ont 3 dizaines. Regarde le chiffre de gauche.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-30c2bdc995"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-2bb53f6012"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-a7ac911632"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-7a61b53701"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-96061e92f5"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-670671cd97"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est entre 50 et 60 ?",
+          "visualRows": [],
+          "choices": ["52", "25", "62"],
+          "answer": "52",
+          "correctFeedback": "Oui, 52 est entre 50 et 60. Tu as regardé les dizaines.",
+          "retryFeedback": "Juste après 50, les nombres ont 5 dizaines. Regarde le chiffre de gauche.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-8b55cbd65b"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-4354f5e074"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-273faea0e4"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-41cfc0d1f2"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-b7a56873cd"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-81b8a03f97"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est entre 70 et 80 ?",
+          "visualRows": [],
+          "choices": ["87", "68", "78"],
+          "answer": "78",
+          "correctFeedback": "Oui, 78 est entre 70 et 80. Tu as regardé les dizaines.",
+          "retryFeedback": "Juste après 70, les nombres ont 7 dizaines. Regarde le chiffre de gauche.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-cdfe60f700"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-9d2cc819ee"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-b6bd45ef6a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-bdd2d3af3a"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-a21855da08"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-349c41201b"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre est entre 40 et 50 ?",
+          "visualRows": [],
+          "choices": ["34", "53", "43"],
+          "answer": "43",
+          "correctFeedback": "Oui, 43 est entre 40 et 50. Tu as regardé les dizaines.",
+          "retryFeedback": "Juste après 40, les nombres ont 4 dizaines. Regarde le chiffre de gauche.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-4ffaa28e0d"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-588c94dc90"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-27e767b654"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-86e5014965"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-2858dcd105"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-44cb730c42"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-207f5614a7"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-3d7dc8712e"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-b585886da1"
+        },
+        "choice-1": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-25fc0e7096"
+        },
+        "choice-2": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-eb624dbe56"
+        },
+        "choice-3": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-a68b412c42"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle liste va du plus petit au plus grand ?",
+      "visualRows": [],
+      "choices": ["45, 32, 19", "19, 32, 45", "32, 45, 19"],
+      "answer": "19, 32, 45",
+      "correctFeedback": "Oui, 19, 32, 45. Tu as rangé du plus petit au plus grand.",
+      "retryFeedback": "Commence par le nombre qui a le moins de dizaines. Finis par celui qui en a le plus.",
+      "variations": [
+        {
+          "prompt": "Quelle liste va du plus petit au plus grand ?",
+          "visualRows": [],
+          "choices": ["64, 51, 38", "38, 51, 64", "51, 64, 38"],
+          "answer": "38, 51, 64",
+          "correctFeedback": "Oui, 38, 51, 64. Tu as rangé du plus petit au plus grand.",
+          "retryFeedback": "Commence par le nombre qui a le moins de dizaines. Finis par celui qui en a le plus.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ae774ca7c2"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-4bb958ee93"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-de9793a7d1"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-b9351341bd"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-9146dc63b0"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-6746799557"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle liste va du plus petit au plus grand ?",
+          "visualRows": [],
+          "choices": ["47, 63, 85", "85, 63, 47", "63, 85, 47"],
+          "answer": "47, 63, 85",
+          "correctFeedback": "Oui, 47, 63, 85. Tu as rangé du plus petit au plus grand.",
+          "retryFeedback": "Commence par le nombre qui a le moins de dizaines. Finis par celui qui en a le plus.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ae774ca7c2"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-94d72e5cf9"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-de9793a7d1"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-29a5aa9009"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-baf1d85c9f"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-66394a8d1c"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle liste va du plus petit au plus grand ?",
+          "visualRows": [],
+          "choices": ["26, 50, 73", "73, 50, 26", "50, 73, 26"],
+          "answer": "26, 50, 73",
+          "correctFeedback": "Oui, 26, 50, 73. Tu as rangé du plus petit au plus grand.",
+          "retryFeedback": "Commence par le nombre qui a le moins de dizaines. Finis par celui qui en a le plus.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ae774ca7c2"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-7292f2d617"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-de9793a7d1"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-9dc5099b49"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-324efbae23"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-41129dd213"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle liste va du plus petit au plus grand ?",
+          "visualRows": [],
+          "choices": ["94, 72, 58", "58, 72, 94", "72, 94, 58"],
+          "answer": "58, 72, 94",
+          "correctFeedback": "Oui, 58, 72, 94. Tu as rangé du plus petit au plus grand.",
+          "retryFeedback": "Commence par le nombre qui a le moins de dizaines. Finis par celui qui en a le plus.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ae774ca7c2"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-85a49603af"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-de9793a7d1"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-b461aaf12f"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-3be3317b1b"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-cad3ff0732"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-ae774ca7c2"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-a48c43626b"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-de9793a7d1"
+        },
+        "choice-1": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-23d2a70398"
+        },
+        "choice-2": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-6684f54481"
+        },
+        "choice-3": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-c07d65057b"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle liste va du plus grand au plus petit ?",
+      "visualRows": [],
+      "choices": ["43, 67, 81", "81, 67, 43", "67, 43, 81"],
+      "answer": "81, 67, 43",
+      "correctFeedback": "Oui, 81, 67, 43. Tu as rangé du plus grand au plus petit.",
+      "retryFeedback": "Commence par le nombre qui a le plus de dizaines. Finis par celui qui en a le moins.",
+      "variations": [
+        {
+          "prompt": "Quelle liste va du plus grand au plus petit ?",
+          "visualRows": [],
+          "choices": ["36, 58, 72", "58, 36, 72", "72, 58, 36"],
+          "answer": "72, 58, 36",
+          "correctFeedback": "Oui, 72, 58, 36. Tu as rangé du plus grand au plus petit.",
+          "retryFeedback": "Commence par le nombre qui a le plus de dizaines. Finis par celui qui en a le moins.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-268f0f28e4"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-4cd0d79d9a"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f3b8248008"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-29c2648788"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-1107262d99"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-c8ec0df13b"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle liste va du plus grand au plus petit ?",
+          "visualRows": [],
+          "choices": ["23, 49, 64", "49, 64, 23", "64, 49, 23"],
+          "answer": "64, 49, 23",
+          "correctFeedback": "Oui, 64, 49, 23. Tu as rangé du plus grand au plus petit.",
+          "retryFeedback": "Commence par le nombre qui a le plus de dizaines. Finis par celui qui en a le moins.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-268f0f28e4"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f6c33994dc"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f3b8248008"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-928c3f345a"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-e8c656fa68"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-052da287d2"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle liste va du plus grand au plus petit ?",
+          "visualRows": [],
+          "choices": ["45, 68, 90", "90, 68, 45", "68, 45, 90"],
+          "answer": "90, 68, 45",
+          "correctFeedback": "Oui, 90, 68, 45. Tu as rangé du plus grand au plus petit.",
+          "retryFeedback": "Commence par le nombre qui a le plus de dizaines. Finis par celui qui en a le moins.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-268f0f28e4"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-385653e567"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f3b8248008"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-07ef2dac77"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-c64b7398a7"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-6b2d8262e8"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle liste va du plus grand au plus petit ?",
+          "visualRows": [],
+          "choices": ["21, 39, 53", "53, 39, 21", "39, 53, 21"],
+          "answer": "53, 39, 21",
+          "correctFeedback": "Oui, 53, 39, 21. Tu as rangé du plus grand au plus petit.",
+          "retryFeedback": "Commence par le nombre qui a le plus de dizaines. Finis par celui qui en a le moins.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-268f0f28e4"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ec59c992d7"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f3b8248008"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-461f1c1261"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-135728e2db"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-36d49bcfbd"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-268f0f28e4"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-36c1040c44"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-f3b8248008"
+        },
+        "choice-1": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-0a4b40baaa"
+        },
+        "choice-2": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-2e6018abfa"
+        },
+        "choice-3": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-650687da17"
+        }
+      }
+    },
+    {
+      "prompt": "Voici un morceau du tableau des nombres. Quel nombre manque ?",
+      "visualRows": [],
+      "choices": ["45", "54", "55"],
+      "answer": "45",
+      "correctFeedback": "Oui, c’est 45. Tu as suivi les lignes et les colonnes du tableau.",
+      "retryFeedback": "Sur une ligne, on ajoute 1. Dans une colonne, on ajoute 10. Pars de la case à gauche du point d’interrogation.",
+      "picture": {
+        "art": "diagrams/tableau-34-a-46",
+        "description": "Un tableau. En haut : 34, 35, 36. En bas : 44, point d’interrogation, 46."
+      },
+      "variations": [
+        {
+          "prompt": "Voici un morceau du tableau des nombres. Quel nombre manque ?",
+          "visualRows": [],
+          "choices": ["63", "36", "73"],
+          "answer": "63",
+          "correctFeedback": "Oui, c’est 63. Tu as suivi les lignes et les colonnes du tableau.",
+          "retryFeedback": "Sur une ligne, on ajoute 1. Dans une colonne, on ajoute 10. Pars de la case à gauche du point d’interrogation.",
+          "picture": {
+            "art": "diagrams/tableau-52-a-64",
+            "description": "Un tableau. En haut : 52, 53, 54. En bas : 62, point d’interrogation, 64."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-1cea78b737"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-a0bc634751"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-6775fc1229"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-da4ea2a550"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-76a50887d8"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-96061e92f5"
+            }
+          }
+        },
+        {
+          "prompt": "Voici un morceau du tableau des nombres. Quel nombre manque ?",
+          "visualRows": [],
+          "choices": ["87", "88", "78"],
+          "answer": "78",
+          "correctFeedback": "Oui, c’est 78. Tu as suivi les lignes et les colonnes du tableau.",
+          "retryFeedback": "Sur une ligne, on ajoute 1. Dans une colonne, on ajoute 10. Pars de la case à gauche du point d’interrogation.",
+          "picture": {
+            "art": "diagrams/tableau-67-a-79",
+            "description": "Un tableau. En haut : 67, 68, 69. En bas : 77, point d’interrogation, 79."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-1cea78b737"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-448df37d2b"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-6775fc1229"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-bdd2d3af3a"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-8b940be7fb"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-349c41201b"
+            }
+          }
+        },
+        {
+          "prompt": "Voici un morceau du tableau des nombres. Quel nombre manque ?",
+          "visualRows": [],
+          "choices": ["43", "44", "34"],
+          "answer": "34",
+          "correctFeedback": "Oui, c’est 34. Tu as suivi les lignes et les colonnes du tableau.",
+          "retryFeedback": "Sur une ligne, on ajoute 1. Dans une colonne, on ajoute 10. Pars de la case à gauche du point d’interrogation.",
+          "picture": {
+            "art": "diagrams/tableau-23-a-35",
+            "description": "Un tableau. En haut : 23, 24, 25. En bas : 33, point d’interrogation, 35."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-1cea78b737"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-97cde4a9c0"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-6775fc1229"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-44cb730c42"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-71ee45a3c0"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-86e5014965"
+            }
+          }
+        },
+        {
+          "prompt": "Voici un morceau du tableau des nombres. Quel nombre manque ?",
+          "visualRows": [],
+          "choices": ["82", "28", "92"],
+          "answer": "82",
+          "correctFeedback": "Oui, c’est 82. Tu as suivi les lignes et les colonnes du tableau.",
+          "retryFeedback": "Sur une ligne, on ajoute 1. Dans une colonne, on ajoute 10. Pars de la case à gauche du point d’interrogation.",
+          "picture": {
+            "art": "diagrams/tableau-71-a-83",
+            "description": "Un tableau. En haut : 71, 72, 73. En bas : 81, point d’interrogation, 83."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-1cea78b737"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-bea20e0c24"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-6775fc1229"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-a46e37632f"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-59e19706d5"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-8241649609"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-1cea78b737"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-1c6fce3341"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-6775fc1229"
+        },
+        "choice-1": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-811786ad1a"
+        },
+        "choice-2": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-2fca346db6"
+        },
+        "choice-3": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-02d20bbd7e"
+        }
+      }
+    },
+    {
+      "prompt": "Quel nombre se trouve au point vert ?",
+      "visualRows": [],
+      "choices": ["30", "3", "40"],
+      "answer": "30",
+      "correctFeedback": "Oui, c’est 30. Tu as compté les traits de 10 en 10.",
+      "retryFeedback": "Chaque grand trait vaut 10 de plus. Compte de 10 en 10 depuis le début de la droite.",
+      "picture": {
+        "art": "diagrams/droite-dizaines-a",
+        "description": "Une droite des nombres de 0 à 100. Le point vert est au 3e trait après 0."
+      },
+      "variations": [
+        {
+          "prompt": "Quel nombre se trouve au point vert ?",
+          "visualRows": [],
+          "choices": ["7", "70", "60"],
+          "answer": "70",
+          "correctFeedback": "Oui, c’est 70. Tu as compté les traits de 10 en 10.",
+          "retryFeedback": "Chaque grand trait vaut 10 de plus. Compte de 10 en 10 depuis le début de la droite.",
+          "picture": {
+            "art": "diagrams/droite-dizaines-b",
+            "description": "Une droite des nombres de 0 à 100. Le point vert est au 7e trait après 0."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-45e54467ce"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-8352137dbd"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-668fabc335"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ff5a1ae012"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-39fa9ec190"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre se trouve au point vert ?",
+          "visualRows": [],
+          "choices": ["2", "20", "30"],
+          "answer": "20",
+          "correctFeedback": "Oui, c’est 20. Tu as compté les traits de 10 en 10.",
+          "retryFeedback": "Chaque grand trait vaut 10 de plus. Compte de 10 en 10 depuis le début de la droite.",
+          "picture": {
+            "art": "diagrams/droite-dizaines-c",
+            "description": "Une droite des nombres de 0 à 100. Le point vert est au 2e trait après 0."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-45e54467ce"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f56a27aa1d"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-668fabc335"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-d4735e3a26"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f5ca38f748"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-624b60c58c"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre se trouve au point vert ?",
+          "visualRows": [],
+          "choices": ["80", "8", "70"],
+          "answer": "80",
+          "correctFeedback": "Oui, c’est 80. Tu as compté les traits de 10 en 10.",
+          "retryFeedback": "Chaque grand trait vaut 10 de plus. Compte de 10 en 10 depuis le début de la droite.",
+          "picture": {
+            "art": "diagrams/droite-dizaines-d",
+            "description": "Une droite des nombres de 0 à 100. Le point vert est au 8e trait après 0."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-45e54467ce"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-a761e3814e"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-668fabc335"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-48449a14a4"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-2c624232cd"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ff5a1ae012"
+            }
+          }
+        },
+        {
+          "prompt": "Quel nombre se trouve au point vert ?",
+          "visualRows": [],
+          "choices": ["60", "6", "70"],
+          "answer": "60",
+          "correctFeedback": "Oui, c’est 60. Tu as compté les traits de 10 en 10.",
+          "retryFeedback": "Chaque grand trait vaut 10 de plus. Compte de 10 en 10 depuis le début de la droite.",
+          "picture": {
+            "art": "diagrams/droite-dizaines-e",
+            "description": "Une droite des nombres de 0 à 100. Le point vert est au 6e trait après 0."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-45e54467ce"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-df05cb3197"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-668fabc335"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-39fa9ec190"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-e7f6c01177"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ff5a1ae012"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-45e54467ce"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-5423a14015"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-668fabc335"
+        },
+        "choice-1": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-624b60c58c"
+        },
+        "choice-2": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-4e07408562"
+        },
+        "choice-3": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-d59eced1de"
+        }
+      }
+    },
+    {
+      "prompt": "Entre quelles dizaines se trouve le nombre 38 ?",
+      "visualRows": [],
+      "choices": ["40 et 50", "80 et 90", "30 et 40"],
+      "answer": "30 et 40",
+      "correctFeedback": "Oui, 38 est entre 30 et 40. Tu as regardé ses dizaines.",
+      "retryFeedback": "Regarde combien il y a de dizaines dans 38. Cherche la dizaine juste avant et la dizaine juste après.",
+      "variations": [
+        {
+          "prompt": "Entre quelles dizaines se trouve le nombre 62 ?",
+          "visualRows": [],
+          "choices": ["50 et 60", "20 et 30", "60 et 70"],
+          "answer": "60 et 70",
+          "correctFeedback": "Oui, 62 est entre 60 et 70. Tu as regardé ses dizaines.",
+          "retryFeedback": "Regarde combien il y a de dizaines dans 62. Cherche la dizaine juste avant et la dizaine juste après.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-1fff5231db"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-94de3dfef9"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-cd92c72d8e"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-6a01c92b4d"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-4dc17de781"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-75cc460565"
+            }
+          }
+        },
+        {
+          "prompt": "Entre quelles dizaines se trouve le nombre 47 ?",
+          "visualRows": [],
+          "choices": ["50 et 60", "40 et 50", "70 et 80"],
+          "answer": "40 et 50",
+          "correctFeedback": "Oui, 47 est entre 40 et 50. Tu as regardé ses dizaines.",
+          "retryFeedback": "Regarde combien il y a de dizaines dans 47. Cherche la dizaine juste avant et la dizaine juste après.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-d9c179b949"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-832f1cb031"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-e64daf152d"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-6a01c92b4d"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-5c4abead12"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-e5f7bdd238"
+            }
+          }
+        },
+        {
+          "prompt": "Entre quelles dizaines se trouve le nombre 84 ?",
+          "visualRows": [],
+          "choices": ["70 et 80", "80 et 90", "40 et 50"],
+          "answer": "80 et 90",
+          "correctFeedback": "Oui, 84 est entre 80 et 90. Tu as regardé ses dizaines.",
+          "retryFeedback": "Regarde combien il y a de dizaines dans 84. Cherche la dizaine juste avant et la dizaine juste après.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ff28fdf7e5"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-3248ef5760"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-eca809cac3"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-e5f7bdd238"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-8c5d4219f3"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-5c4abead12"
+            }
+          }
+        },
+        {
+          "prompt": "Entre quelles dizaines se trouve le nombre 29 ?",
+          "visualRows": [],
+          "choices": ["30 et 40", "90 et 100", "20 et 30"],
+          "answer": "20 et 30",
+          "correctFeedback": "Oui, 29 est entre 20 et 30. Tu as regardé ses dizaines.",
+          "retryFeedback": "Regarde combien il y a de dizaines dans 29. Cherche la dizaine juste avant et la dizaine juste après.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-89de723ed3"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-91598c2d98"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-af9a45f803"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-93e2c0ac49"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-b367c75fc7"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-4dc17de781"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-2621f088f1"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-b465cd1e9e"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-44cd40d2c0"
+        },
+        "choice-1": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-5c4abead12"
+        },
+        "choice-2": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-8c5d4219f3"
+        },
+        "choice-3": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-93e2c0ac49"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle dizaine est la plus proche du point vert ?",
+      "visualRows": [],
+      "choices": ["30", "20", "40"],
+      "answer": "40",
+      "correctFeedback": "Oui, c’est 40. Tu as compté les petits traits de chaque côté.",
+      "retryFeedback": "Compte les petits traits du point jusqu’à chaque bout. Choisis le bout avec le moins de traits.",
+      "picture": {
+        "art": "diagrams/droite-fenetre-a",
+        "description": "Une droite de 30 à 40. Le point vert est 6 petits pas après 30."
+      },
+      "variations": [
+        {
+          "prompt": "Quelle dizaine est la plus proche du point vert ?",
+          "visualRows": [],
+          "choices": ["60", "70", "80"],
+          "answer": "60",
+          "correctFeedback": "Oui, c’est 60. Tu as compté les petits traits de chaque côté.",
+          "retryFeedback": "Compte les petits traits du point jusqu’à chaque bout. Choisis le bout avec le moins de traits.",
+          "picture": {
+            "art": "diagrams/droite-fenetre-b",
+            "description": "Une droite de 60 à 70. Le point vert est 3 petits pas après 60."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-92b788211c"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-07c31414f2"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f3c18407c2"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-39fa9ec190"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ff5a1ae012"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-48449a14a4"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle dizaine est la plus proche du point vert ?",
+          "visualRows": [],
+          "choices": ["50", "40", "30"],
+          "answer": "50",
+          "correctFeedback": "Oui, c’est 50. Tu as compté les petits traits de chaque côté.",
+          "retryFeedback": "Compte les petits traits du point jusqu’à chaque bout. Choisis le bout avec le moins de traits.",
+          "picture": {
+            "art": "diagrams/droite-fenetre-c",
+            "description": "Une droite de 40 à 50. Le point vert est 6 petits pas après 40."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-92b788211c"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-19729cc790"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f3c18407c2"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-1a6562590e"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-d59eced1de"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-624b60c58c"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle dizaine est la plus proche du point vert ?",
+          "visualRows": [],
+          "choices": ["90", "70", "80"],
+          "answer": "80",
+          "correctFeedback": "Oui, c’est 80. Tu as compté les petits traits de chaque côté.",
+          "retryFeedback": "Compte les petits traits du point jusqu’à chaque bout. Choisis le bout avec le moins de traits.",
+          "picture": {
+            "art": "diagrams/droite-fenetre-d",
+            "description": "Une droite de 80 à 90. Le point vert est 2 petits pas après 80."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-92b788211c"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-dc3c4f1638"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f3c18407c2"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-69f59c273b"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-ff5a1ae012"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-48449a14a4"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle dizaine est la plus proche du point vert ?",
+          "visualRows": [],
+          "choices": ["20", "40", "30"],
+          "answer": "30",
+          "correctFeedback": "Oui, c’est 30. Tu as compté les petits traits de chaque côté.",
+          "retryFeedback": "Compte les petits traits du point jusqu’à chaque bout. Choisis le bout avec le moins de traits.",
+          "picture": {
+            "art": "diagrams/droite-fenetre-e",
+            "description": "Une droite de 20 à 30. Le point vert est 8 petits pas après 20."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-92b788211c"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-85f85a0475"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f3c18407c2"
+            },
+            "choice-1": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-f5ca38f748"
+            },
+            "choice-2": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-d59eced1de"
+            },
+            "choice-3": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-624b60c58c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-92b788211c"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-1e640942df"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-f3c18407c2"
+        },
+        "choice-1": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-624b60c58c"
+        },
+        "choice-2": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-f5ca38f748"
+        },
+        "choice-3": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-d59eced1de"
+        }
+      }
+    },
+    {
+      "prompt": "Comment s’écrit nonante-deux en chiffres ?",
+      "visualRows": [],
+      "choices": ["72", "92", "902"],
+      "answer": "92",
+      "correctFeedback": "Oui, tu as trouvé 92 : 9 dizaines, puis les unités.",
+      "retryFeedback": "Nonante, c’est 9 dizaines. Cherche le nombre à deux chiffres : les dizaines, puis les unités.",
+      "variations": [
+        {
+          "prompt": "Comment s’écrit septante-cinq en chiffres ?",
+          "visualRows": [],
+          "choices": ["95", "75", "705"],
+          "answer": "75",
+          "correctFeedback": "Oui, tu as trouvé 75 : 7 dizaines, puis les unités.",
+          "retryFeedback": "Septante, c’est 7 dizaines. Cherche le nombre à deux chiffres : les dizaines, puis les unités.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-2e21bedb43"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-81c4c3d34e"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-09c89a190b"
+            }
+          }
+        },
+        {
+          "prompt": "Comment s’écrit nonante-six en chiffres ?",
+          "visualRows": [],
+          "choices": ["96", "76", "906"],
+          "answer": "96",
+          "correctFeedback": "Oui, tu as trouvé 96 : 9 dizaines, puis les unités.",
+          "retryFeedback": "Nonante, c’est 9 dizaines. Cherche le nombre à deux chiffres : les dizaines, puis les unités.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-bfaac4b2fc"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-fd3524165a"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-e5ac18b527"
+            }
+          }
+        },
+        {
+          "prompt": "Comment s’écrit septante-trois en chiffres ?",
+          "visualRows": [],
+          "choices": ["73", "93", "703"],
+          "answer": "73",
+          "correctFeedback": "Oui, tu as trouvé 73 : 7 dizaines, puis les unités.",
+          "retryFeedback": "Septante, c’est 7 dizaines. Cherche le nombre à deux chiffres : les dizaines, puis les unités.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-0011493835"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-6e2bd4a7dd"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-09c89a190b"
+            }
+          }
+        },
+        {
+          "prompt": "Comment s’écrit nonante-quatre en chiffres ?",
+          "visualRows": [],
+          "choices": ["74", "94", "904"],
+          "answer": "94",
+          "correctFeedback": "Oui, tu as trouvé 94 : 9 dizaines, puis les unités.",
+          "retryFeedback": "Nonante, c’est 9 dizaines. Cherche le nombre à deux chiffres : les dizaines, puis les unités.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-2dcdac3105"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-b0e11cba0c"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-3-jusqu-a-100-clip-e5ac18b527"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-bbb1820c12"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-0bb07dabf8"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-3-jusqu-a-100-clip-e5ac18b527"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-nombres-3-jusqu-a-100-clip-b606a14ba1"
+    }
+  }
+}

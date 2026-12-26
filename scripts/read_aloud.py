@@ -1111,7 +1111,9 @@ def evaluate_language_check(
     if unspelled is not None:
         return f"does not spell out {unspelled!r}"
     changed = language.changed_number(expected_text, heard.text)
-    if changed is not None:
+    # A list without commas runs together: « cent cinquante-sept cent septante-cinq » reads as
+    # 57, 775. The numbers reported one by one then settle it.
+    if changed is not None and not language.same_numbers(expected_text, spoken_words):
         return f"says {changed[1]} instead of {changed[0]}"
     foreign = language.foreign_number(expected_text, " . ".join([heard.text, *spoken_words]))
     if foreign is not None:

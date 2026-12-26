@@ -188,6 +188,30 @@
       "sha256": "c29439b00c23098786dcae4520a201c5cf3afaaec3bb2705ba23a4f4b18d3d65",
       "size": 2756488
     },
+    "petits-pas--nombres-1-plus-petit-plus-grand--bd5ab6a6962ee529.zip": {
+      "sha256": "bd5ab6a6962ee5293757a2f9d0003c8455face448f8998e6f05e9df60bc6c055",
+      "size": 2523356
+    },
+    "petits-pas--nombres-2-chacun-a-sa-place--2e5b4b34c6d18282.zip": {
+      "sha256": "2e5b4b34c6d18282e8957d9a62fc61a32bb60c733f63892045dfe6cacc3b879b",
+      "size": 2388832
+    },
+    "petits-pas--nombres-3-jusqu-a-100--5a5077f8f1339e7f.zip": {
+      "sha256": "5a5077f8f1339e7f422e062a4a9d4810af1fca166b73634a2311eae3f55e5c00",
+      "size": 4417132
+    },
+    "petits-pas--nombres-4-pair-ou-impair--69c3ea19632c4135.zip": {
+      "sha256": "69c3ea19632c41359f1220f098099d9ae96bf8ad20492c72ac2b2b80f372d1bd",
+      "size": 2809228
+    },
+    "petits-pas--nombres-5-jusqu-a-1000--4ff2acbc5aeca4cd.zip": {
+      "sha256": "4ff2acbc5aeca4cdb960d52b208bda8848db2c5f5b4d245d628358304ffe29fa",
+      "size": 4776206
+    },
+    "petits-pas--nombres-6-les-suites--9766024eeea9e1c7.zip": {
+      "sha256": "9766024eeea9e1c761bb4f68ddc07a10d01c13e5956b569932c0ac05dbb46a52",
+      "size": 5624248
+    },
     "petits-pas--partager-et-comparer-les-parts--58706127b1349e54.zip": {
       "sha256": "58706127b1349e5425a3c407c839187460556c2644db5a9b69a869aef659b226",
       "size": 5652652

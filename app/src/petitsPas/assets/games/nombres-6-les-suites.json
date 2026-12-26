@@ -1,0 +1,1916 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "nombres-6-les-suites",
+  "revision": 1,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "Les nombres 6 : les suites",
+  "objective": "Trouver la règle d’une suite de nombres jusqu’à 1000 et la continuer.",
+  "instructions": "Dans une suite, les nombres suivent une règle. La règle dit ce qu’on fait pour passer au nombre suivant. Touche la bonne réponse.",
+  "workedExample": "Exemple : 7, 9, 11, 13. De 7 à 9, il faut ajouter 2. La règle est + 2.",
+  "completionMessage": "Bravo, tu as trouvé des règles et continué des suites.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 11,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["numbers"]
+    }
+  ],
+  "story": {
+    "intro": "L’escargot avance sur des pierres avec des nombres. Aide-le à trouver les règles.",
+    "ending": "L’escargot est au bout du chemin de pierres. Tu l’as aidé à continuer des suites de nombres."
+  },
+  "questions": [
+    {
+      "prompt": "La suite est 340, 350, 360, 370. Quelle est sa règle ?",
+      "visualRows": [],
+      "choices": ["+ 10", "+ 1", "+ 100"],
+      "answer": "+ 10",
+      "correctFeedback": "Oui, la règle est + 10 : tu as comparé un nombre et le suivant.",
+      "retryFeedback": "Regarde les deux premiers nombres. Quel chiffre change : les unités, les dizaines ou les centaines ?",
+      "picture": {
+        "art": "diagrams/droite-340-370-sauts",
+        "description": "Une droite des nombres de 340 à 370 avec trois sauts marqués d’un point d’interrogation."
+      },
+      "variations": [
+        {
+          "prompt": "La suite est 520, 530, 540, 550. Quelle est sa règle ?",
+          "visualRows": [],
+          "choices": ["+ 1", "+ 10", "+ 100"],
+          "answer": "+ 10",
+          "correctFeedback": "Oui, la règle est + 10 : tu as comparé un nombre et le suivant.",
+          "retryFeedback": "Regarde les deux premiers nombres. Quel chiffre change : les unités, les dizaines ou les centaines ?",
+          "picture": {
+            "art": "diagrams/droite-520-550-sauts",
+            "description": "Une droite des nombres de 520 à 550 avec trois sauts marqués d’un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-2b1c4cdc1e"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-7bb50ea6b7"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-31884cf60d"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-ed979603d3"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-053fb3b282"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-cb63eb554e"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 170, 180, 190, 200. Quelle est sa règle ?",
+          "visualRows": [],
+          "choices": ["+ 10", "+ 1", "+ 100"],
+          "answer": "+ 10",
+          "correctFeedback": "Oui, la règle est + 10 : tu as comparé un nombre et le suivant.",
+          "retryFeedback": "Regarde les deux premiers nombres. Quel chiffre change : les unités, les dizaines ou les centaines ?",
+          "picture": {
+            "art": "diagrams/droite-170-200-sauts",
+            "description": "Une droite des nombres de 170 à 200 avec trois sauts marqués d’un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-14d2b22a21"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-7bb50ea6b7"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-31884cf60d"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-053fb3b282"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-ed979603d3"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-cb63eb554e"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 680, 690, 700, 710. Quelle est sa règle ?",
+          "visualRows": [],
+          "choices": ["+ 1", "+ 10", "+ 100"],
+          "answer": "+ 10",
+          "correctFeedback": "Oui, la règle est + 10 : tu as comparé un nombre et le suivant.",
+          "retryFeedback": "Regarde les deux premiers nombres. Quel chiffre change : les unités, les dizaines ou les centaines ?",
+          "picture": {
+            "art": "diagrams/droite-680-710-sauts",
+            "description": "Une droite des nombres de 680 à 710 avec trois sauts marqués d’un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-98fa840ca1"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-7bb50ea6b7"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-31884cf60d"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-ed979603d3"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-053fb3b282"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-cb63eb554e"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 810, 820, 830, 840. Quelle est sa règle ?",
+          "visualRows": [],
+          "choices": ["+ 10", "+ 1", "+ 100"],
+          "answer": "+ 10",
+          "correctFeedback": "Oui, la règle est + 10 : tu as comparé un nombre et le suivant.",
+          "retryFeedback": "Regarde les deux premiers nombres. Quel chiffre change : les unités, les dizaines ou les centaines ?",
+          "picture": {
+            "art": "diagrams/droite-810-840-sauts",
+            "description": "Une droite des nombres de 810 à 840 avec trois sauts marqués d’un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-f310674133"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-7bb50ea6b7"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-31884cf60d"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-053fb3b282"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-ed979603d3"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-cb63eb554e"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-6-les-suites-clip-02e107412f"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-7bb50ea6b7"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-31884cf60d"
+        },
+        "choice-1": {
+          "clip": "game-nombres-6-les-suites-clip-053fb3b282"
+        },
+        "choice-2": {
+          "clip": "game-nombres-6-les-suites-clip-ed979603d3"
+        },
+        "choice-3": {
+          "clip": "game-nombres-6-les-suites-clip-cb63eb554e"
+        }
+      }
+    },
+    {
+      "prompt": "La suite est 140, 160, 180, 200. Quelle est sa règle ?",
+      "visualRows": [],
+      "choices": ["+ 2", "+ 20", "+ 10"],
+      "answer": "+ 20",
+      "correctFeedback": "Oui, la règle est + 20 : tu as vérifié chaque saut.",
+      "retryFeedback": "Combien faut-il ajouter pour passer de 140 à 160 ? Vérifie avec le saut suivant.",
+      "variations": [
+        {
+          "prompt": "La suite est 500, 525, 550, 575. Quelle est sa règle ?",
+          "visualRows": [],
+          "choices": ["+ 20", "+ 5", "+ 25"],
+          "answer": "+ 25",
+          "correctFeedback": "Oui, la règle est + 25 : tu as vérifié chaque saut.",
+          "retryFeedback": "Combien faut-il ajouter pour passer de 500 à 525 ? Vérifie avec le saut suivant.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-c163c67b68"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-15554fb4e3"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-b848882de7"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-561e3dccc1"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-85f5bb8a14"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-5d6825d432"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 750, 800, 850, 900. Quelle est sa règle ?",
+          "visualRows": [],
+          "choices": ["+ 5", "+ 50", "+ 100"],
+          "answer": "+ 50",
+          "correctFeedback": "Oui, la règle est + 50 : tu as vérifié chaque saut.",
+          "retryFeedback": "Combien faut-il ajouter pour passer de 750 à 800 ? Vérifie avec le saut suivant.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-3adddf8923"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-39fc407fb7"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-4fb50d4c20"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-85f5bb8a14"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-4e44aa036f"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-cb63eb554e"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 700, 720, 740, 760. Quelle est sa règle ?",
+          "visualRows": [],
+          "choices": ["+ 2", "+ 100", "+ 20"],
+          "answer": "+ 20",
+          "correctFeedback": "Oui, la règle est + 20 : tu as vérifié chaque saut.",
+          "retryFeedback": "Combien faut-il ajouter pour passer de 700 à 720 ? Vérifie avec le saut suivant.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-71dbdad972"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-690cce3001"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-4730d2d3b2"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-1470733627"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-cb63eb554e"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-561e3dccc1"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 620, 640, 660, 680. Quelle est sa règle ?",
+          "visualRows": [],
+          "choices": ["+ 2", "+ 20", "+ 200"],
+          "answer": "+ 20",
+          "correctFeedback": "Oui, la règle est + 20 : tu as vérifié chaque saut.",
+          "retryFeedback": "Combien faut-il ajouter pour passer de 620 à 640 ? Vérifie avec le saut suivant.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-964ab97e2a"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-690cce3001"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-3875eb1a57"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-1470733627"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-561e3dccc1"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-05aeff71a9"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-6-les-suites-clip-81cb4685ba"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-690cce3001"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-b01b10b270"
+        },
+        "choice-1": {
+          "clip": "game-nombres-6-les-suites-clip-1470733627"
+        },
+        "choice-2": {
+          "clip": "game-nombres-6-les-suites-clip-561e3dccc1"
+        },
+        "choice-3": {
+          "clip": "game-nombres-6-les-suites-clip-053fb3b282"
+        }
+      }
+    },
+    {
+      "prompt": "La suite est 270, 280, 290. Quel nombre vient après ?",
+      "visualRows": [],
+      "choices": ["291", "390", "300"],
+      "answer": "300",
+      "correctFeedback": "Oui, 300 : tu as ajouté 10 à 290.",
+      "retryFeedback": "Trouve la règle avec les deux premiers nombres. Puis applique-la au dernier nombre.",
+      "picture": {
+        "art": "diagrams/bande-270-280-290-x",
+        "description": "Une bande de nombres : 270, 280, 290, une case avec un point d’interrogation."
+      },
+      "variations": [
+        {
+          "prompt": "La suite est 470, 480, 490. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["500", "590", "491"],
+          "answer": "500",
+          "correctFeedback": "Oui, 500 : tu as ajouté 10 à 490.",
+          "retryFeedback": "Trouve la règle avec les deux premiers nombres. Puis applique-la au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-470-480-490-x",
+            "description": "Une bande de nombres : 470, 480, 490, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-163c1c685c"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-77d3518fe3"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-d388234f63"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-0604cd3138"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-e6fcc0253e"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-227445a988"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 670, 680, 690. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["691", "790", "700"],
+          "answer": "700",
+          "correctFeedback": "Oui, 700 : tu as ajouté 10 à 690.",
+          "retryFeedback": "Trouve la règle avec les deux premiers nombres. Puis applique-la au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-670-680-690-x",
+            "description": "Une bande de nombres : 670, 680, 690, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-5c070c9ab6"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-5d6a6f929a"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-d388234f63"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-809e63d5c8"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-1a6d9c9779"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-99ee502212"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 570, 580, 590. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["600", "690", "591"],
+          "answer": "600",
+          "correctFeedback": "Oui, 600 : tu as ajouté 10 à 590.",
+          "retryFeedback": "Trouve la règle avec les deux premiers nombres. Puis applique-la au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-570-580-590-x",
+            "description": "Une bande de nombres : 570, 580, 590, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-ffad4b7ef4"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-8ab60392a7"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-d388234f63"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-284b7e6d78"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-f6103ca1e0"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-60f070e339"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 370, 380, 390. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["391", "490", "400"],
+          "answer": "400",
+          "correctFeedback": "Oui, 400 : tu as ajouté 10 à 390.",
+          "retryFeedback": "Trouve la règle avec les deux premiers nombres. Puis applique-la au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-370-380-390-x",
+            "description": "Une bande de nombres : 370, 380, 390, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-168b83409d"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-9b09db228b"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-d388234f63"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-a934c24475"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-cbd02d97b0"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-26d228663f"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-6-les-suites-clip-c1932e492c"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-6cf433a73f"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-d388234f63"
+        },
+        "choice-1": {
+          "clip": "game-nombres-6-les-suites-clip-3351200784"
+        },
+        "choice-2": {
+          "clip": "game-nombres-6-les-suites-clip-48a1a756f2"
+        },
+        "choice-3": {
+          "clip": "game-nombres-6-les-suites-clip-983bd614bb"
+        }
+      }
+    },
+    {
+      "prompt": "La suite est 220, 240, 260. Quel nombre vient après ?",
+      "visualRows": [],
+      "choices": ["280", "270", "262"],
+      "answer": "280",
+      "correctFeedback": "Oui, 280 : tu as ajouté 20 à 260.",
+      "retryFeedback": "Combien de dizaines ajoute-t-on entre un nombre et le suivant ? Ajoute autant de dizaines au dernier nombre.",
+      "picture": {
+        "art": "diagrams/bande-220-240-260-x",
+        "description": "Une bande de nombres : 220, 240, 260, une case avec un point d’interrogation."
+      },
+      "variations": [
+        {
+          "prompt": "La suite est 420, 440, 460. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["462", "480", "470"],
+          "answer": "480",
+          "correctFeedback": "Oui, 480 : tu as ajouté 20 à 460.",
+          "retryFeedback": "Combien de dizaines ajoute-t-on entre un nombre et le suivant ? Ajoute autant de dizaines au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-420-440-460-x",
+            "description": "Une bande de nombres : 420, 440, 460, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-7aba989633"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-484d31e7d8"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-82a2beeb21"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-da4d43f295"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-ddfe0e8d46"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-30eec89ddd"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 520, 540, 560. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["570", "562", "580"],
+          "answer": "580",
+          "correctFeedback": "Oui, 580 : tu as ajouté 20 à 560.",
+          "retryFeedback": "Combien de dizaines ajoute-t-on entre un nombre et le suivant ? Ajoute autant de dizaines au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-520-540-560-x",
+            "description": "Une bande de nombres : 520, 540, 560, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-793cff5bcd"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-d055758ef6"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-82a2beeb21"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-085b2a3887"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-4eef24c6b8"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-de0023e398"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 620, 640, 660. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["662", "680", "670"],
+          "answer": "680",
+          "correctFeedback": "Oui, 680 : tu as ajouté 20 à 660.",
+          "retryFeedback": "Combien de dizaines ajoute-t-on entre un nombre et le suivant ? Ajoute autant de dizaines au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-620-640-660-x",
+            "description": "Une bande de nombres : 620, 640, 660, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-bcebdfaca3"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-c764f9ee79"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-82a2beeb21"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-81f27f8a7d"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-a4c6af0cb6"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-172e1676ed"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 310, 330, 350. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["370", "360", "352"],
+          "answer": "370",
+          "correctFeedback": "Oui, 370 : tu as ajouté 20 à 350.",
+          "retryFeedback": "Combien de dizaines ajoute-t-on entre un nombre et le suivant ? Ajoute autant de dizaines au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-310-330-350-x",
+            "description": "Une bande de nombres : 310, 330, 350, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-c240f2b5d9"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-4e8b1ad977"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-82a2beeb21"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-f1607c19a0"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-838f461c2f"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-9a72c24f2f"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-6-les-suites-clip-c2ae5010d5"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-8d0562ac4c"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-82a2beeb21"
+        },
+        "choice-1": {
+          "clip": "game-nombres-6-les-suites-clip-7f0a22117f"
+        },
+        "choice-2": {
+          "clip": "game-nombres-6-les-suites-clip-d8d1790737"
+        },
+        "choice-3": {
+          "clip": "game-nombres-6-les-suites-clip-9e6a72557a"
+        }
+      }
+    },
+    {
+      "prompt": "La suite est 100, 125, 150. Quel nombre vient après ?",
+      "visualRows": [],
+      "choices": ["155", "175", "200"],
+      "answer": "175",
+      "correctFeedback": "Oui, 175 : tu as ajouté 25 à 150.",
+      "retryFeedback": "Trouve combien on ajoute entre un nombre et le suivant. Ajoute la même chose au dernier nombre.",
+      "picture": {
+        "art": "diagrams/bande-100-125-150-x",
+        "description": "Une bande de nombres : 100, 125, 150, une case avec un point d’interrogation."
+      },
+      "variations": [
+        {
+          "prompt": "La suite est 200, 225, 250. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["300", "255", "275"],
+          "answer": "275",
+          "correctFeedback": "Oui, 275 : tu as ajouté 25 à 250.",
+          "retryFeedback": "Trouve combien on ajoute entre un nombre et le suivant. Ajoute la même chose au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-200-225-250-x",
+            "description": "Une bande de nombres : 200, 225, 250, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-1fd31ad4b3"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-f97b5219d4"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-2f792ec429"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-983bd614bb"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-9556b82499"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-3a1dfb05d7"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 400, 425, 450. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["475", "455", "500"],
+          "answer": "475",
+          "correctFeedback": "Oui, 475 : tu as ajouté 25 à 450.",
+          "retryFeedback": "Trouve combien on ajoute entre un nombre et le suivant. Ajoute la même chose au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-400-425-450-x",
+            "description": "Une bande de nombres : 400, 425, 450, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-0217a0462e"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-efb2bb9f25"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-2f792ec429"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-b1585fdb27"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-f626051bc9"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-0604cd3138"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 600, 625, 650. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["700", "655", "675"],
+          "answer": "675",
+          "correctFeedback": "Oui, 675 : tu as ajouté 25 à 650.",
+          "retryFeedback": "Trouve combien on ajoute entre un nombre et le suivant. Ajoute la même chose au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-600-625-650-x",
+            "description": "Une bande de nombres : 600, 625, 650, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-f942bd5196"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-d8c8575acc"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-2f792ec429"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-99ee502212"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-9f6cb78c09"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-a440868cf4"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 800, 825, 850. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["855", "875", "900"],
+          "answer": "875",
+          "correctFeedback": "Oui, 875 : tu as ajouté 25 à 850.",
+          "retryFeedback": "Trouve combien on ajoute entre un nombre et le suivant. Ajoute la même chose au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-800-825-850-x",
+            "description": "Une bande de nombres : 800, 825, 850, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-47d4ee8af8"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-1a5a2ae09a"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-2f792ec429"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-3097fc802d"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-c63efd61a7"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-bdc5d8a48c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-6-les-suites-clip-2d0a091e16"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-70f91f6ce1"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-2f792ec429"
+        },
+        "choice-1": {
+          "clip": "game-nombres-6-les-suites-clip-210e3b160c"
+        },
+        "choice-2": {
+          "clip": "game-nombres-6-les-suites-clip-dac53c17c2"
+        },
+        "choice-3": {
+          "clip": "game-nombres-6-les-suites-clip-27badc983d"
+        }
+      }
+    },
+    {
+      "prompt": "La suite est 200, 250, 300. Quel nombre vient après ?",
+      "visualRows": [],
+      "choices": ["305", "400", "350"],
+      "answer": "350",
+      "correctFeedback": "Oui, 350 : tu as ajouté 50 à 300.",
+      "retryFeedback": "Compare les deux premiers nombres : combien faut-il ajouter ? Ajoute la même chose au dernier nombre.",
+      "picture": {
+        "art": "diagrams/bande-200-250-300-x",
+        "description": "Une bande de nombres : 200, 250, 300, une case avec un point d’interrogation."
+      },
+      "variations": [
+        {
+          "prompt": "La suite est 400, 450, 500. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["550", "600", "505"],
+          "answer": "550",
+          "correctFeedback": "Oui, 550 : tu as ajouté 50 à 500.",
+          "retryFeedback": "Compare les deux premiers nombres : combien faut-il ajouter ? Ajoute la même chose au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-400-450-500-x",
+            "description": "Une bande de nombres : 400, 450, 500, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-0b498d9d4f"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-9c0778013a"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-356871b3fa"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-f89f8d0e73"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-284b7e6d78"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-e13b778ae8"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 600, 650, 700. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["705", "750", "800"],
+          "answer": "750",
+          "correctFeedback": "Oui, 750 : tu as ajouté 50 à 700.",
+          "retryFeedback": "Compare les deux premiers nombres : combien faut-il ajouter ? Ajoute la même chose au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-600-650-700-x",
+            "description": "Une bande de nombres : 600, 650, 700, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-ce3cd16035"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-e5536d3222"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-356871b3fa"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-bd94717d91"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-64d095f2fe"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-1a1cf797fa"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 300, 350, 400. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["450", "405", "500"],
+          "answer": "450",
+          "correctFeedback": "Oui, 450 : tu as ajouté 50 à 400.",
+          "retryFeedback": "Compare les deux premiers nombres : combien faut-il ajouter ? Ajoute la même chose au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-300-350-400-x",
+            "description": "Une bande de nombres : 300, 350, 400, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-33daa0cd48"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-64bda3506f"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-356871b3fa"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-83151157c1"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-a73b320dc0"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-0604cd3138"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 500, 550, 600. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["700", "605", "650"],
+          "answer": "650",
+          "correctFeedback": "Oui, 650 : tu as ajouté 50 à 600.",
+          "retryFeedback": "Compare les deux premiers nombres : combien faut-il ajouter ? Ajoute la même chose au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-500-550-600-x",
+            "description": "Une bande de nombres : 500, 550, 600, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-5c903cd1ea"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-77af90be0e"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-356871b3fa"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-99ee502212"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-90b5bc7f03"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-2099a9b5f7"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-6-les-suites-clip-b4dcbcc71f"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-3d9c9b194a"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-356871b3fa"
+        },
+        "choice-1": {
+          "clip": "game-nombres-6-les-suites-clip-090d3859ff"
+        },
+        "choice-2": {
+          "clip": "game-nombres-6-les-suites-clip-26d228663f"
+        },
+        "choice-3": {
+          "clip": "game-nombres-6-les-suites-clip-deeeb5df3f"
+        }
+      }
+    },
+    {
+      "prompt": "La suite est 100, 300, 500. Quel nombre vient après ?",
+      "visualRows": [],
+      "choices": ["700", "600", "520"],
+      "answer": "700",
+      "correctFeedback": "Oui, 700 : tu as ajouté 200 à 500.",
+      "retryFeedback": "Combien de centaines ajoute-t-on entre un nombre et le suivant ? Ajoute autant de centaines au dernier nombre.",
+      "picture": {
+        "art": "diagrams/bande-100-300-500-x",
+        "description": "Une bande de nombres : 100, 300, 500, une case avec un point d’interrogation."
+      },
+      "variations": [
+        {
+          "prompt": "La suite est 200, 400, 600. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["620", "700", "800"],
+          "answer": "800",
+          "correctFeedback": "Oui, 800 : tu as ajouté 200 à 600.",
+          "retryFeedback": "Combien de centaines ajoute-t-on entre un nombre et le suivant ? Ajoute autant de centaines au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-200-400-600-x",
+            "description": "Une bande de nombres : 200, 400, 600, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-9e28743913"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-73dc8e5bd9"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-5ff5c66499"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-524148f248"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-99ee502212"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-1a1cf797fa"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 300, 500, 700. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["800", "900", "720"],
+          "answer": "900",
+          "correctFeedback": "Oui, 900 : tu as ajouté 200 à 700.",
+          "retryFeedback": "Combien de centaines ajoute-t-on entre un nombre et le suivant ? Ajoute autant de centaines au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-300-500-700-x",
+            "description": "Une bande de nombres : 300, 500, 700, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-402c30fc25"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-38de1a9f76"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-5ff5c66499"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-1a1cf797fa"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-bdc5d8a48c"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-d829857eb1"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 400, 600, 800. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["1000", "820", "900"],
+          "answer": "1000",
+          "correctFeedback": "Oui, 1000 : tu as ajouté 200 à 800.",
+          "retryFeedback": "Combien de centaines ajoute-t-on entre un nombre et le suivant ? Ajoute autant de centaines au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-400-600-800-x",
+            "description": "Une bande de nombres : 400, 600, 800, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-5ae6a46d5f"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-78e27ef7b5"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-5ff5c66499"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-4051017584"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-edbad80a93"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-bdc5d8a48c"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 0, 200, 400. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["500", "420", "600"],
+          "answer": "600",
+          "correctFeedback": "Oui, 600 : tu as ajouté 200 à 400.",
+          "retryFeedback": "Combien de centaines ajoute-t-on entre un nombre et le suivant ? Ajoute autant de centaines au dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-0-200-400-x",
+            "description": "Une bande de nombres : 0, 200, 400, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-ba8c9806df"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-c56fa0476c"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-5ff5c66499"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-0604cd3138"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-db55da3fc3"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-284b7e6d78"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-6-les-suites-clip-97f309bd3d"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-627eb3f5d7"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-5ff5c66499"
+        },
+        "choice-1": {
+          "clip": "game-nombres-6-les-suites-clip-99ee502212"
+        },
+        "choice-2": {
+          "clip": "game-nombres-6-les-suites-clip-284b7e6d78"
+        },
+        "choice-3": {
+          "clip": "game-nombres-6-les-suites-clip-0b35b06a22"
+        }
+      }
+    },
+    {
+      "prompt": "La suite descend : 420, 410, 400. Quel nombre vient après ?",
+      "visualRows": [],
+      "choices": ["300", "390", "399"],
+      "answer": "390",
+      "correctFeedback": "Oui, 390 : tu as enlevé 10 à 400.",
+      "retryFeedback": "Les nombres deviennent plus petits. Regarde de combien on descend. Fais pareil après le dernier nombre.",
+      "picture": {
+        "art": "diagrams/bande-420-410-400-x",
+        "description": "Une bande de nombres : 420, 410, 400, une case avec un point d’interrogation."
+      },
+      "variations": [
+        {
+          "prompt": "La suite descend : 720, 710, 700. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["690", "600", "699"],
+          "answer": "690",
+          "correctFeedback": "Oui, 690 : tu as enlevé 10 à 700.",
+          "retryFeedback": "Les nombres deviennent plus petits. Regarde de combien on descend. Fais pareil après le dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-720-710-700-x",
+            "description": "Une bande de nombres : 720, 710, 700, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-b6369f197d"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-48a469f39e"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-78d0b37fed"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-f6103ca1e0"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-284b7e6d78"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-c9a5da075f"
+            }
+          }
+        },
+        {
+          "prompt": "La suite descend : 320, 310, 300. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["200", "299", "290"],
+          "answer": "290",
+          "correctFeedback": "Oui, 290 : tu as enlevé 10 à 300.",
+          "retryFeedback": "Les nombres deviennent plus petits. Regarde de combien on descend. Fais pareil après le dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-320-310-300-x",
+            "description": "Une bande de nombres : 320, 310, 300, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-4d6417dd44"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-941ab9f8c5"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-78d0b37fed"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-27badc983d"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-308831041e"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-09895de040"
+            }
+          }
+        },
+        {
+          "prompt": "La suite descend : 520, 510, 500. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["400", "490", "499"],
+          "answer": "490",
+          "correctFeedback": "Oui, 490 : tu as enlevé 10 à 500.",
+          "retryFeedback": "Les nombres deviennent plus petits. Regarde de combien on descend. Fais pareil après le dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-520-510-500-x",
+            "description": "Une bande de nombres : 520, 510, 500, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-595933fffc"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-5f81fee104"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-78d0b37fed"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-26d228663f"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-cbd02d97b0"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-db3defda18"
+            }
+          }
+        },
+        {
+          "prompt": "La suite descend : 920, 910, 900. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["890", "800", "899"],
+          "answer": "890",
+          "correctFeedback": "Oui, 890 : tu as enlevé 10 à 900.",
+          "retryFeedback": "Les nombres deviennent plus petits. Regarde de combien on descend. Fais pareil après le dernier nombre.",
+          "picture": {
+            "art": "diagrams/bande-920-910-900-x",
+            "description": "Une bande de nombres : 920, 910, 900, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-0e4b006de5"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-86cea9850b"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-78d0b37fed"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-e6f095e985"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-1a1cf797fa"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-91d95f4363"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-6-les-suites-clip-4756cafca1"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-e710599cec"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-78d0b37fed"
+        },
+        "choice-1": {
+          "clip": "game-nombres-6-les-suites-clip-983bd614bb"
+        },
+        "choice-2": {
+          "clip": "game-nombres-6-les-suites-clip-48a1a756f2"
+        },
+        "choice-3": {
+          "clip": "game-nombres-6-les-suites-clip-0f78540965"
+        }
+      }
+    },
+    {
+      "prompt": "La suite est 130, 150, un nombre caché, puis 190. Quel est le nombre caché ?",
+      "visualRows": [],
+      "choices": ["160", "151", "170"],
+      "answer": "170",
+      "correctFeedback": "Oui, 170 : tu as ajouté 20 à 150.",
+      "retryFeedback": "Trouve la règle avec les deux premiers nombres. Vérifie que ton nombre mène bien au dernier.",
+      "picture": {
+        "art": "diagrams/bande-130-150-x-190",
+        "description": "Une bande de nombres : 130, 150, une case avec un point d’interrogation, 190."
+      },
+      "variations": [
+        {
+          "prompt": "La suite est 230, 250, un nombre caché, puis 290. Quel est le nombre caché ?",
+          "visualRows": [],
+          "choices": ["260", "270", "251"],
+          "answer": "270",
+          "correctFeedback": "Oui, 270 : tu as ajouté 20 à 250.",
+          "retryFeedback": "Trouve la règle avec les deux premiers nombres. Vérifie que ton nombre mène bien au dernier.",
+          "picture": {
+            "art": "diagrams/bande-230-250-x-290",
+            "description": "Une bande de nombres : 230, 250, une case avec un point d’interrogation, 290."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-8729b336e3"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-575f76ed98"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-b055872106"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-39bb88f40d"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-d8d1790737"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-c75d3f1f5b"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 430, 450, un nombre caché, puis 490. Quel est le nombre caché ?",
+          "visualRows": [],
+          "choices": ["470", "460", "451"],
+          "answer": "470",
+          "correctFeedback": "Oui, 470 : tu as ajouté 20 à 450.",
+          "retryFeedback": "Trouve la règle avec les deux premiers nombres. Vérifie que ton nombre mène bien au dernier.",
+          "picture": {
+            "art": "diagrams/bande-430-450-x-490",
+            "description": "Une bande de nombres : 430, 450, une case avec un point d’interrogation, 490."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-7b17e28a3d"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-a73322bd79"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-b055872106"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-30eec89ddd"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-841a05fd37"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-caa1aedb2a"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 630, 650, un nombre caché, puis 690. Quel est le nombre caché ?",
+          "visualRows": [],
+          "choices": ["660", "651", "670"],
+          "answer": "670",
+          "correctFeedback": "Oui, 670 : tu as ajouté 20 à 650.",
+          "retryFeedback": "Trouve la règle avec les deux premiers nombres. Vérifie que ton nombre mène bien au dernier.",
+          "picture": {
+            "art": "diagrams/bande-630-650-x-690",
+            "description": "Une bande de nombres : 630, 650, une case avec un point d’interrogation, 690."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-37a70e500f"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-03135f608a"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-b055872106"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-fc9e91cc78"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-e9ad42e2c3"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-172e1676ed"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 830, 850, un nombre caché, puis 890. Quel est le nombre caché ?",
+          "visualRows": [],
+          "choices": ["860", "870", "851"],
+          "answer": "870",
+          "correctFeedback": "Oui, 870 : tu as ajouté 20 à 850.",
+          "retryFeedback": "Trouve la règle avec les deux premiers nombres. Vérifie que ton nombre mène bien au dernier.",
+          "picture": {
+            "art": "diagrams/bande-830-850-x-890",
+            "description": "Une bande de nombres : 830, 850, une case avec un point d’interrogation, 890."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-5b7d1de789"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-f5f1184d44"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-b055872106"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-02f99d2002"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-8a9a02d73a"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-6ffbae9aaf"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-6-les-suites-clip-ca9cfda704"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-76e235f6b6"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-b055872106"
+        },
+        "choice-1": {
+          "clip": "game-nombres-6-les-suites-clip-a512db2741"
+        },
+        "choice-2": {
+          "clip": "game-nombres-6-les-suites-clip-8e612bd1f5"
+        },
+        "choice-3": {
+          "clip": "game-nombres-6-les-suites-clip-734d0759cd"
+        }
+      }
+    },
+    {
+      "prompt": "La suite est 12, 15, 18. Quel nombre vient après ?",
+      "visualRows": [],
+      "choices": ["21", "19", "20"],
+      "answer": "21",
+      "correctFeedback": "Oui, 21 : tu as ajouté 3 à 18.",
+      "retryFeedback": "Compte les pas entre les deux premiers nombres. Fais autant de pas après le dernier.",
+      "picture": {
+        "art": "diagrams/bande-12-15-18-x",
+        "description": "Une bande de nombres : 12, 15, 18, une case avec un point d’interrogation."
+      },
+      "variations": [
+        {
+          "prompt": "La suite est 16, 20, 24. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["25", "27", "28"],
+          "answer": "28",
+          "correctFeedback": "Oui, 28 : tu as ajouté 4 à 24.",
+          "retryFeedback": "Compte les pas entre les deux premiers nombres. Fais autant de pas après le dernier.",
+          "picture": {
+            "art": "diagrams/bande-16-20-24-x",
+            "description": "Une bande de nombres : 16, 20, 24, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-92afe5654d"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-f5f1554417"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-f3beaced2a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-b7a56873cd"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-670671cd97"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-59e19706d5"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 18, 24, 30. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["31", "36", "35"],
+          "answer": "36",
+          "correctFeedback": "Oui, 36 : tu as ajouté 6 à 30.",
+          "retryFeedback": "Compte les pas entre les deux premiers nombres. Fais autant de pas après le dernier.",
+          "picture": {
+            "art": "diagrams/bande-18-24-30-x",
+            "description": "Une bande de nombres : 18, 24, 30, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-49e159ad41"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-6fed2af9ee"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-f3beaced2a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-eb1e33e8a8"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-76a50887d8"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-9f14025af0"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 24, 27, 30. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["31", "32", "33"],
+          "answer": "33",
+          "correctFeedback": "Oui, 33 : tu as ajouté 3 à 30.",
+          "retryFeedback": "Compte les pas entre les deux premiers nombres. Fais autant de pas après le dernier.",
+          "picture": {
+            "art": "diagrams/bande-24-27-30-x",
+            "description": "Une bande de nombres : 24, 27, 30, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-b54ff37c84"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-ac61caf6da"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-f3beaced2a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-eb1e33e8a8"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-e29c9c180c"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-c6f3ac5794"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 28, 32, 36. Quel nombre vient après ?",
+          "visualRows": [],
+          "choices": ["40", "37", "39"],
+          "answer": "40",
+          "correctFeedback": "Oui, 40 : tu as ajouté 4 à 36.",
+          "retryFeedback": "Compte les pas entre les deux premiers nombres. Fais autant de pas après le dernier.",
+          "picture": {
+            "art": "diagrams/bande-28-32-36-x",
+            "description": "Une bande de nombres : 28, 32, 36, une case avec un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-59024e2535"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-b22c2bb4e0"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-f3beaced2a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-d59eced1de"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-7a61b53701"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-0b918943df"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-6-les-suites-clip-b39f86ddb8"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-8371fa2d63"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-f3beaced2a"
+        },
+        "choice-1": {
+          "clip": "game-nombres-6-les-suites-clip-6f4b661212"
+        },
+        "choice-2": {
+          "clip": "game-nombres-6-les-suites-clip-9400f1b21c"
+        },
+        "choice-3": {
+          "clip": "game-nombres-6-les-suites-clip-f5ca38f748"
+        }
+      }
+    },
+    {
+      "prompt": "La règle est + 10. Dans la suite 230, 240, 250, 265, 270, quel nombre ne suit pas la règle ?",
+      "visualRows": [],
+      "choices": ["270", "265", "240"],
+      "answer": "265",
+      "correctFeedback": "Oui, 265 : ici, la règle donne 260.",
+      "retryFeedback": "Pars du premier nombre et applique la règle. Compare chaque saut, un par un.",
+      "variations": [
+        {
+          "prompt": "La règle est + 100. Dans la suite 200, 300, 400, 550, 600, quel nombre ne suit pas la règle ?",
+          "visualRows": [],
+          "choices": ["550", "600", "300"],
+          "answer": "550",
+          "correctFeedback": "Oui, 550 : ici, la règle donne 500.",
+          "retryFeedback": "Pars du premier nombre et applique la règle. Compare chaque saut, un par un.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-05341c5d83"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-a8db48bfb4"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-a0d863e33e"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-f89f8d0e73"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-284b7e6d78"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-983bd614bb"
+            }
+          }
+        },
+        {
+          "prompt": "La règle est + 20. Dans la suite 320, 340, 360, 390, 400, quel nombre ne suit pas la règle ?",
+          "visualRows": [],
+          "choices": ["340", "400", "390"],
+          "answer": "390",
+          "correctFeedback": "Oui, 390 : ici, la règle donne 380.",
+          "retryFeedback": "Pars du premier nombre et applique la règle. Compare chaque saut, un par un.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-7d32a96a53"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-e9d42388ea"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-a0d863e33e"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-9644294ac4"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-26d228663f"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-48a1a756f2"
+            }
+          }
+        },
+        {
+          "prompt": "La règle est + 50. Dans la suite 400, 450, 500, 560, 600, quel nombre ne suit pas la règle ?",
+          "visualRows": [],
+          "choices": ["560", "600", "450"],
+          "answer": "560",
+          "correctFeedback": "Oui, 560 : ici, la règle donne 550.",
+          "retryFeedback": "Pars du premier nombre et applique la règle. Compare chaque saut, un par un.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-2685ac223f"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-20509d937f"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-a0d863e33e"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-6bcaea9882"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-284b7e6d78"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-83151157c1"
+            }
+          }
+        },
+        {
+          "prompt": "La règle est + 25. Dans la suite 100, 125, 150, 185, 200, quel nombre ne suit pas la règle ?",
+          "visualRows": [],
+          "choices": ["125", "185", "200"],
+          "answer": "185",
+          "correctFeedback": "Oui, 185 ne suit pas la règle : le saut avant lui est trop grand.",
+          "retryFeedback": "Pars du premier nombre et applique la règle. Compare chaque saut, un par un.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-7b82a4e65e"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-5a8b6e3cf0"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-a0d863e33e"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-0f8ef3377b"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-61a229bae1"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-27badc983d"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-6-les-suites-clip-7ab8ab72dc"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-44b951be43"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-a0d863e33e"
+        },
+        "choice-1": {
+          "clip": "game-nombres-6-les-suites-clip-d8d1790737"
+        },
+        "choice-2": {
+          "clip": "game-nombres-6-les-suites-clip-768b84ef05"
+        },
+        "choice-3": {
+          "clip": "game-nombres-6-les-suites-clip-6af1f692e9"
+        }
+      }
+    },
+    {
+      "prompt": "La suite est 100, 150, 200. Quels sont les trois nombres suivants ?",
+      "visualRows": [],
+      "choices": ["200, 250, 300", "210, 220, 230", "250, 300, 350"],
+      "answer": "250, 300, 350",
+      "correctFeedback": "Oui, 250, 300, 350 : tu as ajouté 50 à chaque saut.",
+      "retryFeedback": "Trouve la règle, puis fais un saut après le dernier nombre. Ne reprends pas un nombre de la question.",
+      "variations": [
+        {
+          "prompt": "La suite est 130, 230, 330. Quels sont les trois nombres suivants ?",
+          "visualRows": [],
+          "choices": ["430, 530, 630", "340, 350, 360", "330, 430, 530"],
+          "answer": "430, 530, 630",
+          "correctFeedback": "Oui, 430, 530, 630 : tu as ajouté 100 à chaque saut.",
+          "retryFeedback": "Trouve la règle, puis fais un saut après le dernier nombre. Ne reprends pas un nombre de la question.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-03cf444e71"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-d4d5cafe2e"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-0a37507398"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-5329806c84"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-40a5119d3b"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-f5a697aa49"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 300, 320, 340. Quels sont les trois nombres suivants ?",
+          "visualRows": [],
+          "choices": ["340, 360, 380", "360, 380, 400", "350, 360, 370"],
+          "answer": "360, 380, 400",
+          "correctFeedback": "Oui, 360, 380, 400 : tu as ajouté 20 à chaque saut.",
+          "retryFeedback": "Trouve la règle, puis fais un saut après le dernier nombre. Ne reprends pas un nombre de la question.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-0f0ae2d005"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-ac0c9ec49a"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-0a37507398"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-63c5bd0e39"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-711aa54371"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-b6713e1741"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 300, 325, 350. Quels sont les trois nombres suivants ?",
+          "visualRows": [],
+          "choices": ["375, 400, 425", "350, 400, 450", "355, 360, 365"],
+          "answer": "375, 400, 425",
+          "correctFeedback": "Oui, 375, 400, 425 : tu as ajouté 25 à chaque saut.",
+          "retryFeedback": "Trouve la règle, puis fais un saut après le dernier nombre. Ne reprends pas un nombre de la question.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-43952866ea"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-5236de01fd"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-0a37507398"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-ef74aee67f"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-8718b0c0f7"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-395393e614"
+            }
+          }
+        },
+        {
+          "prompt": "La suite est 560, 570, 580. Quels sont les trois nombres suivants ?",
+          "visualRows": [],
+          "choices": ["580, 590, 600", "590, 600, 610", "680, 780, 880"],
+          "answer": "590, 600, 610",
+          "correctFeedback": "Oui, 590, 600, 610 : tu as ajouté 10 à chaque saut.",
+          "retryFeedback": "Trouve la règle, puis fais un saut après le dernier nombre. Ne reprends pas un nombre de la question.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-6-les-suites-clip-da175938c3"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-67fe26ac53"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-6-les-suites-clip-0a37507398"
+            },
+            "choice-1": {
+              "clip": "game-nombres-6-les-suites-clip-6f83718975"
+            },
+            "choice-2": {
+              "clip": "game-nombres-6-les-suites-clip-a9c448b187"
+            },
+            "choice-3": {
+              "clip": "game-nombres-6-les-suites-clip-1931e8b184"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-6-les-suites-clip-cfa9261b4c"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-f089452d05"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-6-les-suites-clip-0a37507398"
+        },
+        "choice-1": {
+          "clip": "game-nombres-6-les-suites-clip-8e2927f3ce"
+        },
+        "choice-2": {
+          "clip": "game-nombres-6-les-suites-clip-41e71faab0"
+        },
+        "choice-3": {
+          "clip": "game-nombres-6-les-suites-clip-ff5057dd63"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-nombres-6-les-suites-clip-9ba5951924"
+    }
+  }
+}
