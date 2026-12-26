@@ -20,3 +20,27 @@ dependencyResolutionManagement {
 
 rootProject.name = 'AppForKids'
 include ':app'
+
+// The Google Play version of one app: a project for each game's asset pack, made from the catalogue
+// (docs/adr/0016). Without this property there are no packs, and every build holds all recordings.
+def playApp = providers.gradleProperty('appforkidsPlayApp')
+if (playApp.present) {
+    def python = System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3'
+    def names = providers.exec {
+        workingDir rootDir
+        commandLine python, 'scripts/play_packs.py', 'names', '--app', playApp.get()
+        ignoreExitValue = true
+    }
+    // Gradle shows neither the reason of a failure nor the warning near Google Play's limit itself.
+    def message = names.standardError.asText.get().trim()
+    if (names.result.get().exitValue != 0) throw new GradleException(message)
+    if (message) logger.warn(message)
+    def packNames = names.standardOutput.asText.get().readLines()
+    packNames.each { name ->
+        def folder = new File(rootDir, "build/play-packs/${name}")
+        folder.mkdirs()
+        include ":${name}"
+        project(":${name}").projectDir = folder
+        project(":${name}").buildFileName = '../../../gradle/play-pack.gradle'
+    }
+}

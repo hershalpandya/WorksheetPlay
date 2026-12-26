@@ -31,6 +31,32 @@ WorksheetPlay publishes family-signed APKs for every built app in `config/apps.j
 | **Rolling build**     | `refs/heads/main` (tag `latest`)           | **Pre-release** (`--prerelease --latest=false`) | Replaced on every passing push to `main`                                              |
 | **Recordings**        | none (tag `recordings`)                    | **Pre-release**                                 | Files are only added ([ADR 0017](adr/0017-keep-goldens-and-recordings-out-of-git.md)) |
 
+## Google Play Version
+
+Every run that publishes, for `main` or a `v*` tag, also builds a signed app bundle with the same version code, for
+apps that have an `app/src/<flavor>/play-packs.json`. It is kept for 30 days as the run's
+`google-play-bundle` artifact, not on the release page: families install the APK from there, and the
+maintainer uploads the bundle in Play Console ([ADR 0016](adr/0016-deliver-audio-with-play-asset-packs.md)).
+
+The app cannot download packs yet ([#335](https://github.com/hershalpandya/WorksheetPlay/issues/335),
+step 5), so do not upload a bundle to Google Play before that: all but the built-in games would be
+silent.
+
+- **Asset packs:** `scripts/play_packs.py` gives each game in the catalogue its own on-demand pack.
+  The base app keeps the shared sounds, every title and the built-in games. An archived revision's
+  clips are in its game's pack.
+- **Built-in games:** `play-packs.json` names exactly one for each school year with games. The build
+  stops when a year has none.
+- **Limit:** Google Play allows 100 packs. The build warns at 90 and stops above 100. Near the limit,
+  group 2 to 5 games of one series, which needs a change to `play_packs.py`.
+- **Checks:** every pull request builds the bundle and runs `play_packs.py check`: each approved clip
+  is there once, in the right place.
+- **Several apps:** the Android plugin gives asset packs to the whole project, not to one flavor.
+  `-PappforkidsPlayApp=<app>` therefore builds only that app, so no app carries another's recordings.
+  It refuses to build an APK, whose games would have no sound.
+
+To build one locally: `./gradlew :app:bundlePetitsPasCoverage -PappforkidsPlayApp=petits-pas`.
+
 ## Release Notes
 
 Release notes are configured in [`.github/release.yml`](../.github/release.yml) and assembled by

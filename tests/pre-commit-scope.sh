@@ -31,6 +31,7 @@ mkdir -p \
   app/src/proefApp/assets/audio \
   config \
   docs \
+  gradle \
   scripts \
   tests
 
@@ -39,6 +40,8 @@ touch \
   .agents/skills/testing/SKILL.md \
   .husky/pre-commit \
   app/build.gradle \
+  build.gradle \
+  gradle/play-pack.gradle \
   app/lint-baseline.xml \
   app/src/main/AndroidManifest.xml \
   app/src/main/java/be/hershalpandya/appforkids/MainActivity.java \
@@ -47,6 +50,7 @@ touch \
   app/src/main/diagrams/assiettes-2-1.py \
   app/src/petitsPas/assets/games/compter-les-etoiles.json \
   app/src/petitsPas/assets/classification-v1.json \
+  app/src/petitsPas/play-packs.json \
   app/src/petitsPas/starter-approvals.json \
   app/src/petitsPas/vocabulary-digests.json \
   app/src/petitsPas/assets/audio/manifest.json \
@@ -130,6 +134,20 @@ git add app/src/petitsPas/assets/games/compter-les-etoiles.json \
   app/src/petitsPas/assets/classification-v1.json
 assert_plan "release-metadata" $'npm run lint:python\nnpm run typecheck\nnpm run test:fast'
 reset_index
+
+# The Google Play split runs Python checks only.
+echo "{}" >> app/src/petitsPas/play-packs.json
+git add app/src/petitsPas/play-packs.json
+assert_plan "play-packs" $'npm run lint:python\nnpm run typecheck\nnpm run test:fast'
+reset_index
+
+# The root build file and the shared pack script each run petitsPas Debug lint.
+for file in build.gradle gradle/play-pack.gradle; do
+  echo "// change" >> "$file"
+  git add "$file"
+  assert_plan "$file" './gradlew :app:lintPetitsPasDebug'
+  reset_index
+done
 
 # Shared Java commit formats only the staged Java file and runs petitsPas Debug lint.
 echo "// change" >> app/src/main/java/be/hershalpandya/appforkids/MainActivity.java

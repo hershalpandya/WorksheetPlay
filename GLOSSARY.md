@@ -61,7 +61,8 @@ depends on.
   « Nederlands »), whatever the app. Petits Pas's frozen vocabularies call it `french`.
 - **Built-in game** — a game whose read-aloud clips always ship inside the Google Play base app. Not the
   same as a _starter_ ([ADR 0016](docs/adr/0016-deliver-audio-with-play-asset-packs.md)).
-- **Asset pack** — one game's read-aloud clips as Google Play downloads them.
+- **Asset pack** — one game's read-aloud clips as Google Play downloads them. `scripts/play_packs.py`
+  makes one for each game that is not built in.
 - **Audio bundle** — one game's read-aloud clips, or the shared ones, as a file in GitHub Releases
   ([ADR 0017](docs/adr/0017-keep-goldens-and-recordings-out-of-git.md)). Not an Android App Bundle.
 - **Read-aloud clip** — a verified recording of one piece of on-screen text, bundled in the APK.

@@ -228,6 +228,28 @@ class BuildAndPublishTest(unittest.TestCase):
         self.assertIn("--version-name", cmd)
         self.assertEqual("1.0.0", cmd[cmd.index("--version-name") + 1])
 
+    def test_the_play_bundle_continues_the_version_codes_and_needs_the_family_key(self) -> None:
+        calls: list[list[str]] = []
+
+        def fake_run(cmd: list[str | Path], **_: object) -> subprocess.CompletedProcess[str]:
+            calls.append([str(part) for part in cmd])
+            return subprocess.CompletedProcess(cmd, 0)
+
+        for certificate, message in ((publish_apks.family_certificate(), None), ("0" * 64, "key")):
+            with (
+                self.subTest(certificate=certificate),
+                patch.object(publish_apks, "bundle_certificates", return_value=[certificate]),
+            ):
+                if message is None:
+                    publish_apks.build_play(Path("/out"), 610, "refs/heads/main", SHA, fake_run)
+                else:
+                    with self.assertRaisesRegex(publish_apks.PublishError, message):
+                        publish_apks.build_play(Path("/out"), 610, "refs/heads/main", SHA, fake_run)
+
+        command = calls[0][2:]
+        self.assertEqual(["bundle", "--app", "petits-pas", "--version-code", "610"], command[:5])
+        self.assertEqual(str(Path("/out/petits-pas.aab")), command[-1])
+
     def test_publish_rolling_main_sets_prerelease_and_not_latest(self) -> None:
         recorded_calls: list[tuple[str, ...]] = []
         recorded_notes: list[str] = []

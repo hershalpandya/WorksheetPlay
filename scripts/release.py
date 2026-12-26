@@ -14,8 +14,11 @@ from pathlib import Path
 from typing import Any
 
 from app_registry import AppProfile, app_of, default_app_id, registry
+from audio_bundles import BundleError
 from game_format import GAME_ID, AppVocabulary, classification_labels, validate_game
 from jsonio import DataError, encoded, fields, nonempty, read_json, text_array, unique_fields
+from play_packs import PackError
+from play_packs import check as check_play_bundle
 from release_snapshot import (
     ART,
     fingerprint,
@@ -331,6 +334,65 @@ def inspect_apk_details(apk: Path, sdk_tools: Path) -> ApkInfo:
     return parse_apk_identity(signature, manifest, apk)
 
 
+def require_signing_key() -> None:
+    for key in (
+        "APPFORKIDS_KEYSTORE",
+        "APPFORKIDS_KEY_ALIAS",
+        "APPFORKIDS_STORE_PASSWORD",
+        "APPFORKIDS_KEY_PASSWORD",
+    ):
+        if not os.environ.get(key):
+            raise ReleaseError(f"Set {key} to configure release signing; see the README")
+
+
+def gradle() -> Path:
+    return REPO / ("gradlew.bat" if sys.platform == "win32" else "gradlew")
+
+
+def bundle_certificates(bundle: Path) -> list[str]:
+    """The SHA-256 of each certificate that signed an app bundle, which apksigner cannot read."""
+    java_home = os.environ.get("JAVA_HOME")
+    keytool = Path(java_home) / "bin/keytool" if java_home else Path("keytool")
+    output = subprocess.run(
+        [keytool, "-J-Duser.language=en", "-printcert", "-jarfile", bundle],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    found = re.findall(r"^\s*SHA256: ([0-9A-F:]+)$", output, re.M)
+    return [value.replace(":", "").lower() for value in found]
+
+
+def build_bundle(app: AppProfile, version_code: int, version_name: str, output: Path) -> None:
+    """Build the signed app bundle for Google Play, with one asset pack per game."""
+    if not 1 <= version_code <= 2100000000:
+        raise ReleaseError("--version-code must be between 1 and 2100000000")
+    if output.suffix != ".aab":
+        raise ReleaseError("--output must end in .aab")
+    require_signing_key()
+    with tempfile.TemporaryDirectory(prefix="appforkids-bundle-") as directory:
+        build = Path(directory) / "build"
+        subprocess.run(
+            [
+                gradle(),
+                f":app:bundle{app.gradle_variant('release')}",
+                f"-PappforkidsPlayApp={app.id}",
+                f"-PappforkidsReleaseBuildDir={build}",
+                f"-PappforkidsVersionCode={version_code}",
+                f"-PappforkidsVersionName={validate_version_name(version_name)}",
+            ],
+            cwd=REPO,
+            check=True,
+        )
+        variant = app.gradle_variant("release")
+        folder = build / "outputs/bundle" / (variant[0].lower() + variant[1:])
+        bundle = folder / f"app-{app.flavor}-release.aab"
+        print(check_play_bundle(app, bundle, version_code))
+        output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(bundle, output)
+    print(f"Built signed {app.application_id} version {version_code} for Google Play: {output}")
+
+
 def build_apk(args: argparse.Namespace, context: ReleaseContext) -> None:
     if args.game and args.store is None:
         raise ReleaseError("--store is required when choosing approved games")
@@ -344,14 +406,7 @@ def build_apk(args: argparse.Namespace, context: ReleaseContext) -> None:
     if args.output.suffix != ".apk":
         raise ReleaseError("--output must end in .apk")
 
-    for key in (
-        "APPFORKIDS_KEYSTORE",
-        "APPFORKIDS_KEY_ALIAS",
-        "APPFORKIDS_STORE_PASSWORD",
-        "APPFORKIDS_KEY_PASSWORD",
-    ):
-        if not os.environ.get(key):
-            raise ReleaseError(f"Set {key} to configure release signing; see the README")
+    require_signing_key()
     sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
     if not sdk:
         raise ReleaseError("Set ANDROID_HOME to the Android SDK; see the README")
@@ -382,7 +437,7 @@ def build_apk(args: argparse.Namespace, context: ReleaseContext) -> None:
         )
         build = work / "build"
         gradle_command: list[str | Path] = [
-            REPO / ("gradlew.bat" if sys.platform == "win32" else "gradlew"),
+            gradle(),
             f":app:assemble{context.app.gradle_variant('release')}",
             f"-PappforkidsReleaseSelection={manifest}",
             f"-PappforkidsReleaseBuildDir={build}",
@@ -442,6 +497,11 @@ def main() -> int:
     release.add_argument(
         "--previous-apk", type=Path, help="verify an update against this signed APK"
     )
+    play = commands.add_parser("bundle", help="build the signed app bundle for Google Play")
+    play.add_argument("--app", default=default_app_id(), help="registered app ID")
+    play.add_argument("--version-code", required=True, type=int)
+    play.add_argument("--version-name", required=True, help="Android versionName")
+    play.add_argument("--output", required=True, type=Path)
     package = commands.add_parser("package-catalogue", help="stage the game assets for Gradle")
     package.add_argument("output", type=Path)
     package.add_argument("--selection", type=Path)
@@ -466,9 +526,18 @@ def main() -> int:
             approve_opened(args.store, args.draft, args.fingerprint, context)
         elif args.command == "build":
             build_apk(args, context)
+        elif args.command == "bundle":
+            build_bundle(app, args.version_code, args.version_name, args.output)
         else:
             package_catalogue(args.output, args.selection, context, with_media=args.with_media)
-    except (OSError, ValueError, ReleaseError, subprocess.CalledProcessError) as error:
+    except (
+        OSError,
+        ValueError,
+        ReleaseError,
+        PackError,
+        BundleError,
+        subprocess.CalledProcessError,
+    ) as error:
         print(f"Release stopped: {error}", file=sys.stderr)
         if isinstance(error, subprocess.CalledProcessError) and error.stderr:
             print(error.stderr, file=sys.stderr)

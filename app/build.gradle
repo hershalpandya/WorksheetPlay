@@ -1,22 +1,5 @@
-// Dependabot security alerts: the Android and Roborazzi Gradle plugins pull in
-// older transitive libraries. Constrain them to patched releases.
-buildscript {
-    dependencies {
-        constraints {
-            classpath('com.google.guava:guava:33.8.0-jre') { because 'Dependabot alert 60' }
-            classpath('org.apache.commons:commons-lang3:3.22.0') { because 'Dependabot alert 58' }
-            classpath('org.apache.httpcomponents:httpclient:4.5.14') { because 'Dependabot alert 57' }
-            classpath('org.bouncycastle:bcprov-jdk18on:1.87') { because 'Dependabot alerts 50 and 51' }
-            classpath('org.bouncycastle:bcpkix-jdk18on:1.87') { because 'Dependabot alert 19' }
-            classpath('org.bitbucket.b_c:jose4j:0.9.7') { because 'Dependabot alert 16' }
-            classpath('org.jdom:jdom2:2.0.6.1') { because 'Dependabot alert 14' }
-            classpath('org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0') { because 'Dependabot alert 59' }
-        }
-    }
-}
-
 plugins {
-    id 'com.android.application' version '9.5.3'
+    id 'com.android.application'
     id 'jacoco'
 }
 
@@ -77,6 +60,16 @@ if (privacyPolicyUrl) {
 }
 def buildTypeNames = ['debug', 'release', 'coverage']
 def releaseSelection = providers.gradleProperty('appforkidsReleaseSelection')
+// -PappforkidsPlayApp=<app> builds that app's bundle for Google Play, with one asset pack per game
+// (docs/adr/0016). Every other build, and so every APK, holds all the recordings.
+def playApp = providers.gradleProperty('appforkidsPlayApp').getOrNull()
+// Asset packs belong to the whole project, not to one flavor: with a second app in the build, its
+// bundle would carry this app's recordings.
+if (playApp) builtApps = builtApps.findAll { it.id == playApp }
+def playPacks = playApp ? rootProject.subprojects.findAll { it.name.startsWith('game_') } : []
+if (playApp && releaseSelection.present) {
+    throw new GradleException('A Google Play bundle holds only the games of this repository.')
+}
 def pythonCommand = System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3'
 // Keep shipped apps on the checked path even if a starter approvals file goes missing.
 def shippedApps = ['petits-pas']
@@ -167,6 +160,8 @@ builtApps.each { app ->
                     readAloudScriptInputs,
                     rootProject.file('scripts/release.py'),
                     rootProject.file('scripts/release_snapshot.py'),
+                    rootProject.file('scripts/play_packs.py'),
+                    rootProject.file('scripts/audio_bundles.py'),
                     rootProject.file('scripts/app_strings.py'),
                     rootProject.file('scripts/game_format.py'),
                     rootProject.file('scripts/game_art.py'),
@@ -217,17 +212,41 @@ builtApps.each { app ->
         into stagedAudio
         from(audio) { into 'audio' }
     }
+    def staged = catalogue
+    def stagingTasks = [generateProfile, prepareCatalogue]
+    if (app.id == playApp) {
+        staged = layout.buildDirectory.dir("generated/play-base-assets/${flavor}")
+        def packsFolder = rootProject.layout.projectDirectory.dir('build/play-packs')
+        stagingTasks << tasks.register('splitPlayAudio', Exec) {
+            dependsOn prepareCatalogue
+            inputs.dir(catalogue)
+            inputs.dir(file("src/${flavor}/assets"))
+            inputs.file(file("src/${flavor}/play-packs.json"))
+            inputs.files(
+                rootProject.file('scripts/play_packs.py'),
+                rootProject.file('scripts/audio_bundles.py'),
+                rootProject.file('scripts/app_registry.py'),
+                rootProject.file('scripts/jsonio.py'),
+                appRegistryFile,
+            )
+            outputs.dir(staged)
+            playPacks.each { outputs.dir(it.file('src/main/assets')) }
+            commandLine pythonCommand, rootProject.file('scripts/play_packs.py'), 'split', '--app', app.id,
+                    catalogue.get().asFile, staged.get().asFile, packsFolder.asFile
+        }
+    }
     appStaging[flavor] = [
-        app: app, profile: profile, catalogue: catalogue, stagedAudio: stagedAudio,
+        app: app, profile: profile, catalogue: staged, stagedAudio: stagedAudio,
         packaged: packaged,
         tasks: packaged
-            ? [generateProfile, prepareCatalogue]
+            ? stagingTasks
             : [generateProfile, prepareCatalogue, stageReadAloud, stageArt],
     ]
 }
 
 android {
     namespace 'be.hershalpandya.appforkids'
+    if (playApp) assetPacks = playPacks.collect { it.path }
     compileSdk 37
     buildToolsVersion '36.0.0'
 
@@ -456,6 +475,19 @@ appStaging.each { flavor, staged ->
     def names = buildTypeNames.collect { "pre${flavor.capitalize()}${it.capitalize()}Build".toString() }
     tasks.matching { it.name in names }.configureEach {
         dependsOn staged.tasks
+    }
+}
+
+if (playApp) {
+    // The packs' files are plain folders to the Android plugin, so it does not know what makes them.
+    tasks.matching { it.name.contains('AssetPack') || it.name.startsWith('package') }.configureEach {
+        dependsOn 'splitPlayAudio'
+    }
+    // Asset packs need Google Play: an APK built this way would have games without sound.
+    tasks.matching { it.name ==~ /package\w+(Debug|Release|Coverage)/ }.configureEach {
+        doFirst {
+            throw new GradleException('-PappforkidsPlayApp builds only an app bundle. Leave it out for an APK.')
+        }
     }
 }
 
