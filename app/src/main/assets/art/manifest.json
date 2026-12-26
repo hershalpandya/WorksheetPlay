@@ -529,6 +529,776 @@
     "year": "P1",
     "sha256": "a87305f683eb778f3666aa23980d134bee47c3726383b82a02140a550017ac9d"
   },
+  "diagrams/bande-0-200-400-x.webp": {
+    "answer": "600",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-0-200-400-x.py",
+    "programSha256": "3ab72b172c0fadb32cd7ad39722a648e02448c03bc50604a01d94db68cada837",
+    "svgSha256": "a53b1ddf7d48ca058c2aebb043cca25acbe461ffcdb09643c1b7857800e71dda",
+    "year": "P3",
+    "sha256": "e7c2702efddac384785a6f1d19332e6647b3d76185a3311270c562712a54d855"
+  },
+  "diagrams/bande-0-5-10-15-x.webp": {
+    "answer": "20",
+    "asks": "A strip of number cells reading 0, 5, 10, 15, ?. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-0-5-10-15-x.py",
+    "programSha256": "5fed96ec1e3683bef3f316d269c10432c2fcaed45df3e3cc7a9c6e42ec92ab9d",
+    "svgSha256": "4a1977308538f316b9e41fee4800f55ec19a2b9997ba3eccb7f92e35087112ea",
+    "year": "P1",
+    "sha256": "186f58d5da9188fe7b6279f4a668721b7702f3e8fa5d9326954e7c128b2d964d"
+  },
+  "diagrams/bande-0-5-10-x-20.webp": {
+    "answer": "15",
+    "asks": "A strip of number cells reading 0, 5, 10, ?, 20. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-0-5-10-x-20.py",
+    "programSha256": "884be6e34f458b60ae40aa2d29ef981b9a0e257e4e5a66a04448ba1fd6385e78",
+    "svgSha256": "ed7d70530889a96b380e057fa5d137a3ed3bd7cf58885f9c679f72335628f7fb",
+    "year": "P1",
+    "sha256": "9df0ac0a750da947bf3b5bd20d8561a360dfffa7642802607440953a396da262"
+  },
+  "diagrams/bande-0-5-x-15-20.webp": {
+    "answer": "10",
+    "asks": "A strip of number cells reading 0, 5, ?, 15, 20. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-0-5-x-15-20.py",
+    "programSha256": "428b2001fd9666f53641dfcfd9dc438bcedace8e5522edd6e127f554dae01e13",
+    "svgSha256": "655d0e448eb7b31ac7a2965253a36d404f638db254b791a6077141868d6fd0fd",
+    "year": "P1",
+    "sha256": "e06eea0fac63029e376d83f913e2b6f102fd9caea211847824d3b9aed9550a9a"
+  },
+  "diagrams/bande-1-2-x-4-5-6.webp": {
+    "answer": "3",
+    "asks": "A strip of number cells reading 1, 2, ?, 4, 5, 6. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-1-2-x-4-5-6.py",
+    "programSha256": "a4b38f1a7d99e44356c912d26cc648b37593c73c72fd025fb8281cdf56ade48c",
+    "svgSha256": "497dba36edcaaba2c7aeec3cadb0db6f02dca456ba8ba3e42bd80022fe3f2356",
+    "year": "P1",
+    "sha256": "66eebe48950aedad414a1c9c337b71fb74e75aa47a22f012dea34085cf8902e2"
+  },
+  "diagrams/bande-10-11-12-13-x-15.webp": {
+    "answer": "14",
+    "asks": "A strip of number cells reading 10, 11, 12, 13, ?, 15. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-10-11-12-13-x-15.py",
+    "programSha256": "f2a4896a85353692ef322b96eeb645993414ad79efbcc6fd5eb1c9a58be65129",
+    "svgSha256": "85884bdd87137cddff1c2897cf9c9957bb61c4deeb38f0932f8b2cbf95b874d4",
+    "year": "P1",
+    "sha256": "f0cb6e9bed96dae441d6093771b170ac9709d231d0d1cfdb171a9362fd58d87b"
+  },
+  "diagrams/bande-10-12-14-x-18-20.webp": {
+    "answer": "16",
+    "asks": "A strip of number cells reading 10, 12, 14, ?, 18, 20. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-10-12-14-x-18-20.py",
+    "programSha256": "dd7d333c1289a98c6b723070a29c15aae9d052d60f3c0b0579f1fb5ff6ba84a5",
+    "svgSha256": "4cd94b9d36b4c9b81f546c5031c9d1e9ad7c1f9ed0503527322d72db46c7a58f",
+    "year": "P1",
+    "sha256": "9d2f6d2705c63215b967a5c07da9bb5adca36e40da387f29e005970a7c32e15a"
+  },
+  "diagrams/bande-10-12-14-x-18.webp": {
+    "answer": "16",
+    "asks": "The numbers on a strip counted by 2, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-10-12-14-x-18.py",
+    "programSha256": "c9b971f3957c283d1cc2c46a300cbf3d6b92b1214625b64cc632f138886f3b42",
+    "svgSha256": "2c3e9a8041e702325818612b5db1d2a4179a94daa241184dcc3fa3fe51641c2e",
+    "year": "P2",
+    "sha256": "56ede3a6bedc181c02d14aecaf710ef229e9e1edad140fb2979c0cf4af38674b"
+  },
+  "diagrams/bande-10-15-20-x-30.webp": {
+    "answer": "25",
+    "asks": "The numbers on a strip counted by 5, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-10-15-20-x-30.py",
+    "programSha256": "212ba5efb51e5e2e9c313142f893f293e5b6114f0c85fce1cd899882380e4478",
+    "svgSha256": "5c9e472ba5ec7bfd19c2946e8b11609d03167d7cbdf22a0a6d262f2bde6b041f",
+    "year": "P2",
+    "sha256": "1519c0a71bde1c6dde9ae1f6a09abfffed21d1efad31b99b864818c806ea3797"
+  },
+  "diagrams/bande-10-20-x-40-50.webp": {
+    "answer": "30",
+    "asks": "The numbers on a strip counted by 10, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-10-20-x-40-50.py",
+    "programSha256": "bf15548ca691262da83dbb57aecd56592dccdb07181af1a26ce3d37bb12364b3",
+    "svgSha256": "0a5c395b35738533551ffea930e1971ae50b21b5746e68c5e44585bc92d4a042",
+    "year": "P2",
+    "sha256": "924fac08393e86cb4af5a1ba43c9a2d050f065289f54b5cc032db3df3ac9ee02"
+  },
+  "diagrams/bande-100-125-150-x.webp": {
+    "answer": "175",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-100-125-150-x.py",
+    "programSha256": "795f332aa81f64385c93d325bd4c389aa68dc66fae73f3355244099a776a3385",
+    "svgSha256": "a02b70d4e3a119aacd8446f0e8f865bbf69d5bc294a88ade1358291727c4199d",
+    "year": "P3",
+    "sha256": "3b46c835e6b40269e59442d4a33d8950d780561dd15759a56467565ddc8ce6a2"
+  },
+  "diagrams/bande-100-300-500-x.webp": {
+    "answer": "700",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-100-300-500-x.py",
+    "programSha256": "ea45555a5d761242ea6b686b64585af273883039144ee006d9a09678b7a93d2e",
+    "svgSha256": "e79111b9edba71cf6e9d62d81815c6f2424605e61ac3bea4b7098b0ea1379690",
+    "year": "P3",
+    "sha256": "6ac366a0465a0b6c7242751d57463175bd9028cd5b03649fcde41248abc6b481"
+  },
+  "diagrams/bande-11-12-x-14-15-16.webp": {
+    "answer": "13",
+    "asks": "A strip of number cells reading 11, 12, ?, 14, 15, 16. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-11-12-x-14-15-16.py",
+    "programSha256": "36065fd27ec8d16fd68a25a0d7b408d85230a02699433c7ccab2926b12801a5c",
+    "svgSha256": "27446c0600456c65a8287df8d20418fee79e864a23bf3a5ee585df5c2ec8995e",
+    "year": "P1",
+    "sha256": "0937076529e125fba27dca278aee96a68a5130f5f7886ca28d997929e8f7cedf"
+  },
+  "diagrams/bande-12-15-18-x.webp": {
+    "answer": "21",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-12-15-18-x.py",
+    "programSha256": "976f93c52d13d0b0b1db431fb904634837203bf8373921e9e0217e169c77a2bb",
+    "svgSha256": "1a3f4f8302fc706074f0897753585d52d944f2c23fa46d0f5a3a9c73e6f2de82",
+    "year": "P3",
+    "sha256": "d7b7b3f2040156ce35d99a70aea18552a9d0bdbaf4a181ee0dceffe479d5b624"
+  },
+  "diagrams/bande-12-x-16-18-20.webp": {
+    "answer": "14",
+    "asks": "The numbers on a strip counted by 2, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-12-x-16-18-20.py",
+    "programSha256": "e6463ed86e999f7f64b92faddfb309b67932f0ca330222782cd1cfff69e2c50b",
+    "svgSha256": "dbf9452fe8fddfb8d7b01d1409702174a6ce27a267d9fd9d5be1d269ba5750a8",
+    "year": "P2",
+    "sha256": "bd97f6765b4b6a7029c399d86382f35c40f10a3c27479589d7563a40406b3785"
+  },
+  "diagrams/bande-130-150-x-190.webp": {
+    "answer": "170",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-130-150-x-190.py",
+    "programSha256": "fa4ca27c627f9104344a0431dfc2702e084b0c85ad35294074349850f171243d",
+    "svgSha256": "db6a5650b75e2671b3941d365556582863d0384b02a4c4ca119970d717014f71",
+    "year": "P3",
+    "sha256": "b0900eaca796307e5722cdf040209e1ae919918311d65746752ca1e13c5d5864"
+  },
+  "diagrams/bande-14-15-16-x-18-19.webp": {
+    "answer": "17",
+    "asks": "A strip of number cells reading 14, 15, 16, ?, 18, 19. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-14-15-16-x-18-19.py",
+    "programSha256": "45d9d33d8c5cc8b3a58d7c8e7da854454d47b506bf22f7a01619a4dc25676ce0",
+    "svgSha256": "a2d303398cde966fed0dfb40426f6d8c38dd033bf76f161106c16b026b4fe6f0",
+    "year": "P1",
+    "sha256": "84598b146f5cc5de89442db4f96374c99511410c0feb7a557ab781c14b1648a8"
+  },
+  "diagrams/bande-15-x-25-30-35.webp": {
+    "answer": "20",
+    "asks": "The numbers on a strip counted by 5, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-15-x-25-30-35.py",
+    "programSha256": "801fca18b6826e06c7d6d987516536d964b1a72e45d90ff1192a362b70b69c43",
+    "svgSha256": "58efff08b38f0c73c51d7e5a3f6b8357219b23cb4d7c5ac7e0a20ba990256bad",
+    "year": "P2",
+    "sha256": "177ad934167e1dade26406adcbec9e1040c45220b9c4589452306b3fa516d15a"
+  },
+  "diagrams/bande-16-20-24-x.webp": {
+    "answer": "28",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-16-20-24-x.py",
+    "programSha256": "dfa31b743a8b762e428ac76f4c9bc0321df647fc4f9e68b63d902c90a5c79bd2",
+    "svgSha256": "e328693a661bb5286f1984e1ab5a91769ee154f43589dcb9bb6ae9682fcc0db5",
+    "year": "P3",
+    "sha256": "e83dc3b3c33426e5c63aae67e1b02742d62b66bd4ef6a114ce003043579afce6"
+  },
+  "diagrams/bande-18-19-x.webp": {
+    "answer": "20",
+    "asks": "A strip of number cells reading 18, 19, ?. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-18-19-x.py",
+    "programSha256": "bc0bdc4f415ec5512735fda8cc43599297fc7154c8582277d100dae6df53cc8a",
+    "svgSha256": "99948c41e165f6af793ecf71ff44d01197e274b9a093fb64975c8fdd33a86d26",
+    "year": "P1",
+    "sha256": "3045eac1a88b70f39ee1f6ffdad864b61debeec5c5c7cb3f8c44c42aeb71c479"
+  },
+  "diagrams/bande-18-24-30-x.webp": {
+    "answer": "36",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-18-24-30-x.py",
+    "programSha256": "f5b9287d07dfdae43704835b40d6c895ebc9df9384365077961d16bdb4062119",
+    "svgSha256": "9e761174ae7dcf14bc97697cff3c23bcccdd670718ed22cae2385d1100f80861",
+    "year": "P3",
+    "sha256": "3e898127540af6f3d54e17f4a19fe3871263e71bdf9c5d5c014fca36ed250e4b"
+  },
+  "diagrams/bande-2-3-4-x-6-7.webp": {
+    "answer": "5",
+    "asks": "A strip of number cells reading 2, 3, 4, ?, 6, 7. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-2-3-4-x-6-7.py",
+    "programSha256": "27d611ae9d4f5a9f30f30325dd5a6b3728590e294276a59b67d751b7277658f3",
+    "svgSha256": "6c8e8520744d6b57dafb2c3799c9cd7075a73cb459abba9df2a16ca282351c57",
+    "year": "P1",
+    "sha256": "bbed472633f0c90e69c8b8414a930b1f3ffffb6fdf66eab3de21fd51ffd9033d"
+  },
+  "diagrams/bande-2-4-x-8-10.webp": {
+    "answer": "6",
+    "asks": "The numbers on a strip counted by 2, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-2-4-x-8-10.py",
+    "programSha256": "e66a2abf943ede19de86b8e51fab3ac0ef6800a54f5e6d77b9b0948240a642db",
+    "svgSha256": "74376a7463f4768518235c616f4982d7fc0058e4e3cd2e1d499400d40306ee23",
+    "year": "P2",
+    "sha256": "53287aca24160ccd519cd76a3d700fdd8248eabb8af10b802ff96798928865f6"
+  },
+  "diagrams/bande-20-25-30-x-40.webp": {
+    "answer": "35",
+    "asks": "The numbers on a strip counted by 5, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-20-25-30-x-40.py",
+    "programSha256": "b27830950b1e2d66d074962a491e91d7f368185f00eb956eff0fcc7053afd678",
+    "svgSha256": "9d76bf8083871dfb344c4fe337d21c9186303199bca2da05159f5248126dc1cb",
+    "year": "P2",
+    "sha256": "e8c03f31eb726f552e4cbe4d33299cffe2c2d2614a3144ed882899ea69d91518"
+  },
+  "diagrams/bande-200-225-250-x.webp": {
+    "answer": "275",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-200-225-250-x.py",
+    "programSha256": "4c5252581678ad41b88a1e9b484d07c38c9bbdae74f93629eb7467470b5d4d1b",
+    "svgSha256": "7f8456377b66769be78293cf16782fef5438dc4a9d9060a73db5aa4a1892d9dd",
+    "year": "P3",
+    "sha256": "78dd5d8cb52791d96f9f5d61f9cd2c9930c8c11722e73d3c168e30b416e8a202"
+  },
+  "diagrams/bande-200-250-300-x.webp": {
+    "answer": "350",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-200-250-300-x.py",
+    "programSha256": "6e4c34f6846af91c2b1d1591ff5edc80a3d2975d56d60774d37845f30db415a9",
+    "svgSha256": "0082d2587ad0f8bf280967a6cafb03a2dc8ad7397c60061dcab646a35ea72b5a",
+    "year": "P3",
+    "sha256": "c20a230433301f3f95f9a4394b1bb04b51582e2a6c83ce04b559a4d089b53365"
+  },
+  "diagrams/bande-200-400-600-x.webp": {
+    "answer": "800",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-200-400-600-x.py",
+    "programSha256": "6eba66232f0ddbc5f83bba84ac42e7ac0241e46a69ca0d4ed50a11dc7907a2d2",
+    "svgSha256": "9a5fd4551f82449e9fbf09d34c078a6c6ab7f7d9c65b5ef0bfa200b46355509d",
+    "year": "P3",
+    "sha256": "b98fba7b2d41c5bb71cb7e32badedb96ad638c690094d151a77c3ca82146cf8b"
+  },
+  "diagrams/bande-220-240-260-x.webp": {
+    "answer": "280",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-220-240-260-x.py",
+    "programSha256": "692b083267b7c4b744b12d3acdd401bbf1a428bbeee62135aa773bd5f58a0017",
+    "svgSha256": "718abf3a6a4f5640f7548f44cde7ab071396c93507fd79c48161cddf62a8428e",
+    "year": "P3",
+    "sha256": "001a01c8b3f1a578f24e75459d9f1bc710cb25edd330834a8d04897723bc4919"
+  },
+  "diagrams/bande-230-250-x-290.webp": {
+    "answer": "270",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-230-250-x-290.py",
+    "programSha256": "d8c1fa2f6cdcba63306a69615dea8b09a0e573a8772165defdb170e77f0fcb15",
+    "svgSha256": "70c50891980f61ce79beb0413f3bc37e6453ca75437ab33483e0924db96eaccd",
+    "year": "P3",
+    "sha256": "770b9de795908a90e6c0c88136ed424a6475af4f2ba19299ef345f321d6eb115"
+  },
+  "diagrams/bande-24-27-30-x.webp": {
+    "answer": "33",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-24-27-30-x.py",
+    "programSha256": "edf303b80cf21d365d99630c8287bf1e29101e790090d7d51befe233927f3a58",
+    "svgSha256": "968f811565919b2e930f33d675b519d4a4df41791b617a8e03cd64be6f22d4df",
+    "year": "P3",
+    "sha256": "d944d72772fa22f588a82287b56eeaf217921799422eeae5c37f98b313886aa0"
+  },
+  "diagrams/bande-270-280-290-x.webp": {
+    "answer": "300",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-270-280-290-x.py",
+    "programSha256": "e8a156a6fa437811c253b3182160dd466cf10482e2283c41ecb53cfb58de2994",
+    "svgSha256": "8527bcb58121efdef1a09768de0382433d8842acbd498563fdec154b30d7cda1",
+    "year": "P3",
+    "sha256": "95d22874e2461e2492969a976cafb1b56eee0ef49e46c0151becf8b39697c4de"
+  },
+  "diagrams/bande-28-32-36-x.webp": {
+    "answer": "40",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-28-32-36-x.py",
+    "programSha256": "ac3d14c8c1b6a1feccf42e1ab6f17ba034b0773dc0c8b881635dc50dc71ea58f",
+    "svgSha256": "367373fa30c656357ecda2a504b7c227ce43dbe152704d48768b56d19308f5b8",
+    "year": "P3",
+    "sha256": "2eb3a19fdf6d17acd0ab58ffcc9b80aa7419b6f8039953261997e9f4a452539b"
+  },
+  "diagrams/bande-30-35-x-45-50.webp": {
+    "answer": "40",
+    "asks": "The numbers on a strip counted by 5, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-30-35-x-45-50.py",
+    "programSha256": "e0467d2c7269a3a1127f7faefaddeac6cb2aec9e1994c16d4bd5f0a194508b4f",
+    "svgSha256": "c80d27e592c6c17d52e71728c5acdaea138b146b7fd34aa0bc7abc677962c329",
+    "year": "P2",
+    "sha256": "ca57ac41757255ec95a934cc8bd3977062d9f6529211c87a8180dc3f7afc44b9"
+  },
+  "diagrams/bande-30-40-50-x-70.webp": {
+    "answer": "60",
+    "asks": "The numbers on a strip counted by 10, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-30-40-50-x-70.py",
+    "programSha256": "5ef01287b7f1369946f8d5ed7103752558fd9bf7cdc63a488b0f1e8da7a1deff",
+    "svgSha256": "819c9d3a183f500b97d70811fd2efbbb3124ff662b7d88b685659a786f8a3a72",
+    "year": "P2",
+    "sha256": "673aba9e96b8118624f8abc985c135c3d404c77e4f01b73874d1cbd063281417"
+  },
+  "diagrams/bande-300-350-400-x.webp": {
+    "answer": "450",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-300-350-400-x.py",
+    "programSha256": "bf59d28fe7f0e05c126016aef8ddc0bfe6ebeba6c2c658c5c8345a10d521ca57",
+    "svgSha256": "1a740a81de5f1602de4e74fbe3578aa248bd37476d7584125c84f4f01959a121",
+    "year": "P3",
+    "sha256": "e44c739fab13a5c50521e04009085f607f6949a3c196dcba6e64c3a627cdd9a9"
+  },
+  "diagrams/bande-300-500-700-x.webp": {
+    "answer": "900",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-300-500-700-x.py",
+    "programSha256": "da547c4a3e18b3a3026bc40a79cf7750ecedf4d76ae05f2cf3fea7a8bc80ab76",
+    "svgSha256": "0cca4b3604c6c7068cedf73df76f987fd8adfaca4e51a860b0010a8bf48b7de4",
+    "year": "P3",
+    "sha256": "0b71180bfb30e698e0e8451bfb27872f5b5b0953baff8957d1cb215d03a74020"
+  },
+  "diagrams/bande-310-330-350-x.webp": {
+    "answer": "370",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-310-330-350-x.py",
+    "programSha256": "16a67c270d3b2e46ee8cac670944f8edda2805eb5aed8aef22178c832502efd5",
+    "svgSha256": "0d7abf847b325c98343b3b7ad2fea890a439aa0bf078c08e962b2f14904eaf18",
+    "year": "P3",
+    "sha256": "4c2b8c57db3aa732fa7db31c642943c74fb5a175d7f3b6207cd6ee803df237c8"
+  },
+  "diagrams/bande-320-310-300-x.webp": {
+    "answer": "290",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-320-310-300-x.py",
+    "programSha256": "95ece460a0ed0c95fee1a8cc0f300328e1d32b7ffe70dfe1d356a01063253ecd",
+    "svgSha256": "74fd1549ac0fe2b7be7dcc1caa7d7bf9c8db3282dbb585c676857beb08f5aa8e",
+    "year": "P3",
+    "sha256": "2c0a12ce125251208b6d9892a61d49280ff951b296b6d7fec1f8fb903481ce1a"
+  },
+  "diagrams/bande-370-380-390-x.webp": {
+    "answer": "400",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-370-380-390-x.py",
+    "programSha256": "71027ade4a240a4c30cc35a33ab0ca6e0a27696d75b897b54432959bb41148d8",
+    "svgSha256": "44197ba7de42fadae94889e318c822250264dd0f87423ceed05232245e5de599",
+    "year": "P3",
+    "sha256": "3e0a958b3557b913a3a3726812cbbb9bf05ef72001c74a2fde3fbb19f9e16935"
+  },
+  "diagrams/bande-4-5-6-x-8-9.webp": {
+    "answer": "7",
+    "asks": "A strip of number cells reading 4, 5, 6, ?, 8, 9. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-4-5-6-x-8-9.py",
+    "programSha256": "3b4fe1bf1f56464bcabe9a890814d759183ffd19ea2cadfcb59ee8ceef0c6373",
+    "svgSha256": "25c9d9c2becdb8edc163fb391432c6cc4ee12fef507884b208e6e97b7f289198",
+    "year": "P1",
+    "sha256": "a147224ae6b266dc9affa28802cf525d59336a9109c103330bf673b7b76d7bcd"
+  },
+  "diagrams/bande-4-6-8-x-12-14.webp": {
+    "answer": "10",
+    "asks": "A strip of number cells reading 4, 6, 8, ?, 12, 14. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-4-6-8-x-12-14.py",
+    "programSha256": "f6d2569ab9f85380598843152bfd36cc3fdc67e3985472eea14b4bb5fd65ba65",
+    "svgSha256": "e9cd25888de0d8ebb28590d5c06c5fb88fe44e2c1a09b41e7764185114224b89",
+    "year": "P1",
+    "sha256": "023662e72c5f7dca76a403e022156041814ae41af405662b9eb67188262759be"
+  },
+  "diagrams/bande-4-6-8-x-12.webp": {
+    "answer": "10",
+    "asks": "The numbers on a strip counted by 2, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-4-6-8-x-12.py",
+    "programSha256": "accce9360813756f50f5f41ccc7817cb1992ef0c2c32b398ec871ed6ef76760c",
+    "svgSha256": "d6ecaadaa5599f042c473ca7ab9977b89738e53a96f375976bdd67cd90aa4bc5",
+    "year": "P2",
+    "sha256": "16ab44a174731e10552893d0932ee82087236936b49ae6ebeb66078e51c91732"
+  },
+  "diagrams/bande-40-x-60-70-80.webp": {
+    "answer": "50",
+    "asks": "The numbers on a strip counted by 10, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-40-x-60-70-80.py",
+    "programSha256": "b0ba7190974bba4e410009ddaa7f1d957285ad5989c596bb08817a70bab769f9",
+    "svgSha256": "872020ae304e76ca146d9754ab6102eda7c01b06fae5e59ff64a17ebeb780de9",
+    "year": "P2",
+    "sha256": "0c30e0a9dafa6c9b5fb2fa5b248d67ad670e520cfb9882ea977553388f0aa448"
+  },
+  "diagrams/bande-400-425-450-x.webp": {
+    "answer": "475",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-400-425-450-x.py",
+    "programSha256": "56bc3d93da7a96a7b4effd9e8876e1007ecaef9fe22c0f8b74f6eaab1f11d09c",
+    "svgSha256": "6c437b78345bab95468386bcadadcdd4bb34a2bc572f8ca841e38829ab1544d3",
+    "year": "P3",
+    "sha256": "30da381e4e3bcc8d79214bed5026dc6907926e528c48a4d8cf8296b494c3359a"
+  },
+  "diagrams/bande-400-450-500-x.webp": {
+    "answer": "550",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-400-450-500-x.py",
+    "programSha256": "82e10be451e9f07ee36dcdd61c927ad0bc1ecb8d89020034798ca9eaf385fc82",
+    "svgSha256": "c694aa1b109d2aa38cea21a01bdbe49ff72b820825d230dcb99cb117cf7946b7",
+    "year": "P3",
+    "sha256": "331ced69f55dbfa65c96b3432d0453f955698b93e527a853d4e7b11ce53b395a"
+  },
+  "diagrams/bande-400-600-800-x.webp": {
+    "answer": "1000",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-400-600-800-x.py",
+    "programSha256": "a032d872fa2c1450798c19e61eefccce84d9ad09ef6d97df148432da41a2c8c5",
+    "svgSha256": "b35ed9d669f440d5181f49f9c047bf381663e0019d3cc3a7710425d39b30ef31",
+    "year": "P3",
+    "sha256": "847c9dcc4a3ca15b17bf643f620113cabd202bda679c8ffa6553e3dcc772e7a6"
+  },
+  "diagrams/bande-420-410-400-x.webp": {
+    "answer": "390",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-420-410-400-x.py",
+    "programSha256": "fabe38ed5fd78093493df1b8973f09284266a30f904e47d94b923a3b3b472612",
+    "svgSha256": "df978f49b72fce9aca26dd4c731787a5153b4fa99d122c0e6bab17f7ffc4cd9d",
+    "year": "P3",
+    "sha256": "5de7b62f4e33b1c434f42de8b03c9bc24d47244142e318a5863029338af61d92"
+  },
+  "diagrams/bande-420-440-460-x.webp": {
+    "answer": "480",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-420-440-460-x.py",
+    "programSha256": "006c9b3c55167e0da6527b0c4b624401ce4f7d56325e96b27f5153f09abdd3e3",
+    "svgSha256": "04a53201a673806393cd4700d4798c4c35f971f310ec1c7b434c002c88c2c5f0",
+    "year": "P3",
+    "sha256": "9ca5fdb6594266c96c5268403fe9541e72bd81b2949dce00e4b3c912d6376b3d"
+  },
+  "diagrams/bande-430-450-x-490.webp": {
+    "answer": "470",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-430-450-x-490.py",
+    "programSha256": "4d6b739ca1252da869d3c7b20850951d06fcf8bd2fc8a5798c2f972cab7c4e10",
+    "svgSha256": "f372125c94f712837007e0f177bdb47110ca6c43715e2f4546da2a6beb2afb20",
+    "year": "P3",
+    "sha256": "ef2e3509db6fd0d35563be042819f05ae14a9c351444ac4c24762f253397822a"
+  },
+  "diagrams/bande-470-480-490-x.webp": {
+    "answer": "500",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-470-480-490-x.py",
+    "programSha256": "3a71611c6947bb1a99c9fa72d655d218d907a68bca66b6541ed48de35dc10a82",
+    "svgSha256": "7e03ae2ec1cdfa5d8fd464b3faec711f7042e2499cf78aa239acf4cc2523db3b",
+    "year": "P3",
+    "sha256": "d1cf8b26cc92c24769fbc3db5df20da1743c5b7c363beabd0a18b33424b0e1a9"
+  },
+  "diagrams/bande-5-10-x-20-25.webp": {
+    "answer": "15",
+    "asks": "The numbers on a strip counted by 5, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-5-10-x-20-25.py",
+    "programSha256": "d55a20d4ae67b62c63fe72ed02de3a7fb6b7c2c4cfab18edc511dbfd6899dc2f",
+    "svgSha256": "348467131550b39e8d46fbea2bc12dd8e6fc8864e03cf99aa29508e9ef00afcd",
+    "year": "P2",
+    "sha256": "a5b541066c684bd2cefed5c06b1e1af39aedcb44b601c50d485309e18ae8b621"
+  },
+  "diagrams/bande-50-60-70-x-90.webp": {
+    "answer": "80",
+    "asks": "The numbers on a strip counted by 10, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-50-60-70-x-90.py",
+    "programSha256": "3248cbb2db9ca6a22ae66bbd2968262cc5c44f66db5d2a624b75e7dcbf73f97a",
+    "svgSha256": "91ad6e44cebe16d5e7de25890e625688131dcb71581efca8a404fc160f2c9ad7",
+    "year": "P2",
+    "sha256": "903529515e699efaf206605b49d95a5f0a4f05ab5712ac5167d77e7bb03e85e0"
+  },
+  "diagrams/bande-500-550-600-x.webp": {
+    "answer": "650",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-500-550-600-x.py",
+    "programSha256": "eef7a6e640c686e5e018be788b4412f1f71c5e57443e39e8e5afeed56666bdda",
+    "svgSha256": "59b1d937c3816903f31664c924c4991d574d8369ad1d96b320b40bd483d3bea4",
+    "year": "P3",
+    "sha256": "2cf2ecda1de6464bb302bc6c59a2749a7f0b170848d98988be96bf9658959cca"
+  },
+  "diagrams/bande-520-510-500-x.webp": {
+    "answer": "490",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-520-510-500-x.py",
+    "programSha256": "ea9d59a3c5462a657233e54143db541d2f296af51c79d2c4bf454a9b090acc98",
+    "svgSha256": "295efe176c2d0405baff7e1f1bb34555832529b8b368976c246ae35d1b142f63",
+    "year": "P3",
+    "sha256": "db11ff04b0d5a7753a0bfe6bc424e58de7eef7905d43a7470e80b3deeb9b965e"
+  },
+  "diagrams/bande-520-540-560-x.webp": {
+    "answer": "580",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-520-540-560-x.py",
+    "programSha256": "a2fcf23f642d32f0144d26697d1a65f4dd9a1ebb6989d29bed73f9c4de87f4b2",
+    "svgSha256": "de8e17a04636d4ea42e393dce152c30348cb752aed8b8d1086781911aa4b382a",
+    "year": "P3",
+    "sha256": "185fc1b016c26600573264130993e64b931aad4b328292d03dc1f952cec2349f"
+  },
+  "diagrams/bande-570-580-590-x.webp": {
+    "answer": "600",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-570-580-590-x.py",
+    "programSha256": "914385183e7f7fef9d693d0aa638afdd52b07cb3ccf88db19a26ec93d36bf2f4",
+    "svgSha256": "a52932ae968162db1a27fed1a68d994bc375004ee50db9bfed533a00a59e751c",
+    "year": "P3",
+    "sha256": "02346e13aee91e16818e509d94b6d35ec47a82c4c9f92d5eef9feed8925287d8"
+  },
+  "diagrams/bande-60-x-80-90-100.webp": {
+    "answer": "70",
+    "asks": "The numbers on a strip counted by 10, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-60-x-80-90-100.py",
+    "programSha256": "87aa3c986a344e77e76547eeef39dba7894b19f7a9500344d13965b7507f52c0",
+    "svgSha256": "2d4bd7c660d7d6af8a8aca4a140fbea30588814fc2a3d94b98d08c26144b8df4",
+    "year": "P2",
+    "sha256": "ebd2af6bc90c2d1f53e06e41d40c204b4ff538478875785d62f161e2e0329465"
+  },
+  "diagrams/bande-600-625-650-x.webp": {
+    "answer": "675",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-600-625-650-x.py",
+    "programSha256": "912a085a0e70e1362df113f590e63b99fb63b23e41319424a089e6607e6e5663",
+    "svgSha256": "13875c5c37f9ce4b011033632d346b8a6df0e1087783c81468152f61320db26a",
+    "year": "P3",
+    "sha256": "7137b9aad2e49008b3e9369ba34dd381b3cb416553ac901b825a5e069f635cc2"
+  },
+  "diagrams/bande-600-650-700-x.webp": {
+    "answer": "750",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-600-650-700-x.py",
+    "programSha256": "180204bafac145c323c5936a1e2821f97dd25c21262e27a94d07dd58a14f1485",
+    "svgSha256": "3c99fc021b646f83560df971e88b13d9637af972fe6970080af8c26549aa919c",
+    "year": "P3",
+    "sha256": "a8133895cfe10fc7c6686e8e84785775c9f39da6e0755733428426c95602887b"
+  },
+  "diagrams/bande-620-640-660-x.webp": {
+    "answer": "680",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-620-640-660-x.py",
+    "programSha256": "e6170da6fdd60ba4cdb76f7a858702390146e49ac62a95897465ad2db52cb028",
+    "svgSha256": "6c2748ad798c32a51999454d1b58bf82ea81a6d1718960ef1c0ec1741b03fdd8",
+    "year": "P3",
+    "sha256": "d1f6a41e3b617e3296649dac75b1130b7f19470e4b5935a2cacb47f6d75fcbd2"
+  },
+  "diagrams/bande-630-650-x-690.webp": {
+    "answer": "670",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-630-650-x-690.py",
+    "programSha256": "84e1a5b1d2f335d754dcc7b0cfdd29f83b69791025967cf0d259cb29c4229ad2",
+    "svgSha256": "650a80ab48a276db8d21b7d725a8bff3f2198603d6b9b8bfb796be6c096f0b65",
+    "year": "P3",
+    "sha256": "4a6874715520cd7b0345c895135c2aff53a86a4948db28ba7b0f05b286b400b4"
+  },
+  "diagrams/bande-670-680-690-x.webp": {
+    "answer": "700",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-670-680-690-x.py",
+    "programSha256": "572ed45fcd9fdf22ff498b30f78707c984627b72424e9b440b090adee0ddd079",
+    "svgSha256": "2d6ddb9a679a6525b509b733666762a34f6b367a55bdce60dada0cd4a083d57d",
+    "year": "P3",
+    "sha256": "cec8d5ea76f7ea7ea990336948a7af516ab49f592843a2ad5a2421ddf1633865"
+  },
+  "diagrams/bande-720-710-700-x.webp": {
+    "answer": "690",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-720-710-700-x.py",
+    "programSha256": "9efec1bd6586d5e33135531269e5a74ba3116916c2fb6002f6eb381fa639b491",
+    "svgSha256": "e639e0449c4764d0d9ab893237936e15ff0cc765dd74dfdc08b35da448328b60",
+    "year": "P3",
+    "sha256": "e6fbb99e8c5253901a5a5264214fb9654032b287b9243cfe242c5a367147ff27"
+  },
+  "diagrams/bande-8-10-12-x-16-18.webp": {
+    "answer": "14",
+    "asks": "A strip of number cells reading 8, 10, 12, ?, 16, 18. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-8-10-12-x-16-18.py",
+    "programSha256": "93e886b440d4c07c49bafedd74e8901fa398d007ac113e806b2bd470bae1dea7",
+    "svgSha256": "b4cf9359cfb258c4acfb5cbfbd5a2d0e7a8595556b35af3906604bf5f0753f4d",
+    "year": "P1",
+    "sha256": "12d1f421be52fc2681c3c3a8a5c4a3c9e8eb909e229ed92c8543d842bed287e1"
+  },
+  "diagrams/bande-8-10-x-14-16.webp": {
+    "answer": "12",
+    "asks": "The numbers on a strip counted by 2, with one cell hidden.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-8-10-x-14-16.py",
+    "programSha256": "ee5d2ce5f08833a7cb5857c7287fc4b78e82618aa910ae5da7d2ccf6871897ae",
+    "svgSha256": "d91c6d317acb6b47250884d0217dab887d25e5bd1adacb1774fd740ec014b8e0",
+    "year": "P2",
+    "sha256": "fb37956aee459db30976690bc2d1fb6ead58f72cda572b3a6734ffc7cef8a96e"
+  },
+  "diagrams/bande-8-9-x.webp": {
+    "answer": "10",
+    "asks": "A strip of number cells reading 8, 9, ?. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-8-9-x.py",
+    "programSha256": "508381fc0d92dbc4f663197d8df01fd6453ff5627a301fd4eb9ce3f6d45dc6c6",
+    "svgSha256": "c3273e77c7a4fd5a7744d7afde3ec1e2c2d1af35937c7995598523ed3a89d415",
+    "year": "P1",
+    "sha256": "c89ff17a5797fc36039b9fdcfc240557f7c4baa3c46368c6cd7f94f0494819ea"
+  },
+  "diagrams/bande-800-825-850-x.webp": {
+    "answer": "875",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-800-825-850-x.py",
+    "programSha256": "742a78b6c8ec519d3c4732cc344cf811cf2b53ce7cf582402e5d98b284232af4",
+    "svgSha256": "30ae8dffb75f166d6637a01e2a98e07868f25bc53b2d2ae711aa9ebccd7fd3cb",
+    "year": "P3",
+    "sha256": "97d49bf73786b6975a2bb92b7950daa294f72c9fa6b01fb0fa6abb718ed6b4a3"
+  },
+  "diagrams/bande-830-850-x-890.webp": {
+    "answer": "870",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-830-850-x-890.py",
+    "programSha256": "224c62b7c54c32d02c4b630b4c47ead128b2d4b14c284febebd7e3207acfa90e",
+    "svgSha256": "d72c9a209f9c4b0428e5a1cc0f7340c1ed2be68e8c84f9b26eb632d9864d4946",
+    "year": "P3",
+    "sha256": "4c2013b86c5d331723db169c8fe2dd19a104ac22272953a50e25fc2ba0569f84"
+  },
+  "diagrams/bande-9-10-x.webp": {
+    "answer": "11",
+    "asks": "A strip of number cells reading 9, 10, ?. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-9-10-x.py",
+    "programSha256": "ee369a55abf705d58059ec55dda01282a806858b05815da6303e11f1b3992b3d",
+    "svgSha256": "18a4b33de8f01880d36d949d5bafaf185bb9a9637a76a388fa6c1bec16a33819",
+    "year": "P1",
+    "sha256": "531ec19c40523b34be9104ce586738429c8159bab3365d631845ae646bf47400"
+  },
+  "diagrams/bande-920-910-900-x.webp": {
+    "answer": "890",
+    "asks": "A strip of numbers of one sequence with one cell written ?. Which number goes there?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-920-910-900-x.py",
+    "programSha256": "6e4d954920299657235044e573a40fb1706abcbb5a57017e221c97d294dd323a",
+    "svgSha256": "dfe0e43f39c69fddf5dcc17adf8d67d17746ad4cded7780c33fc48f6a260a464",
+    "year": "P3",
+    "sha256": "173ceb7a56c9c1121c7267108c18eec85c6e7d8d9cfa614cf7dc7777fa49a7ca"
+  },
+  "diagrams/bande-x-12-13.webp": {
+    "answer": "11",
+    "asks": "A strip of number cells reading ?, 12, 13. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-x-12-13.py",
+    "programSha256": "3c0e0f85abf983ba7bf6a4b07c0eb2062885f5dcaef136194765d2886652878f",
+    "svgSha256": "954985e6861c224cc28ecbc0d562ccb9196df0c6ed8daa0a00e645803e5db7c6",
+    "year": "P1",
+    "sha256": "8ff586583c63d766a5d89aafb1a0a39b40ecce68f367e9f7fa53f6f711267708"
+  },
+  "diagrams/bande-x-14-15.webp": {
+    "answer": "13",
+    "asks": "A strip of number cells reading ?, 14, 15. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-x-14-15.py",
+    "programSha256": "8f1a99d94d4ac00ff06f9212320d73254448a15036b7f28a896997010a3a2886",
+    "svgSha256": "745eb67d84308b209397f829c52264cc5611a1d1a990aed05b356645829f0023",
+    "year": "P1",
+    "sha256": "35ae361b2edda6f717021e1bb02205165b26f98856cb77e6cadd6dc5dc63b637"
+  },
+  "diagrams/bande-x-17-18.webp": {
+    "answer": "16",
+    "asks": "A strip of number cells reading ?, 17, 18. Which number is hidden in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-x-17-18.py",
+    "programSha256": "730d8c373739815eb7ccf2baa92c32bbc16a4877f8c9ced57cc6fa16543000d0",
+    "svgSha256": "941e3db0431cd501716a4fcd4a4d12f06fdc2fed2fb2c4396752539110cc68f6",
+    "year": "P1",
+    "sha256": "92706eda7197ade1d62e5cdb39ba9f924cf6d71fdd2774608348867e5c037508"
+  },
+  "diagrams/bande-x-x-x-x-5.webp": {
+    "answer": "3",
+    "asks": "The empty cells before 5 are where the smaller numbers stand.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-x-x-x-x-5.py",
+    "programSha256": "dccfa20d7f4e1ce64a2f9ccdd13fca3de0c682386080736260799c1d831a657e",
+    "svgSha256": "56acbcd36c20bb131b59762947bfe8ce238c12fab39433d7003efb66ef9fca7d",
+    "year": "P1",
+    "sha256": "6fc417e269d45751d116960cb7fd6e11a215470eafa25260f2e142d946aaa6ba"
+  },
+  "diagrams/bande-x-x-x-x-x-6.webp": {
+    "answer": "4",
+    "asks": "The empty cells before 6 are where the smaller numbers stand.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-x-x-x-x-x-6.py",
+    "programSha256": "91704f3f9c5b36d32a57037f6b1f5a05e8cb5aedf5300dcc9bcced367080ea02",
+    "svgSha256": "a8b764035218483a2f4e32c54663bc8b40be1f4c4a5655347fb5ded9b2ff3b7d",
+    "year": "P1",
+    "sha256": "852be86d5b1aa7cbcba688f40fc1afc9fc75bb3e251fa9b9da6305b986ac2e88"
+  },
+  "diagrams/bande-x-x-x-x-x-x-7.webp": {
+    "answer": "4",
+    "asks": "The empty cells before 7 are where the smaller numbers stand.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/bande-x-x-x-x-x-x-7.py",
+    "programSha256": "977978bfd41087e0fa46253c471a7916879cff07e457a8e00a0bca3b660a8f9d",
+    "svgSha256": "85ec5e19e5bdfc82b32822b5652cc6207ae5b34eb14c6c5757d4615ae21cfd8f",
+    "year": "P1",
+    "sha256": "f91e8e2fedafe5146862147190e0d067b53e9a16af1156ce824477babce60457"
+  },
+  "diagrams/barres-5-cubes-3.webp": {
+    "answer": "plus petit que 61",
+    "asks": "Base-ten blocks: 5 rods of ten and 3 loose cubes. Is this number smaller or larger than the one in the question?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/barres-5-cubes-3.py",
+    "programSha256": "9ebc9ee2afacc19f59c9da546895fe5a4aedf289e2456e629c80fef907731d7e",
+    "svgSha256": "6800d4a1ee3f9d22b3279c468cca19ab375bb1147f4d528c0ac3df9be30179f0",
+    "year": "P2",
+    "sha256": "e5cf915ba83bfde1f466b8e793eec625f83402b54eb6836d64506160e163a1c4"
+  },
   "diagrams/blocs-1-plaques-3-barres-4-cubes-plus-5-plaques.webp": {
     "answer": "634",
     "asks": "Base-ten blocks: 1 flats, 3 rods, 4 cubes; added (second colour) (5, 0, 0); 0 flats crossed out.",
@@ -719,6 +1489,16 @@
     "year": "P3",
     "sha256": "aeb2060a8708ce48b5dd6ec26bd32754df44e1e568a2b305c16eb0762d3cfcc3"
   },
+  "diagrams/blocs-245.webp": {
+    "answer": "245",
+    "asks": "Base-ten blocks: 2 flats, 4 rods, 5 cubes. Which number is shown?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-245.py",
+    "programSha256": "7f1739aa14ecbd0fd88a4786942ead2f9119ab23fec073de2e109affe3aad790",
+    "svgSha256": "3945391452683c50344c62fac1d92d87e09a697463584016ae2b5f11b7f462d8",
+    "year": "P3",
+    "sha256": "93885f21b6139cf14e58a46c037c0966465a9ef5d5fa014d643fbfbaecb3d809"
+  },
   "diagrams/blocs-253.webp": {
     "answer": "125",
     "asks": "Base-ten blocks: 253.",
@@ -879,6 +1659,16 @@
     "year": "P3",
     "sha256": "0a86cf89d49a9af8b4bafd90b0f873ef4f1c86748f6103c4f468be0438479267"
   },
+  "diagrams/blocs-336.webp": {
+    "answer": "336",
+    "asks": "Base-ten blocks: 3 flats, 3 rods, 6 cubes. Which number is shown?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-336.py",
+    "programSha256": "4b902dc48f6e8d27a5f06bf2e31bc632cf8edf575303cec7f3b7ad8a17dd8504",
+    "svgSha256": "22fa5da3bb294fd2f5e175ea161ae02e4fdce3448e06b4d88d8f94f640a80be5",
+    "year": "P3",
+    "sha256": "f4d608d7e2f6ccf90d52aa92c75fe8f98c62ad471873e90cfba881ddc58728d4"
+  },
   "diagrams/blocs-342.webp": {
     "answer": "215",
     "asks": "Base-ten blocks: 342.",
@@ -888,6 +1678,16 @@
     "svgSha256": "5ab87c8328e261b5417b10462006414d4b770c79e6df65b00431de819425c2b9",
     "year": "P3",
     "sha256": "1babfe5461e63aaf3aad0938609b50be2817ac2c546857b9254c2e6f3577e561"
+  },
+  "diagrams/blocs-362.webp": {
+    "answer": "362",
+    "asks": "Base-ten blocks: 3 flats, 6 rods, 2 cubes. Which number is shown?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-362.py",
+    "programSha256": "d56f6d0e80d837b832717bbca64c93046e2a7ee08025d4234e8cf10768432b91",
+    "svgSha256": "962dda9d4ad59e21c0f2daad54d4d69f26a4c69c6681ed22d5d48e8988bfc2e3",
+    "year": "P3",
+    "sha256": "4bd0ecd024d89b0ba92cdd2de9b2d9981caa5064668a9172aead10109f4c8772"
   },
   "diagrams/blocs-3b-0c-plus-2b-0c.webp": {
     "answer": "50",
@@ -918,6 +1718,16 @@
     "svgSha256": "6462727e57dd8029afeb930ba6a5a21c80b74fcf8343bc1aadcec7767838063d",
     "year": "P2",
     "sha256": "aae1e8fbef60f05b4f2288d399f8bb12bed6def4b058630d3d46e7eb71cbbcb0"
+  },
+  "diagrams/blocs-3b-2c.webp": {
+    "answer": "plus petit que 41",
+    "asks": "Base-ten blocks: 3 rods of ten and 2 loose cubes. Is this number smaller or larger than the one in the question?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-3b-2c.py",
+    "programSha256": "1888f4e06bfbb89f07401a0f06c31dbbb2f8f0e0a1e8c1bfe911ad190f2c7cba",
+    "svgSha256": "d59628ea949bb350c543bed63d0516d46b0ed77c6444196487b25cf27b691fb3",
+    "year": "P2",
+    "sha256": "a590988a701eb0323b92024f55ddf6440336ca639bc3dbaf0d10a3c3bcc2aca7"
   },
   "diagrams/blocs-3b-4c-plus-2b-5c.webp": {
     "answer": "59",
@@ -1039,6 +1849,16 @@
     "year": "P3",
     "sha256": "464812e565e4a118ce72022bcec6b3e039725bcd3fdbe2ec36834710fe1ca355"
   },
+  "diagrams/blocs-427.webp": {
+    "answer": "427",
+    "asks": "Base-ten blocks: 4 flats, 2 rods, 7 cubes. Which number is shown?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-427.py",
+    "programSha256": "c78c9d40bba085541446523b19095f0de2d0ccd52536c93e7171525f7aaf4f85",
+    "svgSha256": "d44ec1a17809a2e60f07cda0ff728594d3a6641d082c503324efe0421226b683",
+    "year": "P3",
+    "sha256": "8c2b86006346305c088837194d6ad19c2183968fb4e0d5bcd99da67fecb97468"
+  },
   "diagrams/blocs-4b-0c-plus-3b-0c.webp": {
     "answer": "70",
     "asks": "Base-ten blocks in two colours: 4 rods and 0 cubes in the first colour, 3 rods and 0 cubes in the second.",
@@ -1088,6 +1908,16 @@
     "svgSha256": "0da80fa5c270e1582cec27058191c4f719dd664de7089eee8dd702efe0fd0fe6",
     "year": "P2",
     "sha256": "c03c1fffb73e7e214447e050324c6c1b7cf074e8931029660f8c3d24b25590e7"
+  },
+  "diagrams/blocs-4b-2c.webp": {
+    "answer": "plus grand que 24",
+    "asks": "Base-ten blocks: 4 rods of ten and 2 loose cubes. Is this number smaller or larger than the one in the question?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-4b-2c.py",
+    "programSha256": "cdf583f218d74f8bf9ad5c50004495857cd37f3a73aa6b3ec1361eb9bf18af36",
+    "svgSha256": "fd0a126625db8e32a425117bd6741f4a53e76bfeb31711ace16608d463d9c2d6",
+    "year": "P2",
+    "sha256": "26b37bd574183f9d04afcba7d2bf04e0d49049bf80841b391eeca99157644e73"
   },
   "diagrams/blocs-4b-3c.webp": {
     "answer": "4 dizaines et 3 unités",
@@ -1349,6 +2179,16 @@
     "year": "P2",
     "sha256": "bf821d6d56e8020edcd5da0d7f8d869b5f46b1817766b0507303c91ae00b9d88"
   },
+  "diagrams/blocs-6b-4c.webp": {
+    "answer": "plus grand que 46",
+    "asks": "Base-ten blocks: 6 rods of ten and 4 loose cubes. Is this number smaller or larger than the one in the question?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-6b-4c.py",
+    "programSha256": "ebd4e6f182ebd5eaa4fd5c4a2bec73f28a36780b7ccb9f4e8fcebf4c5493b2e1",
+    "svgSha256": "775ff57525c039edca3543fbf2bf444afdfa3d9261cf23de842dd8931bac022b",
+    "year": "P2",
+    "sha256": "f34598e03589c4db6de217ec53ec4b71fcf6e3484727b0b2925a8a5f95cdd89f"
+  },
   "diagrams/blocs-6b-7c-croix-3b-4c.webp": {
     "answer": "33",
     "asks": "Base-ten blocks showing 67: 6 rods and 7 cubes, with 3 rods and 4 cubes crossed out.",
@@ -1398,6 +2238,16 @@
     "svgSha256": "64e676b3cfe7fef3cf795f945690257546c1270cbf004df0b4a0063e7038df1f",
     "year": "P2",
     "sha256": "a1e2734e4c9c4b532ee9950febded94dfd031579ff1e55cf29016c4ecadd0126"
+  },
+  "diagrams/blocs-7b-5c.webp": {
+    "answer": "plus petit que 83",
+    "asks": "Base-ten blocks: 7 rods of ten and 5 loose cubes. Is this number smaller or larger than the one in the question?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/blocs-7b-5c.py",
+    "programSha256": "11ab4a321a4a45ad71d3addbcf14f9433012e0babfa02199720a618240c1f62d",
+    "svgSha256": "b90c11a7f2866b5381349507d0d5bc6c201bb0fcb26a882535598b67d1a91ff2",
+    "year": "P2",
+    "sha256": "a047b49a1f48daaac6ce2bec482fd7b2269b06e625d3eb027e04d90c2fd15d78"
   },
   "diagrams/blocs-7b-9c-croix-3b-5c.webp": {
     "answer": "44",
@@ -2549,6 +3399,86 @@
     "year": "P3",
     "sha256": "b778f132b41256a62d7ac44daec97287a7d6562bd3c79f27b2376be2c026b096"
   },
+  "diagrams/droite-0-20-point-12.webp": {
+    "answer": "12",
+    "asks": "A number line from 0 to 20 with a tick at each number, labels 0 5 10 15 20 and a green dot. Which number is at the dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-20-point-12.py",
+    "programSha256": "1eab6022ca8f39ca5f060ecc27f8a43fbbe225b339f13f2872f1168f748f8069",
+    "svgSha256": "95138c4a75bec1f79596b6d7b6284507ce025d26c5742953def958e8e2e0f5fd",
+    "year": "P1",
+    "sha256": "e34b9a517e9be1b19303d55bdf8e33bb94f2f743d9f3a6c81faa7f1e3de641b1"
+  },
+  "diagrams/droite-0-20-point-13.webp": {
+    "answer": "près de 10",
+    "asks": "A number line from 0 to 20 with a green dot on 13. Is the dot nearer to 0, 10 or 20?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-20-point-13.py",
+    "programSha256": "21c9d60d20fec6085783a396def08017327e32e9e9c7e9e7107505f195c8bf2a",
+    "svgSha256": "88b2067f803376dff185e7c5a975fd2f810c7d8e0c77a4efae6ac6fa8f7bd220",
+    "year": "P1",
+    "sha256": "bd9cacd0d922bd57097201b81b8d4ab351deb708803cb7803c38b3377e3e5bef"
+  },
+  "diagrams/droite-0-20-point-17.webp": {
+    "answer": "17",
+    "asks": "A number line from 0 to 20 with a tick at each number, labels 0 5 10 15 20 and a green dot. Which number is at the dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-20-point-17.py",
+    "programSha256": "ad4503d6a37585da60f918176633f84816f1489f113462a25e19babd30157beb",
+    "svgSha256": "bd8eceaf18f6afefb5e0e8a03de8cbd83a333fef98ba961822d05411a26d8032",
+    "year": "P1",
+    "sha256": "d4e9b86e8f921cd386214e7a011c1e73ca198d27c19393f5889965500a9e6a1b"
+  },
+  "diagrams/droite-0-20-point-18.webp": {
+    "answer": "près de 20",
+    "asks": "A number line from 0 to 20 with a green dot on 18. Is the dot nearer to 0, 10 or 20?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-20-point-18.py",
+    "programSha256": "2964b8982ec51148dfde5aea8e7e92a30169616cf17e30af32a2c528a46d6987",
+    "svgSha256": "a6bf540a08e301914f842ece87ce4b139d5fe8d539643a445b17255b1bca01ea",
+    "year": "P1",
+    "sha256": "f2f1c19da595914217e3ed87dfcf055fe9615331cc50f6141b17958865cdf34b"
+  },
+  "diagrams/droite-0-20-point-3.webp": {
+    "answer": "près de 0",
+    "asks": "A number line from 0 to 20 with a green dot on 3. Is the dot nearer to 0, 10 or 20?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-20-point-3.py",
+    "programSha256": "dbe02f38f63a31598e0c5e85e1b6e47f681e3bf7090d78ed0beaf3f4bb9fd15e",
+    "svgSha256": "a2ce1aeaa3739594241839010a6b152d84afe50b0bb727f30604635f24896543",
+    "year": "P1",
+    "sha256": "7570a184ccfd0dac75d91edadd712b5a2c3a7327e1810ca73e868766d67a1564"
+  },
+  "diagrams/droite-0-20-point-7.webp": {
+    "answer": "7",
+    "asks": "A number line from 0 to 20 with a tick at each number, labels 0 5 10 15 20 and a green dot. Which number is at the dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-0-20-point-7.py",
+    "programSha256": "c7d16d7176f1fd41a77fcba71076538d14b6c3e49299b29516b312f8a44e115f",
+    "svgSha256": "69c9230712d3574af98ec5b5fa230105917ad525b9d2b00ef4181319b70cae76",
+    "year": "P1",
+    "sha256": "62fa8c65127f6cfd9a4db74b87d9bc7b6a74ad59ca5eb46747ed8fa3635ccad6"
+  },
+  "diagrams/droite-170-200-sauts.webp": {
+    "answer": "+ 10",
+    "asks": "A number line from 170 to 200 with three equal jumps each labelled ?. What is the jump?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-170-200-sauts.py",
+    "programSha256": "6e70511e68cd7fa7541560434e137783423721b80a93ee6d2180e71241092158",
+    "svgSha256": "8a934a86bcf0eec3915de8e8909d87e0fbea824939399f24c438ac9509ad5526",
+    "year": "P3",
+    "sha256": "9e4d010eb27cbd5b7fec057508153e286fb3657087cc584b3cd5ceda25453627"
+  },
+  "diagrams/droite-200-a-300-point.webp": {
+    "answer": "270",
+    "asks": "Number line 200 to 300, a tick every 10, ends labelled. Which number is at the green dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-200-a-300-point.py",
+    "programSha256": "7f5a21319ecb151dc842a2b8a40a7bbb4cd94905216afead3d464dfbff0a226a",
+    "svgSha256": "2bb1491a2a643bf2a17c1fe6c0328f2ea56b794d7e4c3d53d06f08b74d8aad2a",
+    "year": "P3",
+    "sha256": "7879aa87b89c953a67d803cd377f1e3e0dcb42c932dfa257e6d52540715f165a"
+  },
   "diagrams/droite-27-plus-6.webp": {
     "answer": "33",
     "asks": "A number line: from 27 a jump of +3 to 30, then +3 to a number written ?.",
@@ -2579,6 +3509,26 @@
     "year": "P1",
     "sha256": "f0b777ff4475d8167af6c758f99e5357c29dfdf839147bce3ce915e10f0e7b17"
   },
+  "diagrams/droite-300-a-400-point.webp": {
+    "answer": "360",
+    "asks": "Number line 300 to 400, a tick every 10, ends labelled. Which number is at the green dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-300-a-400-point.py",
+    "programSha256": "0f47fe335ff708e1de6baa4f33cf5e75daf916ae5e40bb9c70902c9b9bdca6f1",
+    "svgSha256": "0663b71da1698ca76113baa73968c773f826f1f9417a8a6db9d8160ce214190c",
+    "year": "P3",
+    "sha256": "4a61afdc2c7e599542c040d1de5a8a7ae091252c12025b45ea37a142d16c913a"
+  },
+  "diagrams/droite-340-370-sauts.webp": {
+    "answer": "+ 10",
+    "asks": "A number line from 340 to 370 with three equal jumps each labelled ?. What is the jump?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-340-370-sauts.py",
+    "programSha256": "dbabfeba24c8db0fb91e8b3013e0c39cd056507a377ced850c8f088299b82040",
+    "svgSha256": "4ecae55610b9281a1d2c17ac323d25a065c29d449c481e9dafed0a115a9d8fae",
+    "year": "P3",
+    "sha256": "ddc7c052cc205a7ddbc509681ce5df3091207393a95b921833a8ce4493a4e9a2"
+  },
   "diagrams/droite-35-moins-8.webp": {
     "answer": "27",
     "asks": "A number line: from 35 a jump of −5 to 30, then −3 to a number written ?.",
@@ -2608,6 +3558,16 @@
     "svgSha256": "e915f6054eba4545580fb3a937675dfb5940f4fa6ead6198c6bc2230188e6e18",
     "year": "P2",
     "sha256": "239a3415f8e1e5e8ef14ec25a3ac9cfc21ce0e56993856d0cad127ededcfcd03"
+  },
+  "diagrams/droite-400-a-500-point.webp": {
+    "answer": "480",
+    "asks": "Number line 400 to 500, a tick every 10, ends labelled. Which number is at the green dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-400-a-500-point.py",
+    "programSha256": "4666a951ff85be46c08650599acb30f3d11fe8647887a0bf21b7fe62c7bdb08a",
+    "svgSha256": "089a84cf29b6c08d589f294c0198072f070d922be3b3ac1e837f01c9f1b08543",
+    "year": "P3",
+    "sha256": "ab873e22027b9e927764374e3d080eb72fe17f0efc37471282aee219da6b7bcb"
   },
   "diagrams/droite-42-moins-5.webp": {
     "answer": "37",
@@ -2869,6 +3829,26 @@
     "year": "P1",
     "sha256": "110aa6032778efbc2ab9b09e6cc048c21173ec5e63fd93017186852598c58757"
   },
+  "diagrams/droite-500-a-600-point.webp": {
+    "answer": "540",
+    "asks": "Number line 500 to 600, a tick every 10, ends labelled. Which number is at the green dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-500-a-600-point.py",
+    "programSha256": "e89ebcd278bc0335f55c813ca1eb146613728c2e3edc9fa83ede8543d6356589",
+    "svgSha256": "39ee9b180d64f6363c355a392f0b1bd11825ba22f129d2064c8ecb71dedb7d6e",
+    "year": "P3",
+    "sha256": "1727f1bd8baa81f426a3a0e5db41b5a33e2250af1ecbe99c7b1e21f1d6114486"
+  },
+  "diagrams/droite-520-550-sauts.webp": {
+    "answer": "+ 10",
+    "asks": "A number line from 520 to 550 with three equal jumps each labelled ?. What is the jump?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-520-550-sauts.py",
+    "programSha256": "03e8cfdbef3c79a4c3a92440aa59675c563281690c15fd8e86b7665fa5af3281",
+    "svgSha256": "8a3db6bbe429fa258768cd10c53341f99173299d20d9c94c3620fe7671ee7db2",
+    "year": "P3",
+    "sha256": "acc5d8b2048c43485fad092e9cc2576aa0201c43eeaa34d4850402921830ab82"
+  },
   "diagrams/droite-53-moins-6.webp": {
     "answer": "47",
     "asks": "A number line: from 53 a jump of −3 to 50, then −3 to a number written ?.",
@@ -2918,6 +3898,26 @@
     "svgSha256": "1287dc0d89fd96d6bad7bfe7872d80bafe22d77e3147505af6afa66da5deb8c4",
     "year": "P2",
     "sha256": "63d9bfc1aa140466830dd890337cbd218b44da12052df8c2da66cf0c7124f582"
+  },
+  "diagrams/droite-680-710-sauts.webp": {
+    "answer": "+ 10",
+    "asks": "A number line from 680 to 710 with three equal jumps each labelled ?. What is the jump?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-680-710-sauts.py",
+    "programSha256": "56c7419fcca2b4302e012e1dff296c39cd9c699937d58ddc96dcd1312566e296",
+    "svgSha256": "bfeff3ea89d9d4908e07e0c128f96bbbd29f11fff29ef19f6e379ee9d30ce797",
+    "year": "P3",
+    "sha256": "7024c46c9df09f571c5c51c43b9edb5671a999875994a5e39bf89dde93b92350"
+  },
+  "diagrams/droite-700-a-800-point.webp": {
+    "answer": "730",
+    "asks": "Number line 700 to 800, a tick every 10, ends labelled. Which number is at the green dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-700-a-800-point.py",
+    "programSha256": "b91021c493de32a720157b4c499401e2f6afe2af337de1ce6212781c764b090a",
+    "svgSha256": "d533070b43d0a7180515de69d3ff3ae695464f94c4d354721c06a264ca651a5d",
+    "year": "P3",
+    "sha256": "95eb7e98bfe579f427e209b35f3d98851b1fab0d3a1f5d9a22e4b54a98581f2e"
   },
   "diagrams/droite-75-plus-8.webp": {
     "answer": "83",
@@ -2988,6 +3988,166 @@
     "svgSha256": "5768b1e16b13a6829053080185896d07d0a63561841447a8ff9c687743f7a018",
     "year": "P1",
     "sha256": "f0e92e5ff09e32061fbe5c12f0089b05e816e35005ba31fe75c934157881d0d3"
+  },
+  "diagrams/droite-810-840-sauts.webp": {
+    "answer": "+ 10",
+    "asks": "A number line from 810 to 840 with three equal jumps each labelled ?. What is the jump?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-810-840-sauts.py",
+    "programSha256": "5f8f5cd5ae249c7b1979666cc7961875df3dace1a9b3d4a01a73cc35ede2dc0d",
+    "svgSha256": "fa62a0a9d8730268bf14b9bbb140906144453cfc655f4fbc079729e6cd5b6c1c",
+    "year": "P3",
+    "sha256": "3bfbc21144aceb7ddc349e85f0cc4e87c0eeaac2f68cc01085ad15b39d437d1e"
+  },
+  "diagrams/droite-dizaines-a.webp": {
+    "answer": "30",
+    "asks": "A number line 0 to 100 with a tick each ten, only 0, 50 and 100 written. Which number is at the dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-dizaines-a.py",
+    "programSha256": "5b9f004cc818f74ceed9f8cbf79f6d4cab300f3c77ae81596a277954ca92ff4a",
+    "svgSha256": "db9d1285e2510ab77f7573a64998cb1151d3305cadee6d96e29e9cbc0b8e584a",
+    "year": "P2",
+    "sha256": "4961d6106fceb301356acf7522fe18d9e23454b7514ec86f61de255e08f3c739"
+  },
+  "diagrams/droite-dizaines-b.webp": {
+    "answer": "70",
+    "asks": "A number line 0 to 100 with a tick each ten, only 0, 50 and 100 written. Which number is at the dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-dizaines-b.py",
+    "programSha256": "33aa3a8518cc50f7cc220f0ba63902e4e0ae3d8302423ea24550beed4c62f356",
+    "svgSha256": "ea20be301db7ee4816b70f7a14d23b9b6fccfb034ac6b1697ec6f0d4db67b3c0",
+    "year": "P2",
+    "sha256": "2d4b3dcf88b2fe850c17cf881b6063b56d40f4d80070b0b66c9593e55ba147d2"
+  },
+  "diagrams/droite-dizaines-c.webp": {
+    "answer": "20",
+    "asks": "A number line 0 to 100 with a tick each ten, only 0, 50 and 100 written. Which number is at the dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-dizaines-c.py",
+    "programSha256": "b2ca9087fdc6c3578e1d678d7f7a697fdcdbf6afaf528e1326394b0c83dcf34b",
+    "svgSha256": "87debde5a81a01e98ed0592ad58980eecc3d60456572fde4a1f8e76e47060dc9",
+    "year": "P2",
+    "sha256": "b2c076be62825fca278f9801f5d725759ba4b949f3e1be8422e9438106e8d838"
+  },
+  "diagrams/droite-dizaines-d.webp": {
+    "answer": "80",
+    "asks": "A number line 0 to 100 with a tick each ten, only 0, 50 and 100 written. Which number is at the dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-dizaines-d.py",
+    "programSha256": "b1a9b445dbe390d165e64ea7f9e4b5ce68f2f064a879db77c2935c6668e5d6fe",
+    "svgSha256": "36b694f21553adebd7bad355e5f5d0e518c2ed7c858fb349a20767803eee4cbf",
+    "year": "P2",
+    "sha256": "00deadc0ecc9a66d04c3915edf3c2b4155e972784b1d42e25d6b33095669bd97"
+  },
+  "diagrams/droite-dizaines-e.webp": {
+    "answer": "60",
+    "asks": "A number line 0 to 100 with a tick each ten, only 0, 50 and 100 written. Which number is at the dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-dizaines-e.py",
+    "programSha256": "71b667ad4136003a52a1f47c316b15e9d6ff4223661038253799c5741a80bf1c",
+    "svgSha256": "ec29c9482eff5ad3113b54e74978feda827eca88b78579626325581789d6138d",
+    "year": "P2",
+    "sha256": "709e54cda8d85819d3e5a08ad675734cdc1a7decff343ef5cf818db2aff52476"
+  },
+  "diagrams/droite-fenetre-a.webp": {
+    "answer": "40",
+    "asks": "A number line from 30 to 40 with a tick each one and a dot. Which of the two tens is nearest to the dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-fenetre-a.py",
+    "programSha256": "ae5917063c4bc7f9363b2504c07226a574f7cc647515993d224a81c6de41ec0c",
+    "svgSha256": "5e7b320b72624765d389b02da45a7ffdf4cacfe0a8019287417c876373692046",
+    "year": "P2",
+    "sha256": "604eed5d80957883d09550e964b742c8418ef97524ff04e05363cb5b4b6549de"
+  },
+  "diagrams/droite-fenetre-b.webp": {
+    "answer": "60",
+    "asks": "A number line from 60 to 70 with a tick each one and a dot. Which of the two tens is nearest to the dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-fenetre-b.py",
+    "programSha256": "9f91be621b581d0f33015f4058930435cafad8316173d4c5ae7bdf9a22d89d61",
+    "svgSha256": "ba142ab70ce74a9da006c3498fecabbb3e3f3fd4ddae6ab8be555eddf4afc928",
+    "year": "P2",
+    "sha256": "24ebc941e6099968d00956022162586ae6299f4bf10a4c4ab2a090fc29a22b74"
+  },
+  "diagrams/droite-fenetre-c.webp": {
+    "answer": "50",
+    "asks": "A number line from 40 to 50 with a tick each one and a dot. Which of the two tens is nearest to the dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-fenetre-c.py",
+    "programSha256": "e5e349d05bcef6d619c1fcd0239a224e931a7c10289429e20d2a5cbdbe62f217",
+    "svgSha256": "15853043b17889dfaa2d073eb0ae914b2c212ed9f92d28248b97d46cd457b850",
+    "year": "P2",
+    "sha256": "9ca27ed928ad9f19cf3d3891fc728c4cae1cae34f7ea5dd048826a029eb131c6"
+  },
+  "diagrams/droite-fenetre-d.webp": {
+    "answer": "80",
+    "asks": "A number line from 80 to 90 with a tick each one and a dot. Which of the two tens is nearest to the dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-fenetre-d.py",
+    "programSha256": "a83667b911fb802d0c90f511fa59f3f5220d5e61d0eefed8d056bc85c2fbdeff",
+    "svgSha256": "b58cf6471ec5f91463fd661ccea3d382f711994a64fa782c598b0d1e461bf6d9",
+    "year": "P2",
+    "sha256": "585cdba45db1e4b10d67714fba41e510f8233f79b4cb1c9223f32e6376986871"
+  },
+  "diagrams/droite-fenetre-e.webp": {
+    "answer": "30",
+    "asks": "A number line from 20 to 30 with a tick each one and a dot. Which of the two tens is nearest to the dot?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-fenetre-e.py",
+    "programSha256": "3741436146795c5e5cdc61adc85f63f11cce6a43617f8d9c19d54fe102479bab",
+    "svgSha256": "9fc426689eb832f0756339c805fc17f8ae87725f589a10f8055f69d41666062e",
+    "year": "P2",
+    "sha256": "2cd8bb63219a203cfd45bde38f109b79a590ca477cc35df47d9509626cc5d30c"
+  },
+  "diagrams/droite-point-230.webp": {
+    "answer": "200",
+    "asks": "Number line between two hundreds (long ticks, unnamed), dot on 230. Which hundred is nearest?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-point-230.py",
+    "programSha256": "dda4d9fa87152843026850873ee0bd3a998c6a9670818525228ea46028442265",
+    "svgSha256": "ba2bcceb4a256adc47075d9c491e976ba29d88b03c4f6510d74a460a4a67b804",
+    "year": "P3",
+    "sha256": "962788738049d8ae20b0dbe689a529add6f0e3e6238c690f195bb585c8e66717"
+  },
+  "diagrams/droite-point-360.webp": {
+    "answer": "400",
+    "asks": "Number line between two hundreds (long ticks, unnamed), dot on 360. Which hundred is nearest?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-point-360.py",
+    "programSha256": "964cf91a8cffaf1ce5482b19de1b4472b3e17780de89492e90a66fecb5d36235",
+    "svgSha256": "b01a2bbea000975b4c7822c5ac2190ed1821bb6dad549bcc645c0734f7078013",
+    "year": "P3",
+    "sha256": "a8b23ef999c71c615af760681993d826ddc944a85e7b0deb09bee74f066d851a"
+  },
+  "diagrams/droite-point-470.webp": {
+    "answer": "500",
+    "asks": "Number line between two hundreds (long ticks, unnamed), dot on 470. Which hundred is nearest?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-point-470.py",
+    "programSha256": "ee2a1f60b5c404115c948c58d682ec76a81a8001bfd20a195bf68684beecc5f5",
+    "svgSha256": "0d3898ff934c5e9dfd58d28c96c2ab365c710a42f14880c81e20dd13de096750",
+    "year": "P3",
+    "sha256": "91ea6b65051eff051784a0c9341a80820aa0cec70b14ec660a589bfe45640fa5"
+  },
+  "diagrams/droite-point-680.webp": {
+    "answer": "700",
+    "asks": "Number line between two hundreds (long ticks, unnamed), dot on 680. Which hundred is nearest?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-point-680.py",
+    "programSha256": "d05128cb11949dacb539daa6104094f6c483366904476a735f99c7760acef574",
+    "svgSha256": "22601642dcd4b1775bb4be1d9dab20a32cd57c16e979cc7da4c10d336ba9b377",
+    "year": "P3",
+    "sha256": "7e5b8da864ac31dfa973235ba60cd9a719d7478f86dcf0b72c663b57be2f2cfe"
+  },
+  "diagrams/droite-point-820.webp": {
+    "answer": "800",
+    "asks": "Number line between two hundreds (long ticks, unnamed), dot on 820. Which hundred is nearest?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/droite-point-820.py",
+    "programSha256": "e1fe32c17f1c7503a1b0c452b115af07b2d346b8e711659cb4a3f3dda1356c00",
+    "svgSha256": "ee26edd8457232db6232f6bae949f8139124bc6ff9133ec0de017e097a8df5bf",
+    "year": "P3",
+    "sha256": "7636614ebe28b7e199c6c39ca0f00fe15a8ba2a53dd519f7b822d4c4ed13add9"
   },
   "diagrams/ecran-01-30.webp": {
     "answer": "une heure et demie",
@@ -5229,6 +6389,126 @@
     "year": "P3",
     "sha256": "e9ca8781d95b5c1d92fdd628ecc18326705b8126b96df2d470b3db362cf58c2d"
   },
+  "diagrams/jetons-2-8.webp": {
+    "answer": "8",
+    "asks": "How many orange counters there are, so as to have as many blue ones.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/jetons-2-8.py",
+    "programSha256": "d1e54b5091a341baef89b5b302b3a61e495d2301d7016694bc0ae53fa0b502ef",
+    "svgSha256": "6bbdd936b275b085eb1cf10df9ccae1f7e4c082964fb5d288a9a9f93764ddbca",
+    "year": "P1",
+    "sha256": "350d7ddcdc60c7e15bca79f4f8af67830f6f1082983c673515d2d02ae79af475"
+  },
+  "diagrams/jetons-3-7.webp": {
+    "answer": "7",
+    "asks": "How many orange counters there are, so as to have as many blue ones.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/jetons-3-7.py",
+    "programSha256": "7d8d9f97538b4194a24fe0ca913c27ca51193e5d75c3666940ec5586f1c87dc2",
+    "svgSha256": "ecad48b92722953335271bf2a4330def60c7e70c48e73a9045ab76d0e3ad4c78",
+    "year": "P1",
+    "sha256": "588220bb557f63d2d2bae5701bbae28a1a874284d9e747bcee885763f633d8d2"
+  },
+  "diagrams/jetons-3-8.webp": {
+    "answer": "<",
+    "asks": "The two quantities 3 and 8, to choose the sign between them.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/jetons-3-8.py",
+    "programSha256": "1d7189a5197a01d31980e5672d071368b3ba2f750ac809a0ae9e7370b3e93b9c",
+    "svgSha256": "0634ca3d2f0e5310f62b63ed6376c9831b78f0823145eedb979d1053e9d6705c",
+    "year": "P1",
+    "sha256": "c7848f733627da9621535f97309b5a0c7191d42d3603edd74fba10168bfb3d6d"
+  },
+  "diagrams/jetons-4-7.webp": {
+    "answer": "moins de bleus",
+    "asks": "Which colour has fewer counters.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/jetons-4-7.py",
+    "programSha256": "309c35ae2a5aada9dd7e165f31a831217b04cd3f472d73c7dbb7b6af93845fc6",
+    "svgSha256": "da3deb24dc382b360059d82c083ebef6e139cf43ba2f5c3d55001386c285c674",
+    "year": "P1",
+    "sha256": "92a3af383a4651f10686b9acc04fefeda9b240d869741096eaae8e29ef410240"
+  },
+  "diagrams/jetons-4-9.webp": {
+    "answer": "9",
+    "asks": "How many orange counters there are, so as to have as many blue ones.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/jetons-4-9.py",
+    "programSha256": "b4b34a75e5af59320945fe41f36aa4132a41d7454d4d8d86f08d80bdf914f907",
+    "svgSha256": "1ee706a442e1518e553654703ad622907b96af5038ece3c24c75c9d548f8ca0a",
+    "year": "P1",
+    "sha256": "6ffd8eca797d71294d161096ef7f805e56c25febafe986abb86e54bd954fb27b"
+  },
+  "diagrams/jetons-5-8.webp": {
+    "answer": "moins de bleus",
+    "asks": "Which colour has fewer counters.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/jetons-5-8.py",
+    "programSha256": "c64a46133d4c4a3b068649fe2d7fe4ca6e87c3fa283d0321680f4cca40986b7e",
+    "svgSha256": "371f899e95124f8c3448beb7762a87b31bce6bec813900af89ec2a56662b6aba",
+    "year": "P1",
+    "sha256": "ddc4ff213626471cb19a4de1a4b05e6381312c44ac5b8e7a3b3b90ceed34d014"
+  },
+  "diagrams/jetons-6-6.webp": {
+    "answer": "=",
+    "asks": "The two quantities 2 and 6, to choose the sign between them.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/jetons-6-6.py",
+    "programSha256": "461be91b4883181168e962e9fe61d381643dc68a9e8a63d96a585e1c3cb63b9b",
+    "svgSha256": "a87f09f3e344630839eea98e6b04f29a453b680277357c9e5d0048d162fac61a",
+    "year": "P1",
+    "sha256": "a878e26a07f98bb17b7ce9c26c5fff3d6e4461a27f541292c7cbb6a92f1bfeae"
+  },
+  "diagrams/jetons-6-9.webp": {
+    "answer": "plus d’orange",
+    "asks": "Which colour has more counters.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/jetons-6-9.py",
+    "programSha256": "a09d37b83350f76bb315e031b60abc84ba2d05f4e7500154c47ab6b43ebd02a7",
+    "svgSha256": "2e85e09998633a2f55cb1843ea9083e6ad6ee173871047cfb8da247c146907a7",
+    "year": "P1",
+    "sha256": "5d30c959eaa30d5ab3f90e7e10cdac4c8ad0686120f7c53aca9f54369b419a55"
+  },
+  "diagrams/jetons-7-5.webp": {
+    "answer": "plus de bleus",
+    "asks": "Which colour has more counters.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/jetons-7-5.py",
+    "programSha256": "8916411efdf8953aa85c15a07a656738d1880eb6497911d4e26aea67220a21b5",
+    "svgSha256": "b5994d732cefb9db72dcbceb37567593f4d644254b3d504ecff4f6197d89c953",
+    "year": "P1",
+    "sha256": "ca7c286e5dd9c27159bcedd64206ef7004e19d2f683f675821b3fd1acdd4970b"
+  },
+  "diagrams/jetons-8-8.webp": {
+    "answer": "autant des deux",
+    "asks": "Which colour has more counters.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/jetons-8-8.py",
+    "programSha256": "32838f44881524e7bd5ce6b34e1c125001c9e9a9aac69a27d7f1748349f9342c",
+    "svgSha256": "89949df1a206095f060a8d22276df38e37a9ab589968d925aa2c7e39f29bf936",
+    "year": "P1",
+    "sha256": "bdb5fb75c7cfdf9806287f3d2b7435434e8aa1ea61b39c54ec8e04988cec0032"
+  },
+  "diagrams/jetons-9-5.webp": {
+    "answer": ">",
+    "asks": "The two quantities 9 and 5, to choose the sign between them.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/jetons-9-5.py",
+    "programSha256": "2a66f8c72afed99e8df6d9ef302acec5f6c091b7e526caf832fd1805209ad8a8",
+    "svgSha256": "7e93217906c091dc26c6b415772db34a44a4f5bbe22e2f43d7d00e94d0764b32",
+    "year": "P1",
+    "sha256": "93f292740ea87764dd7c9e3cfd2a8a0419aee773f9e6b56d951c7bebda6864ee"
+  },
+  "diagrams/jetons-9-6.webp": {
+    "answer": "moins d’orange",
+    "asks": "Which colour has fewer counters.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/jetons-9-6.py",
+    "programSha256": "8796c670251ec4c159a86f4bd72ba561966cff1b16260d425cb9a89e604870ff",
+    "svgSha256": "e2a04350edc07f9757e83e8e38f355fc30d0f8f1c1dbc49ee4c3453321d6f808",
+    "year": "P1",
+    "sha256": "b29bc1be7bd71e4372792645694277900eb434eb02075ff230689453dd8e9d7a"
+  },
   "diagrams/mains-1-plus-ecrit-5.webp": {
     "answer": "6",
     "asks": "One hand with 1 raised fingers, then a plus sign and the written number 5.",
@@ -5719,6 +6999,106 @@
     "year": "P1",
     "sha256": "65540b8487ceb10d0c9754321415aec55c87e2c48e8d9fc2de465313b75541a2"
   },
+  "diagrams/paires-11.webp": {
+    "answer": "11, impair",
+    "asks": "Whether every counter has a partner when they stand two by two, and how many counters there are.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/paires-11.py",
+    "programSha256": "4c3be3de1aecfffe330a724bc9b4a51d640b2529c8825b9942c67a4a148b16ce",
+    "svgSha256": "91cf27539c91340cf45b9dfae1347ff805f01cde6565b5689f046daadfd5ad70",
+    "year": "P2",
+    "sha256": "3776ebc812b89a54d026632c7c3c29e0404b80abb5683fb127f66949c1d87168"
+  },
+  "diagrams/paires-12.webp": {
+    "answer": "12, pair",
+    "asks": "Whether every counter has a partner when they stand two by two, and how many counters there are.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/paires-12.py",
+    "programSha256": "35dd1fb0b06a2b857299c270d2493b0831581b15289ec6b6545d66297121ca38",
+    "svgSha256": "a56475c1a14803be405eb912d4a667e499d239c839a3c9a3492e8563a4da8ca1",
+    "year": "P2",
+    "sha256": "71cb62c74932583a4f0866f49b59ac7d67df065f95212bb8dce9654de0fd8a6f"
+  },
+  "diagrams/paires-13.webp": {
+    "answer": "13, impair",
+    "asks": "Whether every counter has a partner when they stand two by two, and how many counters there are.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/paires-13.py",
+    "programSha256": "d347318934cee55d883c06e69799704d153cc873c3b7d4bad0e2d0328b3dfcbb",
+    "svgSha256": "663f9b9a8564c5d61610eb6689ef76c00531aff6b770aed8a3220d5d3ab71ddc",
+    "year": "P2",
+    "sha256": "e759ea36f80728e6ec289c832d0d4937a608319afcc431155eac9757e00368d5"
+  },
+  "diagrams/paires-15.webp": {
+    "answer": "15, impair",
+    "asks": "Whether every counter has a partner when they stand two by two, and how many counters there are.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/paires-15.py",
+    "programSha256": "52b6c7593a00b78a502f33aff9a750b34fe53cee2c728b94df4ac45cc91d6a38",
+    "svgSha256": "06b455fb1a3933f70a26d65884745cf3f541566ddc98f8cb293bd1b39a82535a",
+    "year": "P2",
+    "sha256": "9511a7c8e7bcd98d67c42ff4bcf8233ad40699eb9a6660f6e4231b429afd1201"
+  },
+  "diagrams/paires-16.webp": {
+    "answer": "16, pair",
+    "asks": "Whether every counter has a partner when they stand two by two, and how many counters there are.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/paires-16.py",
+    "programSha256": "1b18d7247f53fd0ed936dbfcf8440b092600891691d1c191593a2f03c4226ece",
+    "svgSha256": "961eecafa826dffa2a4eb5bf728acaeb57bb215739b173ad48f4685bbdbadc64",
+    "year": "P2",
+    "sha256": "5946caf2b79ac456d564be39a66328ba38dabcd2b979313fa793d707a53aa032"
+  },
+  "diagrams/paires-4.webp": {
+    "answer": "oui, il n’en reste pas",
+    "asks": "Whether every counter has a partner when they stand two by two, and how many counters there are.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/paires-4.py",
+    "programSha256": "5b69aa10980df0e8a93ed6fcf57673a190f190034a9dc9de3cdb3aaaa8f816dd",
+    "svgSha256": "212f5e54b63d2e87bc2cde3f338d71a4c77073c9ef23702d33f060a8730caff6",
+    "year": "P2",
+    "sha256": "601035ac22376856e34f7303f625ca0ec68077857d7e656a1e16c3b3737802e8"
+  },
+  "diagrams/paires-5.webp": {
+    "answer": "non, il en reste 1",
+    "asks": "Whether every counter has a partner when they stand two by two, and how many counters there are.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/paires-5.py",
+    "programSha256": "65a1f1af91052e2c6111dfde04a90d0dae9f327c76b04243b4de727aac5cca11",
+    "svgSha256": "d49d3e8665a3cc62638565f38e322892dc1a28df1b0f2f52b5f953237f881046",
+    "year": "P2",
+    "sha256": "454d999e5f6356692cfbb4d18e5260c37fd60bb0032911398a16d635ac3fad4a"
+  },
+  "diagrams/paires-7.webp": {
+    "answer": "non, il en reste 1",
+    "asks": "Whether every counter has a partner when they stand two by two, and how many counters there are.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/paires-7.py",
+    "programSha256": "0e4958bde880e5ac5a9761cb3b5d00484c0931bae71d44dc89d5c79ff94e2482",
+    "svgSha256": "3ddbc9a44f604074c65abd63660cad3366c5a934e90ee6a6bd3231af8a0d396d",
+    "year": "P2",
+    "sha256": "add3968ff0227a1109f2e8b67c2792a7519b766eaa1a9b639904a74f595214b2"
+  },
+  "diagrams/paires-8.webp": {
+    "answer": "oui, il n’en reste pas",
+    "asks": "Whether every counter has a partner when they stand two by two, and how many counters there are.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/paires-8.py",
+    "programSha256": "f19242679f293caeaddaa734970fbea24be350abf303e656fdeb3a16d8f00052",
+    "svgSha256": "a1354c40bc9ed0e47d38e15ac06fbd5be9fa625e6fdc6d4da68781d7dacc78a5",
+    "year": "P2",
+    "sha256": "4c2646181c967a833bb312df55d9f729eb66b2da7a36975c34fcaa8ccf170d04"
+  },
+  "diagrams/paires-9.webp": {
+    "answer": "non, il en reste 1",
+    "asks": "Whether every counter has a partner when they stand two by two, and how many counters there are.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/paires-9.py",
+    "programSha256": "1be88b67cad3753aeec91f2705619862a4166b9d7a8d17107eaac74665fe3649",
+    "svgSha256": "184cfb93d73b146686a096c0cf1afe51ae020b3a201796da38ec89506607808d",
+    "year": "P2",
+    "sha256": "50e0cb66ab701c4568a826ca069d8f2cc908ed69074107c519e308e43c78ed5b"
+  },
   "diagrams/petite-aiguille-02-30.webp": {
     "answer": "2",
     "asks": "A clock with all 12 numbers and only the hour hand, at 2:30.",
@@ -5828,6 +7208,246 @@
     "svgSha256": "a853f3b7097a37ae5368276c41972baf0c5b220663f78bf0dbf17e155f60529f",
     "year": "P2",
     "sha256": "4d92e64c6e547d77f589e8d848d105998374677677acc84721cc294d97bff1bd"
+  },
+  "diagrams/plaques-2-barres-5-cubes-3.webp": {
+    "answer": "253",
+    "asks": "Base-ten blocks: 2 flats, 5 rods, 3 cubes. Which number is shown?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/plaques-2-barres-5-cubes-3.py",
+    "programSha256": "447dd09196c96c3f5f76a09c2b78353a502e45eb7dfb168313fd59b7e46406d4",
+    "svgSha256": "3c8ea6ff1cc828e3f712fd1c716629cd133f32850169b33a859c0e06f71feb8b",
+    "year": "P3",
+    "sha256": "139d89bd76fb0398b8f18a9720d9f09c14347b810766102fc074907ab480f604"
+  },
+  "diagrams/signe-14-19.webp": {
+    "answer": "<",
+    "asks": "Which sign goes in the empty cell between 14 and 19.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/signe-14-19.py",
+    "programSha256": "b00ff690e647e4f1dd47e45ac2f9ef990d99abcc39f653fe62f5f7c9f83d418a",
+    "svgSha256": "af5f033cc814e45b9875699354beff7fc02a89ff6e73268308eadc713dcfed4f",
+    "year": "P1",
+    "sha256": "a270776bc2bb610184f5539324287fd74d74b71acba61245d2a65135e2b93740"
+  },
+  "diagrams/signe-17-12.webp": {
+    "answer": ">",
+    "asks": "Which sign goes in the empty cell between 17 and 12.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/signe-17-12.py",
+    "programSha256": "c22ed2d22e3da0530b4b752f5556a5b7439713ec7a7a1b4182a1caaeb98c655b",
+    "svgSha256": "f741a3494d4045a421f23f448cb60d3346a8946d784b394dbc500dcbef0c3ffe",
+    "year": "P1",
+    "sha256": "14101f635bb365533504b55987d811c72032b98ded81e635c69b7904823b16fa"
+  },
+  "diagrams/signe-20-15.webp": {
+    "answer": ">",
+    "asks": "Which sign goes in the empty cell between 20 and 15.",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/signe-20-15.py",
+    "programSha256": "cf6d20c9fb786eed026dc9f2689f7d48064f9cd5a35a972a3da84d81951480b7",
+    "svgSha256": "ff98a4896d3a4bc41a41b1bafed827c76f8ddd884f224399ce74843e1f059107",
+    "year": "P1",
+    "sha256": "d8b071ca4d37d3dc783f74bb5f255ade500244fe3368bc13cea3fbbbddd24657"
+  },
+  "diagrams/signe-278-287.webp": {
+    "answer": "<",
+    "asks": "Which sign goes between 278 and 287?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/signe-278-287.py",
+    "programSha256": "01fae31d48eea7ccbfcac1dd23199b1aa85c27827c987320eaf7f79051edb483",
+    "svgSha256": "dd3237ee0068134e9059c56e56cc2d90381916ee831e28f840e9c4b4e8213d7d",
+    "year": "P3",
+    "sha256": "dfd1cfbabfa67c3d15d3f2c34a2b107df3fe2ca3f0c30a3576011f66c0786038"
+  },
+  "diagrams/signe-347-374.webp": {
+    "answer": "<",
+    "asks": "Which sign goes between 347 and 374?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/signe-347-374.py",
+    "programSha256": "939b981e257c97af15ddfb6faaea73985ab0be3e4be5eb15b5bf73e56a6650b4",
+    "svgSha256": "0e0f18a31c9a84da41aa373c270a8d7b5231613884c35d7a54b05c330199b177",
+    "year": "P3",
+    "sha256": "e388bcba379d24242da4e32017f87ffbcac432c5494f42e61d4574c6a35003fa"
+  },
+  "diagrams/signe-36-63.webp": {
+    "answer": "<",
+    "asks": "A sign card: 36, ?, 63. Which sign goes between them?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/signe-36-63.py",
+    "programSha256": "ee30aae467f3642458ae5c90d6d95b9bbb009c29d7ec7d72a1f4289eafb6a2b2",
+    "svgSha256": "a6929a0780a183c1e47ee7ed3e43f3e049ab95f8535b3a48de031746a146a2a1",
+    "year": "P2",
+    "sha256": "0b6858907d65e4ec9393db71ef4dad66f1117948d4c81f616b258bec5af1ab52"
+  },
+  "diagrams/signe-453-435.webp": {
+    "answer": ">",
+    "asks": "Which sign goes between 453 and 435?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/signe-453-435.py",
+    "programSha256": "6edba67ca882d9e5047305914fc4934874a350fc877f908daa069d7a27ee41d9",
+    "svgSha256": "62a9e8593c34d8b9a5ae5da74d8983c1c1164cb22f58bf922e389687dda18a46",
+    "year": "P3",
+    "sha256": "3e862ffcf0de7984dab220694bcf0486dcd75cf7442d5a26b1aab36bd7ecc5d2"
+  },
+  "diagrams/signe-47-74.webp": {
+    "answer": "<",
+    "asks": "A sign card: 47, ?, 74. Which sign goes between them?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/signe-47-74.py",
+    "programSha256": "990bb311c71df5947931f2a7eafbd0d886722b8111ab4718b6d9e7af8f5934eb",
+    "svgSha256": "50a84303e5c72019e743b7b726419eeede14e4693483f380544d90747158a482",
+    "year": "P2",
+    "sha256": "f28a411e0223a1742aabddf436da0862fafbc92544b97def9bf9835457ef4b68"
+  },
+  "diagrams/signe-562-526.webp": {
+    "answer": ">",
+    "asks": "Which sign goes between 562 and 526?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/signe-562-526.py",
+    "programSha256": "32d01b939cf9d950038c8b0b6c05b14a2b25dbf35554d0d03a68da32337cccab",
+    "svgSha256": "1e1a5652cf83e71c35275c25adbac9a6071fc32fa319b4700285088d15c03951",
+    "year": "P3",
+    "sha256": "4aa0bd8f669774c83bfddb9fb3954ca161cef963d86bc7d220c65bb770e1bb5e"
+  },
+  "diagrams/signe-57-75.webp": {
+    "answer": "<",
+    "asks": "A sign card: 57, ?, 75. Which sign goes between them?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/signe-57-75.py",
+    "programSha256": "def0c151515e02bf541f5892f829ac812d5d42c829ef00e40a9c401bd057d51e",
+    "svgSha256": "1da8596e0cda8ba3ba246f590ebe15e2dcdef2d1f966ebfea813c9c64d0d4382",
+    "year": "P2",
+    "sha256": "b181e3db637bbe206b25cfa3718a335149c6cb08ddad7bc7c0eb373451e7a1ea"
+  },
+  "diagrams/signe-819-891.webp": {
+    "answer": "<",
+    "asks": "Which sign goes between 819 and 891?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/signe-819-891.py",
+    "programSha256": "2c06f842221751a8c9d19fd975625a3b1331937d9a394aff0071e50d791ff9e5",
+    "svgSha256": "73932f85fb71187c85427b965c75dac5d87f1109ac0395dc2bea3415d6749896",
+    "year": "P3",
+    "sha256": "18276ab42b5b0b65fb530036b54b9ed49af5d7c9309817ad8703905d6645f6f9"
+  },
+  "diagrams/signe-82-28.webp": {
+    "answer": ">",
+    "asks": "A sign card: 82, ?, 28. Which sign goes between them?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/signe-82-28.py",
+    "programSha256": "085a0ae2db71f229c9d25722c73f1b29cc8c1adc90a1dc46e51d18071e59b21b",
+    "svgSha256": "4d0593dee23baff3e70513926183bb6f05aae0f43e16b0d09909040e66387750",
+    "year": "P2",
+    "sha256": "960eafb91323ea6c04212706a90e5b2daa80f91f8073a72a415341692e58f548"
+  },
+  "diagrams/signe-91-19.webp": {
+    "answer": ">",
+    "asks": "A sign card: 91, ?, 19. Which sign goes between them?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/signe-91-19.py",
+    "programSha256": "fc2ebc0472e4d3a0e49f3a19e1cb0118ad909a45cf6e739eb3c81024fc5b0a74",
+    "svgSha256": "8d596bdb95d335537c78e8fe4d9bb3daa29a5118d098dda75b5e95fc3009db84",
+    "year": "P2",
+    "sha256": "0bba070bf4f177201c58c4008a6ba65a7f9daaab4e297247fb69b04f844217c6"
+  },
+  "diagrams/tableau-140-a-260.webp": {
+    "answer": "150",
+    "asks": "Chart by tens (rows add 10, columns add 100). Which number is in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-140-a-260.py",
+    "programSha256": "c8857c5a4d043c8727e2c6b8466711bb860942d2090c713a9744b45854c04689",
+    "svgSha256": "9149444eb45a1acfeb2a0b6cb2eddc538b85bd0dcb0d3db5732b96aeeff55467",
+    "year": "P3",
+    "sha256": "8cc4ed2b4a7b3749ee53d9c96c8a3ba76b1af16af1e9f17626e87927e34af544"
+  },
+  "diagrams/tableau-23-a-35.webp": {
+    "answer": "34",
+    "asks": "A piece of the number chart: ['23', '24', '25'] above ['33', '?', '35']. Which number is at ?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-23-a-35.py",
+    "programSha256": "7d9eeab6ae88a34e3fa821e0c39cb41442d27df7c6ce77c4f7a861631e3def6e",
+    "svgSha256": "d55a21fd1bfb502ca4f9114128fbb4c01193ff39187225fe76f37cb8cc17eb06",
+    "year": "P2",
+    "sha256": "556b1b2ab6fdf69e2a147c69e5cb5874347459dda0f32329d8e3e399803955a6"
+  },
+  "diagrams/tableau-260-a-380.webp": {
+    "answer": "270",
+    "asks": "Chart by tens (rows add 10, columns add 100). Which number is in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-260-a-380.py",
+    "programSha256": "6118a52c8af4c57f3311a78d74906b91bae70a8d5bc7df5a1ddac9cbbf235caf",
+    "svgSha256": "7a2d0a59f5660d36094cca4e72a58ed3bb708c9628a818f9f1d7d63d456523cf",
+    "year": "P3",
+    "sha256": "7b01bb30a928e09af52e1bf7e1e31ad962916494eedf7216c3b26e9514fdf62b"
+  },
+  "diagrams/tableau-34-a-46.webp": {
+    "answer": "45",
+    "asks": "A piece of the number chart: ['34', '35', '36'] above ['44', '?', '46']. Which number is at ?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-34-a-46.py",
+    "programSha256": "c9ccd9ace2f5edec1bb736277722ee17321f572bb9d4b4ac071fd3f79eb70421",
+    "svgSha256": "55d390a816f8c40d4a440837aaaeb016da3b81c0f8852162708ce085d8b40031",
+    "year": "P2",
+    "sha256": "4d2f73b42a402c02b8e595c1ab9686852b719d65e34ee6338aaa81de8bb1a343"
+  },
+  "diagrams/tableau-430-a-550.webp": {
+    "answer": "540",
+    "asks": "Chart by tens (rows add 10, columns add 100). Which number is in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-430-a-550.py",
+    "programSha256": "6437057cef871ae6326c85ae5a162e83de0332cf135e70bb6df2ca6c31541d7c",
+    "svgSha256": "c6fc3ace9f4bfb20224ce19bc35cee570d605ad236ab3ff78a07adaf4a0f0f5b",
+    "year": "P3",
+    "sha256": "44b4ca79ae41ab0e458369ca96b9c15719bd71eb31b0e8229107c0796fbeaace"
+  },
+  "diagrams/tableau-52-a-64.webp": {
+    "answer": "63",
+    "asks": "A piece of the number chart: ['52', '53', '54'] above ['62', '?', '64']. Which number is at ?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-52-a-64.py",
+    "programSha256": "df79886f46bd976e25f4b3a2ad3e15128255a77a5505624e8050a70ab9d93e1b",
+    "svgSha256": "f7795bbaeb0c67d41e75089a5ccec131baee32a374524cc9822e587a4d736f90",
+    "year": "P2",
+    "sha256": "e3232acb5f691a148856d95fa0166450e97472165dd86ab8f5a4c13bd7087877"
+  },
+  "diagrams/tableau-520-a-640.webp": {
+    "answer": "630",
+    "asks": "Chart by tens (rows add 10, columns add 100). Which number is in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-520-a-640.py",
+    "programSha256": "84e8fbf54be812012c433ea4c541b94c687126418f7038db811733cd5eab958e",
+    "svgSha256": "75a21e36b64c3146a310dc99a61c4ef2f90b5e21c06865b4ce9c212916a8a3ba",
+    "year": "P3",
+    "sha256": "8b6c869887b53b62544099008e513d16d475893cd3a78f13878e48077cc1c730"
+  },
+  "diagrams/tableau-610-a-730.webp": {
+    "answer": "720",
+    "asks": "Chart by tens (rows add 10, columns add 100). Which number is in the ? cell?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-610-a-730.py",
+    "programSha256": "d97c88b5eebbba7c0bd4429865dae7a6b863f7843a1c212041dc913539caf3ed",
+    "svgSha256": "520556e30fd430b694cb6cfe100a13818de23da02b41ac29507d2e84a4169d2a",
+    "year": "P3",
+    "sha256": "67070f3935f8fb0b315f5efa1dcc5402832b6a87756b93a3d0c14ee56055d074"
+  },
+  "diagrams/tableau-67-a-79.webp": {
+    "answer": "78",
+    "asks": "A piece of the number chart: ['67', '68', '69'] above ['77', '?', '79']. Which number is at ?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-67-a-79.py",
+    "programSha256": "6239c789482f268eaeecb6d23ec835504d349e61445f756d6be6f72686c76411",
+    "svgSha256": "5838234ed712e1e61562146ab5a58ae4fe65c6e558f2a0213a05058de50de0d9",
+    "year": "P2",
+    "sha256": "855ade426b8b23c5f3abb6f731990a440c4fd659ac347faf8d5c1fd2e551cb04"
+  },
+  "diagrams/tableau-71-a-83.webp": {
+    "answer": "82",
+    "asks": "A piece of the number chart: ['71', '72', '73'] above ['81', '?', '83']. Which number is at ?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/tableau-71-a-83.py",
+    "programSha256": "91a6556830943741d63eea9bb811538bca6fe4db4d43d249bb97b08a276f00b4",
+    "svgSha256": "4deb28996fd4c6f007fcbc22e994eb94fb2e30443cb2b338f2102bceee981168",
+    "year": "P2",
+    "sha256": "6b48f2c2dcb8e59808f592de32b4e46828af09e4b29c5bb1693c4ebcad2a68e0"
   },
   "diagrams/tableau-cdu-2-7-4.webp": {
     "answer": "70",
@@ -6678,6 +8298,36 @@
     "prompt": "A picture for a children's learning game card: a thoughtful child holding a pencil over a blank notebook, with a glowing clay lightbulb above their head. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
     "sha256": "7afa8da4a6f981a88f208caf4c07dd3b80cac4255e697b112832a948a3cf29dc"
+  },
+  "games/nombres-1-plus-petit-plus-grand.webp": {
+    "prompt": "A picture for a children's learning game card: two towers of stacked clay discs standing side by side with space between them. The left tower is short, exactly three mint discs. The right tower is tall, exactly seven peach discs of the same size. A small cute clay snail at the foot of the short tower looks up at the tall tower. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "3291a323d5f7aeb63ccfd4d654e5a5c7f8b50838909a42870707f8b2e430a46e"
+  },
+  "games/nombres-2-chacun-a-sa-place.webp": {
+    "prompt": "A picture for a children's learning game card: a neat straight row of five square clay stepping stones in a line, each a little gap apart, colours mint, peach, an empty hollow in the middle, butter yellow, lavender. The third place is an empty square hollow. A small cute clay snail in front pushes one loose lavender square stone towards the empty place. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "960080557365dd181808df2650f27460c365787e9c16d609ccacde858ef48778"
+  },
+  "games/nombres-3-jusqu-a-100.webp": {
+    "prompt": "A picture for a children's learning game card: two groups of base ten counting blocks seen from straight above, with wide space between them. On the left, exactly two long straight upright mint rods, each made of ten equal little cubes joined in one line with clear grooves. On the right, exactly five identical upright peach rods side by side, each made of ten equal little cubes joined in one line with clear grooves. No other pieces. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "e98786cdb940647f4b9162eca27f8af065cbda20cc90b573c90b7b58779793c5"
+  },
+  "games/nombres-4-pair-ou-impair.webp": {
+    "prompt": "A picture for a children's learning game card: round clay counters seen from straight above, arranged two by two: exactly three pairs of mint counters, each pair side by side, the pairs stacked in three neat rows, and below them exactly one single butter yellow counter alone. Seven counters in total, plain and smooth. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "04e717cf08c7bcae1faca2d1999634980d5e101f9ad3ea9b71699cf350e78fd1"
+  },
+  "games/nombres-5-jusqu-a-1000.webp": {
+    "prompt": "A picture for a children's learning game card: a staircase of base ten blocks on their own, seen from the front: one tiny peach cube on the left, then one thin upright mint rod made of ten joined little cubes, then one big flat square butter yellow plate divided by grooves into a regular ten by ten grid, then on the right one very large lavender cube, the largest of all. Four separate objects standing in a row from smallest to largest. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "592b5a17507d9b4ea3b2c0036aef5ef7cd58b7ec6b3737323e79b79c611b0a73"
+  },
+  "games/nombres-6-les-suites.webp": {
+    "prompt": "A picture for a children's learning game card: a row of four upright clay columns standing side by side with equal gaps, growing in equal steps like stairs from left to right: the first column is made of one mint cube, the second of two mint cubes, the third of three mint cubes, the fourth of four mint cubes. A small cute clay snail climbs on top of the third column, looking towards the fourth. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "4a3ba99421dae1f665fe5b38f461e17df816574338f35d94a71a5c145b26f8b6"
   },
   "games/opposite-words.webp": {
     "prompt": "A picture for a children's learning game card: a big elephant next to a tiny mouse, a hot sun next to a snowflake. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
