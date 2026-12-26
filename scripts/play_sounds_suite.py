@@ -8,7 +8,9 @@ Install it in Google's local testing mode first, which takes the packs from the 
 
 With game IDs it only proves that those games, a new one for example, play from their packs.
 Without, it runs the whole story: first download, replay, removal of the oldest game, the built-in
-games, the parents' delete button, and whole games without their sound. It adds a child of its own and leaves other profiles alone.
+games, the parents' delete button, and whole games without their sound. The emulator has to be in
+airplane mode, as scripts/test-devices.sh leaves it; local testing downloads all the same. The suite
+adds a child of its own and leaves other profiles alone.
 Local testing shows no network errors, no question about mobile data and no slow downloads.
 """
 

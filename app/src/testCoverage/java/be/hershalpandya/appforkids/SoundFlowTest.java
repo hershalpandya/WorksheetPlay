@@ -174,6 +174,20 @@ public final class SoundFlowTest {
   }
 
   @Test
+  public void aSilentRoundGoesOnWhenItsDownloadEndsOrTheTabletTurns() {
+    AppScreens app = waiting().tap(text(R.string.play_without_sound)).passParentCheck();
+    app.tap(text(R.string.play));
+    List<String> question = app.visibleTexts();
+
+    audio.set(P1_ID, State.READY);
+    assertEquals(question, app.visibleTexts());
+
+    audio.set(P1_ID, State.OFFLINE);
+    app.rotate();
+    assertEquals(question, app.visibleTexts());
+  }
+
+  @Test
   public void aSoundThatArrivesInTheBackgroundOpensTheGameOnReturn() {
     AppScreens app = waiting();
     app.controller().pause();
