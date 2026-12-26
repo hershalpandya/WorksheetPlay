@@ -163,10 +163,22 @@ final class PackAudio implements GameAudio {
       if (phase == PackStore.Phase.READY || phase == PackStore.Phase.ABSENT) {
         fetching.remove(gameId);
       } else {
-        fetching.put(gameId, Status.of(State.valueOf(phase.name())));
+        fetching.put(gameId, Status.of(state(phase)));
       }
     }
     if (changed != null && !status(gameId).equals(before)) changed.run();
+  }
+
+  private static State state(PackStore.Phase phase) {
+    return switch (phase) {
+      case WAITING, DOWNLOADING -> State.DOWNLOADING;
+      case NEEDS_CONFIRMATION -> State.NEEDS_CONFIRMATION;
+      case READY -> State.READY;
+      case OFFLINE -> State.OFFLINE;
+      case NO_SPACE -> State.NO_SPACE;
+      case FAILED -> State.FAILED;
+      case ABSENT -> State.ABSENT;
+    };
   }
 
   private void waitForProgress(String gameId) {

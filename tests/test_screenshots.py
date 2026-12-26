@@ -332,7 +332,8 @@ class GitTest(Folder):
         def api(endpoint: str) -> bytes:
             if endpoint.endswith("/zip"):
                 return b"not a zip"
-            return json.dumps({"artifacts": [{"id": 1, "expired": False}]}).encode()
+            listed = [{"id": 1, "expired": False, "workflow_run": MAIN_RUN}]
+            return json.dumps({"artifacts": listed}).encode()
 
         with redirect_stderr(io.StringIO()):
             unusable = screenshots.before_pictures(
@@ -340,6 +341,9 @@ class GitTest(Folder):
             )
         self.assertEqual([], unusable)
         self.assertEqual(png(), (before / "a.png").read_bytes())
+
+
+MAIN_RUN = {"head_branch": "main", "repository_id": 7, "head_repository_id": 7}
 
 
 class ArtifactTest(Folder):
@@ -350,7 +354,10 @@ class ArtifactTest(Folder):
                 with zipfile.ZipFile(archive, "w") as files:
                     files.writestr("a.png", artifacts[int(endpoint.split("/")[-2])][0])
                 return archive.getvalue()
-            listed = [{"id": i, "expired": expired} for i, (_, expired) in enumerate(artifacts)]
+            listed = [
+                {"id": i, "expired": expired, "workflow_run": MAIN_RUN}
+                for i, (_, expired) in enumerate(artifacts)
+            ]
             return json.dumps({"artifacts": listed}).encode()
 
         return answer
@@ -366,6 +373,26 @@ class ArtifactTest(Folder):
         self.assertFalse((self.root / "a.png").exists())
         self.assertTrue(self.fetch((png(), False), (png(BLACK), False)))
         self.assertEqual(png(), (self.root / "a.png").read_bytes())
+
+    def test_only_artifacts_of_this_repositorys_main_are_downloaded(self) -> None:
+        wanted = {"a": screenshots.fingerprint(png())}
+        asked = []
+        for run in (
+            {**MAIN_RUN, "head_repository_id": 8},
+            {**MAIN_RUN, "head_branch": "topic"},
+            {"head_branch": "main"},
+            None,
+        ):
+
+            def api(endpoint: str, run: Any = run) -> bytes:
+                asked.append(endpoint)
+                listed = [{"id": 1, "expired": False, "workflow_run": run}]
+                return json.dumps({"artifacts": listed}).encode()
+
+            self.assertFalse(
+                screenshots.pictures_from_artifact("owner/name", "abc", wanted, self.root, api)
+            )
+        self.assertFalse([endpoint for endpoint in asked if endpoint.endswith("/zip")])
 
     def test_an_unreadable_artifact_gives_way_to_the_next(self) -> None:
         # The newest is tried first: not a picture, then a cut-off one, then the good one.

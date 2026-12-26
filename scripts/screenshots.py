@@ -26,7 +26,7 @@ import sys
 import tempfile
 import zipfile
 import zlib
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -341,15 +341,32 @@ def gh_api(endpoint: str) -> bytes:
     return subprocess.run(["gh", "api", endpoint], check=True, capture_output=True).stdout
 
 
+def from_main(run: Mapping[str, object]) -> bool:
+    """Whether a run belongs to this repository's main; a fork can have a main of its own."""
+    return (
+        run.get("head_branch") == "main"
+        and run.get("repository_id") is not None
+        and run.get("head_repository_id") == run["repository_id"]
+    )
+
+
 def pictures_from_artifact(
     repository: str, commit: str, wanted: dict[str, str], folder: Path, api: Api = gh_api
 ) -> bool:
-    """Take the pictures from the artifact main's run saved, if it still holds exactly these."""
+    """Take the pictures from the artifact main's run saved, if it still holds exactly these.
+
+    Anyone's workflow can name an artifact, a fork's pull request too. Those are not even downloaded:
+    a huge one would stop this check.
+    """
     listing = json.loads(
         api(f"repos/{repository}/actions/artifacts?name=screenshots-{commit}&per_page=100")
     )
     artifacts = sorted(
-        (item for item in listing["artifacts"] if not item["expired"]),
+        (
+            item
+            for item in listing["artifacts"]
+            if not item["expired"] and from_main(item.get("workflow_run") or {})
+        ),
         key=lambda item: int(item["id"]),
         reverse=True,
     )
@@ -358,7 +375,7 @@ def pictures_from_artifact(
             archive = api(f"repos/{repository}/actions/artifacts/{int(artifact['id'])}/zip")
             with zipfile.ZipFile(io.BytesIO(archive)) as files:
                 pictures = {name: files.read(f"{name}.png") for name in wanted}
-            # Anyone's workflow can name an artifact, so only the recorded pixels are believed.
+            # Only the recorded pixels are believed.
             usable = {name: fingerprint(data) for name, data in pictures.items()} == wanted
         except (KeyError, *UNREADABLE) as error:
             print(f"Artifact {artifact['id']} is unusable: {error!r}", file=sys.stderr)
