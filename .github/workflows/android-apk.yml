@@ -1,4 +1,5 @@
-name: Android APK smoke test
+# Keep this file's name: GitHub counts runs per file, and the APKs' version codes come from that count.
+name: CI
 
 on:
   pull_request:
@@ -39,28 +40,23 @@ env:
   # A fork that pushes recordings to its own release names itself here; empty means this repository.
   APPFORKIDS_RECORDINGS_REPOSITORY: ${{ vars.APPFORKIDS_RECORDINGS_REPOSITORY }}
 
-# A manual run that names games only plays them: every other job skips it (`!inputs.games`, which is
-# true for every other event).
 jobs:
-  play-games:
-    if: github.event_name == 'workflow_dispatch' && inputs.games != ''
-    uses: ./.github/workflows/play-games.yml
-    with:
-      games: ${{ inputs.games }}
-      questions: ${{ inputs.questions }}
-      forms: ${{ inputs.forms }}
+  # --- Pull requests: decide which checks to run ---
 
   change-scope:
+    name: Detect what changed
     runs-on: ubuntu-24.04
     if: github.event_name == 'pull_request'
     outputs:
       prose_only: ${{ steps.classify.outputs.prose_only }}
       windows_signing: ${{ steps.classify.outputs.windows_signing }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 2
-      - id: classify
+      - name: Classify the changed files
+        id: classify
         run: |
           # On pull_request events the checkout is the merge commit, so its first parent is the
           # base branch tip, which the shallow clone always holds even after main moves on.
@@ -73,20 +69,25 @@ jobs:
             echo "windows_signing=true" >> "$GITHUB_OUTPUT"
           fi
 
+  # --- Checks: every pull request, push, nightly and manual run, unless a job says otherwise ---
+
   quality:
+    name: Code quality and Python tests
     needs: change-scope
     # A prose-only pull request (see scripts/prose-only.sh) skips these checks; pushes, nightly and
     # manual runs always run them, since change-scope is skipped outside pull requests.
     if: ${{ !cancelled() && !inputs.games && needs.change-scope.outputs.prose_only != 'true' }}
-    name: Python and Gradle wrapper quality
     runs-on: ubuntu-24.04
     # The shuffled suites run twice and read every bundled clip: about 10 minutes since the
     # multiplication series. They also redraw every diagram: about 16 minutes projected with 580.
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Validate the Gradle wrapper
+        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
           java-version: "17"
@@ -101,14 +102,16 @@ jobs:
         run: bash tests/retry-on-network-error.sh
       - name: Check Java formatting
         run: bash scripts/format-java.sh --check
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.17"
           require-checksums: true
           enable-cache: false
       - name: Install the locked Python 3.14 and quality tools
         run: uv sync --locked
-      - uses: ./.github/actions/recordings
+      - name: Fetch the recordings
+        uses: ./.github/actions/recordings
       # `check` works without a network, so the release's file limit is watched here.
       - name: Warn when the recordings release is nearly full
         env:
@@ -121,109 +124,10 @@ jobs:
           npm run typecheck
           npm test
 
-  windows-signing:
-    needs: change-scope
-    if: needs.change-scope.outputs.windows_signing == 'true'
-    name: Windows APK signing
-    runs-on: windows-2025
-    timeout-minutes: 15
-    defaults:
-      run:
-        shell: pwsh
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
-        with:
-          distribution: temurin
-          java-version: "17"
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.12.17"
-          require-checksums: true
-          enable-cache: false
-      - name: Install Python and Android build tools
-        run: |
-          uv python install 3.14
-          Split-Path (uv python find --managed-python 3.14) | Out-File $env:GITHUB_PATH -Append -Encoding utf8
-          $sdkmanager = Get-ChildItem "$env:ANDROID_HOME\cmdline-tools" -Filter sdkmanager.bat -Recurse | Select-Object -First 1
-          & $sdkmanager.FullName --install "platforms;android-37.0" "build-tools;36.0.0"
-      - uses: ./.github/actions/recordings
-      - name: Sign and validate an APK and its update
-        env:
-          APPFORKIDS_TEST_STARTERS: "1"
-          PYTHONUTF8: "1"
-        run: |
-          $env:APPFORKIDS_KEYSTORE = "$env:RUNNER_TEMP\signing check.p12"
-          $env:APPFORKIDS_KEY_ALIAS = 'appforkids-ci'
-          $env:APPFORKIDS_STORE_PASSWORD = [guid]::NewGuid().ToString()
-          $env:APPFORKIDS_KEY_PASSWORD = $env:APPFORKIDS_STORE_PASSWORD
-          keytool -genkeypair -storetype PKCS12 -keystore $env:APPFORKIDS_KEYSTORE -alias $env:APPFORKIDS_KEY_ALIAS -storepass:env APPFORKIDS_STORE_PASSWORD -keyalg RSA -keysize 2048 -validity 365 -dname 'CN=AppForKids CI'
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python scripts/release.py build --version-code 1 --output "$env:RUNNER_TEMP\starter v1.apk"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python scripts/release.py build --version-code 2 --previous-apk "$env:RUNNER_TEMP\starter v1.apk" --output "$env:RUNNER_TEMP\starter v2.apk"
-
-  grype:
-    name: Grype vulnerability scan
-    if: ${{ !inputs.games }}
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Drop expired Grype exceptions
-        run: |
-          # Grype has no expiry of its own. Without a valid future date, no exception applies.
-          expires=$(sed -n 's/^# expires: //p' .grype.yaml 2>/dev/null || true)
-          if [[ ! $expires =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ || ! $expires > $(date -u +%F) ]]; then
-            rm -f .grype.yaml
-            echo "::notice::No Grype exception applies (expires: ${expires:-no date})."
-          fi
-
-      - name: Scan repository with Grype
-        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
-        with:
-          path: .
-          fail-build: true
-          output-format: table
-          severity-cutoff: medium
-
-  skillspector:
-    name: SkillSpector agent skill scan
-    if: ${{ !inputs.games }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Check out SkillSpector v2.13.9
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          repository: NVIDIA/SkillSpector
-          ref: 9af01233e8f77a83c230829787e243e56d5c24e7
-          path: .skillspector
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.12.17"
-          require-checksums: true
-          enable-cache: false
-      - name: Install SkillSpector from its own hash-locked uv.lock
-        # Python 3.13: yara-python ships no 3.14 wheels.
-        working-directory: .skillspector
-        run: |
-          uv sync --locked --no-dev --python 3.13
-          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
-      - name: Verify the scan script
-        run: bash tests/scan-skills.sh
-      - name: Scan every skill in .agents/skills, static analysis only
-        run: |
-          skillspector --version
-          bash scripts/scan-skills.sh
-
   screenshots:
+    name: Android lint, screenshots and game layouts
     needs: change-scope
     if: ${{ !cancelled() && !inputs.games && needs.change-scope.outputs.prose_only != 'true' }}
-    name: Layout screenshots
     runs-on: ubuntu-24.04
     # A pull request whose "before" pictures have expired renders them again.
     timeout-minutes: 30
@@ -236,16 +140,20 @@ jobs:
       names: ${{ steps.report.outputs.names }}
       report_url: ${{ steps.upload-report.outputs.artifact-url }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           # A pull request's merge commit and both its parents, to compare with.
           fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
           java-version: "17"
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Cache the Robolectric SDK jars
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.m2/repository
           key: robolectric-m2-${{ runner.os }}-${{ hashFiles('app/build.gradle', 'settings.gradle', 'gradle.properties') }}
@@ -256,7 +164,8 @@ jobs:
 
       # The runner's python3 is older than the project minimum; this puts the
       # locked Python from .python-version first on PATH as python3.
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.17"
           require-checksums: true
@@ -264,7 +173,8 @@ jobs:
           activate-environment: true
       - name: Check the Python version
         run: python3 --version
-      - uses: ./.github/actions/recordings
+      - name: Fetch the recordings
+        uses: ./.github/actions/recordings
 
       - name: Lint all app flavors (Debug and Release)
         run: |
@@ -343,7 +253,7 @@ jobs:
   # Apart from the screenshots job, so the token that may write comments never meets the pull
   # request's code. Forks and Dependabot get a read-only token, so they are left out.
   screenshot-comment:
-    name: Link the screenshot report
+    name: Comment with changed screenshots
     needs: screenshots
     if: >-
       !cancelled() && !inputs.games && github.event_name == 'pull_request' &&
@@ -389,7 +299,119 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$body" --silent
           fi
 
+  windows-signing:
+    name: Windows APK signing
+    needs: change-scope
+    if: needs.change-scope.outputs.windows_signing == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.17"
+          require-checksums: true
+          enable-cache: false
+      - name: Install Python and Android build tools
+        run: |
+          uv python install 3.14
+          Split-Path (uv python find --managed-python 3.14) | Out-File $env:GITHUB_PATH -Append -Encoding utf8
+          $sdkmanager = Get-ChildItem "$env:ANDROID_HOME\cmdline-tools" -Filter sdkmanager.bat -Recurse | Select-Object -First 1
+          & $sdkmanager.FullName --install "platforms;android-37.0" "build-tools;36.0.0"
+      - name: Fetch the recordings
+        uses: ./.github/actions/recordings
+      - name: Sign and validate an APK and its update
+        env:
+          APPFORKIDS_TEST_STARTERS: "1"
+          PYTHONUTF8: "1"
+        run: |
+          $env:APPFORKIDS_KEYSTORE = "$env:RUNNER_TEMP\signing check.p12"
+          $env:APPFORKIDS_KEY_ALIAS = 'appforkids-ci'
+          $env:APPFORKIDS_STORE_PASSWORD = [guid]::NewGuid().ToString()
+          $env:APPFORKIDS_KEY_PASSWORD = $env:APPFORKIDS_STORE_PASSWORD
+          keytool -genkeypair -storetype PKCS12 -keystore $env:APPFORKIDS_KEYSTORE -alias $env:APPFORKIDS_KEY_ALIAS -storepass:env APPFORKIDS_STORE_PASSWORD -keyalg RSA -keysize 2048 -validity 365 -dname 'CN=AppForKids CI'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/release.py build --version-code 1 --output "$env:RUNNER_TEMP\starter v1.apk"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/release.py build --version-code 2 --previous-apk "$env:RUNNER_TEMP\starter v1.apk" --output "$env:RUNNER_TEMP\starter v2.apk"
+
+  # --- Security scans ---
+
+  grype:
+    name: Dependency vulnerability scan
+    if: ${{ !inputs.games }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Drop expired Grype exceptions
+        run: |
+          # Grype has no expiry of its own. Without a valid future date, no exception applies.
+          expires=$(sed -n 's/^# expires: //p' .grype.yaml 2>/dev/null || true)
+          if [[ ! $expires =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ || ! $expires > $(date -u +%F) ]]; then
+            rm -f .grype.yaml
+            echo "::notice::No Grype exception applies (expires: ${expires:-no date})."
+          fi
+
+      - name: Scan repository with Grype
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          path: .
+          fail-build: true
+          output-format: table
+          severity-cutoff: medium
+
+  skillspector:
+    name: Agent skill security scan
+    if: ${{ !inputs.games }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check out SkillSpector v2.13.9
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: NVIDIA/SkillSpector
+          ref: 9af01233e8f77a83c230829787e243e56d5c24e7
+          path: .skillspector
+          persist-credentials: false
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.17"
+          require-checksums: true
+          enable-cache: false
+      - name: Install SkillSpector from its own hash-locked uv.lock
+        # Python 3.13: yara-python ships no 3.14 wheels.
+        working-directory: .skillspector
+        run: |
+          uv sync --locked --no-dev --python 3.13
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Verify the scan script
+        run: bash tests/scan-skills.sh
+      - name: Scan every skill in .agents/skills, static analysis only
+        run: |
+          skillspector --version
+          bash scripts/scan-skills.sh
+
+  # --- Emulator tests: pushes, nightly and manual runs ---
+
   offline-tablet:
+    name: Emulator - install and update offline
     if: github.event_name != 'pull_request' && !inputs.games
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -397,19 +419,23 @@ jobs:
       APPFORKIDS_TEST_STARTERS: "1"
       ANDROID_TABLET_IMAGE: "system-images;android-36;default;x86_64"
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
           java-version: "17"
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: Install SDK and tablet system image
         run: bash scripts/install-android-sdk.sh
 
       # The runner's python3 is older than the project minimum; this puts the
       # locked Python from .python-version first on PATH as python3.
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.17"
           require-checksums: true
@@ -417,7 +443,8 @@ jobs:
           activate-environment: true
       - name: Check the Python version
         run: python3 --version
-      - uses: ./.github/actions/recordings
+      - name: Fetch the recordings
+        uses: ./.github/actions/recordings
 
       - name: Build the preview and both CI-signed releases
         run: |
@@ -486,8 +513,8 @@ jobs:
           if-no-files-found: warn
 
   app-coverage:
+    name: Emulator - app suites and coverage
     if: github.event_name != 'pull_request' && !inputs.games
-    name: Installed-app line coverage
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -498,19 +525,23 @@ jobs:
       # A new suite order each run; the seed is logged so a failure can be replayed.
       APPFORKIDS_SUITE_SEED: ${{ github.run_number }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
           java-version: "17"
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: Install SDK and tablet system image
         run: bash scripts/install-android-sdk.sh
 
       # The runner's python3 is older than the project minimum; this puts the
       # locked Python from .python-version first on PATH as python3.
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.17"
           require-checksums: true
@@ -518,7 +549,8 @@ jobs:
           activate-environment: true
       - name: Check the Python version
         run: python3 --version
-      - uses: ./.github/actions/recordings
+      - name: Fetch the recordings
+        uses: ./.github/actions/recordings
 
       - name: Build the instrumented coverage APK
         run: bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:assemblePetitsPasCoverage 2>&1 | tee build/ci/gradle-coverage.log
@@ -547,8 +579,10 @@ jobs:
             build/ci/
           if-no-files-found: warn
 
+  # --- Release: main and v* tags, once the checks, scans and emulator tests pass ---
+
   publish:
-    name: Publish family-signed APKs
+    name: Publish signed APKs
     needs:
       [quality, grype, skillspector, screenshots, offline-tablet, app-coverage]
     # change-scope is skipped outside pull requests, so check each result by name.
@@ -579,12 +613,14 @@ jobs:
           else
             echo "::warning::Nothing published. Run scripts/setup-release-signing.sh once."
           fi
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         if: steps.key.outputs.present
         with:
           persist-credentials: false
       # No Gradle cache: a signed build starts from the checked-in, checksummed inputs.
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         if: steps.key.outputs.present
         with:
           distribution: temurin
@@ -592,7 +628,8 @@ jobs:
       - name: Install the Android SDK
         if: steps.key.outputs.present
         run: bash scripts/install-android-sdk.sh
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: steps.key.outputs.present
         with:
           version: "0.12.17"
@@ -632,3 +669,15 @@ jobs:
         run: |
           python3 scripts/publish_apks.py publish "$RUNNER_TEMP/apks" \
             --version-code "$VERSION_CODE" --ref "$GITHUB_REF" --sha "$GITHUB_SHA"
+
+  # --- Manual: play only the games a run names. Every other job skips such a run (`!inputs.games`,
+  # which is true for every other event) ---
+
+  play-games:
+    name: Play chosen games
+    if: github.event_name == 'workflow_dispatch' && inputs.games != ''
+    uses: ./.github/workflows/play-games.yml
+    with:
+      games: ${{ inputs.games }}
+      questions: ${{ inputs.questions }}
+      forms: ${{ inputs.forms }}

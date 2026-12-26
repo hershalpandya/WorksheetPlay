@@ -18,6 +18,7 @@ concurrency:
 
 jobs:
   build:
+    name: Render the policy
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -38,13 +39,15 @@ jobs:
           else
             echo "configured=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         if: steps.inputs.outputs.configured == 'true'
         with:
           persist-credentials: false
       # The runner's python3 is older than the project minimum; this puts the
       # locked Python from .python-version first on PATH as python3.
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: steps.inputs.outputs.configured == 'true'
         with:
           version: "0.12.17"
@@ -57,10 +60,12 @@ jobs:
           APPFORKIDS_PUBLISHER_CONFIG: ${{ secrets.APPFORKIDS_PUBLISHER_CONFIG }}
           APPFORKIDS_PRIVACY_POLICY_TEMPLATE: ${{ secrets.APPFORKIDS_PRIVACY_POLICY_TEMPLATE }}
         run: python3 scripts/render_privacy_policy.py _site/privacy-policy.html
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      - name: Upload the page
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: steps.inputs.outputs.configured == 'true'
 
   publish:
+    name: Publish to GitHub Pages
     needs: build
     if: needs.build.outputs.configured == 'true'
     runs-on: ubuntu-24.04
