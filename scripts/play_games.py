@@ -46,6 +46,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from collections.abc import Callable, Collection, Iterable, Sequence
@@ -76,6 +77,9 @@ KINDS = ("tap-to-choose", "matching", "sorting")
 # The test child, added on the first run; the app keeps nothing about it but its results.
 CHILD = "Zoe"
 MARKERS = ("● ", "✓ ")
+ROOT = Path(__file__).resolve().parents[1]
+ART = ROOT / "app/src/main/assets/art"
+PICTURE_MATCH = Path(__file__).with_name("picture_match.py")
 
 
 @dataclass(frozen=True, order=True)
@@ -398,6 +402,27 @@ def questions_shown(
     ]
 
 
+def told_apart_by_picture(game: dict[str, Any], shown: Sequence[tuple[int, int]]) -> list[str]:
+    """The picture of each of these forms, when only their pictures differ; otherwise nothing.
+
+    A reading question may describe every picture as « L’image du mot à trouver », so that the
+    description does not give the word away: then no text on the screen tells its forms apart."""
+    forms = [question_forms(game, question)[index] for question, index in shown]
+    words = {
+        (
+            spaced(form["prompt"]),
+            tuple(sorted(form["choices"])),
+            tuple(form.get("visualRows", ())),
+            (form.get("picture") or {}).get("description"),
+        )
+        for form in forms
+    }
+    pictures = [form["picture"]["art"] for form in forms if form.get("picture")]
+    if len(forms) < 2 or len(words) > 1 or len(set(pictures)) < len(forms):
+        return []
+    return pictures
+
+
 def silent_texts(game: dict[str, Any], form: dict[str, Any]) -> list[str]:
     """The choices or tiles that are silent on purpose (item A10 of the pre-publication checklist).
 
@@ -597,6 +622,12 @@ def bounds_of(node: ET.Element) -> tuple[int, int, int, int]:
     return left, top, right, bottom
 
 
+def screencap() -> bytes:
+    return subprocess.run(
+        ["adb", "exec-out", "screencap", "-p"], capture_output=True, check=True, timeout=30
+    ).stdout
+
+
 @dataclass
 class Snap:
     """One reading of the screen: every check of that screen is made from this one dump."""
@@ -610,6 +641,12 @@ class Snap:
     def bounds_of(self, text: str) -> tuple[int, int, int, int] | None:
         for node in self.nodes:
             if spaced(node.get("text")) == spaced(text):
+                return bounds_of(node)
+        return None
+
+    def described_bounds(self, description: str) -> tuple[int, int, int, int] | None:
+        for node in self.nodes:
+            if spaced(node.get("content-desc")) == spaced(description):
                 return bounds_of(node)
         return None
 
@@ -663,10 +700,7 @@ class Player:
         safe = re.sub(r"[^\w.-]+", "_", name)
         folder = self.folder / self.result.game
         folder.mkdir(parents=True, exist_ok=True)
-        image = subprocess.run(
-            ["adb", "exec-out", "screencap", "-p"], capture_output=True, check=True, timeout=30
-        )
-        (folder / f"{safe}.png").write_bytes(image.stdout)
+        (folder / f"{safe}.png").write_bytes(screencap())
 
     # --- the screen --------------------------------------------------------------------------
 
@@ -884,6 +918,9 @@ class Player:
         self.scope = {spaced(text) for text in self.base_scope() | self.book.presented(*parts)}
         forms = [part for part in parts if "choices" in part or "left" in part]
         self.silent = {text for form in forms for text in silent_texts(self.game, form)}
+        # A title may stay without a recording (docs/read-aloud.md); it is listed in the result.
+        if f"game-{self.game['id']}-title" not in self.book.texts:
+            self.silent.add(self.game["title"])
 
     def speakers_in(self, snap: Snap) -> dict[str, Speaker]:
         found: dict[str, Speaker] = {}
@@ -1109,22 +1146,54 @@ class Player:
 
     # --- one round of each kind --------------------------------------------------------------
 
+    def by_picture(self, shown: list[tuple[int, int]], snap: Snap) -> list[tuple[int, int]]:
+        """The one form whose picture is on the screen, when only the pictures tell them apart."""
+        pictures = told_apart_by_picture(self.game, shown)
+        if not pictures:
+            return shown
+        question, index = shown[0]
+        description = question_forms(self.game, question)[index]["picture"]["description"]
+        bounds = snap.described_bounds(description)
+        if bounds is None or bounds[0] >= bounds[2] or bounds[1] >= bounds[3]:
+            return shown  # Not drawn yet: the caller reads the screen again.
+        with tempfile.TemporaryDirectory() as folder:
+            screenshot = Path(folder) / "screen.png"
+            screenshot.write_bytes(screencap())
+            arguments = [
+                *("uv", "run", "--locked", "--project", str(ROOT), "python", str(PICTURE_MATCH)),
+                *(str(screenshot), ",".join(map(str, bounds))),
+                *(str(ART / f"{picture}.webp") for picture in pictures),
+            ]
+            try:
+                done = subprocess.run(arguments, capture_output=True, text=True, timeout=120)
+            except subprocess.TimeoutExpired as error:
+                raise GameAborted("the pictures could not be compared in 2 minutes") from error
+        if done.returncode:
+            raise GameAborted(f"the pictures could not be compared: {done.stderr[-300:]}")
+        found = done.stdout.strip()
+        return shown if found == "none" else [shown[int(found)]]
+
     def shown_form(
         self, position: int, questions: Sequence[int], snap: Snap
     ) -> tuple[FormId, Snap]:
         """Which form of these questions is on the screen, scrolling to see all of it if needed."""
         deadline = time.monotonic() + 25
         attempt = 0
-        shown = questions_shown(self.game, questions, snap.texts, snap.descriptions)
+        shown = self.by_picture(
+            questions_shown(self.game, questions, snap.texts, snap.descriptions), snap
+        )
         while len(shown) != 1 and time.monotonic() < deadline:
             attempt += 1
             if attempt % 4 == 0:
                 texts, descriptions = self.collect_labels()
+                snap = self.look(fresh=True)
             else:
                 time.sleep(0.3)
                 snap = self.look(fresh=True)
                 texts, descriptions = snap.texts, snap.descriptions
-            shown = questions_shown(self.game, questions, texts, descriptions)
+            shown = self.by_picture(
+                questions_shown(self.game, questions, texts, descriptions), snap
+            )
         if len(shown) != 1:
             self.shot(f"PROBLEM-question-{position}")
             raise GameAborted(f"question {position}: {len(shown)} forms match the screen")

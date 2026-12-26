@@ -65,7 +65,9 @@ The script sets `APPFORKIDS_TEST_STARTERS=1`, empties the folder, then runs `./g
 ## Game layout check
 
 `GameFormsLayoutTest` plays every form of every question on the JVM, at the family tablet's size,
-with a 🔊 beside every text and the hint of a wrong answer showing. It lists every prompt, choice or
+with a 🔊 beside every text and the hint of a wrong answer showing. Once a question is recorded,
+choices left silent on purpose are checked without a 🔊, side by side in narrow tiles, so run it again
+on the recorded game. It lists every prompt, choice or
 hint that does not fit, by game, question, form and state (`heure-4-et-demie 3 b wrong: …`). An
 emulator round shows one form of each question, so only this check sees them all.
 
@@ -105,15 +107,16 @@ scripts/test-devices.sh locked -- python3 scripts/play_games.py --app petits-pas
 Use `--build preview` for the preview app. `--forms` starts new rounds until each named form was
 shown; matching and sorting games take the set letter alone (`--forms b`). It writes screenshots and
 `result.json`, and exits 1 when anything is wrong, so look at the screenshots too: it reads texts,
-not pictures.
+not pictures. Only when the forms of a question show the same words does it compare the picture on the
+screen with theirs (`scripts/picture_match.py`), to know which form it is playing.
 It also checks that the message after a choice is read by itself, so leave « Lecture audio
 automatique » on, as it starts.
 For P3 and later games it turns off the 15-second 🔊 wait in the parents’ area, since the app’s own
 tests cover it. Add `--speaker-wait` when the wait itself is what you are testing: it then also checks
 that the message’s 🔊 does not wait.
 
-Choices and tiles that are silent on purpose are listed under `texts_without_clip`: compare that
-list with the one in the PR.
+Choices and tiles that are silent on purpose, and a title without a recording, are listed under
+`texts_without_clip`: compare that list with the one in the PR.
 
 ### On GitHub Actions
 
