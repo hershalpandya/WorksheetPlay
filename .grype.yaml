@@ -1,8 +1,8 @@
 # Temporary exceptions for the Grype scan in .github/workflows/android-apk.yml.
 # From this date (UTC) the workflow ignores this file, so the scan reports them again.
-# expires: 2026-12-26
+# expires: 2027-01-02
 ignore:
-  # Dependabot alert 61. No fixed Pillow release exists yet (checked 23 December 2026).
+  # Dependabot alert 61. No fixed Pillow release exists yet (checked 26 December 2026).
   # The crash needs PIL.ImageMath, which no script here imports; Pillow is a development
   # tool and is not in the apps. Remove this rule when upgrading Pillow.
   - vulnerability: GHSA-rr9w-vmjp-9cg9
