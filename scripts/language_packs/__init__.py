@@ -162,9 +162,20 @@ class SpeechLanguage:
         missing, extra = wanted - said, said - wanted
         return (min(missing), min(extra)) if missing and extra else None
 
-    def same_numbers(self, expected: str, spoken: Iterable[str]) -> bool:
-        """Whether numbers reported one by one are exactly those of the text."""
-        return self._numbers(expected) == self._numbers(" . ".join(spoken))
+    def same_numbers(self, expected: str, heard: str, reported: Iterable[str]) -> bool:
+        """Whether numbers reported one by one are those of the text and all that was heard.
+
+        Taking each one out of the transcript must leave no number behind.
+        """
+        spoken = sorted((word.casefold().replace("-", " ") for word in reported), key=len)
+        rest = heard.casefold().replace("-", " ")
+        for word in reversed(spoken):
+            rest, found = re.subn(rf"(?<!\w){re.escape(word)}(?!\w)", " . ", rest, count=1)
+            if not found:
+                return False
+        return not self._numbers(rest) and self._numbers(expected) == self._numbers(
+            " . ".join(spoken)
+        )
 
     def foreign_number(self, expected: str, heard: str) -> str | None:
         """A number heard in another locale's words, unless the text writes it that way."""

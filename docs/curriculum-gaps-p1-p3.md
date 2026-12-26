@@ -98,9 +98,9 @@ with school and home:
   not give it away. Lone words and sounds are the hardest clips to get right
   ([conjugation lessons](conjugation-games.md#lessons-learnt)). Try one game first.
 - **3, Understanding a short text:** check on the emulator how many lines fit above the choices.
-- **2, 5, 7, 8, 10 and 11** depend on exact pictures, so draw them with [code](diagrams.md) rather than
+- **5, 7, 8, 10 and 11** depend on exact pictures, so draw them with [code](diagrams.md) rather than
   generating them.
-- **Order questions**, in 2, 3 and 12, have to ask « which comes first? » or show several orders to
+- **Order questions**, in 3 and 12, have to ask « which comes first? » or show several orders to
   choose from. No mechanic lets the child drag things into order, and sorting cards hold text only.
 - Every series needs a new or wider topic in the
   [classification vocabulary](classification-contract.md), except perhaps 6, which may fit under

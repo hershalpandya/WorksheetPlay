@@ -298161,40 +298161,6 @@
         }
       }
     },
-    "game-nombres-1-plus-petit-plus-grand-clip-32bc4ff454": {
-      "text": "Les deux nombres ont une dizaine. Regarde ce qui vient après. Quel est le plus grand ?",
-      "settings": {
-        "engine": "gemini",
-        "model": "gemini-3.8-flash-tts",
-        "voice": "Kore",
-        "language": "fr-FR",
-        "style": "",
-        "audioformat": "mp3",
-        "audiobitrate": "48"
-      },
-      "approval": {
-        "text": "Les deux nombres ont une dizaine. Regarde ce qui vient après. Quel est le plus grand ?",
-        "settings": {
-          "engine": "gemini",
-          "model": "gemini-3.8-flash-tts",
-          "voice": "Kore",
-          "language": "fr-FR",
-          "style": "",
-          "audioformat": "mp3",
-          "audiobitrate": "48"
-        },
-        "by": "Claude Sonnet review agents (a6ff83f3, a12b345c, a3736fab)",
-        "date": "2026-12-26",
-        "sha256": "68aa86fba5690628bec44cc6295280a87b18e4d249a0c80ab4a17470ff68d9af",
-        "languageCheck": {
-          "engine": "gemini",
-          "model": "gemini-3.5-flash-lite",
-          "heard": "fr",
-          "date": "2026-12-26",
-          "check": "spoken-words-v2"
-        }
-      }
-    },
     "game-nombres-1-plus-petit-plus-grand-clip-81f76b3c46": {
       "text": "Une dizaine, c’est 10. Quel nombre est le plus grand : une dizaine et 5, ou une dizaine et 2 ?",
       "settings": {
@@ -337157,6 +337123,40 @@
           "date": "2026-12-26",
           "status": "ambiguous-short-word",
           "note": "First name alone: both hearings write exactly « Lina »; only the detected language differs."
+        }
+      }
+    },
+    "game-nombres-1-plus-petit-plus-grand-clip-d121988fd2": {
+      "text": "Les deux nombres ont une dizaine. Regarde ce qui vient après.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Les deux nombres ont une dizaine. Regarde ce qui vient après.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude Sonnet review agents (a6ff83f3, a12b345c, a3736fab)",
+        "date": "2026-12-26",
+        "sha256": "69a085506655a62af4c8f2a2f1042a20d9929abf19cf6c408e780d2a2ccca180",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-26",
+          "check": "spoken-words-v2"
         }
       }
     }

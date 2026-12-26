@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "nombres-1-plus-petit-plus-grand",
-  "revision": 1,
+  "revision": 2,
   "year": "P1",
   "type": "tap-to-choose",
   "title": "Les nombres 1 : plus petit, plus grand",
@@ -880,7 +880,7 @@
       "choices": ["14", "7", "17"],
       "answer": "17",
       "correctFeedback": "Oui, 17 est le plus grand. Tu as comparé 4 et 7.",
-      "retryFeedback": "Les deux nombres ont une dizaine. Regarde ce qui vient après. Quel est le plus grand ?",
+      "retryFeedback": "Les deux nombres ont une dizaine. Regarde ce qui vient après.",
       "variations": [
         {
           "prompt": "Une dizaine, c’est 10. Quel nombre est le plus grand : une dizaine et 5, ou une dizaine et 2 ?",
@@ -888,7 +888,7 @@
           "choices": ["15", "12", "5"],
           "answer": "15",
           "correctFeedback": "Oui, 15 est le plus grand. Tu as comparé 5 et 2.",
-          "retryFeedback": "Les deux nombres ont une dizaine. Regarde ce qui vient après. Quel est le plus grand ?",
+          "retryFeedback": "Les deux nombres ont une dizaine. Regarde ce qui vient après.",
           "presentation": {
             "prompt": {
               "clip": "game-nombres-1-plus-petit-plus-grand-clip-81f76b3c46"
@@ -897,7 +897,7 @@
               "clip": "game-nombres-1-plus-petit-plus-grand-clip-440f587c31"
             },
             "retryFeedback": {
-              "clip": "game-nombres-1-plus-petit-plus-grand-clip-32bc4ff454"
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-d121988fd2"
             },
             "choice-1": {
               "clip": "game-nombres-1-plus-petit-plus-grand-clip-e629fa6598"
@@ -916,7 +916,7 @@
           "choices": ["16", "18", "8"],
           "answer": "18",
           "correctFeedback": "Oui, 18 est le plus grand. Tu as comparé 6 et 8.",
-          "retryFeedback": "Les deux nombres ont une dizaine. Regarde ce qui vient après. Quel est le plus grand ?",
+          "retryFeedback": "Les deux nombres ont une dizaine. Regarde ce qui vient après.",
           "presentation": {
             "prompt": {
               "clip": "game-nombres-1-plus-petit-plus-grand-clip-457821c6d6"
@@ -925,7 +925,7 @@
               "clip": "game-nombres-1-plus-petit-plus-grand-clip-c15faabaf7"
             },
             "retryFeedback": {
-              "clip": "game-nombres-1-plus-petit-plus-grand-clip-32bc4ff454"
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-d121988fd2"
             },
             "choice-1": {
               "clip": "game-nombres-1-plus-petit-plus-grand-clip-b17ef6d19c"
@@ -947,7 +947,7 @@
           "clip": "game-nombres-1-plus-petit-plus-grand-clip-663fa6125e"
         },
         "retryFeedback": {
-          "clip": "game-nombres-1-plus-petit-plus-grand-clip-32bc4ff454"
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-d121988fd2"
         },
         "choice-1": {
           "clip": "game-nombres-1-plus-petit-plus-grand-clip-8527a891e2"

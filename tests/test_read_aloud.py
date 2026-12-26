@@ -1665,6 +1665,17 @@ class ChangedNumberTest(unittest.TestCase):
                 reason = read_aloud.evaluate_language_check("157, 175, 517", heard, fr)
                 self.assertEqual(passes, reason is None, reason)
 
+    def test_right_separate_numbers_do_not_excuse_a_wrong_transcript(self) -> None:
+        fr = languages.speech_for_app("petits-pas")
+        for text, transcript, spoken in (
+            ("157", "deux cent cinquante-sept", ("cent cinquante-sept",)),
+            ("12, 13, 14", "douze, treize, quinze", ("douze", "treize", "quatorze")),
+            ("12, 13, 14", "douze treize quatorze seize", ("douze", "treize", "quatorze")),
+            ("Choisis 45.", "choisis cinquante-quatre", ("quarante-cinq",)),
+        ):
+            with self.subTest(text=text, transcript=transcript):
+                self.assertFalse(fr.same_numbers(text, transcript, spoken))
+
 
 class SecondHearingEngine(FakeSpeechEngine):
     """Answers per model, or refuses the clip where the answer is None."""
