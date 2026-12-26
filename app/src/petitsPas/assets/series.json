@@ -123,6 +123,20 @@
       ]
     },
     {
+      "id": "nombres",
+      "title": "Les nombres",
+      "description": "Compare, range et place les nombres, puis continue des suites, de 0 à 1000.",
+      "picture": "nombres-1-plus-petit-plus-grand",
+      "games": [
+        "nombres-1-plus-petit-plus-grand",
+        "nombres-2-chacun-a-sa-place",
+        "nombres-3-jusqu-a-100",
+        "nombres-4-pair-ou-impair",
+        "nombres-5-jusqu-a-1000",
+        "nombres-6-les-suites"
+      ]
+    },
+    {
       "id": "calcul",
       "title": "Addition et soustraction",
       "description": "Apprends à additionner et soustraire, des doigts aux calculs posés en colonnes.",

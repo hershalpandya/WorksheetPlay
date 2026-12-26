@@ -1,0 +1,1055 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "nombres-1-plus-petit-plus-grand",
+  "revision": 2,
+  "year": "P1",
+  "type": "tap-to-choose",
+  "title": "Les nombres 1 : plus petit, plus grand",
+  "objective": "Comparer des quantités et des nombres jusqu’à 20 : plus, moins, autant, et les signes.",
+  "instructions": "Tu vas comparer des jetons ou des nombres. Autant, c’est le même nombre. Les petits nombres viennent en premier. Touche la bonne réponse.",
+  "workedExample": "Exemple : 6 et 10. Quand tu comptes, 6 vient avant 10. Donc 6 est plus petit que 10.",
+  "completionMessage": "Bravo, tu as comparé des jetons et des nombres.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 11,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["numbers"]
+    }
+  ],
+  "story": {
+    "intro": "L’escargot veut comparer des jetons et des nombres. Regarde avec lui.",
+    "ending": "L’escargot a fini de comparer. Tu as cherché avec lui."
+  },
+  "questions": [
+    {
+      "prompt": "Y a-t-il plus de jetons bleus ou de jetons orange ?",
+      "visualRows": [],
+      "choices": ["plus de bleus", "plus d’orange", "autant de chaque"],
+      "answer": "plus de bleus",
+      "correctFeedback": "Oui, il y a plus de jetons bleus. Tu as comparé les deux groupes.",
+      "retryFeedback": "Avec ton doigt, montre un bleu, puis un orange. Reste-t-il des jetons seuls à la fin ?",
+      "picture": {
+        "art": "diagrams/jetons-7-5",
+        "description": "7 jetons bleus à gauche et 5 jetons orange à droite."
+      },
+      "variations": [
+        {
+          "prompt": "Y a-t-il plus de jetons bleus ou de jetons orange ?",
+          "visualRows": [],
+          "choices": ["plus de bleus", "plus d’orange", "autant de chaque"],
+          "answer": "plus d’orange",
+          "correctFeedback": "Oui, il y a plus de jetons orange. Tu as comparé les deux groupes.",
+          "retryFeedback": "Avec ton doigt, montre un bleu, puis un orange. Reste-t-il des jetons seuls à la fin ?",
+          "picture": {
+            "art": "diagrams/jetons-6-9",
+            "description": "6 jetons bleus à gauche et 9 jetons orange à droite."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-c1a8896d29"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-c5b4182e06"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-e22c5b3eb0"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-1fb716ae97"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-fe4fe93cb2"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-4f319acea6"
+            }
+          }
+        },
+        {
+          "prompt": "Y a-t-il plus de jetons bleus ou de jetons orange ?",
+          "visualRows": [],
+          "choices": ["plus d’orange", "autant de chaque", "plus de bleus"],
+          "answer": "autant de chaque",
+          "correctFeedback": "Oui, il y a autant de jetons bleus que de jetons orange. Tu as comparé les deux groupes.",
+          "retryFeedback": "Avec ton doigt, montre un bleu, puis un orange. Reste-t-il des jetons seuls à la fin ?",
+          "picture": {
+            "art": "diagrams/jetons-8-8",
+            "description": "8 jetons bleus à gauche et 8 jetons orange à droite."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-c1a8896d29"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-5788fdc712"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-e22c5b3eb0"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-fe4fe93cb2"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-4f319acea6"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-1fb716ae97"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-c1a8896d29"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-51b4a943db"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-e22c5b3eb0"
+        },
+        "choice-1": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-1fb716ae97"
+        },
+        "choice-2": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-fe4fe93cb2"
+        },
+        "choice-3": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-4f319acea6"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle couleur a le moins de jetons ?",
+      "visualRows": [],
+      "choices": ["moins d’orange", "moins de bleus", "autant de chaque"],
+      "answer": "moins de bleus",
+      "correctFeedback": "Oui, il y a moins de jetons bleus. Tu as comparé les deux groupes.",
+      "retryFeedback": "Avec ton doigt, montre un bleu, puis un orange. Quelle couleur s’arrête en premier ?",
+      "picture": {
+        "art": "diagrams/jetons-5-8",
+        "description": "5 jetons bleus à gauche et 8 jetons orange à droite."
+      },
+      "variations": [
+        {
+          "prompt": "Quelle couleur a le moins de jetons ?",
+          "visualRows": [],
+          "choices": ["moins de bleus", "autant de chaque", "moins d’orange"],
+          "answer": "moins d’orange",
+          "correctFeedback": "Oui, il y a moins de jetons orange. Tu as comparé les deux groupes.",
+          "retryFeedback": "Avec ton doigt, montre un bleu, puis un orange. Quelle couleur s’arrête en premier ?",
+          "picture": {
+            "art": "diagrams/jetons-9-6",
+            "description": "9 jetons bleus à gauche et 6 jetons orange à droite."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-f9d9f1a5c9"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-fbaa64b65b"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-dc7834da89"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-8d7ca0fd42"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-4f319acea6"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-c1baed2a54"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle couleur a le moins de jetons ?",
+          "visualRows": [],
+          "choices": ["moins d’orange", "moins de bleus", "autant de chaque"],
+          "answer": "moins de bleus",
+          "correctFeedback": "Oui, il y a moins de jetons bleus. Tu as comparé les deux groupes.",
+          "retryFeedback": "Avec ton doigt, montre un bleu, puis un orange. Quelle couleur s’arrête en premier ?",
+          "picture": {
+            "art": "diagrams/jetons-4-7",
+            "description": "4 jetons bleus à gauche et 7 jetons orange à droite."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-f9d9f1a5c9"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-9934b013b1"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-dc7834da89"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-c1baed2a54"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-8d7ca0fd42"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-4f319acea6"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-f9d9f1a5c9"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-9934b013b1"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-dc7834da89"
+        },
+        "choice-1": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-c1baed2a54"
+        },
+        "choice-2": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-8d7ca0fd42"
+        },
+        "choice-3": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-4f319acea6"
+        }
+      }
+    },
+    {
+      "prompt": "Tu veux autant de bleus que d’orange. Combien de jetons bleus faut-il en tout ?",
+      "visualRows": [],
+      "choices": ["3", "8", "7"],
+      "answer": "7",
+      "correctFeedback": "Oui, il faut 7 jetons bleus. Tu as compté les jetons orange.",
+      "retryFeedback": "Autant, c’est le même nombre. Compte les jetons orange un par un.",
+      "picture": {
+        "art": "diagrams/jetons-3-7",
+        "description": "Des jetons bleus à gauche et des jetons orange à droite."
+      },
+      "variations": [
+        {
+          "prompt": "Tu veux autant de bleus que d’orange. Combien de jetons bleus faut-il en tout ?",
+          "visualRows": [],
+          "choices": ["8", "2", "6"],
+          "answer": "8",
+          "correctFeedback": "Oui, il faut 8 jetons bleus. Tu as compté les jetons orange.",
+          "retryFeedback": "Autant, c’est le même nombre. Compte les jetons orange un par un.",
+          "picture": {
+            "art": "diagrams/jetons-2-8",
+            "description": "Des jetons bleus à gauche et des jetons orange à droite."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-c6495a7b96"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-4b2d39db47"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-40b614ae27"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-2c624232cd"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-d4735e3a26"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-e7f6c01177"
+            }
+          }
+        },
+        {
+          "prompt": "Tu veux autant de bleus que d’orange. Combien de jetons bleus faut-il en tout ?",
+          "visualRows": [],
+          "choices": ["4", "10", "9"],
+          "answer": "9",
+          "correctFeedback": "Oui, il faut 9 jetons bleus. Tu as compté les jetons orange.",
+          "retryFeedback": "Autant, c’est le même nombre. Compte les jetons orange un par un.",
+          "picture": {
+            "art": "diagrams/jetons-4-9",
+            "description": "Des jetons bleus à gauche et des jetons orange à droite."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-c6495a7b96"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-adeca9f231"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-40b614ae27"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-4b227777d4"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-4a44dc1536"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-19581e27de"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-c6495a7b96"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-0bf70566a6"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-40b614ae27"
+        },
+        "choice-1": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-4e07408562"
+        },
+        "choice-2": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-2c624232cd"
+        },
+        "choice-3": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-7902699be4"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde la bande des nombres. Quel nombre est plus petit que 6 ?",
+      "visualRows": [],
+      "choices": ["6", "4", "9"],
+      "answer": "4",
+      "correctFeedback": "Oui, 4 est plus petit que 6. Tu as cherché avant 6.",
+      "retryFeedback": "Compte à partir de 1 dans les cases. Quelle réponse dis-tu avant d’arriver à 6 ?",
+      "picture": {
+        "art": "diagrams/bande-x-x-x-x-x-6",
+        "description": "Une bande de cases. La dernière case montre 6, les autres ont un point d’interrogation."
+      },
+      "variations": [
+        {
+          "prompt": "Regarde la bande des nombres. Quel nombre est plus petit que 5 ?",
+          "visualRows": [],
+          "choices": ["3", "5", "8"],
+          "answer": "3",
+          "correctFeedback": "Oui, 3 est plus petit que 5. Tu as cherché avant 5.",
+          "retryFeedback": "Compte à partir de 1 dans les cases. Quelle réponse dis-tu avant d’arriver à 5 ?",
+          "picture": {
+            "art": "diagrams/bande-x-x-x-x-5",
+            "description": "Une bande de cases. La dernière case montre 5, les autres ont un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-6953ba4128"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-5a2e54b8d4"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-f44c064ef8"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-4e07408562"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-ef2d127de3"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-2c624232cd"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde la bande des nombres. Quel nombre est plus petit que 7 ?",
+          "visualRows": [],
+          "choices": ["7", "9", "4"],
+          "answer": "4",
+          "correctFeedback": "Oui, 4 est plus petit que 7. Tu as cherché avant 7.",
+          "retryFeedback": "Compte à partir de 1 dans les cases. Quelle réponse dis-tu avant d’arriver à 7 ?",
+          "picture": {
+            "art": "diagrams/bande-x-x-x-x-x-x-7",
+            "description": "Une bande de cases. La dernière case montre 7, les autres ont un point d’interrogation."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-715ad3e09d"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-3ff2f50a71"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-0362bc2922"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-7902699be4"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-19581e27de"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-4b227777d4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-520eb77ccc"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-60d5bea544"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-aee991683f"
+        },
+        "choice-1": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-e7f6c01177"
+        },
+        "choice-2": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-4b227777d4"
+        },
+        "choice-3": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-19581e27de"
+        }
+      }
+    },
+    {
+      "prompt": "Voici trois nombres : 12, 17 et 9. Quel est le plus grand ?",
+      "visualRows": [],
+      "choices": ["12", "9", "17"],
+      "answer": "17",
+      "correctFeedback": "Oui, 17 est le plus grand. Tu as comparé les trois nombres.",
+      "retryFeedback": "Compte dans l’ordre. Lequel des trois nombres dis-tu en dernier ?",
+      "variations": [
+        {
+          "prompt": "Voici trois nombres : 18, 8 et 14. Quel est le plus grand ?",
+          "visualRows": [],
+          "choices": ["8", "18", "14"],
+          "answer": "18",
+          "correctFeedback": "Oui, 18 est le plus grand. Tu as comparé les trois nombres.",
+          "retryFeedback": "Compte dans l’ordre. Lequel des trois nombres dis-tu en dernier ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-17d203dcad"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-8f48d90409"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-6877abe21a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-2c624232cd"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-4ec9599fc2"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-8527a891e2"
+            }
+          }
+        },
+        {
+          "prompt": "Voici trois nombres : 7, 16 et 19. Quel est le plus grand ?",
+          "visualRows": [],
+          "choices": ["19", "7", "16"],
+          "answer": "19",
+          "correctFeedback": "Oui, 19 est le plus grand. Tu as comparé les trois nombres.",
+          "retryFeedback": "Compte dans l’ordre. Lequel des trois nombres dis-tu en dernier ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-57e5cd91ac"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-a5e457516d"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-6877abe21a"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-9400f1b21c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-7902699be4"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-b17ef6d19c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-c293c4a24e"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-5a603e8d7e"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-6877abe21a"
+        },
+        "choice-1": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-6b51d431df"
+        },
+        "choice-2": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-19581e27de"
+        },
+        "choice-3": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-4523540f15"
+        }
+      }
+    },
+    {
+      "prompt": "Voici trois nombres : 18, 11 et 13. Quel est le plus petit ?",
+      "visualRows": [],
+      "choices": ["11", "18", "13"],
+      "answer": "11",
+      "correctFeedback": "Oui, 11 est le plus petit. Tu as comparé les trois nombres.",
+      "retryFeedback": "Compte dans l’ordre. Lequel des trois nombres dis-tu en premier ?",
+      "variations": [
+        {
+          "prompt": "Voici trois nombres : 17, 12 et 15. Quel est le plus petit ?",
+          "visualRows": [],
+          "choices": ["17", "15", "12"],
+          "answer": "12",
+          "correctFeedback": "Oui, 12 est le plus petit. Tu as comparé les trois nombres.",
+          "retryFeedback": "Compte dans l’ordre. Lequel des trois nombres dis-tu en premier ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-7aec8b7761"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-85452346fc"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-13b9d03117"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-4523540f15"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-e629fa6598"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-6b51d431df"
+            }
+          }
+        },
+        {
+          "prompt": "Voici trois nombres : 19, 14 et 16. Quel est le plus petit ?",
+          "visualRows": [],
+          "choices": ["19", "14", "16"],
+          "answer": "14",
+          "correctFeedback": "Oui, 14 est le plus petit. Tu as comparé les trois nombres.",
+          "retryFeedback": "Compte dans l’ordre. Lequel des trois nombres dis-tu en premier ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-8bd7f41401"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-0fc36a916f"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-13b9d03117"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-9400f1b21c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-8527a891e2"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-b17ef6d19c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-3e314cc436"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-cc5dec3110"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-13b9d03117"
+        },
+        "choice-1": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-4fc82b26ae"
+        },
+        "choice-2": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-4ec9599fc2"
+        },
+        "choice-3": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-3fdba35f04"
+        }
+      }
+    },
+    {
+      "prompt": "Voici 3 jetons bleus et 8 jetons orange. Quel signe va entre 3 et 8 ?",
+      "visualRows": [],
+      "choices": [">", "<", "="],
+      "answer": "<",
+      "correctFeedback": "Oui, 3 est plus petit que 8. Tu as ouvert le signe du bon côté.",
+      "retryFeedback": "Les deux nombres sont-ils pareils ? Sinon, le signe s’ouvre du côté du plus grand nombre.",
+      "picture": {
+        "art": "diagrams/jetons-3-8",
+        "description": "Des jetons bleus à gauche et des jetons orange à droite."
+      },
+      "variations": [
+        {
+          "prompt": "Voici 9 jetons bleus et 5 jetons orange. Quel signe va entre 9 et 5 ?",
+          "visualRows": [],
+          "choices": [">", "<", "="],
+          "answer": ">",
+          "correctFeedback": "Oui, 9 est plus grand que 5. Tu as ouvert le signe du bon côté.",
+          "retryFeedback": "Les deux nombres sont-ils pareils ? Sinon, le signe s’ouvre du côté du plus grand nombre.",
+          "picture": {
+            "art": "diagrams/jetons-9-5",
+            "description": "Des jetons bleus à gauche et des jetons orange à droite."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-3e53f0f822"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-fccd3914ec"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-cc272db710"
+            }
+          }
+        },
+        {
+          "prompt": "Voici 6 jetons bleus et 6 jetons orange. Quel signe va entre 6 et 6 ?",
+          "visualRows": [],
+          "choices": [">", "=", "<"],
+          "answer": "=",
+          "correctFeedback": "Oui, 6 et 6, c’est le même nombre. Tu as choisi le bon signe.",
+          "retryFeedback": "Les deux nombres sont-ils pareils ? Sinon, le signe s’ouvre du côté du plus grand nombre.",
+          "picture": {
+            "art": "diagrams/jetons-6-6",
+            "description": "Des jetons bleus à gauche et des jetons orange à droite."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-b3bef43338"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-e16db49ce6"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-cc272db710"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-81844ecf15"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-b81042be5e"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-cc272db710"
+        }
+      }
+    },
+    {
+      "prompt": "Quel signe va entre 14 et 19 ?",
+      "visualRows": [],
+      "choices": [">", "=", "<"],
+      "answer": "<",
+      "correctFeedback": "Oui, 14 est plus petit que 19. Tu as ouvert le signe du bon côté.",
+      "retryFeedback": "Le signe s’ouvre du côté du plus grand nombre. Quel nombre est le plus grand ?",
+      "picture": {
+        "art": "diagrams/signe-14-19",
+        "description": "Trois cases : 14, un point d’interrogation, puis 19."
+      },
+      "variations": [
+        {
+          "prompt": "Quel signe va entre 17 et 12 ?",
+          "visualRows": [],
+          "choices": [">", "<", "="],
+          "answer": ">",
+          "correctFeedback": "Oui, 17 est plus grand que 12. Tu as ouvert le signe du bon côté.",
+          "retryFeedback": "Le signe s’ouvre du côté du plus grand nombre. Quel nombre est le plus grand ?",
+          "picture": {
+            "art": "diagrams/signe-17-12",
+            "description": "Trois cases : 17, un point d’interrogation, puis 12."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-af56a7a04e"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-a69691d815"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-a99550776a"
+            }
+          }
+        },
+        {
+          "prompt": "Quel signe va entre 20 et 15 ?",
+          "visualRows": [],
+          "choices": ["<", ">", "="],
+          "answer": ">",
+          "correctFeedback": "Oui, 20 est plus grand que 15. Tu as ouvert le signe du bon côté.",
+          "retryFeedback": "Le signe s’ouvre du côté du plus grand nombre. Quel nombre est le plus grand ?",
+          "picture": {
+            "art": "diagrams/signe-20-15",
+            "description": "Trois cases : 20, un point d’interrogation, puis 15."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-5859916338"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-dfe4e32ecd"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-a99550776a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-3c5657eba5"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-05151e77a8"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-a99550776a"
+        }
+      }
+    },
+    {
+      "prompt": "14 est plus grand que quel nombre ?",
+      "visualRows": [],
+      "choices": ["11", "14", "17"],
+      "answer": "11",
+      "correctFeedback": "Oui, 14 est plus grand que 11. Tu as trouvé un nombre plus petit.",
+      "retryFeedback": "Compte à partir de 1. Quelle réponse dis-tu avant d’arriver à 14 ?",
+      "variations": [
+        {
+          "prompt": "16 est plus grand que quel nombre ?",
+          "visualRows": [],
+          "choices": ["16", "12", "19"],
+          "answer": "12",
+          "correctFeedback": "Oui, 16 est plus grand que 12. Tu as trouvé un nombre plus petit.",
+          "retryFeedback": "Compte à partir de 1. Quelle réponse dis-tu avant d’arriver à 16 ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-0f6b9c2cf5"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-278f1b9315"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-634893c8ee"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-b17ef6d19c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-6b51d431df"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-9400f1b21c"
+            }
+          }
+        },
+        {
+          "prompt": "15 est plus grand que quel nombre ?",
+          "visualRows": [],
+          "choices": ["15", "18", "13"],
+          "answer": "13",
+          "correctFeedback": "Oui, 15 est plus grand que 13. Tu as trouvé un nombre plus petit.",
+          "retryFeedback": "Compte à partir de 1. Quelle réponse dis-tu avant d’arriver à 15 ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-4d08466cf0"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-fca71656da"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-3d11a68ec6"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-e629fa6598"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-4ec9599fc2"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-3fdba35f04"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-40d2ca9011"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-392b9e2991"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-c8807b872a"
+        },
+        "choice-1": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-4fc82b26ae"
+        },
+        "choice-2": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-8527a891e2"
+        },
+        "choice-3": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-4523540f15"
+        }
+      }
+    },
+    {
+      "prompt": "Regarde les nombres 7 et 12. Quelle écriture est juste ?",
+      "visualRows": [],
+      "choices": ["12 < 7", "7 < 12", "7 = 12"],
+      "answer": "7 < 12",
+      "correctFeedback": "Oui, 7 est plus petit que 12. Tu as bien lu le signe.",
+      "retryFeedback": "Le signe s’ouvre du côté du plus grand nombre. Quel nombre est le plus grand ?",
+      "variations": [
+        {
+          "prompt": "Regarde les nombres 15 et 9. Quelle écriture est juste ?",
+          "visualRows": [],
+          "choices": ["9 > 15", "15 = 9", "15 > 9"],
+          "answer": "15 > 9",
+          "correctFeedback": "Oui, 15 est plus grand que 9. Tu as bien lu le signe.",
+          "retryFeedback": "Le signe s’ouvre du côté du plus grand nombre. Quel nombre est le plus grand ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-773429b293"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-6739fb8ab0"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-a99550776a"
+            }
+          }
+        },
+        {
+          "prompt": "Regarde les nombres 8 et 13. Quelle écriture est juste ?",
+          "visualRows": [],
+          "choices": ["8 < 13", "13 < 8", "8 = 13"],
+          "answer": "8 < 13",
+          "correctFeedback": "Oui, 8 est plus petit que 13. Tu as bien lu le signe.",
+          "retryFeedback": "Le signe s’ouvre du côté du plus grand nombre. Quel nombre est le plus grand ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-e89c276796"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-818b4cd286"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-a99550776a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-0d22f8fe14"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-21524d5553"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-a99550776a"
+        }
+      }
+    },
+    {
+      "prompt": "Une dizaine, c’est 10. Quel nombre est le plus grand : une dizaine et 4, ou une dizaine et 7 ?",
+      "visualRows": [],
+      "choices": ["14", "7", "17"],
+      "answer": "17",
+      "correctFeedback": "Oui, 17 est le plus grand. Tu as comparé 4 et 7.",
+      "retryFeedback": "Les deux nombres ont une dizaine. Regarde ce qui vient après.",
+      "variations": [
+        {
+          "prompt": "Une dizaine, c’est 10. Quel nombre est le plus grand : une dizaine et 5, ou une dizaine et 2 ?",
+          "visualRows": [],
+          "choices": ["15", "12", "5"],
+          "answer": "15",
+          "correctFeedback": "Oui, 15 est le plus grand. Tu as comparé 5 et 2.",
+          "retryFeedback": "Les deux nombres ont une dizaine. Regarde ce qui vient après.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-81f76b3c46"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-440f587c31"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-d121988fd2"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-e629fa6598"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-6b51d431df"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-ef2d127de3"
+            }
+          }
+        },
+        {
+          "prompt": "Une dizaine, c’est 10. Quel nombre est le plus grand : une dizaine et 6, ou une dizaine et 8 ?",
+          "visualRows": [],
+          "choices": ["16", "18", "8"],
+          "answer": "18",
+          "correctFeedback": "Oui, 18 est le plus grand. Tu as comparé 6 et 8.",
+          "retryFeedback": "Les deux nombres ont une dizaine. Regarde ce qui vient après.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-457821c6d6"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-c15faabaf7"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-d121988fd2"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-b17ef6d19c"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-4ec9599fc2"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-2c624232cd"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-62f2e8332f"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-663fa6125e"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-d121988fd2"
+        },
+        "choice-1": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-8527a891e2"
+        },
+        "choice-2": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-7902699be4"
+        },
+        "choice-3": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-4523540f15"
+        }
+      }
+    },
+    {
+      "prompt": "Sami a 8 billes. Lina a 12 billes. Qui a le moins de billes ?",
+      "visualRows": [],
+      "choices": ["Sami", "Lina", "autant tous les deux"],
+      "answer": "Sami",
+      "correctFeedback": "Oui, Sami a le moins de billes. Tu as comparé 8 et 12.",
+      "retryFeedback": "Récite les nombres dans l’ordre. Quel nombre de billes dis-tu en premier ?",
+      "variations": [
+        {
+          "prompt": "Nora a 9 billes. Yanis a 15 billes. Qui a le moins de billes ?",
+          "visualRows": [],
+          "choices": ["Nora", "Yanis", "autant tous les deux"],
+          "answer": "Nora",
+          "correctFeedback": "Oui, Nora a le moins de billes. Tu as comparé 9 et 15.",
+          "retryFeedback": "Récite les nombres dans l’ordre. Quel nombre de billes dis-tu en premier ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-d000237036"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-e084dd5bc2"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-92a4e834b5"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-c8ccf6c971"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-c5a4d421eb"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-e8d82c7827"
+            }
+          }
+        },
+        {
+          "prompt": "Amina a 16 billes. Lucas a 11 billes. Qui a le moins de billes ?",
+          "visualRows": [],
+          "choices": ["Amina", "Lucas", "autant tous les deux"],
+          "answer": "Lucas",
+          "correctFeedback": "Oui, Lucas a le moins de billes. Tu as comparé 11 et 16.",
+          "retryFeedback": "Récite les nombres dans l’ordre. Quel nombre de billes dis-tu en premier ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-0414e76eb3"
+            },
+            "correctFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-c07444f702"
+            },
+            "retryFeedback": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-92a4e834b5"
+            },
+            "choice-1": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-7efe9a7219"
+            },
+            "choice-2": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-52d7d8604b"
+            },
+            "choice-3": {
+              "clip": "game-nombres-1-plus-petit-plus-grand-clip-e8d82c7827"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-eb91f52bbc"
+        },
+        "correctFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-56de59c623"
+        },
+        "retryFeedback": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-92a4e834b5"
+        },
+        "choice-1": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-a5e57a96c5"
+        },
+        "choice-2": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-b805b99eb3"
+        },
+        "choice-3": {
+          "clip": "game-nombres-1-plus-petit-plus-grand-clip-e8d82c7827"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-nombres-1-plus-petit-plus-grand-clip-e2488fb80c"
+    }
+  }
+}
