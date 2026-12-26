@@ -8,6 +8,7 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
+import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.os.Looper;
 import java.time.Duration;
@@ -87,7 +88,8 @@ public final class ReadAloudSpeakersTest {
 
   @Test
   public void atelierFractionWorkedExampleHasApprovedAudio() {
-    ReadAloudPlayer player = new ReadAloudPlayer(RuntimeEnvironment.getApplication());
+    Context context = RuntimeEnvironment.getApplication();
+    ReadAloudPlayer player = new ReadAloudPlayer(context, new InAppAudio(context.getAssets()));
     assertTrue(
         player.canPlay(
             List.of(

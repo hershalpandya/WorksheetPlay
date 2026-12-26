@@ -27,6 +27,10 @@ Everything is in one app-private SharedPreferences file of the app's main screen
 | Saved place per game | For a game left part-way: the game revision, the current question, tries per question, matched pairs, the selected tile, the question order and forms, the last feedback, and seconds played. | Cleared when the game is finished. Dropped at launch when the game's revision changed or the game left the catalogue. Deleted with the child or a results reset.                                                                                                                                                                                     |
 | Automatic audio      | One on/off switch for the whole app, not per child.                                                                                                                                           | Until app data is cleared.                                                                                                                                                                                                                                                                                                                           |
 
+The Google Play version also keeps a list of game IDs in the order they were last played, in a second
+app-private preferences file, to choose which downloaded sounds to remove. It names no child and has no
+dates. It stays until app data is cleared.
+
 No answer text, answer history, dates or timestamps are stored. While the app runs, Android's saved instance state also holds the selected child's ID, the open game, the catalogue filters and the round's place. The app reads it back only after a configuration change.
 
 ## Deletion and damaged data
@@ -39,11 +43,40 @@ No answer text, answer history, dates or timestamps are stored. While the app ru
 
 ## Storage, backup and network boundary
 
-- **Nothing leaves the device.** The release APK asks for no Android permission other than the signature-level one that AndroidX Core declares for the app itself; it has no `INTERNET` permission, so it cannot open a network connection. It has no analytics, ads, crash reporting, accounts, cloud sync or export. Its only declared library is AndroidX Core, with the AndroidX libraries it depends on.
+- **Nothing leaves the device.** This is about the APK; [the Google Play version](#the-google-play-version) downloads sounds. The release APK asks for no Android permission other than the signature-level one that AndroidX Core declares for the app itself; it has no `INTERNET` permission, so it cannot open a network connection. It has no analytics, ads, crash reporting, accounts, cloud sync or export. Its only declared library is AndroidX Core, with the AndroidX libraries it depends on.
 - **Backup and transfer are excluded.** The manifest sets `allowBackup="false"`, and the Android 12+ data extraction rules exclude every domain from both cloud backup and device transfer. A new device or a reinstall starts with no profiles. The checks on the family tablet (Android 12) and on emulators from Android 6 to 15 found no profile restored; real device-to-device transfer, such as Samsung Smart Switch, is untested ([ADR 0001](adr/0001-single-family-tablet.md)).
 - **Logs carry no names.** The app's log messages cover catalogue loading, saving a round's place and read-aloud clips, and none includes a child's name or ID.
 - App-private storage separates the data from ordinary other apps, not from someone holding the unlocked device or using privileged tools.
 - Worksheet previews are a separate debug build (`.preview`) with no profiles, results or saved places. The `.coverage` build used for installed-app tests is never given to the family.
+
+### The Google Play version
+
+A family that installs from Google Play gets most games' sounds as a download, one game at a time, when
+the game is first opened ([ADR 0016](adr/0016-deliver-audio-with-play-asset-packs.md)).
+
+- **Google Play does the download.** The app has no `INTERNET` permission and opens no connection. It
+  asks the Google Play app on the device for a pack by name, such as `game_heure_1_les_heures_justes`.
+  So Google can see which game's sound a device or Google account downloads, and when, as it sees which
+  apps are installed. It handles that under [its own privacy policy](https://policies.google.com/privacy).
+  We receive none of it, and names, results and saved places are not part of the request.
+- **Permissions.** Google's library adds five that Android grants without asking:
+  `ACCESS_NETWORK_STATE`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`,
+  `RECEIVE_BOOT_COMPLETED` and `WAKE_LOCK`. The app uses the first to say at once that there is no
+  connection. The library uses the others to finish unpacking a download. CI fails when the list changes
+  (`config/permissions.json`).
+- **On the device.** The sounds of the 10 most recently played games stay in the app's private storage.
+  A parent can delete them in Espace parents. Google's library also keeps its own record of downloads
+  there. Clearing the app's data or uninstalling it removes them.
+
+Data safety answers to revisit in Play Console ([#209](https://github.com/hershalpandya/WorksheetPlay/issues/209)):
+
+- **Does the app collect or share user data?** The app itself still sends nothing. Check whether Google
+  expects the pack requests to be declared, since a Google library makes them.
+- **Is data encrypted in transit?** Only asked if something is declared. Google Play does the transfer.
+- **Can users ask for their data to be deleted?** Unchanged: it is deleted on the device.
+- **Foreground service permissions.** Play Console asks what `FOREGROUND_SERVICE_DATA_SYNC` is for:
+  Google's library unpacks a downloaded sound pack.
+- **Families policy.** Check that the library may be used in an app for children.
 
 ## Open questions before a possible Google Play release
 

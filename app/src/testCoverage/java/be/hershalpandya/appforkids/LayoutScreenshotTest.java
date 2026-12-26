@@ -9,12 +9,14 @@ import static org.junit.Assert.assertFalse;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.ParameterizedRobolectricTestRunner;
 import org.robolectric.ParameterizedRobolectricTestRunner.Parameters;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
 
@@ -260,6 +262,58 @@ public final class LayoutScreenshotTest {
         .tap("Terminer")
         .onFirstScreen("Rejouer")
         .capture("results");
+  }
+
+  @Test
+  public void soundComing() {
+    withDownloads(new GameAudio.Status(GameAudio.State.DOWNLOADING, 40)).capture("sound-coming");
+  }
+
+  @Test
+  public void soundMissing() {
+    withDownloads(GameAudio.Status.of(GameAudio.State.OFFLINE)).capture("sound-missing");
+  }
+
+  @Test
+  public void soundOnMobileData() {
+    withDownloads(GameAudio.Status.of(GameAudio.State.NEEDS_CONFIRMATION))
+        .capture("sound-mobile-data");
+  }
+
+  @Test
+  public void catalogueWithDownloads() {
+    withDownloads(GameAudio.Status.of(GameAudio.State.OFFLINE))
+        .tap("Retour au catalogue")
+        .capture("catalogue-downloads");
+  }
+
+  @Test
+  public void parentsAreaWithDownloads() {
+    withDownloads(GameAudio.Status.of(GameAudio.State.OFFLINE))
+        .tap("Retour au catalogue")
+        .tap("Changer d’enfant")
+        .tap("Espace parents")
+        .passParentCheck()
+        .tap("Supprimer les sons téléchargés")
+        .capture("sounds-deletion");
+  }
+
+  /** The Google Play version, waiting for the sound of the first game. */
+  private AppScreens withDownloads(GameAudio.Status status) {
+    FakeGameAudio audio = new FakeGameAudio(RuntimeEnvironment.getApplication());
+    audio.downloadedGames = 3;
+    audio.downloadedBytes = 4_200_000;
+    audio.set("compter-les-etoiles", status);
+    // Opening the game asks again, with the same outcome.
+    audio.answer = status.state();
+    MainActivity.audioFactory = context -> audio;
+    app.relaunch();
+    return openCatalogue().tap(P1_GAME);
+  }
+
+  @After
+  public void resetTestHooks() {
+    MainActivity.audioFactory = AudioSource::open;
   }
 
   private AppScreens openCatalogue() {

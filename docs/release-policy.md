@@ -38,9 +38,9 @@ apps that have an `app/src/<flavor>/play-packs.json`. It is kept for 30 days as 
 `google-play-bundle` artifact, not on the release page: families install the APK from there, and the
 maintainer uploads the bundle in Play Console ([ADR 0016](adr/0016-deliver-audio-with-play-asset-packs.md)).
 
-The app cannot download packs yet ([#335](https://github.com/hershalpandya/WorksheetPlay/issues/335),
-step 5), so do not upload a bundle to Google Play before that: all but the built-in games would be
-silent.
+It downloads a game's sound when the game is first opened
+([read-aloud](read-aloud.md#where-the-app-finds-a-recording)). Before the first upload, publish the
+privacy policy that describes this ([child selection and privacy](child-selection-privacy.md#the-google-play-version)).
 
 - **Asset packs:** `scripts/play_packs.py` gives each game in the catalogue its own on-demand pack.
   The base app keeps the shared sounds, every title and the built-in games. An archived revision's
@@ -55,7 +55,13 @@ silent.
   `-PappforkidsPlayApp=<app>` therefore builds only that app, so no app carries another's recordings.
   It refuses to build an APK, whose games would have no sound.
 
-To build one locally: `./gradlew :app:bundlePetitsPasCoverage -PappforkidsPlayApp=petits-pas`.
+- **Google's library:** `com.google.android.play:asset-delivery` and the permissions it adds are only
+  in this version, through `app/src/play`. An APK has `app/src/apk` instead.
+- **Permissions:** CI compares both versions with `config/permissions.json`
+  (`scripts/app_permissions.py`). A change there also changes the privacy text.
+
+To build one locally: `./gradlew :app:bundlePetitsPasCoverage -PappforkidsPlayApp=petits-pas`. To try
+it, see [the testing skill](../.agents/skills/testing/SKILL.md#downloaded-sounds).
 
 ## Release Notes
 

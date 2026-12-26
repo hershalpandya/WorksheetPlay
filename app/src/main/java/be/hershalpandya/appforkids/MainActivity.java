@@ -37,12 +37,6 @@ import org.json.JSONObject;
 
 public final class MainActivity extends Activity implements ScreenHost {
 
-  /**
-   * From the third school year (P3, Leerjaar 3, Class 3) a game's 🔊 buttons wait a moment, so the
-   * child tries reading first. Every app lists its grades from the first year, so this is index 2.
-   */
-  private static final int FIRST_READ_FIRST_GRADE = 2;
-
   /** The app's colours ({@link Look}). */
   private final Look.Palette c = Look.COLORS;
 
@@ -58,6 +52,7 @@ public final class MainActivity extends Activity implements ScreenHost {
   private ScrollView scroll;
 
   private LocalData localData;
+  private GameAudio audio;
   private ReadAloudPlayer readAloud;
   private ReadAloudSpeakers speakers;
 
@@ -69,6 +64,9 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   /** Replaced by tests to simulate a preferences write failure. */
   static Function<MainActivity, LocalData> localDataFactory = LocalData::open;
+
+  /** Replaced by tests to simulate downloaded sounds. */
+  static Function<Context, GameAudio> audioFactory = AudioSource::open;
 
   @FunctionalInterface
   interface CatalogueLoader {
@@ -85,7 +83,14 @@ public final class MainActivity extends Activity implements ScreenHost {
   private ProfileScreens profileScreens;
   private CatalogueScreens catalogueScreens;
   private GameScreens gameScreens;
-  private boolean paused;
+  private SoundScreen soundScreen;
+
+  /** The game whose sound the child waits for on {@link Screen#SOUND}. */
+  private GameDefinition awaited;
+
+  /** True until the activity first resumes too. */
+  private boolean paused = true;
+
   private boolean pendingSaveFailureDialog;
 
   @Override
@@ -101,13 +106,16 @@ public final class MainActivity extends Activity implements ScreenHost {
   @Override
   protected void onCreate(Bundle savedState) {
     super.onCreate(savedState);
-    readAloud = new ReadAloudPlayer(this);
+    audio = audioFactory.apply(this);
+    readAloud = new ReadAloudPlayer(this, audio);
     pictures = new Pictures(getAssets());
     views = new Views(this, c, pictures);
     dialogs = new Dialogs(this, views);
     profileScreens = new ProfileScreens(this, this, views, dialogs);
     gameScreens = new GameScreens(this, this, views, pictures);
     catalogueScreens = new CatalogueScreens(this, this, views, dialogs);
+    soundScreen = new SoundScreen(this, this, views, dialogs);
+    audio.listen(this::soundChanged);
     speakers =
         new ReadAloudSpeakers(
             readAloud,
@@ -192,11 +200,16 @@ public final class MainActivity extends Activity implements ScreenHost {
     catalogueScreens.restoreFilter(CatalogueFilter.restore(state::getString));
     catalogueScreens.restoreOpenSeries(state.getString("openSeries"));
     profileScreens.restoreSelectedParentChildId(state.getString("selectedParentChildId"));
-    if (!screen.isGame()) return;
+    if (!screen.isGame() && screen != Screen.SOUND) return;
 
     GameDefinition current = currentGame(state.getString("game"));
     if (current == null) {
       screen = Screen.CATALOGUE;
+      return;
+    }
+    if (screen == Screen.SOUND) {
+      awaited = current;
+      audio.prepare(current.id);
       return;
     }
     if (screen == Screen.INSTRUCTIONS) {
@@ -234,7 +247,8 @@ public final class MainActivity extends Activity implements ScreenHost {
     if (profileScreens.selectedParentChildId() != null) {
       state.putString("selectedParentChildId", profileScreens.selectedParentChildId());
     }
-    if (session.game() != null) state.putString("game", session.game().id);
+    GameDefinition open = screen == Screen.SOUND ? awaited : session.game();
+    if (open != null) state.putString("game", open.id);
     if (session.round() != null) {
       try {
         state.putString("round", session.round().progress().toJson().toString());
@@ -250,7 +264,8 @@ public final class MainActivity extends Activity implements ScreenHost {
     if (games == null) return null;
     // The preview has no children, so its catalogue is the first screen.
     if (BuildConfig.PREVIEW && screen == Screen.CATALOGUE) return null;
-    if (screen.isGame() && catalogueScreens.openSeriesId() != null) return Screen.SERIES;
+    if ((screen.isGame() || screen == Screen.SOUND) && catalogueScreens.openSeriesId() != null)
+      return Screen.SERIES;
     return screen.back();
   }
 
@@ -356,7 +371,7 @@ public final class MainActivity extends Activity implements ScreenHost {
   private boolean readFirst() {
     return screen.isGame()
         && session.game() != null
-        && GameDefinition.gradeIndex(session.game().year) >= FIRST_READ_FIRST_GRADE;
+        && GameDefinition.gradeIndex(session.game().year) >= GameDefinition.FIRST_READ_FIRST_GRADE;
   }
 
   @Override
@@ -452,6 +467,9 @@ public final class MainActivity extends Activity implements ScreenHost {
       case FILTER_TOPIC:
         catalogueScreens.renderFilters(content);
         break;
+      case SOUND:
+        soundScreen.render(content, awaited);
+        break;
       case INSTRUCTIONS:
         gameScreens.renderInstructions(content);
         break;
@@ -501,7 +519,46 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   @Override
   public void openGame(GameDefinition entry) {
+    if (audio.status(entry.id).state() == GameAudio.State.READY) enterGame(entry);
+    else fetchSound(entry);
+  }
+
+  private void enterGame(GameDefinition entry) {
+    awaited = null;
+    audio.played(entry.id);
     show(session.openGame(entry) ? Screen.ROUND : Screen.INSTRUCTIONS);
+  }
+
+  @Override
+  public void fetchSound(GameDefinition entry) {
+    awaited = entry;
+    audio.prepare(entry.id);
+    show(Screen.SOUND);
+    sayWhySoundWaits();
+  }
+
+  @Override
+  public void playWithoutSound(GameDefinition entry) {
+    enterGame(entry);
+  }
+
+  /** Opens the awaited game once its sound is there, and shows how the download goes until then. */
+  private void soundChanged() {
+    if (screen != Screen.SOUND || paused) return;
+    if (audio.status(awaited.id).state() == GameAudio.State.READY) {
+      // A parent check for playing without sound has nothing left to ask.
+      dialogs.dismissActiveDialog();
+      enterGame(awaited);
+    } else if (!soundScreen.refresh(awaited)) {
+      render();
+      sayWhySoundWaits();
+    }
+  }
+
+  private void sayWhySoundWaits() {
+    ReadAloudPlayer.Clip message = soundScreen.message(audio.status(awaited.id).state());
+    announce(message.text());
+    playAutomatically(message.key(), message.text());
   }
 
   /** Tells the child when a write failed; while the app is paused, when it comes back. */
@@ -611,6 +668,11 @@ public final class MainActivity extends Activity implements ScreenHost {
   }
 
   @Override
+  public GameAudio audio() {
+    return audio;
+  }
+
+  @Override
   public ReadAloudSpeakers speakers() {
     return speakers;
   }
@@ -672,6 +734,7 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   @Override
   protected void onDestroy() {
+    audio.listen(null);
     dialogs.dismissActiveDialog();
     speakers.clear();
     super.onDestroy();
@@ -683,6 +746,8 @@ public final class MainActivity extends Activity implements ScreenHost {
     paused = false;
     speakers.resume();
     if (screen == Screen.ROUND) session.startTimer();
+    // The sound can have arrived while the app was in the background.
+    soundChanged();
     if (pendingSaveFailureDialog) {
       pendingSaveFailureDialog = false;
       showSaveFailureDialog();

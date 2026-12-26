@@ -15,10 +15,8 @@ import androidx.annotation.RequiresApi;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -45,11 +43,9 @@ final class ReadAloudPlayer {
     void stopped();
   }
 
-  private final AssetManager assets;
+  private final GameAudio audio;
   private final AudioManager audioManager;
   private final JSONObject clips;
-  private final Map<String, Boolean> assetAvailable = new HashMap<>();
-  int assetProbeCount;
   private final AudioManager.OnAudioFocusChangeListener focusListener =
       focusChange -> {
         if (focusChange == AudioManager.AUDIOFOCUS_LOSS
@@ -62,10 +58,10 @@ final class ReadAloudPlayer {
   private Object focusRequest;
   private boolean hasAudioFocus;
 
-  ReadAloudPlayer(Context context) {
-    this.assets = context.getAssets();
+  ReadAloudPlayer(Context context, GameAudio audio) {
+    this.audio = audio;
     this.audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
-    this.clips = loadClips(assets);
+    this.clips = loadClips(context.getAssets());
   }
 
   private static JSONObject loadClips(AssetManager assets) {
@@ -77,31 +73,20 @@ final class ReadAloudPlayer {
     }
   }
 
-  /** A clip plays only if it was approved for exactly this text and its audio is bundled. */
   /** The clip for {@code key} with its approved words, for readings built from parts. */
   Clip approved(String key) {
     JSONObject entry = clips.optJSONObject(key);
     return new Clip(key, entry == null ? "" : entry.optString("text", ""));
   }
 
-  private boolean available(Clip clip) {
+  /** Whether someone approved this clip for exactly this text. It may not be on the device. */
+  private boolean isApproved(Clip clip) {
     JSONObject entry = clips.optJSONObject(clip.key());
-    if (entry == null || !clip.text().equals(entry.optString("text", null))) return false;
-    return hasAudioAsset(clip);
+    return entry != null && clip.text().equals(entry.optString("text", null));
   }
 
-  private boolean hasAudioAsset(Clip clip) {
-    Boolean cached = assetAvailable.get(clip.key());
-    if (cached != null) return cached;
-    assetProbeCount++;
-    boolean exists;
-    try (AssetFileDescriptor audio = assets.openFd(path(clip))) {
-      exists = audio.getLength() > 0;
-    } catch (IOException error) {
-      exists = false;
-    }
-    assetAvailable.put(clip.key(), exists);
-    return exists;
+  private boolean available(Clip clip) {
+    return isApproved(clip) && audio.has(clip.key());
   }
 
   /**
@@ -222,9 +207,10 @@ final class ReadAloudPlayer {
     MediaPlayer player = new MediaPlayer();
     playing = player;
     if (listener != null) listener.naming(step);
-    try (AssetFileDescriptor audio = assets.openFd(path(clip))) {
+    try (AssetFileDescriptor recording = audio.open(clip.key())) {
       player.setAudioAttributes(SPEECH_ATTRIBUTES);
-      player.setDataSource(audio.getFileDescriptor(), audio.getStartOffset(), audio.getLength());
+      player.setDataSource(
+          recording.getFileDescriptor(), recording.getStartOffset(), recording.getLength());
       player.setOnPreparedListener(
           ready -> {
             if (ready == playing) {
@@ -255,9 +241,5 @@ final class ReadAloudPlayer {
       Log.w(TAG, "Could not open " + clip.key(), error);
       playNext(sequence, steps);
     }
-  }
-
-  private static String path(Clip clip) {
-    return "audio/" + clip.key() + ".mp3";
   }
 }

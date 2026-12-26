@@ -14,6 +14,7 @@ final class FakeScreenHost implements ScreenHost {
   LocalData localData;
   ReadAloudPlayer readAloud;
   ReadAloudSpeakers speakers;
+  GameAudio audio;
   LocalData.Child selectedChild;
   Screen screen = Screen.CATALOGUE;
   GameDefinition game;
@@ -32,6 +33,11 @@ final class FakeScreenHost implements ScreenHost {
 
   /** Every game asked for through {@link #openGame}, in order. */
   final List<GameDefinition> opened = new ArrayList<>();
+
+  /** Every game asked for through {@link #fetchSound} and {@link #playWithoutSound}, in order. */
+  final List<GameDefinition> fetched = new ArrayList<>();
+
+  final List<GameDefinition> openedSilently = new ArrayList<>();
 
   /** Every screen-reader announcement, in order. */
   final List<String> announced = new ArrayList<>();
@@ -90,6 +96,11 @@ final class FakeScreenHost implements ScreenHost {
   @Override
   public ReadAloudSpeakers speakers() {
     return speakers;
+  }
+
+  @Override
+  public GameAudio audio() {
+    return audio;
   }
 
   @Override
@@ -155,6 +166,16 @@ final class FakeScreenHost implements ScreenHost {
   @Override
   public void openGame(GameDefinition entry) {
     opened.add(entry);
+  }
+
+  @Override
+  public void fetchSound(GameDefinition entry) {
+    fetched.add(entry);
+  }
+
+  @Override
+  public void playWithoutSound(GameDefinition entry) {
+    openedSilently.add(entry);
   }
 
   @Override

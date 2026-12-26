@@ -573,6 +573,12 @@ final class GameDefinition {
     }
   }
 
+  /**
+   * From the third school year (P3, Leerjaar 3, Class 3) a child is asked to read first. Every app
+   * lists its grades from the first year, so this is index 2.
+   */
+  static final int FIRST_READ_FIRST_GRADE = 2;
+
   /** The grade's place in the app's school system, in catalogue order, or -1 if unsupported. */
   static int gradeIndex(String grade) {
     return AppProfile.GRADES.indexOf(grade);

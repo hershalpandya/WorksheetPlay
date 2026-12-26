@@ -34,7 +34,7 @@ contains() {
 flavor_from_dir() {
   local dir=$1
   case "$dir" in
-    main | debug | release | coverage | test | testDebug | testRelease | testCoverage | androidTest*)
+    main | apk | play | debug | release | coverage | test | testDebug | testRelease | testCoverage | androidTest*)
       return 1
       ;;
   esac

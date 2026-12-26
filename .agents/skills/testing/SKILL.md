@@ -41,6 +41,22 @@ Needed whenever the change can reach an APK or a device: anything under `app/`, 
 
 Done when the suites exit 0 and you have seen the changed behaviour on the emulator's screen, or in the screenshots of a run on Actions. Leave the emulator running and muted: the maintainer closes it when the laptop needs the memory.
 
+### Downloaded sounds
+
+The Google Play version downloads each game's recordings. When a change touches that (`GameAudio` and
+its sources, `app/src/play`, `play_packs.py`), or adds a game to an app with a `play-packs.json`, install
+it in Google's [local testing mode](https://developer.android.com/guide/playcore/asset-delivery/test),
+which takes the packs from the device itself, and run its suite. Name a new game's ID to check only that
+game:
+
+```bash
+scripts/test-devices.sh locked -- bash -c './gradlew :app:installPlayCoverage -PappforkidsPlayApp=petits-pas && APPFORKIDS_APP=petits-pas APPFORKIDS_PACKAGE=be.hershalpandya.appforkids.coverage python3 scripts/play_sounds_suite.py'
+```
+
+Local testing shows no network errors, no question about mobile data and no updates. The JVM tests
+cover the app's side of those (`PackAudioTest`, `SoundScreenTest`); only an internal test on Google
+Play shows the rest.
+
 ## 3. The family tablet, only when needed
 
 Check the change against the trust list below. When it touches only what the emulator shows, skip this gate and say so in the PR.

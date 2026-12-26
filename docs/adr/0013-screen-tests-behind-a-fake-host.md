@@ -24,8 +24,13 @@ is faked.
    screen, record a move, show the end, review an earlier question). Everything else in those tests is real: `LocalData` on
    Robolectric's preferences, the bundled catalogue, `Views`, `Pictures`, `Dialogs` and the
    read-aloud speakers, built by `ScreenRig` around a plain `Activity`.
-3. Nothing else changes. The screenshot tests of ADR 0003, the installed-app suites and the
+3. The screenshot tests of ADR 0003, the installed-app suites and the
    coverage runs still use the real `MainActivity` and no test doubles.
+4. Added for the sounds that Google Play downloads ([ADR 0016](0016-deliver-audio-with-play-asset-packs.md)),
+   since Google Play does not run on the JVM: `FakePackStore` stands in for it in the tests of
+   `PackAudio`, and `FakeGameAudio` puts a download in a chosen state for the screen, flow and
+   screenshot tests of the pages about it. Its recordings are the real ones. Whether a real download
+   leads to those states is checked with Google's library on an emulator.
 
 ## Consequences
 

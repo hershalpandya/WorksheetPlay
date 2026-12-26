@@ -37,7 +37,8 @@ final class ScreenRig {
     views = new Views(activity, Look.COLORS, pictures);
     dialogs = new Dialogs(activity, views);
     host = new FakeScreenHost(activity);
-    host.readAloud = new ReadAloudPlayer(activity);
+    host.audio = new InAppAudio(activity.getAssets());
+    host.readAloud = new ReadAloudPlayer(activity, host.audio);
     host.speakers =
         new ReadAloudSpeakers(
             host.readAloud,
