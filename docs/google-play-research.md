@@ -27,7 +27,7 @@ Left over from the final review of [#335](https://github.com/hershalpandya/Works
 
 **Before publishing**
 
-- [ ] Back up the family signing key and its password outside the Mac, and choose that key in Play Console ([#206](https://github.com/hershalpandya/WorksheetPlay/issues/206)).
+- [ ] Create the upload key with `bash scripts/setup-upload-key.sh`, back it up, and keep Google's own app signing key in Play Console ([ADR 0016](adr/0016-deliver-audio-with-play-asset-packs.md)).
 - [ ] Run the internal test on Google Play: a download, no connection, and updates.
 - [ ] Complete the Play Console forms and, if the account type requires it, the closed test ([#209](https://github.com/hershalpandya/WorksheetPlay/issues/209)).
 
