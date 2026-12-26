@@ -4,6 +4,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.os.Build;
+import android.text.format.Formatter;
 import android.view.Gravity;
 import android.widget.Button;
 import android.widget.CompoundButton;
@@ -186,6 +187,8 @@ final class ProfileScreens {
         host.localData().speakerWaitEnabled(),
         (button, enabled) -> host.localData().setSpeakerWaitEnabled(enabled));
 
+    if (host.audio().downloads()) renderSounds(views.card(content, c.surface()));
+
     LinearLayout aboutCard = views.card(content, c.surface());
     views.title(aboutCard, context.getString(R.string.parents_about_section), 24);
     if (!BuildConfig.PRIVACY_POLICY_URL.isEmpty()) {
@@ -201,6 +204,36 @@ final class ProfileScreens {
 
     views.button(
         content, context.getString(R.string.back), 20, false, () -> host.show(Screen.CHOOSER));
+  }
+
+  /** The space the downloaded sounds take, and a way to get it back. */
+  private void renderSounds(LinearLayout card) {
+    views.title(card, context.getString(R.string.parents_sounds_section), 24);
+    views.body(card, context.getString(R.string.sounds_explained, PackAudio.KEPT_GAMES));
+    int games = host.audio().downloadedGames();
+    if (games == 0) {
+      views.body(card, context.getString(R.string.sounds_none));
+      return;
+    }
+    String size = Formatter.formatShortFileSize(context, host.audio().downloadedBytes());
+    views.body(
+        card, context.getResources().getQuantityString(R.plurals.sounds_used, games, games, size));
+    views.button(
+        card, context.getString(R.string.delete_sounds), 20, false, this::confirmSoundDeletion);
+  }
+
+  private void confirmSoundDeletion() {
+    dialogs.showDialog(
+        new AlertDialog.Builder(context)
+            .setTitle(R.string.delete_sounds_title)
+            .setMessage(R.string.delete_sounds_message)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(
+                R.string.delete,
+                (dialog, which) -> {
+                  host.audio().deleteDownloads();
+                  host.render();
+                }));
   }
 
   private LocalData.Child resolveSelectedParentChild(List<LocalData.Child> children) {

@@ -231,6 +231,29 @@
     <string name="verb_cue">Verbe</string>
     <string name="listen_to">Écouter\u00A0: %1$s</string>
 
+    <!-- A game's sound, in the Google Play version, where each game downloads its own -->
+    <string name="sound_coming">Le son arrive. Attends un petit moment.</string>
+    <string name="sound_missing">Le son de ce jeu n’est pas là. Demande à un parent, ou joue à un autre jeu.</string>
+    <string name="sound_no_space">Il n’y a plus assez de place pour le son. Demande à un parent, ou joue à un autre jeu.</string>
+    <string name="sound_mobile_data">Pour avoir le son, il faut utiliser Internet. Demande à un parent.</string>
+    <string name="download_sound">Télécharger le son</string>
+    <string name="retry_sound">Essayer encore</string>
+    <string name="play_ready_game">Un autre jeu est prêt, avec le son\u00A0:</string>
+    <string name="play_without_sound">Jouer sans le son</string>
+    <string name="plays_offline">Prêt sans Internet</string>
+    <string name="parents_sounds_section">Sons téléchargés</string>
+    <!-- The number is always 10. -->
+    <string name="sounds_explained" tools:ignore="PluralsCandidate">Chaque jeu télécharge ses sons la première fois qu’il est ouvert. L’application garde les sons des %1$d derniers jeux joués.</string>
+    <string name="sounds_none">Aucun son téléchargé.</string>
+    <plurals name="sounds_used">
+        <item quantity="one">%1$d jeu\u00A0: %2$s</item>
+        <item quantity="many">%1$d jeux\u00A0: %2$s</item>
+        <item quantity="other">%1$d jeux\u00A0: %2$s</item>
+    </plurals>
+    <string name="delete_sounds">Supprimer les sons téléchargés</string>
+    <string name="delete_sounds_title">Supprimer les sons téléchargés\u202F?</string>
+    <string name="delete_sounds_message">Chaque jeu devra télécharger ses sons de nouveau. Les profils, les résultats et les parties en cours sont conservés.</string>
+
     <!-- Play time and the marks on a chosen or matched card: the same in every app -->
     <string name="play_time_seconds">%1$d s</string>
     <string name="play_time_minutes">%1$d min %2$s s</string>

@@ -23,6 +23,9 @@ interface ScreenHost {
 
   ReadAloudSpeakers speakers();
 
+  /** Which games have their sound on the device, and the downloads. */
+  GameAudio audio();
+
   /** The child who is playing; null on the chooser and in the worksheet preview. */
   LocalData.Child selectedChild();
 
@@ -56,7 +59,14 @@ interface ScreenHost {
   /** Draws the current screen; {@code fresh} after the child's own answer or finish. */
   void render(boolean fresh);
 
+  /** Opens a game, after fetching its sound if that is not on the device. */
   void openGame(GameDefinition entry);
+
+  /** Shows the waiting page and fetches a game's sound, the first time or again after a failure. */
+  void fetchSound(GameDefinition entry);
+
+  /** Opens a game whose sound is not on the device. */
+  void playWithoutSound(GameDefinition entry);
 
   void startRound();
 

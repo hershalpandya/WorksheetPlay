@@ -220,6 +220,28 @@
     <string name="verb_cue">Werkwoord</string>
     <string name="listen_to">Luisteren: %1$s</string>
 
+    <!-- A game's sound, in the Google Play version, where each game downloads its own -->
+    <string name="sound_coming">Het geluid komt eraan. Wacht even.</string>
+    <string name="sound_missing">Het geluid van dit spel is er niet. Vraag het aan een ouder, of speel een ander spel.</string>
+    <string name="sound_no_space">Er is geen plaats meer voor het geluid. Vraag het aan een ouder, of speel een ander spel.</string>
+    <string name="sound_mobile_data">Voor het geluid is internet nodig. Vraag het aan een ouder.</string>
+    <string name="download_sound">Geluid downloaden</string>
+    <string name="retry_sound">Nog eens proberen</string>
+    <string name="play_ready_game">Een ander spel is klaar, met geluid:</string>
+    <string name="play_without_sound">Zonder geluid spelen</string>
+    <string name="plays_offline">Klaar zonder internet</string>
+    <string name="parents_sounds_section">Gedownloade geluiden</string>
+    <!-- The number is always 10. -->
+    <string name="sounds_explained" tools:ignore="PluralsCandidate">Elk spel downloadt zijn geluiden de eerste keer dat het opengaat. De app bewaart de geluiden van de laatste %1$d gespeelde spellen.</string>
+    <string name="sounds_none">Geen gedownloade geluiden.</string>
+    <plurals name="sounds_used">
+        <item quantity="one">%1$d spel: %2$s</item>
+        <item quantity="other">%1$d spellen: %2$s</item>
+    </plurals>
+    <string name="delete_sounds">Gedownloade geluiden wissen</string>
+    <string name="delete_sounds_title">Gedownloade geluiden wissen?</string>
+    <string name="delete_sounds_message">Elk spel moet ze opnieuw downloaden. De profielen, resultaten en begonnen spellen blijven.</string>
+
     <!-- Play time and the marks on a chosen or matched card: the same in every app -->
     <string name="play_time_seconds">%1$d s</string>
     <string name="play_time_minutes">%1$d min %2$s s</string>

@@ -42,5 +42,10 @@ families' IP addresses.
   whose sound is not on the device and can't be downloaded.
 - The key that CI uses for the GitHub APKs is also the Play app signing key. ADR 0010 notes that
   anyone who can change `main` or push a `v*` tag can use it.
-- Any permission that Google's asset delivery library adds, and what Google Play handles during a
-  download, have to be checked and reflected in the privacy text.
+- Google's asset delivery library (2.3.0) adds five permissions, none of which Android asks the family
+  about: `ACCESS_NETWORK_STATE`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`,
+  `RECEIVE_BOOT_COMPLETED` and `WAKE_LOCK`. It does not add `INTERNET`: Google Play downloads, not the
+  app. The library is compiled only into the Google Play version, so the APK's list is unchanged. CI
+  compares both with `config/permissions.json`.
+- What Google Play handles during a download is in the
+  [privacy text](../child-selection-privacy.md#the-google-play-version).

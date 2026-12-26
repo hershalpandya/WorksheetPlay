@@ -304,6 +304,8 @@ android {
     sourceSets {
         // Assets are staged by the tasks above, never taken straight from a source folder.
         main.assets.srcDirs = []
+        // Google's asset delivery library and its permissions are only in the Google Play version.
+        main.java.srcDir playApp ? 'src/play/java' : 'src/apk/java'
         appStaging.each { flavor, staged ->
             getByName(flavor) {
                 java.srcDir staged.profile.get().asFile
@@ -397,6 +399,11 @@ android {
 dependencies {
     // 1.19.1 needs compileSdk 37; 1.20.0 drops API 23. See docs/adr/0002-androidx-core-insets.md before changing it.
     implementation 'androidx.core:core:1.19.1'
+    if (playApp) {
+        implementation 'com.google.android.play:asset-delivery:2.3.0'
+        // Only so that javac can choose between the library's two showConfirmationDialog methods.
+        compileOnly 'androidx.activity:activity:1.10.1'
+    }
 
     // JVM screenshot tests: see docs/adr/0003-jvm-screenshot-tests.md before changing these.
     testImplementation 'junit:junit:4.13.2'
@@ -488,6 +495,38 @@ if (playApp) {
         doFirst {
             throw new GradleException('-PappforkidsPlayApp builds only an app bundle. Leave it out for an APK.')
         }
+    }
+
+    // Installs the coverage bundle on one device in Google's local testing mode, where the packs come
+    // from the device itself: ANDROID_SERIAL=<device> ./gradlew :app:installPlayCoverage -PappforkidsPlayApp=<app>
+    // https://developer.android.com/guide/playcore/asset-delivery/test
+    configurations { bundletool }
+    dependencies {
+        bundletool 'com.android.tools.build:bundletool:1.18.3'
+        bundletool 'org.jetbrains.kotlin:kotlin-stdlib:2.5.0' // Used by bundletool but not declared.
+    }
+    def playFlavor = flavorOf(playApp)
+    def localApks = layout.buildDirectory.file('outputs/local-testing/app.apks')
+    def bundletool = { Object... command ->
+        return { JavaExec task ->
+            task.classpath = configurations.bundletool
+            task.mainClass = 'com.android.tools.build.bundletool.BundleToolMain'
+            task.args command
+        }
+    }
+    def serial = providers.environmentVariable('ANDROID_SERIAL').getOrElse('')
+    def aapt2 = "--aapt2=${androidComponents.sdkComponents.sdkDirectory.get().file('build-tools/36.0.0/aapt2')}"
+    def adb = "--adb=${androidComponents.sdkComponents.adb.get().asFile}"
+    tasks.register('buildLocalPlayApks', JavaExec) {
+        dependsOn "bundle${playFlavor.capitalize()}Coverage"
+        bundletool('build-apks', '--local-testing', '--overwrite', '--connected-device', adb, aapt2,
+            "--device-id=${serial}",
+            "--bundle=${layout.buildDirectory.file("outputs/bundle/${playFlavor}Coverage/app-${playFlavor}-coverage.aab").get()}",
+            "--output=${localApks.get()}").call(it)
+    }
+    tasks.register('installPlayCoverage', JavaExec) {
+        dependsOn 'buildLocalPlayApks'
+        bundletool('install-apks', adb, "--device-id=${serial}", "--apks=${localApks.get()}").call(it)
     }
 }
 

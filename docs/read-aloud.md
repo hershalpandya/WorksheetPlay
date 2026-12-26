@@ -23,7 +23,7 @@ never left to TTS prompt text (`gemini-3.5-flash-lite` transcription falls back 
 `transcribe_prompt`, and unhinted `language-check` omits all language hints).
 A clip's approved settings carry its `engine`, `language` and style line, so a clip recorded for
 one app does not pass another app's check. The app
-itself never calls Gemini: it plays the approved MP3s bundled in the APK, offline. The maintainer
+itself never calls Gemini: it plays the approved MP3s on the device ([where they are](#where-the-app-finds-a-recording)). The maintainer
 read Gemini's API terms as allowing this, since an adult uses the API on their own computer and
 only the finished audio ships.
 
@@ -248,6 +248,30 @@ Two branches that both record change `audio-bundles.json`, always so when both a
 No recording is lost: `push` refuses a manifest clip that is missing from disk, published bundles
 stay, and `pull` copies any other recording it would replace to `replaced/`.
 
+## Where the app finds a recording
+
+`GameAudio` answers for every screen which recordings are on the device. It has two sources:
+
+- **`InAppAudio`:** an APK holds every recording and plays them all offline.
+- **`PackAudio`:** the version on Google Play holds the shared sounds, every title and the built-in
+  games. Each other game's recordings are in its asset pack
+  ([Google Play version](release-policy.md#google-play-version)).
+
+Being approved and being on the device are two checks: a clip that is missing now can be there after a
+download, so only the app's own files are remembered.
+
+Opening a game whose pack is not there shows a page that downloads it and opens the game when it is
+ready. Google Play asks before it uses mobile data. When the sound can't come (no connection, 20
+seconds without progress, no space), the page says so aloud and offers a game that is ready. Every
+game also works without its sound, from the first question to the score, and can start so at any time,
+even while a slow download is on its way. From P3 the child does that alone; before P3 a parent has to
+allow it, so a child who can't read is never left with a silent question.
+
+The device keeps the 10 most recently played games, besides the built-in ones. The game being opened
+is never removed. Games that are ready have « Prêt sans Internet » on their card. **Espace parents**
+shows the space used and has a button that deletes the downloaded sounds. A pack can move, so the app
+asks Google Play where each one is at every launch.
+
 ## A 🔊 beside each text and button
 
 On the play-loop screens (chooser, catalogue, instructions, round and end of game), each text and
@@ -281,19 +305,20 @@ no 🔊. So does a text whose words change away from its clip, such as the P3 bo
 Child names stay on the device. A worksheet can opt in to symbols and approved clips for its game
 text through the [worksheet presentation fields](#worksheet-presentation).
 
-| Screen           | Keys                                                                                                                                               |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Chooser          | `who-plays`, `ask-parent-to-add-child` (no child yet), `add-child`, `parents-area`                                                                 |
-| Catalogue        | `games`, `no-games` (empty filter), `change-child`, `filters`, each game's title, `clear-filters`                                                  |
-| Filters          | `filters`, `filter-year-<value>`, `filter-subject-<value>`, `filter-topic-<value>` (`all` when none), `clear-filters`, `back-to-catalogue`         |
-| Filter choices   | `year`, `subject` or `topic`; `all-years`, `all-subjects` or `all-topics`; `year-<value>`, `subject-<value>` or `topic-<value>`; `back-to-filters` |
-| Game card        | `game-done`, `game-previous-done` or `results-unreadable`, after the title; `best-score` and `in-progress` lines, read in parts (below)            |
-| Instructions     | the game's title, instructions and worked example, `play`, `back-to-catalogue`                                                                     |
-| Round (P1)       | `previous-question` once a question is answered, `next` or `finish` once answered, `back-to-catalogue`                                             |
-| Earlier question | `next-question` or `back-to-question`, `previous-question` while there is an earlier one                                                           |
-| Round (P3)       | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                                                                  |
-| Sorting round    | `finish` when done, `back-to-catalogue`; « Touche une carte, puis son panier. » has no clip yet                                                    |
-| End of game      | `game-over`, `replay`, `back-to-catalogue`                                                                                                         |
+| Screen            | Keys                                                                                                                                                                                                              |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chooser           | `who-plays`, `ask-parent-to-add-child` (no child yet), `add-child`, `parents-area`                                                                                                                                |
+| Catalogue         | `games`, `no-games` (empty filter), `change-child`, `filters`, each game's title, `clear-filters`                                                                                                                 |
+| Filters           | `filters`, `filter-year-<value>`, `filter-subject-<value>`, `filter-topic-<value>` (`all` when none), `clear-filters`, `back-to-catalogue`                                                                        |
+| Filter choices    | `year`, `subject` or `topic`; `all-years`, `all-subjects` or `all-topics`; `year-<value>`, `subject-<value>` or `topic-<value>`; `back-to-filters`                                                                |
+| Game card         | `game-done`, `game-previous-done` or `results-unreadable`, after the title; `best-score` and `in-progress` lines, read in parts (below)                                                                           |
+| Instructions      | the game's title, instructions and worked example, `play`, `back-to-catalogue`                                                                                                                                    |
+| Round (P1)        | `previous-question` once a question is answered, `next` or `finish` once answered, `back-to-catalogue`                                                                                                            |
+| Earlier question  | `next-question` or `back-to-question`, `previous-question` while there is an earlier one                                                                                                                          |
+| Round (P3)        | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                                                                                                                                 |
+| Sorting round     | `finish` when done, `back-to-catalogue`; « Touche une carte, puis son panier. » has no clip yet                                                                                                                   |
+| Waiting for sound | the game's title; `sound-coming`, `sound-missing`, `sound-no-space` or `sound-mobile-data`; `retry-sound` or `download-sound`; `play-ready-game` and that game's title; `play-without-sound`; `back-to-catalogue` |
+| End of game       | `game-over`, `replay`, `back-to-catalogue`                                                                                                                                                                        |
 
 A score line is read in parts: « Meilleur score » or « En cours », the number, « sur », then the
 total, from `best-score`, `in-progress`, `number-0` to `number-40` and `out-of`. « En cours » reads

@@ -44,6 +44,7 @@ ignore_missing_imports = true
 #   review_regression, read_aloud_suite, automatic_audio_suite: installed-app regression suites
 #   installed_suites: runs those suites in shuffled order on an emulator
 #   app_coverage: pulls JaCoCo data off the device
+#   play_sounds_suite: downloads and plays sounds in the Google Play version, in local testing
 #   play_games: plays games on the emulator (its pure logic is tested in tests/test_play_games.py)
 [tool.coverage.run]
 source = ["scripts"]
@@ -57,6 +58,7 @@ omit = [
     "scripts/installed_suites.py",
     "scripts/app_coverage.py",
     "scripts/play_games.py",
+    "scripts/play_sounds_suite.py",
 ]
 patch = ["subprocess"]
 # scripts/diagram.py draws and measures pictures in a process pool.
@@ -73,6 +75,7 @@ omit = [
     "scripts/installed_suites.py",
     "scripts/app_coverage.py",
     "scripts/play_games.py",
+    "scripts/play_sounds_suite.py",
 ]
 fail_under = 70
 precision = 2

@@ -3,6 +3,7 @@ package be.hershalpandya.appforkids;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -664,7 +665,19 @@ final class CatalogueScreens {
   private void tags(LinearLayout parent, GameDefinition entry) {
     WrapRow row = tagRow(parent);
     row.addView(views.tag(entry.year));
-    if (entry.classificationLabel == null || entry.classificationLabel.isEmpty()) return;
-    row.addView(views.tag(entry.classificationLabel));
+    if (entry.classificationLabel != null && !entry.classificationLabel.isEmpty()) {
+      row.addView(views.tag(entry.classificationLabel));
+    }
+    if (host.audio().downloads()
+        && host.audio().status(entry.id).state() == GameAudio.State.READY) {
+      TextView ready = views.tag(context.getString(R.string.plays_offline));
+      views.setSymbol(ready, R.drawable.symbol_listen);
+      // As small as the words, unlike a button's symbol.
+      Drawable symbol = ready.getCompoundDrawablesRelative()[0];
+      symbol.setBounds(0, 0, views.dp(28), views.dp(28));
+      ready.setCompoundDrawablesRelative(symbol, null, null, null);
+      ready.setGravity(Gravity.CENTER_VERTICAL);
+      row.addView(ready);
+    }
   }
 }

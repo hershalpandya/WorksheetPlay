@@ -34,6 +34,7 @@ public final class ReadAloudPlayerTest {
 
   private Context context;
   private ShadowAudioManager shadowAudio;
+  private InAppAudio audio;
   private ReadAloudPlayer player;
 
   @Before
@@ -41,7 +42,8 @@ public final class ReadAloudPlayerTest {
     context = RuntimeEnvironment.getApplication();
     AudioManager audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
     shadowAudio = shadowOf(audioManager);
-    player = new ReadAloudPlayer(context);
+    audio = new InAppAudio(context.getAssets());
+    player = new ReadAloudPlayer(context, audio);
   }
 
   @After
@@ -87,7 +89,7 @@ public final class ReadAloudPlayerTest {
     int originalSdk = Build.VERSION.SDK_INT;
     ReflectionHelpers.setStaticField(Build.VERSION.class, "SDK_INT", 23);
     try {
-      ReadAloudPlayer legacyPlayer = new ReadAloudPlayer(context);
+      ReadAloudPlayer legacyPlayer = new ReadAloudPlayer(context, audio);
       legacyPlayer.play(List.of(NEXT), null);
       ShadowAudioManager.AudioFocusRequest requested = shadowAudio.getLastAudioFocusRequest();
       assertNotNull(requested);
@@ -166,10 +168,10 @@ public final class ReadAloudPlayerTest {
     assertTrue(player.canPlay(List.of(NEXT)));
     assertTrue(player.canPlay(List.of(NEXT)));
     assertTrue(player.canPlay(List.of(NEXT)));
-    assertEquals(1, player.assetProbeCount);
+    assertEquals(1, audio.probes);
 
     assertFalse(player.canPlay(List.of(new ReadAloudPlayer.Clip("next", "Wrong text"))));
     assertFalse(player.canPlay(List.of(new ReadAloudPlayer.Clip("missing-clip", "Missing"))));
-    assertEquals(1, player.assetProbeCount);
+    assertEquals(1, audio.probes);
   }
 }

@@ -33,6 +33,11 @@ switch to GPL-3.0-or-later remain under the MIT License.
   [AndroidX source](https://android.googlesource.com/platform/frameworks/support/),
   [Kotlin license](https://github.com/JetBrains/kotlin/blob/master/license/LICENSE.txt)
 
+- **Google Play Asset Delivery library** is only in the Google Play version. It comes from Google under
+  the [Play Core SDK terms](https://developer.android.com/guide/playcore/license), not an open-source
+  license, and uses Google Play services libraries under the
+  [Android SDK license](https://developer.android.com/studio/terms).
+
 Use the invented sample for builds you share while learning. Before you distribute
 other material, check that you have permission to share the worksheet content,
 pictures and recordings you added. Keep private worksheets and family data out of

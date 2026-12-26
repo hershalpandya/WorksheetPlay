@@ -181,6 +181,9 @@ jobs:
           set -o pipefail
           bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:lintDebug :app:lintRelease 2>&1 \
             | tee build/ci/gradle-lint.log
+          # The Google Play version has code of its own, and Google's asset delivery library.
+          bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:lintPetitsPasRelease -PappforkidsPlayApp=petits-pas 2>&1 \
+            | tee -a build/ci/gradle-lint.log
 
       # Only this branch's fingerprint file decides. It also runs the test app's smoke tests.
       - name: Compare every screen with its fingerprint
@@ -234,6 +237,12 @@ jobs:
         run: |
           bash scripts/retry-on-network-error.sh ./gradlew --no-daemon :app:bundlePetitsPasCoverage -PappforkidsPlayApp=petits-pas
           python3 scripts/play_packs.py check --app petits-pas app/build/outputs/bundle/petitsPasCoverage/app-petitsPas-coverage.aab
+
+      # A library can add a permission by itself, and the privacy text says which ones the app has.
+      - name: Compare the permissions with config/permissions.json
+        run: |
+          python3 scripts/app_permissions.py app/build/outputs/apk/petitsPas/coverage/*.apk \
+            app/build/outputs/apk/proefApp/debug/*.apk app/build/outputs/bundle/petitsPasCoverage/*.aab
 
       # Without the starters variable: the screenshots above see two fixtures, this the whole
       # catalogue of each app (every form of every question at the tablet's size). A --tests
@@ -670,6 +679,9 @@ jobs:
             --version-code "$VERSION_CODE" --ref "$GITHUB_REF" --sha "$GITHUB_SHA"
           bash scripts/retry-on-network-error.sh python3 scripts/publish_apks.py build-play "$RUNNER_TEMP/play" \
             --version-code "$VERSION_CODE" --ref "$GITHUB_REF" --sha "$GITHUB_SHA"
+      - name: Compare the permissions with config/permissions.json
+        if: steps.key.outputs.present
+        run: python3 scripts/app_permissions.py "$RUNNER_TEMP"/apks/*.apk "$RUNNER_TEMP"/play/*.aab
       # Not on the release page, where families look for the APK: the maintainer uploads it to Google Play.
       - name: Keep the Google Play bundle for the maintainer
         if: steps.key.outputs.present

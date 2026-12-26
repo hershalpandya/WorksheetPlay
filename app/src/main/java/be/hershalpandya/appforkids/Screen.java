@@ -12,6 +12,8 @@ enum Screen {
   FILTER_YEAR,
   FILTER_SUBJECT,
   FILTER_TOPIC,
+  /** Waiting for a game's sound, before the game opens. */
+  SOUND,
   INSTRUCTIONS,
   ROUND,
   COMPLETE;

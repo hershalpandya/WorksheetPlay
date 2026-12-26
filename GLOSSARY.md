@@ -65,7 +65,8 @@ depends on.
   makes one for each game that is not built in.
 - **Audio bundle** — one game's read-aloud clips, or the shared ones, as a file in GitHub Releases
   ([ADR 0017](docs/adr/0017-keep-goldens-and-recordings-out-of-git.md)). Not an Android App Bundle.
-- **Read-aloud clip** — a verified recording of one piece of on-screen text, bundled in the APK.
+- **Read-aloud clip** — a verified recording of one piece of on-screen text. An APK holds all
+  of them; in the Google Play version most are in an **Asset pack**.
 - **Speech engine** — a pluggable synthesis and transcription backend behind the `SpeechEngine`
   contract (`scripts/speech_engine.py`), initialized from each app's `SpeechLanguage.speech_code`.
   Gemini is the first engine; self-hosted models (such as Qwen TTS) fit the same seam.

@@ -267,6 +267,9 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    `scripts/test-devices.sh locked -- …`. This pass is the proof that the
    finished app opens each game, scores it and plays the right recordings. Answer the checklist's A22,
    A76 and sections 6 to 8 from its evidence.
+   For an app with a `play-packs.json`, also prove that the new game plays from its downloaded pack:
+   run `play_sounds_suite.py` with its ID ([downloaded sounds](../testing/SKILL.md#downloaded-sounds)).
+   The Actions run plays the APK, which holds every recording.
 5. **After a late fix, replay what changed.** Collect every fix first. Save and review the new
    revision, run the layout check, then replay only the changed questions and forms (`questions`,
    `forms`; one game per run), which also takes the game from start to finish. Play the whole game again only when the
