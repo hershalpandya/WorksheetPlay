@@ -21,4 +21,21 @@ For **personal** developer accounts created after 13 November 2023, Google requi
 2. Audit the release bundle, dependencies, permissions, network behavior, storage and deletion; write and host an accurate privacy policy and use the audit for Play declarations. Google's policies also require compliance with applicable privacy laws; their requirements depend on the countries and audience.
 3. Upgrade and test the target SDK, build and test a Play-signed release, and resolve the upgrade path for the existing family installation. Complete the listing, content rating, testing and review steps in the actual Play Console account.
 
+## Checklist
+
+Left over from the final review of [#335](https://github.com/hershalpandya/WorksheetPlay/issues/335#issuecomment-8091634872). The steps in full, to tick off, are in [#349](https://github.com/hershalpandya/WorksheetPlay/issues/349).
+
+**Before publishing**
+
+- [ ] Back up the family signing key and its password outside the Mac, and choose that key in Play Console ([#206](https://github.com/hershalpandya/WorksheetPlay/issues/206)).
+- [ ] Run the internal test on Google Play: a download, no connection, and updates.
+- [ ] Complete the Play Console forms and, if the account type requires it, the closed test ([#209](https://github.com/hershalpandya/WorksheetPlay/issues/209)).
+
+**Decided by the maintainer on 26 December 2026**
+
+- [x] **Closing messages:** six games have no recording of theirs, and none will be made. A recording may be missing: the text stays on screen without a 🔊.
+- [x] **Messages about downloading sounds:** the maintainer listened to some of the eight new recordings and accepts them.
+- [x] **Mobile data:** Google Play asks first only [above 200 MB](https://developer.android.com/guide/playcore/asset-delivery/integrate-java), and the largest game is about 7 MB. Families will normally not be asked, which is accepted.
+- [x] **Pillow:** the scan exception stays until 2 January 2027, in the hope of a fixed release by then. After that date the scan fails until Pillow is upgraded or the exception is renewed. Pillow is not in the app.
+
 The repository's `SECURITY.md` is a template with placeholder version and reporting text; it is not a published privacy policy or evidence of a working support process. Set real contact and support details before public release.
