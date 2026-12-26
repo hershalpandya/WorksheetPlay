@@ -38,7 +38,7 @@ apps that have an `app/src/<flavor>/play-packs.json`. It is kept for 30 days as 
 `google-play-bundle` artifact, not on the release page: families install the APK from there, and the
 maintainer uploads the bundle in Play Console ([ADR 0016](adr/0016-deliver-audio-with-play-asset-packs.md)).
 
-It downloads a game's sound when the game is first opened
+The Google Play version downloads a game's sound when the game is first opened
 ([read-aloud](read-aloud.md#where-the-app-finds-a-recording)). Before the first upload, publish the
 privacy policy that describes this ([child selection and privacy](child-selection-privacy.md#the-google-play-version)).
 

@@ -1,12 +1,13 @@
 """Adding a game to the catalogue changes nothing the screenshot tests draw.
 
-The pictures behind screenshot-fingerprints.txt come from the app that screenshots.py builds, and
-a new game could reach them only through the files release.py packages for that build. This adds a
-game and its series to a copy of Petits Pas and packages it as that build does, without the media:
-the games, catalogue, vocabulary and archived rounds come out byte for byte the same. Only
-series.json, copied as it is, gains a series that names no game of the screenshot build. The media
-are copied as they are too; release.py makes a new game's clips
-be named « game-<its id>-… », which no test game asks for. CI's `screenshots.py verify` still draws every pull request's screens.
+The pictures behind screenshot-fingerprints.txt come from the app that screenshots.py builds, and a
+new game could reach them only through the files release.py packages for that build. This adds a
+game to a copy of Petits Pas, in a series of its own and as a new part of an existing one, and
+packages it as that build does, without the media: the games, catalogue, vocabulary and archived
+rounds come out byte for byte the same. Only series.json, copied as it is, changes, in a series
+that names no game of the screenshot build. The media are copied as they are too; release.py makes
+a new game's clips be named « game-<its id>-… », which no test game asks for. CI's `screenshots.py
+verify` still draws every pull request's screens.
 """
 
 import json
@@ -41,7 +42,8 @@ def copied_app() -> Iterator[Path]:
             yield app
 
 
-def add_game(app: Path) -> None:
+def add_game(app: Path, series_id: str | None = None) -> None:
+    """Add a game in a series of its own, or as the last part of an existing one."""
     games = app / "assets/games"
     copied = (games / "compter-les-etoiles.json").read_text(encoding="utf-8")
     game = json.loads(copied.replace("game-compter-les-etoiles-", f"game-{NEW}-"))
@@ -55,7 +57,10 @@ def add_game(app: Path) -> None:
     approvals[NEW] = digest
     (app / "starter-approvals.json").write_text(json.dumps(approvals), encoding="utf-8")
     series = json.loads((app / "assets/series.json").read_text(encoding="utf-8"))
-    series["series"].append({**series["series"][0], "id": NEW, "picture": NEW, "games": [NEW]})
+    if series_id is None:
+        series["series"].append({**series["series"][0], "id": NEW, "picture": NEW, "games": [NEW]})
+    else:
+        next(item for item in series["series"] if item["id"] == series_id)["games"].append(NEW)
     (app / "assets/series.json").write_text(json.dumps(series), encoding="utf-8")
 
 
@@ -76,18 +81,28 @@ def package(output: Path, test_starters: str) -> dict[str, bytes]:
 
 class NewGameGoldensTest(unittest.TestCase):
     def test_a_new_game_reaches_the_app_but_not_the_screenshot_build(self) -> None:
-        with copied_app() as app, tempfile.TemporaryDirectory() as temporary:
-            out = Path(temporary)
-            shipped = package(out / "shipped", "")
-            screens = package(out / "screens", "1")
-            add_game(app)
-            self.assertIn(f"games/{NEW}.json", package(out / "shipped-after", ""))
-            self.assertNotIn(f"games/{NEW}.json", shipped)
-            after = package(out / "screens-after", "1")
-            added = json.loads(after.pop("series.json"))["series"][-1]["games"]
-            screens.pop("series.json")
-            self.assertEqual(screens, after)
-            self.assertFalse({f"games/{game}.json" for game in added} & screens.keys())
+        # A series of its own, and a new part of an existing one.
+        for series_id in (None, "planetes"):
+            with (
+                self.subTest(series=series_id),
+                copied_app() as app,
+                tempfile.TemporaryDirectory() as temporary,
+            ):
+                out = Path(temporary)
+                shipped = package(out / "shipped", "")
+                screens = package(out / "screens", "1")
+                add_game(app, series_id)
+                self.assertIn(f"games/{NEW}.json", package(out / "shipped-after", ""))
+                self.assertNotIn(f"games/{NEW}.json", shipped)
+                after = package(out / "screens-after", "1")
+                [games] = [
+                    series["games"]
+                    for series in json.loads(after.pop("series.json"))["series"]
+                    if NEW in series["games"]
+                ]
+                screens.pop("series.json")
+                self.assertEqual(screens, after)
+                self.assertFalse({f"games/{game}.json" for game in games} & screens.keys())
 
     def test_screenshots_are_drawn_from_that_build(self) -> None:
         seen = []

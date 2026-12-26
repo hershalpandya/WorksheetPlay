@@ -542,8 +542,12 @@ public final class MainActivity extends Activity implements ScreenHost {
     enterGame(entry);
   }
 
-  /** Opens the awaited game once its sound is there, and shows how the download goes until then. */
+  /**
+   * Opens the awaited game once its sound is there, and shows how the download goes until then. The
+   * catalogue marks a game whose sound arrives after the child went back to it.
+   */
   private void soundChanged() {
+    catalogueScreens.soundChanged();
     if (screen != Screen.SOUND || paused) return;
     if (audio.status(awaited.id).state() == GameAudio.State.READY) {
       // A parent check for playing without sound has nothing left to ask.

@@ -206,10 +206,17 @@ public final class SoundFlowTest {
     assertFalse(app.hasText(text(app, R.string.plays_offline)));
 
     audio.set(P1_ID, State.READY);
-    app.rotate();
+    assertEquals(1, readyTags(app));
+    // Once, however often the sounds change.
+    audio.set(P1_ID, State.READY);
+    assertEquals(1, readyTags(app));
 
-    assertEquals(
-        1, app.visibleTexts().stream().filter(text(app, R.string.plays_offline)::equals).count());
+    app.rotate();
+    assertEquals(1, readyTags(app));
+  }
+
+  private static long readyTags(AppScreens app) {
+    return app.visibleTexts().stream().filter(text(app, R.string.plays_offline)::equals).count();
   }
 
   @Test

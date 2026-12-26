@@ -47,7 +47,7 @@ The Google Play version downloads each game's recordings. When a change touches 
 its sources, `app/src/play`, `play_packs.py`), or adds a game to an app with a `play-packs.json`, install
 it in Google's [local testing mode](https://developer.android.com/guide/playcore/asset-delivery/test),
 which takes the packs from the device itself, and run its suite. Name a new game's ID to check only that
-game:
+game, unless `play-packs.json` lists it as built in:
 
 ```bash
 scripts/test-devices.sh locked -- bash -c './gradlew :app:installPlayCoverage -PappforkidsPlayApp=petits-pas && APPFORKIDS_APP=petits-pas APPFORKIDS_PACKAGE=be.hershalpandya.appforkids.coverage python3 scripts/play_sounds_suite.py'
