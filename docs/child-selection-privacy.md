@@ -18,7 +18,7 @@ The parent check asks an adult-level sum of two two-digit numbers, such as 38 + 
 
 ## What is stored
 
-Everything is in one app-private SharedPreferences file of the app's main screen. The family apps keep no database, no other file and no server.
+Everything is in one app-private SharedPreferences file of the app's main screen. The APK keeps no database, no other file and no server. [The Google Play version](#the-google-play-version) also keeps downloaded sounds and what goes with them.
 
 | Data                 | Contents                                                                                                                                                                                      | Lifecycle                                                                                                                                                                                                                                                                                                                                            |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
