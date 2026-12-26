@@ -53,7 +53,7 @@ public final class SoundScreenTest {
   }
 
   @Test
-  public void whileTheSoundComesThereIsABarAndOnlyTheWayBack() {
+  public void whileTheSoundComesThereIsABarAndTheGameCanStartWithoutIt() {
     GameDefinition game = game("P1", 0);
     audio.set(game.id, new GameAudio.Status(State.DOWNLOADING, 40));
 
@@ -65,7 +65,7 @@ public final class SoundScreenTest {
     assertTrue(rig.hasText(text(R.string.back_to_catalogue)));
     assertFalse(rig.hasText(text(R.string.retry_sound)));
     assertFalse(rig.hasText(text(R.string.download_sound)));
-    assertFalse(rig.hasText(text(R.string.play_without_sound)));
+    assertTrue(rig.hasText(text(R.string.play_without_sound)));
   }
 
   @Test

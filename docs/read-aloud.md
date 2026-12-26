@@ -262,9 +262,10 @@ download, so only the app's own files are remembered.
 
 Opening a game whose pack is not there shows a page that downloads it and opens the game when it is
 ready. Google Play asks before it uses mobile data. When the sound can't come (no connection, 20
-seconds without progress, no space), the page says so aloud and offers a game that is ready. From P3
-the child can also play without sound; before P3 a parent has to allow it, so a child who can't read is
-never left with a silent question.
+seconds without progress, no space), the page says so aloud and offers a game that is ready. Every
+game also works without its sound, from the first question to the score, and can start so at any time,
+even while a slow download is on its way. From P3 the child does that alone; before P3 a parent has to
+allow it, so a child who can't read is never left with a silent question.
 
 The device keeps the 10 most recently played games, besides the built-in ones. The game being opened
 is never removed. Games that are ready have « Prêt sans Internet » on their card. **Espace parents**

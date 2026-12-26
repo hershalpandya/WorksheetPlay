@@ -46,6 +46,12 @@ final class FakeGameAudio implements GameAudio {
 
   @Override
   public boolean has(String clip) {
+    // As in the Google Play version: a game's title is in the app, the rest comes with its pack.
+    for (String id : statuses.keySet()) {
+      if (status(id).state() != State.READY
+          && clip.startsWith(ClipKeys.game(id, ""))
+          && !clip.equals(ClipKeys.title(id))) return false;
+    }
     return recordings.has(clip);
   }
 

@@ -8,7 +8,7 @@ Install it in Google's local testing mode first, which takes the packs from the 
 
 With game IDs it only proves that those games, a new one for example, play from their packs.
 Without, it runs the whole story: first download, replay, removal of the oldest game, the built-in
-games and the parents' delete button. It adds a child of its own and leaves other profiles alone.
+games, the parents' delete button, and whole games without their sound. It adds a child of its own and leaves other profiles alone.
 Local testing shows no network errors, no question about mobile data and no slow downloads.
 """
 
@@ -21,7 +21,7 @@ from typing import Any
 from play_games import series_title
 from play_packs import built_in_games, plan
 from read_aloud_suite import APP, DRIVER, UI, clear_log, named, speaking, tap_speaker, wait_for
-from smoke_test import add_child, bundled_game
+from smoke_test import add_child, answer_every_question, bundled_game
 
 CHILD = "Zoe"
 KEPT_GAMES = 10  # As PackAudio.KEPT_GAMES: the suite fails when they differ.
@@ -91,6 +91,31 @@ def parents_area() -> None:
     DRIVER.pass_parent_check()
 
 
+def plays_without_sound(game: dict[str, Any], pack: str) -> None:
+    """Offline, with a pack that can't come: the whole game still works, from start to score."""
+    source = f"/sdcard/Android/data/{DRIVER.package}/files/local_testing/{pack}-master.apk"
+    DRIVER.airplane_mode_is_on()
+    DRIVER.adb("shell", "mv", source, f"{source}.away")
+    try:
+        open_catalogue()
+        clear_log()
+        tap_game(game)
+        DRIVER.visible(UI.text("sound_missing"))
+        wait_for(lambda: "sound-missing" in named(), "the app to say that the sound is not there")
+        DRIVER.tap(UI.text("play_without_sound"))
+        if game["year"] in ("P1", "P2"):
+            DRIVER.pass_parent_check()
+        DRIVER.tap(UI.text("play"))
+        answer_every_question(game)
+        DRIVER.visible(UI.text("replay"))
+        spoken = [clip for clip in named() if clip.startswith(f"game-{game['id']}-")]
+        if any(not clip.endswith("-title") for clip in spoken):
+            raise AssertionError(f"{game['id']} has no pack but played {spoken}")
+    finally:
+        DRIVER.adb("shell", "mv", f"{source}.away", source)
+    print(f"{game['id']}: played to the end without sound or connection", flush=True)
+
+
 def whole_story(packs: Mapping[str, str]) -> None:
     parents_area()
     if packs_on_device():
@@ -126,6 +151,11 @@ def whole_story(packs: Mapping[str, str]) -> None:
     DRIVER.restart_app()
     DRIVER.visible(CHILD)
     print("Deleting the sounds frees the space and keeps the profile", flush=True)
+
+    for year in ("P1", "P3"):
+        choices = (bundled_game(game_id) for game_id in packs)
+        game = next(g for g in choices if g["year"] == year and g["type"] == "tap-to-choose")
+        plays_without_sound(game, packs[game["id"]])
 
 
 def delete_sounds() -> None:

@@ -7,6 +7,7 @@ import static org.junit.Assert.assertTrue;
 
 import android.text.format.Formatter;
 import be.hershalpandya.appforkids.GameAudio.State;
+import java.util.List;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
@@ -55,6 +56,10 @@ public final class SoundFlowTest {
     return app.activity().getString(id);
   }
 
+  private static String text(int id) {
+    return RuntimeEnvironment.getApplication().getString(id);
+  }
+
   private static void assertWaiting(AppScreens app) {
     assertTrue(app.visibleTexts().toString(), app.hasText(text(app, R.string.sound_coming)));
     assertFalse(app.hasText(text(app, R.string.play)));
@@ -71,20 +76,20 @@ public final class SoundFlowTest {
 
     assertGameOpen(app);
     assertTrue(audio.prepared.isEmpty());
-    assertEquals(java.util.List.of(P1_ID), audio.playedGames);
+    assertEquals(List.of(P1_ID), audio.playedGames);
   }
 
   @Test
   public void aGameWithoutItsSoundWaitsAndThenOpensByItself() {
     AppScreens app = waiting();
     assertWaiting(app);
-    assertEquals(java.util.List.of(P1_ID), audio.prepared);
+    assertEquals(List.of(P1_ID), audio.prepared);
     assertTrue(audio.playedGames.isEmpty());
 
     audio.set(P1_ID, State.READY);
 
     assertGameOpen(app);
-    assertEquals(java.util.List.of(P1_ID), audio.playedGames);
+    assertEquals(List.of(P1_ID), audio.playedGames);
   }
 
   @Test
@@ -96,7 +101,7 @@ public final class SoundFlowTest {
     app.tap(text(app, R.string.retry_sound));
 
     assertWaiting(app);
-    assertEquals(java.util.List.of(P1_ID, P1_ID), audio.prepared);
+    assertEquals(List.of(P1_ID, P1_ID), audio.prepared);
   }
 
   @Test
@@ -118,7 +123,7 @@ public final class SoundFlowTest {
     app.rotate();
 
     assertWaiting(app);
-    assertEquals(java.util.List.of(P1_ID, P1_ID), audio.prepared);
+    assertEquals(List.of(P1_ID, P1_ID), audio.prepared);
     audio.set(P1_ID, State.READY);
     assertGameOpen(app);
   }
@@ -145,7 +150,27 @@ public final class SoundFlowTest {
 
     assertGameOpen(app);
     app.noDialogOpen();
-    assertEquals(java.util.List.of(P1_ID), audio.playedGames);
+    assertEquals(List.of(P1_ID), audio.playedGames);
+  }
+
+  @Test
+  public void aWholeGameWorksWithoutItsSoundOrAConnection() {
+    audio.answer = State.OFFLINE;
+    AppScreens app = waiting().tap(text(R.string.play_without_sound)).passParentCheck();
+    assertGameOpen(app);
+    // Nothing on the page promises a sound that is not there.
+    assertFalse(app.speakers().contains("Compte les étoiles. Touche le bon nombre."));
+
+    app.tap(text(R.string.play));
+    for (String next : new String[] {"Suivant", "Suivant", "Terminer"}) {
+      for (String choice : List.copyOf(app.visibleTexts())) {
+        if (!app.hasText(next) && choice.matches("\\d+")) app.tap(choice);
+      }
+      app.tap(next);
+    }
+
+    assertTrue(app.visibleTexts().toString(), app.hasText(text(R.string.game_over)));
+    assertTrue(app.hasText(text(R.string.replay)));
   }
 
   @Test

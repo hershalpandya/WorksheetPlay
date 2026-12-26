@@ -73,8 +73,9 @@ final class SoundScreen {
               });
       host.speakers().add(download, asks ? "download-sound" : "retry-sound");
       addReadyGame(content, game);
-      addWithoutSound(content, game);
     }
+    // While it downloads too: a slow connection never keeps anyone from the game.
+    addWithoutSound(content, game);
     BoardChrome.addCatalogueButton(activity, host, views, content);
   }
 
