@@ -220,6 +220,26 @@ public final class GameFormsLayoutTest {
   }
 
   @Test
+  public void silentWordsSideBySideKeepTheirLettersTogether() throws Exception {
+    MainActivity activity = launch().activity();
+    JSONObject game = starGame(activity);
+    game.put("id", "synthetic-silent");
+    JSONObject question = game.getJSONArray("questions").getJSONObject(0);
+    question.put("choices", new JSONArray().put("dans").put("mais").put("sous"));
+    question.put("answer", "mais");
+    question.put(
+        "presentation",
+        new JSONObject()
+            .put("prompt", new JSONObject().put("clip", "game-synthetic-silent-q1-prompt")));
+
+    GameFormsLayout layout = checked(activity, game);
+
+    assertEquals(layout.faults().toString(), 0, layout.faults().size());
+    // The words were checked without their 🔊, as a child sees them.
+    assertTrue(layout.textsWithoutSpeaker() > 0);
+  }
+
+  @Test
   public void aPictureThatIsNotBundledIsAFaultNamingItsPath() throws Exception {
     MainActivity activity = launch().activity();
     JSONObject game = starGame(activity);

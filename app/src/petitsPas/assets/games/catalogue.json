@@ -1,6 +1,11 @@
 {
   "games": [
     "compter-les-etoiles.json",
+    "sons-1-le-premier-son.json",
+    "sons-2-deux-lettres-un-son.json",
+    "sons-3-les-sons-qui-se-ressemblent.json",
+    "sons-4-un-son-plusieurs-ecritures.json",
+    "sons-5-les-petits-mots.json",
     "genre-1-un-ou-une.json",
     "genre-2-le-la-ou-l.json",
     "genre-3-les-familles.json",

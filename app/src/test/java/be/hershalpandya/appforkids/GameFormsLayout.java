@@ -47,7 +47,7 @@ import org.json.JSONObject;
  *
  * <p>The 🔊 narrow the choices, so they must show. {@link #withClips} gives every text of a game a
  * clip key when it has none, and {@link ShadowSpeakersAlwaysReady} makes each key playable, as it
- * will be after recording.
+ * will be after recording. Only choices that a recorded question leaves silent on purpose stay so.
  */
 final class GameFormsLayout {
   /** A time such as « 7 h 30 », « 7h30 » or « 7:30 », with any kind of space around the h. */
@@ -69,6 +69,9 @@ final class GameFormsLayout {
 
   /** The system property naming a folder to save a screenshot of each fault in. */
   static final String SHOTS = "appforkids.layoutShots";
+
+  /** The role of a choice that has no 🔊 on purpose. */
+  private static final String SILENT_CHOICE = "silent choice";
 
   /** A text that must be whole on the first screen, and what it is called in a fault. */
   private record Req(String role, String text, boolean unitRule) {}
@@ -256,12 +259,30 @@ final class GameFormsLayout {
       throws JSONException {
     List<String> roles = new ArrayList<>(List.of("prompt", "correctFeedback", "retryFeedback"));
     int choices = question.getJSONArray("choices").length();
-    for (int i = 1; i <= choices; i++) roles.add("choice-" + i);
+    if (!silentChoices(question, choices)) {
+      for (int i = 1; i <= choices; i++) roles.add("choice-" + i);
+    }
     force(question, id, tag, roles.toArray(new String[0]));
     JSONArray variations = question.optJSONArray("variations");
     for (int k = 0; variations != null && k < variations.length(); k++) {
       forceQuestion(variations.getJSONObject(k), id, tag + "v" + (k + 1));
     }
+  }
+
+  /**
+   * Whether the choices of a recorded question are silent on purpose: its prompt has a clip and
+   * none of them does. They then stand side by side in narrow tiles, not in a column with their 🔊.
+   */
+  private static boolean silentChoices(JSONObject question, int choices) throws JSONException {
+    JSONObject presentation = question.optJSONObject("presentation");
+    if (presentation == null || !hasClip(presentation, "prompt")) return false;
+    for (int i = 1; i <= choices; i++) if (hasClip(presentation, "choice-" + i)) return false;
+    return true;
+  }
+
+  private static boolean hasClip(JSONObject presentation, String role) {
+    JSONObject entry = presentation.optJSONObject(role);
+    return entry != null && entry.has("clip");
   }
 
   private static void forcePairs(JSONArray pairs, String id, String tag) throws JSONException {
@@ -376,7 +397,10 @@ final class GameFormsLayout {
       int number = slot + 1;
       List<Req> asked = new ArrayList<>();
       asked.add(new Req("prompt", question.prompt, false));
-      for (String choice : question.choices) asked.add(new Req("choice", choice, true));
+      for (int i = 0; i < question.choices.size(); i++) {
+        boolean silent = question.choicePresentation(i).clip() == null;
+        asked.add(new Req(silent ? SILENT_CHOICE : "choice", question.choices.get(i), true));
+      }
       verify(game, number, f, "question", asked);
       String wrong = null;
       for (String choice : question.choices) {
@@ -516,6 +540,8 @@ final class GameFormsLayout {
       }
       if (hasSpeaker(screen, req.text)) {
         speakersSeen++;
+      } else if (req.role.equals(SILENT_CHOICE)) {
+        textsWithoutSpeaker++;
       } else if (FIRST_SCHEMA.contains(game.id)) {
         // A first-schema game cannot carry clip keys, so no 🔊 can be forced for it.
         textsWithoutSpeaker++;
@@ -564,7 +590,7 @@ final class GameFormsLayout {
     for (int i = 0; i < layout.getLineCount(); i++) {
       lines.add(text.substring(layout.getLineStart(i), layout.getLineEnd(i)).trim());
     }
-    if (req.role.equals("choice")) {
+    if (req.role.endsWith("choice")) {
       record.wraps.add("choice « " + req.text + " » on " + lines.size() + " lines: " + lines);
     } else {
       record.wraps.add(req.role + " on " + lines.size() + " lines");

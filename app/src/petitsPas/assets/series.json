@@ -1,6 +1,19 @@
 {
   "series": [
     {
+      "id": "sons",
+      "title": "Les sons et les lettres",
+      "description": "Écoute les sons et trouve les lettres pour les écrire.",
+      "picture": "sons-1-le-premier-son",
+      "games": [
+        "sons-1-le-premier-son",
+        "sons-2-deux-lettres-un-son",
+        "sons-3-les-sons-qui-se-ressemblent",
+        "sons-4-un-son-plusieurs-ecritures",
+        "sons-5-les-petits-mots"
+      ]
+    },
+    {
       "id": "genre",
       "title": "Masculin et féminin",
       "description": "Choisis le bon petit mot et accorde les adjectifs au féminin.",

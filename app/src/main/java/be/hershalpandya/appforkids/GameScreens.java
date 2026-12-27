@@ -10,6 +10,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.util.ArrayList;
 import java.util.List;
 
 /** A game's instructions, its rounds and its end, with the pieces they share. */
@@ -250,12 +251,16 @@ final class GameScreens {
       LinearLayout answers, GameDefinition.Question question, ChoiceButton choiceButton) {
     boolean stacked = stackedChoices(question);
     LinearLayout choices = choiceList(answers, stacked);
+    List<Button> buttons = new ArrayList<>();
     for (int i = 0; i < question.choices.size(); i++) {
       Button button = choiceButton.make(i);
       growChoice(button, stacked, question.choices.size());
       addChoice(choices, stacked, i, button);
       present(button, question.choicePresentation(i));
+      buttons.add(button);
     }
+    // Side by side, a word of four wide letters (« dans ») is wider than its tile.
+    if (!stacked) keepWordsWhole(choices, buttons);
   }
 
   /** Choice {@code index} of the question in play: a tap tries it. */

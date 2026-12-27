@@ -1,0 +1,944 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "sons-1-le-premier-son",
+  "revision": 1,
+  "year": "P1",
+  "type": "tap-to-choose",
+  "title": "Les sons 1 : le premier son",
+  "objective": "Entendre le début et la fin d’un mot, puis lire des mots simples.",
+  "instructions": "Écoute ou lis la question. S’il y a une image, dis tout bas son nom. Touche la bonne réponse.",
+  "workedExample": "Exemple : « igloo ». Dis le mot sans te presser. Au début, il y a la lettre i.",
+  "completionMessage": "Bravo, tu as écouté des sons et lu des mots.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 11,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["sounds-letters"]
+    }
+  ],
+  "story": {
+    "intro": "L’escargot écoute bien. Écoute les mots avec lui.",
+    "ending": "Tu as écouté des mots avec l’escargot. Tu as aussi lu des mots."
+  },
+  "questions": [
+    {
+      "prompt": "Dis le mot de l’image. Quelle lettre est au début ?",
+      "visualRows": [],
+      "choices": ["a", "o", "i"],
+      "answer": "a",
+      "correctFeedback": "Oui, « arbre » commence par la lettre a.",
+      "retryFeedback": "Dis le mot sans te presser. Allonge bien le début.",
+      "picture": {
+        "art": "games/cj-arbre",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Dis le mot de l’image. Quelle lettre est au début ?",
+          "visualRows": [],
+          "choices": ["a", "é", "i"],
+          "answer": "é",
+          "correctFeedback": "Oui, « éléphant » commence par é, e accent aigu.",
+          "retryFeedback": "Dis le mot sans te presser. Allonge bien le début.",
+          "picture": {
+            "art": "games/sl-elephant",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-740a66dfe2"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-ec6a25112f"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-a2cae0b502"
+            }
+          }
+        },
+        {
+          "prompt": "Dis le mot de l’image. Quelle lettre est au début ?",
+          "visualRows": [],
+          "choices": ["a", "u", "o"],
+          "answer": "o",
+          "correctFeedback": "Oui, le mot « os » commence par la lettre o.",
+          "retryFeedback": "Dis le mot sans te presser. Allonge bien le début.",
+          "picture": {
+            "art": "games/sl-os",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-740a66dfe2"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-31d825436b"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-a2cae0b502"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-1-le-premier-son-clip-740a66dfe2"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-71f1444325"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-a2cae0b502"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot commence comme « lune » ?",
+      "visualRows": [],
+      "choices": ["dune", "lac", "nid"],
+      "answer": "lac",
+      "correctFeedback": "Oui, « lac » commence comme « lune ».",
+      "retryFeedback": "Dis le mot « lune » sans te presser. Écoute le début.",
+      "variations": [
+        {
+          "prompt": "Quel mot commence comme « roi » ?",
+          "visualRows": [],
+          "choices": ["bois", "lait", "rue"],
+          "answer": "rue",
+          "correctFeedback": "Oui, « rue » commence comme « roi ».",
+          "retryFeedback": "Dis le mot « roi » sans te presser. Écoute le début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-7c2c468757"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-3e2e20ebd5"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-3ff4ce8e7f"
+            },
+            "choice-1": {
+              "clip": "game-sons-1-le-premier-son-clip-51eb76423a"
+            },
+            "choice-2": {
+              "clip": "game-sons-1-le-premier-son-clip-6b8ee40288"
+            },
+            "choice-3": {
+              "clip": "game-sons-1-le-premier-son-clip-1b0460762c"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot commence comme « feu » ?",
+          "visualRows": [],
+          "choices": ["fil", "jeu", "sac"],
+          "answer": "fil",
+          "correctFeedback": "Oui, le mot « fil » commence comme « feu ».",
+          "retryFeedback": "Dis le mot « feu » sans te presser. Écoute le début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-e63ce9d20f"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-81697f240f"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-8d33f9c92f"
+            },
+            "choice-1": {
+              "clip": "game-sons-1-le-premier-son-clip-e0155ad9bb"
+            },
+            "choice-2": {
+              "clip": "game-sons-1-le-premier-son-clip-5adde918ba"
+            },
+            "choice-3": {
+              "clip": "game-sons-1-le-premier-son-clip-162bd1e67d"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-1-le-premier-son-clip-2d0b50a0c8"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-3fee7309c5"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-45acb3fa64"
+        },
+        "choice-1": {
+          "clip": "game-sons-1-le-premier-son-clip-ab906be12c"
+        },
+        "choice-2": {
+          "clip": "game-sons-1-le-premier-son-clip-a40d4e73cd"
+        },
+        "choice-3": {
+          "clip": "game-sons-1-le-premier-son-clip-fad9ac0e30"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle lettre est au début du mot de l’image ?",
+      "visualRows": [],
+      "choices": ["r", "f", "l"],
+      "answer": "l",
+      "correctFeedback": "Oui, « lion » commence par la lettre l.",
+      "retryFeedback": "Dis le mot sans te presser. Arrête-toi juste après le début.",
+      "picture": {
+        "art": "games/pl-lion-1",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Quelle lettre est au début du mot de l’image ?",
+          "visualRows": [],
+          "choices": ["r", "l", "f"],
+          "answer": "r",
+          "correctFeedback": "Oui, « robe » commence par la lettre r.",
+          "retryFeedback": "Dis le mot sans te presser. Arrête-toi juste après le début.",
+          "picture": {
+            "art": "games/sl-robe",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-2b3ba79a08"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-8418b89b26"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-ef7d6e15d4"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle lettre est au début du mot de l’image ?",
+          "visualRows": [],
+          "choices": ["l", "f", "r"],
+          "answer": "f",
+          "correctFeedback": "Oui, « fusée » commence par la lettre f.",
+          "retryFeedback": "Dis le mot sans te presser. Arrête-toi juste après le début.",
+          "picture": {
+            "art": "games/sl-fusee",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-2b3ba79a08"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-58c6a63bc3"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-ef7d6e15d4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-1-le-premier-son-clip-2b3ba79a08"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-f2e0c9be0f"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-ef7d6e15d4"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot commence comme « mur » ?",
+      "visualRows": [],
+      "choices": ["nez", "miel", "dur"],
+      "answer": "miel",
+      "correctFeedback": "Oui, « miel » commence comme « mur ».",
+      "retryFeedback": "Dis le mot « mur » sans te presser. Écoute le début.",
+      "variations": [
+        {
+          "prompt": "Quel mot commence comme « sac » ?",
+          "visualRows": [],
+          "choices": ["soupe", "chou", "lac"],
+          "answer": "soupe",
+          "correctFeedback": "Oui, « soupe » commence comme « sac ».",
+          "retryFeedback": "Dis le mot « sac » sans te presser. Écoute le début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-3e7d459840"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-faf68493cd"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-051df2c23f"
+            },
+            "choice-1": {
+              "clip": "game-sons-1-le-premier-son-clip-dca7572e4f"
+            },
+            "choice-2": {
+              "clip": "game-sons-1-le-premier-son-clip-a1c2fb75a7"
+            },
+            "choice-3": {
+              "clip": "game-sons-1-le-premier-son-clip-a40d4e73cd"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot commence comme « ville » ?",
+          "visualRows": [],
+          "choices": ["pile", "noix", "voiture"],
+          "answer": "voiture",
+          "correctFeedback": "Oui, « voiture » commence comme « ville ».",
+          "retryFeedback": "Dis le mot « ville » sans te presser. Écoute le début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-c7680251a9"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-cd67dd99b9"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-418b57742d"
+            },
+            "choice-1": {
+              "clip": "game-sons-1-le-premier-son-clip-2eb8272d48"
+            },
+            "choice-2": {
+              "clip": "game-sons-1-le-premier-son-clip-e4acf3f0f9"
+            },
+            "choice-3": {
+              "clip": "game-sons-1-le-premier-son-clip-6ac56698cd"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-1-le-premier-son-clip-1504509427"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-84558de272"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-b6101bacbe"
+        },
+        "choice-1": {
+          "clip": "game-sons-1-le-premier-son-clip-7b7d418763"
+        },
+        "choice-2": {
+          "clip": "game-sons-1-le-premier-son-clip-1704189573"
+        },
+        "choice-3": {
+          "clip": "game-sons-1-le-premier-son-clip-ab9802256d"
+        }
+      }
+    },
+    {
+      "prompt": "Par quelle lettre commence le mot de l’image ?",
+      "visualRows": [],
+      "choices": ["v", "m", "s"],
+      "answer": "v",
+      "correctFeedback": "Oui, « vache » commence par la lettre v.",
+      "retryFeedback": "Dis le début du mot deux fois. Regarde ensuite les lettres.",
+      "picture": {
+        "art": "games/pl-vache-1",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Par quelle lettre commence le mot de l’image ?",
+          "visualRows": [],
+          "choices": ["m", "v", "s"],
+          "answer": "s",
+          "correctFeedback": "Oui, « soleil » commence par la lettre s.",
+          "retryFeedback": "Dis le début du mot deux fois. Regarde ensuite les lettres.",
+          "picture": {
+            "art": "games/sl-soleil",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-fbf8cbc4f6"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-b02b49aefb"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-ba7631f01a"
+            }
+          }
+        },
+        {
+          "prompt": "Par quelle lettre commence le mot de l’image ?",
+          "visualRows": [],
+          "choices": ["v", "m", "s"],
+          "answer": "m",
+          "correctFeedback": "Oui, « maison » commence par la lettre m.",
+          "retryFeedback": "Dis le début du mot deux fois. Regarde ensuite les lettres.",
+          "picture": {
+            "art": "games/cj-maison",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-fbf8cbc4f6"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-484470c303"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-ba7631f01a"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-1-le-premier-son-clip-fbf8cbc4f6"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-bf63f2d6a5"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-ba7631f01a"
+        }
+      }
+    },
+    {
+      "prompt": "Frappe le mot de l’image dans tes mains. Quel est le premier morceau ?",
+      "visualRows": [],
+      "choices": ["li", "fu", "lu"],
+      "answer": "lu",
+      "correctFeedback": "Oui, « lunettes » commence par « lu ».",
+      "retryFeedback": "Dis le mot sans te presser. Arrête-toi après le premier morceau.",
+      "picture": {
+        "art": "games/sl-lunettes",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Frappe le mot de l’image dans tes mains. Quel est le premier morceau ?",
+          "visualRows": [],
+          "choices": ["ra", "la", "ri"],
+          "answer": "la",
+          "correctFeedback": "Oui, « lapin » commence par « la ».",
+          "retryFeedback": "Dis le mot sans te presser. Arrête-toi après le premier morceau.",
+          "picture": {
+            "art": "games/pl-lapin-1",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-f8229664aa"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-9a0ea7387e"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-2511f09591"
+            }
+          }
+        },
+        {
+          "prompt": "Frappe le mot de l’image dans tes mains. Quel est le premier morceau ?",
+          "visualRows": [],
+          "choices": ["li", "lu", "ri"],
+          "answer": "li",
+          "correctFeedback": "Oui, « licorne » commence par « li ».",
+          "retryFeedback": "Dis le mot sans te presser. Arrête-toi après le premier morceau.",
+          "picture": {
+            "art": "games/sl-licorne",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-f8229664aa"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-fe37788fae"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-2511f09591"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-1-le-premier-son-clip-f8229664aa"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-87625b6be0"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-2511f09591"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot finit comme « vélo » ?",
+      "visualRows": [],
+      "choices": ["piano", "ville", "sapin"],
+      "answer": "piano",
+      "correctFeedback": "Oui, « piano » finit comme « vélo ».",
+      "retryFeedback": "Dis le mot « vélo » sans te presser. Écoute la fin.",
+      "variations": [
+        {
+          "prompt": "Quel mot finit comme « ami » ?",
+          "visualRows": [],
+          "choices": ["âne", "kiwi", "bureau"],
+          "answer": "kiwi",
+          "correctFeedback": "Oui, « kiwi » finit comme « ami ».",
+          "retryFeedback": "Dis le mot « ami » sans te presser. Écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-3c1e354f4b"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-7aa1b163ea"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-2470da8b7c"
+            },
+            "choice-1": {
+              "clip": "game-sons-1-le-premier-son-clip-aa8e6edc54"
+            },
+            "choice-2": {
+              "clip": "game-sons-1-le-premier-son-clip-1a5afeda97"
+            },
+            "choice-3": {
+              "clip": "game-sons-1-le-premier-son-clip-210760fba8"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot finit comme « bébé » ?",
+          "visualRows": [],
+          "choices": ["bec", "balle", "café"],
+          "answer": "café",
+          "correctFeedback": "Oui, « café » finit comme « bébé ».",
+          "retryFeedback": "Dis le mot « bébé » sans te presser. Écoute la fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-18e9277570"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-7232ee0521"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-46c12bd499"
+            },
+            "choice-1": {
+              "clip": "game-sons-1-le-premier-son-clip-4ba2a5b900"
+            },
+            "choice-2": {
+              "clip": "game-sons-1-le-premier-son-clip-a89481fe84"
+            },
+            "choice-3": {
+              "clip": "game-sons-1-le-premier-son-clip-850f7dc439"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-1-le-premier-son-clip-32890be173"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-8dda612cc5"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-0805d52186"
+        },
+        "choice-1": {
+          "clip": "game-sons-1-le-premier-son-clip-1d78e018e4"
+        },
+        "choice-2": {
+          "clip": "game-sons-1-le-premier-son-clip-ea5b9357a9"
+        },
+        "choice-3": {
+          "clip": "game-sons-1-le-premier-son-clip-69afdbd000"
+        }
+      }
+    },
+    {
+      "prompt": "Il manque la première lettre du mot de l’image. Laquelle faut-il mettre ?",
+      "visualRows": ["_une"],
+      "choices": ["n", "l", "r"],
+      "answer": "l",
+      "correctFeedback": "Oui, « lune » commence par la lettre l.",
+      "retryFeedback": "Mets chaque lettre devant. Puis dis tout le mot.",
+      "picture": {
+        "art": "games/pl-lune-1",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Il manque la première lettre du mot de l’image. Laquelle faut-il mettre ?",
+          "visualRows": ["_élo"],
+          "choices": ["b", "m", "v"],
+          "answer": "v",
+          "correctFeedback": "Oui, « vélo » commence par la lettre v.",
+          "retryFeedback": "Mets chaque lettre devant. Puis dis tout le mot.",
+          "picture": {
+            "art": "games/cj-velo",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-799652b60c"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-4fce740826"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-a0a4af664c"
+            }
+          }
+        },
+        {
+          "prompt": "Il manque la première lettre du mot de l’image. Laquelle faut-il mettre ?",
+          "visualRows": ["_ain"],
+          "choices": ["m", "n", "v"],
+          "answer": "m",
+          "correctFeedback": "Oui, « main » commence par la lettre m.",
+          "retryFeedback": "Mets chaque lettre devant. Puis dis tout le mot.",
+          "picture": {
+            "art": "games/sl-main",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-799652b60c"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-704e24a745"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-a0a4af664c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-1-le-premier-son-clip-799652b60c"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-d33c75e1fd"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-a0a4af664c"
+        }
+      }
+    },
+    {
+      "prompt": "Dis le mot de l’image. Quel est son premier morceau ?",
+      "visualRows": [],
+      "choices": ["ma", "vi", "va"],
+      "answer": "va",
+      "correctFeedback": "Oui, « valise » commence par « va ».",
+      "retryFeedback": "Dis tout le mot, sans te presser. Arrête-toi après le premier morceau.",
+      "picture": {
+        "art": "games/sl-valise",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Dis le mot de l’image. Quel est son premier morceau ?",
+          "visualRows": [],
+          "choices": ["mi", "ni", "mu"],
+          "answer": "mi",
+          "correctFeedback": "Oui, « micro » commence par « mi ».",
+          "retryFeedback": "Dis tout le mot, sans te presser. Arrête-toi après le premier morceau.",
+          "picture": {
+            "art": "games/sl-micro",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-aa0117f135"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-3a1314b698"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-1941ff7efe"
+            }
+          }
+        },
+        {
+          "prompt": "Dis le mot de l’image. Quel est son premier morceau ?",
+          "visualRows": [],
+          "choices": ["so", "sa", "va"],
+          "answer": "sa",
+          "correctFeedback": "Oui, « savon » commence par « sa ».",
+          "retryFeedback": "Dis tout le mot, sans te presser. Arrête-toi après le premier morceau.",
+          "picture": {
+            "art": "games/sl-savon",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-aa0117f135"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-9ea9278983"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-1941ff7efe"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-1-le-premier-son-clip-aa0117f135"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-50ff5c2e8f"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-1941ff7efe"
+        }
+      }
+    },
+    {
+      "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+      "visualRows": [],
+      "choices": ["lit", "nid", "riz"],
+      "answer": "lit",
+      "correctFeedback": "Oui, tu as lu le mot « lit ».",
+      "retryFeedback": "Regarde bien chaque lettre. Puis dis le mot.",
+      "picture": {
+        "art": "games/sl-lit",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+          "visualRows": [],
+          "choices": ["but", "bus", "sur"],
+          "answer": "bus",
+          "correctFeedback": "Oui, tu as lu le mot « bus ».",
+          "retryFeedback": "Regarde bien chaque lettre. Puis dis le mot.",
+          "picture": {
+            "art": "games/sl-bus",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-49f91b23dc"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-2c9c594055"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-e7929adc9c"
+            }
+          }
+        },
+        {
+          "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+          "visualRows": [],
+          "choices": ["dé", "de", "du"],
+          "answer": "dé",
+          "correctFeedback": "Oui, tu as lu le mot « dé ».",
+          "retryFeedback": "Regarde bien chaque lettre. Puis dis le mot.",
+          "picture": {
+            "art": "games/sl-de",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-49f91b23dc"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-3a8b5322e2"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-e7929adc9c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-1-le-premier-son-clip-49f91b23dc"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-ee459a4a10"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-e7929adc9c"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot commence par la lettre r ?",
+      "visualRows": [],
+      "choices": ["gros", "rose", "loup"],
+      "answer": "rose",
+      "correctFeedback": "Oui, « rose » commence par la lettre r.",
+      "retryFeedback": "Dis chaque mot sans te presser. Écoute seulement le tout début.",
+      "variations": [
+        {
+          "prompt": "Quel mot commence par la lettre r ?",
+          "visualRows": [],
+          "choices": ["bras", "lampe", "roue"],
+          "answer": "roue",
+          "correctFeedback": "Oui, « roue » commence par la lettre r.",
+          "retryFeedback": "Dis chaque mot sans te presser. Écoute seulement le tout début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-874c01ea70"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-6db5d4cfce"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-dce2e6230e"
+            },
+            "choice-1": {
+              "clip": "game-sons-1-le-premier-son-clip-20f20875d6"
+            },
+            "choice-2": {
+              "clip": "game-sons-1-le-premier-son-clip-158b51ff50"
+            },
+            "choice-3": {
+              "clip": "game-sons-1-le-premier-son-clip-7e3af5674d"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot commence par la lettre r ?",
+          "visualRows": [],
+          "choices": ["tigre", "renard", "nuage"],
+          "answer": "renard",
+          "correctFeedback": "Oui, « renard » commence par la lettre r.",
+          "retryFeedback": "Dis chaque mot sans te presser. Écoute seulement le tout début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-874c01ea70"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-7eb6eb0ca2"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-dce2e6230e"
+            },
+            "choice-1": {
+              "clip": "game-sons-1-le-premier-son-clip-ca9e651763"
+            },
+            "choice-2": {
+              "clip": "game-sons-1-le-premier-son-clip-7e9de07948"
+            },
+            "choice-3": {
+              "clip": "game-sons-1-le-premier-son-clip-79947181bf"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-1-le-premier-son-clip-874c01ea70"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-8022eee670"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-dce2e6230e"
+        },
+        "choice-1": {
+          "clip": "game-sons-1-le-premier-son-clip-59208daf46"
+        },
+        "choice-2": {
+          "clip": "game-sons-1-le-premier-son-clip-618d663af0"
+        },
+        "choice-3": {
+          "clip": "game-sons-1-le-premier-son-clip-16f5551f70"
+        }
+      }
+    },
+    {
+      "prompt": "Lis les trois mots jusqu’au bout. Lequel va avec l’image ?",
+      "visualRows": [],
+      "choices": ["momie", "loto", "moto"],
+      "answer": "moto",
+      "correctFeedback": "Oui, tu as lu le mot « moto ».",
+      "retryFeedback": "Regarde chaque lettre, du début jusqu’à la fin.",
+      "picture": {
+        "art": "games/pl-moto-1",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Lis les trois mots jusqu’au bout. Lequel va avec l’image ?",
+          "visualRows": [],
+          "choices": ["robot", "rôti", "robe"],
+          "answer": "robot",
+          "correctFeedback": "Oui, tu as lu le mot « robot ».",
+          "retryFeedback": "Regarde chaque lettre, du début jusqu’à la fin.",
+          "picture": {
+            "art": "games/sl-robot",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-107a6a8f65"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-b28e435f55"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-51f9eda537"
+            }
+          }
+        },
+        {
+          "prompt": "Lis les trois mots jusqu’au bout. Lequel va avec l’image ?",
+          "visualRows": [],
+          "choices": ["lame", "lave", "lama"],
+          "answer": "lama",
+          "correctFeedback": "Oui, tu as lu le mot « lama ».",
+          "retryFeedback": "Regarde chaque lettre, du début jusqu’à la fin.",
+          "picture": {
+            "art": "games/sl-lama",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-1-le-premier-son-clip-107a6a8f65"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-11c64a0a7a"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-1-le-premier-son-clip-51f9eda537"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-1-le-premier-son-clip-107a6a8f65"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-50fd54ebe0"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-1-le-premier-son-clip-51f9eda537"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-sons-1-le-premier-son-clip-f2be034678"
+    }
+  }
+}

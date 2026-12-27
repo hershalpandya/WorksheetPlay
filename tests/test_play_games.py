@@ -1,6 +1,7 @@
 """The game player's pure logic: arguments, forms, scores and results, with no device."""
 
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -18,6 +19,7 @@ from play_games import (  # noqa: E402
     Focus,
     FormId,
     FormTracker,
+    GameAborted,
     GameResult,
     Options,
     Player,
@@ -48,6 +50,7 @@ from play_games import (  # noqa: E402
     sets_shown,
     silent_texts,
     slot_points,
+    told_apart_by_picture,
     unlock_wait,
     validate_requests,
 )
@@ -397,6 +400,61 @@ class FeedbackTest(unittest.TestCase):
         self.assertEqual(1, len(player.result.problems))
         self.assertIn("waited", player.result.problems[0])
 
+    def test_a_title_without_a_recording_is_listed_and_shows_no_speaker(self) -> None:
+        player = self.player()
+        player.game = {**choice_game(), "id": "no-such-game", "title": "Leçon"}
+        player.use()
+
+        def hear(*descriptions: str) -> None:
+            nodes = [
+                ET.Element(
+                    "node", {"content-desc": text, "enabled": "true", "bounds": "[0,0][2,2]"}
+                )
+                for text in descriptions
+            ]
+            snap = Snap(nodes, {"Leçon"}, set(descriptions), 100, 0.0)
+            player.tap_and_hear(["Leçon"], "catalogue", snap)
+
+        hear()
+        self.assertEqual([], player.result.problems)
+        self.assertEqual(["Leçon"], player.result.exempt_texts)
+        hear(player.ui.text("listen_to", "Leçon"))
+        self.assertIn("a 🔊 for the silent text", player.result.problems[0])
+
+    def test_the_picture_on_the_screen_decides_between_equal_words(self) -> None:
+        player = self.player()
+
+        def form(art: str) -> dict[str, Any]:
+            words = {"prompt": "Quel mot ?", "choices": ["b", "d", "p"], "answer": "b"}
+            return {**words, "picture": {"art": art, "description": "L’image"}}
+
+        player.game = {
+            "type": "tap-to-choose",
+            "questions": [{**form("x/a"), "variations": [form("x/b")]}],
+        }
+        node = ET.Element("node", {"content-desc": "L’image", "bounds": "[1,2][3,4]"})
+        snap = Snap([node], set(), {"L’image"}, 100, 0.0)
+        both = [(1, 0), (1, 1)]
+        for output, expected in (("1\n", [(1, 1)]), ("none\n", both)):
+            done = subprocess.CompletedProcess([], 0, stdout=output, stderr="")
+            with (
+                self.subTest(output=output),
+                mock.patch("play_games.screencap", return_value=b""),
+                mock.patch("play_games.subprocess.run", return_value=done) as run,
+            ):
+                self.assertEqual(expected, player.by_picture(both, snap))
+                self.assertIn("1,2,3,4", run.call_args.args[0])
+        node.set("bounds", "[1,2][1,2]")
+        self.assertEqual(both, player.by_picture(both, snap))
+        node.set("bounds", "[1,2][3,4]")
+        failed = subprocess.CompletedProcess([], 1, stdout="", stderr="no uv")
+        with (
+            mock.patch("play_games.screencap", return_value=b""),
+            mock.patch("play_games.subprocess.run", return_value=failed),
+            self.assertRaisesRegex(GameAborted, "no uv"),
+        ):
+            player.by_picture(both, snap)
+
 
 class LogTest(unittest.TestCase):
     def test_only_lines_after_the_last_one_read_are_new(self) -> None:
@@ -465,6 +523,26 @@ class ScreenMatchingTest(unittest.TestCase):
                         self.assertEqual({number}, {question for question, _ in found})
                         checked += 1
         self.assertGreater(checked, 0)
+
+    def test_forms_that_differ_only_in_their_picture_are_told_apart_by_it(self) -> None:
+        def form(art: str, description: str = "L’image du mot à trouver.") -> dict[str, Any]:
+            return {
+                "prompt": "Quelle lettre ?",
+                "visualRows": [],
+                "choices": ["b", "d", "p"],
+                "answer": "b",
+                "picture": {"art": art, "description": description},
+            }
+
+        def pictures(*forms: dict[str, Any]) -> list[str]:
+            game = {"type": "tap-to-choose", "questions": [{**forms[0], "variations": forms[1:]}]}
+            return told_apart_by_picture(game, [(1, index) for index in range(len(forms))])
+
+        self.assertEqual(["x/a", "x/b"], pictures(form("x/a"), form("x/b")))
+        self.assertEqual([], pictures(form("x/a")))
+        self.assertEqual([], pictures(form("x/a"), form("x/a")))
+        self.assertEqual([], pictures(form("x/a"), form("x/b", "Une balle.")))
+        self.assertEqual([], pictures(form("x/a"), {**form("x/b"), "choices": ["b", "d", "t"]}))
 
     def test_choices_are_silent_on_purpose_only_all_together(self) -> None:
         game = choice_game()

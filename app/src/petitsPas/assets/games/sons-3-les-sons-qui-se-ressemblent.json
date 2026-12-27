@@ -1,0 +1,944 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "sons-3-les-sons-qui-se-ressemblent",
+  "revision": 1,
+  "year": "P1",
+  "type": "tap-to-choose",
+  "title": "Les sons 3 : les sons qui se ressemblent",
+  "objective": "Distinguer les sons et les lettres qui se ressemblent.",
+  "instructions": "Écoute ou lis la question. S’il y a une image, dis tout bas son nom. Touche la bonne réponse.",
+  "workedExample": "Exemple : « bol ». Dis le mot sans te presser. Au début, il y a la lettre b.",
+  "completionMessage": "Bravo, tu as écouté des sons qui se ressemblent.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 11,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["sounds-letters"]
+    }
+  ],
+  "story": {
+    "intro": "L’escargot entend deux sons qui se ressemblent. Écoute bien avec lui.",
+    "ending": "Tu as écouté des sons avec l’escargot. Tu as regardé chaque lettre."
+  },
+  "questions": [
+    {
+      "prompt": "Dis le mot de l’image. Quelle lettre est au début ?",
+      "visualRows": [],
+      "choices": ["b", "d", "p"],
+      "answer": "b",
+      "correctFeedback": "Oui, « banane » commence par la lettre b.",
+      "retryFeedback": "Dis le mot sans te presser. Commence-t-il comme « bol », « dos » ou « papa » ?",
+      "picture": {
+        "art": "games/pl-banane-1",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Dis le mot de l’image. Quelle lettre est au début ?",
+          "visualRows": [],
+          "choices": ["b", "d", "p"],
+          "answer": "d",
+          "correctFeedback": "Oui, le mot « dé » commence par la lettre d.",
+          "retryFeedback": "Dis le mot sans te presser. Commence-t-il comme « bol », « dos » ou « papa » ?",
+          "picture": {
+            "art": "games/sl-de",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-740a66dfe2"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-fdc3a5ff4e"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-25deb35d10"
+            }
+          }
+        },
+        {
+          "prompt": "Dis le mot de l’image. Quelle lettre est au début ?",
+          "visualRows": [],
+          "choices": ["p", "b", "d"],
+          "answer": "p",
+          "correctFeedback": "Oui, « pomme » commence par la lettre p.",
+          "retryFeedback": "Dis le mot sans te presser. Commence-t-il comme « bol », « dos » ou « papa » ?",
+          "picture": {
+            "art": "games/pl-pomme-1",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-740a66dfe2"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-d54ff727ed"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-25deb35d10"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-740a66dfe2"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-727e9c987d"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-25deb35d10"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot commence comme « balle » ?",
+      "visualRows": [],
+      "choices": ["dragon", "bouton", "pirate"],
+      "answer": "bouton",
+      "correctFeedback": "Oui, « bouton » commence comme « balle ».",
+      "retryFeedback": "Dis le mot « balle », puis chaque mot. Écoute bien le début.",
+      "variations": [
+        {
+          "prompt": "Quel mot commence comme « bus » ?",
+          "visualRows": [],
+          "choices": ["dinde", "peluche", "boite"],
+          "answer": "boite",
+          "correctFeedback": "Oui, « boite » commence comme « bus ».",
+          "retryFeedback": "Dis le mot « bus », puis chaque mot. Écoute bien le début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-124f0085f7"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-3204219150"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-e6e01a863c"
+            },
+            "choice-1": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-1a9449bb4c"
+            },
+            "choice-2": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-c2aaedfbf4"
+            },
+            "choice-3": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-ebe7fbf453"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot commence comme « bébé » ?",
+          "visualRows": [],
+          "choices": ["dessin", "bougie", "panier"],
+          "answer": "bougie",
+          "correctFeedback": "Oui, « bougie » commence comme « bébé ».",
+          "retryFeedback": "Dis le mot « bébé », puis chaque mot. Écoute bien le début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-4d7ef66450"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-5f885d3c22"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-1aa8aac009"
+            },
+            "choice-1": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-4098b29241"
+            },
+            "choice-2": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-66a2e619b2"
+            },
+            "choice-3": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-edfbc24a60"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-67524b27cb"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-750a53eb55"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-6e4c9d22a9"
+        },
+        "choice-1": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-a9c43be948"
+        },
+        "choice-2": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-adc0e57fd3"
+        },
+        "choice-3": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-03bdd14ef8"
+        }
+      }
+    },
+    {
+      "prompt": "Il manque la première lettre du mot de l’image. Laquelle faut-il mettre ?",
+      "visualRows": ["_allon"],
+      "choices": ["d", "p", "b"],
+      "answer": "b",
+      "correctFeedback": "Oui, « ballon » commence par la lettre b.",
+      "retryFeedback": "La lettre b : un bâton qui monte, puis un rond. La lettre d : un rond, puis un bâton qui monte.",
+      "picture": {
+        "art": "games/cj-ballon",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Il manque la première lettre du mot de l’image. Laquelle faut-il mettre ?",
+          "visualRows": ["_ragon"],
+          "choices": ["d", "b", "p"],
+          "answer": "d",
+          "correctFeedback": "Oui, « dragon » commence par la lettre d.",
+          "retryFeedback": "La lettre b : un bâton qui monte, puis un rond. La lettre d : un rond, puis un bâton qui monte.",
+          "picture": {
+            "art": "games/sl-dragon",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-799652b60c"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-c1ee71d46e"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-7e16fdcf0e"
+            }
+          }
+        },
+        {
+          "prompt": "Il manque la première lettre du mot de l’image. Laquelle faut-il mettre ?",
+          "visualRows": ["_ent"],
+          "choices": ["b", "p", "d"],
+          "answer": "d",
+          "correctFeedback": "Oui, « dent » commence par la lettre d.",
+          "retryFeedback": "La lettre b : un bâton qui monte, puis un rond. La lettre d : un rond, puis un bâton qui monte.",
+          "picture": {
+            "art": "games/sl-dent",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-799652b60c"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-e229208ca0"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-7e16fdcf0e"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-799652b60c"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-1f5da84155"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-7e16fdcf0e"
+        }
+      }
+    },
+    {
+      "prompt": "Dis le mot de l’image. Quel est son premier morceau ?",
+      "visualRows": [],
+      "choices": ["da", "ba", "pa"],
+      "answer": "ba",
+      "correctFeedback": "Oui, « balai » commence par « ba ».",
+      "retryFeedback": "Dis tout le mot, sans te presser. Arrête-toi après le premier morceau.",
+      "picture": {
+        "art": "games/sl-balai",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Dis le mot de l’image. Quel est son premier morceau ?",
+          "visualRows": [],
+          "choices": ["di", "pi", "bi"],
+          "answer": "bi",
+          "correctFeedback": "Oui, « biberon » commence par « bi ».",
+          "retryFeedback": "Dis tout le mot, sans te presser. Arrête-toi après le premier morceau.",
+          "picture": {
+            "art": "games/sl-biberon",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-aa0117f135"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-754a969998"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-1941ff7efe"
+            }
+          }
+        },
+        {
+          "prompt": "Dis le mot de l’image. Quel est son premier morceau ?",
+          "visualRows": [],
+          "choices": ["di", "bi", "pi"],
+          "answer": "di",
+          "correctFeedback": "Oui, « dinosaure » commence par « di ».",
+          "retryFeedback": "Dis tout le mot, sans te presser. Arrête-toi après le premier morceau.",
+          "picture": {
+            "art": "games/sl-dinosaure",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-aa0117f135"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-08f652b74b"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-1941ff7efe"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-aa0117f135"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-1c2c8c395d"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-1941ff7efe"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot commence comme « porte » ?",
+      "visualRows": [],
+      "choices": ["puzzle", "balcon", "tigre"],
+      "answer": "puzzle",
+      "correctFeedback": "Oui, « puzzle » commence comme « porte ».",
+      "retryFeedback": "Dis le mot « porte », puis chaque mot. Écoute bien le début.",
+      "variations": [
+        {
+          "prompt": "Quel mot commence comme « pomme » ?",
+          "visualRows": [],
+          "choices": ["tulipe", "bureau", "pinceau"],
+          "answer": "pinceau",
+          "correctFeedback": "Oui, « pinceau » commence comme « pomme ».",
+          "retryFeedback": "Dis le mot « pomme », puis chaque mot. Écoute bien le début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-0d844495e2"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-e29906bcae"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-1861ab2a03"
+            },
+            "choice-1": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-d90255fdc2"
+            },
+            "choice-2": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-210760fba8"
+            },
+            "choice-3": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-5cacafb47e"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot commence comme « papa » ?",
+          "visualRows": [],
+          "choices": ["tambour", "poupée", "bonnet"],
+          "answer": "poupée",
+          "correctFeedback": "Oui, « poupée » commence comme « papa ».",
+          "retryFeedback": "Dis le mot « papa », puis chaque mot. Écoute bien le début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-01909e6d04"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-32ef9b7824"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-98ff95d795"
+            },
+            "choice-1": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-723b9f0a3f"
+            },
+            "choice-2": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-0674ef28cc"
+            },
+            "choice-3": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-d6dcaeadc1"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-f18dccd0ef"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-e82424932e"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-dd81eecd79"
+        },
+        "choice-1": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-d4fba09b85"
+        },
+        "choice-2": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-926985d3cf"
+        },
+        "choice-3": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-ca9e651763"
+        }
+      }
+    },
+    {
+      "prompt": "Par quelle lettre commence le mot de l’image ?",
+      "visualRows": [],
+      "choices": ["v", "b", "f"],
+      "answer": "f",
+      "correctFeedback": "Oui, « fleur » commence par la lettre f.",
+      "retryFeedback": "Dis le mot sans te presser. Commence-t-il comme « fée », « vase » ou « bol » ?",
+      "picture": {
+        "art": "games/pl-fleur-1",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Par quelle lettre commence le mot de l’image ?",
+          "visualRows": [],
+          "choices": ["f", "v", "b"],
+          "answer": "v",
+          "correctFeedback": "Oui, « vélo » commence par la lettre v.",
+          "retryFeedback": "Dis le mot sans te presser. Commence-t-il comme « fée », « vase » ou « bol » ?",
+          "picture": {
+            "art": "games/pl-velo-1",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-fbf8cbc4f6"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-4fce740826"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-03c7ae3b8d"
+            }
+          }
+        },
+        {
+          "prompt": "Par quelle lettre commence le mot de l’image ?",
+          "visualRows": [],
+          "choices": ["f", "v", "b"],
+          "answer": "b",
+          "correctFeedback": "Oui, « bus » commence par la lettre b.",
+          "retryFeedback": "Dis le mot sans te presser. Commence-t-il comme « fée », « vase » ou « bol » ?",
+          "picture": {
+            "art": "games/sl-bus",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-fbf8cbc4f6"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-87d1237293"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-03c7ae3b8d"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-fbf8cbc4f6"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-356465cd53"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-03c7ae3b8d"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot commence comme « vache » ?",
+      "visualRows": [],
+      "choices": ["volcan", "farine", "bisou"],
+      "answer": "volcan",
+      "correctFeedback": "Oui, « volcan » commence comme « vache ».",
+      "retryFeedback": "Dis le mot « vache », puis chaque mot. Écoute bien le début.",
+      "variations": [
+        {
+          "prompt": "Quel mot commence comme « voiture » ?",
+          "visualRows": [],
+          "choices": ["voleur", "fourmi", "baleine"],
+          "answer": "voleur",
+          "correctFeedback": "Oui, « voleur » commence comme « voiture ».",
+          "retryFeedback": "Dis le mot « voiture », puis chaque mot. Écoute bien le début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-ff53c172f5"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-85e20b1052"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-c19eda0563"
+            },
+            "choice-1": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-60dc342425"
+            },
+            "choice-2": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-968f184d4c"
+            },
+            "choice-3": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-264f995be3"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot commence comme « vent » ?",
+          "visualRows": [],
+          "choices": ["fenêtre", "violon", "bouchon"],
+          "answer": "violon",
+          "correctFeedback": "Oui, « violon » commence comme « vent ».",
+          "retryFeedback": "Dis le mot « vent », puis chaque mot. Écoute bien le début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-a7aafb3893"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-112b248ce8"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-be861e99d0"
+            },
+            "choice-1": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-99ea6cdc47"
+            },
+            "choice-2": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-320e8e0a03"
+            },
+            "choice-3": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-172d7515bb"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-864deb9101"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-6062724151"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-83dade147d"
+        },
+        "choice-1": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-bac2988069"
+        },
+        "choice-2": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-192503e6fa"
+        },
+        "choice-3": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-dfb2b4b12b"
+        }
+      }
+    },
+    {
+      "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+      "visualRows": [],
+      "choices": ["bain", "pain", "main"],
+      "answer": "pain",
+      "correctFeedback": "Oui, tu as lu le mot « pain ».",
+      "retryFeedback": "Regarde bien chaque lettre. Puis dis le mot.",
+      "picture": {
+        "art": "games/sl-pain",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+          "visualRows": [],
+          "choices": ["poire", "boire", "noire"],
+          "answer": "poire",
+          "correctFeedback": "Oui, tu as lu le mot « poire ».",
+          "retryFeedback": "Regarde bien chaque lettre. Puis dis le mot.",
+          "picture": {
+            "art": "games/sl-poire",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-49f91b23dc"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-45feb4e0e0"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-e7929adc9c"
+            }
+          }
+        },
+        {
+          "prompt": "Lis les trois mots. Lequel va avec l’image ?",
+          "visualRows": [],
+          "choices": ["dalle", "salle", "balle"],
+          "answer": "balle",
+          "correctFeedback": "Oui, tu as lu le mot « balle ».",
+          "retryFeedback": "Regarde bien chaque lettre. Puis dis le mot.",
+          "picture": {
+            "art": "games/pl-balle-1",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-49f91b23dc"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-e8ffd48c56"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-e7929adc9c"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-49f91b23dc"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-0167e33172"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-e7929adc9c"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle lettre est au début du mot de l’image ?",
+      "visualRows": [],
+      "choices": ["d", "p", "t"],
+      "answer": "t",
+      "correctFeedback": "Oui, « tortue » commence par la lettre t.",
+      "retryFeedback": "Dis le mot sans te presser. Commence-t-il comme « taupe », « dos » ou « papa » ?",
+      "picture": {
+        "art": "games/pl-tortue-1",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Quelle lettre est au début du mot de l’image ?",
+          "visualRows": [],
+          "choices": ["t", "d", "p"],
+          "answer": "p",
+          "correctFeedback": "Oui, « poisson » commence par la lettre p.",
+          "retryFeedback": "Dis le mot sans te presser. Commence-t-il comme « taupe », « dos » ou « papa » ?",
+          "picture": {
+            "art": "games/pl-poisson-1",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-2b3ba79a08"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-2812079230"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-3ae1fd28ba"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle lettre est au début du mot de l’image ?",
+          "visualRows": [],
+          "choices": ["d", "t", "p"],
+          "answer": "d",
+          "correctFeedback": "Oui, « dauphin » commence par la lettre d.",
+          "retryFeedback": "Dis le mot sans te presser. Commence-t-il comme « taupe », « dos » ou « papa » ?",
+          "picture": {
+            "art": "games/sl-dauphin",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-2b3ba79a08"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-83414785e0"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-3ae1fd28ba"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-2b3ba79a08"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-2a0199e3ad"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-3ae1fd28ba"
+        }
+      }
+    },
+    {
+      "prompt": "Quel mot commence comme « tasse » ?",
+      "visualRows": [],
+      "choices": ["toupie", "docteur", "pompier"],
+      "answer": "toupie",
+      "correctFeedback": "Oui, « toupie » commence comme « tasse ».",
+      "retryFeedback": "Dis le mot « tasse », puis chaque mot. Écoute bien le début.",
+      "variations": [
+        {
+          "prompt": "Quel mot commence comme « table » ?",
+          "visualRows": [],
+          "choices": ["danseur", "tunnel", "piscine"],
+          "answer": "tunnel",
+          "correctFeedback": "Oui, « tunnel » commence comme « table ».",
+          "retryFeedback": "Dis le mot « table », puis chaque mot. Écoute bien le début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-d9cae2c088"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-4e4c72a489"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-009346c4b7"
+            },
+            "choice-1": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-ffe1fc462d"
+            },
+            "choice-2": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-94a35fdc30"
+            },
+            "choice-3": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-1bb4d1708b"
+            }
+          }
+        },
+        {
+          "prompt": "Quel mot commence comme « tapis » ?",
+          "visualRows": [],
+          "choices": ["drapeau", "tomate", "pingouin"],
+          "answer": "tomate",
+          "correctFeedback": "Oui, « tomate » commence comme « tapis ».",
+          "retryFeedback": "Dis le mot « tapis », puis chaque mot. Écoute bien le début.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-5796239680"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-76d4f6aba5"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-996b725845"
+            },
+            "choice-1": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-27b86c4e69"
+            },
+            "choice-2": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-cea7055211"
+            },
+            "choice-3": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-84168ccccd"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-6265bb29f0"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-f0049967d1"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-99330394c1"
+        },
+        "choice-1": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-34970e4c9d"
+        },
+        "choice-2": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-b3f86b52e6"
+        },
+        "choice-3": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-03cee061ed"
+        }
+      }
+    },
+    {
+      "prompt": "Il manque une lettre au milieu du mot. Laquelle faut-il mettre ?",
+      "visualRows": ["ro_ot"],
+      "choices": ["d", "p", "b"],
+      "answer": "b",
+      "correctFeedback": "Oui, dans « robot », il y a la lettre b.",
+      "retryFeedback": "Dis tout le mot sans te presser. Écoute bien le milieu.",
+      "picture": {
+        "art": "games/sl-robot",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Il manque une lettre au milieu du mot. Laquelle faut-il mettre ?",
+          "visualRows": ["sa_on"],
+          "choices": ["v", "f", "b"],
+          "answer": "v",
+          "correctFeedback": "Oui, dans « savon », il y a la lettre v.",
+          "retryFeedback": "Dis tout le mot sans te presser. Écoute bien le milieu.",
+          "picture": {
+            "art": "games/sl-savon",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-8bb28f7243"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-73adb578cc"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-e84216f257"
+            }
+          }
+        },
+        {
+          "prompt": "Il manque une lettre au milieu du mot. Laquelle faut-il mettre ?",
+          "visualRows": ["la_in"],
+          "choices": ["b", "p", "d"],
+          "answer": "p",
+          "correctFeedback": "Oui, dans « lapin », il y a la lettre p.",
+          "retryFeedback": "Dis tout le mot sans te presser. Écoute bien le milieu.",
+          "picture": {
+            "art": "games/pl-lapin-1",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-8bb28f7243"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-39c6d40e1d"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-e84216f257"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-8bb28f7243"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-d41376c8d7"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-e84216f257"
+        }
+      }
+    },
+    {
+      "prompt": "Lis les trois mots jusqu’au bout. Lequel va avec l’image ?",
+      "visualRows": [],
+      "choices": ["bâche", "vache", "fâche"],
+      "answer": "vache",
+      "correctFeedback": "Oui, tu as lu le mot « vache ».",
+      "retryFeedback": "Regarde chaque lettre, du début jusqu’à la fin.",
+      "picture": {
+        "art": "games/pl-vache-1",
+        "description": "L’image du mot à trouver."
+      },
+      "variations": [
+        {
+          "prompt": "Lis les trois mots jusqu’au bout. Lequel va avec l’image ?",
+          "visualRows": [],
+          "choices": ["douche", "touche", "mouche"],
+          "answer": "douche",
+          "correctFeedback": "Oui, tu as lu le mot « douche ».",
+          "retryFeedback": "Regarde chaque lettre, du début jusqu’à la fin.",
+          "picture": {
+            "art": "games/sl-douche",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-107a6a8f65"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-9e92bb605e"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-51f9eda537"
+            }
+          }
+        },
+        {
+          "prompt": "Lis les trois mots jusqu’au bout. Lequel va avec l’image ?",
+          "visualRows": [],
+          "choices": ["balise", "falaise", "valise"],
+          "answer": "valise",
+          "correctFeedback": "Oui, tu as lu le mot « valise ».",
+          "retryFeedback": "Regarde chaque lettre, du début jusqu’à la fin.",
+          "picture": {
+            "art": "games/sl-valise",
+            "description": "L’image du mot à trouver."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-107a6a8f65"
+            },
+            "correctFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-9f03a877f8"
+            },
+            "retryFeedback": {
+              "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-51f9eda537"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-107a6a8f65"
+        },
+        "correctFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-3bd41df47f"
+        },
+        "retryFeedback": {
+          "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-51f9eda537"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-sons-3-les-sons-qui-se-ressemblent-clip-9636bdc4c0"
+    }
+  }
+}
