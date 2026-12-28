@@ -19,6 +19,14 @@ The Mac's disk is small, and many sessions share it. Finish every task by cleani
 
 Call the `testing` skill before you test, verify or check any change, whatever skill or prompt started the task.
 
+### Delivery settings
+
+Read [delivery settings](docs/agents/delivery.md) with `pickup-issue`, `harden`, `human-replacement` or `create-game`: who approves, what to ask first, labels, cost log and cleanup.
+
+### Shared skills
+
+The skills in `skills-lock.json` are copies from `hershalpandya/skills`. Change them there, never here, then run `npx skills update --source hershalpandya/skills -p -y`. List a new skill of this repo's own in `.prettierignore`.
+
 ### Issue tracker
 
 Read [issue tracker operations](docs/agents/issue-tracker.md) when reading, publishing or updating GitHub issues.

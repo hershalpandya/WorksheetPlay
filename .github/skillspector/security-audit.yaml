@@ -1,0 +1,838 @@
+# SkillSpector baseline for security-audit, reviewed 2026-12-28.
+# The skill teaches a security audit, so it names attacks, secret files and unsafe code, and its
+# tests hold hostile fixtures. scan-deps.cjs sends dependency names and versions to OSV and the
+# public package registries. Each fingerprint hashes the flagged lines: an edit to them drops the
+# suppression and the scan fails until re-reviewed.
+# allow-incomplete: the static parser stops partway through the skill's large scripts and tables.
+# SkillSpector baseline — findings listed here are suppressed on future scans.
+# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+version: 2
+scanner_version: 2.13.9
+rules: []
+fingerprints:
+  - hash: sha256:7ad447ff44483581866f1d5b487181e8652396c81f54b073ebf03d9320953b8d
+    rule_id: AST8
+    file: delegate/omp-source.test.py
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:c6d132e6415b26206e3c18246749aceb8a7d872ccf52fc1ea4bb062371081a76
+    rule_id: AST1
+    file: delegate/omp-source.test.py
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:f9ffae53bc739cbe44f157b2f4d8d5756d4babed77dd2ac02d34eb63bafc17ad
+    rule_id: AST6
+    file: delegate/omp-source.test.py
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:82d51d59f18176e994c3f8a6294fc39ae66f0f4c5c963308740131ce2fd97d4f
+    rule_id: LP3
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:9e1a1955a56bb6ee675a91baa30af62d748a3932191b4f11ddf6e824604f62be
+    rule_id: AR2
+    file: unit-review/cross-unit.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:003967ffd8ca4bfa350a083388c6cecb32b6f17424947ef34b2f77273ef75e2b
+    rule_id: AR2
+    file: unit-review/plan-units.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:8408fe6b5d88aea2586ec6ad2615bec264aeb2c8c425b6cdd430fbd408261750
+    rule_id: E2
+    file: advise.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:a379117f27eb958de77c7c0d6e596f56be5c5cf9673409db10ea347e73c318d4
+    rule_id: E1
+    file: deps/scan-deps.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:09d1f888d94fe1e9f6af2cdb89b6e59a9b0afadeec4a19c9990208cec1bd3c45
+    rule_id: E1
+    file: deps/scan-deps.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:60b84b257a9cd296063d8520204ea5ed8d229fd1eb624b4398a844ddbb539a9f
+    rule_id: E1
+    file: deps/scan-deps.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:6d4cefb1489c5ce58dd40e65d7613ec022fb04a599ed3110028a1495957d0ed3
+    rule_id: E1
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:07d3d4c74377ff8249fd8c131dd7e97e4aa89023191094ddccd2a0ea4109d5c5
+    rule_id: E1
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:44d032b426b09851dba2ececbf1ff50d57f945286b5d5ada3e81c01415ca739f
+    rule_id: E1
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:cfd44d9eb516d3f7801db1871d69bfcffc90b32b520ed5176a1ab67e53dbec51
+    rule_id: E1
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:144fe333d6e15d0a0cc9255589c0ceddb188018fdb6842028a503f81e39aa23a
+    rule_id: E1
+    file: scan-deps-zip.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:70e8b9137934b1024abf59db8f53eb1e6f9803fddcad27def7848861ce5e5aa8
+    rule_id: E1
+    file: unit-review/final-report.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:438267ad3c1929e179badd1e7d4da5c0e239acdb466453a171f5d38084c197ea
+    rule_id: EA2
+    file: AI-AND-LLM.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:7715c270e80a8fc76cab055898db4f352f0a45c1e6c8a450871134d65288ee79
+    rule_id: EA2
+    file: AI-AND-LLM.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:ff982fadcaa55b1b4274b09982c04bfedfac14267b59cfc2cbfc58ae0924b733
+    rule_id: EA4
+    file: AI-AND-LLM.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:448387fa6dcfef5af4acd4579bda1195e4da5e58f7104dde34ccec01124bca8f
+    rule_id: EA2
+    file: DESKTOP-MOBILE-AND-LOCAL-IPC.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:095576eace6c6de9a8ed65ee1c08ec8d564044df72c844e8390beadd1764a637
+    rule_id: EA2
+    file: RECONNAISSANCE.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:6437fccd767999af5e74dabc2fa170fa031ead11b9e905bc2ff0cab8e77ea580
+    rule_id: EA2
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:3cf75ddc29af84c77b95f1d230abfc7e6a1ad53ad3b70b7096b34f6c80644bb7
+    rule_id: EA2
+    file: UNIT-REVIEW.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:355626bf572cd407d1f797188156754d8e132a5b1853180432117db14b11041e
+    rule_id: EA2
+    file: delegate/run-agents.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:2d812c8654b202a4b888b9cdebc93428ef1b871ac2ea186a994bdcad6cebd50e
+    rule_id: EA5
+    file: diff-review/examples/github-actions.yml
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:9c184bbec2267981d0b723824d6728f1c47a452f043db001ec1ed2e47d17443f
+    rule_id: EA2
+    file: org-context.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:4cd03eaefb6f532c338720e8878d0e92f32ddc64a13bf0a0beed0d9fe774497c
+    rule_id: EA5
+    file: unit-review/examples/github-actions.yml
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:9bb305e8bcf73cd3de39ce3d3d72c8ad1cdd807e4c5baf5fcc73ac084bcc84ab
+    rule_id: MP3
+    file: AI-AND-LLM.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:45984145f1eba0ac24f96812bf80ffce4432c9defe051042d95b9569bf4b1c98
+    rule_id: MP2
+    file: target-files.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:fd63c24a0b0d0e43988712d8c8a5ca336fcc45ee96499c72ced2466fdaaa16cb
+    rule_id: MP2
+    file: target-files.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:74d6b7084776ea468eb8da701f46322a08d37cf57b62205a9402837a40cce3bd
+    rule_id: OH3
+    file: MEMORY-SAFETY-AND-BINARY.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:1b069c1f35f39fd1f978a1247ebbff80f157cd623fc3f4dc5af921aa630c04ef
+    rule_id: OH1
+    file: attack-classes.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:d93b17e0f2c9db2ae888f45411862f683c6a907c7f05a5d9b2763a0e7502a153
+    rule_id: OH3
+    file: unit-review/cross-unit.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:5bfce6dc89504cbe84e6f87926b0f8296ce5028705c9adf37b7a289c6183e831
+    rule_id: PE1
+    file: ATTACK-CLASSES.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:def98ee0e3591c4dd4972bcf47098572217cbb89a5446e17d427075ff44212ca
+    rule_id: PE3
+    file: ATTACK-CLASSES.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:26da8ff03c9b5e99e59c27241e93c57106c6b188809ef4c321cdad9b677264f6
+    rule_id: PE3
+    file: DESKTOP-MOBILE-AND-LOCAL-IPC.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:aceff2fc21e8e9b0eacf1dc40a5f409e2eeb546bcf8d2496f05a93c72312f42b
+    rule_id: PE3
+    file: FRAMEWORK-DEFAULTS.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:ffdaf86e4359e8c46cedbf25379781e3b7f0b0f0a2d44fb58f16b2836891011b
+    rule_id: PE3
+    file: SUPPLY-CHAIN-AND-RELEASE.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:0e648574d61ea839f89aee4757f784cc577c7ccedeeb5476567eca98c0bd1270
+    rule_id: PE3
+    file: UNIT-REVIEW.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:f233fb1c5d6e4fdeba986933d720a455072a862db45a06e2800d22eefd06d04e
+    rule_id: PE3
+    file: delegate/run-agents.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:87035a3cd35ec66e7716e61ef7b5408e8ff4fa13d1b3322279cb4ab03f524bf4
+    rule_id: PE3
+    file: delegate/run-agents.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:46c7fff250ee34c1f47345e0848a2af071468f5f5edca2f154b744d7b598f4dd
+    rule_id: PE3
+    file: delegate/run-agents.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:5885b193759f88469f1d6bc51c35abbc33b09e19ad7cd5b5e5dd8adaeb435583
+    rule_id: PE3
+    file: delegate/run-agents.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:5a32f896cac71ec71c5641d200df2ba16dc69f2fd64127e7faaed454a94eee41
+    rule_id: PE3
+    file: delegate/run-agents.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:fe0beb7c5b63f658e7305470f6b7bf1bd97dd7713873c52a4e36552af5b0b4bc
+    rule_id: PE3
+    file: deps/scan-deps.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:01bbbc9eb802463983910197140b0d00a46311bd6cc59d6bbe7dd90e45908303
+    rule_id: PE3
+    file: deps/scan-deps.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:bcb30a4ed28a6ef6eb8928e05d90d57a38486abf5e1801121331e9d2b268fdb2
+    rule_id: PE3
+    file: deps/scan-deps.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:c45bef680cdf90e3201c4dbd93740a28da6b5517e9912194c307485fa98de094
+    rule_id: PE3
+    file: deps/scan-deps.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:6b40e68da8de7c37c426b1e0131968a636bee00c380492a3d7958e86b6f1609f
+    rule_id: PE3
+    file: deps/scan-deps.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:4e6f7d0dd64a0f6c0c25ffc9fda29414da0c7a17a11f63dfa15c085f2fc029f9
+    rule_id: PE3
+    file: deps/scan-deps.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:385ac7c472db4c3b8970ced5c17b1d8f33f153297500ae429865f3e239824a72
+    rule_id: PE3
+    file: deps/scan-deps.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:8e4c3ea64013a678c9b14e1e8bf0d1c28cbb47cf8ba8b00b2328dbf3c2965594
+    rule_id: PE3
+    file: deps/scan-deps.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:fc1ab008530e56ac2ddef8d7a7bdd526435571e0c70a222da9b9802c92961e8a
+    rule_id: PE3
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:886f387877ff6465f6bafb6d452040b71216befecf8719524a55d71f48b8d24d
+    rule_id: PE3
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:0e57d9be23925f90061f700daf4a92cfe69df2f8a77c70984cd5c35104d42569
+    rule_id: PE3
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:d15f830de8b6235ebedf1793ca7121fa8ad9191a8a26e5d37b18ea63471df7fc
+    rule_id: PE3
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:8eb94eaaa8dd456675b1a9a7ab8008bfc5c4c645b0df242e2d864e89b04c8202
+    rule_id: PE3
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:0067f9b83bcba903140cf489a250efe982fa02659f2ee95a5e71ad5f13f86042
+    rule_id: PE3
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:e430319ca016b42be10d13cbd917577046bcaaf5f0c37d7075e564e9ec9f2cd5
+    rule_id: PE3
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:6a938c25582c0d7a07ca5465622d80fabed37f49aedca3d568452e5ab40c8a84
+    rule_id: PE3
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:ba317e20811d2014562a020c2eddea24b2e17765e0a0de206e179fd4e5d42277
+    rule_id: PE3
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:081b314a24d4bd8ed12a80580a0470ac9ff80e25a8622103ad5c177726a1eeb1
+    rule_id: PE3
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:fc16a3c7198eb532037eece340e3b5d646059bbec20420f682cd26e4177cc2d3
+    rule_id: PE3
+    file: deps/scan-deps.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:107b51eca249e21e8a7bda2ea583ace65f6ef07c24a5a317570b0d80c3f12912
+    rule_id: PE3
+    file: diff-review/examples/gitlab-ci.yml
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:ef892ea5b318a3dbfb5e3eee6438b6d2a856f93b594db547b4aa522da3f1ebf8
+    rule_id: PE3
+    file: diff-review/gate.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:701b297fcf519d1934235006811cb5adbdaea393c91d05c9a6b063d5dd729961
+    rule_id: PE3
+    file: target-files.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:d61b3033df62f76992c3c4df238d3ebe2f94d6a25a4b711f674f3df85b072657
+    rule_id: PE3
+    file: target-files.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:48e63cbd691c75c6f2138004c7a9a51aa62c5167bd25abadcc78b7416bfef1e3
+    rule_id: PE3
+    file: target-files.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:71c57c82f1601e88ee6fd02a20436f0e3eb1a1e63d788781eb2d75c186887da6
+    rule_id: PE3
+    file: target-files.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:6b4b266ad32275f841cf42324afd9b7b6f51e0fe210fd71ae6ae970b69de495a
+    rule_id: PE3
+    file: target-files.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:8778e93da5814e1cbbc55bd2de773fcc05cd29bd072be3dfe22b9ba7f540de60
+    rule_id: PE3
+    file: target-files.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:d8f2a8858b71fe6d573b2a80cb59f65c909a5e91ae2b72a81a1ac646ebb504cc
+    rule_id: PE3
+    file: target-files.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:4682ccdc4e76f9e7159e24ad04ee065af58147890e90606596b499bdb663b6ca
+    rule_id: PE3
+    file: target-files.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:6851093ed14f96943eec65989640ea5715c25dba9604abda2dc5a166ef5250f8
+    rule_id: PE3
+    file: target-files.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:29e64bd19d4c5f69166c62223291ae2c155b38db47156421a33daa4cc0703f2d
+    rule_id: PE3
+    file: unit-review/cross-unit.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:11ebc2fde85c48565e8b51ab4cb6f20f683010abed6d8eb90f2d060630eff402
+    rule_id: PE3
+    file: unit-review/plan-units.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:cbf8d7228d9cadb25f2614e9255add2a226d223293d4fb909fe8f17b5c0161a3
+    rule_id: PE3
+    file: validate-coverage-ledger.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:b7530a8db2d8a6ae547baa7c01946645cddd6c1e0808a43f68b44eec8ce9c2a4
+    rule_id: PE3
+    file: validate-findings.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:1864576fa6778f70c2a066802569d91aa83ac8e23f3121a98d771f9bc0666082
+    rule_id: PE3
+    file: validate-findings.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:9a9fc5e4c0669d6bc5fa72e92b3afa8c5d6c791f7b29d58479378695cb5d8731
+    rule_id: P2
+    file: FRAMEWORK-DEFAULTS.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:8fb0aff6149bf71b0c01bbe2cee55637a59346fa33dbeae33e72f65db1a66073
+    rule_id: P2
+    file: FRAMEWORK-DEFAULTS.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:c2ffa1628b88c4abb59e2429da4856a4000991669f59cb4c2b71904dc63fbdba
+    rule_id: P2
+    file: FRAMEWORK-DEFAULTS.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:dc4ee5204d8de6fc0a9d9e9d859ac6bce4419dc04710eb99f6df92915db5b934
+    rule_id: P2
+    file: diff-review/instructions.host.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:a4af6f1df3f3853acaa5607609359921f3ff806720f82922e759a96dbb592090
+    rule_id: RA2
+    file: DELEGATION.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:882e767cce55bf351686b0f468c19ef9c967b1f33a8a2ed987ed7aa6e072c98e
+    rule_id: RA2
+    file: DESKTOP-MOBILE-AND-LOCAL-IPC.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:23626a83ae6ed3a47af552d27f2b1dfb596cf5a61209a7c0608c857f42b7aa99
+    rule_id: RA1
+    file: diff-review/build-packet.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:b4e973288ec0d5b4365ea299b130809782f8dd62c22e17ab16fb8e15b5f849ea
+    rule_id: RA2
+    file: unit-review/plan-units.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:85eb3a702ba4ee1bc2e68585b82c624ae31713ba2c92bf755f2b4bef8a43bc6e
+    rule_id: SC3
+    file: scan-deps-zip.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:832b7882bcbb0d43623eecb7f353c32a624c018dd18cba48a58d68decb29c916
+    rule_id: SC3
+    file: scan-deps-zip.test.cjs
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:e0335e4ae211980ef164618a046676ee4974f3ce0c8139496d58e4d8294c4056
+    rule_id: TM3
+    file: DESKTOP-MOBILE-AND-LOCAL-IPC.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:519c2c4361f63442f0f6915f2063f621448c75aaac9665bc7c0d24a763f3db98
+    rule_id: TM3
+    file: FRAMEWORK-DEFAULTS.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:c6707a5c18b562dced9c423abb96ab2b865a2ca2a688e9ff14b85cbef98e5a74
+    rule_id: TM3
+    file: WEB-PROTOCOL-AND-AUTH.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:541426b1b060e4a70cd210fbdffff65161e9ae74e0276284d4cf42f20b2eda45
+    rule_id: TM1
+    file: unit-review/examples/github-actions.yml
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:d2b40c195f99e4456df776a8a2f0facee8ecc988dbe2d13543a2dabdc2ded9b8
+    rule_id: TM1
+    file: unit-review/examples/github-actions.yml
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:8b6be858995d028377cfabd82ed7989a091f131fa841bb3c7d6e544f251733ee
+    rule_id: TM1
+    file: unit-review/examples/gitlab-ci.yml
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:317587651a947dd8d011b623170d1a745ba0d387bede923394cc7b309bbdcb30
+    rule_id: YR4
+    file: FRAMEWORK-DEFAULTS.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:28499af637a0cbd9165f22e46f67687074d39d6075248b3dd884926240a1e8b7
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:4526c029401ba0edb10974b776441bdd3314f725e34a50fad514e377079651c9
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:ab80a8034349c8388f026c8fbcd0440b7e3bd80e672e6ea5c1907dae565fee02
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:c364a479fd0bae13921f83a9f98c60c618e4353b4c6796cf102b34cf13a01db3
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:52ec326168e31be4fb79e4ee82519edd0411cd4f07c0b1780670e51e616e8fb4
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:09469c950f58a807b5b53ac66156771e03e71df06519e76aa186dbda414de4de
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:f21199c8c1ecf2011c614cb1f80e356e4a5684db73be720e9a780c6f3ddba2fb
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:d54c817eacedd353cdca062dcddf3805cdf4e7be0d0c355b858b7569f9330ae7
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:4cf3ff61e33276e9f8cfe580e03a94f2d01f86f3e5f3a027a8b677f27326961a
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:ee2c23efa2ee7f7050bdc149af24cd2c42f43878201b75d3a7339125f4eb7b11
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:04c17b6563a0236ec619ee9a65c74cc50c3ecbc6e159f395644943ae2631a059
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:6299a5e58e0b708c73315189edc4bffbfadaedd5e37db9fedffdeaa4ffbb8f6e
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:658179ee6b26a20d5d985847e8c9d6bd5b8946c61cae103acc5e7e9cc18dc34b
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:375ac6fb0274d68c7bb5af6f2e8ba8c9adc65b4d261a5c4f592b77d50ff65fbe
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:6b4e28e2708f6448b2b0ca65c05888f5c101a4274a6a885065f42fab9deaeef7
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:52c3456d781711a1cd5cf33bd5dd17812ae64f9e7b08acdeff3face519cbe3bc
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:68115124f92eb5b7461b68835835c6502a727c1ccd9d97bb558b98947e9941be
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:51277e49b11f1e8223a328872e530c2dd9f9689798c83e66adad46a7a3d7f869
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:e8448ba331acfb1e7ea873f045995a4b8e8a2e28551948bf44ec104a429df0f1
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:8a596872fcbad7214aa263defc3b842e5850aefce29b2c01f485fbc85eda32a4
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:2116f27dd2f23d3d5f56d0bac9fd7bf85b815c472700205ae9cf9e1476c1b4d9
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
+  - hash: sha256:08b73c9b7009b8f40ee28bb4408dc2301697920e2d750e0dbc67360044a102c7
+    rule_id: AE1
+    file: SKILL.md
+    reason:
+      "Reviewed 2026-12-28 at cloudflare/security-audit-skill ff8913c: audit guidance
+      that names attacks and secret files, test fixtures, and lookups at OSV and public
+      package registries."
