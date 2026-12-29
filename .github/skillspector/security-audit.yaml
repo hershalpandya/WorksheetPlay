@@ -3,7 +3,8 @@
 # tests hold hostile fixtures. scan-deps.cjs sends dependency names and versions to OSV and the
 # public package registries. Each fingerprint hashes the flagged lines: an edit to them drops the
 # suppression and the scan fails until re-reviewed.
-# allow-incomplete: the static parser stops partway through the skill's large scripts and tables.
+# allow-incomplete: 41 of its 86 files are only partly inspected (52% coverage), mostly where the static
+# parser gives up on large scripts and tables. For those, the diff in review is the only check.
 # SkillSpector baseline — findings listed here are suppressed on future scans.
 # Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
 version: 2

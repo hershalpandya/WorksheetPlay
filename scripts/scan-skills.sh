@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Scan every agent skill in .agents/skills with NVIDIA SkillSpector's static analysis (no LLM).
 # A skill fails when its risk score is above 50 (DO NOT INSTALL) or its analysis is incomplete.
+# A skill with a baseline also fails on any finding the baseline does not accept, whatever the score.
 # Findings reviewed and accepted for a skill live in .github/skillspector/<skill>.yaml, made with
 # `skillspector baseline .agents/skills/<skill> --no-llm --reason "<why>" -o <that file>`; each
 # skill gets its own because SkillSpector can't apply a baseline to a recursive scan.
 # A baseline with a line `# allow-incomplete: <why>` also accepts files the scanner can only
-# partly parse. New findings in that skill still count.
+# partly parse.
 # Usage: scripts/scan-skills.sh [report-dir]. Needs `skillspector` and `jq` on PATH.
 set -u
 
@@ -18,7 +19,7 @@ scan() {
     skill=$(basename "$skill_dir")
     baseline=.github/skillspector/$skill.yaml
     args=(scan "$skill_dir" --no-llm --format json --output "$reports/$skill.json")
-    [[ -f $baseline ]] && args+=(--baseline "$baseline")
+    [[ -f $baseline ]] && args+=(--baseline "$baseline" --fail-on-findings)
     grep -qs '^# allow-incomplete: .' "$baseline" || args+=(--fail-on-incomplete)
     rm -f "$reports/$skill.json"
     skillspector "${args[@]}" > "$reports/$skill.log" 2>&1
@@ -30,6 +31,10 @@ skills=()
 for skill_dir in "$skills_dir"/*/; do
     [[ -f $skill_dir/SKILL.md ]] && skills+=("$skill_dir")
 done
+if [[ ${#skills[@]} == 0 ]]; then
+    echo "No skills found in $skills_dir/. Run this from the repository root." >&2
+    exit 2
+fi
 printf '%s\0' "${skills[@]}" | xargs -0 -n 1 -P "$(getconf _NPROCESSORS_ONLN)" bash -c 'scan "$1"' _
 
 failed=()
