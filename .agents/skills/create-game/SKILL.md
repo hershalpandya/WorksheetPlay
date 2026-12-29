@@ -40,7 +40,7 @@ media plan within the 2 USD Gemini cap for this game run.
 ## Orchestration
 
 You are the **orchestrator** for sections 2–6. Before dispatching the first subagent, read
-[Orchestration in pickup-issue](../pickup-issue/SKILL.md#orchestration) and follow
+[Delegate in orchestrate](../orchestrate/SKILL.md#3-delegate) and follow
 it: the models and effort for each tier, and how to delegate, escalate and assimilate. In a game run
 the tiers take:
 
@@ -251,7 +251,8 @@ and estimate the spend. Prefer free options and reuse approved assets. Cap total
    [after merging main](../../../docs/read-aloud.md#after-merging-main): resolve, `pull`, then `push`.
    Commit through the hook, and open the PR
    with the pr skill and the `enhancement` label, so new games appear under **New features & games**
-   in release notes. CI runs while you continue. Run code-review. When the PR adds only games, media
+   in release notes. CI runs while you continue. Run code-review, and give the Standards reviewer the
+   two extra files that [pickup-issue](../pickup-issue/SKILL.md#3-review-and-test) names. When the PR adds only games, media
    and catalogue entries, its Spec review is part of _Approve_ below: run the Standards review alone here.
 4. **Play each game once,** when no text, clip or finding is waiting for a change. Push the
    commit and play every game in full
@@ -303,7 +304,7 @@ the full two-seed `npm test` and `lint:android` to CI: beside an emulator they t
 the laptop. Test on the family tablet only if the parent asks. Main CI builds the signed
 family APK. Leave `v*` tags and tablet installation outside the run; see `docs/release-policy.md`.
 
-**Log the cost.** Before the merge, follow [Log the cost](../pickup-issue/SKILL.md#log-the-cost) and
+**Log the cost.** Before the merge, follow [Log the cost](../orchestrate/SKILL.md#4-finish) and
 add to the same comment the Gemini spend against the cap, by kind (pictures, recordings, checks), and
 the time spent on emulator play, recording and reviews. Post it on the issue the run came from, or on
 the PR when there is none. When pickup-issue started this run, one comment covers both.
@@ -324,7 +325,7 @@ clear win on one line. When nothing qualifies, say so and leave the skill as it 
 
 Merge when the reviews and CI are green and confirm the merge.
 
-**Clean up.** Follow [Clean up](../pickup-issue/SKILL.md#clean-up). In the private workspace, delete
+**Clean up.** Follow [Clean up](../orchestrate/SKILL.md#4-finish) and the repo's [cleanup settings](../../../docs/agents/delivery.md#cleanup). In the private workspace, delete
 only what this run made and can make again: superseded renders, preview builds and screenshots of
 earlier revisions. Keep the source reviews, revisions, answer keys, approval snapshots, approved
 clips with their transcripts, and the final playthrough's evidence.

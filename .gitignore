@@ -23,3 +23,6 @@ app/src/*/.recording-*.part
 
 # The screenshot tests draw into app/build/; git holds only screenshot-fingerprints.txt.
 app/src/test/screenshots/
+
+# Agent worktrees
+.claude/worktrees/

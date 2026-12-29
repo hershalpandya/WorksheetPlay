@@ -45,3 +45,11 @@ the files you distribute.
 
 Where the bundled game content comes from is recorded in
 [content provenance](content-provenance.md).
+
+## Agent skills
+
+The skills listed in `skills-lock.json` are development tools for agents and are not part of any app. They
+come from `hershalpandya/skills`. Those by Matt Pocock and Cloudflare are under the MIT License, and each
+folder under `.agents/skills/` holds its `LICENSE`. The test audit in `harden` is adapted from OpenClaw
+(MIT, `LICENSE-openclaw`). Matt Pocock's come from commit `558baad362af1352fb24c7998d758ba15ed8d581`, Cloudflare's from `ff8913ca900023b4b50b7d0db54fb9c321d7d29f`,
+and OpenClaw's was last compared at `2c02f45278be9921fa69f04e3e793952977fed0e`.
