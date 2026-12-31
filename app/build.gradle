@@ -269,7 +269,7 @@ android {
         buildConfigField 'boolean', 'PREVIEW', 'false'
         buildConfigField 'String', 'PRIVACY_POLICY_URL', groovy.json.JsonOutput.toJson(privacyPolicyUrl)
         manifestPlaceholders.appLabel = '@string/app_name'
-        minSdk 23
+        minSdk 24
         targetSdk 36
         def appVersion = providers.gradleProperty('appforkidsVersionCode').getOrElse('1').toInteger()
         def appVersionName = providers.gradleProperty('appforkidsVersionName')
@@ -397,7 +397,7 @@ android {
 }
 
 dependencies {
-    // 1.19.1 needs compileSdk 37; 1.20.0 drops API 23. See docs/adr/0002-androidx-core-insets.md before changing it.
+    // 1.19.1 needs compileSdk 37. See docs/adr/0002-androidx-core-insets.md before changing it.
     implementation 'androidx.core:core:1.19.1'
     if (playApp) {
         implementation 'com.google.android.play:asset-delivery:2.3.0'

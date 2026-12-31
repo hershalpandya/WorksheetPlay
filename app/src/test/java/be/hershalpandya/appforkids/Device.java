@@ -13,7 +13,7 @@ enum Device {
   // The Samsung tablet's measured maximum Screen zoom (#238): 360 dpi and 200% font. Games may
   // scroll here, but the selected card or word and the destinations stay in view.
   TABLET_MAX_ZOOM("tablet-max-zoom", "fr-w889dp-h533dp-land-360dpi", 2.0f),
-  // A common phone in portrait, because the app installs on any API 23+ device.
+  // A common phone in portrait, because the app installs on any API 24+ device.
   PHONE_100("phone-100", "fr-w360dp-h800dp-port-xxhdpi", 1.0f);
 
   /** Measured on the family tablet: a 24 dp status bar and a 48 dp three-button navigation bar. */
