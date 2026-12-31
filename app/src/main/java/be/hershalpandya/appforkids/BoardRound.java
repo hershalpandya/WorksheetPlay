@@ -23,10 +23,7 @@ final class BoardRound implements Round {
     RETRY
   }
 
-  /**
-   * The messages a tile shows, which games keep per pair or per item. A plain interface rather than
-   * java.util.function, which needs API 24 (the app supports 23).
-   */
+  /** The messages a tile shows, which games keep per pair or per item. */
   private interface Hints {
     /** The target that is the right answer for {@code tile}: a right-hand word or a basket. */
     int target(int tile);

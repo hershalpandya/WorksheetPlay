@@ -1,6 +1,6 @@
 # Android compatibility and the Petits Pas development cycle
 
-Keep the Java Views app. AndroidX is Google's open-source family of Android libraries. It ships compatibility implementations independently of the OS. Use a library when a feature needs one, check its minimum SDK against the app's API 23 floor, and test the behavior it introduces. A UI rewrite would still need evidence for Samsung keyboard placement, offline play, profile retention and signed upgrades. [AndroidX overview](https://developer.android.com/jetpack/androidx) · [AndroidX source](https://android.googlesource.com/platform/frameworks/support/) · [App configuration](../app/build.gradle)
+Keep the Java Views app. AndroidX is Google's open-source family of Android libraries. It ships compatibility implementations independently of the OS. Use a library when a feature needs one, check its minimum SDK against the app's API 24 floor, and test the behavior it introduces. A UI rewrite would still need evidence for Samsung keyboard placement, offline play, profile retention and signed upgrades. [AndroidX overview](https://developer.android.com/jetpack/androidx) · [AndroidX source](https://android.googlesource.com/platform/frameworks/support/) · [App configuration](../app/build.gradle)
 
 ## Where time went
 

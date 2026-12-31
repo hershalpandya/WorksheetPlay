@@ -238,10 +238,7 @@ final class GameScreens {
     return panes;
   }
 
-  /**
-   * Makes the button of choice {@code index}. A plain interface rather than java.util.function,
-   * which needs API 24 (the app supports 23).
-   */
+  /** Makes the button of choice {@code index}. */
   private interface ChoiceButton {
     Button make(int index);
   }

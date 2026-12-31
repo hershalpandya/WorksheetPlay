@@ -4,7 +4,7 @@ status: accepted
 
 # Keep Java Views and handle system bars with AndroidX Core
 
-Petits Pas stays a native Java Views app. AndroidX Core handles the system bars and window insets. Compose is not used. The app always draws behind the system bars, and each screen pads its content from `WindowInsetsCompat`. Android 6 to 16 then follow one code path, so the API 36 emulator in CI and the family's Android 12 tablet test the same behavior as the oldest supported devices. [Issue #49](https://github.com/hershalpandya/AppForKids/issues/49) · [Compatibility research](../android-compatibility-research.md)
+Petits Pas stays a native Java Views app. AndroidX Core handles the system bars and window insets. Compose is not used. The app always draws behind the system bars, and each screen pads its content from `WindowInsetsCompat`. Android 7 to 16 then follow one code path, so the API 36 emulator in CI and the family's Android 12 tablet test the same behavior as the oldest supported devices. [Issue #49](https://github.com/hershalpandya/AppForKids/issues/49) · [Compatibility research](../android-compatibility-research.md)
 
 ## Considered options
 
@@ -22,7 +22,7 @@ Compose would rewrite the screen that #35 is about to change and would touch pro
 
 - Build layouts with Views in `MainActivity`. Read insets only through `ViewCompat.setOnApplyWindowInsetsListener` and `WindowInsetsCompat.Type.systemBars() | displayCutout()`. Do not add `Build.VERSION` branches for the system bars.
 - When a screen splits into panes, for example filters beside a game grid, give each pane only the inset sides it touches.
-- Add another AndroidX library only when it removes a version branch or a workaround. Check its `minCompileSdk` and `minSdkVersion` in the AAR metadata against compileSdk 37 and API 23 first.
+- Add another AndroidX library only when it removes a version branch or a workaround. Check its `minCompileSdk` and `minSdkVersion` in the AAR metadata against compileSdk 37 and API 24 first.
 - Raising compileSdk past 37, which a newer AndroidX Core release may need, is a separate decision, made with the Google Play target-API requirement. Check a Dependabot update's `minCompileSdk` before merging it.
 
 ## When a device check is warranted
@@ -52,7 +52,7 @@ The full before/after comparison is recorded on [issue #49](https://github.com/h
 
 AndroidX Core 1.19 needs compileSdk 37, so compileSdk moved to 37 with it. targetSdk stays at 36: raising it opts the app in to new system behavior and is still decided with the Google Play target-API requirement.
 
-- **Why 1.19.1.** It is the newest release that supports Android 6 (API 23). 1.20.0 needs minSdk 24, so Dependabot ignores 1.20.0 and later until the maintainer decides to drop Android 6. The app still uses only `ViewCompat` and `WindowInsetsCompat`, and the inset code did not change.
+- **Why 1.19.1.** It was adopted while minSdk was 23 (1.20.0 needs minSdk 24). `minSdk` has since moved to 24 for Google Play automatic protection, and the Dependabot ignore for `androidx.core:core >= 1.20.0` was removed so Dependabot can propose the upgrade separately. The app still uses only `ViewCompat` and `WindowInsetsCompat`, and the inset code did not change.
 - **Cost.** Every build machine needs the `platforms;android-37.0` SDK package. Build tools stay at 36.0.0.
 - **Rollback.** Revert the version line to 1.17.0. compileSdk 37 can stay, because 1.17.0 compiles against it.
 

@@ -87,7 +87,7 @@ public final class ReadAloudPlayerTest {
   public void requestsAndAbandonsLegacyAudioFocusBeforeApi26() {
     ShadowMediaPlayer.setMediaInfoProvider(ds -> new ShadowMediaPlayer.MediaInfo(500, 0));
     int originalSdk = Build.VERSION.SDK_INT;
-    ReflectionHelpers.setStaticField(Build.VERSION.class, "SDK_INT", 23);
+    ReflectionHelpers.setStaticField(Build.VERSION.class, "SDK_INT", 24);
     try {
       ReadAloudPlayer legacyPlayer = new ReadAloudPlayer(context, audio);
       legacyPlayer.play(List.of(NEXT), null);
