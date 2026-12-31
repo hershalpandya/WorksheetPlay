@@ -114,7 +114,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     profileScreens = new ProfileScreens(this, this, views, dialogs);
     gameScreens = new GameScreens(this, this, views, pictures);
     catalogueScreens = new CatalogueScreens(this, this, views, dialogs);
-    soundScreen = new SoundScreen(this, this, views, dialogs);
+    soundScreen = new SoundScreen(this, this, views);
     audio.listen(this::soundChanged);
     speakers =
         new ReadAloudSpeakers(
@@ -550,8 +550,6 @@ public final class MainActivity extends Activity implements ScreenHost {
     catalogueScreens.soundChanged();
     if (screen != Screen.SOUND || paused) return;
     if (audio.status(awaited.id).state() == GameAudio.State.READY) {
-      // A parent check for playing without sound has nothing left to ask.
-      dialogs.dismissActiveDialog();
       enterGame(awaited);
     } else if (!soundScreen.refresh(awaited)) {
       render();

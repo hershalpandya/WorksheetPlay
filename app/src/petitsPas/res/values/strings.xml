@@ -238,7 +238,6 @@
     <string name="sound_mobile_data">Pour avoir le son, il faut utiliser Internet. Demande à un parent.</string>
     <string name="download_sound">Télécharger le son</string>
     <string name="retry_sound">Essayer encore</string>
-    <string name="play_ready_game">Un autre jeu est prêt, avec le son\u00A0:</string>
     <string name="play_without_sound">Jouer sans le son</string>
     <string name="plays_offline">Prêt sans Internet</string>
     <string name="parents_sounds_section">Sons téléchargés</string>

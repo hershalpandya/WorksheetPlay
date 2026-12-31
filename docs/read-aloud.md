@@ -306,20 +306,20 @@ no 🔊. So does a text whose words change away from its clip, such as the P3 bo
 Child names stay on the device. A worksheet can opt in to symbols and approved clips for its game
 text through the [worksheet presentation fields](#worksheet-presentation).
 
-| Screen            | Keys                                                                                                                                                                                                              |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Chooser           | `who-plays`, `ask-parent-to-add-child` (no child yet), `add-child`, `parents-area`                                                                                                                                |
-| Catalogue         | `games`, `no-games` (empty filter), `change-child`, `filters`, each game's title, `clear-filters`                                                                                                                 |
-| Filters           | `filters`, `filter-year-<value>`, `filter-subject-<value>`, `filter-topic-<value>` (`all` when none), `clear-filters`, `back-to-catalogue`                                                                        |
-| Filter choices    | `year`, `subject` or `topic`; `all-years`, `all-subjects` or `all-topics`; `year-<value>`, `subject-<value>` or `topic-<value>`; `back-to-filters`                                                                |
-| Game card         | `game-done`, `game-previous-done` or `results-unreadable`, after the title; `best-score` and `in-progress` lines, read in parts (below)                                                                           |
-| Instructions      | the game's title, instructions and worked example, `play`, `back-to-catalogue`                                                                                                                                    |
-| Round (P1)        | `previous-question` once a question is answered, `next` or `finish` once answered, `back-to-catalogue`                                                                                                            |
-| Earlier question  | `next-question` or `back-to-question`, `previous-question` while there is an earlier one                                                                                                                          |
-| Round (P3)        | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                                                                                                                                 |
-| Sorting round     | `finish` when done, `back-to-catalogue`; « Touche une carte, puis son panier. » has no clip yet                                                                                                                   |
-| Waiting for sound | the game's title; `sound-coming`, `sound-missing`, `sound-no-space` or `sound-mobile-data`; `retry-sound` or `download-sound`; `play-ready-game` and that game's title; `play-without-sound`; `back-to-catalogue` |
-| End of game       | `game-over`, `replay`, `back-to-catalogue`                                                                                                                                                                        |
+| Screen            | Keys                                                                                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Chooser           | `who-plays`, `ask-parent-to-add-child` (no child yet), `add-child`, `parents-area`                                                                                       |
+| Catalogue         | `games`, `no-games` (empty filter), `change-child`, `filters`, each game's title, `clear-filters`                                                                        |
+| Filters           | `filters`, `filter-year-<value>`, `filter-subject-<value>`, `filter-topic-<value>` (`all` when none), `clear-filters`, `back-to-catalogue`                               |
+| Filter choices    | `year`, `subject` or `topic`; `all-years`, `all-subjects` or `all-topics`; `year-<value>`, `subject-<value>` or `topic-<value>`; `back-to-filters`                       |
+| Game card         | `game-done`, `game-previous-done` or `results-unreadable`, after the title; `best-score` and `in-progress` lines, read in parts (below)                                  |
+| Instructions      | the game's title, instructions and worked example, `play`, `back-to-catalogue`                                                                                           |
+| Round (P1)        | `previous-question` once a question is answered, `next` or `finish` once answered, `back-to-catalogue`                                                                   |
+| Earlier question  | `next-question` or `back-to-question`, `previous-question` while there is an earlier one                                                                                 |
+| Round (P3)        | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                                                                                        |
+| Sorting round     | `finish` when done, `back-to-catalogue`; « Touche une carte, puis son panier. » has no clip yet                                                                          |
+| Waiting for sound | the game's title; `sound-coming`, `sound-missing`, `sound-no-space` or `sound-mobile-data`; `retry-sound` or `download-sound`; `play-without-sound`; `back-to-catalogue` |
+| End of game       | `game-over`, `replay`, `back-to-catalogue`                                                                                                                               |
 
 A score line is read in parts: « Meilleur score » or « En cours », the number, « sur », then the
 total, from `best-score`, `in-progress`, `number-0` to `number-40` and `out-of`. « En cours » reads

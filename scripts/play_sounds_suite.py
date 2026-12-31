@@ -105,8 +105,6 @@ def plays_without_sound(game: dict[str, Any], pack: str) -> None:
         DRIVER.visible(UI.text("sound_missing"))
         wait_for(lambda: "sound-missing" in named(), "the app to say that the sound is not there")
         DRIVER.tap(UI.text("play_without_sound"))
-        if game["year"] in ("P1", "P2"):
-            DRIVER.pass_parent_check()
         DRIVER.tap(UI.text("play"))
         answer_every_question(game)
         DRIVER.visible(UI.text("replay"))
