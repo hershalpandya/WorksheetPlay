@@ -145,8 +145,8 @@
       "sourceType": "github"
     },
     "orchestrate": {
-      "commit": "9f322ca72e116bfe159ed12a6840fc7872132278",
-      "computedHash": "cba0a130021d3ef5e5d492d9fb4207330df596c312cfc6ee4350c182141a7a1d",
+      "commit": "a03b97bb3e71b71a3276195839bde2b02f24f376",
+      "computedHash": "1229333b5087b7eca3abf9f7f544159c65db83e44d34d7829417d32590d61254",
       "installMode": "copy",
       "skillPath": "skills/orchestrate/SKILL.md",
       "source": "hershalpandya/skills",
