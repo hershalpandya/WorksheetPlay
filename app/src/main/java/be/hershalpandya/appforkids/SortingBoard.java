@@ -1,6 +1,13 @@
 package be.hershalpandya.appforkids;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -101,6 +108,10 @@ final class SortingBoard {
       cell(basketRow, column, b < baskets.size() - 1);
       if (basket.picture != null) views.picture(column, basket.picture, 90);
       basketTiles[b] = views.makeButton(basket.label, 26, false, () -> sort(index));
+      basketTiles[b].setBackground(basketBackground());
+      basketTiles[b].setTextColor(c.ink());
+      basketTiles[b].setPadding(
+          views.dp(14), views.dp(14), views.dp(14), views.dp(10 + Look.DEPTH));
       if (grow) views.grow(basketTiles[b], 80);
       views.add(column, basketTiles[b], 0);
       gameScreens.presentTile(basketTiles[b], basket.label, basket.presentation());
@@ -112,6 +123,11 @@ final class SortingBoard {
       // the text size. More cards scroll (#285).
       int cards = Math.round(68 + 60 * views.size().fontScale());
       views.boundedScroll(column, basketContents[b], cards);
+      // Keep the sorted-chip tray snug beneath its basket so the chips read as inside it.
+      LinearLayout.LayoutParams trayParams =
+          (LinearLayout.LayoutParams)
+              column.getChildAt(column.getChildCount() - 1).getLayoutParams();
+      trayParams.topMargin = views.dp(2);
     }
     gameScreens.keepWordsWhole(panes.end, words);
 
@@ -182,6 +198,57 @@ final class SortingBoard {
     return context.getString(R.string.sorted_item, sorted.text, baskets.get(sorted.basket).label);
   }
 
+  /**
+   * Tactile basket states matching {@link Views#paint}: raised default, pressed sink, thick ink
+   * focus ring, and a flattened, muted disabled state when no card is chosen or the basket was
+   * already tried.
+   */
+  private Drawable basketBackground() {
+    StateListDrawable states = new StateListDrawable();
+    states.addState(new int[] {-android.R.attr.state_enabled}, basketDisabled());
+    states.addState(new int[] {android.R.attr.state_pressed}, basketShifted(Look.DEPTH, 0));
+    states.addState(new int[] {android.R.attr.state_focused}, basketFocused());
+    states.addState(new int[] {}, basketShifted(0, Look.DEPTH));
+    return new RippleDrawable(ColorStateList.valueOf(0x22000000), states, null);
+  }
+
+  private Drawable basketShifted(int topDp, int bottomDp) {
+    Drawable basket = context.getDrawable(R.drawable.sorting_basket);
+    LayerDrawable layer = new LayerDrawable(new Drawable[] {basket});
+    layer.setLayerInset(0, 0, views.dp(topDp), 0, views.dp(bottomDp));
+    return layer;
+  }
+
+  private Drawable basketDisabled() {
+    Drawable basket = context.getDrawable(R.drawable.sorting_basket);
+    if (basket == null) return null;
+    basket = basket.mutate();
+    basket.setAlpha(200);
+    LayerDrawable layer = new LayerDrawable(new Drawable[] {basket});
+    layer.setLayerInset(0, 0, views.dp(Look.DEPTH), 0, 0);
+    return layer;
+  }
+
+  private Drawable basketFocused() {
+    Drawable basket = context.getDrawable(R.drawable.sorting_basket);
+    Drawable ring = views.outlined(Color.TRANSPARENT, c.ink(), Look.RADIUS, 4);
+    LayerDrawable layer = new LayerDrawable(new Drawable[] {basket, ring});
+    layer.setLayerInset(0, 0, 0, 0, views.dp(Look.DEPTH));
+    layer.setLayerInset(1, 0, 0, 0, views.dp(Look.DEPTH));
+    return layer;
+  }
+
+  /** Warm basket interior tray with matching border framing sorted chips underneath the basket. */
+  private Drawable basketTray() {
+    GradientDrawable tray = new GradientDrawable();
+    tray.setColor(c.task());
+    float top = views.dp(10);
+    float bottom = views.dp(Look.RADIUS);
+    tray.setCornerRadii(new float[] {top, top, top, top, bottom, bottom, bottom, bottom});
+    tray.setStroke(views.dp(2), Look.ATTENTION_EDGE);
+    return tray;
+  }
+
   private void refresh() {
     gameScreens.refreshTrail();
     int selected = sorting.selected();
@@ -206,7 +273,6 @@ final class SortingBoard {
       boolean available = selected != BoardRound.NO_SELECTION && !sorting.isTried(b);
       basketTiles[b].setEnabled(available);
       basketTiles[b].setFocusable(available);
-      basketTiles[b].setBackgroundResource(R.drawable.sorting_basket);
       basketContents[b].removeAllViews();
       basketContents[b].setBackground(null);
     }
@@ -221,7 +287,9 @@ final class SortingBoard {
       chip.setGravity(Gravity.CENTER);
       chip.setContentDescription(sortedLabel(i));
       // An empty basket shows no tray, only the room for its cards.
-      basketContents[item.basket].setBackground(views.rounded(c.task(), Look.RADIUS));
+      if (basketContents[item.basket].getBackground() == null) {
+        basketContents[item.basket].setBackground(basketTray());
+      }
       views.add(basketContents[item.basket], chip, 6);
     }
     String message = sorting.feedbackMessage();

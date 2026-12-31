@@ -203,7 +203,18 @@ final class Views {
     // Ink, not the lighter edge colour: the 🔊 needs 3:1 on the clay backdrop too (#210).
     speaker.setImageTintList(ColorStateList.valueOf(c.ink()));
     speaker.setScaleType(ImageView.ScaleType.FIT_CENTER);
-    speaker.setBackground(new RippleDrawable(ColorStateList.valueOf(0x22000000), null, null));
+    boolean onBackdrop =
+        pageRoot != null
+            && (parent == pageRoot
+                || (parent.getBackground() == null && parent.getParent() == pageRoot));
+    Drawable plate = null;
+    if (onBackdrop) {
+      GradientDrawable disc = new GradientDrawable();
+      disc.setShape(GradientDrawable.OVAL);
+      disc.setColor(c.surface());
+      plate = disc;
+    }
+    speaker.setBackground(new RippleDrawable(ColorStateList.valueOf(0x22000000), plate, plate));
     speaker.setPadding(dp(10), dp(10), dp(10), dp(10));
     speaker.setOnClickListener(view -> play.run());
     LinearLayout.LayoutParams speakerParams = new LinearLayout.LayoutParams(dp(48), dp(48));
@@ -503,12 +514,20 @@ final class Views {
   void paint(Button button, int face, int rim, int words, int stroke) {
     int depth = Look.DEPTH;
     int radius = Look.RADIUS;
-    button.setTextColor(words);
+    boolean secondary = face == c.surface();
+    int disabledFace = secondary ? c.task() : face;
+    int disabledWords = secondary ? blendOpaque(words, c.task(), 0.78f) : words;
+    button.setTextColor(
+        secondary
+            ? new ColorStateList(
+                new int[][] {new int[] {-android.R.attr.state_enabled}, new int[] {}},
+                new int[] {disabledWords, words})
+            : ColorStateList.valueOf(words));
     button.setPadding(dp(10), dp(8), dp(10), dp(8 + depth));
     StateListDrawable states = new StateListDrawable();
     states.addState(
         new int[] {-android.R.attr.state_enabled},
-        flat(face, rim, radius, depth, Math.max(2, stroke)));
+        flat(disabledFace, rim, radius, depth, Math.max(2, stroke)));
     states.addState(
         new int[] {android.R.attr.state_pressed}, flat(face, rim, radius, depth, stroke));
     states.addState(
@@ -516,6 +535,14 @@ final class Views {
     states.addState(new int[] {}, raised(face, rim, radius, depth, stroke));
     int ripple = Look.contrast(face, Color.WHITE) > 3 ? 0x44ffffff : 0x22000000;
     button.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), states, null));
+  }
+
+  private static int blendOpaque(int foreground, int background, float alpha) {
+    float inverse = 1f - alpha;
+    int r = Math.round(Color.red(foreground) * alpha + Color.red(background) * inverse);
+    int g = Math.round(Color.green(foreground) * alpha + Color.green(background) * inverse);
+    int b = Math.round(Color.blue(foreground) * alpha + Color.blue(background) * inverse);
+    return Color.rgb(r, g, b);
   }
 
   GradientDrawable rounded(int color, int radius) {
