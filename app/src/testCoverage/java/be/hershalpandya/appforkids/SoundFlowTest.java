@@ -141,22 +141,9 @@ public final class SoundFlowTest {
   }
 
   @Test
-  public void aSoundThatArrivesDuringTheParentCheckOpensTheGameWithoutIt() {
-    audio.answer = State.OFFLINE;
-    AppScreens app = waiting().tap("Jouer sans le son");
-    assertTrue(ShadowDialog.getLatestDialog().isShowing());
-
-    audio.set(P1_ID, State.READY);
-
-    assertGameOpen(app);
-    app.noDialogOpen();
-    assertEquals(List.of(P1_ID), audio.playedGames);
-  }
-
-  @Test
   public void aWholeGameWorksWithoutItsSoundOrAConnection() {
     audio.answer = State.OFFLINE;
-    AppScreens app = waiting().tap(text(R.string.play_without_sound)).passParentCheck();
+    AppScreens app = waiting().tap(text(R.string.play_without_sound));
     assertGameOpen(app);
     // Nothing on the page promises a sound that is not there.
     assertFalse(app.speakers().contains("Compte les étoiles. Touche le bon nombre."));
@@ -175,7 +162,7 @@ public final class SoundFlowTest {
 
   @Test
   public void aSilentRoundGoesOnWhenItsDownloadEndsOrTheTabletTurns() {
-    AppScreens app = waiting().tap(text(R.string.play_without_sound)).passParentCheck();
+    AppScreens app = waiting().tap(text(R.string.play_without_sound));
     app.tap(text(R.string.play));
     List<String> question = app.visibleTexts();
 

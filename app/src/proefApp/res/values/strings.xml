@@ -227,7 +227,6 @@
     <string name="sound_mobile_data">Voor het geluid is internet nodig. Vraag het aan een ouder.</string>
     <string name="download_sound">Geluid downloaden</string>
     <string name="retry_sound">Nog eens proberen</string>
-    <string name="play_ready_game">Een ander spel is klaar, met geluid:</string>
     <string name="play_without_sound">Zonder geluid spelen</string>
     <string name="plays_offline">Klaar zonder internet</string>
     <string name="parents_sounds_section">Gedownloade geluiden</string>

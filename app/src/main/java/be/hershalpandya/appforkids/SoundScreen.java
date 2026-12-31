@@ -2,7 +2,6 @@ package be.hershalpandya.appforkids;
 
 import android.app.Activity;
 import android.content.res.ColorStateList;
-import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -17,7 +16,6 @@ final class SoundScreen {
   private final Activity activity;
   private final ScreenHost host;
   private final Views views;
-  private final Dialogs dialogs;
   private final Look.Palette c = Look.COLORS;
 
   /** What the page shows, so progress moves the bar without drawing the page again. */
@@ -25,11 +23,10 @@ final class SoundScreen {
 
   private ProgressBar bar;
 
-  SoundScreen(Activity activity, ScreenHost host, Views views, Dialogs dialogs) {
+  SoundScreen(Activity activity, ScreenHost host, Views views) {
     this.activity = activity;
     this.host = host;
     this.views = views;
-    this.dialogs = dialogs;
   }
 
   /** The words for a state, and the clip that says them. */
@@ -66,13 +63,12 @@ final class SoundScreen {
               card,
               activity.getString(asks ? R.string.download_sound : R.string.retry_sound),
               22,
-              asks,
+              false,
               () -> {
                 if (asks) host.audio().askToDownload(activity);
                 else host.fetchSound(game);
               });
       host.speakers().add(download, asks ? "download-sound" : "retry-sound");
-      addReadyGame(content, game);
     }
     // While it downloads too: a slow connection never keeps anyone from the game.
     addWithoutSound(content, game);
@@ -97,49 +93,16 @@ final class SoundScreen {
     bar.getLayoutParams().height = views.dp(24);
   }
 
-  /** A game that plays with sound now, of the same school year if there is one. */
-  private void addReadyGame(LinearLayout content, GameDefinition wanted) {
-    GameDefinition ready = readyGame(wanted);
-    if (ready == null) return;
-    LinearLayout card = views.card(content, c.task());
-    host.speakers()
-        .add(views.body(card, activity.getString(R.string.play_ready_game)), "play-ready-game");
-    Button play =
-        views.button(
-            card, ready.title, 24, true, R.drawable.symbol_play, () -> host.openGame(ready));
-    host.speakers().add(play, ClipKeys.title(ready.id));
-  }
-
-  private GameDefinition readyGame(GameDefinition wanted) {
-    GameDefinition nearest = null;
-    for (GameDefinition entry : host.games()) {
-      if (entry.id.equals(wanted.id)) continue;
-      if (host.audio().status(entry.id).state() != State.READY) continue;
-      if (nearest == null || yearsApart(entry, wanted) < yearsApart(nearest, wanted)) {
-        nearest = entry;
-      }
-    }
-    return nearest;
-  }
-
-  private static int yearsApart(GameDefinition one, GameDefinition other) {
-    return Math.abs(GameDefinition.gradeIndex(one.year) - GameDefinition.gradeIndex(other.year));
-  }
-
-  /**
-   * Someone who reads can play in silence. Before P3 a parent has to say so, so that a child who
-   * can't read is never left with a silent question.
-   */
+  /** Starts the game immediately without sound, in every school year. */
   private void addWithoutSound(LinearLayout content, GameDefinition game) {
-    Runnable play = () -> host.playWithoutSound(game);
-    boolean reads = GameDefinition.gradeIndex(game.year) >= GameDefinition.FIRST_READ_FIRST_GRADE;
-    View button =
+    Button button =
         views.button(
             content,
             activity.getString(R.string.play_without_sound),
-            20,
-            false,
-            reads ? play : () -> dialogs.parentCheck(play));
-    host.speakers().add((TextView) button, "play-without-sound");
+            24,
+            true,
+            R.drawable.symbol_play,
+            () -> host.playWithoutSound(game));
+    host.speakers().add(button, "play-without-sound");
   }
 }
