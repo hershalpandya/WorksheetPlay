@@ -1,9 +1,12 @@
 package be.hershalpandya.appforkids;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -225,10 +228,9 @@ final class CatalogueScreens {
             gamePicture(entry),
             subjectColour(entry),
             () -> host.openGame(entry));
-    host.speakers()
-        .add(
-            titleButton(card.top(), entry.title, () -> host.openGame(entry)),
-            ClipKeys.title(entry.id));
+    Button title = titleButton(card.top(), entry.title, () -> host.openGame(entry));
+    if (grid.paired) title.setMinLines(2);
+    host.speakers().add(title, ClipKeys.title(entry.id));
     tags(card.details(), entry);
     views.body(card.details(), entry.objective);
     showResult(card.details(), entry, resumed);
@@ -259,7 +261,8 @@ final class CatalogueScreens {
             gamePicture(first),
             subjectColour(first),
             open);
-    titleButton(card.top(), series.title(), open);
+    Button title = titleButton(card.top(), series.title(), open);
+    if (grid.paired) title.setMinLines(2);
     seriesTags(card.details(), first, members);
     if (!series.description().isEmpty()) {
       views.body(card.details(), series.description());
@@ -351,24 +354,42 @@ final class CatalogueScreens {
     button.setTextSize(views.size().wide() ? 16 : 17);
     button.setAllCaps(false);
     button.setSingleLine(true);
-    button.setMinHeight(views.dp(48 + Look.DEPTH));
+    int chipDepth = 2;
+    button.setMinHeight(views.dp(48 + chipDepth));
     // As narrow as its word, but never under the 48 dp a finger needs.
     button.setMinWidth(views.dp(48));
     button.setMinimumWidth(views.dp(48));
     button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
     button.setSelected(selected);
     if (selected) {
-      views.paint(button, activeColor, c.ink(), Color.WHITE, 3);
+      paintChip(button, activeColor, c.ink(), Color.WHITE, 2, chipDepth);
     } else {
-      views.styleButton(button, false);
+      paintChip(button, c.surface(), c.edge(), c.ink(), 2, chipDepth);
     }
-    button.setPadding(views.dp(12), views.dp(6), views.dp(12), views.dp(6 + Look.DEPTH));
+    button.setPadding(views.dp(12), views.dp(6), views.dp(12), views.dp(6 + chipDepth));
     // On a phone the words alone let the subjects share one row, so the games start higher.
     if (symbol != 0 && views.size().wide()) {
       views.setSymbol(button, symbol);
     }
     button.setOnClickListener(view -> tap.run());
     return button;
+  }
+
+  /** Flatter depth than game CTA buttons so subject filters stay visually calmer. */
+  private void paintChip(Button button, int face, int rim, int words, int stroke, int depth) {
+    int radius = Look.RADIUS;
+    button.setTextColor(words);
+    StateListDrawable states = new StateListDrawable();
+    states.addState(
+        new int[] {-android.R.attr.state_enabled},
+        views.flat(face, rim, radius, depth, Math.max(2, stroke)));
+    states.addState(
+        new int[] {android.R.attr.state_pressed}, views.flat(face, rim, radius, depth, stroke));
+    states.addState(
+        new int[] {android.R.attr.state_focused}, views.raised(face, c.ink(), radius, depth, 4));
+    states.addState(new int[] {}, views.raised(face, rim, radius, depth, stroke));
+    int ripple = Look.contrast(face, Color.WHITE) > 3 ? 0x44ffffff : 0x22000000;
+    button.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), states, null));
   }
 
   private static CatalogueFilter selectSubject(CatalogueFilter current, Option subject) {

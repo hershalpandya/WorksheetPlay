@@ -6,6 +6,7 @@ import android.graphics.Typeface;
 import android.os.Build;
 import android.text.format.Formatter;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.EditText;
@@ -102,14 +103,13 @@ final class ProfileScreens {
     int picture = views.size().roomy() && children.size() <= 3 ? 172 : wide ? 140 : 96;
     int gap = views.dp(16);
     List<Button> tiles = new ArrayList<>();
-    for (LocalData.Child child : children) {
+    for (int i = 0; i < children.size(); i++) {
+      LocalData.Child child = children.get(i);
+      String avatarPath = defaultAvatarPath(child, i);
       Button tile = views.makeButton(child.name, 26, true, () -> host.chooseChild(child));
       tile.setTypeface(views.displayFace());
       tile.setCompoundDrawablesRelative(
-          null,
-          views.disc(Avatars.path(child.avatar), R.drawable.symbol_child, picture),
-          null,
-          null);
+          null, views.disc(avatarPath, R.drawable.symbol_child, picture), null, null);
       tile.setCompoundDrawablePadding(views.dp(8));
       tile.setPadding(views.dp(10), views.dp(16), views.dp(10), views.dp(12 + Look.DEPTH));
       tiles.add(tile);
@@ -138,14 +138,51 @@ final class ProfileScreens {
     return (available - gap * (columns - 1)) / (float) columns - views.dp(24);
   }
 
+  private static String defaultAvatarPath(LocalData.Child child, int index) {
+    if (child.avatar != null) return Avatars.path(child.avatar);
+    return Avatars.ALL.get(index % Avatars.ALL.size()).path();
+  }
+
+  private static String defaultAvatarPath(LocalData.Child child, List<LocalData.Child> children) {
+    if (child.avatar != null) return Avatars.path(child.avatar);
+    int index = 0;
+    for (int i = 0; i < children.size(); i++) {
+      if (children.get(i).id.equals(child.id)) {
+        index = i;
+        break;
+      }
+    }
+    return Avatars.ALL.get(index % Avatars.ALL.size()).path();
+  }
+
   void renderParents(LinearLayout content) {
-    views.title(content, context.getString(R.string.parents_area), 38);
+    Button back =
+        views.withSymbol(
+            views.makeButton(
+                context.getString(R.string.back), 20, false, () -> host.show(Screen.CHOOSER)),
+            R.drawable.symbol_back);
+    if (views.size().wide()) {
+      LinearLayout header = new LinearLayout(context);
+      header.setOrientation(LinearLayout.HORIZONTAL);
+      header.setGravity(Gravity.CENTER_VERTICAL);
+      TextView heading = views.title(header, context.getString(R.string.parents_area), 38);
+      heading.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
+      LinearLayout.LayoutParams backParams = new LinearLayout.LayoutParams(-2, -2);
+      backParams.setMarginStart(views.dp(16));
+      header.addView(back, backParams);
+      views.add(content, header, 0);
+    } else {
+      views.title(content, context.getString(R.string.parents_area), 38);
+      LinearLayout.LayoutParams backParams = new LinearLayout.LayoutParams(-2, -2);
+      backParams.topMargin = views.dp(8);
+      content.addView(back, backParams);
+    }
     if (!host.localData().resultsReadable() || !host.localData().progressReadable()) {
       LinearLayout recoveryCard = views.card(content, c.surface());
       dialogs.recoveryButton(recoveryCard, host.localData(), host::render);
     }
 
-    views.title(content, context.getString(R.string.parents_children_section), 24);
+    views.title(content, context.getString(R.string.parents_children_section), 28);
     List<LocalData.Child> children = host.localData().children();
     if (children.isEmpty()) {
       LinearLayout emptyCard = views.card(content, c.surface());
@@ -156,7 +193,7 @@ final class ProfileScreens {
         renderChildSelector(content, children, selected);
       }
       LinearLayout card = views.card(content, c.surface());
-      renderChildHeader(card, selected);
+      renderChildHeader(card, selected, children);
       addProgressSummary(card, selected);
       TextView manageHeading = views.heading(card, context.getString(R.string.manage_profile), 22);
       ((LinearLayout.LayoutParams) manageHeading.getLayoutParams()).topMargin = views.dp(16);
@@ -166,16 +203,19 @@ final class ProfileScreens {
           20,
           false,
           () -> confirmReset(selected));
-      views.button(
-          card,
-          context.getString(R.string.delete_child, selected.name),
-          20,
-          false,
-          () -> confirmDeletion(selected));
+      Button deleteButton =
+          views.button(
+              card,
+              context.getString(R.string.delete_child, selected.name),
+              20,
+              false,
+              () -> confirmDeletion(selected));
+      ((LinearLayout.LayoutParams) deleteButton.getLayoutParams()).topMargin = views.dp(20);
+      views.paint(deleteButton, Look.ATTENTION, Look.ATTENTION_EDGE, Look.ATTENTION_EDGE, 2);
     }
 
     LinearLayout settingsCard = views.card(content, c.surface());
-    views.title(settingsCard, context.getString(R.string.parents_settings_section), 24);
+    views.title(settingsCard, context.getString(R.string.parents_settings_section), 28);
     addSwitch(
         settingsCard,
         R.string.automatic_audio,
@@ -190,7 +230,7 @@ final class ProfileScreens {
     if (host.audio().downloads()) renderSounds(views.card(content, c.surface()));
 
     LinearLayout aboutCard = views.card(content, c.surface());
-    views.title(aboutCard, context.getString(R.string.parents_about_section), 24);
+    views.title(aboutCard, context.getString(R.string.parents_about_section), 28);
     if (!BuildConfig.PRIVACY_POLICY_URL.isEmpty()) {
       views.button(
           aboutCard,
@@ -201,14 +241,11 @@ final class ProfileScreens {
     }
     views.body(aboutCard, context.getString(R.string.profiles_on_device));
     views.body(aboutCard, context.getString(R.string.symbols_credit));
-
-    views.button(
-        content, context.getString(R.string.back), 20, false, () -> host.show(Screen.CHOOSER));
   }
 
   /** The space the downloaded sounds take, and a way to get it back. */
   private void renderSounds(LinearLayout card) {
-    views.title(card, context.getString(R.string.parents_sounds_section), 24);
+    views.title(card, context.getString(R.string.parents_sounds_section), 28);
     views.body(card, context.getString(R.string.sounds_explained, PackAudio.KEPT_GAMES));
     int games = host.audio().downloadedGames();
     if (games == 0) {
@@ -282,8 +319,9 @@ final class ProfileScreens {
     }
   }
 
-  private void renderChildHeader(LinearLayout card, LocalData.Child child) {
-    ImageView avatar = views.avatarPicture(Avatars.path(child.avatar));
+  private void renderChildHeader(
+      LinearLayout card, LocalData.Child child, List<LocalData.Child> children) {
+    ImageView avatar = views.avatarPicture(defaultAvatarPath(child, children));
     LinearLayout header = new LinearLayout(context);
     header.setOrientation(LinearLayout.HORIZONTAL);
     header.setGravity(Gravity.CENTER_VERTICAL);
@@ -291,7 +329,7 @@ final class ProfileScreens {
         new LinearLayout.LayoutParams(views.dp(56), views.dp(56));
     avatarParams.setMarginEnd(views.dp(12));
     header.addView(avatar, avatarParams);
-    TextView name = views.text(child.name, 28, c.ink());
+    TextView name = views.text(child.name, 24, c.ink());
     name.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
     if (Build.VERSION.SDK_INT >= 28) {
       name.setAccessibilityHeading(true);
@@ -402,31 +440,36 @@ final class ProfileScreens {
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.add, null)
             .create();
+    name.setId(View.generateViewId());
     dialog.setOnShowListener(
-        ignored ->
-            dialog
-                .getButton(AlertDialog.BUTTON_POSITIVE)
-                .setOnClickListener(
-                    v -> {
-                      LocalData.AddResult result =
-                          host.localData().addChild(name.getText().toString());
-                      if (result == LocalData.AddResult.INVALID) {
-                        dialogs.showDialogError(
-                            error, context.getString(R.string.child_name_invalid));
-                        return;
-                      }
-                      if (result == LocalData.AddResult.DUPLICATE) {
-                        dialogs.showDialogError(
-                            error, context.getString(R.string.child_name_duplicate));
-                        return;
-                      }
-                      if (result == LocalData.AddResult.FAILED) {
-                        dialogs.showDialogError(error, context.getString(R.string.save_failed));
-                        return;
-                      }
-                      dialog.dismiss();
-                      host.render();
-                    }));
+        ignored -> {
+          // The prompt names the field, so TalkBack reads it rather than « Champ de texte ».
+          TextView asked = dialog.findViewById(android.R.id.message);
+          if (asked != null) asked.setLabelFor(name.getId());
+          dialog
+              .getButton(AlertDialog.BUTTON_POSITIVE)
+              .setOnClickListener(
+                  v -> {
+                    LocalData.AddResult result =
+                        host.localData().addChild(name.getText().toString());
+                    if (result == LocalData.AddResult.INVALID) {
+                      dialogs.showDialogError(
+                          error, context.getString(R.string.child_name_invalid));
+                      return;
+                    }
+                    if (result == LocalData.AddResult.DUPLICATE) {
+                      dialogs.showDialogError(
+                          error, context.getString(R.string.child_name_duplicate));
+                      return;
+                    }
+                    if (result == LocalData.AddResult.FAILED) {
+                      dialogs.showDialogError(error, context.getString(R.string.save_failed));
+                      return;
+                    }
+                    dialog.dismiss();
+                    host.render();
+                  });
+        });
     dialogs.showForInput(dialog, name);
   }
 

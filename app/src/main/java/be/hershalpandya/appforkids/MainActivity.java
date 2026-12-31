@@ -771,6 +771,8 @@ public final class MainActivity extends Activity implements ScreenHost {
     scroll = new ScrollView(this);
     scroll.setBackground(new Pictures.Backdrop(pictures.get(Look.backdrop()), c.page()));
     scroll.setFillViewport(true);
+    scroll.setVerticalScrollBarEnabled(true);
+    scroll.setScrollbarFadingEnabled(false);
     ViewCompat.setOnApplyWindowInsetsListener(
         scroll,
         (view, insets) -> {

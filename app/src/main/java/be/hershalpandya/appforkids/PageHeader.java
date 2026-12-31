@@ -105,9 +105,7 @@ final class PageHeader {
     avatar.setOnClickListener(v -> changeAvatar.run());
     LinearLayout.LayoutParams avatarParams =
         new LinearLayout.LayoutParams(views.dp(56), views.dp(56 + Look.DEPTH));
-    avatarParams.setMarginStart(views.dp(oneRow ? 32 : 12));
     if (wide) name.setLayoutParams(withStartMargin(-2, 0, 12));
-    nameRow.addView(avatar, avatarParams);
 
     Button change =
         views.withSymbol(
@@ -115,22 +113,31 @@ final class PageHeader {
             R.drawable.symbol_change_child);
     if (!wide) {
       who.setTextColor(c.onPage());
-      views.add(content, who, 4);
+      LinearLayout whoRow = new LinearLayout(context);
+      whoRow.setOrientation(LinearLayout.HORIZONTAL);
+      whoRow.setGravity(Gravity.CENTER_VERTICAL);
+      whoRow.addView(avatar, avatarParams);
+      whoRow.addView(who, withStartMargin(0, 1, 12));
+      views.add(content, whoRow, 6);
       views.add(content, change, 12);
     } else {
       LinearLayout row = nameRow;
-      if (!oneRow) {
+      if (oneRow) {
+        avatarParams.setMarginStart(views.dp(32));
+        nameRow.addView(avatar, avatarParams);
+      } else {
         row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setBaselineAligned(false);
+        row.addView(avatar, avatarParams);
         views.add(content, row, 6);
       }
       // The plate hugs the name; the room left over stays before the button.
       LinearLayout room = new LinearLayout(context);
       views.plate(who);
       room.addView(who, new LinearLayout.LayoutParams(-2, -2));
-      row.addView(room, withStartMargin(0, 1, oneRow ? 12 : 0));
+      row.addView(room, withStartMargin(0, 1, 12));
       row.addView(change, withStartMargin(-2, 0, 12));
     }
     speakers.add(change, "change-child");
