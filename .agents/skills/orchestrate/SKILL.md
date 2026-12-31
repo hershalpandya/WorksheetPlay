@@ -42,11 +42,11 @@ You are the **orchestrator**. You plan, delegate, integrate and own the result. 
 
 | Tier | Models | Give it |
 | --- | --- | --- |
-| **Low** | Claude Haiku on high effort, or Gemini Helium on low effort | Mechanical, read-only or fully specified work with a checkable result |
-| **Medium** | Claude Sonnet or Gemini Helium, on medium effort | Bounded work that needs judgment within a clear brief |
+| **Low** | Claude Haiku on high effort, or `Gemini Helium (Low)` | Mechanical, read-only or fully specified work with a checkable result |
+| **Medium** | Claude Sonnet on medium effort, or `Gemini Helium (Medium)` | Bounded work that needs judgment within a clear brief |
 | **Orchestrator** | You: generally Claude Opus or Gemini Neon | Work whose cost of error is high or that needs the whole picture |
 
-Use the models of the agent you run in. In Codex, Copilot or another agent, choose its nearest equivalents. If it cannot start subagents, do the tasks yourself in order and tell the user which reviews were not independent. If it cannot set a model or effort, use its default and say so.
+Use the models of the agent you run in. In Antigravity, this table is the user's explicit model selection: pass the exact `Model` string (`Gemini Helium (Low)` or `Gemini Helium (Medium)`) to `invoke_subagent` rather than falling back to `flash` or `flash_lite`. In Codex, Copilot or another agent, choose its nearest equivalents. If it cannot start subagents, do the tasks yourself in order and tell the user which reviews were not independent. If it cannot set a model or effort, use its default and say so.
 
 When unsure between two tiers, pick the cheaper one and escalate on failure.
 
