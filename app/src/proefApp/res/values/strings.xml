@@ -165,6 +165,8 @@
 
     <!-- Playing -->
     <string name="play">Spelen</string>
+    <string name="show_example">Bekijk een voorbeeld</string>
+    <string name="hide_example">Verberg het voorbeeld</string>
     <string name="next">Volgende</string>
     <string name="finish">Klaar</string>
     <string name="replay">Opnieuw spelen</string>

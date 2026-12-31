@@ -319,6 +319,7 @@ final class CatalogueScreens {
     row.addView(
         chip(
             context.getString(R.string.all_games_chip),
+            Look.subjectMedallion(null),
             0,
             allSelected,
             c.selection(),
@@ -333,6 +334,7 @@ final class CatalogueScreens {
       row.addView(
           chip(
               option.label(),
+              Look.subjectMedallion(option.id()),
               Symbols.forSubject(option.id()),
               selected,
               c.subject(option.id()),
@@ -345,7 +347,13 @@ final class CatalogueScreens {
     return row;
   }
 
-  private Button chip(String label, int symbol, boolean selected, int activeColor, Runnable tap) {
+  private Button chip(
+      String label,
+      String medallionPath,
+      int fallbackSymbol,
+      boolean selected,
+      int activeColor,
+      Runnable tap) {
     Button button = new Button(context);
     button.setText(label);
     button.setTextSize(views.size().wide() ? 16 : 17);
@@ -364,8 +372,8 @@ final class CatalogueScreens {
     }
     button.setPadding(views.dp(12), views.dp(6), views.dp(12), views.dp(6 + Look.DEPTH));
     // On a phone the words alone let the subjects share one row, so the games start higher.
-    if (symbol != 0 && views.size().wide()) {
-      views.setSymbol(button, symbol);
+    if (views.size().wide()) {
+      views.setMedallion(button, medallionPath, fallbackSymbol, 32);
     }
     button.setOnClickListener(view -> tap.run());
     return button;

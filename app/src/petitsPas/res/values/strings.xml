@@ -172,6 +172,8 @@
 
     <!-- Playing -->
     <string name="play">Jouer</string>
+    <string name="show_example" tools:ignore="Typos">Voir un exemple</string>
+    <string name="hide_example" tools:ignore="Typos">Masquer l’exemple</string>
     <string name="next">Suivant</string>
     <string name="finish">Terminer</string>
     <string name="replay">Rejouer</string>

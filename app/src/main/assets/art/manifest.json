@@ -4,15 +4,60 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "eec82b1299d709cf23b1dfcdd7f31787b508a88c2621b710280bd83eb36c62db"
   },
+  "argile/basket-mint.webp": {
+    "prompt": "A single cosy handmade sorting basket for a children's learning game: a soft pastel mint-green clay basket with a rounded rim and open top. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette. Slightly elevated front view showing the open top and empty inside clearly. Simple, sturdy shape. No dark outline, no items inside, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "f1ff878731961999ffe664cea78c35f1a2ec323a1864c06c3e3c6d2148f98cda"
+  },
+  "argile/basket-terracotta.webp": {
+    "prompt": "A single cosy handmade sorting basket for a children's learning game: a warm soft terracotta-peach clay basket with a rounded rim and open top. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette. Slightly elevated front view showing the open top and empty inside clearly. Simple, sturdy shape. No dark outline, no items inside, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "e6dedc74e8be02663b36dff1f8acb2f6c7989f58c83bb2cd4f7d98c56a645fc7"
+  },
+  "argile/basket-wicker.webp": {
+    "prompt": "A single cosy handmade sorting basket for a children's learning game: a warm honey-wicker woven clay basket with a rounded braided rim and open top. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette. Slightly elevated front view showing the open top and empty inside clearly. Simple, sturdy shape. No dark outline, no items inside, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "104c9c46d45746b950cc473b5ba81b357c24219c3c394ea89b7d1855dfbfc73e"
+  },
   "argile/mascot-cheer.webp": {
     "prompt": "Soft 3D claymation plasticine render, matte modelling clay with fingerprints barely visible, soft studio lighting, plump rounded shapes, pastel peach, mint, butter yellow and lavender. a cute snail made of modelling clay, a coral pink spiral shell and a mint green body, eyes on two little stalks, a gentle smile, cheering with both arms up, delighted. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
     "sha256": "2ad442810abd1afffeba5c243b8c0d53cd9ea1c77a24280f305980d46be2398d"
   },
+  "argile/mascot-curious.webp": {
+    "prompt": "Soft 3D pâte à modeler illustration, matte modelling clay, softly rounded shapes, subtle fingerprints, gentle studio lighting, pastel peach, mint, butter yellow and lavender. a cute snail made of modelling clay, a coral pink spiral shell and a mint green body, eyes on two little stalks, a gentle smile, with a gentle head-tilt, curious encouraging expression, bright friendly eyes on its stalks, and a soft warm smile (never sad, never frowning, never scolding). Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "30adc7ee4c776bbdfc54e938dcd4b16d827de83c77f5026ea56446d830ddedbb"
+  },
+  "argile/mascot-proud.webp": {
+    "prompt": "Soft 3D pâte à modeler illustration, matte modelling clay, softly rounded shapes, subtle fingerprints, gentle studio lighting, pastel peach, mint, butter yellow and lavender. a cute snail made of modelling clay, a coral pink spiral shell and a mint green body, eyes on two little stalks, a gentle smile, in a happy proud completion pose, beaming warmly with bright delighted eyes and a cosy celebratory posture. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "f706c5654ee7038f744e01e128e317afa03d63798e50698ca42d61461bd9ff93"
+  },
   "argile/mascot.webp": {
     "prompt": "Soft 3D claymation plasticine render, matte modelling clay with fingerprints barely visible, soft studio lighting, plump rounded shapes, pastel peach, mint, butter yellow and lavender. a cute snail made of modelling clay, a coral pink spiral shell and a mint green body, eyes on two little stalks, a gentle smile, standing, calm and happy. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
     "sha256": "9547fa9f4441559c8ddf8d0344a94001d7c754ec40f80a93795cde68d5513fa7"
+  },
+  "argile/medallion-all.webp": {
+    "prompt": "A miniature iconic object for a children's subject badge: a cheerful pastel clay rainbow arch in peach, butter yellow, mint and lavender cradling one small sunny golden clay star. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear, bold silhouette recognisable at small icon size to a six-year-old. No dark outline, no background disc or badge border, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "2d6c00d3248ab998e3833ecab15dc00e99e6bae183e5a1ced109ee1335c204df"
+  },
+  "argile/medallion-discovery.webp": {
+    "prompt": "A miniature iconic object for a children's subject badge: a cute pastel sky-blue clay magnifying glass beside a tiny fresh mint-green clay sprout with two rounded leaves. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear, bold silhouette recognisable at small icon size to a six-year-old. No dark outline, no background disc or badge border, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "c8d2948012c81f8b85e1d0167a93c7113ba967d47237220f139895f290c9c4a9"
+  },
+  "argile/medallion-language.webp": {
+    "prompt": "A miniature iconic object for a children's subject badge: an open pastel clay storybook with smooth blank cream pages beside a cute chunky butter-yellow clay pencil. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear, bold silhouette recognisable at small icon size to a six-year-old. No dark outline, no background disc or badge border, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "59c39e62c162bcf29d98d7a00127e06fb22a2144f1027163dcd88e566c21c684"
+  },
+  "argile/medallion-mathematics.webp": {
+    "prompt": "A miniature iconic object for a children's subject badge: a small colourful pastel clay abacus with round butter-yellow, coral and mint counting beads on three neat horizontal bars. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear, bold silhouette recognisable at small icon size to a six-year-old. No dark outline, no background disc or badge border, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "5b2ffae8117d450b721a0501d34fc2eb42bad65919f18dd07ccad65636e9de3b"
   },
   "argile/star.webp": {
     "prompt": "Soft 3D claymation plasticine render, matte modelling clay with fingerprints barely visible, soft studio lighting, plump rounded shapes, pastel peach, mint, butter yellow and lavender. A single five-pointed star, a simple countable object for a counting game, bright sunny lemon-gold yellow (not brown, not orange) with a slightly darker golden outline and one small white highlight, no face, no sparkles, nothing around it. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",

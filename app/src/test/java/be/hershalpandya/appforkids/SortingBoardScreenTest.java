@@ -7,9 +7,14 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
+import android.graphics.drawable.BitmapDrawable;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.TextView;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -259,6 +264,113 @@ public final class SortingBoardScreenTest {
       if (child instanceof ScrollView) return (ScrollView) child;
       if (child instanceof ViewGroup) {
         ScrollView found = firstBoundedScroll((ViewGroup) child);
+        if (found != null) return found;
+      }
+    }
+    return null;
+  }
+
+  @Test
+  public void aWrongBasketNudgesThatBasketTile() {
+    Cheer.enabled = true;
+    GameDefinition.Item item = round.items().get(0);
+    String wrong = game.baskets.get((item.basket + 1) % game.baskets.size()).label;
+
+    rig.tap(item.text);
+    Button wrongBasket = findButton(rig.content, wrong);
+    assertNotNull(wrongBasket);
+    wrongBasket.performClick();
+
+    assertNotNull(wrongBasket.getTag(R.id.nudge));
+  }
+
+  @Test
+  public void sortingSlidesInOnlyTheNewlyLandedChip() {
+    Cheer.enabled = true;
+    GameDefinition.Item first = round.items().get(0);
+    GameDefinition.Item second = round.items().get(1);
+
+    rig.tap(first.text);
+    Button firstBasket = findButton(rig.content, game.baskets.get(first.basket).label);
+    assertNotNull(firstBasket);
+    firstBasket.performClick();
+    TextView firstChip = findText(rig.content, "✓ " + first.text);
+    assertNotNull(firstChip);
+    assertNotNull(firstChip.getTag(R.id.slide));
+
+    // Sorting the second card rebuilds the chips; only the new one slides in.
+    rig.tap(second.text);
+    Button secondBasket = findButton(rig.content, game.baskets.get(second.basket).label);
+    assertNotNull(secondBasket);
+    secondBasket.performClick();
+    TextView firstChipAfter = findText(rig.content, "✓ " + first.text);
+    TextView secondChipAfter = findText(rig.content, "✓ " + second.text);
+    assertNotNull(firstChipAfter);
+    assertNotNull(secondChipAfter);
+    assertNull("previously landed chip must not re-animate", firstChipAfter.getTag(R.id.slide));
+    assertNotNull("newly landed chip must slide in", secondChipAfter.getTag(R.id.slide));
+  }
+
+  @Test
+  @GraphicsMode(GraphicsMode.Mode.NATIVE)
+  public void basketsShowClayArtWhenNoCustomPictureAndSkipItWhenPresent() throws Exception {
+    for (int b = 0; b < game.baskets.size(); b++) {
+      Button tile = findButton(rig.content, game.baskets.get(b).label);
+      assertNotNull(tile);
+      LinearLayout column = (LinearLayout) tile.getParent();
+      assertTrue(column.getChildAt(0) instanceof ImageView);
+      ImageView art = (ImageView) column.getChildAt(0);
+      assertEquals(
+          rig.pictures.get(Look.basket(b)), ((BitmapDrawable) art.getDrawable()).getBitmap());
+    }
+
+    // With a custom basket picture, the custom picture is shown and the generic clay basket is
+    // skipped.
+    JSONObject data = syllables();
+    data.getJSONArray("baskets")
+        .getJSONObject(0)
+        .put(
+            "picture",
+            new JSONObject().put("art", "argile/star").put("description", "Custom basket picture"));
+    try (InputStream input = new java.io.ByteArrayInputStream(data.toString().getBytes("UTF-8"))) {
+      rig.host.game = GameDefinition.load(input, rig.activity);
+    }
+    rig.host.round = Round.start(rig.host.game);
+    rig.page();
+    GameScreens gameScreens = new GameScreens(rig.activity, rig.host, rig.views, rig.pictures);
+    new SortingBoard(rig.activity, rig.host, rig.views, gameScreens, rig.content);
+
+    Button firstTile = findButton(rig.content, rig.host.game.baskets.get(0).label);
+    assertNotNull(firstTile);
+    LinearLayout firstColumn = (LinearLayout) firstTile.getParent();
+    assertTrue(firstColumn.getChildAt(0) instanceof ImageView);
+    ImageView firstArt = (ImageView) firstColumn.getChildAt(0);
+    assertEquals(
+        rig.pictures.get(Look.star()), ((BitmapDrawable) firstArt.getDrawable()).getBitmap());
+    // Exactly one ImageView above the label button (no extra generic clay basket).
+    assertEquals(1, firstColumn.indexOfChild(firstTile));
+  }
+
+  private static Button findButton(ViewGroup group, String label) {
+    for (int i = 0; i < group.getChildCount(); i++) {
+      View child = group.getChildAt(i);
+      if (child instanceof Button button && label.contentEquals(button.getText())) return button;
+      if (child instanceof ViewGroup nested) {
+        Button found = findButton(nested, label);
+        if (found != null) return found;
+      }
+    }
+    return null;
+  }
+
+  private static TextView findText(ViewGroup group, String label) {
+    for (int i = 0; i < group.getChildCount(); i++) {
+      View child = group.getChildAt(i);
+      if (child instanceof TextView text
+          && !(child instanceof Button)
+          && label.contentEquals(text.getText())) return text;
+      if (child instanceof ViewGroup nested) {
+        TextView found = findText(nested, label);
         if (found != null) return found;
       }
     }

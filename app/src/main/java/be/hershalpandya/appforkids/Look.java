@@ -49,8 +49,40 @@ final class Look {
     return "art/argile/backdrop.webp";
   }
 
+  private static final String[] BASKETS = {
+    "art/argile/basket-wicker.webp",
+    "art/argile/basket-terracotta.webp",
+    "art/argile/basket-mint.webp"
+  };
+
   static String mascot(boolean cheering) {
     return "art/argile" + (cheering ? "/mascot-cheer.webp" : "/mascot.webp");
+  }
+
+  static String mascotCurious() {
+    return "art/argile/mascot-curious.webp";
+  }
+
+  static String mascotProud() {
+    return "art/argile/mascot-proud.webp";
+  }
+
+  /** A 3D clay sorting basket picture, cycling across wicker, terracotta and mint. */
+  static String basket(int index) {
+    return BASKETS[Math.floorMod(index, BASKETS.length)];
+  }
+
+  /** A clay subject medallion picture for the catalogue's subject filter pills. */
+  static String subjectMedallion(String subject) {
+    if (subject == null || subject.isEmpty()) return "art/argile/medallion-all.webp";
+    switch (Symbols.kind(subject)) {
+      case "mathematics":
+        return "art/argile/medallion-mathematics.webp";
+      case "language":
+        return "art/argile/medallion-language.webp";
+      default:
+        return "art/argile/medallion-discovery.webp";
+    }
   }
 
   static String star() {

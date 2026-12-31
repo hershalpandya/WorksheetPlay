@@ -5,6 +5,13 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
 import be.hershalpandya.appforkids.CatalogueFilter.Facet;
 import be.hershalpandya.appforkids.CatalogueFilter.Option;
 import java.util.ArrayList;
@@ -213,6 +220,55 @@ public final class CatalogueScreensTest {
     catalogue.renderCatalogue(rig.content);
     assertTrue(rig.hasText(AppScreens.P1_GAME));
     assertTrue(rig.hasText(AppScreens.P3_GAME));
+  }
+
+  @Test
+  @Config(qualifiers = "w1100dp-h800dp-land-hdpi")
+  @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+  public void subjectChipsShowClayMedallionsOnTablet() throws Exception {
+    ScreenRig rig = new ScreenRig();
+    CatalogueScreens catalogue = screens(rig);
+    GameDefinition stars = rig.game(AppScreens.P1_GAME);
+    GameDefinition words = rig.game(AppScreens.P3_GAME);
+    String mathId = stars.classifications.get(0).subject;
+    String mathLabel = stars.classifications.get(0).subjectLabel;
+    String frenchId = words.classifications.get(0).subject;
+    String frenchLabel = words.classifications.get(0).subjectLabel;
+
+    catalogue.renderCatalogue(rig.content);
+
+    assertChipMedallion(
+        rig.content,
+        rig.activity.getString(R.string.all_games_chip),
+        rig.pictures.get(Look.subjectMedallion(null)));
+    assertChipMedallion(rig.content, mathLabel, rig.pictures.get(Look.subjectMedallion(mathId)));
+    assertChipMedallion(
+        rig.content, frenchLabel, rig.pictures.get(Look.subjectMedallion(frenchId)));
+  }
+
+  private static void assertChipMedallion(ViewGroup root, String label, Bitmap expected) {
+    assertNotNull(expected);
+    Button chip = findButton(root, label);
+    assertNotNull("Expected chip " + label, chip);
+    Drawable start = chip.getCompoundDrawablesRelative()[0];
+    assertTrue("Expected LayerDrawable medallion on " + label, start instanceof LayerDrawable);
+    LayerDrawable badge = (LayerDrawable) start;
+    assertTrue(badge.getDrawable(1) instanceof BitmapDrawable);
+    assertTrue(
+        "Medallion bitmap pixels mismatch on " + label,
+        expected.sameAs(((BitmapDrawable) badge.getDrawable(1)).getBitmap()));
+  }
+
+  private static Button findButton(ViewGroup group, String label) {
+    for (int i = 0; i < group.getChildCount(); i++) {
+      View child = group.getChildAt(i);
+      if (child instanceof Button button && label.contentEquals(button.getText())) return button;
+      if (child instanceof ViewGroup nested) {
+        Button found = findButton(nested, label);
+        if (found != null) return found;
+      }
+    }
+    return null;
   }
 
   @Test

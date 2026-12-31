@@ -119,6 +119,13 @@ final class FakeScreenHost implements ScreenHost {
   }
 
   @Override
+  public int currentGameAttempts() {
+    if (selectedChild == null || game == null || localData == null) return 0;
+    LocalData.Result result = localData.result(selectedChild, game.id, game.revision);
+    return result == null ? 0 : result.attempts;
+  }
+
+  @Override
   public Round round() {
     return round;
   }

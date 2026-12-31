@@ -2,4 +2,8 @@
 <resources>
   <!-- The cheer playing on the snail's picture (#221), so tests can find it. -->
   <item name="cheer" type="id" />
+  <!-- Play-feel micro-motion tags (#370). -->
+  <item name="nudge" type="id" />
+  <item name="slide" type="id" />
+  <item name="press" type="id" />
 </resources>

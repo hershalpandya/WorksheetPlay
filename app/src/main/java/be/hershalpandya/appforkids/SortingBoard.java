@@ -35,6 +35,7 @@ final class SortingBoard {
   private final Button[] itemTiles;
   private final Button[] basketTiles;
   private final LinearLayout[] basketContents;
+  private int justSortedItem = BoardRound.NO_SELECTION;
 
   SortingBoard(
       Context context,
@@ -99,7 +100,19 @@ final class SortingBoard {
       LinearLayout column = new LinearLayout(context);
       column.setOrientation(LinearLayout.VERTICAL);
       cell(basketRow, column, b < baskets.size() - 1);
-      if (basket.picture != null) views.picture(column, basket.picture, 90);
+      if (basket.picture != null) {
+        views.picture(column, basket.picture, 90);
+      } else {
+        ImageView basketArt = views.picture(Look.basket(b));
+        if (basketArt != null) {
+          int artHeightDp = views.size().largeText() ? 48 : 60;
+          LinearLayout.LayoutParams artParams =
+              new LinearLayout.LayoutParams(
+                  LinearLayout.LayoutParams.MATCH_PARENT, views.dp(artHeightDp));
+          artParams.bottomMargin = views.dp(4);
+          column.addView(basketArt, artParams);
+        }
+      }
       basketTiles[b] = views.makeButton(basket.label, 26, false, () -> sort(index));
       if (grow) views.grow(basketTiles[b], 80);
       views.add(column, basketTiles[b], 0);
@@ -168,9 +181,12 @@ final class SortingBoard {
     // A wrong basket tried before costs nothing again, so a double tap changes nothing.
     if (!host.attemptTarget(basket)) return;
     boolean correct = sorting.isDone(item);
+    if (correct) justSortedItem = item;
     refresh();
+    justSortedItem = BoardRound.NO_SELECTION;
     // The card shows and hides in place, so the cheer starts here, after the child's sort.
     if (correct) Cheer.play(goodGuide, true);
+    else Cheer.nudge(basketTiles[basket]);
     if (hadKeyboardFocus && correct) BoardChrome.moveKeyboardFocus(sorting, finish, itemTiles);
     String message = sorting.feedbackMessage();
     selection.announceForAccessibility(correct ? sortedLabel(item) + ". " + message : message);
@@ -206,7 +222,7 @@ final class SortingBoard {
       boolean available = selected != BoardRound.NO_SELECTION && !sorting.isTried(b);
       basketTiles[b].setEnabled(available);
       basketTiles[b].setFocusable(available);
-      basketTiles[b].setBackgroundResource(R.drawable.sorting_basket);
+      views.styleTile(basketTiles[b], Views.Tile.WAITING);
       basketContents[b].removeAllViews();
       basketContents[b].setBackground(null);
     }
@@ -223,6 +239,7 @@ final class SortingBoard {
       // An empty basket shows no tray, only the room for its cards.
       basketContents[item.basket].setBackground(views.rounded(c.task(), Look.RADIUS));
       views.add(basketContents[item.basket], chip, 6);
+      if (i == justSortedItem) Cheer.slideIn(chip);
     }
     String message = sorting.feedbackMessage();
     boolean hint = sorting.verdict() == BoardRound.Verdict.RETRY;

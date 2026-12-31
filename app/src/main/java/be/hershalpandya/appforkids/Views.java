@@ -436,6 +436,29 @@ final class Views {
     text.setCompoundDrawablePadding(dp(10));
   }
 
+  /**
+   * Puts a clay subject medallion on a soft disc at the start of {@code text}, {@code sizeDp}
+   * square. If the bitmap is missing, falls back to {@code fallbackSymbol} (or nothing if 0).
+   */
+  void setMedallion(TextView text, String path, int fallbackSymbol, int sizeDp) {
+    android.graphics.Bitmap bitmap = path == null ? null : pictures.get(path);
+    if (bitmap == null) {
+      setSymbol(text, fallbackSymbol);
+      return;
+    }
+    GradientDrawable disc = new GradientDrawable();
+    disc.setShape(GradientDrawable.OVAL);
+    disc.setColor(c.surface());
+    Drawable picture = new BitmapDrawable(activity.getResources(), bitmap);
+    LayerDrawable badge = new LayerDrawable(new Drawable[] {disc, picture});
+    int inset = dp(2);
+    badge.setLayerInset(1, inset, inset, inset, inset);
+    int size = dp(sizeDp);
+    badge.setBounds(0, 0, size, size);
+    text.setCompoundDrawablesRelative(badge, null, null, null);
+    text.setCompoundDrawablePadding(dp(8));
+  }
+
   Button makeButton(String label, int size, boolean main, Runnable action) {
     Button button = new Button(activity);
     button.setText(label);
@@ -464,6 +487,7 @@ final class Views {
         new int[] {android.R.attr.state_pressed}, flat(face, rim, Look.RADIUS, Look.DEPTH, 0));
     states.addState(new int[] {}, raised(face, rim, Look.RADIUS, Look.DEPTH, 0));
     view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x44ffffff), states, null));
+    Cheer.attachPress(view);
   }
 
   private static int darker(int color) {
@@ -471,10 +495,11 @@ final class Views {
         Color.red(color) * 2 / 3, Color.green(color) * 2 / 3, Color.blue(color) * 2 / 3);
   }
 
-  /** How a matching tile looks: waiting in its column, the chosen word, or a found pair. */
+  /** How a matching or sorting tile looks: waiting, chosen, or matched. */
   enum Tile {
     LEFT,
     RIGHT,
+    WAITING,
     CHOSEN,
     MATCHED
   }
@@ -488,6 +513,7 @@ final class Views {
         paint(tile, c.goodSoft(), c.goodDepth(), c.goodInk(), 3);
         break;
       case RIGHT:
+      case WAITING:
         paint(tile, c.waiting(), c.edge(), c.ink(), 2);
         break;
       default:
@@ -516,6 +542,7 @@ final class Views {
     states.addState(new int[] {}, raised(face, rim, radius, depth, stroke));
     int ripple = Look.contrast(face, Color.WHITE) > 3 ? 0x44ffffff : 0x22000000;
     button.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), states, null));
+    Cheer.attachPress(button);
   }
 
   GradientDrawable rounded(int color, int radius) {

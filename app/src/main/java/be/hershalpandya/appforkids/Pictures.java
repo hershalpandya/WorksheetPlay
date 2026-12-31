@@ -4,6 +4,7 @@ import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.Matrix;
 import android.graphics.Paint;
@@ -75,14 +76,27 @@ final class Pictures {
    * it stays put while the page scrolls, so the decoration stays at the screen's edges.
    */
   static final class Backdrop extends Drawable {
+    /** Static ~18% page-tint scrim alpha applied during active rounds (A5, #370). */
+    static final int FOCUS_VEIL_ALPHA = Math.round(0.18f * 255);
+
     private final Bitmap bitmap;
     private final int fallback;
+    private final int veilAlpha;
     private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
     private final Matrix matrix = new Matrix();
 
     Backdrop(Bitmap bitmap, int fallback) {
+      this(bitmap, fallback, 0);
+    }
+
+    Backdrop(Bitmap bitmap, int fallback, int veilAlpha) {
       this.bitmap = bitmap;
       this.fallback = fallback;
+      this.veilAlpha = Math.max(0, Math.min(255, veilAlpha));
+    }
+
+    int veilAlpha() {
+      return veilAlpha;
     }
 
     @Override
@@ -101,6 +115,11 @@ final class Pictures {
       canvas.save();
       canvas.clipRect(bounds);
       canvas.drawBitmap(bitmap, matrix, paint);
+      if (veilAlpha > 0) {
+        canvas.drawColor(
+            Color.argb(
+                veilAlpha, Color.red(fallback), Color.green(fallback), Color.blue(fallback)));
+      }
       canvas.restore();
     }
 

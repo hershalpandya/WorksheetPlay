@@ -695,6 +695,15 @@ public final class MainActivity extends Activity implements ScreenHost {
   }
 
   @Override
+  public int currentGameAttempts() {
+    LocalData.Child child = session.child();
+    GameDefinition game = session.game();
+    if (child == null || game == null || localData == null) return 0;
+    LocalData.Result result = localData.result(child, game.id, game.revision);
+    return result == null ? 0 : result.attempts;
+  }
+
+  @Override
   public Round round() {
     return session.round();
   }
@@ -769,7 +778,8 @@ public final class MainActivity extends Activity implements ScreenHost {
   private Page page(Width allowed) {
     speakers.clear();
     scroll = new ScrollView(this);
-    scroll.setBackground(new Pictures.Backdrop(pictures.get(Look.backdrop()), c.page()));
+    int veilAlpha = screen == Screen.ROUND ? Pictures.Backdrop.FOCUS_VEIL_ALPHA : 0;
+    scroll.setBackground(new Pictures.Backdrop(pictures.get(Look.backdrop()), c.page(), veilAlpha));
     scroll.setFillViewport(true);
     ViewCompat.setOnApplyWindowInsetsListener(
         scroll,

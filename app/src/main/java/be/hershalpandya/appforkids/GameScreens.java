@@ -3,6 +3,11 @@ package be.hershalpandya.appforkids;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.BackgroundColorSpan;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -12,9 +17,13 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** A game's instructions, its rounds and its end, with the pieces they share. */
 final class GameScreens {
+  private static final Pattern BLANK_PATTERN = Pattern.compile("_{2,}|…|\\.{3}");
+
   private final Context context;
   private final ScreenHost host;
   private final Views views;
@@ -23,6 +32,17 @@ final class GameScreens {
 
   /** The current round's trail; each drawing of the round screen makes a new one. */
   private TrailView trail;
+
+  /** Choice index just tried wrongly, nudged once on the next fresh render (#370). */
+  private int justTriedWrongIndex = -1;
+
+  private GameRound justTriedRound;
+  private int justTriedQuestionIndex = -1;
+
+  /** Game whose worked example toggle state is held, and whether it is expanded (A4, #370). */
+  private String exampleStateGameId;
+
+  private boolean exampleExpanded;
 
   GameScreens(Context context, ScreenHost host, Views views, Pictures pictures) {
     this.context = context;
@@ -35,25 +55,58 @@ final class GameScreens {
     Views.Panes instructions = views.panes(content, 3, 2);
     boolean roomy = views.size().roomy();
     boolean larger = roomy && shortInstructions();
-    host.speakers()
-        .add(
-            views.title(instructions.start, host.game().title, 38), ClipKeys.title(host.game().id));
-    if (host.game().story != null)
-      storyLine(instructions.start, host.game().story.intro(), false, larger);
+    GameDefinition game = host.game();
+    boolean collapsible =
+        GameDefinition.gradeIndex(game.year) >= 3 && host.currentGameAttempts() >= 1;
+    if (!collapsible) {
+      exampleStateGameId = game.id;
+      exampleExpanded = true;
+    } else if (!game.id.equals(exampleStateGameId)) {
+      exampleStateGameId = game.id;
+      exampleExpanded = false;
+    }
+    host.speakers().add(views.title(instructions.start, game.title, 38), ClipKeys.title(game.id));
+    if (game.story != null) storyLine(instructions.start, game.story.intro(), false, larger);
     LinearLayout example = views.card(instructions.start, c.task());
     // The example takes the panel's spare height, so no empty band is left under it.
     views.takeSpareHeight(example);
-    TextView task = views.body(example, host.game().instructions);
+    TextView task = views.body(example, game.instructions);
     boolean largest = larger && fewWords();
     if (larger) task.setTextSize(largest ? 28 : 26);
-    host.speakers().add(task, ClipKeys.instructions(host.game().id));
+    host.speakers().add(task, ClipKeys.instructions(game.id));
+    Button toggle =
+        collapsible
+            ? views.makeButton(
+                context.getString(exampleExpanded ? R.string.hide_example : R.string.show_example),
+                roomy ? 22 : 18,
+                false,
+                () -> {})
+            : null;
+    if (toggle != null) views.add(example, toggle, 14);
     TextView workedExample =
-        views.heading(example, host.game().workedExample, largest ? 48 : larger ? 40 : 28);
-    present(workedExample, host.game().workedExamplePresentation);
-    if (host.game().workedExamplePresentation.clip() == null) {
-      host.speakers().add(workedExample, ClipKeys.workedExample(host.game().id));
+        views.heading(example, game.workedExample, largest ? 48 : larger ? 40 : 28);
+    present(workedExample, game.workedExamplePresentation);
+    if (game.workedExamplePresentation.clip() == null) {
+      host.speakers().add(workedExample, ClipKeys.workedExample(game.id));
     }
-    if (host.game().picture != null) views.picture(example, host.game().picture, 220);
+    if (toggle != null) {
+      workedExample.setVisibility(exampleExpanded ? View.VISIBLE : View.GONE);
+      toggle.setOnClickListener(
+          v -> {
+            exampleExpanded = !exampleExpanded;
+            toggle.setText(exampleExpanded ? R.string.hide_example : R.string.show_example);
+            workedExample.setVisibility(exampleExpanded ? View.VISIBLE : View.GONE);
+            host.speakers().refresh();
+          });
+      host.speakers()
+          .add(
+              toggle,
+              () ->
+                  new ReadAloudPlayer.Clip(
+                      exampleExpanded ? ClipKeys.HIDE_EXAMPLE : ClipKeys.SHOW_EXAMPLE,
+                      toggle.getText().toString()));
+    }
+    if (game.picture != null) views.picture(example, game.picture, 220);
 
     // The invitation to play: the guide, then « Jouer », and the way out apart at the bottom. A
     // game with a story already has the snail beside its story line.
@@ -150,7 +203,7 @@ final class GameScreens {
     ImageView cheering =
         host.game().story != null
             ? storyLine(complete.start, host.game().story.ending(), true, views.size().roomy())
-            : mascot(complete.start, true, views.size().roomy() ? 320 : 230);
+            : mascot(complete.start, Look.mascotProud(), views.size().roomy() ? 320 : 230);
     Cheer.play(cheering, host.cheerEarned());
     Button replay =
         views.button(
@@ -178,15 +231,34 @@ final class GameScreens {
   private void renderRound(LinearLayout content, boolean announceFeedback) {
     GameRound round = (GameRound) host.round();
     GameDefinition.Question question = round.question();
+    int nudgeIndex = -1;
+    if (announceFeedback
+        && justTriedRound == round
+        && justTriedQuestionIndex == round.questionIndex()
+        && !round.isAnswered()) {
+      nudgeIndex = justTriedWrongIndex;
+    }
+    justTriedWrongIndex = -1;
+    justTriedRound = null;
+    justTriedQuestionIndex = -1;
     // Before a try the points line shows what the question is worth, after one what it is worth
     // or won.
     Views.Panes panes =
-        questionLayout(content, round, question, round.questionIndex(), round.pointsLine());
+        questionLayout(
+            content,
+            round,
+            question,
+            round.questionIndex(),
+            round.pointsLine(),
+            round.isAnswered());
     LinearLayout task = panes.start;
     LinearLayout answers = panes.end;
 
     if (!round.isAnswered()) {
-      addChoices(answers, question, i -> answerButton(round, question, i));
+      List<Button> buttons = addChoices(answers, question, i -> answerButton(round, question, i));
+      if (nudgeIndex >= 0 && nudgeIndex < buttons.size()) {
+        Cheer.nudge(buttons.get(nudgeIndex));
+      }
     }
 
     renderFeedback(
@@ -226,14 +298,15 @@ final class GameScreens {
       GameRound round,
       GameDefinition.Question question,
       int position,
-      PointsLine points) {
+      PointsLine points,
+      boolean completed) {
     // The objects to count on one side, the answers on the other, and the way out under the
     // objects, away from the answers.
     Views.Panes panes = views.panes(content, 1, 1);
     views.body(
         panes.start,
         context.getString(R.string.question_progress, position + 1, round.questionCount()));
-    promptAndVisuals(panes.start, question);
+    promptAndVisuals(panes.start, question, completed);
     new PointsCard(context, views, panes.end).show(points, R.plurals.question_points);
     return panes;
   }
@@ -244,7 +317,7 @@ final class GameScreens {
   }
 
   /** The question's choices in order, each made and dressed by {@code choiceButton}. */
-  private void addChoices(
+  private List<Button> addChoices(
       LinearLayout answers, GameDefinition.Question question, ChoiceButton choiceButton) {
     boolean stacked = stackedChoices(question);
     LinearLayout choices = choiceList(answers, stacked);
@@ -258,6 +331,7 @@ final class GameScreens {
     }
     // Side by side, a word of four wide letters (« dans ») is wider than its tile.
     if (!stacked) keepWordsWhole(choices, buttons);
+    return buttons;
   }
 
   /** Choice {@code index} of the question in play: a tap tries it. */
@@ -273,6 +347,11 @@ final class GameScreens {
                 return;
               // A wrong choice tried before costs nothing: the child may have tapped twice.
               if (!host.answer(choice)) return;
+              if (!round.isAnswered()) {
+                justTriedWrongIndex = index;
+                justTriedRound = round;
+                justTriedQuestionIndex = round.questionIndex();
+              }
               host.render(true);
               host.readAnswer(
                   round.isAnswered(),
@@ -308,13 +387,51 @@ final class GameScreens {
    * look at fill its spare height, or a question of words alone stands in its middle. What follows
    * then sits at the panel's end. In one column the page keeps its plain reading order.
    */
-  private void promptAndVisuals(LinearLayout task, GameDefinition.Question question) {
+  private void promptAndVisuals(
+      LinearLayout task, GameDefinition.Question question, boolean completed) {
     boolean wordsAlone = views.size().roomy() && !showsThings(question);
     if (wordsAlone) views.spacer(task);
     int size = wordsAlone && question.prompt.length() <= 80 ? 42 : 34;
-    present(views.heading(task, question.prompt, size), question.presentation("prompt"));
+    TextView heading = views.heading(task, question.prompt, size);
+    GamePresentation promptPresentation = question.presentation("prompt");
+    if (completed) {
+      CharSequence filled = completedPrompt(question, c);
+      if (filled != question.prompt) {
+        heading.setText(filled);
+        if (promptPresentation.symbol() != 0) views.setSymbol(heading, promptPresentation.symbol());
+        if (promptPresentation.clip() != null) {
+          host.speakers()
+              .add(
+                  heading,
+                  () -> new ReadAloudPlayer.Clip(promptPresentation.clip(), question.prompt));
+        }
+        renderQuestionVisuals(task, question);
+        if (wordsAlone) views.spacer(task);
+        return;
+      }
+    }
+    present(heading, promptPresentation);
     renderQuestionVisuals(task, question);
     if (wordsAlone) views.spacer(task);
+  }
+
+  /**
+   * Replaces the first blank marker ({@code …}, {@code ___}, {@code ...}) in {@code
+   * question.prompt} with the right answer styled in soft-good background and good-ink foreground
+   * (#370). Returns {@code question.prompt} unchanged if it has no blank marker.
+   */
+  static CharSequence completedPrompt(GameDefinition.Question question, Look.Palette c) {
+    Matcher matcher = BLANK_PATTERN.matcher(question.prompt);
+    if (!matcher.find()) return question.prompt;
+    SpannableStringBuilder out = new SpannableStringBuilder(question.prompt);
+    int start = matcher.start();
+    int end = start + question.answer.length();
+    out.replace(start, matcher.end(), question.answer);
+    out.setSpan(
+        new BackgroundColorSpan(c.goodSoft()), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    out.setSpan(new ForegroundColorSpan(c.goodInk()), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    out.setSpan(new StyleSpan(Typeface.BOLD), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    return out;
   }
 
   /** Whether there is a picture, a diagram or something to count, beyond words. */
@@ -418,7 +535,8 @@ final class GameScreens {
   private void renderReview(LinearLayout content, GameRound round, int position) {
     GameDefinition.Question question = round.question(position);
     Views.Panes panes =
-        questionLayout(content, round, question, position, round.reviewedPointsLine(position));
+        questionLayout(
+            content, round, question, position, round.reviewedPointsLine(position), false);
     LinearLayout task = panes.start;
     LinearLayout answers = panes.end;
     addChoices(answers, question, i -> reviewedButton(question, i));
@@ -527,8 +645,9 @@ final class GameScreens {
   FeedbackCard feedbackCardWithGuide(LinearLayout parent, boolean correct) {
     LinearLayout card = views.card(parent, c.surface());
     card.setBackground(feedbackBackground(correct));
-    if (!views.size().wide()) return new FeedbackCard(card, null);
-    return besideGuide(card, views.picture(Look.mascot(correct)), 76, 12);
+    if (!views.size().wide() || views.size().cramped()) return new FeedbackCard(card, null);
+    String guidePath = correct ? Look.mascot(true) : Look.mascotCurious();
+    return besideGuide(card, views.picture(guidePath), 76, 12);
   }
 
   /**
@@ -653,8 +772,12 @@ final class GameScreens {
    * it, or null when none is shown.
    */
   private ImageView mascot(LinearLayout parent, boolean cheering, int height) {
+    return mascot(parent, Look.mascot(cheering), height);
+  }
+
+  private ImageView mascot(LinearLayout parent, String path, int height) {
     if (!views.size().wide()) return null;
-    ImageView guide = views.picture(Look.mascot(cheering));
+    ImageView guide = views.picture(path);
     if (guide == null) return null;
     LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, views.dp(height));
     params.topMargin = views.dp(16);
@@ -664,14 +787,15 @@ final class GameScreens {
 
   /**
    * A story line told by the guide: on a wide screen the snail stands beside it, waiting before
-   * play and cheering after it; on a phone the words stand alone (C4). The line gets a 🔊 only when
+   * play and proud after it; on a phone the words stand alone (C4). The line gets a 🔊 only when
    * its own clip, such as {@code game-<id>-story-intro}, is approved. Returns the snail, or null
    * when none is shown.
    */
   private ImageView storyLine(LinearLayout parent, String line, boolean ending, boolean larger) {
     LinearLayout card = views.card(parent, c.surface());
     LinearLayout words = card;
-    ImageView guide = views.size().wide() ? views.picture(Look.mascot(ending)) : null;
+    String path = ending ? Look.mascotProud() : Look.mascot(false);
+    ImageView guide = views.size().wide() ? views.picture(path) : null;
     if (guide != null) words = besideGuide(card, guide, ending ? 150 : 110, 16).words();
     TextView told = views.body(words, line);
     if (larger) told.setTextSize(28);
