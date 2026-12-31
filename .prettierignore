@@ -15,5 +15,6 @@ app/src/*/heard-clips.json
 !.agents/skills/flemish-dutch-language-review
 !.agents/skills/french-language-review
 !.agents/skills/gemini-calls
+!.agents/skills/improve-app-ui-design
 !.agents/skills/indian-english-language-review
 !.agents/skills/testing

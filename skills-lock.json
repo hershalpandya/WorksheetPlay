@@ -8,6 +8,14 @@
       "source": "hershalpandya/skills",
       "sourceType": "github"
     },
+    "audit": {
+      "commit": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+      "computedHash": "a5e8291d1f22c1d5b34a70e4cf932e5296b2687bb1b951ed0d994b2b868921d7",
+      "installMode": "copy",
+      "skillPath": "plugins/product-design/skills/audit/SKILL.md",
+      "source": "openai/plugins",
+      "sourceType": "github"
+    },
     "claude-handoff": {
       "commit": "fb15a0c59bf60b9343b383bb35c0f95d242d5040",
       "computedHash": "a9ac1d98a28b9d5bb37a4801e473929af6781ff9d2ff681f4023ff80172eff74",
@@ -54,6 +62,22 @@
       "installMode": "copy",
       "skillPath": "skills/ea/SKILL.md",
       "source": "hershalpandya/skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "installMode": "copy",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "gemini-frontend-design": {
+      "commit": "19edd061dae1c4d792928177b7b8a16f0de8e7b6",
+      "computedHash": "9a0cfd9094b4e4c762c4a218b0da34178453004bbf350baef81f3f31800dfd36",
+      "installMode": "copy",
+      "skillPath": "skills/gemini-frontend-design/SKILL.md",
+      "source": "google-gemini/demolab",
       "sourceType": "github"
     },
     "git-guardrails-claude-code": {

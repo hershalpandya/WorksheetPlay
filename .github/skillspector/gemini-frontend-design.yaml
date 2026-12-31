@@ -1,0 +1,10 @@
+# SkillSpector baseline for gemini-frontend-design, reviewed 2026-12-31.
+# Reviewed at google-gemini/demolab 19edd06: pure markdown frontend design guidance with 0 findings
+# and no executable scripts.
+# allow-incomplete: SkillSpector's bounded static_patterns_tool_misuse parser cannot resolve the
+# expansion boundary on lines 233-245 (prose about CSS transitions, `@media (prefers-reduced-motion)`,
+# and viewport inspection) and flags CSS unit literals (`0.8125rem`, `-0.02em`) as missing file refs.
+version: 2
+scanner_version: 2.13.9
+rules: []
+fingerprints: []
