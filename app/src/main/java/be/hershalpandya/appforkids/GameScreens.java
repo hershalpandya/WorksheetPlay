@@ -826,28 +826,25 @@ final class GameScreens {
     return mascot(parent, Look.mascot(cheering), height);
   }
 
+  private static final float WREATH_SNAIL_SCALE = 0.72f;
+
   /**
    * The proud snail framed by the calm clay completion wreath on wide screens. Falls back to the
    * plain proud snail when the wreath bitmap is absent.
    */
   private ImageView mascotWithWreath(LinearLayout parent, int height) {
     if (!views.size().wide()) return null;
+    ImageView wreath = views.picture(Look.emblemWreath());
+    if (wreath == null) return mascot(parent, Look.mascotProud(), height);
     ImageView guide = views.picture(Look.mascotProud());
     if (guide == null) return null;
-    ImageView wreath = views.picture(Look.emblemWreath());
-    if (wreath == null) {
-      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, views.dp(height));
-      params.topMargin = views.dp(16);
-      parent.addView(guide, params);
-      return guide;
-    }
     FrameLayout stage = new FrameLayout(context);
     stage.setClipChildren(false);
     stage.setClipToPadding(false);
     wreath.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     stage.addView(
         wreath, new FrameLayout.LayoutParams(views.dp(height), views.dp(height), Gravity.CENTER));
-    int snailSize = Math.round(height * 0.72f);
+    int snailSize = Math.round(height * WREATH_SNAIL_SCALE);
     stage.addView(
         guide,
         new FrameLayout.LayoutParams(views.dp(snailSize), views.dp(snailSize), Gravity.CENTER));

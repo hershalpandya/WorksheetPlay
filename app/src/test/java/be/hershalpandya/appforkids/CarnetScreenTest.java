@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -12,6 +13,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import java.util.List;
+import java.util.Map;
+import java.util.regex.Pattern;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -57,6 +60,14 @@ public final class CarnetScreenTest {
     return false;
   }
 
+  private static void assertNoRatios(ScreenRig rig) {
+    int total = rig.host.games.size();
+    Pattern ratio = Pattern.compile("\\b\\d+\\s*(/|sur)\\s*" + total + "\\b");
+    for (String text : rig.visibleTexts()) {
+      assertFalse("Carnet must not show ratio: " + text, ratio.matcher(text).find());
+    }
+  }
+
   @Test
   public void emptyStateShowsSnailAndNoGamesOrRatios() throws Exception {
     ScreenRig rig = new ScreenRig();
@@ -75,10 +86,7 @@ public final class CarnetScreenTest {
     assertNotNull("Expected clay snail bitmap", snail);
     assertTrue("Expected clay snail on empty Carnet", hasImageWithBitmap(rig.content, snail));
 
-    int total = rig.host.games.size();
-    for (String text : rig.visibleTexts()) {
-      assertFalse("Carnet must not show ratio: " + text, text.contains("/" + total));
-    }
+    assertNoRatios(rig);
   }
 
   @Test
@@ -110,6 +118,7 @@ public final class CarnetScreenTest {
     assertTrue(
         "Expected deterministic stamp on completed game card",
         hasImageWithBitmap(rig.content, expectedStamp));
+    assertNoRatios(rig);
   }
 
   @Test
@@ -166,5 +175,94 @@ public final class CarnetScreenTest {
     rig.tap(rig.activity.getString(R.string.back_to_games));
     assertEquals(Screen.CATALOGUE, rig.host.screen);
     assertNotNull(rig.host.localData.completedResults(child).get(done.id));
+  }
+
+  @Test
+  public void completedGamesSortNewestFirstAndIgnoreDeletedGameIds() throws Exception {
+    ScreenRig rig = new ScreenRig();
+    LocalData.Child child = addChild(rig, "Léa");
+    rig.host.selectedChild = child;
+
+    GameDefinition older = rig.game(AppScreens.P1_GAME);
+    GameDefinition newer = rig.game(AppScreens.P3_GAME);
+    assertTrue(
+        rig.host.localData.finishRound(
+            child, older.id, older.revision, Round.start(older).itemCount(), 5, 6, 0, 1_000L));
+    assertTrue(
+        rig.host.localData.finishRound(
+            child, newer.id, newer.revision, Round.start(newer).itemCount(), 6, 6, 0, 5_000L));
+    assertTrue(rig.host.localData.finishRound(child, "removed-old-game", 1, 4, 4, 4, 0, 9_000L));
+
+    screen(rig).render(rig.content);
+
+    List<String> texts = rig.visibleTexts();
+    int newerPos = texts.indexOf(newer.title);
+    int olderPos = texts.indexOf(older.title);
+    assertTrue("Expected newer game in Carnet", newerPos >= 0);
+    assertTrue("Expected older game in Carnet", olderPos >= 0);
+    assertTrue("Expected newest completed game first", newerPos < olderPos);
+    assertNoRatios(rig);
+  }
+
+  @Test
+  public void unscoredAndPreviousRevisionCompletedGamesRenderTruthfully() throws Exception {
+    ScreenRig rig = new ScreenRig();
+    LocalData.Child child = addChild(rig, "Léa");
+    rig.host.selectedChild = child;
+
+    GameDefinition unscored = rig.game(AppScreens.P1_GAME);
+    GameDefinition revised = rig.game(AppScreens.P3_GAME);
+    // Write a legacy unscored result (no score/maximum) alongside a previous-revision result.
+    String legacyJson =
+        String.format(
+            "{\"%s\":{\"%s\":{\"revision\":%d,\"count\":%d},\"%s\":{\"revision\":%d,\"count\":%d,\"score\":5,\"maximum\":6,\"attempts\":2}}}",
+            child.id,
+            unscored.id,
+            unscored.revision,
+            unscored.questions.size(),
+            revised.id,
+            revised.revision + 99,
+            Round.start(revised).itemCount());
+    rig.activity
+        .getSharedPreferences(LocalData.PREFERENCES_NAME, Context.MODE_PRIVATE)
+        .edit()
+        .putString("results", legacyJson)
+        .commit();
+    rig.host.localData = LocalData.open(rig.activity);
+    rig.host.localData.loadChildren();
+
+    screen(rig).render(rig.content);
+
+    assertTrue(rig.hasText(unscored.title));
+    assertTrue(rig.hasText(rig.activity.getString(R.string.game_done)));
+    assertFalse(rig.hasText(rig.activity.getString(R.string.best_score, 0, 0)));
+
+    assertTrue(rig.hasText(revised.title));
+    assertTrue(rig.hasText(rig.activity.getString(R.string.previous_version_done)));
+    assertFalse(rig.hasText(rig.activity.getString(R.string.best_score, 5, 6)));
+  }
+
+  @Test
+  public void unreadableResultsShowsNoticeInsteadOfEmptyCarnet() throws Exception {
+    ScreenRig rig = new ScreenRig();
+    LocalData.Child child = addChild(rig, "Léa");
+    rig.host.selectedChild = child;
+
+    assertEquals(Map.of(), rig.host.localData.completedResults(null));
+
+    rig.activity
+        .getSharedPreferences(LocalData.PREFERENCES_NAME, Context.MODE_PRIVATE)
+        .edit()
+        .putString("results", "{corrupt-json")
+        .commit();
+    rig.host.localData = LocalData.open(rig.activity);
+    rig.host.localData.loadChildren();
+
+    assertEquals(Map.of(), rig.host.localData.completedResults(child));
+
+    screen(rig).render(rig.content);
+
+    assertTrue(rig.hasText(rig.activity.getString(R.string.results_unreadable)));
+    assertFalse(rig.hasText(rig.activity.getString(R.string.carnet_empty)));
   }
 }

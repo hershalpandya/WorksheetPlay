@@ -607,7 +607,7 @@ public final class GameScreensTest {
   @Test
   @Config(qualifiers = "w1100dp-h800dp-land-hdpi")
   @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
-  public void retryFeedbackUsesCuriousSnailAndCompletionUsesProudSnail() {
+  public void retryFeedbackUsesCuriousSnailAndCompletionUsesProudSnail() throws Exception {
     round.answer(wrongChoice());
     screens.renderRoundScreen(rig.content, true);
     Bitmap curious = rig.pictures.get(Look.mascotCurious());
@@ -623,6 +623,67 @@ public final class GameScreensTest {
     Bitmap proud = rig.pictures.get(Look.mascotProud());
     assertNotNull(proud);
     assertTrue(hasImageBitmap(rig.content, proud));
+
+    // A non-story game on a wide screen frames the proud snail with the completion wreath.
+    rig.host.game =
+        syntheticGame(
+            "synthetic-wreath",
+            "P1",
+            "Combien font 1 + 1 ?",
+            new String[] {"1", "2", "3"},
+            "2",
+            "Exemple : 1 + 1 = 2");
+    GameRound nonStoryRound = (GameRound) Round.start(rig.host.game);
+    nonStoryRound.answer("2");
+    rig.host.round = nonStoryRound;
+    rig.page();
+    screens.renderComplete(rig.content);
+    Bitmap wreath = rig.pictures.get(Look.emblemWreath());
+    assertNotNull(wreath);
+    assertTrue("Expected completion wreath on wide screen", hasImageBitmap(rig.content, wreath));
+  }
+
+  @Test
+  @Config(qualifiers = "w1100dp-h800dp-land-hdpi")
+  @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+  public void trailViewDrawsFinishFlowerOnlyBeforeFinalStep() {
+    Bitmap snail = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
+    snail.eraseColor(0xff2f7f74);
+    Bitmap flower = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
+    flower.eraseColor(0xffff00ff);
+
+    TrailView trail = new TrailView(rig.activity, rig.views, snail, flower);
+    trail.measure(
+        View.MeasureSpec.makeMeasureSpec(400, View.MeasureSpec.EXACTLY),
+        View.MeasureSpec.makeMeasureSpec(100, View.MeasureSpec.AT_MOST));
+    trail.layout(0, 0, trail.getMeasuredWidth(), trail.getMeasuredHeight());
+
+    // In-progress round (done < steps): flower pixels appear on the finish stone.
+    trail.show(round);
+    Bitmap inProgress =
+        Bitmap.createBitmap(trail.getWidth(), trail.getHeight(), Bitmap.Config.ARGB_8888);
+    trail.draw(new android.graphics.Canvas(inProgress));
+    assertTrue("Expected finish flower pixels when done < steps", hasColor(inProgress, 0xffff00ff));
+
+    // Completed round (done == steps): snail replaces the finish flower.
+    while (!round.isComplete()) {
+      round.answer(round.question().answer);
+      if (!round.isLastQuestion()) round.advanceToNextQuestion();
+    }
+    trail.show(round);
+    Bitmap finished =
+        Bitmap.createBitmap(trail.getWidth(), trail.getHeight(), Bitmap.Config.ARGB_8888);
+    trail.draw(new android.graphics.Canvas(finished));
+    assertFalse("Finish flower must hide when done == steps", hasColor(finished, 0xffff00ff));
+  }
+
+  private static boolean hasColor(Bitmap bitmap, int color) {
+    for (int y = 0; y < bitmap.getHeight(); y++) {
+      for (int x = 0; x < bitmap.getWidth(); x++) {
+        if (bitmap.getPixel(x, y) == color) return true;
+      }
+    }
+    return false;
   }
 
   private static boolean hasImageBitmap(ViewGroup group, Bitmap expected) {

@@ -16,6 +16,8 @@ import android.view.View;
  */
 @SuppressLint("ViewConstructor") // Made in code only, never from XML.
 final class TrailView extends View {
+  private static final float FINISH_FLOWER_SCALE = 0.72f;
+
   private final Views views;
   private final Bitmap snail;
   private final Bitmap finishFlower;
@@ -93,7 +95,7 @@ final class TrailView extends View {
     }
 
     if (finishFlower != null && done < steps) {
-      float flowerSize = size * 0.72f;
+      float flowerSize = size * FINISH_FLOWER_SCALE;
       float flowerTall = flowerSize * finishFlower.getHeight() / finishFlower.getWidth();
       float fx = first + steps * gap;
       place.set(
