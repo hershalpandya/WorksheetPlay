@@ -235,6 +235,10 @@ def play_starter(driver: InstalledApp = DRIVER) -> None:
     driver.tap(driver.ui.text("add"))
     driver.tap("Alice")
     driver.visible(driver.ui.text("games"))
+    driver.tap(driver.ui.text("my_carnet"))
+    driver.visible(driver.ui.text("carnet_title"))
+    driver.visible(driver.ui.text("carnet_empty"), absent=(stars["title"], synonyms["title"]))
+    driver.tap(driver.ui.text("back_to_games"))
     driver.visible(stars["title"])
     driver.choose_filter(driver.ui.text("year_filter", driver.ui.text("all_years_short")), "P1")
     driver.choose_filter(
@@ -283,6 +287,12 @@ def play_starter(driver: InstalledApp = DRIVER) -> None:
     driver.visible(driver.ui.text("best_score", 5, 6))
     driver.tap(driver.ui.text("filters"), scroll_up_first=True)
     driver.tap(driver.ui.text("clear_filters"))
+    driver.tap(driver.ui.text("my_carnet"), scroll_up_first=True)
+    driver.visible(driver.ui.text("carnet_title"))
+    driver.visible(stars["title"])
+    driver.visible(synonyms["title"])
+    driver.visible(driver.ui.quantity("carnet_play_count", 1, 1))
+    driver.tap(driver.ui.text("back_to_games"))
     driver.choose_filter(driver.ui.text("year_filter", driver.ui.text("all_years_short")), "P1")
     # « Rejouer » without an answer saved no place, so the game starts from its instructions (#285).
     driver.tap(stars["title"])
