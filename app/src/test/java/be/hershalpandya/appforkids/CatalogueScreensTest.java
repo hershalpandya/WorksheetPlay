@@ -8,10 +8,12 @@ import static org.junit.Assert.assertTrue;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.TextView;
 import be.hershalpandya.appforkids.CatalogueFilter.Facet;
 import be.hershalpandya.appforkids.CatalogueFilter.Option;
 import java.util.ArrayList;
@@ -20,6 +22,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
 /**
@@ -326,11 +329,95 @@ public final class CatalogueScreensTest {
   public void myCarnetButtonIsAlwaysVisibleInCatalogueAndOpensCarnet() throws Exception {
     ScreenRig rig = new ScreenRig();
     CatalogueScreens catalogue = screens(rig);
-    catalogue.renderCatalogue(rig.content);
-
     String carnetLabel = rig.activity.getString(R.string.my_carnet);
+
+    // Preview mode (no selected child) hides « Mon carnet ».
+    catalogue.renderCatalogue(rig.content);
+    assertFalse("Preview mode without child must hide « Mon carnet »", rig.hasText(carnetLabel));
+
+    // With a selected child, « Mon carnet » is visible on wide layout and opens Carnet.
+    assertEquals(LocalData.AddResult.ADDED, rig.host.localData.addChild("Léa"));
+    rig.host.selectedChild = rig.host.localData.children().get(0);
+    rig.page();
+    catalogue.renderCatalogue(rig.content);
     assertTrue("Expected « Mon carnet » button in catalogue header", rig.hasText(carnetLabel));
     rig.tap(carnetLabel);
     assertEquals(Screen.CARNET, rig.host.screen);
+
+    // Also visible when active filters match zero games.
+    rig.host.screen = Screen.CATALOGUE;
+    catalogue.restoreFilter(CatalogueFilter.ALL.with(Facet.YEAR, new Option("P6", null, "P6")));
+    rig.host.games = List.of(rig.game(AppScreens.P1_GAME));
+    rig.page();
+    catalogue.renderCatalogue(rig.content);
+    assertTrue(
+        "Expected « Mon carnet » even when filters match zero games", rig.hasText(carnetLabel));
+
+    // And visible on narrow (phone) layout.
+    RuntimeEnvironment.setQualifiers(Device.PHONE_100.qualifiers);
+    ScreenRig narrowRig = new ScreenRig();
+    narrowRig.host.selectedChild = narrowRig.host.localData.children().get(0);
+    CatalogueScreens narrowCatalogue = screens(narrowRig);
+    narrowCatalogue.renderCatalogue(narrowRig.content);
+    assertTrue(
+        "Expected « Mon carnet » button on narrow catalogue layout",
+        narrowRig.hasText(narrowRig.activity.getString(R.string.my_carnet)));
+  }
+
+  @Test
+  public void pageHeaderTintsChildBadgeWithSelectedAvatarsAccent() throws Exception {
+    ScreenRig rig = new ScreenRig();
+    Avatars.Avatar first = Avatars.ALL.get(0);
+    Avatars.Avatar second = Avatars.ALL.get(1);
+    LocalData.Child childOne = new LocalData.Child("c1", "Léa", first.id());
+    LocalData.Child childTwo = new LocalData.Child("c2", "Noé", second.id());
+
+    PageHeader headerOne =
+        new PageHeader(
+            rig.activity,
+            rig.views,
+            rig.pictures,
+            rig.host.speakers,
+            "Petits Pas",
+            () -> {},
+            () -> {});
+    headerOne.addNameRow(rig.content);
+    headerOne.addChild(rig.content, childOne);
+    TextView badgeOne =
+        findTextView(rig.content, rig.activity.getString(R.string.playing_for, childOne.name));
+    assertNotNull("Expected child badge in PageHeader", badgeOne);
+    assertEquals(Look.COLORS.ink(), badgeOne.getCurrentTextColor());
+    GradientDrawable bgOne = (GradientDrawable) badgeOne.getBackground();
+    assertEquals(first.accentTint(), bgOne.getColor().getDefaultColor());
+
+    rig.page();
+    PageHeader headerTwo =
+        new PageHeader(
+            rig.activity,
+            rig.views,
+            rig.pictures,
+            rig.host.speakers,
+            "Petits Pas",
+            () -> {},
+            () -> {});
+    headerTwo.addNameRow(rig.content);
+    headerTwo.addChild(rig.content, childTwo);
+    TextView badgeTwo =
+        findTextView(rig.content, rig.activity.getString(R.string.playing_for, childTwo.name));
+    assertNotNull("Expected updated child badge in PageHeader", badgeTwo);
+    GradientDrawable bgTwo = (GradientDrawable) badgeTwo.getBackground();
+    assertEquals(second.accentTint(), bgTwo.getColor().getDefaultColor());
+  }
+
+  private static TextView findTextView(ViewGroup root, String text) {
+    for (int i = 0; i < root.getChildCount(); i++) {
+      View child = root.getChildAt(i);
+      if (child instanceof TextView tv && text.equals(tv.getText().toString())) return tv;
+      if (child instanceof ViewGroup nested) {
+        TextView found = findTextView(nested, text);
+        if (found != null) return found;
+      }
+    }
+    return null;
   }
 }

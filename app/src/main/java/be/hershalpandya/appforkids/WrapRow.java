@@ -23,6 +23,7 @@ final class WrapRow extends ViewGroup {
     int childWidthSpec = MeasureSpec.makeMeasureSpec(maxWidth, MeasureSpec.AT_MOST);
     int childHeightSpec = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
     int x = 0;
+    int maxRowWidth = 0;
     int totalHeight = 0;
     int rowHeight = 0;
     for (int i = 0; i < getChildCount(); i++) {
@@ -32,6 +33,7 @@ final class WrapRow extends ViewGroup {
       int w = child.getMeasuredWidth();
       int h = child.getMeasuredHeight();
       if (x > 0 && x + w > maxWidth) {
+        maxRowWidth = Math.max(maxRowWidth, x - hGap);
         totalHeight += rowHeight + vGap;
         x = 0;
         rowHeight = 0;
@@ -39,8 +41,13 @@ final class WrapRow extends ViewGroup {
       x += w + hGap;
       rowHeight = Math.max(rowHeight, h);
     }
+    if (x > 0) maxRowWidth = Math.max(maxRowWidth, x - hGap);
     totalHeight += rowHeight;
-    setMeasuredDimension(maxWidth, totalHeight);
+    int measuredWidth =
+        MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.EXACTLY
+            ? maxWidth
+            : Math.min(maxWidth, maxRowWidth);
+    setMeasuredDimension(measuredWidth, totalHeight);
   }
 
   @Override

@@ -66,6 +66,10 @@ public final class ReadAloudSpeakersTest {
         List.of("Changer d’enfant", "Les jeux", "Mon carnet", "Filtres", P1_GAME, P3_GAME),
         app.speakers());
     app.speakerBeside("Mon carnet").speakerBeside(P1_GAME);
+    app.tap("Mon carnet");
+    assertEquals(
+        List.of("Carnet de découvertes", "Tes jeux terminés apparaitront ici."), app.speakers());
+    app.speakerBeside("Carnet de découvertes").speakerBeside("Tes jeux terminés apparaitront ici.");
   }
 
   @Test

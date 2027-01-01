@@ -69,12 +69,16 @@ final class Look {
     return "art/argile/emblem-ribbon.webp";
   }
 
+  /** First grade index (0-based in {@link AppProfile#GRADES}) treated as upper primary (P4+). */
+  static final int UPPER_PRIMARY_START_INDEX = 3;
+
   /**
-   * Whether {@code year} belongs to upper primary (P4–P6 / Leerjaar 4–6, index {@code >= 3} in
-   * {@link AppProfile#GRADES}). Returns false for earlier years or unknown values.
+   * Whether {@code year} belongs to upper primary (P4–P6 / Leerjaar 4–6, index {@code >=} {@link
+   * #UPPER_PRIMARY_START_INDEX} in {@link AppProfile#GRADES}). Returns false for earlier years or
+   * unknown values.
    */
   static boolean isUpperPrimary(String year) {
-    return GameDefinition.gradeIndex(year) >= 3;
+    return GameDefinition.gradeIndex(year) >= UPPER_PRIMARY_START_INDEX;
   }
 
   private static final String[] BASKETS = {

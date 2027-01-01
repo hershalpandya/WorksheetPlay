@@ -8,7 +8,9 @@ import static org.junit.Assert.assertTrue;
 import android.graphics.Bitmap;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -118,41 +120,47 @@ public final class LookTest {
   @Test
   public void stampsMapAllSixteenTopicsSubjectsAndBundledGames() throws Exception {
     assertEquals(16, Stamps.ALL.size());
+    Map<List<GameDefinition.Classification>, String> expected = new LinkedHashMap<>();
+    expected.put(cls("mathematics", "counting"), "counting");
+    expected.put(cls("mathematics", "numbers"), "numbers");
+    expected.put(cls("mathematics", "splitting"), "numbers");
+    expected.put(cls("mathematics", "addition-subtraction"), "addition");
+    expected.put(cls("mathematics", "sums"), "addition");
+    expected.put(cls("mathematics", "multiplication"), "multiplication");
+    expected.put(cls("mathematics", "fractions"), "fractions");
+    expected.put(cls("mathematics", "time"), "time");
+    expected.put(cls("mathematics", "unknown-topic"), "mathematics");
+    expected.put(cls("french", "sounds-letters"), "sounds-letters");
+    expected.put(cls("language", "reading"), "sounds-letters");
+    expected.put(cls("french", "syllables"), "syllables");
+    expected.put(cls("french", "synonyms"), "synonyms");
+    expected.put(cls("french", "conjugation"), "conjugation");
+    expected.put(cls("french", "singular-plural"), "singular-plural");
+    expected.put(cls("french", "masculine-feminine"), "masculine-feminine");
+    expected.put(cls("french", "figurative-meaning"), "language");
+    expected.put(cls("french", "unknown-topic"), "language");
+    expected.put(cls("language", "unknown-topic"), "language");
+    expected.put(cls("science", "solar-system"), "solar-system");
+    expected.put(cls("science", "unknown-topic"), "discovery");
+    expected.put(cls("discovery", "unknown-topic"), "discovery");
+    expected.put(cls("other", "unknown-topic"), "discovery");
+
     Set<String> reached = new HashSet<>();
-    List<List<GameDefinition.Classification>> cases =
-        List.of(
-            cls("mathematics", "counting"),
-            cls("mathematics", "numbers"),
-            cls("mathematics", "splitting"),
-            cls("mathematics", "addition-subtraction"),
-            cls("mathematics", "sums"),
-            cls("mathematics", "multiplication"),
-            cls("mathematics", "fractions"),
-            cls("mathematics", "time"),
-            cls("mathematics", "unknown-topic"),
-            cls("french", "sounds-letters"),
-            cls("language", "reading"),
-            cls("french", "syllables"),
-            cls("french", "synonyms"),
-            cls("french", "conjugation"),
-            cls("french", "singular-plural"),
-            cls("french", "masculine-feminine"),
-            cls("french", "figurative-meaning"),
-            cls("french", "unknown-topic"),
-            cls("language", "unknown-topic"),
-            cls("science", "solar-system"),
-            cls("science", "unknown-topic"),
-            cls("discovery", "unknown-topic"),
-            cls("other", "unknown-topic"));
-    for (List<GameDefinition.Classification> classifications : cases) {
-      reached.add(Stamps.stampName(classifications));
+    for (Map.Entry<List<GameDefinition.Classification>, String> entry : expected.entrySet()) {
+      String actual = Stamps.stampName(entry.getKey());
+      assertEquals("Wrong stamp for " + entry.getKey().get(0).topics, entry.getValue(), actual);
+      reached.add(actual);
     }
     assertEquals("discovery", Stamps.stampName((GameDefinition) null));
     assertEquals("discovery", Stamps.stampName(List.of()));
-    assertEquals("language", Stamps.stampName(cls("french", "unknown-topic")));
-    assertEquals("language", Stamps.stampName(cls("language", "unknown-topic")));
-    assertEquals("discovery", Stamps.stampName(cls("science", "unknown-topic")));
-    assertEquals("discovery", Stamps.stampName(cls("discovery", "unknown-topic")));
+    // Topic match in a later classification beats an earlier classification's subject fallback.
+    List<GameDefinition.Classification> multi =
+        List.of(
+            new GameDefinition.Classification(
+                "mathematics", List.of("unknown-topic"), "mathematics", List.of("unknown-topic")),
+            new GameDefinition.Classification(
+                "science", List.of("solar-system"), "science", List.of("solar-system")));
+    assertEquals("solar-system", Stamps.stampName(multi));
     assertEquals(new HashSet<>(Stamps.ALL), reached);
 
     for (GameDefinition game : GameDefinition.loadCatalogue(RuntimeEnvironment.getApplication())) {
@@ -166,11 +174,60 @@ public final class LookTest {
   public void upperPrimaryStartsAtFourthYear() {
     for (int i = 0; i < AppProfile.GRADES.size(); i++) {
       String grade = AppProfile.GRADES.get(i);
-      if (i < 3) assertFalse("Expected lower primary for " + grade, Look.isUpperPrimary(grade));
-      else assertTrue("Expected upper primary for " + grade, Look.isUpperPrimary(grade));
+      if (i < Look.UPPER_PRIMARY_START_INDEX) {
+        assertFalse("Expected lower primary for " + grade, Look.isUpperPrimary(grade));
+      } else {
+        assertTrue("Expected upper primary for " + grade, Look.isUpperPrimary(grade));
+      }
     }
     assertFalse(Look.isUpperPrimary(null));
     assertFalse(Look.isUpperPrimary("unknown"));
+  }
+
+  @Test
+  public void backdropPathSelectsCarnetStudioAndWarmHillsByScreenAndGrade() throws Exception {
+    GameDefinition lowerPrimary = syntheticGradeGame("p1-sample", "P1");
+    GameDefinition upperPrimary = syntheticGradeGame("p4-sample", "P4");
+
+    assertEquals(Look.backdropCarnet(), MainActivity.backdropPath(Screen.CARNET, lowerPrimary));
+    assertEquals(Look.backdropCarnet(), MainActivity.backdropPath(Screen.CARNET, upperPrimary));
+    assertEquals(
+        Look.backdropStudio(), MainActivity.backdropPath(Screen.INSTRUCTIONS, upperPrimary));
+    assertEquals(Look.backdropStudio(), MainActivity.backdropPath(Screen.ROUND, upperPrimary));
+    assertEquals(Look.backdropStudio(), MainActivity.backdropPath(Screen.COMPLETE, upperPrimary));
+    assertEquals(Look.backdrop(), MainActivity.backdropPath(Screen.INSTRUCTIONS, lowerPrimary));
+    assertEquals(Look.backdrop(), MainActivity.backdropPath(Screen.ROUND, lowerPrimary));
+    assertEquals(Look.backdrop(), MainActivity.backdropPath(Screen.CATALOGUE, upperPrimary));
+    assertEquals(Look.backdrop(), MainActivity.backdropPath(Screen.CHOOSER, upperPrimary));
+    assertEquals(Look.backdrop(), MainActivity.backdropPath(Screen.ROUND, null));
+  }
+
+  private static GameDefinition syntheticGradeGame(String id, String year) throws Exception {
+    org.json.JSONObject question =
+        new org.json.JSONObject()
+            .put("prompt", "1 + 1 ?")
+            .put("visualRows", new org.json.JSONArray())
+            .put("choices", new org.json.JSONArray(List.of("1", "2")))
+            .put("answer", "2")
+            .put("correctFeedback", "Bravo")
+            .put("retryFeedback", "Essaie encore");
+    org.json.JSONObject json =
+        new org.json.JSONObject()
+            .put("schemaVersion", 1)
+            .put("id", id)
+            .put("revision", 1)
+            .put("year", year)
+            .put("type", "tap-to-choose")
+            .put("title", "Sample " + year)
+            .put("objective", "Tester.")
+            .put("instructions", "Choisis.")
+            .put("workedExample", "1 + 1 = 2")
+            .put("completionMessage", "Bravo !")
+            .put("questions", new org.json.JSONArray().put(question));
+    byte[] bytes = json.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+    try (java.io.InputStream input = new java.io.ByteArrayInputStream(bytes)) {
+      return GameDefinition.load(input, RuntimeEnvironment.getApplication());
+    }
   }
 
   @Test

@@ -4,6 +4,7 @@ import base64
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -516,6 +517,7 @@ class ApproveAndCardValidationTest(unittest.TestCase):
             self.assertEqual(384, spec["size"])
             self.assertTrue(spec["transparent"])
             self.assertEqual("1K", spec["imageSize"])
+            self.assertNotIn("{picture}", spec["prompt"])
         for name in game_art.EMBLEM_PICTURES:
             spec = items[f"argile/emblem-{name}.webp"]
             self.assertEqual("1:1", spec["aspect"])
@@ -523,6 +525,7 @@ class ApproveAndCardValidationTest(unittest.TestCase):
             self.assertEqual(384, spec["size"])
             self.assertTrue(spec["transparent"])
             self.assertEqual("1K", spec["imageSize"])
+            self.assertNotIn("{picture}", spec["prompt"])
         for name in game_art.EXTRA_BACKDROPS:
             spec = items[f"argile/{name}.webp"]
             self.assertEqual("16:9", spec["aspect"])
@@ -530,6 +533,16 @@ class ApproveAndCardValidationTest(unittest.TestCase):
             self.assertEqual(0, spec["size"])
             self.assertFalse(spec["transparent"])
             self.assertEqual("2K", spec["imageSize"])
+            self.assertNotIn("{picture}", spec["prompt"])
+            self.assertIn(game_art.CALM_CENTRE, spec["prompt"])
+        stamps_java = (
+            Path(__file__).resolve().parent.parent
+            / "app/src/main/java/be/hershalpandya/appforkids/Stamps.java"
+        ).read_text(encoding="utf-8")
+        java_stamps = set(
+            re.findall(r'"([a-z-]+)"', stamps_java.split("List.of(", 1)[1].split(");", 1)[0])
+        )
+        self.assertEqual(java_stamps, set(game_art.STAMP_PICTURES))
         with self.assertRaisesRegex(game_art.ArtError, "Unknown keepsake asset"):
             game_art.keepsake_asset_item("stamp-unknown")
 

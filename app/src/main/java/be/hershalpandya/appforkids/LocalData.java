@@ -718,7 +718,12 @@ final class LocalData {
     return stored;
   }
 
-  /** Unmodifiable map of {@code gameId -> Result} completed by {@code child}. */
+  /**
+   * Unmodifiable map of {@code gameId -> Result} completed by {@code child}. Includes results from
+   * earlier revisions so earned keepsake stamps are preserved across game updates (callers compare
+   * {@code result.revision} with {@code game.revision} before displaying current-revision scores).
+   * Returns {@link Map#of()} when {@code child == null} or {@link #resultsReadable()} is false.
+   */
   Map<String, Result> completedResults(Child child) {
     if (child == null) return Map.of();
     ResultsSnapshot snapshot = resultsSnapshot();

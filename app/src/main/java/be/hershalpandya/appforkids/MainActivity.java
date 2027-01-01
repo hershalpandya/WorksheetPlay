@@ -790,8 +790,12 @@ public final class MainActivity extends Activity implements ScreenHost {
    * elsewhere.
    */
   String backdropPath() {
+    return backdropPath(screen, session.game());
+  }
+
+  static String backdropPath(Screen screen, GameDefinition game) {
     if (screen == Screen.CARNET) return Look.backdropCarnet();
-    if (screen.isGame() && session.game() != null && Look.isUpperPrimary(session.game().year)) {
+    if (screen != null && screen.isGame() && game != null && Look.isUpperPrimary(game.year)) {
       return Look.backdropStudio();
     }
     return Look.backdrop();

@@ -45,6 +45,11 @@ final class CarnetScreen {
     LocalData.Child child = host.selectedChild();
     renderCover(content, child);
 
+    if (!host.localData().resultsReadable()) {
+      renderUnreadable(content);
+      return;
+    }
+
     List<Entry> entries = completedEntries(child);
     if (entries.isEmpty()) {
       renderEmpty(content);
@@ -94,6 +99,12 @@ final class CarnetScreen {
     if (child != null) {
       views.body(cover, context.getString(R.string.carnet_cover, host.language().of(child.name)));
     }
+  }
+
+  private void renderUnreadable(LinearLayout content) {
+    LinearLayout card = views.card(content, c.surface());
+    TextView message = views.body(card, context.getString(R.string.results_unreadable));
+    host.speakers().add(message, "results-unreadable");
   }
 
   private void renderEmpty(LinearLayout content) {
@@ -152,11 +163,15 @@ final class CarnetScreen {
     if (grid.paired) title.setMinLines(2);
     host.speakers().add(title, ClipKeys.title(entry.game.id));
 
-    views.body(details, context.getString(R.string.game_done));
-    if (entry.result.scored) {
-      views.body(
-          details,
-          context.getString(R.string.best_score, entry.result.score, entry.result.maximum));
+    if (entry.result.revision == entry.game.revision) {
+      views.body(details, context.getString(R.string.game_done));
+      if (entry.result.scored) {
+        views.body(
+            details,
+            context.getString(R.string.best_score, entry.result.score, entry.result.maximum));
+      }
+    } else {
+      views.body(details, context.getString(R.string.previous_version_done));
     }
 
     String playCountLine =
