@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import importlib
 import io
+import shutil
+import struct
 import sys
 import tempfile
 import unittest
@@ -54,7 +57,7 @@ class FoleySynthesisTests(unittest.TestCase):
 
     def test_pcm16_roundtrip_and_clamping(self) -> None:
         pcm = foley.samples_to_pcm16([-1.5, -0.5, 0.0, 0.5, 1.5])
-        unpacked = foley._unpack_pcm16(pcm)
+        unpacked = list(struct.unpack(f"<{len(pcm) // 2}h", pcm))
         self.assertEqual(unpacked[0], -32767)
         self.assertEqual(unpacked[2], 0)
         self.assertEqual(unpacked[4], 32767)
@@ -132,9 +135,18 @@ class FoleyAssetsAndVerifyTests(unittest.TestCase):
     def test_verify_cli_over_size_limit(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp)
-            chunk = b"OggS" + b"\x00" * (40 * 1024)
-            for name in foley.FOLEY_NAMES:
-                (target / f"{name}.ogg").write_bytes(chunk)
+            # Exactly MAX_TOTAL_BYTES - 1 must pass; exact MAX_TOTAL_BYTES must fail.
+            per_file = foley.MAX_TOTAL_BYTES // len(foley.FOLEY_NAMES)
+            for idx, name in enumerate(foley.FOLEY_NAMES):
+                size = per_file - (1 if idx == 0 else 0)
+                (target / f"{name}.ogg").write_bytes(b"OggS" + b"\x00" * (size - 4))
+            stdout = io.StringIO()
+            stderr = io.StringIO()
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                code = foley.main(["verify", "--dir", str(target)])
+            self.assertEqual(code, 0)
+
+            (target / f"{foley.FOLEY_NAMES[0]}.ogg").write_bytes(b"OggS" + b"\x00" * (per_file - 4))
             stderr = io.StringIO()
             with redirect_stderr(stderr):
                 code = foley.main(["verify", "--dir", str(target)])
@@ -144,8 +156,10 @@ class FoleyAssetsAndVerifyTests(unittest.TestCase):
     def test_encode_ogg_errors_when_no_encoder_available(self) -> None:
         with (
             tempfile.TemporaryDirectory() as tmp,
-            mock.patch.object(foley, "_encode_ogg_with_soundfile", return_value=False),
-            mock.patch.object(foley, "_encode_ogg_with_ffmpeg", return_value=False),
+            mock.patch.object(
+                importlib, "import_module", side_effect=ModuleNotFoundError("soundfile")
+            ),
+            mock.patch.object(shutil, "which", return_value=None),
             self.assertRaises(RuntimeError),
         ):
             foley.encode_ogg([0.0, 0.1, 0.0], Path(tmp) / "out.ogg")

@@ -766,6 +766,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     paused = true;
     readAloud.stop();
     speakers.pause();
+    if (foley != null) foley.pause();
     if (screen == Screen.ROUND && session.round() != null) reportSave(session.leave());
     super.onPause();
   }
@@ -783,6 +784,7 @@ public final class MainActivity extends Activity implements ScreenHost {
   protected void onResume() {
     super.onResume();
     paused = false;
+    if (foley != null) foley.resume();
     speakers.resume();
     if (screen == Screen.ROUND) session.startTimer();
     // The sound can have arrived while the app was in the background.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synthesize and verify subtle acoustic foley sounds for Petits Pas.
+"""Synthesize and verify subtle acoustic foley sounds for AppForKids.
 
 Uses only the Python standard library for deterministic PCM synthesis and
 verification. OGG Vorbis encoding lazy-imports ``soundfile`` when available
@@ -14,7 +14,6 @@ import importlib
 import math
 import random
 import shutil
-import struct
 import subprocess
 import sys
 import tempfile
@@ -306,7 +305,7 @@ def _encode_ogg_with_ffmpeg(pcm16: bytes, out_path: Path) -> bool:
                 "libvorbis",
                 "-q:a",
                 "3",
-                str(out_path),
+                str(out_path.resolve()),
             ],
             check=True,
         )
@@ -377,13 +376,8 @@ def _format_sizes(directory: Path) -> str:
     return "\n".join(lines)
 
 
-def _unpack_pcm16(pcm16: bytes) -> list[int]:
-    count = len(pcm16) // 2
-    return list(struct.unpack(f"<{count}h", pcm16))
-
-
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Generate and verify Petits Pas foley sounds.")
+    parser = argparse.ArgumentParser(description="Generate and verify AppForKids foley sounds.")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     gen_parser = subparsers.add_parser("generate", help="Synthesize and encode foley OGG files.")
