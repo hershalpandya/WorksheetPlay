@@ -82,6 +82,7 @@ public final class MainActivity extends Activity implements ScreenHost {
   private Dialogs dialogs;
   private ProfileScreens profileScreens;
   private CatalogueScreens catalogueScreens;
+  private CarnetScreen carnetScreen;
   private GameScreens gameScreens;
   private SoundScreen soundScreen;
 
@@ -114,6 +115,7 @@ public final class MainActivity extends Activity implements ScreenHost {
     profileScreens = new ProfileScreens(this, this, views, dialogs);
     gameScreens = new GameScreens(this, this, views, pictures);
     catalogueScreens = new CatalogueScreens(this, this, views, dialogs);
+    carnetScreen = new CarnetScreen(this, this, views);
     soundScreen = new SoundScreen(this, this, views);
     audio.listen(this::soundChanged);
     speakers =
@@ -437,7 +439,11 @@ public final class MainActivity extends Activity implements ScreenHost {
     updateBackCallback();
     boolean gameList =
         screen == Screen.HOME || screen == Screen.CATALOGUE || screen == Screen.SERIES;
-    Page page = page(screen.isGame() ? Width.GAME : gameList ? Width.CATALOGUE : Width.READING);
+    Width width =
+        screen.isGame()
+            ? Width.GAME
+            : (gameList || screen == Screen.CARNET) ? Width.CATALOGUE : Width.READING;
+    Page page = page(width);
     LinearLayout content = page.content();
     // Only on the game list: during a game, a stray tap here would lose the round.
     if (!BuildConfig.PREVIEW && gameList) {
@@ -457,6 +463,9 @@ public final class MainActivity extends Activity implements ScreenHost {
 
       case CATALOGUE:
         catalogueScreens.renderCatalogue(content);
+        break;
+      case CARNET:
+        carnetScreen.render(content);
         break;
       case SERIES:
         catalogueScreens.renderSeries(content);
@@ -775,11 +784,24 @@ public final class MainActivity extends Activity implements ScreenHost {
     return super.dispatchTouchEvent(event);
   }
 
+  /**
+   * Picks the calm backdrop for the active screen: open-notebook clay backdrop for Carnet,
+   * ultra-calm Studio backdrop for upper-primary games (P4–P6 / Leerjaar 4–6), and warm clay hills
+   * elsewhere.
+   */
+  String backdropPath() {
+    if (screen == Screen.CARNET) return Look.backdropCarnet();
+    if (screen.isGame() && session.game() != null && Look.isUpperPrimary(session.game().year)) {
+      return Look.backdropStudio();
+    }
+    return Look.backdrop();
+  }
+
   private Page page(Width allowed) {
     speakers.clear();
     scroll = new ScrollView(this);
     int veilAlpha = screen == Screen.ROUND ? Pictures.Backdrop.FOCUS_VEIL_ALPHA : 0;
-    scroll.setBackground(new Pictures.Backdrop(pictures.get(Look.backdrop()), c.page(), veilAlpha));
+    scroll.setBackground(new Pictures.Backdrop(pictures.get(backdropPath()), c.page(), veilAlpha));
     scroll.setFillViewport(true);
     scroll.setVerticalScrollBarEnabled(true);
     scroll.setScrollbarFadingEnabled(false);

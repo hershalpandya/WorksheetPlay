@@ -502,6 +502,75 @@ class ApproveAndCardValidationTest(unittest.TestCase):
         self.assertEqual(9, len(submit.call_args.args[0]))
         self.assertEqual(0.35, submit.call_args.kwargs["max_budget_usd"])
 
+    def test_keepsake_asset_items_define_21_stamps_emblems_and_backdrops(self) -> None:
+        self.assertEqual(16, len(game_art.STAMP_PICTURES))
+        self.assertEqual(3, len(game_art.EMBLEM_PICTURES))
+        self.assertEqual(2, len(game_art.EXTRA_BACKDROPS))
+        self.assertEqual(21, len(game_art.KEEPSAKE_ASSET_NAMES))
+        items = game_art.keepsake_asset_items(model="gemini-nano-banana-3")
+        self.assertEqual(21, len(items))
+        for name in game_art.STAMP_PICTURES:
+            spec = items[f"argile/stamp-{name}.webp"]
+            self.assertEqual("1:1", spec["aspect"])
+            self.assertEqual("sprite", spec["kind"])
+            self.assertEqual(384, spec["size"])
+            self.assertTrue(spec["transparent"])
+            self.assertEqual("1K", spec["imageSize"])
+        for name in game_art.EMBLEM_PICTURES:
+            spec = items[f"argile/emblem-{name}.webp"]
+            self.assertEqual("1:1", spec["aspect"])
+            self.assertEqual("sprite", spec["kind"])
+            self.assertEqual(384, spec["size"])
+            self.assertTrue(spec["transparent"])
+            self.assertEqual("1K", spec["imageSize"])
+        for name in game_art.EXTRA_BACKDROPS:
+            spec = items[f"argile/{name}.webp"]
+            self.assertEqual("16:9", spec["aspect"])
+            self.assertEqual("backdrop", spec["kind"])
+            self.assertEqual(0, spec["size"])
+            self.assertFalse(spec["transparent"])
+            self.assertEqual("2K", spec["imageSize"])
+        with self.assertRaisesRegex(game_art.ArtError, "Unknown keepsake asset"):
+            game_art.keepsake_asset_item("stamp-unknown")
+
+    def test_main_parses_keepsake_assets_and_batch_submit_keepsake_assets(self) -> None:
+        argv = [
+            "game_art.py",
+            "keepsake-assets",
+            "--only",
+            "stamp-counting",
+            "--out",
+            str(self.review),
+            "--max-budget-usd",
+            "0.65",
+        ]
+        with (
+            patch.object(sys, "argv", argv),
+            patch.object(game_art, "api_key", return_value="paid-key"),
+            patch.object(game_art, "generate_keepsake_assets") as gen,
+        ):
+            self.assertEqual(0, game_art.main())
+        self.assertEqual(["stamp-counting"], gen.call_args.args[2])
+        self.assertEqual(0.65, gen.call_args.kwargs["max_budget_usd"])
+
+        batch_argv = [
+            "game_art.py",
+            "batch-submit",
+            "--keepsake-assets",
+            "--out",
+            str(self.review),
+            "--max-budget-usd",
+            "0.65",
+        ]
+        with (
+            patch.object(sys, "argv", batch_argv),
+            patch.object(game_art, "api_key", return_value="paid-key"),
+            patch.object(game_art, "batch_submit") as submit,
+        ):
+            self.assertEqual(0, game_art.main())
+        self.assertEqual(21, len(submit.call_args.args[0]))
+        self.assertEqual(0.65, submit.call_args.kwargs["max_budget_usd"])
+
 
 if __name__ == "__main__":
     unittest.main()

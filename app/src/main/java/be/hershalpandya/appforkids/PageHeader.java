@@ -112,7 +112,7 @@ final class PageHeader {
             views.makeButton(context.getString(R.string.change_child), 20, false, changeChild),
             R.drawable.symbol_change_child);
     if (!wide) {
-      who.setTextColor(c.onPage());
+      styleChildBadge(who, child.avatar);
       LinearLayout whoRow = new LinearLayout(context);
       whoRow.setOrientation(LinearLayout.HORIZONTAL);
       whoRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -135,12 +135,20 @@ final class PageHeader {
       }
       // The plate hugs the name; the room left over stays before the button.
       LinearLayout room = new LinearLayout(context);
-      views.plate(who);
+      styleChildBadge(who, child.avatar);
       room.addView(who, new LinearLayout.LayoutParams(-2, -2));
       row.addView(room, withStartMargin(0, 1, 12));
       row.addView(change, withStartMargin(-2, 0, 12));
     }
     speakers.add(change, "change-child");
+  }
+
+  /** Subtly tints the child's header badge with the avatar's warm accent tint and 2dp outline. */
+  private void styleChildBadge(TextView badge, String avatarId) {
+    badge.setTextColor(c.ink());
+    badge.setBackground(
+        views.outlined(Avatars.accentTint(avatarId), Avatars.accentColor(avatarId), 14, 2));
+    badge.setPadding(views.dp(12), views.dp(4), views.dp(12), views.dp(4));
   }
 
   private LinearLayout.LayoutParams withStartMargin(int width, float weight, int marginDp) {

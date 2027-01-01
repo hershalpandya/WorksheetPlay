@@ -18,6 +18,7 @@ import android.view.View;
 final class TrailView extends View {
   private final Views views;
   private final Bitmap snail;
+  private final Bitmap finishFlower;
 
   /** Slimmer where every dp counts, so the last answers stay on the first screen. */
   private final int heightDp;
@@ -29,9 +30,14 @@ final class TrailView extends View {
   private int steps = 1;
 
   TrailView(Context context, Views views, Bitmap snail) {
+    this(context, views, snail, null);
+  }
+
+  TrailView(Context context, Views views, Bitmap snail, Bitmap finishFlower) {
     super(context);
     this.views = views;
     this.snail = snail;
+    this.finishFlower = finishFlower;
     heightDp = views.size().roomy() ? 64 : 56;
     setBackground(views.outlined(c.surface(), c.edge(), heightDp / 2, 2));
     setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -84,6 +90,18 @@ final class TrailView extends View {
       paint.setStrokeWidth(views.dp(2));
       paint.setColor(c.edge());
       canvas.drawCircle(x, middle, radius, paint);
+    }
+
+    if (finishFlower != null && done < steps) {
+      float flowerSize = size * 0.72f;
+      float flowerTall = flowerSize * finishFlower.getHeight() / finishFlower.getWidth();
+      float fx = first + steps * gap;
+      place.set(
+          fx - flowerSize / 2,
+          middle - flowerTall / 2,
+          fx + flowerSize / 2,
+          middle + flowerTall / 2);
+      canvas.drawBitmap(finishFlower, null, place, paint);
     }
 
     float x = first + done * gap;

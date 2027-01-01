@@ -116,6 +116,16 @@
 
     <!-- Catalogue and filters -->
     <string name="games">De spelletjes</string>
+    <!-- Ontdekboekje -->
+    <string name="my_carnet">Mijn boekje</string>
+    <string name="carnet_title">Ontdekboekje</string>
+    <!-- %1$s is the child's name after of_name. -->
+    <string name="carnet_cover">Ontdekboekje %1$s</string>
+    <string name="carnet_empty">Hier komen de spelletjes die je gedaan hebt.</string>
+    <plurals name="carnet_play_count">
+        <item quantity="one">%1$d keer gespeeld</item>
+        <item quantity="other">%1$d keer gespeeld</item>
+    </plurals>
     <string name="games_unavailable">De spelletjes zijn niet beschikbaar.</string>
     <string name="preview_draft">Voorbeeld van het ontwerp</string>
     <string name="preview_draft_failed">Het ontwerp kan niet geopend worden.</string>

@@ -71,6 +71,8 @@ SPRITE_SIZES = {
     "mascot-proud": 640,
     "basket": 384,
     "medallion": 256,
+    "stamp": 384,
+    "emblem": 384,
     "star": 256,
     "card": 560,
     "planet": 640,
@@ -238,6 +240,119 @@ CLAY_SPRITE_NAMES: tuple[str, ...] = (
     *(f"basket-{name}" for name in BASKET_PICTURES),
     *(f"mascot-{name}" for name in MASCOT_EXTRA_POSES),
     *(f"medallion-{name}" for name in MEDALLION_PICTURES),
+)
+STAMP_PROMPT = (
+    "A charming miniature handmade clay keepsake stamp for a children's discovery notebook:"
+    " {picture}. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded"
+    " plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette"
+    " (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable"
+    " at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters,"
+    " no numerals."
+)
+STAMP_PICTURES: dict[str, str] = {
+    "counting": (
+        "three sunny golden clay stars lined up neatly on a tiny curved pastel mint clay ribbon"
+    ),
+    "numbers": (
+        "a small colourful pastel clay abacus frame with round coral, butter-yellow and mint"
+        " counting beads"
+    ),
+    "addition": (
+        "a cosy pastel clay balance scale holding tiny peach and mint clay marbles evenly on"
+        " both pans"
+    ),
+    "multiplication": (
+        "a neat three-by-three tray of plump pastel butter-yellow and peach clay tiles arranged"
+        " in rows"
+    ),
+    "fractions": (
+        "a cheerful round pastel clay pie cut into four equal slices with one slice gently lifted"
+    ),
+    "time": (
+        "a friendly round pastel cream clay clock face with two soft coral hands and tiny mint"
+        " dots around the rim, no numerals"
+    ),
+    "mathematics": (
+        "a miniature pastel coral clay ruler crossed gently with a cute butter-yellow clay compass"
+    ),
+    "sounds-letters": (
+        "a cute pastel sky-blue clay megaphone beside two puffy peach and butter-yellow clay"
+        " speech clouds"
+    ),
+    "syllables": (
+        "three chunky rounded pastel clay building blocks in peach, mint and lavender linked"
+        " together like a tiny train"
+    ),
+    "synonyms": (
+        "two happy twin rounded clay speech bubbles, one peach and one mint, with a tiny coral"
+        " heart between them"
+    ),
+    "conjugation": (
+        "a cute chunky pastel lavender clay fountain pen tracing a smooth swirling golden clay"
+        " ribbon"
+    ),
+    "singular-plural": (
+        "one plump coral clay apple on the left beside a cosy trio of three small mint clay"
+        " apples on the right"
+    ),
+    "masculine-feminine": (
+        "two friendly miniature clay hats side by side, a soft sky-blue cap and a pastel"
+        " lavender sunhat with a tiny flower"
+    ),
+    "language": (
+        "an open pastel clay storybook with smooth blank cream pages and a tiny sunny golden"
+        " clay star rising above it"
+    ),
+    "solar-system": (
+        "a miniature golden clay ringed planet orbiting beside a tiny cheerful pastel yellow"
+        " clay sun"
+    ),
+    "discovery": (
+        "a pastel sky-blue clay magnifying glass beside a fresh mint-green clay sprout with"
+        " two rounded leaves"
+    ),
+}
+EMBLEM_PROMPT = (
+    "A gentle handmade clay decorative emblem for a children's learning app: {picture}."
+    " Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump"
+    " shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint,"
+    " butter yellow, lavender, terracotta). No dark outline, no text, no letters, no numerals."
+)
+EMBLEM_PICTURES: dict[str, str] = {
+    "finish-flower": (
+        "a cheerful little handmade clay daisy flower with soft coral-peach petals and a"
+        " butter-yellow centre on a short mint clay stem with two tiny leaves"
+    ),
+    "wreath": (
+        "a calm circular handmade clay laurel wreath of soft pastel mint-green leaves dotted"
+        " with tiny butter-yellow clay berries, open and empty in the middle"
+    ),
+    "ribbon": (
+        "a cosy vertical handmade pastel terracotta-coral clay bookmark ribbon with a softly"
+        " notched bottom tail and one small sunny golden clay star near the top"
+    ),
+}
+EXTRA_BACKDROPS: dict[str, str] = {
+    "backdrop-studio": (
+        "A serene, grown-up ultra-calm handmade matte clay craft studio desk in soft warm"
+        " linen-cream. Keep the entire central area and upper middle completely plain, calm,"
+        " and uncluttered. Place only minimal, tasteful geometric matte clay stationery shapes"
+        " (a muted sage-mint pebble tray, a soft terracotta clay coaster, a pale slate-blue"
+        " rounded eraser block) tucked quietly into the bottom-left and bottom-right corners."
+        " No preschool hills, no faces, no characters, no text, no letters, no numerals."
+    ),
+    "backdrop-carnet": (
+        "A warm cream-ivory handmade paper keepsake notebook spread seen softly from above,"
+        " framed only along the outer edges by soft rounded matte pastel peach and mint clay"
+        " notebook corners and a subtle stitched clay binding trim along the very edges. Keep"
+        " the entire large central area completely plain, smooth, light warm cream paper with"
+        " zero lines, zero grid, zero text, zero letters, zero characters."
+    ),
+}
+KEEPSAKE_ASSET_NAMES: tuple[str, ...] = (
+    *(f"stamp-{name}" for name in STAMP_PICTURES),
+    *(f"emblem-{name}" for name in EMBLEM_PICTURES),
+    *EXTRA_BACKDROPS,
 )
 GAME_CARD_PICTURES = {
     "compter-les-etoiles": "three friendly golden clay stars in a row, ready to be counted",
@@ -564,6 +679,51 @@ def clay_sprite_items(
     return {f"argile/{name}.webp": clay_sprite_item(name, model) for name in selected}
 
 
+def keepsake_asset_item(name: str, model: str | None = None) -> dict[str, Any]:
+    """Build a 1K transparent sprite or 2K opaque backdrop item for keepsake/studio assets."""
+    suffix = sprite_suffix(model)
+    if name.startswith("stamp-") and name.removeprefix("stamp-") in STAMP_PICTURES:
+        key = name.removeprefix("stamp-")
+        return {
+            "prompt": STAMP_PROMPT.format(picture=STAMP_PICTURES[key]) + suffix,
+            "aspect": "1:1",
+            "kind": "sprite",
+            "size": SPRITE_SIZES["stamp"],
+            "transparent": True,
+            "imageSize": "1K",
+        }
+    if name.startswith("emblem-") and name.removeprefix("emblem-") in EMBLEM_PICTURES:
+        key = name.removeprefix("emblem-")
+        return {
+            "prompt": EMBLEM_PROMPT.format(picture=EMBLEM_PICTURES[key]) + suffix,
+            "aspect": "1:1",
+            "kind": "sprite",
+            "size": SPRITE_SIZES["emblem"],
+            "transparent": True,
+            "imageSize": "1K",
+        }
+    if name in EXTRA_BACKDROPS:
+        spec = LOOKS["argile"]
+        return {
+            "prompt": f"{spec['style']} {EXTRA_BACKDROPS[name]}{CALM_CENTRE}",
+            "aspect": "16:9",
+            "kind": "backdrop",
+            "size": 0,
+            "transparent": False,
+            "imageSize": "2K",
+        }
+    raise ArtError(
+        f"Unknown keepsake asset {name!r}; choose from {', '.join(KEEPSAKE_ASSET_NAMES)}"
+    )
+
+
+def keepsake_asset_items(
+    names: list[str] | None = None, model: str | None = None
+) -> dict[str, dict[str, Any]]:
+    selected = list(KEEPSAKE_ASSET_NAMES) if names is None else names
+    return {f"argile/{name}.webp": keepsake_asset_item(name, model) for name in selected}
+
+
 def look_items(look: str, assets: list[str], model: str | None = None) -> dict[str, dict[str, Any]]:
     if look not in LOOKS:
         raise ArtError(f"Unknown look {look!r}; choose from {', '.join(LOOKS)}")
@@ -693,6 +853,17 @@ def generate_clay_sprites(
 ) -> None:
     """Draw the Pâte à modeler core UI sprites (baskets, snail poses, medallions) in series."""
     _generate_items(clay_sprite_items(names), review, key, max_budget_usd=max_budget_usd)
+
+
+def generate_keepsake_assets(
+    review: Path,
+    key: str,
+    names: list[str],
+    *,
+    max_budget_usd: float | None = None,
+) -> None:
+    """Draw clay keepsake stamps, emblems, and extra backdrops (B4b–B6) in series."""
+    _generate_items(keepsake_asset_items(names), review, key, max_budget_usd=max_budget_usd)
 
 
 def generate_cards(
@@ -889,6 +1060,11 @@ def check(art_dir: Path = ART, programs: Path | None = None) -> None:
         if f"argile/{name}.webp" not in bundled
     ]
     problems += [
+        f"Missing: argile/{name}.webp"
+        for name in KEEPSAKE_ASSET_NAMES
+        if f"argile/{name}.webp" not in bundled
+    ]
+    problems += [
         f"Missing: avatars/{name}.webp"
         for name in AVATAR_PICTURES
         if f"avatars/{name}.webp" not in bundled
@@ -961,6 +1137,15 @@ def main() -> int:
     clay_sprites.add_argument("--out", type=Path, required=True)
     clay_sprites.add_argument("--rpm", type=float, help=RPM_HELP)
     clay_sprites.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
+    keepsake_assets = commands.add_parser(
+        "keepsake-assets", help="draw clay stamps, emblems, and extra backdrops for review"
+    )
+    keepsake_assets.add_argument(
+        "--only", action="append", choices=list(KEEPSAKE_ASSET_NAMES), default=None
+    )
+    keepsake_assets.add_argument("--out", type=Path, required=True)
+    keepsake_assets.add_argument("--rpm", type=float, help=RPM_HELP)
+    keepsake_assets.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
     approving = commands.add_parser("approve", help="bundle reviewed pictures in the APK")
     approving.add_argument("review", type=Path)
     approving.add_argument("paths", nargs="*", help="only these, such as games/mon-jeu.webp")
@@ -977,6 +1162,11 @@ def main() -> int:
         "--clay-sprites",
         action="store_true",
         help="all core Pâte à modeler UI sprites (baskets, snail poses, medallions)",
+    )
+    source_group.add_argument(
+        "--keepsake-assets",
+        action="store_true",
+        help="all clay keepsake stamps, emblems, and extra backdrops (B4b–B6)",
     )
     source_group.add_argument("--look", choices=sorted(LOOKS), help="a look's shared pictures")
     source_group.add_argument(
@@ -1023,6 +1213,11 @@ def main() -> int:
             generate_clay_sprites(
                 arguments.out, api_key("paid"), names, max_budget_usd=arguments.max_budget_usd
             )
+        elif arguments.command == "keepsake-assets":
+            names = arguments.only or list(KEEPSAKE_ASSET_NAMES)
+            generate_keepsake_assets(
+                arguments.out, api_key("paid"), names, max_budget_usd=arguments.max_budget_usd
+            )
         elif arguments.command == "cards":
             generate_cards(arguments.out, api_key("paid"), max_budget_usd=arguments.max_budget_usd)
         elif arguments.command == "batch-submit":
@@ -1037,6 +1232,8 @@ def main() -> int:
                 items = avatar_items(list(AVATAR_PICTURES))
             elif arguments.clay_sprites:
                 items = clay_sprite_items()
+            elif arguments.keepsake_assets:
+                items = keepsake_asset_items()
             elif arguments.look:
                 items = look_items(arguments.look, list(ASSETS))
             else:

@@ -88,17 +88,42 @@ final class CatalogueScreens {
       // Each in a row of its own, which its 🔊 joins.
       LinearLayout start = new LinearLayout(context);
       LinearLayout end = new LinearLayout(context);
-      TextView heading = views.title(start, context.getString(R.string.games), 38);
+      end.setOrientation(LinearLayout.HORIZONTAL);
+      end.setGravity(Gravity.CENTER_VERTICAL);
+      int headingSize = views.size().largeText() ? 28 : 38;
+      TextView heading = views.title(start, context.getString(R.string.games), headingSize);
       heading.setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
       views.plate(start);
+
+      int controlTextSize = views.size().largeText() ? 14 : 18;
+      LinearLayout carnetBox = new LinearLayout(context);
+      Button carnetButton =
+          views.withSymbol(
+              views.makeButton(
+                  context.getString(R.string.my_carnet),
+                  controlTextSize,
+                  false,
+                  () -> host.show(Screen.CARNET)),
+              R.drawable.symbol_finish);
+      carnetButton.setMinHeight(views.dp(48 + Look.DEPTH));
+      carnetBox.addView(carnetButton, new LinearLayout.LayoutParams(-2, -2));
+      LinearLayout.LayoutParams carnetBoxParams = new LinearLayout.LayoutParams(-2, -2);
+      carnetBoxParams.setMarginEnd(views.dp(12));
+      end.addView(carnetBox, carnetBoxParams);
+
+      LinearLayout filtersBox = new LinearLayout(context);
       Button filtersButton =
           views.withSymbol(
-              views.makeButton(filtersLabel, 18, false, () -> host.show(Screen.FILTERS)),
+              views.makeButton(
+                  filtersLabel, controlTextSize, false, () -> host.show(Screen.FILTERS)),
               R.drawable.symbol_filters);
       filtersButton.setMinHeight(views.dp(48 + Look.DEPTH));
-      end.addView(filtersButton, new LinearLayout.LayoutParams(-2, -2));
+      filtersBox.addView(filtersButton, new LinearLayout.LayoutParams(-2, -2));
+      end.addView(filtersBox, new LinearLayout.LayoutParams(-2, -2));
+
       views.add(content, new ControlsRow(context, start, chips, end, views.dp(12)), 6);
       host.speakers().add(heading, "games");
+      host.speakers().add(carnetButton, ClipKeys.MY_CARNET);
       host.speakers().add(filtersButton, "filters");
     } else {
       host.speakers().add(views.title(content, context.getString(R.string.games), 38), "games");
@@ -112,6 +137,16 @@ final class CatalogueScreens {
                   R.drawable.symbol_filters,
                   () -> host.show(Screen.FILTERS)),
               "filters");
+      host.speakers()
+          .add(
+              views.button(
+                  content,
+                  context.getString(R.string.my_carnet),
+                  20,
+                  false,
+                  R.drawable.symbol_finish,
+                  () -> host.show(Screen.CARNET)),
+              ClipKeys.MY_CARNET);
       if (chips != null) views.add(content, chips, 8);
     }
     Map<String, ExerciseProgress> places =
@@ -143,7 +178,7 @@ final class CatalogueScreens {
           .add(views.body(about, context.getString(R.string.no_games_for_filter)), "no-games");
       Button clear =
           views.button(
-              content,
+              about,
               context.getString(R.string.clear_filters),
               20,
               false,
