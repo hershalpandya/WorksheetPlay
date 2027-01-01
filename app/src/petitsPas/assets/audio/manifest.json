@@ -103,7 +103,8 @@
     "hide-example": "Masquer l’exemple",
     "my-carnet": "Mon carnet",
     "carnet-title": "Carnet de découvertes",
-    "carnet-empty": "Tes jeux terminés apparaitront ici."
+    "carnet-empty": "Tes jeux terminés apparaitront ici.",
+    "soft-sounds": "Sons doux"
   },
   "clips": {
     "add-child": {
@@ -359129,6 +359130,40 @@
         "languageCheck": {
           "engine": "gemini",
           "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2027-01-01",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "soft-sounds": {
+      "text": "Sons doux",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sons doux",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Agent language & transcript review (Issue #372, delegated by parent)",
+        "date": "2027-01-01",
+        "sha256": "9fda4b00b8b3c140416b1876427be4d048afeca8814cf82ebccf7b63b906887f",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash",
           "heard": "fr",
           "date": "2027-01-01",
           "check": "spoken-words-v2"

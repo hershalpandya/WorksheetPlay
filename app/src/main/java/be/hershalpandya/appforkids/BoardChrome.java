@@ -37,6 +37,7 @@ final class BoardChrome {
 
   /** Chooses a tile, redraws the board and reads out what is now chosen. */
   static void select(ScreenHost host, int tile, Runnable refresh, TextView selection) {
+    host.playFoley(FoleyPlayer.Sound.TAP);
     host.selectTile(tile);
     refresh.run();
     selection.announceForAccessibility(selection.getText());

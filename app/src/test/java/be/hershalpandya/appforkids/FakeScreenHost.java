@@ -42,6 +42,9 @@ final class FakeScreenHost implements ScreenHost {
   /** Every screen-reader announcement, in order. */
   final List<String> announced = new ArrayList<>();
 
+  /** Every foley sound requested through {@link #playFoley}, in order. */
+  final List<FoleyPlayer.Sound> foleySounds = new ArrayList<>();
+
   /** Every {@code fresh} flag passed to a render, in order; {@link #render()} records false. */
   final List<Boolean> renders = new ArrayList<>();
 
@@ -251,6 +254,11 @@ final class FakeScreenHost implements ScreenHost {
   @Override
   public void announce(String message) {
     announced.add(message);
+  }
+
+  @Override
+  public void playFoley(FoleyPlayer.Sound sound) {
+    foleySounds.add(sound);
   }
 
   @Override

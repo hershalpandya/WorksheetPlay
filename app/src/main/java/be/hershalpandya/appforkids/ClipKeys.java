@@ -19,6 +19,7 @@ final class ClipKeys {
   static final String MY_CARNET = "my-carnet";
   static final String CARNET_TITLE = "carnet-title";
   static final String CARNET_EMPTY = "carnet-empty";
+  static final String SOFT_SOUNDS = "soft-sounds";
 
   private ClipKeys() {}
 

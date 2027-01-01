@@ -110,5 +110,8 @@ interface ScreenHost {
   /** Announces feedback to a screen reader. */
   void announce(String message);
 
+  /** Plays a soft tactile sound effect when enabled and media volume is audible. */
+  void playFoley(FoleyPlayer.Sound sound);
+
   void openPrivacyPolicy();
 }

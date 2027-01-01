@@ -146,6 +146,34 @@ public final class StarFrameTest {
   }
 
   @Test
+  public void onTapRunsOnlyForValidStarIndices() {
+    Cheer.enabled = false;
+    int[] taps = {0};
+    Bitmap star = Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888);
+    StarFrame frame =
+        new StarFrame(
+            RuntimeEnvironment.getApplication(),
+            star,
+            2,
+            2,
+            100,
+            6,
+            4,
+            new StarFrame.Counter(),
+            0,
+            () -> taps[0]++);
+
+    frame.tapStar(-1);
+    frame.tapStar(2);
+    assertEquals(0, taps[0]);
+
+    frame.tapStar(0);
+    frame.tapStar(1);
+    frame.tapStar(0);
+    assertEquals(3, taps[0]);
+  }
+
+  @Test
   public void sharedCounterNumbersContinuouslyAcrossMultipleRows() {
     Cheer.enabled = false;
     Bitmap star = Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888);

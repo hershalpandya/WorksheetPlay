@@ -133,8 +133,10 @@ final class MatchingBoard {
     if (!host.attemptTarget(index)) return;
     boolean correct = boardRound.isDone(index);
     refresh();
-    if (correct) Cheer.play(goodGuide, true);
-    else Cheer.nudge(rightTiles[index]);
+    if (correct) {
+      host.playFoley(FoleyPlayer.Sound.CHIME);
+      Cheer.play(goodGuide, true);
+    } else Cheer.nudge(rightTiles[index]);
     if (hadKeyboardFocus && correct) {
       BoardChrome.moveKeyboardFocus(boardRound, finish, leftTiles);
     }

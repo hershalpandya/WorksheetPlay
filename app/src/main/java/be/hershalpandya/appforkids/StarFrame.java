@@ -94,6 +94,7 @@ final class StarFrame extends View {
   private final int above;
   private final Counter counter;
   private final int rowId;
+  private final Runnable onTap;
   private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
   private final Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final Paint badgePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -132,6 +133,20 @@ final class StarFrame extends View {
       int above,
       Counter counter,
       int rowId) {
+    this(context, star, count, longest, preferredSide, across, above, counter, rowId, null);
+  }
+
+  StarFrame(
+      Context context,
+      Bitmap star,
+      int count,
+      int longest,
+      int preferredSide,
+      int across,
+      int above,
+      Counter counter,
+      int rowId,
+      Runnable onTap) {
     super(context);
     this.star = star;
     this.count = count;
@@ -141,6 +156,7 @@ final class StarFrame extends View {
     this.above = above;
     this.counter = counter == null ? new Counter() : counter;
     this.rowId = rowId;
+    this.onTap = onTap;
     this.side = preferredSide;
     cells = new Rect[count];
     scales = new float[count];
@@ -185,6 +201,7 @@ final class StarFrame extends View {
   /** Toggles star {@code index} counted/uncounted, re-numbering remaining stars cleanly to 1..k. */
   void tapStar(int index) {
     if (index < 0 || index >= count) return;
+    if (onTap != null) onTap.run();
     if (counter.toggle(rowId, index)) {
       startPop(index);
     } else {

@@ -226,6 +226,13 @@ final class ProfileScreens {
         R.string.speaker_wait,
         host.localData().speakerWaitEnabled(),
         (button, enabled) -> host.localData().setSpeakerWaitEnabled(enabled));
+    Switch softSounds =
+        addSwitch(
+            settingsCard,
+            R.string.soft_sounds,
+            host.localData().softSoundsEnabled(),
+            (button, enabled) -> host.localData().setSoftSoundsEnabled(enabled));
+    host.speakers().add(softSounds, ClipKeys.SOFT_SOUNDS);
 
     if (host.audio().downloads()) renderSounds(views.card(content, c.surface()));
 
@@ -338,7 +345,7 @@ final class ProfileScreens {
     views.add(card, header, 6);
   }
 
-  private void addSwitch(
+  private Switch addSwitch(
       LinearLayout content,
       int text,
       boolean checked,
@@ -351,6 +358,7 @@ final class ProfileScreens {
     setting.setChecked(checked);
     setting.setOnCheckedChangeListener(save);
     views.add(content, setting, 12);
+    return setting;
   }
 
   void renderAvatarPicker(LinearLayout content) {
