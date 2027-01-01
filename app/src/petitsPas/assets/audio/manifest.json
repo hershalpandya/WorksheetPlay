@@ -100,7 +100,10 @@
     "play-ready-game": "Un autre jeu est prêt, avec le son :",
     "play-without-sound": "Jouer sans le son",
     "show-example": "Voir un exemple",
-    "hide-example": "Masquer l’exemple"
+    "hide-example": "Masquer l’exemple",
+    "my-carnet": "Mon carnet",
+    "carnet-title": "Carnet de découvertes",
+    "carnet-empty": "Tes jeux terminés apparaitront ici."
   },
   "clips": {
     "add-child": {
@@ -359026,6 +359029,108 @@
           "model": "gemini-3.5-flash-lite",
           "heard": "fr",
           "date": "2026-12-31",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "my-carnet": {
+      "text": "Mon carnet",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Mon carnet",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Agent language & transcript review (Issue #371, delegated by parent)",
+        "date": "2027-01-01",
+        "sha256": "eed4ac6bfa407aa3ca9c61b5e504c5de46c26821827fd1ae7c75171cc9e931c4",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2027-01-01",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "carnet-title": {
+      "text": "Carnet de découvertes",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Carnet de découvertes",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Agent language & transcript review (Issue #371, delegated by parent)",
+        "date": "2027-01-01",
+        "sha256": "ec3f086996098491a60791704c1a7ddd77b1580963470d7c142f6ac5ce6bf4aa",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2027-01-01",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "carnet-empty": {
+      "text": "Tes jeux terminés apparaitront ici.",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tes jeux terminés apparaitront ici.",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Agent language & transcript review (Issue #371, delegated by parent)",
+        "date": "2027-01-01",
+        "sha256": "a6d3705ee72a7fa2a2688a62c6cbc895fd9866709195d5462fa627e366f426dc",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2027-01-01",
           "check": "spoken-words-v2"
         }
       }

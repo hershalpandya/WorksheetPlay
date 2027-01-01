@@ -12,6 +12,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -171,7 +172,12 @@ final class GameScreens {
   }
 
   private void addTrail(LinearLayout content) {
-    trail = new TrailView(context, views, pictures.get(Look.mascot(false)));
+    trail =
+        new TrailView(
+            context,
+            views,
+            pictures.get(Look.mascot(false)),
+            pictures.get(Look.emblemFinishFlower()));
     views.add(content, trail, 0);
     ((LinearLayout.LayoutParams) trail.getLayoutParams()).bottomMargin =
         views.dp(views.size().roomy() ? 10 : 6);
@@ -224,7 +230,7 @@ final class GameScreens {
     ImageView cheering =
         host.game().story != null
             ? storyLine(complete.start, host.game().story.ending(), true, views.size().roomy())
-            : mascot(complete.start, Look.mascotProud(), views.size().roomy() ? 320 : 230);
+            : mascotWithWreath(complete.start, views.size().roomy() ? 320 : 230);
     Cheer.play(cheering, host.cheerEarned());
     Button replay =
         views.button(
@@ -818,6 +824,37 @@ final class GameScreens {
    */
   private ImageView mascot(LinearLayout parent, boolean cheering, int height) {
     return mascot(parent, Look.mascot(cheering), height);
+  }
+
+  /**
+   * The proud snail framed by the calm clay completion wreath on wide screens. Falls back to the
+   * plain proud snail when the wreath bitmap is absent.
+   */
+  private ImageView mascotWithWreath(LinearLayout parent, int height) {
+    if (!views.size().wide()) return null;
+    ImageView guide = views.picture(Look.mascotProud());
+    if (guide == null) return null;
+    ImageView wreath = views.picture(Look.emblemWreath());
+    if (wreath == null) {
+      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, views.dp(height));
+      params.topMargin = views.dp(16);
+      parent.addView(guide, params);
+      return guide;
+    }
+    FrameLayout stage = new FrameLayout(context);
+    stage.setClipChildren(false);
+    stage.setClipToPadding(false);
+    wreath.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    stage.addView(
+        wreath, new FrameLayout.LayoutParams(views.dp(height), views.dp(height), Gravity.CENTER));
+    int snailSize = Math.round(height * 0.72f);
+    stage.addView(
+        guide,
+        new FrameLayout.LayoutParams(views.dp(snailSize), views.dp(snailSize), Gravity.CENTER));
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, views.dp(height));
+    params.topMargin = views.dp(16);
+    parent.addView(stage, params);
+    return guide;
   }
 
   private ImageView mascot(LinearLayout parent, String path, int height) {

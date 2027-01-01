@@ -120,6 +120,18 @@
 
     <!-- Catalogue and filters -->
     <string name="games">Les jeux</string>
+    <!-- Carnet de découvertes -->
+    <string name="my_carnet">Mon carnet</string>
+    <string name="carnet_title">Carnet de découvertes</string>
+    <!-- %1$s is the child's name after of_name or of_name_elided. -->
+    <string name="carnet_cover">Carnet %1$s</string>
+    <string name="carnet_empty">Tes jeux terminés apparaitront ici.</string>
+    <!-- French `many` is for counts like 1 000 000; lint asks for it, so it repeats `other`. -->
+    <plurals name="carnet_play_count">
+        <item quantity="one">Joué %1$d fois</item>
+        <item quantity="many">Joué %1$d fois</item>
+        <item quantity="other">Joué %1$d fois</item>
+    </plurals>
     <string name="games_unavailable">Les jeux ne sont pas disponibles.</string>
     <string name="preview_draft">Aperçu du brouillon</string>
     <string name="preview_draft_failed">Impossible d’ouvrir le brouillon.</string>

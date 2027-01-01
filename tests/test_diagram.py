@@ -705,7 +705,7 @@ class ApprovalTest(unittest.TestCase):
             for asset in game_art.ASSETS:
                 (art / "argile").mkdir(parents=True, exist_ok=True)
                 (art / f"argile/{asset}.webp").write_bytes(b"RIFF" + asset.encode())
-            for name in game_art.CLAY_SPRITE_NAMES:
+            for name in (*game_art.CLAY_SPRITE_NAMES, *game_art.KEEPSAKE_ASSET_NAMES):
                 (art / "argile").mkdir(parents=True, exist_ok=True)
                 (art / f"argile/{name}.webp").write_bytes(b"RIFF" + name.encode())
             for avatar in game_art.AVATAR_PICTURES:
@@ -718,7 +718,7 @@ class ApprovalTest(unittest.TestCase):
             manifest_entries.update(
                 {
                     f"argile/{name}.webp": {"sha256": game_art.digest(art / f"argile/{name}.webp")}
-                    for name in game_art.CLAY_SPRITE_NAMES
+                    for name in (*game_art.CLAY_SPRITE_NAMES, *game_art.KEEPSAKE_ASSET_NAMES)
                 }
             )
             manifest_entries.update(

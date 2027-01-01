@@ -16,6 +16,9 @@ final class ClipKeys {
   static final String GAME_OVER = "game-over";
   static final String SHOW_EXAMPLE = "show-example";
   static final String HIDE_EXAMPLE = "hide-example";
+  static final String MY_CARNET = "my-carnet";
+  static final String CARNET_TITLE = "carnet-title";
+  static final String CARNET_EMPTY = "carnet-empty";
 
   private ClipKeys() {}
 

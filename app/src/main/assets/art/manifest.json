@@ -1,4 +1,14 @@
 {
+  "argile/backdrop-carnet.webp": {
+    "prompt": "Soft 3D pâte à modeler illustration, matte modelling clay, softly rounded shapes, subtle fingerprints, gentle studio lighting, pastel peach, mint, butter yellow and lavender. A warm cream-ivory handmade paper keepsake notebook spread seen softly from above, framed only along the outer edges by soft rounded matte pastel peach and mint clay notebook corners and a subtle stitched clay binding trim along the very edges. Keep the entire large central area completely plain, smooth, light warm cream paper with zero lines, zero grid, zero text, zero letters, zero characters. Landscape 16:9. Keep the large central area and the upper middle calm and nearly empty: decoration only along the bottom edge and in the corners. No characters, no text, no letters.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "d3c5e4f246430e4f2db91f27acb2c805776995c36c267197b3edea3e38ec9ff1"
+  },
+  "argile/backdrop-studio.webp": {
+    "prompt": "Soft 3D pâte à modeler illustration, matte modelling clay, softly rounded shapes, subtle fingerprints, gentle studio lighting, pastel peach, mint, butter yellow and lavender. A serene, grown-up ultra-calm handmade matte clay craft studio desk in soft warm linen-cream. Keep the entire central area and upper middle completely plain, calm, and uncluttered. Place only minimal, tasteful geometric matte clay stationery shapes (a muted sage-mint pebble tray, a soft terracotta clay coaster, a pale slate-blue rounded eraser block) tucked quietly into the bottom-left and bottom-right corners. No preschool hills, no faces, no characters, no text, no letters, no numerals. Landscape 16:9. Keep the large central area and the upper middle calm and nearly empty: decoration only along the bottom edge and in the corners. No characters, no text, no letters.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "6a20dbfd916fdf2d34471526604c8a86c5fb50745f665bba468b4c75fd75377a"
+  },
   "argile/backdrop.webp": {
     "prompt": "Soft 3D claymation plasticine render, matte modelling clay with fingerprints barely visible, soft studio lighting, plump rounded shapes, pastel peach, mint, butter yellow and lavender. A soft peach background with gentle pastel clay blobs: mint mounds and small pebbles along the bottom, a butter-yellow sun blob in the top right, a lavender blob at left. Landscape 16:9. Keep the large central area and the upper middle calm and nearly empty: decoration only along the bottom edge and in the corners. No characters, no text, no letters.",
     "model": "gemini-3.1-flash-image",
@@ -18,6 +28,21 @@
     "prompt": "A single cosy handmade sorting basket for a children's learning game: a warm honey-wicker woven clay basket with a rounded braided rim and open top. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette. Slightly elevated front view showing the open top and empty inside clearly. Simple, sturdy shape. No dark outline, no items inside, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-nano-banana-3",
     "sha256": "104c9c46d45746b950cc473b5ba81b357c24219c3c394ea89b7d1855dfbfc73e"
+  },
+  "argile/emblem-finish-flower.webp": {
+    "prompt": "A gentle handmade clay decorative emblem for a children's learning app: a cheerful little handmade clay daisy flower with soft coral-peach petals and a butter-yellow centre on a short mint clay stem with two tiny leaves. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, terracotta). No dark outline, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "5a35588392c53f07ac128163f44d8b0f5c01dc2015207623b5f8395a41e07acf"
+  },
+  "argile/emblem-ribbon.webp": {
+    "prompt": "A gentle handmade clay decorative emblem for a children's learning app: a cosy vertical handmade pastel terracotta-coral clay bookmark ribbon with a softly notched bottom tail and one small sunny golden clay star near the top. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, terracotta). No dark outline, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "93429fc38f6d4ffa598e5c7a9a9865de5d6435d99e9cccfaa2f359fb99ca11de"
+  },
+  "argile/emblem-wreath.webp": {
+    "prompt": "A gentle handmade clay decorative emblem for a children's learning app: a calm circular handmade clay laurel wreath of soft pastel mint-green leaves dotted with tiny butter-yellow clay berries, open and empty in the middle. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, terracotta). No dark outline, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "527f16919f2491c39346d03dfbb0a70b65c73f634830d6f598f5f67f58a93e93"
   },
   "argile/mascot-cheer.webp": {
     "prompt": "Soft 3D claymation plasticine render, matte modelling clay with fingerprints barely visible, soft studio lighting, plump rounded shapes, pastel peach, mint, butter yellow and lavender. a cute snail made of modelling clay, a coral pink spiral shell and a mint green body, eyes on two little stalks, a gentle smile, cheering with both arms up, delighted. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
@@ -58,6 +83,86 @@
     "prompt": "A miniature iconic object for a children's subject badge: a small colourful pastel clay abacus with round butter-yellow, coral and mint counting beads on three neat horizontal bars. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear, bold silhouette recognisable at small icon size to a six-year-old. No dark outline, no background disc or badge border, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-nano-banana-3",
     "sha256": "5b2ffae8117d450b721a0501d34fc2eb42bad65919f18dd07ccad65636e9de3b"
+  },
+  "argile/stamp-addition.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: a cosy pastel clay balance scale holding tiny peach and mint clay marbles evenly on both pans. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "da7b45be34cc108920d4f8bf6aa107d14829740a10f966057ac1b111af638cb7"
+  },
+  "argile/stamp-conjugation.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: a cute chunky pastel lavender clay fountain pen tracing a smooth swirling golden clay ribbon. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "039bb072c724aaf347e3a3ded336b2a37acc243b3aab2923633836a1cc9c786a"
+  },
+  "argile/stamp-counting.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: three sunny golden clay stars lined up neatly on a tiny curved pastel mint clay ribbon. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "eebc34a537b30ccbf076fcdc00887687d749e0756f15f6db9d34e5bd7ec89320"
+  },
+  "argile/stamp-discovery.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: a pastel sky-blue clay magnifying glass beside a fresh mint-green clay sprout with two rounded leaves. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "3a8a01cc8faf8ab5e0a847953577366619780066db93f7770b1b8a7fcdb36e99"
+  },
+  "argile/stamp-fractions.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: a cheerful round pastel clay pie cut into four equal slices with one slice gently lifted. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "20ff7d874c6df25be81e5d386ca233f49e393024986230d399b355983f0e053d"
+  },
+  "argile/stamp-language.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: an open pastel clay storybook with smooth blank cream pages and a tiny sunny golden clay star rising above it. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "0f5518d2c4b5274153e0e24fff29ee855a64e148e646f2a4d7a24decda875301"
+  },
+  "argile/stamp-masculine-feminine.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: two friendly miniature clay hats side by side, a soft sky-blue cap and a pastel lavender sunhat with a tiny flower. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "8b935c9f8a52600c86b6ce7af780e71e2c010085806f22fe2e4256e08409e748"
+  },
+  "argile/stamp-mathematics.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: a miniature pastel coral clay ruler crossed gently with a cute butter-yellow clay compass. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "b1b2f6b6eb76b64fb48994aa990d622b5a8b7242d31ebf7b868db09dbbbbcd81"
+  },
+  "argile/stamp-multiplication.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: a neat three-by-three tray of plump pastel butter-yellow and peach clay tiles arranged in rows. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "f125d620bfbe84f6586cc0b6d17aa1aaa12709157648f28f383eec47f80c3614"
+  },
+  "argile/stamp-numbers.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: a small colourful pastel clay abacus frame with round coral, butter-yellow and mint counting beads. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "1d3bea00b74f45b6a0698b94dd4add856d469d6bd6fb221e4aee16b814c5ade7"
+  },
+  "argile/stamp-singular-plural.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: one plump coral clay apple on the left beside a cosy trio of three small mint clay apples on the right. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "446bd7770b8e656cd7269f59b9e379349988ab04b3e792fda13b444550ff01b8"
+  },
+  "argile/stamp-solar-system.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: a miniature golden clay ringed planet orbiting beside a tiny cheerful pastel yellow clay sun. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "e28e3af55a9b2fede5936716906b9ca4547e51466440da810866b65ab2bfee5e"
+  },
+  "argile/stamp-sounds-letters.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: a cute pastel sky-blue clay megaphone beside two puffy peach and butter-yellow clay speech clouds. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "6a7b5445b64b7d291a45d89462e2ca2a6f47c9d3d656d05d7bfcb60168250360"
+  },
+  "argile/stamp-syllables.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: three chunky rounded pastel clay building blocks in peach, mint and lavender linked together like a tiny train. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "457b37956abd0185e3640cfc7f5403693a582f4bec6beed2d059266a38be1a21"
+  },
+  "argile/stamp-synonyms.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: two happy twin rounded clay speech bubbles, one peach and one mint, with a tiny coral heart between them. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "316f4b7406d3c5ae21f12fb253d0ed9752fdeb274670ab47f290bf56205e2b2f"
+  },
+  "argile/stamp-time.webp": {
+    "prompt": "A charming miniature handmade clay keepsake stamp for a children's discovery notebook: a friendly round pastel cream clay clock face with two soft coral hands and tiny mint dots around the rim, no numerals. Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette (peach, mint, butter yellow, lavender, sky blue, coral). Clear bold silhouette readable at 96 dp icon size. No dark outline, no background frame or disc, no text, no letters, no numerals. Full figure, centred, with generous margin, on a transparent background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-nano-banana-3",
+    "sha256": "a4cd8f863a6fee18119db6a7c9d0c47f526aeadab7b4b563eb59da586490069c"
   },
   "argile/star.webp": {
     "prompt": "Soft 3D claymation plasticine render, matte modelling clay with fingerprints barely visible, soft studio lighting, plump rounded shapes, pastel peach, mint, butter yellow and lavender. A single five-pointed star, a simple countable object for a counting game, bright sunny lemon-gold yellow (not brown, not orange) with a slightly darker golden outline and one small white highlight, no face, no sparkles, nothing around it. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",

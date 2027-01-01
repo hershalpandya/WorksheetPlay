@@ -321,4 +321,16 @@ public final class CatalogueScreensTest {
     assertEquals(Screen.CATALOGUE, rig.host.screen);
     assertEquals(null, catalogue.openSeriesId());
   }
+
+  @Test
+  public void myCarnetButtonIsAlwaysVisibleInCatalogueAndOpensCarnet() throws Exception {
+    ScreenRig rig = new ScreenRig();
+    CatalogueScreens catalogue = screens(rig);
+    catalogue.renderCatalogue(rig.content);
+
+    String carnetLabel = rig.activity.getString(R.string.my_carnet);
+    assertTrue("Expected « Mon carnet » button in catalogue header", rig.hasText(carnetLabel));
+    rig.tap(carnetLabel);
+    assertEquals(Screen.CARNET, rig.host.screen);
+  }
 }

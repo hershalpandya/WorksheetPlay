@@ -718,6 +718,15 @@ final class LocalData {
     return stored;
   }
 
+  /** Unmodifiable map of {@code gameId -> Result} completed by {@code child}. */
+  Map<String, Result> completedResults(Child child) {
+    if (child == null) return Map.of();
+    ResultsSnapshot snapshot = resultsSnapshot();
+    if (!snapshot.readable) return Map.of();
+    Map<String, Result> games = snapshot.byChild.get(child.id);
+    return games == null ? Map.of() : games;
+  }
+
   boolean finishRound(Child child, String gameId, int revision, int count, int score, int maximum) {
     return finishRound(child, gameId, revision, count, score, maximum, 0, 0L);
   }

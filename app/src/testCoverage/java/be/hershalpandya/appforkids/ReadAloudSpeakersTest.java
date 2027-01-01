@@ -63,8 +63,9 @@ public final class ReadAloudSpeakersTest {
         List.of("Qui va jouer\u202F?", "Ajouter un enfant", "Espace parents"), app.speakers());
     app.tap("Zoe");
     assertEquals(
-        List.of("Changer d’enfant", "Les jeux", "Filtres", P1_GAME, P3_GAME), app.speakers());
-    app.speakerBeside(P1_GAME);
+        List.of("Changer d’enfant", "Les jeux", "Mon carnet", "Filtres", P1_GAME, P3_GAME),
+        app.speakers());
+    app.speakerBeside("Mon carnet").speakerBeside(P1_GAME);
   }
 
   @Test

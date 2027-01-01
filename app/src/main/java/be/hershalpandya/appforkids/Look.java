@@ -49,6 +49,34 @@ final class Look {
     return "art/argile/backdrop.webp";
   }
 
+  static String backdropStudio() {
+    return "art/argile/backdrop-studio.webp";
+  }
+
+  static String backdropCarnet() {
+    return "art/argile/backdrop-carnet.webp";
+  }
+
+  static String emblemFinishFlower() {
+    return "art/argile/emblem-finish-flower.webp";
+  }
+
+  static String emblemWreath() {
+    return "art/argile/emblem-wreath.webp";
+  }
+
+  static String emblemRibbon() {
+    return "art/argile/emblem-ribbon.webp";
+  }
+
+  /**
+   * Whether {@code year} belongs to upper primary (P4–P6 / Leerjaar 4–6, index {@code >= 3} in
+   * {@link AppProfile#GRADES}). Returns false for earlier years or unknown values.
+   */
+  static boolean isUpperPrimary(String year) {
+    return GameDefinition.gradeIndex(year) >= 3;
+  }
+
   private static final String[] BASKETS = {
     "art/argile/basket-wicker.webp",
     "art/argile/basket-terracotta.webp",
