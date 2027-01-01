@@ -8,7 +8,8 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from typing import cast
+from typing import Any, cast
+from unittest.mock import patch
 from zipfile import ZipFile
 
 REPO = Path(__file__).resolve().parents[1]
@@ -23,7 +24,7 @@ from release import (  # noqa: E402
     package_catalogue,
     read_json,
 )
-from release_snapshot import capture, verify, verify_preview_apk  # noqa: E402
+from release_snapshot import capture, stage_media, verify, verify_preview_apk  # noqa: E402
 
 
 class ReleaseSnapshotTest(unittest.TestCase):
@@ -55,6 +56,31 @@ class ReleaseSnapshotTest(unittest.TestCase):
                 with self.assertRaisesRegex(ReleaseError, "unchanged media"):
                     check_archive_media(archives, output, app)
                 path.write_bytes(b"original")
+
+    def test_the_app_gets_only_the_words_of_each_clip(self) -> None:
+        # The app parses this file at every launch: with the approvals it was 12 MB, and a launch
+        # ran out of memory.
+        entry = {
+            "text": "Bonjour à tous",
+            "settings": {"voice": "Kore"},
+            "approval": {"by": "A parent", "sha256": "0" * 64},
+        }
+        checked: list[dict[str, Any]] = []
+        with tempfile.TemporaryDirectory() as directory:
+            source, output = Path(directory) / "source", Path(directory) / "output"
+            (source / "audio").mkdir(parents=True)
+            (source / "audio/manifest.json").write_bytes(
+                encoded({"clips": {"hello": entry}, "required": {"hello": entry["text"]}})
+            )
+            app = cast(AppProfile, SimpleNamespace(id="petits-pas", assets=source))
+            with patch(
+                "read_aloud.check",
+                lambda audio, _: checked.append(read_json(audio / "manifest.json")),
+            ):
+                stage_media(output, app, [])
+            packaged = read_json(output / "audio/manifest.json")
+        self.assertEqual(packaged, {"clips": {"hello": {"text": "Bonjour à tous"}}})
+        self.assertEqual(checked[0]["clips"]["hello"], entry, "the approvals are still checked")
 
     def test_snapshot_contains_explicit_and_implicit_assets(self) -> None:
         snapshot = capture(self.game, self.context.vocabulary)

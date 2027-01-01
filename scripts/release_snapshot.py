@@ -228,6 +228,18 @@ def verified_approval(snapshot: Any, vocabulary: AppVocabulary) -> dict[str, Any
     return payload
 
 
+def app_audio_manifest(manifest: dict[str, Any]) -> bytes:
+    """The clips' words alone, as the app reads them into memory at every launch.
+
+    The approvals and voice settings stay in git. With them the file was 12 MB, and a launch could
+    run out of memory.
+    """
+    clips = {key: {"text": entry["text"]} for key, entry in manifest["clips"].items()}
+    return json.dumps(
+        {"clips": clips}, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+
+
 def stage_media(output: Path, app: AppProfile, snapshots: list[dict[str, Any]]) -> None:
     """Stage app media, substituting only the exact assets from selected approvals."""
     import shutil
@@ -292,3 +304,4 @@ def stage_media(output: Path, app: AppProfile, snapshots: list[dict[str, Any]]) 
     except ArtError as error:
         raise DataError(str(error)) from error
     art_manifest_path.unlink()
+    manifest_path.write_bytes(app_audio_manifest(manifest))
