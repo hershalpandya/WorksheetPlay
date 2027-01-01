@@ -282,6 +282,11 @@ public final class SortingBoardScreenTest {
     wrongBasket.performClick();
 
     assertNotNull(wrongBasket.getTag(R.id.nudge));
+    for (GameDefinition.Basket basket : game.baskets) {
+      if (basket.label.equals(wrong)) continue;
+      Button other = findButton(rig.content, basket.label);
+      assertNull("other baskets must not nudge", other.getTag(R.id.nudge));
+    }
   }
 
   @Test

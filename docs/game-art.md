@@ -2,7 +2,9 @@
 
 Every app has one look, **Pâte à modeler**
 ([ADR 0009](adr/0009-retire-selectable-looks.md)): its colours, button shape and modelling-clay
-pictures, the backdrop, snail in two moods, counting star, and each game's card picture. This keeps the app's picture style consistent across the catalogue and games.
+pictures — the backdrop, snail in four moods, counting star, three sorting baskets, four subject
+medallions, and each game's card picture. This keeps the app's picture style consistent across the
+catalogue and games.
 
 The shared pictures live in `app/src/main/assets/art/argile`; game-card pictures live in
 `app/src/main/assets/art/games`. They are drawn with Gemini by `scripts/game_art.py`, reviewed and
@@ -11,13 +13,17 @@ only a short English description of each picture, never names, worksheets or pro
 
 ## Where pictures appear
 
-| Picture                    | Where                                             | Rule                                                                                                     |
-| -------------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `argile/backdrop.webp`     | Behind every screen, fixed while the page scrolls | Calm centre; decoration only at the edges and bottom                                                     |
-| `argile/mascot.webp`       | Beside the app name, instructions and retry hints | Decorative and hidden from TalkBack                                                                      |
-| `argile/mascot-cheer.webp` | With a right answer and at the end of a game      | One silent hop and wiggle under 1 s, drawn in code; still when animations are off; no prize announcement |
-| `argile/star.webp`         | In place of each `★` in a counting row            | Simple, no face; the row keeps its accessible name                                                       |
-| `games/<game id>.webp`     | On the game's card, on its subject's colour       | Shows the activity, never an answer                                                                      |
+| Picture                                                                                                          | Where                                                                   | Rule                                                                                                     |
+| ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `argile/backdrop.webp`                                                                                           | Behind every screen, fixed while the page scrolls                       | Calm centre; decoration only at the edges and bottom; softly veiled during rounds (A5)                   |
+| `argile/mascot.webp`                                                                                             | Beside the app name, instructions and trail                             | Decorative and hidden from TalkBack                                                                      |
+| `argile/mascot-cheer.webp`                                                                                       | With a right answer                                                     | One silent hop and wiggle under 1 s, drawn in code; still when animations are off; no prize announcement |
+| `argile/mascot-curious.webp`                                                                                     | On retry hint cards                                                     | Calm, curious pose; hidden on cramped screens                                                            |
+| `argile/mascot-proud.webp`                                                                                       | On game completion and story endings                                    | Warm celebratory pose; one silent hop on fresh finish                                                    |
+| `argile/star.webp`                                                                                               | In place of each `★` in a counting row                                  | Simple, no face; the row keeps its accessible name                                                       |
+| `argile/basket-wicker.webp`, `basket-terracotta.webp`, `basket-mint.webp`                                        | Above sorting board basket tiles (when no custom basket picture is set) | Cycles by basket index; decorative                                                                       |
+| `argile/medallion-all.webp`, `medallion-mathematics.webp`, `medallion-language.webp`, `medallion-discovery.webp` | On tablet catalogue subject filter pills                                | 32 dp medallion on a soft disc; omitted on phones so filter pills fit one row                            |
+| `games/<game id>.webp`                                                                                           | On the game's card, on its subject's colour                             | Shows the activity, never an answer                                                                      |
 
 A `visualRows` entry that starts with `Verbe :` appears as plain text below the prompt.
 A row made only of `★` and spaces shows the shared clay stars. Other rows show their characters
@@ -39,7 +45,9 @@ uv run --locked scripts/game_art.py batch-submit --cards --max-budget-usd "$budg
 uv run --locked scripts/game_art.py batch-collect "$review"
 ```
 
-Pass `--planets`, `--look argile`, or `--spec <pictures.json>` to `batch-submit` for other sets.
+Pass `--planets`, `--look argile`, `--clay-sprites`, or `--spec <pictures.json>` to `batch-submit`
+for other sets. To draw individual shared clay sprites sequentially, run
+`uv run --locked scripts/game_art.py clay-sprites --only <name> --out "$review" --max-budget-usd "$budget"`.
 For immediate previews, draw sequentially with live calls paced from
 <https://aistudio.google.com/docs/rate-limits#current-rate-limits>:
 

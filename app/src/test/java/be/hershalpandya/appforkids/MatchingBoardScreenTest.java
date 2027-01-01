@@ -146,6 +146,11 @@ public final class MatchingBoardScreenTest {
     wrongRight.performClick();
 
     assertNotNull(wrongRight.getTag(R.id.nudge));
+    for (int i = 0; i < pairs.size(); i++) {
+      if (i == 1) continue;
+      Button other = findButton(rig.content, pairs.get(i).right);
+      assertNull("other right tiles must not nudge", other.getTag(R.id.nudge));
+    }
   }
 
   private static Button findButton(ViewGroup group, String label) {

@@ -111,6 +111,93 @@ public final class StarFrameTest {
     down2.recycle();
     up2.recycle();
     assertEquals(1, frame.countNumber(1));
+
+    // Dragging from star 0 to star 2 must not count either star.
+    Rect first = frame.starBounds().get(0);
+    Rect third = frame.starBounds().get(2);
+    MotionEvent dragDown =
+        MotionEvent.obtain(
+            now + 40,
+            now + 40,
+            MotionEvent.ACTION_DOWN,
+            first.exactCenterX(),
+            first.exactCenterY(),
+            0);
+    MotionEvent dragUp =
+        MotionEvent.obtain(
+            now + 40,
+            now + 50,
+            MotionEvent.ACTION_UP,
+            third.exactCenterX(),
+            third.exactCenterY(),
+            0);
+    assertTrue(frame.onTouchEvent(dragDown));
+    frame.onTouchEvent(dragUp);
+    dragDown.recycle();
+    dragUp.recycle();
+    assertEquals(0, frame.countNumber(0));
+    assertEquals(0, frame.countNumber(2));
+
+    // Out-of-bounds indices and taps outside all stars are ignored safely.
+    frame.tapStar(-1);
+    frame.tapStar(99);
+    assertEquals(0, frame.countNumber(-1));
+    assertEquals(0, frame.countNumber(99));
+  }
+
+  @Test
+  public void sharedCounterNumbersContinuouslyAcrossMultipleRows() {
+    Cheer.enabled = false;
+    Bitmap star = Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888);
+    StarFrame.Counter counter = new StarFrame.Counter();
+    StarFrame row1 =
+        new StarFrame(RuntimeEnvironment.getApplication(), star, 3, 3, 100, 6, 4, counter, 0);
+    StarFrame row2 =
+        new StarFrame(RuntimeEnvironment.getApplication(), star, 3, 3, 100, 6, 4, counter, 1);
+
+    row1.tapStar(0);
+    row1.tapStar(1);
+    row1.tapStar(2);
+    row2.tapStar(0);
+    row2.tapStar(1);
+
+    assertEquals(1, row1.countNumber(0));
+    assertEquals(2, row1.countNumber(1));
+    assertEquals(3, row1.countNumber(2));
+    assertEquals(4, row2.countNumber(0));
+    assertEquals(5, row2.countNumber(1));
+
+    // Untapping star 1 in row 1 re-numbers row 2 cleanly to 3, 4.
+    row1.tapStar(1);
+    assertEquals(0, row1.countNumber(1));
+    assertEquals(2, row1.countNumber(2));
+    assertEquals(3, row2.countNumber(0));
+    assertEquals(4, row2.countNumber(1));
+  }
+
+  @Test
+  public void popAnimatorStaysUnder200msAndStopsWhenAnimationsOff() {
+    Cheer.enabled = true;
+    StarFrame frame = laidOut(2, 2, 1000);
+    frame.tapStar(0);
+    android.animation.ValueAnimator pop = frame.popAnimator(0);
+    org.junit.Assert.assertNotNull(pop);
+    assertTrue("pop duration must be < 200 ms", pop.getDuration() < 200);
+
+    float previous = android.animation.ValueAnimator.getDurationScale();
+    org.robolectric.util.ReflectionHelpers.callStaticMethod(
+        android.animation.ValueAnimator.class,
+        "setDurationScale",
+        org.robolectric.util.ReflectionHelpers.ClassParameter.from(float.class, 0f));
+    try {
+      frame.tapStar(1);
+      org.junit.Assert.assertNull(frame.popAnimator(1));
+    } finally {
+      org.robolectric.util.ReflectionHelpers.callStaticMethod(
+          android.animation.ValueAnimator.class,
+          "setDurationScale",
+          org.robolectric.util.ReflectionHelpers.ClassParameter.from(float.class, previous));
+    }
   }
 
   private static StarFrame laidOut(int count, int longest, int width) {

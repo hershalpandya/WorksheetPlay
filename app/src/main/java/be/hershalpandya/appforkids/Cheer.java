@@ -15,9 +15,10 @@ import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 
 /**
- * The clay snail's cheer (#221): one small hop with a wiggle, under a second, after a right answer
- * and at the end of a game. It moves the picture only, never its colours or brightness, so nothing
- * flashes, and it makes no sound. It starts and ends at rest, plays once and never loops.
+ * Child-initiated motion helpers: the clay snail's cheer (#221) and calm micro-motions (R11, #370:
+ * tactile press, wrong-try horizontal nudge, and sorted-chip slide-in). Every animation moves views
+ * via translation/rotation only, never flashes, never loops, makes no sound, and is a no-op when
+ * system animations are off or {@link #enabled} is false.
  */
 final class Cheer {
   /** Long enough to see, well under the one second the family allowed. */
@@ -25,6 +26,12 @@ final class Cheer {
 
   /** Child-initiated micro-motion duration (R11): strictly under 200 ms. */
   static final long MICRO_MS = 180;
+
+  /** Tactile press-down duration (#370). */
+  static final long PRESS_MS = 80;
+
+  /** Tactile release settle duration (#370). */
+  static final long SETTLE_MS = 160;
 
   /** Small enough to stay inside the feedback card's padding. */
   static final float HOP_DP = 10;
@@ -138,8 +145,9 @@ final class Cheer {
 
   /**
    * Tactile spring press (#370) for raised buttons and tiles: sinks {@code +2.5dp} on {@code
-   * ACTION_DOWN} and settles back to {@code 0f} in 160 ms on release/cancel. Returns {@code false}
-   * from the touch listener so clicks and ripples keep working, and never changes layout bounds.
+   * ACTION_DOWN} and settles back to {@code 0f} in 160 ms on release/cancel. Owns the view's {@link
+   * View.OnTouchListener} (returns {@code false} on every event so clicks and ripples keep working)
+   * and never changes layout bounds.
    */
   // Returns false on every event so View.onTouchEvent and performClick run unchanged.
   @SuppressLint("ClickableViewAccessibility")
@@ -167,19 +175,21 @@ final class Cheer {
             float downY = PRESS_DP * v.getResources().getDisplayMetrics().density;
             ObjectAnimator press =
                 ObjectAnimator.ofFloat(v, View.TRANSLATION_Y, v.getTranslationY(), downY);
-            press.setDuration(80);
+            press.setDuration(PRESS_MS);
             press.setInterpolator(new DecelerateInterpolator());
             current[0] = press;
             press.start();
           } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+            if (current[0] == null && v.getTranslationY() == 0f) return false;
             if (current[0] != null) current[0].cancel();
             if (!enabled || !animationsOn(v.getContext())) {
+              current[0] = null;
               v.setTranslationY(0f);
               return false;
             }
             ObjectAnimator settle =
                 ObjectAnimator.ofFloat(v, View.TRANSLATION_Y, v.getTranslationY(), 0f);
-            settle.setDuration(160);
+            settle.setDuration(SETTLE_MS);
             settle.setInterpolator(new DecelerateInterpolator());
             settle.addListener(
                 new AnimatorListenerAdapter() {

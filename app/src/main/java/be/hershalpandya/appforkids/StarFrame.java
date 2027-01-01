@@ -23,7 +23,8 @@ import java.util.List;
  *
  * <p>Children can tap individual stars to mark them counted (1, 2, 3…) visually with a mint ring, a
  * high-contrast numbered badge and a calm 180 ms 6% scale-pop (#370). Tapping a counted star again
- * clears it and re-numbers the rest. No spoken numbers.
+ * clears it and re-numbers the rest. Tap-to-count is a touch-only visual aid with no spoken
+ * numbers; {@link GameScreens} sets the row's accessible name.
  */
 // Created from validated worksheet data in Java, never inflated from XML.
 @SuppressLint("ViewConstructor")
@@ -32,12 +33,67 @@ final class StarFrame extends View {
   static final long POP_DURATION_MS = Cheer.MICRO_MS;
   static final float POP_SCALE = 1.06f;
 
+  /**
+   * Shared counting state across every {@link StarFrame} row of a single question, so multi-row
+   * counting questions number continuously (1..k across rows) and keep counted marks across
+   * wrong-answer re-renders of the same question (#370).
+   */
+  static final class Counter {
+    private final List<Long> counted = new ArrayList<>();
+    private final List<StarFrame> frames = new ArrayList<>();
+
+    private static long key(int rowId, int index) {
+      return (((long) rowId) << 32) | (index & 0xffffffffL);
+    }
+
+    void attach(StarFrame frame) {
+      if (!frames.contains(frame)) frames.add(frame);
+    }
+
+    void detach(StarFrame frame) {
+      frames.remove(frame);
+    }
+
+    /** Toggles {@code (rowId, index)}; returns true when newly counted, false when cleared. */
+    boolean toggle(int rowId, int index) {
+      long k = key(rowId, index);
+      boolean removed = counted.remove(Long.valueOf(k));
+      if (!removed) counted.add(k);
+      invalidateAll();
+      return !removed;
+    }
+
+    int number(int rowId, int index) {
+      return counted.indexOf(key(rowId, index)) + 1;
+    }
+
+    List<Integer> countedInRow(int rowId) {
+      List<Integer> out = new ArrayList<>();
+      for (long k : counted) {
+        if ((int) (k >> 32) == rowId) out.add((int) k);
+      }
+      return Collections.unmodifiableList(out);
+    }
+
+    void reset() {
+      counted.clear();
+      for (StarFrame frame : frames) frame.stopAllPops();
+      invalidateAll();
+    }
+
+    private void invalidateAll() {
+      for (StarFrame frame : frames) frame.invalidate();
+    }
+  }
+
   private final Bitmap star;
   private final int count;
   private final int longest;
   private final int preferredSide;
   private final int across;
   private final int above;
+  private final Counter counter;
+  private final int rowId;
   private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
   private final Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final Paint badgePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -45,7 +101,6 @@ final class StarFrame extends View {
   private final Paint numberPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final Rect[] cells;
   private final Rect drawn = new Rect();
-  private final List<Integer> counted = new ArrayList<>();
   private final float[] scales;
   private final ValueAnimator[] popAnimators;
   private int side;
@@ -64,6 +119,19 @@ final class StarFrame extends View {
       int preferredSide,
       int across,
       int above) {
+    this(context, star, count, longest, preferredSide, across, above, new Counter(), 0);
+  }
+
+  StarFrame(
+      Context context,
+      Bitmap star,
+      int count,
+      int longest,
+      int preferredSide,
+      int across,
+      int above,
+      Counter counter,
+      int rowId) {
     super(context);
     this.star = star;
     this.count = count;
@@ -71,6 +139,8 @@ final class StarFrame extends View {
     this.preferredSide = preferredSide;
     this.across = across;
     this.above = above;
+    this.counter = counter == null ? new Counter() : counter;
+    this.rowId = rowId;
     this.side = preferredSide;
     cells = new Rect[count];
     scales = new float[count];
@@ -79,6 +149,7 @@ final class StarFrame extends View {
       cells[i] = new Rect();
       scales[i] = 1f;
     }
+    this.counter.attach(this);
     float density = context.getResources().getDisplayMetrics().density;
     Look.Palette c = Look.COLORS;
     ringPaint.setStyle(Paint.Style.STROKE);
@@ -94,38 +165,39 @@ final class StarFrame extends View {
     numberPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
   }
 
-  /** Indices of the counted stars, in the order the child tapped them. */
+  /** Indices of the counted stars in this row, in the order the child tapped them. */
   List<Integer> countedOrder() {
-    return Collections.unmodifiableList(new ArrayList<>(counted));
+    return counter.countedInRow(rowId);
   }
 
   /** The 1-based badge number on star {@code index}, or 0 if not counted. */
   int countNumber(int index) {
-    return counted.indexOf(index) + 1;
+    if (index < 0 || index >= count) return 0;
+    return counter.number(rowId, index);
+  }
+
+  /** Active pop animator for star {@code index}, or null. */
+  ValueAnimator popAnimator(int index) {
+    if (index < 0 || index >= count) return null;
+    return popAnimators[index];
   }
 
   /** Toggles star {@code index} counted/uncounted, re-numbering remaining stars cleanly to 1..k. */
   void tapStar(int index) {
     if (index < 0 || index >= count) return;
-    if (counted.remove(Integer.valueOf(index))) {
+    if (counter.toggle(rowId, index)) {
+      startPop(index);
+    } else {
       stopPop(index);
       scales[index] = 1f;
-      invalidate();
-      return;
     }
-    counted.add(index);
-    startPop(index);
-    invalidate();
   }
 
-  /** Clears all counted stars and stops any running pop animations. */
+  /**
+   * Clears all counted stars across this question's counter and stops any running pop animations.
+   */
   void resetCounted() {
-    counted.clear();
-    for (int i = 0; i < count; i++) {
-      stopPop(i);
-      scales[i] = 1f;
-    }
-    invalidate();
+    counter.reset();
   }
 
   private void startPop(int index) {
@@ -153,13 +225,24 @@ final class StarFrame extends View {
     }
   }
 
-  @Override
-  protected void onDetachedFromWindow() {
-    super.onDetachedFromWindow();
+  private void stopAllPops() {
     for (int i = 0; i < count; i++) {
       stopPop(i);
       scales[i] = 1f;
     }
+  }
+
+  @Override
+  protected void onAttachedToWindow() {
+    super.onAttachedToWindow();
+    counter.attach(this);
+  }
+
+  @Override
+  protected void onDetachedFromWindow() {
+    super.onDetachedFromWindow();
+    counter.detach(this);
+    stopAllPops();
   }
 
   private int starAt(float x, float y) {

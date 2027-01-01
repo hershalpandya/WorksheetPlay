@@ -112,6 +112,13 @@ public final class PicturesTest {
     int veiledPixel = drawCenterPixel(veiled);
     assertNotEquals(clearPixel, veiledPixel);
     assertTrue(Color.red(veiledPixel) > Color.red(clearPixel));
+
+    // Veil alpha clamps to [0, 255] and handles a null bitmap safely.
+    assertEquals(0, new Pictures.Backdrop(source, pageColor, -10).veilAlpha());
+    assertEquals(255, new Pictures.Backdrop(source, pageColor, 300).veilAlpha());
+    Pictures.Backdrop missing =
+        new Pictures.Backdrop(null, pageColor, Pictures.Backdrop.FOCUS_VEIL_ALPHA);
+    assertEquals(pageColor, drawCenterPixel(missing));
     source.recycle();
   }
 

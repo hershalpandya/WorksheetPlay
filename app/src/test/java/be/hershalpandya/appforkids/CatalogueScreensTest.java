@@ -246,6 +246,19 @@ public final class CatalogueScreensTest {
         rig.content, frenchLabel, rig.pictures.get(Look.subjectMedallion(frenchId)));
   }
 
+  @Test
+  @Config(qualifiers = "w360dp-h640dp-port-hdpi")
+  public void subjectChipsOmitMedallionsOnPhone() throws Exception {
+    ScreenRig rig = new ScreenRig();
+    CatalogueScreens catalogue = screens(rig);
+    catalogue.renderCatalogue(rig.content);
+
+    Button allChip = findButton(rig.content, rig.activity.getString(R.string.all_games_chip));
+    assertNotNull(allChip);
+    org.junit.Assert.assertNull(
+        "phone filter chips stay words-only", allChip.getCompoundDrawablesRelative()[0]);
+  }
+
   private static void assertChipMedallion(ViewGroup root, String label, Bitmap expected) {
     assertNotNull(expected);
     Button chip = findButton(root, label);

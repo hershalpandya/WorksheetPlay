@@ -309,12 +309,44 @@ public final class GameScreensTest {
     assertNotNull("prompt heading should show completed sentence: " + expected, heading);
     assertTrue(heading.getText() instanceof Spanned);
     Spanned spanned = (Spanned) heading.getText();
+    int answerStart = expected.indexOf(blank.answer);
+    int answerEnd = answerStart + blank.answer.length();
     BackgroundColorSpan[] bg = spanned.getSpans(0, spanned.length(), BackgroundColorSpan.class);
     ForegroundColorSpan[] fg = spanned.getSpans(0, spanned.length(), ForegroundColorSpan.class);
+    android.text.style.StyleSpan[] style =
+        spanned.getSpans(0, spanned.length(), android.text.style.StyleSpan.class);
     assertEquals(1, bg.length);
     assertEquals(Look.COLORS.goodSoft(), bg[0].getBackgroundColor());
+    assertEquals(answerStart, spanned.getSpanStart(bg[0]));
+    assertEquals(answerEnd, spanned.getSpanEnd(bg[0]));
     assertEquals(1, fg.length);
     assertEquals(Look.COLORS.goodInk(), fg[0].getForegroundColor());
+    assertEquals(1, style.length);
+    assertEquals(android.graphics.Typeface.BOLD, style[0].getStyle());
+
+    // Underscore and three-dot blank markers also fill cleanly.
+    GameDefinition underscore =
+        syntheticGame(
+            "synthetic-underscore",
+            "P3",
+            "Le chat ___ vite.",
+            new String[] {"court", "courent"},
+            "court",
+            "Exemple");
+    assertEquals(
+        "Le chat court vite.",
+        GameScreens.completedPrompt(underscore.questions.get(0), Look.COLORS).toString());
+    GameDefinition dots =
+        syntheticGame(
+            "synthetic-dots",
+            "P3",
+            "Nous ... contents.",
+            new String[] {"sommes", "êtes"},
+            "sommes",
+            "Exemple");
+    assertEquals(
+        "Nous sommes contents.",
+        GameScreens.completedPrompt(dots.questions.get(0), Look.COLORS).toString());
 
     // A prompt without a blank stays unchanged.
     assertEquals(
@@ -450,6 +482,85 @@ public final class GameScreensTest {
     screens.renderInstructions(rig.content);
     assertTrue(rig.hasText(showLabel));
     assertFalse(rig.hasText(second.workedExample));
+
+    // Switching child on the same game must also start collapsed.
+    rig.tap(showLabel);
+    assertTrue(rig.hasText(second.workedExample));
+    LocalData.Child otherChild = addChild("Noé");
+    assertTrue(
+        rig.host.localData.finishRound(otherChild, second.id, second.revision, 4, 8, 8, 10, 3000L));
+    rig.host.selectedChild = otherChild;
+    rig.page();
+    screens.renderInstructions(rig.content);
+    assertTrue(rig.hasText(showLabel));
+    assertFalse(rig.hasText(second.workedExample));
+
+    // P3 (gradeIndex 2) is lower than P4 (gradeIndex 3) and stays expanded even on repeat play.
+    GameDefinition p3 =
+        syntheticGame(
+            "synthetic-p3-repeat",
+            "P3",
+            "Combien font 3 + 4 ?",
+            new String[] {"6", "7", "8"},
+            "7",
+            "Exemple P3 : 3 + 4 = 7");
+    assertTrue(rig.host.localData.finishRound(otherChild, p3.id, p3.revision, 4, 8, 8, 10, 4000L));
+    rig.host.game = p3;
+    rig.page();
+    screens.renderInstructions(rig.content);
+    assertFalse(rig.hasText(showLabel));
+    assertTrue(rig.hasText(p3.workedExample));
+  }
+
+  @Test
+  public void multiRowCountingStarsNumberAcrossRowsAndPersistAcrossWrongTry() {
+    Cheer.enabled = false;
+    // Advance to a multi-row counting question in the P1 starter (Q2 has two rows of stars).
+    while (round.question().visualRows.size() < 2 && !round.isLastQuestion()) {
+      round.answer(round.question().answer);
+      round.advanceToNextQuestion();
+    }
+    assertTrue("expected a multi-row star question", round.question().visualRows.size() >= 2);
+
+    rig.page();
+    screens.renderRoundScreen(rig.content, false);
+    List<StarFrame> frames = findStarFrames(rig.content);
+    assertTrue(frames.size() >= 2);
+    frames.get(0).tapStar(0);
+    frames.get(0).tapStar(1);
+    frames.get(1).tapStar(0);
+    assertEquals(1, frames.get(0).countNumber(0));
+    assertEquals(2, frames.get(0).countNumber(1));
+    assertEquals(3, frames.get(1).countNumber(0));
+
+    // A wrong answer re-renders the same question and must preserve the child's counted stars.
+    round.answer(wrongChoice());
+    rig.page();
+    screens.renderRoundScreen(rig.content, true);
+    List<StarFrame> afterWrong = findStarFrames(rig.content);
+    assertEquals(1, afterWrong.get(0).countNumber(0));
+    assertEquals(2, afterWrong.get(0).countNumber(1));
+    assertEquals(3, afterWrong.get(1).countNumber(0));
+
+    // Advancing to the next question resets the counter.
+    round.answer(round.question().answer);
+    if (!round.isLastQuestion()) {
+      round.advanceToNextQuestion();
+      rig.page();
+      screens.renderRoundScreen(rig.content, false);
+      List<StarFrame> nextFrames = findStarFrames(rig.content);
+      if (!nextFrames.isEmpty()) assertEquals(0, nextFrames.get(0).countNumber(0));
+    }
+  }
+
+  private static List<StarFrame> findStarFrames(ViewGroup group) {
+    List<StarFrame> out = new java.util.ArrayList<>();
+    for (int i = 0; i < group.getChildCount(); i++) {
+      View child = group.getChildAt(i);
+      if (child instanceof StarFrame frame) out.add(frame);
+      else if (child instanceof ViewGroup nested) out.addAll(findStarFrames(nested));
+    }
+    return out;
   }
 
   private LocalData.Child addChild(String name) {

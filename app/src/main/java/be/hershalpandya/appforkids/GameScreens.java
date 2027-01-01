@@ -24,6 +24,11 @@ import java.util.regex.Pattern;
 final class GameScreens {
   private static final Pattern BLANK_PATTERN = Pattern.compile("_{2,}|…|\\.{3}");
 
+  /** Upper primary starts at P4 (index 3; P1=0, P2=1, P3=2) (#370). */
+  private static final int UPPER_PRIMARY_GRADE_INDEX = 3;
+
+  private record PendingNudge(GameRound round, int questionIndex, int choiceIndex) {}
+
   private final Context context;
   private final ScreenHost host;
   private final Views views;
@@ -33,14 +38,17 @@ final class GameScreens {
   /** The current round's trail; each drawing of the round screen makes a new one. */
   private TrailView trail;
 
-  /** Choice index just tried wrongly, nudged once on the next fresh render (#370). */
-  private int justTriedWrongIndex = -1;
+  /** Choice just tried wrongly, nudged once on the next fresh render (#370). */
+  private PendingNudge pendingNudge;
 
-  private GameRound justTriedRound;
-  private int justTriedQuestionIndex = -1;
+  /** Shared counting-star state for the current question, preserved across wrong tries (#370). */
+  private GameRound starCounterRound;
 
-  /** Game whose worked example toggle state is held, and whether it is expanded (A4, #370). */
-  private String exampleStateGameId;
+  private int starCounterQuestion = -1;
+  private StarFrame.Counter starCounter;
+
+  /** Child+game key whose worked example toggle state is held, and whether expanded (A4, #370). */
+  private String exampleStateKey;
 
   private boolean exampleExpanded;
 
@@ -52,17 +60,24 @@ final class GameScreens {
   }
 
   void renderInstructions(LinearLayout content) {
+    pendingNudge = null;
+    starCounterRound = null;
+    starCounterQuestion = -1;
+    starCounter = null;
     Views.Panes instructions = views.panes(content, 3, 2);
     boolean roomy = views.size().roomy();
     boolean larger = roomy && shortInstructions();
     GameDefinition game = host.game();
+    String childKey = host.selectedChild() == null ? "" : host.selectedChild().id;
+    String stateKey = childKey + ":" + game.id;
     boolean collapsible =
-        GameDefinition.gradeIndex(game.year) >= 3 && host.currentGameAttempts() >= 1;
+        GameDefinition.gradeIndex(game.year) >= UPPER_PRIMARY_GRADE_INDEX
+            && host.currentGameAttempts() >= 1;
     if (!collapsible) {
-      exampleStateGameId = game.id;
+      exampleStateKey = stateKey;
       exampleExpanded = true;
-    } else if (!game.id.equals(exampleStateGameId)) {
-      exampleStateGameId = game.id;
+    } else if (!stateKey.equals(exampleStateKey)) {
+      exampleStateKey = stateKey;
       exampleExpanded = false;
     }
     host.speakers().add(views.title(instructions.start, game.title, 38), ClipKeys.title(game.id));
@@ -142,6 +157,7 @@ final class GameScreens {
   }
 
   void renderRoundScreen(LinearLayout content, boolean fresh) {
+    exampleStateKey = null;
     addTrail(content);
     if (host.game().type == GameDefinition.Type.MATCHING) {
       new MatchingBoard(context, host, views, this, content);
@@ -169,6 +185,11 @@ final class GameScreens {
   }
 
   void renderComplete(LinearLayout content) {
+    pendingNudge = null;
+    exampleStateKey = null;
+    starCounterRound = null;
+    starCounterQuestion = -1;
+    starCounter = null;
     // The path the child just walked, with the snail at its end.
     addTrail(content);
     Views.Panes complete = views.panes(content, 1, 1);
@@ -233,14 +254,18 @@ final class GameScreens {
     GameDefinition.Question question = round.question();
     int nudgeIndex = -1;
     if (announceFeedback
-        && justTriedRound == round
-        && justTriedQuestionIndex == round.questionIndex()
+        && pendingNudge != null
+        && pendingNudge.round() == round
+        && pendingNudge.questionIndex() == round.questionIndex()
         && !round.isAnswered()) {
-      nudgeIndex = justTriedWrongIndex;
+      nudgeIndex = pendingNudge.choiceIndex();
     }
-    justTriedWrongIndex = -1;
-    justTriedRound = null;
-    justTriedQuestionIndex = -1;
+    pendingNudge = null;
+    if (starCounterRound != round || starCounterQuestion != round.questionIndex()) {
+      starCounterRound = round;
+      starCounterQuestion = round.questionIndex();
+      starCounter = new StarFrame.Counter();
+    }
     // Before a try the points line shows what the question is worth, after one what it is worth
     // or won.
     Views.Panes panes =
@@ -250,7 +275,8 @@ final class GameScreens {
             question,
             round.questionIndex(),
             round.pointsLine(),
-            round.isAnswered());
+            round.isAnswered(),
+            starCounter);
     LinearLayout task = panes.start;
     LinearLayout answers = panes.end;
 
@@ -299,14 +325,15 @@ final class GameScreens {
       GameDefinition.Question question,
       int position,
       PointsLine points,
-      boolean completed) {
+      boolean completed,
+      StarFrame.Counter counter) {
     // The objects to count on one side, the answers on the other, and the way out under the
     // objects, away from the answers.
     Views.Panes panes = views.panes(content, 1, 1);
     views.body(
         panes.start,
         context.getString(R.string.question_progress, position + 1, round.questionCount()));
-    promptAndVisuals(panes.start, question, completed);
+    promptAndVisuals(panes.start, question, completed, counter);
     new PointsCard(context, views, panes.end).show(points, R.plurals.question_points);
     return panes;
   }
@@ -348,9 +375,7 @@ final class GameScreens {
               // A wrong choice tried before costs nothing: the child may have tapped twice.
               if (!host.answer(choice)) return;
               if (!round.isAnswered()) {
-                justTriedWrongIndex = index;
-                justTriedRound = round;
-                justTriedQuestionIndex = round.questionIndex();
+                pendingNudge = new PendingNudge(round, round.questionIndex(), index);
               }
               host.render(true);
               host.readAnswer(
@@ -388,7 +413,10 @@ final class GameScreens {
    * then sits at the panel's end. In one column the page keeps its plain reading order.
    */
   private void promptAndVisuals(
-      LinearLayout task, GameDefinition.Question question, boolean completed) {
+      LinearLayout task,
+      GameDefinition.Question question,
+      boolean completed,
+      StarFrame.Counter counter) {
     boolean wordsAlone = views.size().roomy() && !showsThings(question);
     if (wordsAlone) views.spacer(task);
     int size = wordsAlone && question.prompt.length() <= 80 ? 42 : 34;
@@ -396,22 +424,23 @@ final class GameScreens {
     GamePresentation promptPresentation = question.presentation("prompt");
     if (completed) {
       CharSequence filled = completedPrompt(question, c);
-      if (filled != question.prompt) {
+      if (!filled.toString().equals(question.prompt)) {
         heading.setText(filled);
         if (promptPresentation.symbol() != 0) views.setSymbol(heading, promptPresentation.symbol());
         if (promptPresentation.clip() != null) {
+          // Reuse the approved prompt clip so every filled sentence does not require a new clip.
           host.speakers()
               .add(
                   heading,
                   () -> new ReadAloudPlayer.Clip(promptPresentation.clip(), question.prompt));
         }
-        renderQuestionVisuals(task, question);
+        renderQuestionVisuals(task, question, counter);
         if (wordsAlone) views.spacer(task);
         return;
       }
     }
     present(heading, promptPresentation);
-    renderQuestionVisuals(task, question);
+    renderQuestionVisuals(task, question, counter);
     if (wordsAlone) views.spacer(task);
   }
 
@@ -536,7 +565,7 @@ final class GameScreens {
     GameDefinition.Question question = round.question(position);
     Views.Panes panes =
         questionLayout(
-            content, round, question, position, round.reviewedPointsLine(position), false);
+            content, round, question, position, round.reviewedPointsLine(position), false, null);
     LinearLayout task = panes.start;
     LinearLayout answers = panes.end;
     addChoices(answers, question, i -> reviewedButton(question, i));
@@ -683,11 +712,13 @@ final class GameScreens {
         : views.outlined(Look.ATTENTION, Look.ATTENTION_EDGE, Look.RADIUS + 4, 3);
   }
 
-  private void renderQuestionVisuals(LinearLayout task, GameDefinition.Question question) {
+  private void renderQuestionVisuals(
+      LinearLayout task, GameDefinition.Question question, StarFrame.Counter counter) {
     LinearLayout visual = null;
     int longest = 0;
     for (String row : question.visualRows) longest = Math.max(longest, starsIn(row));
     int starSize = starSize(question.visualRows, longest);
+    int starRowId = 0;
     for (String row : question.visualRows) {
       // Text cues belong with the prompt. Consecutive rows of counting symbols share a card.
       if (host.language().isVerbCue(row)) {
@@ -695,7 +726,7 @@ final class GameScreens {
         visual = null;
       } else {
         if (visual == null) visual = stage(task);
-        visual.addView(countingRow(row, starSize, longest));
+        visual.addView(countingRow(row, starSize, longest, counter, starRowId++));
       }
     }
     if (question.picture == null && question.cakeDiagrams.isEmpty()) return;
@@ -752,7 +783,8 @@ final class GameScreens {
    * its words stay the accessible name. Any other row keeps its own characters, large. {@code
    * longest} is the question's longest row of stars.
    */
-  private View countingRow(String row, int size, int longest) {
+  private View countingRow(
+      String row, int size, int longest, StarFrame.Counter counter, int rowId) {
     android.graphics.Bitmap star = pictures.get(Look.star());
     int count = starsIn(row);
     if (star == null || count == 0) {
@@ -761,7 +793,16 @@ final class GameScreens {
       return symbols;
     }
     StarFrame stars =
-        new StarFrame(context, star, count, longest, views.dp(size), views.dp(6), views.dp(4));
+        new StarFrame(
+            context,
+            star,
+            count,
+            longest,
+            views.dp(size),
+            views.dp(6),
+            views.dp(4),
+            counter,
+            rowId);
     stars.setContentDescription(row);
     stars.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
     return stars;

@@ -422,12 +422,7 @@ final class GameFormsLayout {
       tap(question.answer);
       boolean last = round.isLastQuestion();
       List<Req> right = new ArrayList<>();
-      right.add(
-          new Req(
-              "prompt",
-              GameScreens.completedPrompt(question, Look.COLORS).toString(),
-              false,
-              question.prompt));
+      right.add(new Req("prompt", expectedCompletedPrompt(question), false, question.prompt));
       right.add(new Req("hint", question.correctFeedback, false));
       String onward = activity.getString(last ? R.string.finish : R.string.next);
       right.add(new Req("button", onward, false));
@@ -441,6 +436,16 @@ final class GameFormsLayout {
       }
       tap(onward);
     }
+  }
+
+  /** Independently fills the first blank marker in {@code question.prompt} for layout checks. */
+  private static String expectedCompletedPrompt(GameDefinition.Question question) {
+    java.util.regex.Matcher matcher =
+        java.util.regex.Pattern.compile("_{2,}|…|\\.{3}").matcher(question.prompt);
+    if (!matcher.find()) return question.prompt;
+    return question.prompt.substring(0, matcher.start())
+        + question.answer
+        + question.prompt.substring(matcher.end());
   }
 
   private void playMatching(GameDefinition game, int f) {
