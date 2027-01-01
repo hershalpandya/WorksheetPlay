@@ -206,7 +206,8 @@ and review folder through generation, collection and transcription.
 Run `python3 scripts/read_aloud.py check --app <app-id>` before committing. Gradle runs it for every app build.
 The check detects missing approved clips, mismatched approvals, missing or wrong-language
 `languageCheck` records, mismatched `settings.language`, clips too long for their text and
-sources left in the asset directory. The app reads the approved bundle entirely offline.
+sources left in the asset directory. The app reads the approved bundle entirely offline. Its copy of the
+manifest holds only each clip's text: the app parses it at every launch, and approvals and settings stay in git.
 
 ## Where the recordings live
 

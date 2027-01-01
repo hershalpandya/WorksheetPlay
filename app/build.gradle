@@ -507,6 +507,7 @@ if (playApp) {
     }
     def playFlavor = flavorOf(playApp)
     def localApks = layout.buildDirectory.file('outputs/local-testing/app.apks')
+    def debugKey = android.signingConfigs.debug
     def bundletool = { Object... command ->
         return { JavaExec task ->
             task.classpath = configurations.bundletool
@@ -522,7 +523,10 @@ if (playApp) {
         bundletool('build-apks', '--local-testing', '--overwrite', '--connected-device', adb, aapt2,
             "--device-id=${serial}",
             "--bundle=${layout.buildDirectory.file("outputs/bundle/${playFlavor}Coverage/app-${playFlavor}-coverage.aab").get()}",
-            "--output=${localApks.get()}").call(it)
+            "--output=${localApks.get()}",
+            // bundletool looks for the debug key only in ~/.android; GitHub's runners keep it elsewhere.
+            "--ks=${debugKey.storeFile}", "--ks-pass=pass:${debugKey.storePassword}",
+            "--ks-key-alias=${debugKey.keyAlias}", "--key-pass=pass:${debugKey.keyPassword}").call(it)
     }
     tasks.register('installPlayCoverage', JavaExec) {
         dependsOn 'buildLocalPlayApks'
