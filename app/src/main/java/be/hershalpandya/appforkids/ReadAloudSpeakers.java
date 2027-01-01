@@ -13,6 +13,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import androidx.core.view.ViewCompat;
 import be.hershalpandya.appforkids.ReadAloudPlayer.Clip;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -36,8 +37,8 @@ final class ReadAloudSpeakers {
   /** Slow on purpose: redrawing ten times a second held up software-rendered devices. */
   private static final long RING_TICK_MS = 500;
 
-  /** How visible a waiting 🔊 stays, as a fraction and as an image alpha. */
-  private static final float WAITING_OPACITY = 0.45f;
+  /** How visible a waiting 🔊 stays, as a fraction and as an image alpha (≥ 3:1 on surface). */
+  private static final float WAITING_OPACITY = 0.62f;
 
   /** Puts a 🔊 after a text on its row, outside it, and returns the 🔊. */
   interface Placement {
@@ -241,7 +242,11 @@ final class ReadAloudSpeakers {
         String name = clips.size() == 1 ? clips.get(0).text() : text.view.getText().toString();
         text.speaker.setContentDescription(
             text.speaker.getContext().getString(R.string.listen_to, name));
+        ViewCompat.setStateDescription(
+            text.speaker,
+            enabled ? null : text.speaker.getContext().getString(R.string.listen_soon));
       } else {
+        ViewCompat.setStateDescription(text.speaker, null);
         clearRing(text);
       }
     }
@@ -292,7 +297,7 @@ final class ReadAloudSpeakers {
    * is how much of the wait has passed.
    */
   static final class WaitRing extends Drawable {
-    private static final int TRACK_ALPHA = 90;
+    private static final int TRACK_ALPHA = 140;
     final long deadline;
     private final Paint track = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint filled = new Paint(Paint.ANTI_ALIAS_FLAG);

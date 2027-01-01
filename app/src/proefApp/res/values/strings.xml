@@ -221,6 +221,7 @@
     <!-- A worksheet row starting with this word and a colon names the verb to conjugate. -->
     <string name="verb_cue">Werkwoord</string>
     <string name="listen_to">Luisteren: %1$s</string>
+    <string name="listen_soon">Binnenkort beschikbaar</string>
 
     <!-- A game's sound, in the Google Play version, where each game downloads its own -->
     <string name="sound_coming">Het geluid komt eraan. Wacht even.</string>

@@ -5,6 +5,27 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:colorAccent">@color/control</item>
         <item name="android:windowBackground">@color/surface</item>
+        <item name="android:alertDialogTheme">@style/AppAlertDialog</item>
     </style>
     <style name="AppTheme" parent="AppThemeBase" />
+    <style name="AppAlertDialog" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_surface</item>
+        <item name="android:colorAccent">@color/control</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColorPrimary">#46323F</item>
+        <item name="android:textColorSecondary">#46323F</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/AppDialogButton</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/AppDialogButtonNeutral</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/AppDialogButtonNeutral</item>
+    </style>
+    <style name="AppDialogButton" parent="android:style/Widget.Material.Button.Borderless.Colored">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textColor">@color/control</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="AppDialogButtonNeutral" parent="AppDialogButton">
+        <item name="android:textColor">#46323F</item>
+    </style>
 </resources>

@@ -285,6 +285,10 @@ final class GameScreens {
       if (nudgeIndex >= 0 && nudgeIndex < buttons.size()) {
         Cheer.nudge(buttons.get(nudgeIndex));
       }
+    } else if (!views.size().largeText() && !stackedChoices(question)) {
+      // Keep single-row answered choices (such as P1 counting tiles) visible and disabled with the
+      // right choice marked; omit stacked rows and 200% text so feedback and Suivant fit on screen.
+      addChoices(answers, question, i -> reviewedButton(question, i));
     }
 
     renderFeedback(

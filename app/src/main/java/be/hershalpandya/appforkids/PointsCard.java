@@ -50,7 +50,7 @@ final class PointsCard {
       // A ring keeps a faded blossom readable as a slot: one fewer, not nothing.
       GradientDrawable slot = new GradientDrawable();
       slot.setShape(GradientDrawable.OVAL);
-      slot.setStroke(views.dp(2), (c.ink() & 0x00FFFFFF) | 0x40000000);
+      slot.setStroke(views.dp(2), c.edge());
       tokens[i].setBackground(slot);
       tokens[i].setPadding(views.dp(6), views.dp(6), views.dp(6), views.dp(6));
       ((LinearLayout.LayoutParams) tokens[i].getLayoutParams()).setMarginEnd(views.dp(6));

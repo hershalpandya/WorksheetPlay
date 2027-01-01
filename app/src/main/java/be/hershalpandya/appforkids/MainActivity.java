@@ -781,6 +781,8 @@ public final class MainActivity extends Activity implements ScreenHost {
     int veilAlpha = screen == Screen.ROUND ? Pictures.Backdrop.FOCUS_VEIL_ALPHA : 0;
     scroll.setBackground(new Pictures.Backdrop(pictures.get(Look.backdrop()), c.page(), veilAlpha));
     scroll.setFillViewport(true);
+    scroll.setVerticalScrollBarEnabled(true);
+    scroll.setScrollbarFadingEnabled(false);
     ViewCompat.setOnApplyWindowInsetsListener(
         scroll,
         (view, insets) -> {

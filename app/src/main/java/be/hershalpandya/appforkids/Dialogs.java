@@ -2,6 +2,7 @@ package be.hershalpandya.appforkids;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.graphics.drawable.StateListDrawable;
 import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
@@ -31,9 +32,17 @@ final class Dialogs {
   LinearLayout dialogInput(EditText input, TextView error) {
     LinearLayout content = new LinearLayout(activity);
     content.setOrientation(LinearLayout.VERTICAL);
-    content.setPadding(views.dp(24), 0, views.dp(24), 0);
-    // A 48 dp touch target, like every other control (#210).
+    content.setPadding(views.dp(24), views.dp(12), views.dp(24), 0);
+    // A 48 dp touch target and rounded clay outline, like every other control (#210, #368).
     input.setMinHeight(views.dp(48));
+    input.setTextSize(20);
+    input.setTextColor(c.ink());
+    input.setPadding(views.dp(12), views.dp(10), views.dp(12), views.dp(10));
+    StateListDrawable field = new StateListDrawable();
+    field.addState(
+        new int[] {android.R.attr.state_focused}, views.outlined(c.surface(), c.ink(), 12, 4));
+    field.addState(new int[] {}, views.outlined(c.surface(), c.edge(), 12, 2));
+    input.setBackground(field);
     content.addView(input, new LinearLayout.LayoutParams(-1, -2));
     error.setVisibility(View.GONE);
     input.addTextChangedListener(
@@ -49,7 +58,9 @@ final class Dialogs {
           @Override
           public void afterTextChanged(android.text.Editable text) {}
         });
-    content.addView(error, new LinearLayout.LayoutParams(-1, -2));
+    LinearLayout.LayoutParams errorParams = new LinearLayout.LayoutParams(-1, -2);
+    errorParams.topMargin = views.dp(8);
+    content.addView(error, errorParams);
     return content;
   }
 

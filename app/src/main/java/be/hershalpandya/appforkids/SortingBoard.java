@@ -1,6 +1,8 @@
 package be.hershalpandya.appforkids;
 
 import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -125,6 +127,11 @@ final class SortingBoard {
       // the text size. More cards scroll (#285).
       int cards = Math.round(68 + 60 * views.size().fontScale());
       views.boundedScroll(column, basketContents[b], cards);
+      // Keep the sorted-chip tray snug beneath its basket so the chips read as inside it.
+      LinearLayout.LayoutParams trayParams =
+          (LinearLayout.LayoutParams)
+              column.getChildAt(column.getChildCount() - 1).getLayoutParams();
+      trayParams.topMargin = views.dp(2);
     }
     gameScreens.keepWordsWhole(panes.end, words);
 
@@ -198,6 +205,17 @@ final class SortingBoard {
     return context.getString(R.string.sorted_item, sorted.text, baskets.get(sorted.basket).label);
   }
 
+  /** Warm basket interior tray with matching border framing sorted chips underneath the basket. */
+  private Drawable basketTray() {
+    GradientDrawable tray = new GradientDrawable();
+    tray.setColor(c.task());
+    float top = views.dp(10);
+    float bottom = views.dp(Look.RADIUS);
+    tray.setCornerRadii(new float[] {top, top, top, top, bottom, bottom, bottom, bottom});
+    tray.setStroke(views.dp(2), Look.ATTENTION_EDGE);
+    return tray;
+  }
+
   private void refresh() {
     gameScreens.refreshTrail();
     int selected = sorting.selected();
@@ -237,7 +255,9 @@ final class SortingBoard {
       chip.setGravity(Gravity.CENTER);
       chip.setContentDescription(sortedLabel(i));
       // An empty basket shows no tray, only the room for its cards.
-      basketContents[item.basket].setBackground(views.rounded(c.task(), Look.RADIUS));
+      if (basketContents[item.basket].getBackground() == null) {
+        basketContents[item.basket].setBackground(basketTray());
+      }
       views.add(basketContents[item.basket], chip, 6);
       if (i == justSortedItem) Cheer.slideIn(chip);
     }
