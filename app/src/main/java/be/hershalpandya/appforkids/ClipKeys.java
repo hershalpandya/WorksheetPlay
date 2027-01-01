@@ -14,6 +14,8 @@ final class ClipKeys {
   static final String GAME_DONE = "game-done";
   static final String GAME_PREVIOUS_DONE = "game-previous-done";
   static final String GAME_OVER = "game-over";
+  static final String SHOW_EXAMPLE = "show-example";
+  static final String HIDE_EXAMPLE = "hide-example";
 
   private ClipKeys() {}
 

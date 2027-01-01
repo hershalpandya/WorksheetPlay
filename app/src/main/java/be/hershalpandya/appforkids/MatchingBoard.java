@@ -3,6 +3,7 @@ package be.hershalpandya.appforkids;
 import android.content.Context;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
@@ -18,8 +19,11 @@ final class MatchingBoard {
   private final TextView progress;
   private final PointsCard points;
   private final TextView selection;
-  private final LinearLayout feedbackCard;
-  private final TextView feedback;
+  private final LinearLayout goodCard;
+  private final TextView goodFeedback;
+  private final ImageView goodGuide;
+  private final LinearLayout retryCard;
+  private final TextView retryFeedback;
   private final Button finish;
   private final Button[] leftTiles;
   private final Button[] rightTiles;
@@ -88,11 +92,24 @@ final class MatchingBoard {
     List<Button> tiles = new ArrayList<>(List.of(leftTiles));
     tiles.addAll(List.of(rightTiles));
     gameScreens.keepWordsWhole(board, tiles);
-    feedbackCard = views.card(status, c.surface());
-    feedback = views.body(feedbackCard, "");
-    BoardChrome.registerFeedbackSpeaker(host, boardRound, feedback);
+    goodCard = holder(status);
+    GameScreens.FeedbackCard good = gameScreens.feedbackCardWithGuide(goodCard, true);
+    goodFeedback = views.body(good.words(), "");
+    goodGuide = good.guide();
+    retryCard = holder(status);
+    retryFeedback = views.body(gameScreens.feedbackCard(retryCard, false), "");
+    for (TextView feedback : List.of(goodFeedback, retryFeedback)) {
+      BoardChrome.registerFeedbackSpeaker(host, boardRound, feedback);
+    }
     finish = BoardChrome.addStatusEnd(context, host, views, status);
     refresh();
+  }
+
+  private LinearLayout holder(LinearLayout parent) {
+    LinearLayout holder = new LinearLayout(context);
+    holder.setOrientation(LinearLayout.VERTICAL);
+    views.add(parent, holder, 0);
+    return holder;
   }
 
   private LinearLayout column(LinearLayout board, String label, int endMargin) {
@@ -116,10 +133,13 @@ final class MatchingBoard {
     if (!host.attemptTarget(index)) return;
     boolean correct = boardRound.isDone(index);
     refresh();
+    if (correct) Cheer.play(goodGuide, true);
+    else Cheer.nudge(rightTiles[index]);
     if (hadKeyboardFocus && correct) {
       BoardChrome.moveKeyboardFocus(boardRound, finish, leftTiles);
     }
-    feedback.announceForAccessibility(feedback.getText());
+    TextView activeFeedback = correct ? goodFeedback : retryFeedback;
+    activeFeedback.announceForAccessibility(activeFeedback.getText());
     host.readAnswer(
         correct, selected, boardRound.feedbackMessage(), boardRound.feedbackPresentation());
   }
@@ -149,13 +169,15 @@ final class MatchingBoard {
           true);
     }
     String message = boardRound.feedbackMessage();
-    feedback.setText(message);
-    views.setSymbol(feedback, boardRound.feedbackPresentation().symbol());
-    feedbackCard.setVisibility(message == null ? View.GONE : View.VISIBLE);
-    if (message != null) {
-      boolean correct = boardRound.verdict() == BoardRound.Verdict.RIGHT;
-      feedbackCard.setBackground(gameScreens.feedbackBackground(correct));
-    }
+    boolean hint = boardRound.verdict() == BoardRound.Verdict.RETRY;
+    boolean cheer = boardRound.verdict() == BoardRound.Verdict.RIGHT;
+    goodFeedback.setText(cheer ? message : null);
+    retryFeedback.setText(hint ? message : null);
+    int symbol = boardRound.feedbackPresentation().symbol();
+    views.setSymbol(goodFeedback, cheer ? symbol : 0);
+    views.setSymbol(retryFeedback, hint ? symbol : 0);
+    goodCard.setVisibility(cheer ? View.VISIBLE : View.GONE);
+    retryCard.setVisibility(hint ? View.VISIBLE : View.GONE);
     BoardChrome.refreshFinish(host, boardRound, finish);
   }
 

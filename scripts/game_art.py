@@ -67,6 +67,10 @@ BACKDROP_SIZE = (2000, 1200)
 SPRITE_SIZES = {
     "mascot": 640,
     "mascot-cheer": 640,
+    "mascot-curious": 640,
+    "mascot-proud": 640,
+    "basket": 384,
+    "medallion": 256,
     "star": 256,
     "card": 560,
     "planet": 640,
@@ -182,6 +186,59 @@ AVATAR_PICTURES: dict[str, str] = {
     ),
     "starfish": "a happy pastel-peach clay starfish with rounded arms and a gentle smile",
 }
+BASKET_PROMPT = (
+    "A single cosy handmade sorting basket for a children's learning game: {picture}."
+    " Soft 3D pâte à modeler illustration, matte modelling clay with softly rounded plump"
+    " shapes and subtle fingerprints, gentle studio lighting, warm pastel palette."
+    " Slightly elevated front view showing the open top and empty inside clearly."
+    " Simple, sturdy shape. No dark outline, no items inside, no text, no letters, no numerals."
+)
+BASKET_PICTURES: dict[str, str] = {
+    "wicker": "a warm honey-wicker woven clay basket with a rounded braided rim and open top",
+    "terracotta": "a warm soft terracotta-peach clay basket with a rounded rim and open top",
+    "mint": "a soft pastel mint-green clay basket with a rounded rim and open top",
+}
+MASCOT_EXTRA_POSES: dict[str, str] = {
+    "curious": (
+        "with a gentle head-tilt, curious encouraging expression, bright friendly eyes on its"
+        " stalks, and a soft warm smile (never sad, never frowning, never scolding)"
+    ),
+    "proud": (
+        "in a happy proud completion pose, beaming warmly with bright delighted eyes and a"
+        " cosy celebratory posture"
+    ),
+}
+MEDALLION_PROMPT = (
+    "A miniature iconic object for a children's subject badge: {picture}."
+    " Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded"
+    " plump shapes and subtle fingerprints, gentle studio lighting, warm pastel palette"
+    " (peach, mint, butter yellow, lavender, sky blue, coral)."
+    " Clear, bold silhouette recognisable at small icon size to a six-year-old."
+    " No dark outline, no background disc or badge border, no text, no letters, no numerals."
+)
+MEDALLION_PICTURES: dict[str, str] = {
+    "mathematics": (
+        "a small colourful pastel clay abacus with round butter-yellow, coral and mint counting"
+        " beads on three neat horizontal bars"
+    ),
+    "language": (
+        "an open pastel clay storybook with smooth blank cream pages beside a cute chunky"
+        " butter-yellow clay pencil"
+    ),
+    "discovery": (
+        "a cute pastel sky-blue clay magnifying glass beside a tiny fresh mint-green clay sprout"
+        " with two rounded leaves"
+    ),
+    "all": (
+        "a cheerful pastel clay rainbow arch in peach, butter yellow, mint and lavender"
+        " cradling one small sunny golden clay star"
+    ),
+}
+CLAY_SPRITE_NAMES: tuple[str, ...] = (
+    *(f"basket-{name}" for name in BASKET_PICTURES),
+    *(f"mascot-{name}" for name in MASCOT_EXTRA_POSES),
+    *(f"medallion-{name}" for name in MEDALLION_PICTURES),
+)
 GAME_CARD_PICTURES = {
     "compter-les-etoiles": "three friendly golden clay stars in a row, ready to be counted",
     "ecrire-et-decouper-les-fractions": (
@@ -471,6 +528,42 @@ def avatar_items(names: list[str], model: str | None = None) -> dict[str, dict[s
     return {f"avatars/{name}.webp": avatar_item(AVATAR_PICTURES[name], model) for name in names}
 
 
+def clay_sprite_item(name: str, model: str | None = None) -> dict[str, Any]:
+    """Build a 1K transparent Pâte à modeler sprite item for one of CLAY_SPRITE_NAMES."""
+    suffix = sprite_suffix(model)
+    if name.startswith("basket-") and name.removeprefix("basket-") in BASKET_PICTURES:
+        key = name.removeprefix("basket-")
+        prompt = BASKET_PROMPT.format(picture=BASKET_PICTURES[key]) + suffix
+        size = SPRITE_SIZES["basket"]
+    elif name.startswith("mascot-") and name.removeprefix("mascot-") in MASCOT_EXTRA_POSES:
+        key = name.removeprefix("mascot-")
+        spec = LOOKS["argile"]
+        style = spec.get("sprite_style", spec["style"])
+        prompt = f"{style} {spec['mascot']}, {MASCOT_EXTRA_POSES[key]}.{suffix}"
+        size = SPRITE_SIZES[name]
+    elif name.startswith("medallion-") and name.removeprefix("medallion-") in MEDALLION_PICTURES:
+        key = name.removeprefix("medallion-")
+        prompt = MEDALLION_PROMPT.format(picture=MEDALLION_PICTURES[key]) + suffix
+        size = SPRITE_SIZES["medallion"]
+    else:
+        raise ArtError(f"Unknown clay sprite {name!r}; choose from {', '.join(CLAY_SPRITE_NAMES)}")
+    return {
+        "prompt": prompt,
+        "aspect": "1:1",
+        "kind": "sprite",
+        "size": size,
+        "transparent": True,
+        "imageSize": "1K",
+    }
+
+
+def clay_sprite_items(
+    names: list[str] | None = None, model: str | None = None
+) -> dict[str, dict[str, Any]]:
+    selected = list(CLAY_SPRITE_NAMES) if names is None else names
+    return {f"argile/{name}.webp": clay_sprite_item(name, model) for name in selected}
+
+
 def look_items(look: str, assets: list[str], model: str | None = None) -> dict[str, dict[str, Any]]:
     if look not in LOOKS:
         raise ArtError(f"Unknown look {look!r}; choose from {', '.join(LOOKS)}")
@@ -589,6 +682,17 @@ def generate_avatars(
 ) -> None:
     """Draw the child profile avatars in series."""
     _generate_items(avatar_items(names), review, key, max_budget_usd=max_budget_usd)
+
+
+def generate_clay_sprites(
+    review: Path,
+    key: str,
+    names: list[str],
+    *,
+    max_budget_usd: float | None = None,
+) -> None:
+    """Draw the Pâte à modeler core UI sprites (baskets, snail poses, medallions) in series."""
+    _generate_items(clay_sprite_items(names), review, key, max_budget_usd=max_budget_usd)
 
 
 def generate_cards(
@@ -780,6 +884,11 @@ def check(art_dir: Path = ART, programs: Path | None = None) -> None:
         f"Missing: argile/{asset}.webp" for asset in ASSETS if f"argile/{asset}.webp" not in bundled
     ]
     problems += [
+        f"Missing: argile/{name}.webp"
+        for name in CLAY_SPRITE_NAMES
+        if f"argile/{name}.webp" not in bundled
+    ]
+    problems += [
         f"Missing: avatars/{name}.webp"
         for name in AVATAR_PICTURES
         if f"avatars/{name}.webp" not in bundled
@@ -843,6 +952,15 @@ def main() -> int:
     avatars.add_argument("--out", type=Path, required=True)
     avatars.add_argument("--rpm", type=float, help=RPM_HELP)
     avatars.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
+    clay_sprites = commands.add_parser(
+        "clay-sprites", help="draw core Pâte à modeler UI sprites for review"
+    )
+    clay_sprites.add_argument(
+        "--only", action="append", choices=list(CLAY_SPRITE_NAMES), default=None
+    )
+    clay_sprites.add_argument("--out", type=Path, required=True)
+    clay_sprites.add_argument("--rpm", type=float, help=RPM_HELP)
+    clay_sprites.add_argument("--max-budget-usd", type=float, default=None, help=budget_help)
     approving = commands.add_parser("approve", help="bundle reviewed pictures in the APK")
     approving.add_argument("review", type=Path)
     approving.add_argument("paths", nargs="*", help="only these, such as games/mon-jeu.webp")
@@ -855,6 +973,11 @@ def main() -> int:
     source_group.add_argument("--cards", action="store_true", help="all shared game cards")
     source_group.add_argument("--planets", action="store_true", help="all solar-system pictures")
     source_group.add_argument("--avatars", action="store_true", help="all child profile avatars")
+    source_group.add_argument(
+        "--clay-sprites",
+        action="store_true",
+        help="all core Pâte à modeler UI sprites (baskets, snail poses, medallions)",
+    )
     source_group.add_argument("--look", choices=sorted(LOOKS), help="a look's shared pictures")
     source_group.add_argument(
         "--spec", type=Path, help='JSON file: {"games/<id>.webp": "picture description"}'
@@ -895,6 +1018,11 @@ def main() -> int:
             generate_avatars(
                 arguments.out, api_key("paid"), names, max_budget_usd=arguments.max_budget_usd
             )
+        elif arguments.command == "clay-sprites":
+            names = arguments.only or list(CLAY_SPRITE_NAMES)
+            generate_clay_sprites(
+                arguments.out, api_key("paid"), names, max_budget_usd=arguments.max_budget_usd
+            )
         elif arguments.command == "cards":
             generate_cards(arguments.out, api_key("paid"), max_budget_usd=arguments.max_budget_usd)
         elif arguments.command == "batch-submit":
@@ -907,6 +1035,8 @@ def main() -> int:
                 items = planet_items([*PLANET_PICTURES, "systeme-solaire"])
             elif arguments.avatars:
                 items = avatar_items(list(AVATAR_PICTURES))
+            elif arguments.clay_sprites:
+                items = clay_sprite_items()
             elif arguments.look:
                 items = look_items(arguments.look, list(ASSETS))
             else:

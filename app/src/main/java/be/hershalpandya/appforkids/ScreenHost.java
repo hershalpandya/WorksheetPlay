@@ -34,6 +34,9 @@ interface ScreenHost {
   /** The open game; null outside a game. */
   GameDefinition game();
 
+  /** How many times the active child has completed the current game's revision, or 0. */
+  int currentGameAttempts();
+
   /** The round being played; null before the first round of a game. */
   Round round();
 

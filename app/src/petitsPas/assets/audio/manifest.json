@@ -98,7 +98,9 @@
     "download-sound": "Télécharger le son",
     "retry-sound": "Essayer encore",
     "play-ready-game": "Un autre jeu est prêt, avec le son :",
-    "play-without-sound": "Jouer sans le son"
+    "play-without-sound": "Jouer sans le son",
+    "show-example": "Voir un exemple",
+    "hide-example": "Masquer l’exemple"
   },
   "clips": {
     "add-child": {
@@ -358956,6 +358958,74 @@
           "model": "gemini-3.5-flash-lite",
           "heard": "fr",
           "date": "2026-12-26",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "show-example": {
+      "text": "Voir un exemple",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Voir un exemple",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Agent language & transcript review (Issue #370, delegated by parent)",
+        "date": "2026-12-31",
+        "sha256": "d0779875dc0f76c44e90e17dc96a142bed11ed6ccbce39cfe31bb3392258c6f4",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-31",
+          "check": "spoken-words-v2"
+        }
+      }
+    },
+    "hide-example": {
+      "text": "Masquer l’exemple",
+      "settings": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "language": "fr-FR",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Masquer l’exemple",
+        "settings": {
+          "engine": "gemini",
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "language": "fr-FR",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Agent language & transcript review (Issue #370, delegated by parent)",
+        "date": "2026-12-31",
+        "sha256": "b71e99a7eea2f00c451b9c5fc3766e814ba6076a6be7e5b5d92e835b2b8581e6",
+        "languageCheck": {
+          "engine": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "heard": "fr",
+          "date": "2026-12-31",
           "check": "spoken-words-v2"
         }
       }

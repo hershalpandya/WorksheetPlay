@@ -1,12 +1,23 @@
 package be.hershalpandya.appforkids;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+import android.graphics.Bitmap;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
+import org.robolectric.annotation.GraphicsMode;
 
 /** The look keeps the agreed contrast rules (R2 in docs/proposed-visual-direction.md). */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 35)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 public final class LookTest {
   private static final double TEXT = 4.5;
   private static final double LARGE_TEXT_OR_EDGE = 3.0;
@@ -33,6 +44,32 @@ public final class LookTest {
     need(faults, "a retry hint", c.ink(), Look.ATTENTION, TEXT);
     need(faults, "a retry card's edge", Look.ATTENTION_EDGE, Look.ATTENTION, 3.0);
     assertTrue(String.join("\n", faults), faults.isEmpty());
+  }
+
+  @Test
+  public void allNineClaySpritesExistAndDecodeAsBitmaps() {
+    Pictures pictures = new Pictures(RuntimeEnvironment.getApplication().getAssets());
+    List<String> paths =
+        List.of(
+            Look.basket(0),
+            Look.basket(1),
+            Look.basket(2),
+            Look.mascotCurious(),
+            Look.mascotProud(),
+            Look.subjectMedallion(null),
+            Look.subjectMedallion("mathematics"),
+            Look.subjectMedallion("french"),
+            Look.subjectMedallion("science"));
+    assertEquals(Look.basket(0), Look.basket(3));
+    assertEquals(Look.basket(2), Look.basket(-1));
+    assertEquals(Look.subjectMedallion(null), Look.subjectMedallion(""));
+    assertEquals(Look.subjectMedallion("french"), Look.subjectMedallion("language"));
+    for (String path : paths) {
+      Bitmap bitmap = pictures.get(path);
+      assertNotNull("Expected clay sprite bitmap at " + path, bitmap);
+      assertTrue("Empty width for " + path, bitmap.getWidth() > 0);
+      assertTrue("Empty height for " + path, bitmap.getHeight() > 0);
+    }
   }
 
   private static void need(

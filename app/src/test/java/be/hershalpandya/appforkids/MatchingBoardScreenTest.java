@@ -7,6 +7,9 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -131,5 +134,34 @@ public final class MatchingBoardScreenTest {
         rig.hasText(
             rig.activity.getString(
                 R.string.points_score, 0, GameRound.maximum(round.itemCount()))));
+  }
+
+  @Test
+  public void aWrongMatchNudgesTheTappedRightTile() {
+    Cheer.enabled = true;
+    List<GameDefinition.Pair> pairs = round.pairs();
+    rig.tap(pairs.get(0).left);
+    Button wrongRight = findButton(rig.content, pairs.get(1).right);
+    assertNotNull(wrongRight);
+    wrongRight.performClick();
+
+    assertNotNull(wrongRight.getTag(R.id.nudge));
+    for (int i = 0; i < pairs.size(); i++) {
+      if (i == 1) continue;
+      Button other = findButton(rig.content, pairs.get(i).right);
+      assertNull("other right tiles must not nudge", other.getTag(R.id.nudge));
+    }
+  }
+
+  private static Button findButton(ViewGroup group, String label) {
+    for (int i = 0; i < group.getChildCount(); i++) {
+      View child = group.getChildAt(i);
+      if (child instanceof Button button && label.contentEquals(button.getText())) return button;
+      if (child instanceof ViewGroup nested) {
+        Button found = findButton(nested, label);
+        if (found != null) return found;
+      }
+    }
+    return null;
   }
 }

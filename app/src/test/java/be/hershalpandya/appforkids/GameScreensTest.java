@@ -7,6 +7,15 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.Spanned;
+import android.text.style.BackgroundColorSpan;
+import android.text.style.ForegroundColorSpan;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageView;
 import java.util.List;
 import org.json.JSONObject;
 import org.junit.Before;
@@ -274,5 +283,372 @@ public final class GameScreensTest {
     assertEquals(0, rig.host.saves);
     assertEquals(before.questionIndex, round.progress().questionIndex);
     assertEquals(before.attempts, round.progress().attempts);
+  }
+
+  @Test
+  public void completedPromptReplacesBlankWithStyledAnswerInRoundScreen() throws Exception {
+    rig.host.game =
+        syntheticGame(
+            "synthetic-blank",
+            "P3",
+            "Aujourd’hui, nous … à la piscine.",
+            new String[] {"allons", "va", "allez"},
+            "allons",
+            "Exemple : nous allons");
+    GameRound blankRound = (GameRound) Round.start(rig.host.game);
+    GameDefinition.Question blank = blankRound.question();
+    assertTrue("expected a blank prompt", blank.prompt.contains("…"));
+    rig.host.round = blankRound;
+    blankRound.answer(blank.answer);
+
+    rig.page();
+    screens.renderRoundScreen(rig.content, true);
+
+    String expected = blank.prompt.replaceFirst("…", blank.answer);
+    android.widget.TextView heading = findText(rig.content, expected);
+    assertNotNull("prompt heading should show completed sentence: " + expected, heading);
+    assertTrue(heading.getText() instanceof Spanned);
+    Spanned spanned = (Spanned) heading.getText();
+    int answerStart = expected.indexOf(blank.answer);
+    int answerEnd = answerStart + blank.answer.length();
+    BackgroundColorSpan[] bg = spanned.getSpans(0, spanned.length(), BackgroundColorSpan.class);
+    ForegroundColorSpan[] fg = spanned.getSpans(0, spanned.length(), ForegroundColorSpan.class);
+    android.text.style.StyleSpan[] style =
+        spanned.getSpans(0, spanned.length(), android.text.style.StyleSpan.class);
+    assertEquals(1, bg.length);
+    assertEquals(Look.COLORS.goodSoft(), bg[0].getBackgroundColor());
+    assertEquals(answerStart, spanned.getSpanStart(bg[0]));
+    assertEquals(answerEnd, spanned.getSpanEnd(bg[0]));
+    assertEquals(1, fg.length);
+    assertEquals(Look.COLORS.goodInk(), fg[0].getForegroundColor());
+    assertEquals(1, style.length);
+    assertEquals(android.graphics.Typeface.BOLD, style[0].getStyle());
+
+    // Underscore and three-dot blank markers also fill cleanly.
+    GameDefinition underscore =
+        syntheticGame(
+            "synthetic-underscore",
+            "P3",
+            "Le chat ___ vite.",
+            new String[] {"court", "courent"},
+            "court",
+            "Exemple");
+    assertEquals(
+        "Le chat court vite.",
+        GameScreens.completedPrompt(underscore.questions.get(0), Look.COLORS).toString());
+    GameDefinition dots =
+        syntheticGame(
+            "synthetic-dots",
+            "P3",
+            "Nous ... contents.",
+            new String[] {"sommes", "êtes"},
+            "sommes",
+            "Exemple");
+    assertEquals(
+        "Nous sommes contents.",
+        GameScreens.completedPrompt(dots.questions.get(0), Look.COLORS).toString());
+
+    // A prompt without a blank stays unchanged.
+    assertEquals(
+        round.question().prompt, GameScreens.completedPrompt(round.question(), Look.COLORS));
+  }
+
+  private static android.widget.TextView findText(ViewGroup group, String label) {
+    for (int i = 0; i < group.getChildCount(); i++) {
+      View child = group.getChildAt(i);
+      if (child instanceof android.widget.TextView text
+          && !(child instanceof Button)
+          && label.equals(text.getText().toString())) return text;
+      if (child instanceof ViewGroup nested) {
+        android.widget.TextView found = findText(nested, label);
+        if (found != null) return found;
+      }
+    }
+    return null;
+  }
+
+  @Test
+  public void aWrongTryNudgesOnlyThatChoiceOnceOnTheFreshRender() {
+    Cheer.enabled = true;
+    screens.renderRoundScreen(rig.content, false);
+    String wrong = wrongChoice();
+
+    rig.tap(wrong);
+    rig.page();
+    screens.renderRoundScreen(rig.content, true);
+    Button wrongButton = findButton(rig.content, wrong);
+    assertNotNull(wrongButton);
+    assertNotNull("newly tried wrong choice should nudge", wrongButton.getTag(R.id.nudge));
+    for (String choice : round.question().choices) {
+      if (!choice.equals(wrong)) {
+        Button other = findButton(rig.content, choice);
+        assertNull("other choices must not nudge", other.getTag(R.id.nudge));
+      }
+    }
+
+    // A non-fresh rebuild (e.g. rotation) must not nudge again.
+    rig.page();
+    screens.renderRoundScreen(rig.content, false);
+    assertNull(findButton(rig.content, wrong).getTag(R.id.nudge));
+  }
+
+  @Test
+  public void lowerPrimaryRepeatPlayKeepsWorkedExampleExpanded() {
+    LocalData.Child child = addChild("Léo");
+    rig.host.selectedChild = child;
+    assertTrue(
+        rig.host.localData.finishRound(
+            child, rig.host.game.id, rig.host.game.revision, 4, 8, 8, 10, 1000L));
+
+    rig.page();
+    screens.renderInstructions(rig.content);
+
+    assertFalse(rig.hasText(rig.activity.getString(R.string.show_example)));
+    assertTrue(rig.hasText(rig.host.game.workedExample));
+  }
+
+  @Test
+  public void upperPrimaryFirstPlayKeepsWorkedExampleExpanded() throws Exception {
+    LocalData.Child child = addChild("Mia");
+    rig.host.selectedChild = child;
+    rig.host.game =
+        syntheticGame(
+            "synthetic-p4-first",
+            "P4",
+            "Combien font 7 × 8 ?",
+            new String[] {"54", "56", "63"},
+            "56",
+            "Exemple : 7 × 8 = 56");
+    assertEquals(0, rig.host.currentGameAttempts());
+
+    rig.page();
+    screens.renderInstructions(rig.content);
+
+    assertFalse(rig.hasText(rig.activity.getString(R.string.show_example)));
+    assertTrue(rig.hasText(rig.host.game.workedExample));
+  }
+
+  @Test
+  public void upperPrimaryRepeatPlayCollapsesWorkedExampleAndTogglesAndResetsPerGame()
+      throws Exception {
+    LocalData.Child child = addChild("Zoé");
+    rig.host.selectedChild = child;
+    GameDefinition first =
+        syntheticGame(
+            "synthetic-p4-one",
+            "P4",
+            "Combien font 7 × 8 ?",
+            new String[] {"54", "56", "63"},
+            "56",
+            "Exemple : 7 × 8 = 56");
+    GameDefinition second =
+        syntheticGame(
+            "synthetic-p4-two",
+            "P4",
+            "Quel est le pluriel de cheval ?",
+            new String[] {"chevals", "chevaux", "chevaus"},
+            "chevaux",
+            "Exemple : un journal, des journaux");
+    assertTrue(rig.host.localData.finishRound(child, first.id, first.revision, 4, 8, 8, 10, 1000L));
+    assertTrue(
+        rig.host.localData.finishRound(child, second.id, second.revision, 4, 8, 8, 10, 2000L));
+
+    String showLabel = rig.activity.getString(R.string.show_example);
+    String hideLabel = rig.activity.getString(R.string.hide_example);
+
+    rig.host.game = first;
+    rig.page();
+    screens.renderInstructions(rig.content);
+
+    Button toggle = findButton(rig.content, showLabel);
+    assertNotNull("repeat play of P4 game should show collapsible toggle", toggle);
+    assertFalse("worked example should be collapsed initially", rig.hasText(first.workedExample));
+
+    // Toggle open.
+    rig.tap(showLabel);
+    assertTrue(rig.hasText(first.workedExample));
+    assertTrue(rig.hasText(hideLabel));
+
+    // Toggle closed again.
+    rig.tap(hideLabel);
+    assertFalse(rig.hasText(first.workedExample));
+    assertTrue(rig.hasText(showLabel));
+
+    // Expand again, then switch to another game: it must reset to collapsed.
+    rig.tap(showLabel);
+    assertTrue(rig.hasText(first.workedExample));
+    rig.host.game = second;
+    rig.page();
+    screens.renderInstructions(rig.content);
+    assertTrue(rig.hasText(showLabel));
+    assertFalse(rig.hasText(second.workedExample));
+
+    // Switching child on the same game must also start collapsed.
+    rig.tap(showLabel);
+    assertTrue(rig.hasText(second.workedExample));
+    LocalData.Child otherChild = addChild("Noé");
+    assertTrue(
+        rig.host.localData.finishRound(otherChild, second.id, second.revision, 4, 8, 8, 10, 3000L));
+    rig.host.selectedChild = otherChild;
+    rig.page();
+    screens.renderInstructions(rig.content);
+    assertTrue(rig.hasText(showLabel));
+    assertFalse(rig.hasText(second.workedExample));
+
+    // P3 (gradeIndex 2) is lower than P4 (gradeIndex 3) and stays expanded even on repeat play.
+    GameDefinition p3 =
+        syntheticGame(
+            "synthetic-p3-repeat",
+            "P3",
+            "Combien font 3 + 4 ?",
+            new String[] {"6", "7", "8"},
+            "7",
+            "Exemple P3 : 3 + 4 = 7");
+    assertTrue(rig.host.localData.finishRound(otherChild, p3.id, p3.revision, 4, 8, 8, 10, 4000L));
+    rig.host.game = p3;
+    rig.page();
+    screens.renderInstructions(rig.content);
+    assertFalse(rig.hasText(showLabel));
+    assertTrue(rig.hasText(p3.workedExample));
+  }
+
+  @Test
+  public void multiRowCountingStarsNumberAcrossRowsAndPersistAcrossWrongTry() {
+    Cheer.enabled = false;
+    // Advance to a multi-row counting question in the P1 starter (Q2 has two rows of stars).
+    while (round.question().visualRows.size() < 2 && !round.isLastQuestion()) {
+      round.answer(round.question().answer);
+      round.advanceToNextQuestion();
+    }
+    assertTrue("expected a multi-row star question", round.question().visualRows.size() >= 2);
+
+    rig.page();
+    screens.renderRoundScreen(rig.content, false);
+    List<StarFrame> frames = findStarFrames(rig.content);
+    assertTrue(frames.size() >= 2);
+    frames.get(0).tapStar(0);
+    frames.get(0).tapStar(1);
+    frames.get(1).tapStar(0);
+    assertEquals(1, frames.get(0).countNumber(0));
+    assertEquals(2, frames.get(0).countNumber(1));
+    assertEquals(3, frames.get(1).countNumber(0));
+
+    // A wrong answer re-renders the same question and must preserve the child's counted stars.
+    round.answer(wrongChoice());
+    rig.page();
+    screens.renderRoundScreen(rig.content, true);
+    List<StarFrame> afterWrong = findStarFrames(rig.content);
+    assertEquals(1, afterWrong.get(0).countNumber(0));
+    assertEquals(2, afterWrong.get(0).countNumber(1));
+    assertEquals(3, afterWrong.get(1).countNumber(0));
+
+    // Advancing to the next question resets the counter.
+    round.answer(round.question().answer);
+    if (!round.isLastQuestion()) {
+      round.advanceToNextQuestion();
+      rig.page();
+      screens.renderRoundScreen(rig.content, false);
+      List<StarFrame> nextFrames = findStarFrames(rig.content);
+      if (!nextFrames.isEmpty()) assertEquals(0, nextFrames.get(0).countNumber(0));
+    }
+  }
+
+  private static List<StarFrame> findStarFrames(ViewGroup group) {
+    List<StarFrame> out = new java.util.ArrayList<>();
+    for (int i = 0; i < group.getChildCount(); i++) {
+      View child = group.getChildAt(i);
+      if (child instanceof StarFrame frame) out.add(frame);
+      else if (child instanceof ViewGroup nested) out.addAll(findStarFrames(nested));
+    }
+    return out;
+  }
+
+  private LocalData.Child addChild(String name) {
+    assertEquals(LocalData.AddResult.ADDED, rig.host.localData.addChild(name));
+    rig.host.localData.loadChildren();
+    for (LocalData.Child child : rig.host.localData.children()) {
+      if (child.name.equals(name)) return child;
+    }
+    throw new AssertionError("Child not added: " + name);
+  }
+
+  private GameDefinition syntheticGame(
+      String id, String year, String prompt, String[] choices, String answer, String workedExample)
+      throws Exception {
+    org.json.JSONArray choiceArray = new org.json.JSONArray();
+    for (String choice : choices) choiceArray.put(choice);
+    org.json.JSONObject question =
+        new org.json.JSONObject()
+            .put("prompt", prompt)
+            .put("visualRows", new org.json.JSONArray())
+            .put("choices", choiceArray)
+            .put("answer", answer)
+            .put("correctFeedback", "Bravo !")
+            .put("retryFeedback", "Essaie encore.");
+    org.json.JSONObject json =
+        new org.json.JSONObject()
+            .put("schemaVersion", 1)
+            .put("id", id)
+            .put("revision", 1)
+            .put("year", year)
+            .put("type", "tap-to-choose")
+            .put("title", "Jeu de test")
+            .put("objective", "Tester.")
+            .put("instructions", "Choisis la bonne réponse.")
+            .put("workedExample", workedExample)
+            .put("completionMessage", "Bravo !")
+            .put("questions", new org.json.JSONArray().put(question));
+    byte[] bytes = json.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+    try (java.io.InputStream input = new java.io.ByteArrayInputStream(bytes)) {
+      return GameDefinition.load(input, rig.activity);
+    }
+  }
+
+  @Test
+  @Config(qualifiers = "w1100dp-h800dp-land-hdpi")
+  @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+  public void retryFeedbackUsesCuriousSnailAndCompletionUsesProudSnail() {
+    round.answer(wrongChoice());
+    screens.renderRoundScreen(rig.content, true);
+    Bitmap curious = rig.pictures.get(Look.mascotCurious());
+    assertNotNull(curious);
+    assertTrue(hasImageBitmap(rig.content, curious));
+
+    rig.page();
+    while (!round.isComplete()) {
+      round.answer(round.question().answer);
+      if (!round.isLastQuestion()) round.advanceToNextQuestion();
+    }
+    screens.renderComplete(rig.content);
+    Bitmap proud = rig.pictures.get(Look.mascotProud());
+    assertNotNull(proud);
+    assertTrue(hasImageBitmap(rig.content, proud));
+  }
+
+  private static boolean hasImageBitmap(ViewGroup group, Bitmap expected) {
+    for (int i = 0; i < group.getChildCount(); i++) {
+      View child = group.getChildAt(i);
+      if (child instanceof ImageView image
+          && image.getDrawable() instanceof BitmapDrawable drawable
+          && drawable.getBitmap() == expected) {
+        return true;
+      }
+      if (child instanceof ViewGroup nested && hasImageBitmap(nested, expected)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private static Button findButton(ViewGroup group, String label) {
+    for (int i = 0; i < group.getChildCount(); i++) {
+      View child = group.getChildAt(i);
+      if (child instanceof Button button && label.contentEquals(button.getText())) return button;
+      if (child instanceof ViewGroup nested) {
+        Button found = findButton(nested, label);
+        if (found != null) return found;
+      }
+    }
+    return null;
   }
 }

@@ -1,13 +1,8 @@
 package be.hershalpandya.appforkids;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.LayerDrawable;
-import android.graphics.drawable.RippleDrawable;
-import android.graphics.drawable.StateListDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -42,6 +37,7 @@ final class SortingBoard {
   private final Button[] itemTiles;
   private final Button[] basketTiles;
   private final LinearLayout[] basketContents;
+  private int justSortedItem = BoardRound.NO_SELECTION;
 
   SortingBoard(
       Context context,
@@ -106,12 +102,20 @@ final class SortingBoard {
       LinearLayout column = new LinearLayout(context);
       column.setOrientation(LinearLayout.VERTICAL);
       cell(basketRow, column, b < baskets.size() - 1);
-      if (basket.picture != null) views.picture(column, basket.picture, 90);
+      if (basket.picture != null) {
+        views.picture(column, basket.picture, 90);
+      } else {
+        ImageView basketArt = views.picture(Look.basket(b));
+        if (basketArt != null) {
+          int artHeightDp = views.size().largeText() ? 48 : 60;
+          LinearLayout.LayoutParams artParams =
+              new LinearLayout.LayoutParams(
+                  LinearLayout.LayoutParams.MATCH_PARENT, views.dp(artHeightDp));
+          artParams.bottomMargin = views.dp(4);
+          column.addView(basketArt, artParams);
+        }
+      }
       basketTiles[b] = views.makeButton(basket.label, 26, false, () -> sort(index));
-      basketTiles[b].setBackground(basketBackground());
-      basketTiles[b].setTextColor(c.ink());
-      basketTiles[b].setPadding(
-          views.dp(14), views.dp(14), views.dp(14), views.dp(10 + Look.DEPTH));
       if (grow) views.grow(basketTiles[b], 80);
       views.add(column, basketTiles[b], 0);
       gameScreens.presentTile(basketTiles[b], basket.label, basket.presentation());
@@ -184,9 +188,12 @@ final class SortingBoard {
     // A wrong basket tried before costs nothing again, so a double tap changes nothing.
     if (!host.attemptTarget(basket)) return;
     boolean correct = sorting.isDone(item);
+    if (correct) justSortedItem = item;
     refresh();
+    justSortedItem = BoardRound.NO_SELECTION;
     // The card shows and hides in place, so the cheer starts here, after the child's sort.
     if (correct) Cheer.play(goodGuide, true);
+    else Cheer.nudge(basketTiles[basket]);
     if (hadKeyboardFocus && correct) BoardChrome.moveKeyboardFocus(sorting, finish, itemTiles);
     String message = sorting.feedbackMessage();
     selection.announceForAccessibility(correct ? sortedLabel(item) + ". " + message : message);
@@ -196,46 +203,6 @@ final class SortingBoard {
   private String sortedLabel(int item) {
     GameDefinition.Item sorted = sorting.items().get(item);
     return context.getString(R.string.sorted_item, sorted.text, baskets.get(sorted.basket).label);
-  }
-
-  /**
-   * Tactile basket states matching {@link Views#paint}: raised default, pressed sink, thick ink
-   * focus ring, and a flattened, muted disabled state when no card is chosen or the basket was
-   * already tried.
-   */
-  private Drawable basketBackground() {
-    StateListDrawable states = new StateListDrawable();
-    states.addState(new int[] {-android.R.attr.state_enabled}, basketDisabled());
-    states.addState(new int[] {android.R.attr.state_pressed}, basketShifted(Look.DEPTH, 0));
-    states.addState(new int[] {android.R.attr.state_focused}, basketFocused());
-    states.addState(new int[] {}, basketShifted(0, Look.DEPTH));
-    return new RippleDrawable(ColorStateList.valueOf(0x22000000), states, null);
-  }
-
-  private Drawable basketShifted(int topDp, int bottomDp) {
-    Drawable basket = context.getDrawable(R.drawable.sorting_basket);
-    LayerDrawable layer = new LayerDrawable(new Drawable[] {basket});
-    layer.setLayerInset(0, 0, views.dp(topDp), 0, views.dp(bottomDp));
-    return layer;
-  }
-
-  private Drawable basketDisabled() {
-    Drawable basket = context.getDrawable(R.drawable.sorting_basket);
-    if (basket == null) return null;
-    basket = basket.mutate();
-    basket.setAlpha(200);
-    LayerDrawable layer = new LayerDrawable(new Drawable[] {basket});
-    layer.setLayerInset(0, 0, views.dp(Look.DEPTH), 0, 0);
-    return layer;
-  }
-
-  private Drawable basketFocused() {
-    Drawable basket = context.getDrawable(R.drawable.sorting_basket);
-    Drawable ring = views.outlined(Color.TRANSPARENT, c.ink(), Look.RADIUS, 4);
-    LayerDrawable layer = new LayerDrawable(new Drawable[] {basket, ring});
-    layer.setLayerInset(0, 0, 0, 0, views.dp(Look.DEPTH));
-    layer.setLayerInset(1, 0, 0, 0, views.dp(Look.DEPTH));
-    return layer;
   }
 
   /** Warm basket interior tray with matching border framing sorted chips underneath the basket. */
@@ -273,6 +240,7 @@ final class SortingBoard {
       boolean available = selected != BoardRound.NO_SELECTION && !sorting.isTried(b);
       basketTiles[b].setEnabled(available);
       basketTiles[b].setFocusable(available);
+      views.styleTile(basketTiles[b], Views.Tile.WAITING);
       basketContents[b].removeAllViews();
       basketContents[b].setBackground(null);
     }
@@ -291,6 +259,7 @@ final class SortingBoard {
         basketContents[item.basket].setBackground(basketTray());
       }
       views.add(basketContents[item.basket], chip, 6);
+      if (i == justSortedItem) Cheer.slideIn(chip);
     }
     String message = sorting.feedbackMessage();
     boolean hint = sorting.verdict() == BoardRound.Verdict.RETRY;

@@ -424,6 +424,84 @@ class ApproveAndCardValidationTest(unittest.TestCase):
         self.assertEqual(12, len(submit.call_args.args[0]))
         self.assertEqual(0.6, submit.call_args.kwargs["max_budget_usd"])
 
+    def test_clay_sprite_items_define_nine_transparent_argile_sprites(self) -> None:
+        expected = [
+            "basket-wicker",
+            "basket-terracotta",
+            "basket-mint",
+            "mascot-curious",
+            "mascot-proud",
+            "medallion-mathematics",
+            "medallion-language",
+            "medallion-discovery",
+            "medallion-all",
+        ]
+        self.assertEqual(tuple(expected), game_art.CLAY_SPRITE_NAMES)
+        items = game_art.clay_sprite_items(model="gemini-nano-banana-3")
+        self.assertEqual([f"argile/{name}.webp" for name in expected], list(items))
+        for name in expected:
+            spec = items[f"argile/{name}.webp"]
+            self.assertEqual("1:1", spec["aspect"])
+            self.assertEqual("sprite", spec["kind"])
+            self.assertTrue(spec["transparent"])
+            self.assertEqual("1K", spec["imageSize"])
+            self.assertIn("pâte à modeler", spec["prompt"])
+            self.assertIn("transparent background", spec["prompt"])
+        self.assertEqual(384, items["argile/basket-wicker.webp"]["size"])
+        self.assertEqual(384, items["argile/basket-terracotta.webp"]["size"])
+        self.assertEqual(384, items["argile/basket-mint.webp"]["size"])
+        self.assertEqual(640, items["argile/mascot-curious.webp"]["size"])
+        self.assertEqual(640, items["argile/mascot-proud.webp"]["size"])
+        self.assertEqual(256, items["argile/medallion-mathematics.webp"]["size"])
+        self.assertEqual(256, items["argile/medallion-language.webp"]["size"])
+        self.assertEqual(256, items["argile/medallion-discovery.webp"]["size"])
+        self.assertEqual(256, items["argile/medallion-all.webp"]["size"])
+        for pose in ("mascot-curious", "mascot-proud"):
+            prompt = items[f"argile/{pose}.webp"]["prompt"]
+            self.assertIn("coral pink spiral shell", prompt)
+            self.assertIn("mint green body", prompt)
+        self.assertIn("never sad", items["argile/mascot-curious.webp"]["prompt"])
+        with self.assertRaisesRegex(game_art.ArtError, "Unknown clay sprite"):
+            game_art.clay_sprite_item("basket-unknown")
+
+    def test_main_parses_clay_sprites_and_batch_submit_clay_sprites(self) -> None:
+        argv = [
+            "game_art.py",
+            "clay-sprites",
+            "--only",
+            "basket-wicker",
+            "--out",
+            str(self.review),
+            "--max-budget-usd",
+            "0.35",
+        ]
+        with (
+            patch.object(sys, "argv", argv),
+            patch.object(game_art, "api_key", return_value="paid-key"),
+            patch.object(game_art, "generate_clay_sprites") as gen,
+        ):
+            self.assertEqual(0, game_art.main())
+        self.assertEqual(["basket-wicker"], gen.call_args.args[2])
+        self.assertEqual(0.35, gen.call_args.kwargs["max_budget_usd"])
+
+        batch_argv = [
+            "game_art.py",
+            "batch-submit",
+            "--clay-sprites",
+            "--out",
+            str(self.review),
+            "--max-budget-usd",
+            "0.35",
+        ]
+        with (
+            patch.object(sys, "argv", batch_argv),
+            patch.object(game_art, "api_key", return_value="paid-key"),
+            patch.object(game_art, "batch_submit") as submit,
+        ):
+            self.assertEqual(0, game_art.main())
+        self.assertEqual(9, len(submit.call_args.args[0]))
+        self.assertEqual(0.35, submit.call_args.kwargs["max_budget_usd"])
+
 
 if __name__ == "__main__":
     unittest.main()

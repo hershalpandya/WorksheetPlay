@@ -74,7 +74,11 @@ final class GameFormsLayout {
   private static final String SILENT_CHOICE = "silent choice";
 
   /** A text that must be whole on the first screen, and what it is called in a fault. */
-  private record Req(String role, String text, boolean unitRule) {}
+  private record Req(String role, String text, boolean unitRule, String speakerText) {
+    Req(String role, String text, boolean unitRule) {
+      this(role, text, unitRule, text);
+    }
+  }
 
   /** Everything seen of one form: how many states, which choices wrap and how many faults. */
   private static final class FormRecord {
@@ -418,7 +422,7 @@ final class GameFormsLayout {
       tap(question.answer);
       boolean last = round.isLastQuestion();
       List<Req> right = new ArrayList<>();
-      right.add(new Req("prompt", question.prompt, false));
+      right.add(new Req("prompt", expectedCompletedPrompt(question), false, question.prompt));
       right.add(new Req("hint", question.correctFeedback, false));
       String onward = activity.getString(last ? R.string.finish : R.string.next);
       right.add(new Req("button", onward, false));
@@ -432,6 +436,16 @@ final class GameFormsLayout {
       }
       tap(onward);
     }
+  }
+
+  /** Independently fills the first blank marker in {@code question.prompt} for layout checks. */
+  private static String expectedCompletedPrompt(GameDefinition.Question question) {
+    java.util.regex.Matcher matcher =
+        java.util.regex.Pattern.compile("_{2,}|…|\\.{3}").matcher(question.prompt);
+    if (!matcher.find()) return question.prompt;
+    return question.prompt.substring(0, matcher.start())
+        + question.answer
+        + question.prompt.substring(matcher.end());
   }
 
   private void playMatching(GameDefinition game, int f) {
@@ -538,7 +552,7 @@ final class GameFormsLayout {
                 + ", first screen "
                 + firstScreen);
       }
-      if (hasSpeaker(screen, req.text)) {
+      if (hasSpeaker(screen, req.speakerText)) {
         speakersSeen++;
       } else if (req.role.equals(SILENT_CHOICE)) {
         textsWithoutSpeaker++;
