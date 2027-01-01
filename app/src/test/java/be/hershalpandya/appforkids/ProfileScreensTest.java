@@ -235,6 +235,38 @@ public final class ProfileScreensTest {
   }
 
   @Test
+  public void parentsAreaTurnsSoftSoundsOffAndOnIndependently() {
+    assertTrue(rig.host.localData.softSoundsEnabled());
+    screens.renderParents(rig.content);
+
+    rig.tap(rig.activity.getString(R.string.soft_sounds));
+    assertFalse(rig.host.localData.softSoundsEnabled());
+    assertTrue(rig.host.localData.automaticAudioEnabled());
+    assertTrue(rig.host.localData.speakerWaitEnabled());
+
+    rig.tap(rig.activity.getString(R.string.soft_sounds));
+    assertTrue(rig.host.localData.softSoundsEnabled());
+  }
+
+  @Test
+  @Config(shadows = ShadowSpeakersAlwaysReady.class)
+  public void softSoundsSpeakerSitsOutsideTheSwitchControl() {
+    screens.renderParents(rig.content);
+    rig.host.speakers.refresh();
+
+    String label = rig.activity.getString(R.string.soft_sounds);
+    android.view.View speaker =
+        findTile(rig.content, rig.activity.getString(R.string.listen_to, label));
+    assertTrue("Expected speaker button for soft sounds", speaker != null);
+    assertFalse(
+        "Speaker must be outside the Switch itself", speaker instanceof android.widget.Switch);
+    android.view.ViewGroup row = (android.view.ViewGroup) speaker.getParent();
+    assertTrue(
+        "Row holding speaker should contain the Switch as a sibling",
+        row.getChildAt(0) instanceof android.widget.Switch);
+  }
+
+  @Test
   public void parentsAreaBackButtonShowsTheChooser() {
     screens.renderParents(rig.content);
 

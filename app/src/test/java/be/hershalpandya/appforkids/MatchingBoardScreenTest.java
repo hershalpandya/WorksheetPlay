@@ -58,6 +58,7 @@ public final class MatchingBoardScreenTest {
 
     assertEquals(2, rig.host.saves);
     assertEquals(List.of(true), rig.host.answersRead);
+    assertEquals(List.of(FoleyPlayer.Sound.TAP, FoleyPlayer.Sound.CHIME), rig.host.foleySounds);
     assertTrue(round.isDone(0));
     assertTrue(rig.hasText(rig.activity.getString(R.string.pair_progress, 1, pairs.size())));
   }
@@ -69,6 +70,7 @@ public final class MatchingBoardScreenTest {
     rig.tap(pairs.get(1).right);
 
     assertEquals(List.of(false), rig.host.answersRead);
+    assertEquals(List.of(FoleyPlayer.Sound.TAP), rig.host.foleySounds);
     assertFalse(round.isDone(0));
     assertFalse(round.isDone(1));
     assertEquals(0, round.answeredCount());

@@ -140,6 +140,7 @@ public final class SortingBoardScreenTest {
     rig.tap(wrong);
 
     assertEquals(List.of(false), rig.host.answersRead);
+    assertEquals(List.of(FoleyPlayer.Sound.TAP), rig.host.foleySounds);
     assertFalse(round.isDone(0));
     assertEquals(0, round.selected());
     assertTrue(rig.hasText(item.retryFeedback));
@@ -157,6 +158,7 @@ public final class SortingBoardScreenTest {
 
     assertEquals(savedAfterSelect + 1, rig.host.saves);
     assertEquals(List.of(true), rig.host.answersRead);
+    assertEquals(List.of(FoleyPlayer.Sound.TAP, FoleyPlayer.Sound.CHIME), rig.host.foleySounds);
     assertTrue(round.isDone(0));
     assertTrue(rig.hasText(progress(1)));
     assertTrue(rig.hasText("✓ " + item.text));

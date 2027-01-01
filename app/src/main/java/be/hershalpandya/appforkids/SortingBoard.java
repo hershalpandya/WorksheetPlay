@@ -192,8 +192,10 @@ final class SortingBoard {
     refresh();
     justSortedItem = BoardRound.NO_SELECTION;
     // The card shows and hides in place, so the cheer starts here, after the child's sort.
-    if (correct) Cheer.play(goodGuide, true);
-    else Cheer.nudge(basketTiles[basket]);
+    if (correct) {
+      host.playFoley(FoleyPlayer.Sound.CHIME);
+      Cheer.play(goodGuide, true);
+    } else Cheer.nudge(basketTiles[basket]);
     if (hadKeyboardFocus && correct) BoardChrome.moveKeyboardFocus(sorting, finish, itemTiles);
     String message = sorting.feedbackMessage();
     selection.announceForAccessibility(correct ? sortedLabel(item) + ". " + message : message);

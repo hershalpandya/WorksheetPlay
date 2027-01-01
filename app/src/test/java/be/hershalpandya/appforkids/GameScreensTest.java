@@ -67,6 +67,7 @@ public final class GameScreensTest {
     assertEquals(1, rig.host.saves);
     assertEquals(List.of(true), rig.host.renders);
     assertEquals(List.of(true), rig.host.answersRead);
+    assertEquals(List.of(FoleyPlayer.Sound.CHIME), rig.host.foleySounds);
   }
 
   @Test
@@ -81,6 +82,7 @@ public final class GameScreensTest {
     assertFalse(round.isAnswered());
     assertEquals(List.of(false), rig.host.answersRead);
     assertEquals(List.of(true), rig.host.renders);
+    assertTrue(rig.host.foleySounds.isEmpty());
   }
 
   @Test
@@ -90,6 +92,7 @@ public final class GameScreensTest {
     rig.tap("Suivant");
     assertEquals(1, round.questionIndex());
     assertEquals(List.of(Screen.ROUND), rig.host.shown);
+    assertEquals(List.of(FoleyPlayer.Sound.PAGE), rig.host.foleySounds);
     assertEquals(0, rig.host.finishes);
 
     while (!round.isLastQuestion()) {
@@ -532,6 +535,9 @@ public final class GameScreensTest {
     assertEquals(1, frames.get(0).countNumber(0));
     assertEquals(2, frames.get(0).countNumber(1));
     assertEquals(3, frames.get(1).countNumber(0));
+    assertEquals(
+        List.of(FoleyPlayer.Sound.TAP, FoleyPlayer.Sound.TAP, FoleyPlayer.Sound.TAP),
+        rig.host.foleySounds);
 
     // A wrong answer re-renders the same question and must preserve the child's counted stars.
     round.answer(wrongChoice());

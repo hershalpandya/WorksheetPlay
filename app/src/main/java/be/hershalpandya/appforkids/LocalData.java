@@ -28,6 +28,7 @@ final class LocalData {
   private static final String PROGRESS = "progress";
   private static final String AUTOMATIC_AUDIO = "automaticAudio";
   private static final String SPEAKER_WAIT = "speakerWait";
+  private static final String SOFT_SOUNDS = "softSounds";
   private final SharedPreferences preferences;
   private final List<Child> children = new ArrayList<>();
   private boolean profilesDamaged;
@@ -211,6 +212,15 @@ final class LocalData {
 
   void setSpeakerWaitEnabled(boolean enabled) {
     preferences.edit().putBoolean(SPEAKER_WAIT, enabled).apply();
+  }
+
+  /** Whether soft tactile sound effects play for taps, right answers, pages and completion. */
+  boolean softSoundsEnabled() {
+    return preferences.getBoolean(SOFT_SOUNDS, true);
+  }
+
+  void setSoftSoundsEnabled(boolean enabled) {
+    preferences.edit().putBoolean(SOFT_SOUNDS, enabled).apply();
   }
 
   List<Child> children() {

@@ -32,6 +32,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.BiFunction;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -55,6 +56,7 @@ public final class MainActivity extends Activity implements ScreenHost {
   private GameAudio audio;
   private ReadAloudPlayer readAloud;
   private ReadAloudSpeakers speakers;
+  private FoleyPlayer foley;
 
   /**
    * True only while a screen is drawn right after the child's own answer or finish, so the snail
@@ -67,6 +69,10 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   /** Replaced by tests to simulate downloaded sounds. */
   static Function<Context, GameAudio> audioFactory = AudioSource::open;
+
+  /** Replaced by tests to substitute the foley player. */
+  static BiFunction<Context, LocalData, FoleyPlayer> foleyFactory =
+      (context, data) -> new FoleyPlayer(context, data::softSoundsEnabled);
 
   @FunctionalInterface
   interface CatalogueLoader {
@@ -126,6 +132,7 @@ public final class MainActivity extends Activity implements ScreenHost {
             views::placeSpeaker,
             views.dp(4));
     localData = localDataFactory.apply(this);
+    foley = foleyFactory.apply(this, localData);
     configureSystemBars();
     GameDefinition.Archives archives = GameDefinition.loadArchives(this);
     session =
@@ -390,6 +397,9 @@ public final class MainActivity extends Activity implements ScreenHost {
     startSpeakerScreen();
     // Only a finished round reaches the end screen through show(), so its snail cheers once.
     render(next == Screen.COMPLETE);
+    if (next == Screen.COMPLETE) {
+      playFoley(FoleyPlayer.Sound.COMPLETE);
+    }
     if (next == Screen.INSTRUCTIONS && !readFirst()) {
       playAutomatically(ClipKeys.instructions(session.game().id), session.game().instructions);
     }
@@ -528,6 +538,7 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   @Override
   public void openGame(GameDefinition entry) {
+    playFoley(FoleyPlayer.Sound.TAP);
     if (audio.status(entry.id).state() == GameAudio.State.READY) enterGame(entry);
     else fetchSound(entry);
   }
@@ -654,6 +665,7 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   @Override
   public void startRound() {
+    playFoley(FoleyPlayer.Sound.TAP);
     session.start(currentGame(session.game().id));
     show(Screen.ROUND);
   }
@@ -724,6 +736,7 @@ public final class MainActivity extends Activity implements ScreenHost {
 
   @Override
   public void chooseChild(LocalData.Child child) {
+    playFoley(FoleyPlayer.Sound.TAP);
     session.setChild(child);
     show(Screen.CATALOGUE);
   }
@@ -731,6 +744,11 @@ public final class MainActivity extends Activity implements ScreenHost {
   @Override
   public void announce(String message) {
     scroll.announceForAccessibility(message);
+  }
+
+  @Override
+  public void playFoley(FoleyPlayer.Sound sound) {
+    if (foley != null) foley.play(sound);
   }
 
   /**
@@ -755,6 +773,7 @@ public final class MainActivity extends Activity implements ScreenHost {
   @Override
   protected void onDestroy() {
     audio.listen(null);
+    if (foley != null) foley.release();
     dialogs.dismissActiveDialog();
     speakers.clear();
     super.onDestroy();

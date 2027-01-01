@@ -317,8 +317,12 @@ final class GameScreens {
                     if (host.screen() != Screen.ROUND
                         || host.round() != round
                         || !round.isAnswered()) return;
-                    if (host.advance()) host.show(Screen.ROUND);
-                    else host.showEnd();
+                    if (host.advance()) {
+                      host.playFoley(FoleyPlayer.Sound.PAGE);
+                      host.show(Screen.ROUND);
+                    } else {
+                      host.showEnd();
+                    }
                   }),
               last ? "finish" : "next");
     }
@@ -386,6 +390,8 @@ final class GameScreens {
               if (!host.answer(choice)) return;
               if (!round.isAnswered()) {
                 pendingNudge = new PendingNudge(round, round.questionIndex(), index);
+              } else {
+                host.playFoley(FoleyPlayer.Sound.CHIME);
               }
               host.render(true);
               host.readAnswer(
@@ -812,7 +818,8 @@ final class GameScreens {
             views.dp(6),
             views.dp(4),
             counter,
-            rowId);
+            rowId,
+            () -> host.playFoley(FoleyPlayer.Sound.TAP));
     stars.setContentDescription(row);
     stars.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
     return stars;

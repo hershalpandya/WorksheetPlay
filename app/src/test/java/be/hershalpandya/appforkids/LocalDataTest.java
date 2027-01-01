@@ -276,4 +276,22 @@ public final class LocalDataTest {
     assertTrue(reopened.setChildAvatar(reopened.childById("c1"), null));
     assertNull(reopened.childById("c1").avatar);
   }
+
+  @Test
+  public void softSoundsDefaultOnPersistAcrossReopenAndAreIndependent() {
+    LocalData data = LocalData.open(context);
+    assertTrue(data.softSoundsEnabled());
+    assertTrue(data.automaticAudioEnabled());
+    assertTrue(data.speakerWaitEnabled());
+
+    data.setSoftSoundsEnabled(false);
+    assertFalse(data.softSoundsEnabled());
+    assertTrue(data.automaticAudioEnabled());
+    assertTrue(data.speakerWaitEnabled());
+
+    LocalData reopened = LocalData.open(context);
+    assertFalse(reopened.softSoundsEnabled());
+    assertTrue(reopened.automaticAudioEnabled());
+    assertTrue(reopened.speakerWaitEnabled());
+  }
 }
