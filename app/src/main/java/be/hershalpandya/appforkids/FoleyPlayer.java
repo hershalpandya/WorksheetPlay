@@ -44,6 +44,10 @@ final class FoleyPlayer {
 
     void play(int sampleId);
 
+    void pause();
+
+    void resume();
+
     void release();
   }
 
@@ -81,8 +85,8 @@ final class FoleyPlayer {
     }
   }
 
-  private static boolean isMediaAudible(AudioManager audioManager) {
-    return audioManager == null || audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) > 0;
+  static boolean isMediaAudible(AudioManager audioManager) {
+    return audioManager != null && audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) > 0;
   }
 
   /**
@@ -98,6 +102,16 @@ final class FoleyPlayer {
       return;
     }
     backend.play(sampleId);
+  }
+
+  /** Pauses any active foley streams when the activity goes to the background. */
+  void pause() {
+    if (!released) backend.pause();
+  }
+
+  /** Resumes paused foley streams when the activity returns to the foreground. */
+  void resume() {
+    if (!released) backend.resume();
   }
 
   /** Releases the underlying {@link SoundPool}; safe to call more than once. */
@@ -138,6 +152,16 @@ final class FoleyPlayer {
     @Override
     public void play(int sampleId) {
       soundPool.play(sampleId, 1f, 1f, 0, 0, 1f);
+    }
+
+    @Override
+    public void pause() {
+      soundPool.autoPause();
+    }
+
+    @Override
+    public void resume() {
+      soundPool.autoResume();
     }
 
     @Override

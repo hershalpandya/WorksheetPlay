@@ -105,6 +105,17 @@ public final class ReadAloudSpeakersTest {
   }
 
   @Test
+  public void softSoundsToggleHasApprovedAudioClip() {
+    Context context = RuntimeEnvironment.getApplication();
+    ReadAloudPlayer player = new ReadAloudPlayer(context, new InAppAudio(context.getAssets()));
+    assertTrue(
+        player.canPlay(
+            List.of(
+                new ReadAloudPlayer.Clip(
+                    ClipKeys.SOFT_SOUNDS, context.getString(R.string.soft_sounds)))));
+  }
+
+  @Test
   public void p3SpeakersUnlockFifteenSecondsAfterTheirTextAppears() {
     app.addChild("Zoe").tap("Zoe");
     assertTrue(app.speaker(P3_GAME).isEnabled());

@@ -1,21 +1,32 @@
 package be.hershalpandya.appforkids;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import android.content.Context;
+import android.media.AudioManager;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
 
 /** Unit tests for {@link FoleyPlayer} gating, load readiness, and release lifecycle. */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 35)
 public final class FoleyPlayerTest {
   private static final class FakeBackend implements FoleyPlayer.Backend {
     private FoleyPlayer.LoadListener listener;
     private int nextId = 1;
     final Map<FoleyPlayer.Sound, Integer> loadedSampleIds = new EnumMap<>(FoleyPlayer.Sound.class);
     final List<Integer> played = new ArrayList<>();
+    int pauseCount;
+    int resumeCount;
     int releaseCount;
 
     @Override
@@ -37,6 +48,16 @@ public final class FoleyPlayerTest {
     @Override
     public void play(int sampleId) {
       played.add(sampleId);
+    }
+
+    @Override
+    public void pause() {
+      pauseCount++;
+    }
+
+    @Override
+    public void resume() {
+      resumeCount++;
     }
 
     @Override
@@ -91,10 +112,20 @@ public final class FoleyPlayerTest {
     player.play(null);
     assertEquals(2, backend.played.size());
 
-    // Release is idempotent and silences all subsequent plays.
+    // Pause and resume delegate while live.
+    player.pause();
+    player.resume();
+    assertEquals(1, backend.pauseCount);
+    assertEquals(1, backend.resumeCount);
+
+    // Release is idempotent and silences all subsequent plays, pauses and resumes.
     player.release();
     player.release();
+    player.pause();
+    player.resume();
     assertEquals(1, backend.releaseCount);
+    assertEquals(1, backend.pauseCount);
+    assertEquals(1, backend.resumeCount);
     player.play(FoleyPlayer.Sound.TAP);
     assertEquals(2, backend.played.size());
 
@@ -102,5 +133,29 @@ public final class FoleyPlayerTest {
     backend.completeLoad(FoleyPlayer.Sound.COMPLETE, 0);
     player.play(FoleyPlayer.Sound.COMPLETE);
     assertEquals(2, backend.played.size());
+  }
+
+  @Test
+  public void isMediaAudibleChecksMusicStreamAndFailsClosedWhenMissing() {
+    assertFalse(FoleyPlayer.isMediaAudible(null));
+
+    Context context = RuntimeEnvironment.getApplication();
+    AudioManager audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
+    audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0);
+    assertFalse(FoleyPlayer.isMediaAudible(audioManager));
+
+    audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, 5, 0);
+    assertTrue(FoleyPlayer.isMediaAudible(audioManager));
+  }
+
+  @Test
+  public void contextConstructorInitializesSoundPoolAndReleasesCleanly() {
+    Context context = RuntimeEnvironment.getApplication();
+    FoleyPlayer player = new FoleyPlayer(context, () -> true);
+    player.pause();
+    player.resume();
+    player.play(FoleyPlayer.Sound.TAP);
+    player.release();
+    player.release();
   }
 }

@@ -66,7 +66,7 @@ Terms such as _app_, _flavor_, _draft_, _revision_ and _catalogue_ are defined i
 
 ```text
 config/apps.json          # registry: every app's identity, grades and worksheet routes
-app/src/main/             # shared engine: Java code, layouts, clay art, symbols (no text)
+app/src/main/             # shared engine: Java code, layouts, clay art, symbols, foley OGGs in res/raw/ (no text)
 app/src/petitsPas/        # French flavor: everything that is specific to one app
 ├── res/values/strings.xml    # all of its on-screen text
 ├── assets/games/             # its games and catalogue.json
@@ -76,7 +76,7 @@ app/src/petitsPas/        # French flavor: everything that is specific to one ap
 └── starter-approvals.json    # approvals for the games bundled with a fresh install
 app/src/petitsPasDebug/   # the preview name, "Jeux pour enfants · Aperçu"
 app/src/proefApp/         # a tiny Dutch app for tests only, never published
-scripts/                  # drafting, preview, release and read-aloud tools
+scripts/                  # drafting, preview, release, read-aloud and foley (`foley.py verify|generate`) tools
 ```
 
 Gradle builds an app for every registry entry whose `app/src/<flavor>/` folder exists; the flavor

@@ -1,6 +1,7 @@
 package be.hershalpandya.appforkids;
 
 import static be.hershalpandya.appforkids.AppScreens.P1_GAME;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
@@ -14,6 +15,10 @@ import android.view.View;
 import android.widget.TextView;
 import java.io.IOException;
 import java.lang.reflect.Proxy;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.After;
 import org.junit.Rule;
@@ -35,6 +40,8 @@ public final class PlayLoopLifecycleTest {
   public void resetTestHooks() {
     MainActivity.localDataFactory = LocalData::open;
     MainActivity.catalogueLoader = GameDefinition::loadCatalogue;
+    MainActivity.foleyFactory =
+        (context, data) -> new FoleyPlayer(context, data::softSoundsEnabled);
   }
 
   @Test
@@ -119,6 +126,95 @@ public final class PlayLoopLifecycleTest {
 
     app.activity().onBackPressed();
     assertTrue(app.activity().isFinishing());
+  }
+
+  @Test
+  public void foleyPlaysAcrossMainActivityFlowRespectsToggleAndPausesWithLifecycle() {
+    List<FoleyPlayer.Sound> played = new ArrayList<>();
+    int[] lifecycleCounts = {0, 0, 0}; // pause, resume, release
+    FoleyPlayer.Backend recordingBackend =
+        new FoleyPlayer.Backend() {
+          private FoleyPlayer.LoadListener listener;
+          private int nextId = 1;
+          private final Map<Integer, FoleyPlayer.Sound> byId = new HashMap<>();
+
+          @Override
+          public void setOnLoadCompleteListener(FoleyPlayer.LoadListener listener) {
+            this.listener = listener;
+          }
+
+          @Override
+          public int load(FoleyPlayer.Sound sound) {
+            int id = nextId++;
+            byId.put(id, sound);
+            if (listener != null) listener.onLoaded(id, 0);
+            return id;
+          }
+
+          @Override
+          public void play(int sampleId) {
+            played.add(byId.get(sampleId));
+          }
+
+          @Override
+          public void pause() {
+            lifecycleCounts[0]++;
+          }
+
+          @Override
+          public void resume() {
+            lifecycleCounts[1]++;
+          }
+
+          @Override
+          public void release() {
+            lifecycleCounts[2]++;
+          }
+        };
+    MainActivity.foleyFactory =
+        (context, data) -> new FoleyPlayer(recordingBackend, data::softSoundsEnabled, () -> true);
+
+    AppScreens app = new AppScreens(Device.TABLET_100);
+    app.launch()
+        .addChild("Zoe")
+        .tap("Zoe")
+        .tap(P1_GAME)
+        .tap("Jouer")
+        .tap("4")
+        .tap("Suivant")
+        .tap("6")
+        .tap("Suivant")
+        .tap("8")
+        .tap("Terminer");
+
+    assertEquals(
+        List.of(
+            FoleyPlayer.Sound.TAP, // chooseChild
+            FoleyPlayer.Sound.TAP, // openGame
+            FoleyPlayer.Sound.TAP, // startRound
+            FoleyPlayer.Sound.CHIME, // Q1 right
+            FoleyPlayer.Sound.PAGE, // Suivant
+            FoleyPlayer.Sound.CHIME, // Q2 right
+            FoleyPlayer.Sound.PAGE, // Suivant
+            FoleyPlayer.Sound.CHIME, // Q3 right
+            FoleyPlayer.Sound.COMPLETE), // Screen.COMPLETE
+        played);
+
+    // Turning soft sounds off suppresses foley immediately through LocalData::softSoundsEnabled.
+    int countBeforeMute = played.size();
+    app.activity().localData().setSoftSoundsEnabled(false);
+    app.activity().playFoley(FoleyPlayer.Sound.TAP);
+    assertEquals(countBeforeMute, played.size());
+
+    // Activity pause, resume, and destroy forward to FoleyPlayer.
+    int pausesBefore = lifecycleCounts[0];
+    int resumesBefore = lifecycleCounts[1];
+    app.controller().pause();
+    assertEquals(pausesBefore + 1, lifecycleCounts[0]);
+    app.controller().resume();
+    assertEquals(resumesBefore + 1, lifecycleCounts[1]);
+    app.controller().destroy();
+    assertEquals(1, lifecycleCounts[2]);
   }
 
   private static AppScreens launchRoundWithFailingPreferences(AtomicBoolean failCommit) {
