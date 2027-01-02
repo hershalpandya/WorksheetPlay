@@ -130,7 +130,8 @@ public final class MainActivity extends Activity implements ScreenHost {
             views.readAloudRing(),
             views.readAloudBand(),
             views::placeSpeaker,
-            views.dp(4));
+            views.dp(4),
+            this::soundComing);
     localData = localDataFactory.apply(this);
     foley = foleyFactory.apply(this, localData);
     configureSystemBars();
@@ -216,9 +217,10 @@ public final class MainActivity extends Activity implements ScreenHost {
       screen = Screen.CATALOGUE;
       return;
     }
+    // Asks again for a sound that is missing: this activity has heard nothing of its download.
+    audio.prepare(current.id);
     if (screen == Screen.SOUND) {
       awaited = current;
-      audio.prepare(current.id);
       return;
     }
     if (screen == Screen.INSTRUCTIONS) {
@@ -562,13 +564,22 @@ public final class MainActivity extends Activity implements ScreenHost {
     enterGame(entry);
   }
 
+  /** Whether the open game's sound is on its way. */
+  private boolean soundComing() {
+    GameDefinition open = session == null ? null : session.game();
+    return open != null && audio.status(open.id).state() == GameAudio.State.DOWNLOADING;
+  }
+
   /**
    * Opens the awaited game once its sound is there, and shows how the download goes until then. The
-   * catalogue marks a game whose sound arrives after the child went back to it.
+   * catalogue marks a game whose sound arrives after the child went back to it. A game already open
+   * stays as it is: only its 🔊 change, and nothing is drawn again or played.
    */
   private void soundChanged() {
     catalogueScreens.soundChanged();
-    if (screen != Screen.SOUND || paused) return;
+    if (paused) return;
+    if (screen.isGame()) speakers.refresh();
+    if (screen != Screen.SOUND) return;
     if (audio.status(awaited.id).state() == GameAudio.State.READY) {
       enterGame(awaited);
     } else if (!soundScreen.refresh(awaited)) {

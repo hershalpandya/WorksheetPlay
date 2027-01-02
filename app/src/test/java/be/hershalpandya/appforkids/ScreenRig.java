@@ -45,7 +45,8 @@ final class ScreenRig {
             views.readAloudRing(),
             views.readAloudBand(),
             views::placeSpeaker,
-            views.dp(4));
+            views.dp(4),
+            () -> false);
     host.localData = LocalData.open(activity);
     host.localData.loadChildren();
     host.games = GameDefinition.loadCatalogue(activity);

@@ -355,6 +355,76 @@ public final class PackAudioTest {
   }
 
   @Test
+  public void anOpenedGamesSoundThatArrivesLetsTheOldestGo() throws Exception {
+    for (int number = 1; number <= 10; number++) downloadAndPlay(numbered(number));
+    audio.played(numbered(11)); // Opened without its sound.
+
+    download(numbered(11));
+
+    assertEquals(List.of("game_g1"), store.removed);
+    assertEquals(10, audio.downloadedGames());
+  }
+
+  @Test
+  public void theOpenGameStaysWhenAnotherGamesSoundArrives() throws Exception {
+    for (int number = 1; number <= 9; number++) downloadAndPlay(numbered(number));
+    audio.played(numbered(11));
+    downloadAndPlay(numbered(12)); // The open game.
+
+    download(numbered(11));
+
+    assertEquals(List.of("game_g1"), store.removed);
+    assertEquals(State.READY, state(numbered(12)));
+    assertEquals(State.READY, state(numbered(11)));
+    assertEquals(10, audio.downloadedGames());
+  }
+
+  @Test
+  public void anAwaitedGamePlayedLongAgoStaysWhenItsSoundArrives() throws Exception {
+    audio.played(numbered(1)); // Long ago; its sound is gone since.
+    for (int number = 2; number <= 11; number++) downloadAndPlay(numbered(number));
+
+    download(numbered(1));
+
+    assertEquals(List.of("game_g2"), store.removed);
+    assertEquals(State.READY, state(numbered(1)));
+    assertEquals(10, audio.downloadedGames());
+  }
+
+  @Test
+  public void onArrivalADownloadNobodyPlayedGoesFirst() throws Exception {
+    for (int number = 1; number <= 9; number++) downloadAndPlay(numbered(number));
+    audio.played(numbered(12));
+    download(numbered(11));
+
+    download(numbered(12));
+
+    assertEquals(List.of("game_g11"), store.removed);
+  }
+
+  @Test
+  public void onArrivalBuiltInGamesDoNotCount() throws Exception {
+    for (int number = 1; number <= 9; number++) downloadAndPlay(numbered(number));
+    audio.played("built-in");
+    audio.played(numbered(10));
+    audio.played("built-in-too");
+
+    download(numbered(10));
+
+    assertTrue(store.removed.isEmpty());
+    assertEquals(10, audio.downloadedGames());
+  }
+
+  @Test
+  public void aSoundNobodyOpenedChangesNothingWhenItArrives() throws Exception {
+    for (int number = 1; number <= 10; number++) downloadAndPlay(numbered(number));
+
+    download(numbered(11));
+
+    assertTrue(store.removed.isEmpty());
+  }
+
+  @Test
   public void aPackBeingDeletedDoesNotLookDownloaded() throws Exception {
     store.arrive("game_g1", folderWith("game-g1-retry-1"));
     audio.played(numbered(1));

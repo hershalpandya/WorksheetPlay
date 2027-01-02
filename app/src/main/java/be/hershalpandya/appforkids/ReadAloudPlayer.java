@@ -109,7 +109,7 @@ final class ReadAloudPlayer {
   }
 
   /** Whether someone approved this clip for exactly this text. It may not be on the device. */
-  private boolean isApproved(Clip clip) {
+  boolean isApproved(Clip clip) {
     JSONObject entry = clips.optJSONObject(clip.key());
     return entry != null && clip.text().equals(entry.optString("text", null));
   }
@@ -119,9 +119,10 @@ final class ReadAloudPlayer {
   }
 
   /**
-   * A screen shows its 🔊 if at least one of its steps has an approved clip. The play loop's own
-   * texts are all listed under {@code required} in the manifest, so the build fails if one is
-   * missing; a skipped step can only be a game's text that has no clip yet.
+   * Whether at least one step can be played now: its clip is approved and on the device. The play
+   * loop's own texts are all listed under {@code required} in the manifest, so the build fails if
+   * one is missing; a skipped step is a game's text that has no clip yet, or a recording that is
+   * not on the device.
    */
   boolean canPlay(List<Clip> sequence) {
     for (Clip clip : sequence) {
@@ -130,8 +131,12 @@ final class ReadAloudPlayer {
     return false;
   }
 
+  /**
+   * Whether the game's text has an approved clip, on the device or not, so that a screen is laid
+   * out the same before and after the game's sound arrives.
+   */
   boolean hasApprovedClip(GamePresentation presentation, String text) {
-    return presentation.clip() != null && canPlay(List.of(new Clip(presentation.clip(), text)));
+    return presentation.clip() != null && isApproved(new Clip(presentation.clip(), text));
   }
 
   /** Plays one automatic clip without marking a view. */
@@ -140,8 +145,8 @@ final class ReadAloudPlayer {
   }
 
   /**
-   * Replaces any current playback with this sequence, skipping steps without an approved clip. The
-   * listener hears the index of each step in {@code sequence} as it starts.
+   * Replaces any current playback with this sequence, skipping steps without an approved clip on
+   * the device. The listener hears the index of each step in {@code sequence} as it starts.
    */
   void play(List<Clip> sequence, Listener listener) {
     stop();
