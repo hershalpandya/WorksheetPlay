@@ -70,6 +70,9 @@ depends on.
   ([ADR 0017](docs/adr/0017-keep-goldens-and-recordings-out-of-git.md)). Not an Android App Bundle.
 - **Read-aloud clip** — a verified recording of one piece of on-screen text. An APK holds all
   of them; in the Google Play version most are in an **Asset pack**.
+- **Sound indicator** — the small sign of how an open game's **Asset pack** download is going:
+  downloading, downloaded, or why it is waiting. It is on the instructions screen, which a plan may
+  call the opening screen, and in the round. Nothing shows when the sound was already there.
 - **Speech engine** — a pluggable synthesis and transcription backend behind the `SpeechEngine`
   contract (`scripts/speech_engine.py`), initialized from each app's `SpeechLanguage.speech_code`.
   Gemini is the first engine; self-hosted models (such as Qwen TTS) fit the same seam.
