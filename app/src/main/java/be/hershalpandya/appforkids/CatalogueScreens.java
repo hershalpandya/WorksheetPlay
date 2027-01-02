@@ -20,7 +20,6 @@ import be.hershalpandya.appforkids.CatalogueFilter.Facet;
 import be.hershalpandya.appforkids.CatalogueFilter.Option;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -32,8 +31,11 @@ final class CatalogueScreens {
   private final Dialogs dialogs;
   private final Look.Palette c = Look.COLORS;
 
-  /** The tag rows of the shown games that still wait for their sound. */
-  private final Map<WrapRow, GameDefinition> untagged = new HashMap<>();
+  /** Finds the « ready without Internet » label among a game's tags. */
+  private static final String READY_TAG = "ready";
+
+  /** The tag rows of the shown games, when sounds are downloaded. */
+  private final Map<WrapRow, GameDefinition> soundRows = new HashMap<>();
 
   private CatalogueFilter filter = CatalogueFilter.ALL;
   private String openSeriesId;
@@ -67,7 +69,7 @@ final class CatalogueScreens {
   }
 
   void renderCatalogue(LinearLayout content) {
-    untagged.clear();
+    soundRows.clear();
     if (host.selectedChild() != null) {
       if (!host.localData().resultsReadable() || !host.localData().progressReadable())
         dialogs.recoveryButton(content, host.localData(), host::render);
@@ -207,7 +209,7 @@ final class CatalogueScreens {
   }
 
   void renderSeries(LinearLayout content) {
-    untagged.clear();
+    soundRows.clear();
     GameSeries.Series series = findSeries(openSeriesId);
     if (series == null) {
       openSeriesId = null;
@@ -794,23 +796,29 @@ final class CatalogueScreens {
     if (entry.classificationLabel != null && !entry.classificationLabel.isEmpty()) {
       row.addView(views.tag(entry.classificationLabel));
     }
-    if (host.audio().downloads() && !tagIfReady(row, entry)) untagged.put(row, entry);
-  }
-
-  /**
-   * Tags the shown games whose sound has arrived since they were drawn. Drawing the page again
-   * would scroll it back to the top and stop the read-aloud.
-   */
-  void soundChanged() {
-    Iterator<Map.Entry<WrapRow, GameDefinition>> shown = untagged.entrySet().iterator();
-    while (shown.hasNext()) {
-      Map.Entry<WrapRow, GameDefinition> game = shown.next();
-      if (tagIfReady(game.getKey(), game.getValue())) shown.remove();
+    if (host.audio().downloads()) {
+      soundRows.put(row, entry);
+      showWhetherReady(row, entry);
     }
   }
 
-  private boolean tagIfReady(WrapRow row, GameDefinition entry) {
-    if (host.audio().status(entry.id).state() != GameAudio.State.READY) return false;
+  /**
+   * Tags the shown games whose sound has arrived since they were drawn, and takes the tag from
+   * those whose sound was removed to make room. Drawing the page again would scroll it back to the
+   * top and stop the read-aloud.
+   */
+  void soundChanged() {
+    soundRows.forEach(this::showWhetherReady);
+  }
+
+  private void showWhetherReady(WrapRow row, GameDefinition entry) {
+    boolean isReady = host.audio().status(entry.id).state() == GameAudio.State.READY;
+    View shown = row.findViewWithTag(READY_TAG);
+    if (isReady == (shown != null)) return;
+    if (!isReady) {
+      row.removeView(shown);
+      return;
+    }
     TextView ready = views.tag(context.getString(R.string.plays_offline));
     views.setSymbol(ready, R.drawable.symbol_listen);
     // As small as the words, unlike a button's symbol.
@@ -818,7 +826,7 @@ final class CatalogueScreens {
     symbol.setBounds(0, 0, views.dp(28), views.dp(28));
     ready.setCompoundDrawablesRelative(symbol, null, null, null);
     ready.setGravity(Gravity.CENTER_VERTICAL);
+    ready.setTag(READY_TAG);
     row.addView(ready);
-    return true;
   }
 }

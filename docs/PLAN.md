@@ -34,7 +34,7 @@ In the order they must happen.
 
 ### Slice 2: Sound download progress on the opening screen
 
-- **Status:** designed
+- **Status:** in progress (#390)
 - **Request:** [#378](https://github.com/hershalpandya/WorksheetPlay/issues/378)
 - **Delivers:** tapping a game opens its opening screen, the instructions, at once. A small
   [sound indicator](../GLOSSARY.md#games-and-content) under « Jouer » shows the sound downloading,

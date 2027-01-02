@@ -16,8 +16,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -181,6 +183,9 @@ final class PackAudio implements GameAudio {
       } else {
         fetching.put(gameId, Status.of(state(phase)));
       }
+      // The sound of a game the child opened, perhaps to play without it, counts at once.
+      List<String> order = playedGames();
+      if (phase == PackStore.Phase.READY && order.contains(gameId)) keepRecent(order, gameId);
     }
     if (changed != null && !status(gameId).equals(before)) changed.run();
   }
@@ -219,10 +224,21 @@ final class PackAudio implements GameAudio {
     order.remove(gameId);
     order.add(0, gameId);
     preferences.edit().putString(PLAYED, TextUtils.join(",", order)).apply();
+    keepRecent(order, gameId);
+  }
 
+  /**
+   * Removes downloads beyond {@link #KEPT_GAMES}: those nobody opened first, then the least
+   * recently played. The game opened last and {@code current}, which the child has just opened or
+   * whose sound has just arrived, count among the kept and always stay.
+   */
+  private void keepRecent(List<String> order, String current) {
+    Set<String> stay = new LinkedHashSet<>(List.of(order.get(0), current));
     int kept = 0;
-    for (String id : order) if (downloaded(id) && ++kept > KEPT_GAMES) remove(id);
-    // A download nobody opened goes first.
+    for (String id : stay) if (downloaded(id)) kept++;
+    for (String id : order) {
+      if (!stay.contains(id) && downloaded(id) && ++kept > KEPT_GAMES) remove(id);
+    }
     for (String id : new ArrayList<>(packs.keySet())) {
       if (!order.contains(id) && downloaded(id) && ++kept > KEPT_GAMES) remove(id);
     }

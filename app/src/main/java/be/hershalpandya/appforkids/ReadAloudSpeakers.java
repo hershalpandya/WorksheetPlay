@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 
 /**
  * A 🔊 beside each text or control that has an approved clip (#75). Tapping it reads only that
@@ -26,10 +27,15 @@ import java.util.Map;
  * text, which has no padding for a ring to sit in. The mark is an overlay, so it moves neither the
  * layout nor the focus.
  *
- * <p>In P3 and later games each 🔊 waits {@link #READING_DELAY_MS} before it can be tapped, so the
- * child tries to read first (#124). A ring around the dimmed 🔊 fills while it waits (#191). The 🔊
- * of the message after an answer does not wait while that message is also read by itself, so the
- * child can replay it (the parent, 25 December 2026, #339).
+ * <p>A text whose approved recording is not on the device yet has its 🔊 too, dimmed and disabled
+ * in its final place, so nothing moves when the sound arrives: {@link #refresh} then enables it
+ * (#391).
+ *
+ * <p>In P3 and later games each 🔊 waits {@link #READING_DELAY_MS} from when its text appears
+ * before it can be tapped, so the child tries to read first (#124). A ring around the dimmed 🔊
+ * fills while it waits (#191), once its recording is there. The 🔊 of the message after an answer
+ * does not wait while that message is also read by itself, so the child can replay it (the parent,
+ * 25 December 2026, #339).
  */
 final class ReadAloudSpeakers {
   private static final long READING_DELAY_MS = 15_000;
@@ -88,6 +94,7 @@ final class ReadAloudSpeakers {
   private final Drawable band;
   private final Placement placement;
   private final float ringWidth;
+  private final BooleanSupplier soundComing;
   private final List<Spoken> spoken = new ArrayList<>();
   private final Handler handler = new Handler(Looper.getMainLooper());
   private final Runnable unlock = this::refresh;
@@ -100,13 +107,20 @@ final class ReadAloudSpeakers {
   private View marked;
   private Drawable mark;
 
+  /** {@code soundComing} says whether the open game's sound is on its way to the device. */
   ReadAloudSpeakers(
-      ReadAloudPlayer player, Drawable ring, Drawable band, Placement placement, float ringWidth) {
+      ReadAloudPlayer player,
+      Drawable ring,
+      Drawable band,
+      Placement placement,
+      float ringWidth,
+      BooleanSupplier soundComing) {
     this.player = player;
     this.ring = ring;
     this.band = band;
     this.placement = placement;
     this.ringWidth = ringWidth;
+    this.soundComing = soundComing;
   }
 
   /** Reads {@code view}'s words with the clip {@code key}, if it was approved for those words. */
@@ -145,8 +159,13 @@ final class ReadAloudSpeakers {
     spoken.add(new Spoken(view, () -> clips, placement));
   }
 
-  private boolean canPlayAll(List<Clip> clips) {
+  private boolean allApproved(List<Clip> clips) {
     if (clips == null || clips.isEmpty()) return false;
+    for (Clip clip : clips) if (!player.isApproved(clip)) return false;
+    return true;
+  }
+
+  private boolean canPlayAll(List<Clip> clips) {
     for (Clip clip : clips) if (!player.canPlay(List.of(clip))) return false;
     return true;
   }
@@ -195,8 +214,9 @@ final class ReadAloudSpeakers {
   }
 
   /**
-   * After the screen is built or its text changes, show a 🔊 beside each visible approved reading.
-   * A text that never has a clip keeps its own layout.
+   * After the screen is built, its text changes or a sound arrives, show a 🔊 beside each visible
+   * approved reading and enable those that can be tapped. A text that never has a clip keeps its
+   * own layout.
    */
   void refresh() {
     handler.removeCallbacks(unlock);
@@ -206,8 +226,8 @@ final class ReadAloudSpeakers {
     Map<List<Clip>, Long> visible = new HashMap<>();
     for (Spoken text : spoken) {
       List<Clip> clips = text.currentClips.get();
-      boolean playable = text.view.getVisibility() == View.VISIBLE && canPlayAll(clips);
-      if (text.speaker == null && playable) {
+      boolean shown = text.view.getVisibility() == View.VISIBLE && allApproved(clips);
+      if (text.speaker == null && shown) {
         text.speaker =
             text.placement.place(
                 text.view,
@@ -221,30 +241,33 @@ final class ReadAloudSpeakers {
       int viewVisibility = text.view.getVisibility();
       row.setVisibility(viewVisibility);
       text.speaker.setVisibility(
-          playable ? View.VISIBLE : viewVisibility == View.INVISIBLE ? View.INVISIBLE : View.GONE);
-      if (playable) {
+          shown ? View.VISIBLE : viewVisibility == View.INVISIBLE ? View.INVISIBLE : View.GONE);
+      if (shown) {
         Long existingDeadline = availableAt.get(clips);
         long deadline = now;
         if (delaySpeakers && !(text.feedback && readsFeedback)) {
           deadline = existingDeadline == null ? now + READING_DELAY_MS : existingDeadline;
         }
         visible.put(clips, deadline);
-        boolean enabled = deadline <= now;
+        boolean available = canPlayAll(clips);
+        boolean waiting = available && deadline > now;
+        boolean enabled = available && !waiting;
         text.speaker.setEnabled(enabled);
         dim(text.speaker, !enabled);
-        if (enabled) {
+        if (!waiting) {
           clearRing(text);
         } else if (text.waitRing == null || text.waitRing.deadline != deadline) {
           text.waitRing = new WaitRing(deadline, ringColor(text.speaker), ringWidth);
           text.speaker.setForeground(text.waitRing);
         }
-        if (!enabled) nextUnlock = Math.min(nextUnlock, deadline);
+        if (waiting) nextUnlock = Math.min(nextUnlock, deadline);
         String name = clips.size() == 1 ? clips.get(0).text() : text.view.getText().toString();
         text.speaker.setContentDescription(
             text.speaker.getContext().getString(R.string.listen_to, name));
+        int state =
+            waiting || soundComing.getAsBoolean() ? R.string.listen_soon : R.string.listen_no_sound;
         ViewCompat.setStateDescription(
-            text.speaker,
-            enabled ? null : text.speaker.getContext().getString(R.string.listen_soon));
+            text.speaker, enabled ? null : text.speaker.getContext().getString(state));
       } else {
         ViewCompat.setStateDescription(text.speaker, null);
         clearRing(text);

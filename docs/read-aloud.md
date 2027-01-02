@@ -270,7 +270,8 @@ even while a slow download is on its way. From P3 the child does that alone; bef
 allow it, so a child who can't read is never left with a silent question.
 
 The device keeps the 10 most recently played games, besides the built-in ones. The game being opened
-is never removed. Games that are ready have « Prêt sans Internet » on their card. **Espace parents**
+is never removed. The limit is applied when a game opens, and again when the sound of an opened game
+arrives; that game stays too. Games that are ready have « Prêt sans Internet » on their card. **Espace parents**
 shows the space used and has a button that deletes the downloaded sounds. A pack can move, so the app
 asks Google Play where each one is at every launch.
 
@@ -292,6 +293,12 @@ the ring goes and the 🔊 can be tapped. The ring has no numbers, and nothing p
 while « Lecture audio automatique » is on, so the child can hear the message again (#339). With
 that setting off, it waits like the others. A parent can turn the wait off in the parents’ area; it
 is on by default.
+
+In a game played before its sound is on the device, each 🔊 with an approved clip is already in its
+place, dimmed and disabled, without a ring. A screen reader hears « Bientôt disponible » while the
+sound downloads and « Pas de son » when nothing is bringing it. When the sound arrives, each 🔊
+starts to work where it is, and nothing is drawn again or played. The 15 seconds count from when the
+text appeared, so they may be over by then (#391).
 
 While a clip plays, a ring is drawn around its button, or plain text gets a light highlighter tint
 and an underline. Only one clip plays at a time: any tap, on another 🔊 or anywhere else, stops it,
@@ -381,7 +388,7 @@ Use a symbol from the app's set (`game`, `mathematics`, `language`, `finish` or 
 where it helps the child recognise the task or understand its state. For clips, use lowercase
 hyphenated keys prefixed with `game-<id>-`, such as `game-<id>-prompt-1`. Keep each clip tied to
 the precise displayed text. `python3 scripts/game_clips.py bind --texts "$texts" game.json` writes
-the entries for every form and lists the texts still to record. A 🔊 appears only when the bundled manifest and MP3 match that text.
+the entries for every form and lists the texts still to record. A 🔊 appears only when the bundled manifest has an approved clip for that text, and works only when the MP3 is on the device.
 Recheck any `choice-N` entries if the choice order changes.
 
 The worksheet format allows drafts without recordings. For an agent-led game run, follow the

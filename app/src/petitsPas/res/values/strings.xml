@@ -246,6 +246,7 @@
     <string name="verb_cue">Verbe</string>
     <string name="listen_to">Écouter\u00A0: %1$s</string>
     <string name="listen_soon">Bientôt disponible</string>
+    <string name="listen_no_sound">Pas de son</string>
 
     <!-- A game's sound, in the Google Play version, where each game downloads its own -->
     <string name="sound_coming">Le son arrive. Attends un petit moment.</string>

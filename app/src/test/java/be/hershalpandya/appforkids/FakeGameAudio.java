@@ -6,8 +6,10 @@ import android.content.res.AssetFileDescriptor;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** Downloaded sounds a test sets by hand. The recordings themselves are the app's own. */
 final class FakeGameAudio implements GameAudio {
@@ -23,6 +25,9 @@ final class FakeGameAudio implements GameAudio {
   int deletions;
   int asked;
   Runnable changed;
+
+  /** Recordings that are not there although their game's sound is. */
+  final Set<String> missing = new HashSet<>();
 
   /** What asking for a sound leads to at once: offline, for example. */
   State answer = State.DOWNLOADING;
@@ -46,6 +51,7 @@ final class FakeGameAudio implements GameAudio {
 
   @Override
   public boolean has(String clip) {
+    if (missing.contains(clip)) return false;
     // As in the Google Play version: a game's title is in the app, the rest comes with its pack.
     for (String id : statuses.keySet()) {
       if (status(id).state() != State.READY
