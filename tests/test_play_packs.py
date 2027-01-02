@@ -17,7 +17,7 @@ sys.path.insert(1, str(Path(__file__).resolve().parent))
 
 import play_packs
 from app_registry import registry
-from audio_bundles import SHARED, approved_clips, bundle_of, game_ids
+from audio_bundles import approved_clips, bundle_of, game_ids
 from play_packs import PackError, built_in_games, check, manifest_elements, plan, split
 from test_audio_bundles import TempApp, write_manifest
 
@@ -462,18 +462,20 @@ class CheckoutTest(unittest.TestCase):
         self.assertLessEqual(len(layout.packs), play_packs.PACK_LIMIT)
         games = app.assets / "games"
         catalogue = json.loads((games / "catalogue.json").read_text(encoding="utf-8"))["games"]
-        ids = {json.loads((games / n).read_text(encoding="utf-8"))["id"] for n in catalogue}
+        years = {}
+        for name in catalogue:
+            game = json.loads((games / name).read_text(encoding="utf-8"))
+            years[game["id"]] = game["year"]
         built_in = built_in_games(app)
-        all_ids = game_ids(app)
-        recorded = set()
-        for clip in approved_clips(app):
-            game = bundle_of(clip, all_ids)
-            if game != SHARED and clip != f"game-{game}-title":
-                recorded.add(game)
-        self.assertEqual(
-            (ids - built_in) & set(layout.packs),
-            (ids - built_in) & recorded,
-        )
+        # A game from P4 may have no clips, and then it has no pack.
+        ids = game_ids(app)
+        recorded = {
+            bundle_of(clip, ids) for clip in approved_clips(app) if not clip.endswith("-title")
+        }
+        expected = {
+            game for game, year in years.items() if year not in app.upper_grades or game in recorded
+        }
+        self.assertEqual(expected - built_in - set(layout.packs), set())
         self.assertEqual(built_in & set(layout.packs), set())
 
 

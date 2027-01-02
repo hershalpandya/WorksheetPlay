@@ -10,7 +10,7 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
-from game_format import AppVocabulary, GameError, validate_game  # noqa: E402
+from game_format import AppVocabulary, validate_game  # noqa: E402
 from jsonio import DataError  # noqa: E402
 from release import context_for, receipt, starter_games  # noqa: E402
 
@@ -55,8 +55,6 @@ class AudioBasedFormatTest(unittest.TestCase):
             for year in lower:
                 with self.subTest(app=app, year=year):
                     game = load(path, year=year, audioBased=True)
-                    with self.assertRaises(GameError):
-                        validate_game(game, "draft", AppVocabulary.for_app(app))
                     message = self.refusal(game, app)
                     self.assertIn("audioBased", message)
                     self.assertIn(f"only true, in schemaVersion 2, for {', '.join(upper)}", message)
@@ -66,8 +64,6 @@ class AudioBasedFormatTest(unittest.TestCase):
         for value in (1, "true", False, None):
             with self.subTest(value=value):
                 game = load(path, year=upper[0], audioBased=value)
-                with self.assertRaises(GameError):
-                    validate_game(game, "draft", AppVocabulary.for_app("petits-pas"))
                 message = self.refusal(game, "petits-pas")
                 self.assertIn("audioBased", message)
                 self.assertIn("only true", message)

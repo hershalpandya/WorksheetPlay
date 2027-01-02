@@ -70,6 +70,9 @@ depends on.
   ([ADR 0017](docs/adr/0017-keep-goldens-and-recordings-out-of-git.md)). Not an Android App Bundle.
 - **Read-aloud clip** — a verified recording of one piece of on-screen text. An APK holds all
   of them; in the Google Play version most are in an **Asset pack**.
+- **Voiced group** — texts that, from P4, get their read-aloud clips together or not at all: the
+  choices of one form, the tiles of a matching game, or the cards or the basket labels of a sorting game
+  ([rule](docs/read-aloud.md#which-texts-get-a-clip)).
 - **Speech engine** — a pluggable synthesis and transcription backend behind the `SpeechEngine`
   contract (`scripts/speech_engine.py`), initialized from each app's `SpeechLanguage.speech_code`.
   Gemini is the first engine; self-hosted models (such as Qwen TTS) fit the same seam.

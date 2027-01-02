@@ -45,7 +45,8 @@ wizard (`scripts/setup-gemini-keys.sh`) and Windows commands, and
 [audio-based game](../GLOSSARY.md#games-and-content), confirmed by the parent in the brief and marked
 with [`"audioBased": true`](game-mechanics.md#portable-game-definitions). It gets only the groups the
 child must hear: `game_clips.py bind --voice <game-id>:<prompt|choices|tiles|cards>`. Every form needs
-at least one complete voiced group of those; basket labels and feedback do not count.
+at least one complete voiced group of those; basket labels and feedback do not count. Give `--voice`
+again for a revision: without it, a changed group goes silent while another group still serves the form.
 
 A new revision keeps the clips whose text did not change. New text gets none, unless an approved clip
 of the same game already says it exactly.
@@ -63,7 +64,7 @@ Questions starting « Quelle phrase est » never voice their choices. Before P4,
 `--silent`; from P4, `bind` leaves their choices out itself. For any other form, `bind` refuses
 `--silent` from P4 when every choice has an approved clip, because the check below would fail.
 
-From P4, the checks decide a group like this:
+For all other groups, the checks decide like this from P4:
 
 | Clips named in the group                       | Result |
 | ---------------------------------------------- | ------ |
@@ -75,16 +76,17 @@ From P4, the checks decide a group like this:
 A named clip also fails when it is not approved, says another text or is not bundled. An approved
 clip found by name that says its text fails too when it is not bundled.
 
-**Moving a game:** from P3 to P4, it keeps its clips; run `bind`. From P4 to P3, it must meet the P3
-rule.
+**Moving a game:** from P3 to P4, run `bind`: it keeps the clips of complete groups and of texts that
+stand alone. From P4 to P3, the game must meet the P3 rule.
 
 **What the checks cannot prove:**
 
 - The app finds the clips of the title, instructions and story lines by name, as it does the worked
   example's unless the definition names its clip. A changed text and a wrongly changed or deleted
   manifest entry therefore look the same: the text is silent and the check passes.
-- Any clip whose manifest entry was deleted together with its reference passes the same way, unless
-  that leaves an audio-based game without a voiced group it needs.
+- When the manifest entry of a text that stands alone is deleted together with its reference, nothing
+  is left to compare, so the check passes. The same goes for a whole group. It still fails when that
+  leaves a form of an audio-based game without a voiced group.
 - Whether silence on purpose is justified. The reviewer of item A10 compares with the previous
   revision, and the pull request lists the silent texts.
 

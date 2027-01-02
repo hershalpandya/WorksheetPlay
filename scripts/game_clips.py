@@ -22,7 +22,6 @@ import languages
 from app_registry import default_app_id
 from audio_clip import mp3_seconds, too_long
 from clip_rule import (
-    ANSWER_GROUPS,
     clip_faults,
     clip_of,
     clips_by_name,
@@ -55,15 +54,6 @@ def bind(
     A text the game already has an approved clip for keeps that clip. Symbols stay. `needed` names
     the groups of an audio-based game that the child must hear, such as « choices ».
     """
-    if needed:
-        if not (game.get("audioBased") is True and from_fourth_grade(game)):
-            raise DataError(f"{game['id']}: --voice is only for a game with audioBased, from P4")
-        groups = ANSWER_GROUPS[game["type"]]
-        if unknown := set(needed) - set(groups):
-            raise DataError(
-                f"{game['id']}: no group {', '.join(sorted(unknown))} to voice;"
-                f" expected {' or '.join(groups)}"
-            )
     voiced = voiced_parts(game, approved, silent, needed)
     if missing := forms_without_sound(game, voiced):
         raise DataError(
@@ -238,10 +228,10 @@ def bind_files(
     approved = {key: clip["text"] for key, clip in clips.items()}
     games = {path: read_json(path) for path in paths}
     ids = {game["id"] for game in games.values()}
-    quiet, heard = _by_game("--silent", silent, ids), _by_game("--voice", needed, ids)
+    quiet, voice = _by_game("--silent", silent, ids), _by_game("--voice", needed, ids)
     texts: dict[str, str] = {}
     for game in games.values():
-        texts |= bind(game, approved, quiet.get(game["id"], ()), heard.get(game["id"], ()))
+        texts |= bind(game, approved, quiet.get(game["id"], ()), voice.get(game["id"], ()))
     for path, game in games.items():
         path.write_text(json.dumps(game, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     todo = {key: text for key, text in texts.items() if approved.get(key) != text}

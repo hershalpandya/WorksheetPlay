@@ -1,34 +1,37 @@
 """Which texts of a game must have a read-aloud clip (docs/read-aloud.md#which-texts-get-a-clip).
 
-`voiced_parts` decides it from a definition and the approved clips. The recording tool writes that
-decision into a draft, and `clip_faults` compares a definition with it. Before the fourth grade
-every text gets a clip, except those the author keeps silent. From the fourth grade a text only
-keeps the clip it has, and the texts of a group are voiced together or not at all.
+`voiced_parts` decides it for the texts whose clip the definition names, and `clips_by_name` for the
+others, such as the title. The recording tool writes that decision into a draft, and `clip_faults`
+compares a definition with it. Before the fourth grade every text gets a clip, except those the
+author keeps silent. From the fourth grade a text only keeps the clip it has, and the texts of a
+group are voiced together or not at all.
 
 Clips are given as `approved`, the manifest's clip keys and their texts.
 """
 
 from collections.abc import Collection, Iterator, Mapping
+from functools import cache
 from string import ascii_lowercase
 from typing import Any
 
 from app_registry import app_of, registry
+from audio_bundles import bundle_of, game_ids
 from jsonio import DataError
 
 type Part = tuple[dict[str, Any], dict[str, str]]
 
-FEEDBACK = ("correctFeedback", "retryFeedback")
+_FEEDBACK = ("correctFeedback", "retryFeedback")
 # The groups that can hold the sound a child needs to answer, for each type of game.
-ANSWER_GROUPS = {
+_ANSWER_GROUPS = {
     "tap-to-choose": ("prompt", "choices"),
     "matching": ("tiles",),
     "sorting": ("cards",),
 }
 # These are one group for the whole game, its variations included.
-GAME_GROUPS = {"left": "tiles", "right": "tiles", "text": "cards", "label": "baskets"}
+_GAME_GROUPS = {"left": "tiles", "right": "tiles", "text": "cards", "label": "baskets"}
 # « Quelle phrase est bien écrite ? » shows misspelled sentences. A voice corrects the mistake,
 # which gives the answer away, so these choices never have a clip.
-SPELLING_PROMPT = "Quelle phrase est "
+_SPELLING_PROMPT = "Quelle phrase est "
 
 
 def from_fourth_grade(game: dict[str, Any]) -> bool:
@@ -67,13 +70,22 @@ def clips_by_name(game: dict[str, Any], approved: Mapping[str, str]) -> dict[str
     return texts
 
 
+@cache
+def _game_ids(app_id: str) -> frozenset[str]:
+    return frozenset(game_ids(registry().app(app_id)))
+
+
 def own_clips(game: dict[str, Any], approved: Mapping[str, str]) -> dict[str, str]:
     """The approved clips that the game's definition may name: text to key."""
     fixed = _fixed_texts(game)
+    # « game-compter-plus-title » belongs to « compter-plus », not to « compter ».
+    ids = sorted({*_game_ids(app_of(game)), game["id"]}, key=len, reverse=True)
     return {
         text: key
         for key, text in sorted(approved.items(), reverse=True)
-        if key.startswith(f"game-{game['id']}-") and key not in fixed
+        if key.startswith(f"game-{game['id']}-")
+        and key not in fixed
+        and bundle_of(key, ids) == game["id"]
     }
 
 
@@ -102,7 +114,7 @@ def spoken_parts(game: dict[str, Any], silent: Collection[str]) -> Iterator[Part
     if roles := {role: game[role] for role in (*named, "completionMessage") if game.get(role)}:
         yield game, roles
     for name, form in _question_forms(game):
-        roles = {role: form[role] for role in ("prompt", *FEEDBACK)}
+        roles = {role: form[role] for role in ("prompt", *_FEEDBACK)}
         if name in silent:
             unknown.discard(name)
         else:
@@ -113,13 +125,13 @@ def spoken_parts(game: dict[str, Any], silent: Collection[str]) -> Iterator[Part
         sides = () if "tiles" in silent else ("left", "right")
         for pairs in (game["pairs"], *game.get("pairVariations", ())):
             for pair in pairs:
-                yield pair, {role: pair[role] for role in (*sides, *FEEDBACK)}
+                yield pair, {role: pair[role] for role in (*sides, *_FEEDBACK)}
     for basket in game.get("baskets", ()):
         yield basket, {"label": basket["label"]}
     if "items" in game:
         for items in (game["items"], *game.get("itemVariations", ())):
             for item in items:
-                yield item, {role: item[role] for role in ("text", *FEEDBACK)}
+                yield item, {role: item[role] for role in ("text", *_FEEDBACK)}
     if unknown:
         raise DataError(f"{game['id']}: no form {', '.join(sorted(unknown))} to keep silent")
 
@@ -142,11 +154,22 @@ def _nameable_parts(
 
 
 def _group(role: str) -> str:
-    return "choices" if role.startswith("choice-") else GAME_GROUPS.get(role, role)
+    return "choices" if role.startswith("choice-") else _GAME_GROUPS.get(role, role)
 
 
 def _misspelled(part: dict[str, Any], role: str) -> bool:
-    return _group(role) == "choices" and part["prompt"].startswith(SPELLING_PROMPT)
+    return _group(role) == "choices" and part["prompt"].startswith(_SPELLING_PROMPT)
+
+
+def _check_needed(game: dict[str, Any], needed: Collection[str]) -> None:
+    if not (game.get("audioBased") is True and from_fourth_grade(game)):
+        raise DataError(f"{game['id']}: --voice is only for a game with audioBased, from P4")
+    groups = _ANSWER_GROUPS[game["type"]]
+    if unknown := set(needed) - set(groups):
+        raise DataError(
+            f"{game['id']}: no group {', '.join(sorted(unknown))} to voice;"
+            f" expected {' or '.join(groups)}"
+        )
 
 
 def voiced_parts(
@@ -155,11 +178,14 @@ def voiced_parts(
     silent: Collection[str] = (),
     needed: Collection[str] = (),
 ) -> list[Part]:
-    """The spoken parts, each with only the texts that must have a clip.
+    """The spoken parts, each with only the texts whose clip the definition must name.
 
     From the fourth grade a group is voiced when every text in it has an approved clip, or will have
-    one: the missing clips of the `needed` groups of an audio-based game are going to be recorded.
+    one: the missing clips of the `needed` groups of an audio-based game, such as « choices », are
+    going to be recorded.
     """
+    if needed:
+        _check_needed(game, needed)
     if not from_fourth_grade(game):
         return list(spoken_parts(game, silent))
     parts = _nameable_parts(game, approved, silent)
@@ -171,7 +197,7 @@ def voiced_parts(
     }
 
     def key(index: int, role: str) -> tuple[int, str]:
-        return (-1 if role in GAME_GROUPS else index), _group(role)
+        return (-1 if role in _GAME_GROUPS else index), _group(role)
 
     incomplete = {
         key(index, role)
@@ -197,10 +223,10 @@ def forms_without_sound(game: dict[str, Any], voiced: Collection[Part]) -> list[
     that could: « 2b (prompt or choices) ». `voiced` comes from `voiced_parts`."""
     if not game.get("audioBased"):
         return []
-    groups = ANSWER_GROUPS[game["type"]]
+    groups = _ANSWER_GROUPS[game["type"]]
     if game["type"] != "tap-to-choose":
-        heard = {_group(role) for _, roles in voiced for role in roles}
-        return [] if heard & set(groups) else [f"every board ({' or '.join(groups)})"]
+        named = {_group(role) for _, roles in voiced for role in roles}
+        return [] if named & set(groups) else [f"every board ({' or '.join(groups)})"]
     roles_of = {id(part): roles for part, roles in voiced}
     missing = []
     for name, form in _question_forms(game):

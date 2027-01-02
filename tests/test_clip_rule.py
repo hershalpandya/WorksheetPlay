@@ -171,6 +171,14 @@ class GroupRowsTest(unittest.TestCase):
 
 
 class NamedClipTest(unittest.TestCase):
+    def test_a_clip_of_a_game_with_a_longer_id_is_not_its_own(self) -> None:
+        # « les-mots » starts the ID of the bundled game « les-mots-de-meme-sens ».
+        other = {"game-les-mots-de-meme-sens-clip-a": "Bravo !"}
+        game = tap(id="les-mots")
+        self.assertEqual([], clip_rule.clip_faults(game, other, set(other)))
+        own = {"game-les-mots-clip-a": "Bravo !"}
+        self.assertEqual(1, len(clip_rule.clip_faults(game, own, set(own))))
+
     def test_a_named_clip_must_be_approved_for_its_words_and_bundled(self) -> None:
         full, approved = recorded(tap())
         key = full["questions"][0]["presentation"]["prompt"]["clip"]
