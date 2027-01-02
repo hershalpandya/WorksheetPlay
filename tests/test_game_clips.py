@@ -1,6 +1,7 @@
 """Check that draft games and their recordings stay in step."""
 
 import contextlib
+import copy
 import hashlib
 import io
 import json
@@ -13,10 +14,13 @@ from unittest.mock import patch
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
+sys.path.insert(1, str(Path(__file__).resolve().parent))
+import clip_rule  # noqa: E402
 import game_clips  # noqa: E402
 import languages  # noqa: E402
 from game_format import validate_presentation  # noqa: E402
 from jsonio import DataError  # noqa: E402
+from test_clip_rule import matching, members, recorded, sorting, tap  # noqa: E402
 
 GAMES = REPO / "app/src/petitsPas/assets/games"
 MP3_FRAME = bytes.fromhex("fff364c4") + bytes(140)
@@ -53,7 +57,7 @@ class BindTest(unittest.TestCase):
         self.assertEqual("Je pars.", texts["game-demo-story-intro"])
         self.assertEqual("Un chat.", texts["game-demo-worked-example"])
         question = draft["questions"][0]
-        for part, roles in game_clips.spoken_parts(draft, ()):
+        for part, roles in clip_rule.spoken_parts(draft, ()):
             for role, text in roles.items():
                 self.assertEqual(text, texts[part["presentation"][role]["clip"]])
         self.assertEqual({"clip"}, set(question["presentation"]["choice-2"]))
@@ -109,8 +113,8 @@ class BindTest(unittest.TestCase):
             kinds.add(bundled["type"])
             game_clips.bind(bound, approved)
             for (old, _), (new, roles) in zip(
-                game_clips.spoken_parts(bundled, ()),
-                game_clips.spoken_parts(bound, ()),
+                clip_rule.spoken_parts(bundled, ()),
+                clip_rule.spoken_parts(bound, ()),
                 strict=True,
             ):
                 with self.subTest(game=bundled["id"], roles=roles):
@@ -148,6 +152,237 @@ class BindTest(unittest.TestCase):
             self.assertNotIn("game-demo-title", left)
             self.assertIn("Bravo !", left.values())
             self.assertIn("presentation", json.loads(draft.read_text()))
+
+
+def named(definition: Any, path: str = "") -> dict[str, str]:
+    """Every clip a definition names: where to key."""
+    if isinstance(definition, list):
+        definition = {str(index): value for index, value in enumerate(definition)}
+    if not isinstance(definition, dict):
+        return {}
+    found = {path: definition["clip"]} if "clip" in definition else {}
+    for name, value in definition.items():
+        found |= named(value, f"{path}.{name}")
+    return found
+
+
+def run_bind(
+    folder: Path, draft: dict[str, Any], approved: dict[str, str], *options: str
+) -> tuple[int, str, dict[str, Any] | None, dict[str, Any]]:
+    """`bind` from the command line: status, output, the texts file and the game file after it."""
+    (folder / "manifest.json").write_text(
+        json.dumps({"clips": {key: {"text": text} for key, text in approved.items()}})
+    )
+    path, texts = folder / "game.json", folder / "texts.json"
+    path.write_text(json.dumps(draft))
+    command = ["game_clips.py", "bind", "--texts", str(texts), str(path), *options]
+    output = io.StringIO()
+    with (
+        patch.object(game_clips, "audio_dir", return_value=folder),
+        patch.object(sys, "argv", command),
+        contextlib.redirect_stdout(output),
+        contextlib.redirect_stderr(output),
+    ):
+        status = game_clips.main()
+    left = json.loads(texts.read_text()) if texts.exists() else None
+    return status, output.getvalue(), left, json.loads(path.read_text())
+
+
+class FourthGradeBindTest(unittest.TestCase):
+    def setUp(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.folder = Path(directory.name)
+
+    def test_a_new_game_records_everything_before_p4_and_nothing_from_p4(self) -> None:
+        draft = tap()
+        draft["questions"][0]["presentation"] = {"prompt": {"symbol": "language"}}
+        every_text = {"Démo", "Fais le jeu.", "Un exemple.", "Je pars.", "Je rentre.", "Bravo !"}
+        for name in "ABC":
+            every_text |= {f"Question {name} ?", f"un {name}", f"deux {name}"}
+            every_text |= {f"Oui {name}.", f"Non {name}."}
+        for year, expected in (("P1", every_text), ("P3", every_text), ("P4", set())):
+            with self.subTest(year=year):
+                status, output, left, bound = run_bind(self.folder, draft | {"year": year}, {})
+                self.assertEqual(0, status, output)
+                assert left is not None
+                self.assertEqual(expected, set(left.values()))
+                self.assertIn(f"{len(expected)} to record", output)
+                self.assertEqual(
+                    "language", bound["questions"][0]["presentation"]["prompt"]["symbol"]
+                )
+        self.assertEqual({}, left)
+        self.assertEqual(draft, bound)
+
+    def test_the_bundled_games_from_p4_stay_as_they_are(self) -> None:
+        clips = json.loads((GAMES.parent / "audio/manifest.json").read_text())["clips"]
+        approved = {key: clip["text"] for key, clip in clips.items()}
+        bundled = {path.stem for path in (GAMES.parent / "audio").glob("*.mp3")}
+        seen, silent_spellings = 0, 0
+        for path in sorted(GAMES.glob("*.json")):
+            original = json.loads(path.read_text(encoding="utf-8"))
+            if "type" not in original or not clip_rule.from_fourth_grade(original):
+                continue
+            seen += 1
+            with self.subTest(game=original["id"]):
+                bound = copy.deepcopy(original)
+                texts = game_clips.bind(bound, approved)
+                self.assertEqual({}, {k: t for k, t in texts.items() if approved.get(k) != t})
+                # The app finds this clip by its name, so its entry says nothing.
+                expected = copy.deepcopy(original)
+                by_name = {"clip": f"game-{original['id']}-worked-example"}
+                if expected.get("presentation", {}).get("workedExample") == by_name:
+                    del expected["presentation"]["workedExample"]
+                self.assertEqual(expected, bound)
+                for definition in (original, bound):
+                    self.assertEqual([], clip_rule.clip_faults(definition, approved, bundled))
+                for question in bound.get("questions", []):
+                    for form in [question, *question.get("variations", [])]:
+                        if not form["prompt"].startswith("Quelle phrase est "):
+                            continue
+                        if set(form["choices"]) <= set(approved.values()):
+                            silent_spellings += 1
+                        self.assertFalse(
+                            [r for r in form["presentation"] if r.startswith("choice-")]
+                        )
+        self.assertGreaterEqual(seen, 6)
+        # Approved recordings exist for these, and they still stay silent.
+        self.assertGreater(silent_spellings, 0)
+
+    def test_one_new_text_silences_its_whole_group_and_nothing_else(self) -> None:
+        cases = (
+            ("choices", tap, "choices", 0),
+            ("tiles", matching, "tiles", -1),
+            ("cards", sorting, "cards", -1),
+            ("baskets", sorting, "baskets", 0),
+        )
+        for case, build, group, changed in cases:
+            with self.subTest(group=case):
+                full, approved = recorded(build())
+                part, role = members(full, group)[changed]
+                kept = copy.deepcopy(full)
+                for member, name in members(kept, group):
+                    del member["presentation"][name]
+                if role.startswith("choice-"):
+                    part["choices"][int(role[-1]) - 1] = "nouveau"
+                else:
+                    part[role] = "nouveau"
+                status, output, left, bound = run_bind(self.folder, full, approved)
+                self.assertEqual(0, status, output)
+                self.assertEqual({}, left)
+                self.assertEqual(named(kept), named(bound))
+                self.assertEqual([], clip_rule.clip_faults(bound, approved, set(approved)))
+
+    def test_a_changed_text_found_by_name_records_nothing(self) -> None:
+        full, approved = recorded(tap())
+        # Older definitions also write out the worked example's clip by name.
+        full["presentation"]["workedExample"] = {"clip": "game-demo-worked-example"}
+        for field in ("title", "instructions", "workedExample", "intro"):
+            with self.subTest(text=field):
+                game = copy.deepcopy(full)
+                (game["story"] if field == "intro" else game)[field] = "Autre chose."
+                status, output, left, bound = run_bind(self.folder, game, approved)
+                self.assertEqual(0, status, output)
+                self.assertEqual({}, left)
+                self.assertEqual([], clip_rule.clip_faults(bound, approved, set(approved)))
+
+
+class AudioBasedBindTest(unittest.TestCase):
+    def setUp(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.folder = Path(directory.name)
+
+    def test_only_the_named_groups_are_recorded(self) -> None:
+        choices = {f"{n} {name}" for name in "ABC" for n in ("un", "deux")}
+        prompts = {f"Question {name} ?" for name in "ABC"}
+        cases = (
+            ("choices", tap, ("choices",), choices),
+            ("prompt", tap, ("prompt",), prompts),
+            ("both", tap, ("prompt", "choices"), prompts | choices),
+            (
+                "tiles",
+                matching,
+                ("tiles",),
+                {f"{side} {name}" for name in "AB" for side in ("gauche", "droite")},
+            ),
+            ("cards", sorting, ("cards",), {"carte A", "carte B"}),
+        )
+        # A revision: the title and one feedback text are recorded already.
+        approved = {"game-demo-title": "Démo", "game-demo-old-oui": "Oui A."}
+        for case, build, groups, expected in cases:
+            with self.subTest(case=case):
+                options = [a for group in groups for a in ("--voice", f"demo:{group}")]
+                status, output, left, bound = run_bind(
+                    self.folder, build(audioBased=True), approved, *options
+                )
+                self.assertEqual(0, status, output)
+                assert left is not None
+                self.assertEqual(expected, set(left.values()))
+                self.assertEqual(len(expected), len(left))
+                # What is named: the recordings to make and the one the definition had a use for.
+                self.assertEqual(set(left) | {"game-demo-old-oui"}, set(named(bound).values()))
+                manifest = approved | left
+                self.assertEqual([], clip_rule.clip_faults(bound, manifest, set(manifest)))
+
+    def test_voice_is_refused_where_it_has_no_place(self) -> None:
+        only = "--voice is only for a game with audioBased, from P4"
+        cases = (
+            ("unmarked", tap(), "demo:choices", only),
+            ("before P4", tap(audioBased=True) | {"year": "P3"}, "demo:choices", only),
+            ("group", tap(audioBased=True), "demo:tiles", "no group tiles to voice"),
+            ("group", matching(audioBased=True), "demo:prompt", "expected tiles"),
+            ("group", sorting(audioBased=True), "demo:baskets", "expected cards"),
+            ("game", tap(audioBased=True), "autre:choices", "--voice names no game given: autre"),
+            ("no group", tap(audioBased=True), "demo", "--voice demo: expected a game ID"),
+        )
+        for case, draft, voice, message in cases:
+            with self.subTest(case=case, voice=voice):
+                status, output, left, after = run_bind(self.folder, draft, {}, "--voice", voice)
+                self.assertEqual(1, status)
+                self.assertIn(message, output)
+                self.assertIsNone(left)
+                self.assertEqual(draft, after)
+
+    def test_a_silent_form_can_be_heard_through_its_prompt(self) -> None:
+        status, output, left, bound = run_bind(
+            self.folder,
+            tap(audioBased=True),
+            {},
+            *("--voice", "demo:prompt", "--voice", "demo:choices", "--silent", "demo:1a"),
+        )
+        self.assertEqual(0, status, output)
+        assert left is not None
+        self.assertNotIn("un A", left.values())
+        self.assertIn("un B", left.values())
+        self.assertEqual([], clip_rule.clip_faults(bound, left, set(left)))
+
+    def test_silence_that_the_check_would_refuse_is_refused(self) -> None:
+        # Two forms share their choices, as « un » and « une » often do: recording one form gives
+        # the other an approved clip for each choice, so nothing explains its silence.
+        draft = tap(audioBased=True)
+        for form in draft["questions"]:
+            form["choices"] = ["un", "une"]
+        status, output, left, after = run_bind(
+            self.folder,
+            draft,
+            {},
+            *("--voice", "demo:prompt", "--voice", "demo:choices", "--silent", "demo:1a"),
+        )
+        self.assertEqual(1, status)
+        self.assertIn("form 1a choice-1 'un': its approved clip is not named", output)
+        self.assertIsNone(left)
+        self.assertEqual(draft, after)
+
+    def test_a_text_recorded_for_one_group_is_named_wherever_it_shows(self) -> None:
+        draft = tap(audioBased=True)
+        draft["questions"][0]["correctFeedback"] = draft["questions"][0]["choices"][0]
+        status, output, left, bound = run_bind(self.folder, draft, {}, "--voice", "demo:choices")
+        self.assertEqual(0, status, output)
+        assert left is not None
+        entries = bound["questions"][0]["presentation"]
+        self.assertEqual(entries["choice-1"], entries["correctFeedback"])
+        self.assertEqual([], clip_rule.clip_faults(bound, left, set(left)))
 
 
 class TakesTest(unittest.TestCase):

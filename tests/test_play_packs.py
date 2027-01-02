@@ -17,7 +17,7 @@ sys.path.insert(1, str(Path(__file__).resolve().parent))
 
 import play_packs
 from app_registry import registry
-from audio_bundles import approved_clips
+from audio_bundles import SHARED, approved_clips, bundle_of, game_ids
 from play_packs import PackError, built_in_games, check, manifest_elements, plan, split
 from test_audio_bundles import TempApp, write_manifest
 
@@ -188,6 +188,22 @@ class PlanTest(PackTestCase):
         self.assertEqual(layout.packs["nouveau-jeu"], "game_nouveau_jeu")
         self.assertEqual(layout.places["game-nouveau-jeu-retry-1"], "game_nouveau_jeu")
 
+    def test_a_game_without_clips_or_with_only_its_title_gets_no_pack(self) -> None:
+        add_games(self.app, {"sans-clip": "p1", "titre-seul": "p1"})
+        write_manifest(self.app, {**CLIPS, "game-titre-seul-title": b"titre seul title"})
+        layout = plan(self.app)
+        self.assertEqual(dict(layout.packs), PACKS)
+        self.assertNotIn("sans-clip", layout.packs)
+        self.assertNotIn("titre-seul", layout.packs)
+        self.assertEqual(layout.places["game-titre-seul-title"], "base")
+        self.assertIn("game-titre-seul-title", layout.clips_in("base"))
+
+    def test_a_built_in_game_without_clips_is_accepted(self) -> None:
+        add_games(self.app, {"sans-clip": "p3"})
+        configure(self.app, [*BUILT_IN, "sans-clip"])
+        self.assertEqual(built_in_games(self.app), frozenset([*BUILT_IN, "sans-clip"]))
+        self.assertEqual(dict(plan(self.app).packs), PACKS)
+
     def test_no_config(self) -> None:
         (self.app.folder / "play-packs.json").unlink()
         with self.assertRaisesRegex(PackError, "no Google Play version"):
@@ -279,6 +295,38 @@ class SplitTest(PackTestCase):
             for game, pack in PACKS.items()
         }
         self.assertEqual(index, {"games": sizes})
+
+    def finished_members(self) -> dict[str, bytes]:
+        """The members of the app bundle that split's output makes, with bundle_members' manifests."""
+        manifests = bundle_members()
+        members = {f"base/assets/{name}": data for name, data in files(self.base).items()}
+        members["base/manifest/AndroidManifest.xml"] = manifests[
+            "base/manifest/AndroidManifest.xml"
+        ]
+        for folder in self.packs.iterdir():
+            for name, data in files(folder / "src/main/assets").items():
+                members[f"{folder.name}/assets/{name}"] = data
+            members[f"{folder.name}/manifest/AndroidManifest.xml"] = manifests[
+                f"{folder.name}/manifest/AndroidManifest.xml"
+            ]
+        return members
+
+    def test_a_game_without_a_pack_gets_no_folder(self) -> None:
+        add_games(self.app, {"sans-clip": "p1", "titre-seul": "p1"})
+        write_manifest(self.app, {**CLIPS, "game-titre-seul-title": b"titre seul title"})
+        (self.staged / "audio/game-titre-seul-title.mp3").write_bytes(b"titre seul title")
+
+        split(self.app, self.staged, self.base, self.packs)
+
+        self.assertEqual(sorted(p.name for p in self.packs.iterdir()), sorted(PACKS.values()))
+        index = json.loads(files(self.base)["audio/packs.json"])
+        self.assertEqual(set(index["games"]), set(PACKS))
+        self.assertIn("audio/game-titre-seul-title.mp3", files(self.base))
+        path = self.temporary / "app.aab"
+        with zipfile.ZipFile(path, "w") as archive:
+            for name, data in self.finished_members().items():
+                archive.writestr(name, data)
+        self.assertIn("in 3 packs", check(self.app, path, 7))
 
     def test_refuses_a_missing_clip(self) -> None:
         (self.staged / "audio/game-ecrire-retry-1.mp3").unlink()
@@ -416,7 +464,16 @@ class CheckoutTest(unittest.TestCase):
         catalogue = json.loads((games / "catalogue.json").read_text(encoding="utf-8"))["games"]
         ids = {json.loads((games / n).read_text(encoding="utf-8"))["id"] for n in catalogue}
         built_in = built_in_games(app)
-        self.assertEqual(ids - built_in - set(layout.packs), set())
+        all_ids = game_ids(app)
+        recorded = set()
+        for clip in approved_clips(app):
+            game = bundle_of(clip, all_ids)
+            if game != SHARED and clip != f"game-{game}-title":
+                recorded.add(game)
+        self.assertEqual(
+            (ids - built_in) & set(layout.packs),
+            (ids - built_in) & recorded,
+        )
         self.assertEqual(built_in & set(layout.packs), set())
 
 

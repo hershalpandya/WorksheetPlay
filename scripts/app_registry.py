@@ -80,6 +80,11 @@ class AppProfile:
         return self.locale[:2]
 
     @property
+    def upper_grades(self) -> tuple[str, ...]:
+        """The grades from the fourth one on, as GameScreens.java counts them."""
+        return self.grades[3:]
+
+    @property
     def flavor(self) -> str:
         """The Android product flavor: the app ID in camelCase (petits-pas -> petitsPas)."""
         first, *rest = self.id.split("-")

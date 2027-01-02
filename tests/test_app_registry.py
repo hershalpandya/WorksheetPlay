@@ -54,6 +54,13 @@ class AppRegistryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unknown app"):
             apps.app("missing")
 
+    def test_upper_grades_start_at_each_apps_fourth_grade(self) -> None:
+        apps = registry()
+        self.assertEqual(apps.app("petits-pas").upper_grades, ("P4", "P5", "P6"))
+        self.assertEqual(
+            apps.app("proef-app").upper_grades, ("Leerjaar 4", "Leerjaar 5", "Leerjaar 6")
+        )
+
     def test_invalid_profiles_and_routes_fail_before_generation(self) -> None:
         original = json.loads(REGISTRY.read_text(encoding="utf-8"))
         for invalid in ("duplicate_package", "locale", "duplicate_grade", "route", "unknown_app"):

@@ -36,6 +36,61 @@ or a `429` reports daily RPD/TPD exhaustion. Any Paid call requires `--max-budge
 wizard (`scripts/setup-gemini-keys.sh`) and Windows commands, and
 [Gemini cost conservation](gemini-cost-research.md) for the pricing and tier process.
 
+## Which texts get a clip
+
+**P1 to P3:** every text, except the choices and tiles that item A10 of the
+[pre-publication checklist](pre-publication-checklist.md) lets stay silent.
+
+**From the fourth grade (P4):** a new game gets no clips, for any of its text. The exception is an
+[audio-based game](../GLOSSARY.md#games-and-content), confirmed by the parent in the brief and marked
+with [`"audioBased": true`](game-mechanics.md#portable-game-definitions). It gets only the groups the
+child must hear: `game_clips.py bind --voice <game-id>:<prompt|choices|tiles|cards>`. Every form needs
+at least one complete voiced group of those; basket labels and feedback do not count.
+
+A new revision keeps the clips whose text did not change. New text gets none, unless an approved clip
+of the same game already says it exactly.
+
+These groups are voiced together or not at all, so a missing 🔊 never hints at the answer:
+
+- the choices of one form;
+- all tiles of a matching game, over all its variations;
+- all cards of a sorting game, over all its variations;
+- the basket labels of a sorting game.
+
+So changing one text of a group to one without a clip silences the whole group.
+
+Questions starting « Quelle phrase est » never voice their choices. Before P4, name those forms with
+`--silent`; from P4, `bind` leaves their choices out itself. For any other form, `bind` refuses
+`--silent` from P4 when every choice has an approved clip, because the check below would fail.
+
+From P4, the checks decide a group like this:
+
+| Clips named in the group                       | Result |
+| ---------------------------------------------- | ------ |
+| Some texts named, some not                     | Fails  |
+| None, and a text has no approved clip          | Passes |
+| None, and every text has an approved clip      | Fails  |
+| A text on its own, its approved clip not named | Fails  |
+
+A named clip also fails when it is not approved, says another text or is not bundled. An approved
+clip found by name that says its text fails too when it is not bundled.
+
+**Moving a game:** from P3 to P4, it keeps its clips; run `bind`. From P4 to P3, it must meet the P3
+rule.
+
+**What the checks cannot prove:**
+
+- The app finds the clips of the title, instructions and story lines by name, as it does the worked
+  example's unless the definition names its clip. A changed text and a wrongly changed or deleted
+  manifest entry therefore look the same: the text is silent and the check passes.
+- Any clip whose manifest entry was deleted together with its reference passes the same way, unless
+  that leaves an audio-based game without a voiced group it needs.
+- Whether silence on purpose is justified. The reviewer of item A10 compares with the previous
+  revision, and the pull request lists the silent texts.
+
+[`scripts/clip_rule.py`](../scripts/clip_rule.py) decides; `game_clips.py bind` and
+`tests/test_game_assets.py` use it.
+
 ## Generate and approve
 
 Set `app` to the registered app ID for the recording, such as `petits-pas`. Use the same ID
@@ -381,14 +436,13 @@ Use a symbol from the app's set (`game`, `mathematics`, `language`, `finish` or 
 where it helps the child recognise the task or understand its state. For clips, use lowercase
 hyphenated keys prefixed with `game-<id>-`, such as `game-<id>-prompt-1`. Keep each clip tied to
 the precise displayed text. `python3 scripts/game_clips.py bind --texts "$texts" game.json` writes
-the entries for every form and lists the texts still to record. A 🔊 appears only when the bundled manifest and MP3 match that text.
+the entries that [Which texts get a clip](#which-texts-get-a-clip) calls for and lists the texts still
+to record. A 🔊 appears only when the bundled manifest and MP3 match that text.
 Recheck any `choice-N` entries if the choice order changes.
 
 The worksheet format allows drafts without recordings. For an agent-led game run, follow the
-[create-game skill](../.agents/skills/create-game/SKILL.md) for required coverage and independent
-review. Item A10 of the
-[pre-publication checklist](pre-publication-checklist.md) says which choices and tiles may stay
-silent. After clip approval, bundle the MP3 and manifest entry
+[create-game skill](../.agents/skills/create-game/SKILL.md) for independent review, and
+[Which texts get a clip](#which-texts-get-a-clip) for the required coverage. After clip approval, bundle the MP3 and manifest entry
 using [Generate and approve](#generate-and-approve), then rebuild the preview. Approved worksheet
 feedback clips take precedence when automatic audio is enabled. Prompts, choices and completion audio
 play on tap. On narrow matching boards the 🔊 sits below its tile to leave room for the word.

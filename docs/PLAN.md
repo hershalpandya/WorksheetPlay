@@ -10,7 +10,7 @@ In the order they must happen.
 
 ### Slice 1: No read-aloud clips for new games from P4
 
-- **Status:** designed
+- **Status:** in progress (#385)
 - **Request:** [#364](https://github.com/hershalpandya/WorksheetPlay/issues/364)
 - **Delivers:** the `create-game` skill, its docs and the checks that expect clips let a new P4, P5
   or P6 game ship without recordings. This covers all its text: title, instructions, questions,

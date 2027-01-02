@@ -148,6 +148,25 @@ public final class GameDefinitionCatalogueTest {
     assertRejected(sorting);
   }
 
+  @Test
+  public void ignoresTheAudioBasedMark() throws Exception {
+    String fourthGrade = AppProfile.GRADES.get(3);
+    GameDefinition plain = load(validGameJson("heard", 1).put("year", fourthGrade));
+    GameDefinition marked =
+        load(validGameJson("heard", 1).put("year", fourthGrade).put("audioBased", true));
+
+    assertEquals(plain.type, marked.type);
+    assertEquals(plain.year, marked.year);
+    assertEquals(plain.instructions, marked.instructions);
+    assertEquals(plain.completionMessage, marked.completionMessage);
+    GameRound plainRound = new GameRound(plain);
+    GameRound markedRound = new GameRound(marked);
+    assertEquals(plainRound.questionCount(), markedRound.questionCount());
+    assertEquals(plainRound.question().prompt, markedRound.question().prompt);
+    assertEquals(plainRound.question().choices, markedRound.question().choices);
+    assertEquals(plainRound.question().answer, markedRound.question().answer);
+  }
+
   private void assertRejected(JSONObject game) {
     assertThrows(JSONException.class, () -> load(game));
   }

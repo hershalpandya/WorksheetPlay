@@ -167,6 +167,7 @@ def validate_game(
                 "items",
                 "itemVariations",
                 "story",
+                "audioBased",
             }
             if version == 2
             else set()
@@ -188,6 +189,11 @@ def validate_game(
     if game["year"] not in grades:
         raise GameError(
             f"{source}: unsupported year {game['year']!r}; expected one of {', '.join(grades)}"
+        )
+    upper = vocabulary.app.upper_grades
+    if "audioBased" in game and (game["audioBased"] is not True or game["year"] not in upper):
+        raise GameError(
+            f"{source}.audioBased: expected only true, in schemaVersion 2, for {', '.join(upper)}"
         )
     validate_content: Callable[[Any, object, str | None], None]
     required: tuple[str, ...]

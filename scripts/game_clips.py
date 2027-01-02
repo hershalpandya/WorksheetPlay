@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Keep the recordings of draft games in step with their texts, for a create-game run.
 
-`bind` gives every displayed text of a game its clip key and lists the ones still to record.
+`bind` gives each text of a game that must have a clip (`clip_rule.py`) its key and lists the ones
+still to record.
 `doubts` compares both hearings of a review folder with the texts, so that a reviewer reads only
 the clips that need judgment. `pick` gathers the best take of each clip from several folders.
 """
@@ -12,15 +13,24 @@ import json
 import re
 import shutil
 import sys
-from collections.abc import Collection, Iterable, Iterator
+from collections.abc import Collection, Iterable
 from dataclasses import dataclass
 from pathlib import Path
-from string import ascii_lowercase
 from typing import Any
 
 import languages
 from app_registry import default_app_id
 from audio_clip import mp3_seconds, too_long
+from clip_rule import (
+    ANSWER_GROUPS,
+    clip_faults,
+    clip_of,
+    clips_by_name,
+    forms_without_sound,
+    from_fourth_grade,
+    own_clips,
+    voiced_parts,
+)
 from jsonio import DataError, read_json
 from language_packs import SpeechLanguage
 from read_aloud import (
@@ -31,97 +41,58 @@ from read_aloud import (
     save_review,
 )
 
-FEEDBACK = ("correctFeedback", "retryFeedback")
 HEARINGS = ("transcripts.json", "language-check.json")
 
 
-def _names_worked_example(game: dict[str, Any]) -> bool:
-    """Whether the definition names its own clip for the worked example, as older games do."""
-    by_name = f"game-{game['id']}-worked-example"
-    entry = (game.get("presentation") or {}).get("workedExample") or {}
-    return bool(entry.get("clip", by_name) != by_name)
-
-
-def fixed_texts(game: dict[str, Any]) -> dict[str, str]:
-    """The texts whose clips the app finds by name, without an entry in the definition."""
-    story = game.get("story") or {}
-    named = _names_worked_example(game)
-    texts = {
-        "title": game["title"],
-        "instructions": game["instructions"],
-        "worked-example": None if named else game["workedExample"],
-        "story-intro": story.get("intro"),
-        "story-ending": story.get("ending"),
-    }
-    return {f"game-{game['id']}-{name}": text for name, text in texts.items() if text}
-
-
-def spoken_parts(
-    game: dict[str, Any], silent: Collection[str]
-) -> Iterator[tuple[dict[str, Any], dict[str, str]]]:
-    """Each part of a definition that carries a `presentation`, with the text of each role.
-
-    `silent` names the forms whose choices stay without a recording, such as « 3b », or « tiles »
-    for the tiles of a matching game (item A10 of the pre-publication checklist).
-    """
-    unknown = set(silent)
-    named = ("workedExample",) if _names_worked_example(game) else ()
-    if roles := {role: game[role] for role in (*named, "completionMessage") if game.get(role)}:
-        yield game, roles
-    for number, question in enumerate(game.get("questions", ()), 1):
-        for letter, form in zip(
-            ascii_lowercase, [question, *question.get("variations", ())], strict=False
-        ):
-            roles = {role: form[role] for role in ("prompt", *FEEDBACK)}
-            if f"{number}{letter}" in silent:
-                unknown.discard(f"{number}{letter}")
-            else:
-                roles |= {f"choice-{n}": text for n, text in enumerate(form["choices"], 1)}
-            yield form, roles
-    if "pairs" in game:
-        unknown.discard("tiles")
-        sides = () if "tiles" in silent else ("left", "right")
-        for pairs in (game["pairs"], *game.get("pairVariations", ())):
-            for pair in pairs:
-                yield pair, {role: pair[role] for role in (*sides, *FEEDBACK)}
-    for basket in game.get("baskets", ()):
-        yield basket, {"label": basket["label"]}
-    if "items" in game:
-        for items in (game["items"], *game.get("itemVariations", ())):
-            for item in items:
-                yield item, {role: item[role] for role in ("text", *FEEDBACK)}
-    if unknown:
-        raise DataError(f"{game['id']}: no form {', '.join(sorted(unknown))} to keep silent")
-
-
 def bind(
-    game: dict[str, Any], approved: dict[str, str], silent: Collection[str] = ()
+    game: dict[str, Any],
+    approved: dict[str, str],
+    silent: Collection[str] = (),
+    needed: Collection[str] = (),
 ) -> dict[str, str]:
-    """Bind every displayed text of `game` to a clip key, in place; returns key to text.
+    """Bind the texts of `game` that must have a clip to a key, in place; returns key to text.
 
-    A text the game already has an approved clip for keeps that clip. Symbols stay.
+    A text the game already has an approved clip for keeps that clip. Symbols stay. `needed` names
+    the groups of an audio-based game that the child must hear, such as « choices ».
     """
-    prefix = f"game-{game['id']}-"
-    texts = fixed_texts(game)
-    own = {
-        text: key
-        for key, text in sorted(approved.items(), reverse=True)
-        if key.startswith(prefix) and key not in texts
-    }
-    for part, roles in spoken_parts(game, silent):
+    if needed:
+        if not (game.get("audioBased") is True and from_fourth_grade(game)):
+            raise DataError(f"{game['id']}: --voice is only for a game with audioBased, from P4")
+        groups = ANSWER_GROUPS[game["type"]]
+        if unknown := set(needed) - set(groups):
+            raise DataError(
+                f"{game['id']}: no group {', '.join(sorted(unknown))} to voice;"
+                f" expected {' or '.join(groups)}"
+            )
+    voiced = voiced_parts(game, approved, silent, needed)
+    if missing := forms_without_sound(game, voiced):
+        raise DataError(
+            f"{game['id']}: an audio-based game needs a complete voiced group, named with --voice,"
+            f" in {', '.join(missing)}"
+        )
+    texts = clips_by_name(game, approved)
+    own = own_clips(game, approved)
+    for part, roles in voiced:
         entries = {
             role: {name: value for name, value in entry.items() if name != "clip"}
             for role, entry in (part.get("presentation") or {}).items()
         }
         for role, text in roles.items():
             digest = hashlib.sha256(text.encode()).hexdigest()[:10]
-            bound = ((part.get("presentation") or {}).get(role) or {}).get("clip", "")
-            key = bound if approved.get(bound) == text else own.get(text, f"{prefix}clip-{digest}")
+            bound = clip_of(part, role) or ""
+            key = (
+                bound
+                if approved.get(bound) == text
+                else own.get(text, f"game-{game['id']}-clip-{digest}")
+            )
             texts[key] = text
             entries.setdefault(role, {})["clip"] = key
         part["presentation"] = {role: entry for role, entry in entries.items() if entry}
         if not part["presentation"]:
             del part["presentation"]
+    recorded = approved | texts
+    if from_fourth_grade(game) and (faults := clip_faults(game, recorded, recorded)):
+        raise DataError(f"{game['id']}: the catalogue check would refuse this: {'; '.join(faults)}")
     return texts
 
 
@@ -242,20 +213,35 @@ def pick(
     return chosen
 
 
-def bind_files(paths: Iterable[Path], app_id: str, silent: Iterable[str], output: Path) -> None:
+def _by_game(option: str, entries: Iterable[str], games: Collection[str]) -> dict[str, set[str]]:
+    """The « game-id:name » values of a command line option, as names per game."""
+    found: dict[str, set[str]] = {}
+    for entry in entries:
+        game_id, _, name = entry.partition(":")
+        if not name:
+            raise DataError(f"{option} {entry}: expected a game ID, a colon and a name")
+        found.setdefault(game_id, set()).add(name)
+    if unknown := found.keys() - set(games):
+        raise DataError(f"{option} names no game given: {', '.join(sorted(unknown))}")
+    return found
+
+
+def bind_files(
+    paths: Iterable[Path],
+    app_id: str,
+    silent: Iterable[str],
+    output: Path,
+    needed: Iterable[str] = (),
+) -> None:
     """Bind the clips of each game file and save the texts still to record."""
     clips = read_json(audio_dir(app_id) / "manifest.json")["clips"]
     approved = {key: clip["text"] for key, clip in clips.items()}
-    quiet: dict[str, set[str]] = {}
-    for entry in silent:
-        game_id, _, form = entry.partition(":")
-        quiet.setdefault(game_id, set()).add(form)
     games = {path: read_json(path) for path in paths}
-    if unknown := quiet.keys() - {game["id"] for game in games.values()}:
-        raise DataError(f"--silent names no game given: {', '.join(sorted(unknown))}")
+    ids = {game["id"] for game in games.values()}
+    quiet, heard = _by_game("--silent", silent, ids), _by_game("--voice", needed, ids)
     texts: dict[str, str] = {}
     for game in games.values():
-        texts |= bind(game, approved, quiet.get(game["id"], ()))
+        texts |= bind(game, approved, quiet.get(game["id"], ()), heard.get(game["id"], ()))
     for path, game in games.items():
         path.write_text(json.dumps(game, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     todo = {key: text for key, text in texts.items() if approved.get(key) != text}
@@ -277,6 +263,13 @@ def main() -> int:
         metavar="GAME:FORM",
         help="leave the choices of a form (game-id:3b) or a game's tiles (game-id:tiles) silent",
     )
+    binding.add_argument(
+        "--voice",
+        action="append",
+        default=[],
+        metavar="GAME:GROUP",
+        help="from P4, record a group an audio-based game needs: prompt, choices, tiles or cards",
+    )
     doubting = commands.add_parser("doubts", help="list the clips whose hearings need judgment")
     doubting.add_argument("review", type=Path, help="a transcribed and language-checked folder")
     doubting.add_argument("--texts", type=Path, help="JSON to write: the listed clips, to retake")
@@ -295,7 +288,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.command == "bind":
-            bind_files(args.games, args.app, args.silent, args.texts)
+            bind_files(args.games, args.app, args.silent, args.texts, args.voice)
             return 0
         language = languages.speech_for_app(args.app)
         if args.command == "doubts":
