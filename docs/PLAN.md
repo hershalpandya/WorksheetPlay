@@ -19,11 +19,11 @@ In the order they must happen.
   something to answer, such as telling sounds apart. It gets only the clips needed to answer. The
   parent confirms the exception when the game's brief is settled, and the game definition records it
   (`"audioBased": true`), so a reviewer approves it with the rest of the game.
-- **Existing games from P4:** a new revision keeps the clips it has, and its new text gets none. One
-  refinement keeps a missing 🔊 from hinting at the answer: the choices of one form of a question
-  have clips together or not at all. So when a revision changes one choice, the other choices of that
-  form lose their 🔊 too. The same goes for all the tiles of a matching game and all the cards of a
-  sorting game. Every other unchanged text keeps its clip.
+- **Existing games from P4:** a new revision keeps the clips it has, and its new text gets none. The
+  parent decided on 2 January 2027 that a question's choices go silent together: when a revision
+  changes one choice of a form, the other choices of that form lose their 🔊 too, so a missing 🔊
+  never hints at the answer. The same goes for all the tiles of a matching game and all the cards of
+  a sorting game. Every other unchanged text keeps its clip.
 - **Checks:** P1 to P3 keep today's checks. From P4, the checks still fail on a clip that is named but
   not approved or not bundled, and on an unchanged text that lost its clip without that reason.
 - **Not included:** removing clips from games that already have them, changing P1 to P3, creating or
