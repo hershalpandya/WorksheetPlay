@@ -37,7 +37,23 @@ final class PackAudio implements GameAudio {
   /** Game IDs, the last played first. No child, date or time is kept with them. */
   private static final String PLAYED = "playedGames";
 
-  private record Pack(String name, long bytes) {}
+  private static final class Pack {
+    private final String name;
+    private final long bytes;
+
+    Pack(String name, long bytes) {
+      this.name = name;
+      this.bytes = bytes;
+    }
+
+    String name() {
+      return name;
+    }
+
+    long bytes() {
+      return bytes;
+    }
+  }
 
   private final InAppAudio inApp;
   private final PackStore store;

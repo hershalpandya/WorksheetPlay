@@ -2,6 +2,8 @@
 
 import io
 import json
+import re
+import struct
 import sys
 import tempfile
 import unittest
@@ -115,6 +117,29 @@ def node(name: str, attributes: dict[str, str] | None = None, *children: bytes) 
     for child in children:
         element += field(5, child)
     return field(1, element)
+
+
+RECORD_TAG = "Lcom/android/tools/r8/RecordTag;"
+
+
+def dex(name: str, superclass: str) -> bytes:
+    """The parts of a .dex file that say what its one class extends."""
+    strings = [bytes([len(text)]) + text.encode() + b"\0" for text in (name, superclass)]
+    ids, types, classes = 0x70, 0x78, 0x80
+    data = classes + 32
+    header = bytearray(0x70)
+    struct.pack_into("<2I", header, 0x38, 2, ids)
+    struct.pack_into("<2I", header, 0x40, 2, types)
+    struct.pack_into("<2I", header, 0x60, 1, classes)
+    return b"".join(
+        [
+            header,
+            struct.pack("<2I", data, data + len(strings[0])),
+            struct.pack("<2I", 0, 1),
+            struct.pack("<8I", 0, 1, 1, 0, 0, 0, 0, 0),
+            *strings,
+        ]
+    )
 
 
 def bundle_members() -> dict[str, bytes]:
@@ -291,6 +316,32 @@ class CheckTest(PackTestCase):
             list(manifest_elements(manifest)),
             [("manifest", {"package": "p" * 200}), ("a", {}), ("b", {}), ("c", {})],
         )
+
+    def test_a_java_record(self) -> None:
+        members = bundle_members()
+        # D8 can leave its stand-in class behind unused, which is harmless.
+        members["base/dex/classes.dex"] = dex(RECORD_TAG, "Ljava/lang/Object;")
+        check(self.app, self.bundle(members), 7)
+        for record in ("Ljava/lang/Record;", RECORD_TAG):
+            with self.subTest(record=record):
+                members["base/dex/classes2.dex"] = dex("Lapp/Palette;", record)
+                self.refuses(members, "classes2.dex has a Java record")
+        members["base/dex/classes2.dex"] = b"dex"
+        self.refuses(members, "classes2.dex is not a readable .dex file")
+
+    def test_the_app_declares_no_java_record(self) -> None:
+        sources = Path(__file__).resolve().parents[1] / "app/src"
+        found = [
+            str(path.relative_to(sources))
+            for path in sources.rglob("*.java")
+            if not path.relative_to(sources).parts[0].startswith("test")
+            and re.search(
+                r"^(?!\s*(?://|\*|/\*)).*\brecord\s+[A-Z]\w*\s*[(<]",
+                path.read_text("utf-8"),
+                re.MULTILINE,
+            )
+        ]
+        self.assertEqual(found, [], "Write a final class; see RECORD_CLASSES in play_packs.py")
 
     def test_a_clip_in_two_places(self) -> None:
         members = bundle_members()

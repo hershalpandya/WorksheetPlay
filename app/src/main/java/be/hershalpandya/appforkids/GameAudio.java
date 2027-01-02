@@ -3,6 +3,7 @@ package be.hershalpandya.appforkids;
 import android.app.Activity;
 import android.content.res.AssetFileDescriptor;
 import java.io.IOException;
+import java.util.Objects;
 
 /**
  * Where the recordings are: all inside the app ({@link InAppAudio}), or partly in the games'
@@ -26,8 +27,36 @@ interface GameAudio {
   }
 
   /** {@code percent} is how far a download got. */
-  record Status(State state, int percent) {
+  static final class Status {
     static final Status READY = new Status(State.READY, 100);
+
+    private final State state;
+    private final int percent;
+
+    Status(State state, int percent) {
+      this.state = state;
+      this.percent = percent;
+    }
+
+    State state() {
+      return state;
+    }
+
+    int percent() {
+      return percent;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+      return other instanceof Status that
+          && Objects.equals(state, that.state)
+          && percent == that.percent;
+    }
+
+    @Override
+    public int hashCode() {
+      return Objects.hash(state, percent);
+    }
 
     static Status of(State state) {
       return new Status(state, 0);

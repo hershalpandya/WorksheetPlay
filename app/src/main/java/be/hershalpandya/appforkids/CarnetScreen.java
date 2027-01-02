@@ -22,8 +22,35 @@ final class CarnetScreen {
   private final Views views;
   private final Look.Palette c = Look.COLORS;
 
-  private record Entry(
-      GameDefinition game, LocalData.Result result, long latestTimestamp, int catalogueIndex) {}
+  private static final class Entry {
+    private final GameDefinition game;
+    private final LocalData.Result result;
+    private final long latestTimestamp;
+    private final int catalogueIndex;
+
+    Entry(GameDefinition game, LocalData.Result result, long latestTimestamp, int catalogueIndex) {
+      this.game = game;
+      this.result = result;
+      this.latestTimestamp = latestTimestamp;
+      this.catalogueIndex = catalogueIndex;
+    }
+
+    GameDefinition game() {
+      return game;
+    }
+
+    LocalData.Result result() {
+      return result;
+    }
+
+    long latestTimestamp() {
+      return latestTimestamp;
+    }
+
+    int catalogueIndex() {
+      return catalogueIndex;
+    }
+  }
 
   CarnetScreen(Context context, ScreenHost host, Views views) {
     this.context = context;

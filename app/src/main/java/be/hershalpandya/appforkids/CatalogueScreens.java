@@ -597,7 +597,29 @@ final class CatalogueScreens {
   }
 
   /** One button on a filter choice screen: its words, its clip and its symbol. */
-  private record FilterChoice(String label, String clip, int symbol) {}
+  private static final class FilterChoice {
+    private final String label;
+    private final String clip;
+    private final int symbol;
+
+    FilterChoice(String label, String clip, int symbol) {
+      this.label = label;
+      this.clip = clip;
+      this.symbol = symbol;
+    }
+
+    String label() {
+      return label;
+    }
+
+    String clip() {
+      return clip;
+    }
+
+    int symbol() {
+      return symbol;
+    }
+  }
 
   private void filterChoices(
       LinearLayout content, Facet facet, FilterChoice all, Function<Option, Integer> symbol) {
@@ -652,7 +674,23 @@ final class CatalogueScreens {
   }
 
   /** Where a game card's title button goes, and where its labels and result go. */
-  private record GameCard(LinearLayout top, LinearLayout details) {}
+  private static final class GameCard {
+    private final LinearLayout top;
+    private final LinearLayout details;
+
+    GameCard(LinearLayout top, LinearLayout details) {
+      this.top = top;
+      this.details = details;
+    }
+
+    LinearLayout top() {
+      return top;
+    }
+
+    LinearLayout details() {
+      return details;
+    }
+  }
 
   /** Game cards, two to a row on a wide screen at normal text, else one. */
   private final class Grid {

@@ -877,5 +877,21 @@ public final class MainActivity extends Activity implements ScreenHost {
   }
 
   /** A drawn page: its column, and its header, null where the app's name is not shown. */
-  private record Page(LinearLayout content, PageHeader header) {}
+  private static final class Page {
+    private final LinearLayout content;
+    private final PageHeader header;
+
+    Page(LinearLayout content, PageHeader header) {
+      this.content = content;
+      this.header = header;
+    }
+
+    LinearLayout content() {
+      return content;
+    }
+
+    PageHeader header() {
+      return header;
+    }
+  }
 }

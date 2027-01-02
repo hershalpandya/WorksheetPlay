@@ -130,25 +130,136 @@ final class Look {
    * The look's colours. {@code onPage} is for words drawn straight on the backdrop; everything else
    * sits on {@code surface} or {@code task}.
    */
-  record Palette(
-      int page,
-      int surface,
-      int task,
-      int ink,
-      int onPage,
-      int primary,
-      int onPrimary,
-      int primaryDepth,
-      int edge,
-      int waiting,
-      int good,
-      int goodDepth,
-      int goodSoft,
-      int goodInk,
-      int selection,
-      int mathematics,
-      int language,
-      int brand) {
+  static final class Palette {
+    private final int page;
+    private final int surface;
+    private final int task;
+    private final int ink;
+    private final int onPage;
+    private final int primary;
+    private final int onPrimary;
+    private final int primaryDepth;
+    private final int edge;
+    private final int waiting;
+    private final int good;
+    private final int goodDepth;
+    private final int goodSoft;
+    private final int goodInk;
+    private final int selection;
+    private final int mathematics;
+    private final int language;
+    private final int brand;
+
+    Palette(
+        int page,
+        int surface,
+        int task,
+        int ink,
+        int onPage,
+        int primary,
+        int onPrimary,
+        int primaryDepth,
+        int edge,
+        int waiting,
+        int good,
+        int goodDepth,
+        int goodSoft,
+        int goodInk,
+        int selection,
+        int mathematics,
+        int language,
+        int brand) {
+      this.page = page;
+      this.surface = surface;
+      this.task = task;
+      this.ink = ink;
+      this.onPage = onPage;
+      this.primary = primary;
+      this.onPrimary = onPrimary;
+      this.primaryDepth = primaryDepth;
+      this.edge = edge;
+      this.waiting = waiting;
+      this.good = good;
+      this.goodDepth = goodDepth;
+      this.goodSoft = goodSoft;
+      this.goodInk = goodInk;
+      this.selection = selection;
+      this.mathematics = mathematics;
+      this.language = language;
+      this.brand = brand;
+    }
+
+    int page() {
+      return page;
+    }
+
+    int surface() {
+      return surface;
+    }
+
+    int task() {
+      return task;
+    }
+
+    int ink() {
+      return ink;
+    }
+
+    int onPage() {
+      return onPage;
+    }
+
+    int primary() {
+      return primary;
+    }
+
+    int onPrimary() {
+      return onPrimary;
+    }
+
+    int primaryDepth() {
+      return primaryDepth;
+    }
+
+    int edge() {
+      return edge;
+    }
+
+    int waiting() {
+      return waiting;
+    }
+
+    int good() {
+      return good;
+    }
+
+    int goodDepth() {
+      return goodDepth;
+    }
+
+    int goodSoft() {
+      return goodSoft;
+    }
+
+    int goodInk() {
+      return goodInk;
+    }
+
+    int selection() {
+      return selection;
+    }
+
+    int mathematics() {
+      return mathematics;
+    }
+
+    int language() {
+      return language;
+    }
+
+    int brand() {
+      return brand;
+    }
 
     /** A subject's colour, behind white words and its game pictures. */
     int subject(String subject) {

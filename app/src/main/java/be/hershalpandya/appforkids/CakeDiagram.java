@@ -8,9 +8,37 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-record CakeDiagram(String shape, int parts, int highlighted, String description) {
+final class CakeDiagram {
   private static final Set<String> SHAPES = Set.of("round", "square");
   private static final Set<Integer> PART_COUNTS = Set.of(2, 4, 8);
+
+  private final String shape;
+  private final int parts;
+  private final int highlighted;
+  private final String description;
+
+  CakeDiagram(String shape, int parts, int highlighted, String description) {
+    this.shape = shape;
+    this.parts = parts;
+    this.highlighted = highlighted;
+    this.description = description;
+  }
+
+  String shape() {
+    return shape;
+  }
+
+  int parts() {
+    return parts;
+  }
+
+  int highlighted() {
+    return highlighted;
+  }
+
+  String description() {
+    return description;
+  }
 
   static List<CakeDiagram> load(JSONObject question, boolean supportsDiagrams)
       throws JSONException {

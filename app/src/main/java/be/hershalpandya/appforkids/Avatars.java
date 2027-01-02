@@ -14,7 +14,35 @@ final class Avatars {
    * and {@link Look.Palette#surface()}) and soft tint background (≥4.5:1 for {@link
    * Look.Palette#ink()}).
    */
-  record Avatar(String id, int labelRes, int accentColor, int accentTint) {
+  static final class Avatar {
+    private final String id;
+    private final int labelRes;
+    private final int accentColor;
+    private final int accentTint;
+
+    Avatar(String id, int labelRes, int accentColor, int accentTint) {
+      this.id = id;
+      this.labelRes = labelRes;
+      this.accentColor = accentColor;
+      this.accentTint = accentTint;
+    }
+
+    String id() {
+      return id;
+    }
+
+    int labelRes() {
+      return labelRes;
+    }
+
+    int accentColor() {
+      return accentColor;
+    }
+
+    int accentTint() {
+      return accentTint;
+    }
+
     String path() {
       return "art/avatars/" + id + ".webp";
     }

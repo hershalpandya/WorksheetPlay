@@ -18,14 +18,74 @@ import org.json.JSONObject;
 
 /** Optional series metadata grouping related games into folder cards in the catalogue. */
 final class GameSeries {
-  record Series(
-      String id, String title, String description, String pictureGameId, List<String> gameIds) {}
+  static final class Series {
+    private final String id;
+    private final String title;
+    private final String description;
+    private final String pictureGameId;
+    private final List<String> gameIds;
+
+    Series(
+        String id, String title, String description, String pictureGameId, List<String> gameIds) {
+      this.id = id;
+      this.title = title;
+      this.description = description;
+      this.pictureGameId = pictureGameId;
+      this.gameIds = gameIds;
+    }
+
+    String id() {
+      return id;
+    }
+
+    String title() {
+      return title;
+    }
+
+    String description() {
+      return description;
+    }
+
+    String pictureGameId() {
+      return pictureGameId;
+    }
+
+    List<String> gameIds() {
+      return gameIds;
+    }
+  }
 
   sealed interface CatalogueItem permits GameItem, SeriesItem {}
 
-  record GameItem(GameDefinition game) implements CatalogueItem {}
+  static final class GameItem implements CatalogueItem {
+    private final GameDefinition game;
 
-  record SeriesItem(Series series, List<GameDefinition> games) implements CatalogueItem {}
+    GameItem(GameDefinition game) {
+      this.game = game;
+    }
+
+    GameDefinition game() {
+      return game;
+    }
+  }
+
+  static final class SeriesItem implements CatalogueItem {
+    private final Series series;
+    private final List<GameDefinition> games;
+
+    SeriesItem(Series series, List<GameDefinition> games) {
+      this.series = series;
+      this.games = games;
+    }
+
+    Series series() {
+      return series;
+    }
+
+    List<GameDefinition> games() {
+      return games;
+    }
+  }
 
   static List<Series> load(Context context) {
     return load(context.getAssets()::open);

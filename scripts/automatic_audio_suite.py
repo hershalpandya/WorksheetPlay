@@ -104,7 +104,7 @@ def set_switch(label: str, enabled: bool) -> None:
     DRIVER.tap(label)
     if DRIVER.visible(label).get("checked") != str(enabled).lower():
         raise AssertionError(f"Expected switch to become {enabled}")
-    DRIVER.tap(UI.text("back"))
+    DRIVER.tap(UI.text("back"), scroll_up_first=True)
 
 
 def parent_switch() -> None:

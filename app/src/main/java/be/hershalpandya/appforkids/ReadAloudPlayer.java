@@ -17,6 +17,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -32,7 +33,35 @@ final class ReadAloudPlayer {
           .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
           .build();
 
-  record Clip(String key, String text) {}
+  static final class Clip {
+    private final String key;
+    private final String text;
+
+    Clip(String key, String text) {
+      this.key = key;
+      this.text = text;
+    }
+
+    String key() {
+      return key;
+    }
+
+    String text() {
+      return text;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+      return other instanceof Clip that
+          && Objects.equals(key, that.key)
+          && Objects.equals(text, that.text);
+    }
+
+    @Override
+    public int hashCode() {
+      return Objects.hash(key, text);
+    }
+  }
 
   /** Told which step of the sequence is playing, so the screen can mark its view. */
   interface Listener {

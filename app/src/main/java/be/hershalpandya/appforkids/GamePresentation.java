@@ -10,8 +10,24 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /** Optional approved artwork and clip key for one piece of worksheet text. */
-record GamePresentation(int symbol, String clip) {
+final class GamePresentation {
   static final GamePresentation NONE = new GamePresentation(0, null);
+
+  private final int symbol;
+  private final String clip;
+
+  GamePresentation(int symbol, String clip) {
+    this.symbol = symbol;
+    this.clip = clip;
+  }
+
+  int symbol() {
+    return symbol;
+  }
+
+  String clip() {
+    return clip;
+  }
 
   static GamePresentation forRole(Map<String, GamePresentation> presentation, String role) {
     GamePresentation entry = presentation.get(role);

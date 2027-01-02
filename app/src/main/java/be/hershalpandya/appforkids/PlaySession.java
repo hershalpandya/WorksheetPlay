@@ -30,10 +30,42 @@ final class PlaySession {
   }
 
   /** The outcome of trying an answer or a board target, with its save status. */
-  record MoveOutcome(boolean accepted, Save save) {}
+  static final class MoveOutcome {
+    private final boolean accepted;
+    private final Save save;
+
+    MoveOutcome(boolean accepted, Save save) {
+      this.accepted = accepted;
+      this.save = save;
+    }
+
+    boolean accepted() {
+      return accepted;
+    }
+
+    Save save() {
+      return save;
+    }
+  }
 
   /** The outcome of moving to the next question, with its save status. */
-  record AdvanceOutcome(boolean moved, Save save) {}
+  static final class AdvanceOutcome {
+    private final boolean moved;
+    private final Save save;
+
+    AdvanceOutcome(boolean moved, Save save) {
+      this.moved = moved;
+      this.save = save;
+    }
+
+    boolean moved() {
+      return moved;
+    }
+
+    Save save() {
+      return save;
+    }
+  }
 
   /** The review position while no earlier question is shown. */
   static final int NOT_REVIEWING = -1;
