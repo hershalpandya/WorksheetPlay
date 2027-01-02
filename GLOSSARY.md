@@ -35,6 +35,9 @@ depends on.
 - **Game** — one playable activity, defined by a JSON _game definition_ in the portable format.
 - **Mechanic** — the kind of interaction a game uses: tap-to-choose, matching or sorting.
   Mechanics belong to the shared engine; games belong to an app.
+- **Audio-based game** — a game where the child must hear something to answer, such as telling sounds
+  apart. From P4 it is the only kind of new game that gets **read-aloud clips**, and only those needed
+  to answer; the parent confirms it in the game's brief.
 - **Sorting** — the mechanic where the child taps an item, then the _basket_ it belongs in (two or
   three baskets, such as « moins de 5 » and « 5 ou plus »). A wrong basket keeps the item chosen.
 - **Round** — one play of one game, whatever its mechanic: questions (`GameRound`), or a board of
