@@ -8,11 +8,39 @@ import android.content.res.Configuration;
  * each limit is written once. The limits come from the family tablet at its normal and largest
  * display sizes, and from phones ({@code docs/proposed-visual-direction.md}).
  */
-record ScreenSize(int widthDp, int heightDp, float fontScale, boolean landscape) {
+final class ScreenSize {
   /** A page of words stays this narrow; the game list and games use the tablet's width. */
   private static final int READING_WIDTH = 720;
 
   private static final int FULL_WIDTH = 1200;
+
+  private final int widthDp;
+  private final int heightDp;
+  private final float fontScale;
+  private final boolean landscape;
+
+  ScreenSize(int widthDp, int heightDp, float fontScale, boolean landscape) {
+    this.widthDp = widthDp;
+    this.heightDp = heightDp;
+    this.fontScale = fontScale;
+    this.landscape = landscape;
+  }
+
+  int widthDp() {
+    return widthDp;
+  }
+
+  int heightDp() {
+    return heightDp;
+  }
+
+  float fontScale() {
+    return fontScale;
+  }
+
+  boolean landscape() {
+    return landscape;
+  }
 
   static ScreenSize of(Context context) {
     Configuration screen = context.getResources().getConfiguration();

@@ -58,7 +58,23 @@ final class GameDefinition {
    * One or two sentences told by the clay snail: {@code intro} on the instructions screen, {@code
    * ending} on the completion screen. It frames the task and never changes per question.
    */
-  record Story(String intro, String ending) {
+  static final class Story {
+    private final String intro;
+    private final String ending;
+
+    Story(String intro, String ending) {
+      this.intro = intro;
+      this.ending = ending;
+    }
+
+    String intro() {
+      return intro;
+    }
+
+    String ending() {
+      return ending;
+    }
+
     static Story load(JSONObject owner, boolean schema2) throws JSONException {
       if (!owner.has("story")) return null;
       if (!schema2) throw new JSONException("A story requires schemaVersion 2");
@@ -75,7 +91,23 @@ final class GameDefinition {
   }
 
   /** An approved clay picture from {@code assets/art} with the words TalkBack reads for it. */
-  record GamePicture(String art, String description) {
+  static final class GamePicture {
+    private final String art;
+    private final String description;
+
+    GamePicture(String art, String description) {
+      this.art = art;
+      this.description = description;
+    }
+
+    String art() {
+      return art;
+    }
+
+    String description() {
+      return description;
+    }
+
     String path() {
       return "art/" + art + ".webp";
     }

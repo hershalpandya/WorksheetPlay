@@ -51,7 +51,7 @@ privacy policy that describes this ([child selection and privacy](child-selectio
 - **Limit:** Google Play allows 100 packs. The build warns at 90 and stops above 100. Near the limit,
   group 2 to 5 games of one series, which needs a change to `play_packs.py`.
 - **Checks:** every pull request builds the bundle and runs `play_packs.py check`: each approved clip
-  is there once, in the right place.
+  is there once, in the right place, and no class is a Java record.
 - **Several apps:** the Android plugin gives asset packs to the whole project, not to one flavor.
   `-PappforkidsPlayApp=<app>` therefore builds only that app, so no app carries another's recordings.
   It refuses to build an APK, whose games would have no sound.

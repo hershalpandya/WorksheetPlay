@@ -1,11 +1,55 @@
 package be.hershalpandya.appforkids;
 
+import java.util.Objects;
+
 /**
  * What the points line on a question or matching screen tells the child (#125): the points the
  * current question or pair is still worth, or the points it just won, beside the score so far. The
  * points follow ADR 0007's rule in {@link GameRound#points(int)}.
  */
-record PointsLine(Kind kind, int points, int score, int maximum) {
+final class PointsLine {
+  private final Kind kind;
+  private final int points;
+  private final int score;
+  private final int maximum;
+
+  PointsLine(Kind kind, int points, int score, int maximum) {
+    this.kind = kind;
+    this.points = points;
+    this.score = score;
+    this.maximum = maximum;
+  }
+
+  Kind kind() {
+    return kind;
+  }
+
+  int points() {
+    return points;
+  }
+
+  int score() {
+    return score;
+  }
+
+  int maximum() {
+    return maximum;
+  }
+
+  @Override
+  public boolean equals(Object other) {
+    return other instanceof PointsLine that
+        && Objects.equals(kind, that.kind)
+        && points == that.points
+        && score == that.score
+        && maximum == that.maximum;
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(kind, points, score, maximum);
+  }
+
   enum Kind {
     /** No question or pair is in play: only the score. */
     SCORE,

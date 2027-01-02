@@ -384,17 +384,48 @@ final class LocalData {
     return games == null ? null : games.get(gameId);
   }
 
-  private record ResultsSnapshot(boolean readable, Map<String, Map<String, Result>> byChild) {
+  private static final class ResultsSnapshot {
     static final ResultsSnapshot UNREADABLE = new ResultsSnapshot(false, Map.of());
+
+    private final boolean readable;
+    private final Map<String, Map<String, Result>> byChild;
+
+    ResultsSnapshot(boolean readable, Map<String, Map<String, Result>> byChild) {
+      this.readable = readable;
+      this.byChild = byChild;
+    }
+
+    boolean readable() {
+      return readable;
+    }
+
+    Map<String, Map<String, Result>> byChild() {
+      return byChild;
+    }
 
     Result get(String childId, String gameId) {
       return lookup(byChild, childId, gameId);
     }
   }
 
-  private record ProgressSnapshot(
-      boolean damaged, Map<String, Map<String, ExerciseProgress>> byChild) {
+  private static final class ProgressSnapshot {
     static final ProgressSnapshot UNREADABLE = new ProgressSnapshot(true, Map.of());
+
+    private final boolean damaged;
+    private final Map<String, Map<String, ExerciseProgress>> byChild;
+
+    ProgressSnapshot(boolean damaged, Map<String, Map<String, ExerciseProgress>> byChild) {
+      this.damaged = damaged;
+      this.byChild = byChild;
+    }
+
+    boolean damaged() {
+      return damaged;
+    }
+
+    Map<String, Map<String, ExerciseProgress>> byChild() {
+      return byChild;
+    }
 
     ExerciseProgress get(String childId, String gameId) {
       return lookup(byChild, childId, gameId);
@@ -528,8 +559,30 @@ final class LocalData {
   }
 
   /** Saved places are a convenience: an unreadable entry is skipped, never a reason to block. */
-  private record ProgressScan(
-      JSONObject readable, Map<String, Map<String, ExerciseProgress>> byChild, boolean damaged) {}
+  private static final class ProgressScan {
+    private final JSONObject readable;
+    private final Map<String, Map<String, ExerciseProgress>> byChild;
+    private final boolean damaged;
+
+    ProgressScan(
+        JSONObject readable, Map<String, Map<String, ExerciseProgress>> byChild, boolean damaged) {
+      this.readable = readable;
+      this.byChild = byChild;
+      this.damaged = damaged;
+    }
+
+    JSONObject readable() {
+      return readable;
+    }
+
+    Map<String, Map<String, ExerciseProgress>> byChild() {
+      return byChild;
+    }
+
+    boolean damaged() {
+      return damaged;
+    }
+  }
 
   private ProgressSnapshot progressSnapshot() {
     return progressCache.get(

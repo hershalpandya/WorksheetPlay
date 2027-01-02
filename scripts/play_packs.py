@@ -7,7 +7,7 @@ an on-demand pack, named after it, so a new game needs no change here. See docs/
 
   names   the packs, one per line; settings.gradle makes a Gradle project of each
   split   share a staged catalogue out over the base app and the packs
-  check   a finished app bundle holds each approved clip once, in the right place
+  check   a finished app bundle holds each approved clip once, in the right place, and no Java record
 
 Only -PappforkidsPlayApp=<app> builds use this. Every APK still holds all the recordings.
 """
@@ -19,6 +19,8 @@ import sys
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
+from struct import error as StructError
+from struct import unpack_from
 from zipfile import BadZipFile, ZipFile
 
 from app_registry import AppProfile, registry
@@ -33,6 +35,13 @@ BASE = "base"
 # https://support.google.com/googleplay/android-developer/answer/9859372
 PACK_LIMIT = 100
 PACK_WARNING = 90
+
+# A Java record extends the first; D8 makes it extend the second, its stand-in for Android 13 and
+# older. D8, run again on such a bundle, renames the stand-in to java.lang.Record, which Android has
+# only from version 14. Google Play probably does this after upload: build 988 crashed at launch on
+# an older Android looking for java.lang.Record, which the uploaded bundle did not contain.
+RECORD_CLASSES = (b"Ljava/lang/Record;", b"Lcom/android/tools/r8/RecordTag;")
+NO_SUPERCLASS = 0xFFFFFFFF
 
 
 class PackError(Exception):
@@ -198,6 +207,21 @@ def manifest_elements(node: bytes) -> Iterator[tuple[str, dict[str, str]]]:
             yield from manifest_elements(child)
 
 
+def dex_superclasses(dex: bytes) -> set[bytes]:
+    """What the classes in a .dex file extend. https://source.android.com/docs/core/runtime/dex-format"""
+    strings, types = (unpack_from("<I", dex, offset)[0] for offset in (0x3C, 0x44))
+    count, classes = unpack_from("<2I", dex, 0x60)
+    found = {unpack_from("<I", dex, classes + 32 * index + 8)[0] for index in range(count)}
+    names = set()
+    for index in found - {NO_SUPERCLASS}:
+        (string,) = unpack_from("<I", dex, types + 4 * index)
+        (start,) = unpack_from("<I", dex, strings + 4 * string)
+        while dex[start] & 0x80:  # The name follows its length, a ULEB128 number.
+            start += 1
+        names.add(dex[start + 1 : dex.index(0, start + 1)])
+    return names
+
+
 def check(app: AppProfile, bundle: Path, version_code: int | None = None) -> str:
     """Raise unless the bundle is this app's, with every approved clip once and in its place."""
     layout, approved = plan(app), approved_clips(app)
@@ -209,6 +233,13 @@ def check(app: AppProfile, bundle: Path, version_code: int | None = None) -> str
         if modules != expected:
             raise PackError(f"{bundle}: unexpected or missing packs: {sorted(modules ^ expected)}")
         for name in names:
+            if name.endswith(".dex"):
+                try:
+                    superclasses = dex_superclasses(archive.read(name))
+                except (StructError, IndexError, ValueError) as error:
+                    raise PackError(f"{bundle}: {name} is not a readable .dex file") from error
+                if superclasses & set(RECORD_CLASSES):
+                    raise PackError(f"{bundle}: {name} has a Java record; write a final class")
             if not name.endswith(".mp3"):
                 continue
             place, _, clip = name.removesuffix(".mp3").partition("/assets/audio/")

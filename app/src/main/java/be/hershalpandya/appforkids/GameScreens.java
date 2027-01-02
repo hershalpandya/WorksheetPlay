@@ -28,7 +28,29 @@ final class GameScreens {
   /** Upper primary starts at P4 (index 3; P1=0, P2=1, P3=2) (#370). */
   private static final int UPPER_PRIMARY_GRADE_INDEX = 3;
 
-  private record PendingNudge(GameRound round, int questionIndex, int choiceIndex) {}
+  private static final class PendingNudge {
+    private final GameRound round;
+    private final int questionIndex;
+    private final int choiceIndex;
+
+    PendingNudge(GameRound round, int questionIndex, int choiceIndex) {
+      this.round = round;
+      this.questionIndex = questionIndex;
+      this.choiceIndex = choiceIndex;
+    }
+
+    GameRound round() {
+      return round;
+    }
+
+    int questionIndex() {
+      return questionIndex;
+    }
+
+    int choiceIndex() {
+      return choiceIndex;
+    }
+  }
 
   private final Context context;
   private final ScreenHost host;
@@ -685,7 +707,23 @@ final class GameScreens {
   }
 
   /** Where a feedback card's words go, and its guide, or null on a narrow screen. */
-  record FeedbackCard(LinearLayout words, ImageView guide) {}
+  static final class FeedbackCard {
+    private final LinearLayout words;
+    private final ImageView guide;
+
+    FeedbackCard(LinearLayout words, ImageView guide) {
+      this.words = words;
+      this.guide = guide;
+    }
+
+    LinearLayout words() {
+      return words;
+    }
+
+    ImageView guide() {
+      return guide;
+    }
+  }
 
   FeedbackCard feedbackCardWithGuide(LinearLayout parent, boolean correct) {
     LinearLayout card = views.card(parent, c.surface());

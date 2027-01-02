@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * What the child chose to see in the catalogue: one year, subject and topic, each possibly "all".
@@ -27,13 +28,63 @@ final class CatalogueFilter {
   }
 
   /** A topic within its subject: the same topic id can sit under more than one subject. */
-  record TopicKey(String subject, String topic) {}
+  static final class TopicKey {
+    private final String subject;
+    private final String topic;
+
+    TopicKey(String subject, String topic) {
+      this.subject = subject;
+      this.topic = topic;
+    }
+
+    String subject() {
+      return subject;
+    }
+
+    String topic() {
+      return topic;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+      return other instanceof TopicKey that
+          && Objects.equals(subject, that.subject)
+          && Objects.equals(topic, that.topic);
+    }
+
+    @Override
+    public int hashCode() {
+      return Objects.hash(subject, topic);
+    }
+  }
 
   /**
    * One choice a facet offers, with its label. A year or subject is its {@code id}; a topic is its
    * {@code topic} key, and its {@code id} is the topic id alone.
    */
-  record Option(String id, TopicKey topic, String label) {
+  static final class Option {
+    private final String id;
+    private final TopicKey topic;
+    private final String label;
+
+    Option(String id, TopicKey topic, String label) {
+      this.id = id;
+      this.topic = topic;
+      this.label = label;
+    }
+
+    String id() {
+      return id;
+    }
+
+    TopicKey topic() {
+      return topic;
+    }
+
+    String label() {
+      return label;
+    }
+
     /** A year or subject choice by its id alone, as the filter keeps it. */
     static Option of(String id) {
       return new Option(id, null, null);
