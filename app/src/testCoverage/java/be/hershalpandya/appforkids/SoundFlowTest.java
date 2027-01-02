@@ -36,7 +36,10 @@ import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowLog;
 import org.robolectric.shadows.ShadowMediaPlayer;
 
-/** Opening games, leaving and coming back, and the parents' area when sounds are downloaded. */
+/**
+ * Opening games, playing before the sound is there and when it arrives, leaving and coming back,
+ * and the parents' area when sounds are downloaded.
+ */
 @RunWith(RobolectricTestRunner.class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = 35)
@@ -359,9 +362,11 @@ public final class SoundFlowTest {
       AppScreens app = shipped(Device.TABLET_100, id, false).tap(text(R.string.play));
       assertEquals(id, speakers, app.speakers());
       assertEquals(id, withSound, places(app));
+      List<View> shown = views(app);
       audio.set(id, State.READY);
 
       assertEquals(id, withSound, places(app));
+      assertEquals(id, shown, views(app));
     }
   }
 
